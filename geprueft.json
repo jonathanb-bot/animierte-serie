@@ -2424,6 +2424,12 @@
    "bild_s": 78.07,
    "ton_s": 78.08,
    "lufs": -20.7
+  },
+  "taeglich/block-v02-en.mp4": {
+   "ok": true,
+   "bild_s": 77.6,
+   "ton_s": 77.63,
+   "lufs": -20.0
   }
  },
  "serien": {
@@ -2772,6 +2778,10 @@
   "block-v02": {
    "titel": "In meiner Stadt bekommst du Geld fürs Schlafen",
    "datei": "taeglich/block-v02.mp4"
+  },
+  "block-v02-en": {
+   "titel": "In my town, you get paid for sleeping",
+   "datei": "taeglich/block-v02-en.mp4"
   }
  },
  "taeglich_staffeln": {
