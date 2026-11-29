@@ -45,6 +45,24 @@ def env(d, a=0.01, r=0.1):
     e[:ka] = np.linspace(0, 1, ka); e[-kr:] *= np.linspace(1, 0, kr); return e
 
 
+def bett_vorbereiten(x, sr=SR):
+    """Hintergrundsound für die Schleife vorbereiten (Jonathan 29.11., „Musik mehr wie das Original“), nur die Musik:
+    Pegel geglättet (0,8 s, höchstens +9/−6 dB) gegen die Löcher vom Heraustrennen des Sprechers, Schleifenpunkt dort,
+    wo das Ende dem Anfang am ähnlichsten ist. Gibt (stereo, Länge eines Durchlaufs, Überblendung) zurück.
+    Wird auch von ton/mix.py benutzt."""
+    x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]; SR_ = sr
+    mid = x.mean(1); k = int(0.8 * SR_); c = np.concatenate([[0.0], np.cumsum(mid ** 2)]); a = np.arange(len(mid)) - k // 2
+    env = np.sqrt((c[np.clip(a + k, 0, len(mid))] - c[np.clip(a, 0, len(mid))]) / k) + 1e-9
+    ziel = np.median(env[env > env.max() * 0.02]); g = np.clip(ziel / env, 10 ** (-6 / 20), 10 ** (9 / 20))
+    k2 = int(0.3 * SR_); c2 = np.concatenate([[0.0], np.cumsum(g)]); a2 = np.arange(len(g)) - k2 // 2
+    g = (c2[np.clip(a2 + k2, 0, len(g))] - c2[np.clip(a2, 0, len(g))]) / k2; x = x * g[:, None]
+    ueb = int(1.5 * SR_); kopf = mid[:ueb] * g[:ueb]; such = mid[-int(12 * SR_):] * g[-int(12 * SR_):]
+    from scipy.signal import fftconvolve
+    kor = fftconvolve(such, kopf[::-1], "valid"); en = np.sqrt(fftconvolve(such ** 2, np.ones(ueb), "valid")) + 1e-9
+    schnitt = len(mid) - len(such) + int(np.argmax(kor / en)) + ueb   # Länge eines Durchlaufs (Ende der Überblendung)
+    return x[:schnitt], schnitt, ueb
+
+
 class Ton:
     def __init__(self, planpfad=None, dauer=None):
         planpfad = planpfad or os.environ.get("PLAN", "plan_final.json")
@@ -96,15 +114,23 @@ class Ton:
         """Jonathan 25.11.: hinter jedes normale Video (nicht Horror) genau dieser Hintergrundsound.
         Datei musik/hintergrund.wav (Musik aus dem Vorbild-TikTok, Sprecher herausgetrennt), läuft in Schleife mit
         weichem Übergang über die ganze Folge. Die Stimme wird nicht verändert (Issue #41); gepegelt wird nur das Bett in mischen()."""
-        pfad = pfad or BETT; x, sr = sf.read(pfad, dtype="float64"); x = x.mean(1) if x.ndim > 1 else x
+        pfad = pfad or BETT; x, sr = sf.read(pfad, dtype="float64"); x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]
         assert sr == SR, "hintergrund.wav muss 48 kHz haben"
-        ueb = int(1.5 * SR); out = np.zeros(self.n); pos = 0; ein = np.linspace(0, 1, ueb); aus = 1 - ein
+        # Jonathan 29.11.: „Musik muss mehr ans Original kommen“. Drei Annäherungen (nur die Musik, nie die Stimme):
+        # 1) Stereo bleibt erhalten (bisher Mono-Mischung, das Original ist stereo).
+        # 2) Pegel geglättet: Durch das Heraustrennen des Sprechers schwankte das Bett sekündlich zwischen −41 und −16 dB
+        #    (Löcher, wo der Sprecher war). Ein langsamer Pegelausgleich (0,8 s, höchstens +9/−6 dB) macht es so gleichmäßig
+        #    wie ein durchlaufendes Musikbett im Original.
+        # 3) Schleife an der Stelle geschnitten, die dem Anfang am ähnlichsten ist (kein hörbarer Sprung im Takt).
+        x, schnitt, ueb = bett_vorbereiten(x)
+        out = np.zeros((self.n, 2)); pos = 0; ein = np.linspace(0, 1, ueb)[:, None]; aus = 1 - ein
         while pos < self.n:
             y = x.copy()
             if pos: y[:ueb] *= ein
             y[-ueb:] *= aus; e = min(self.n, pos + len(y)); out[pos:e] += y[:e - pos]; pos += len(y) - ueb
-        rest = int(1.2 * SR); out[-rest:] *= np.linspace(1, 0, rest)   # am Ende ausblenden
-        self.m += out; self.abschnitte = [("bett", 0.0, self.DAUER)]; return self.abschnitte
+        rest = int(1.2 * SR); out[-rest:] *= np.linspace(1, 0, rest)[:, None]   # am Ende ausblenden
+        self.bett_st = out if not hasattr(self, "bett_st") else self.bett_st + out
+        self.m += out.mean(1); self.abschnitte = [("bett", 0.0, self.DAUER)]; return self.abschnitte
 
     # ---------- Musik nach Stimmung ----------
     def musik(self, stimmungen, start=0.0, hall=0.35):
@@ -251,19 +277,25 @@ class Ton:
             abstand = float(abstand if abstand is not None else os.environ.get("ABSTAND", 12))
             hk = glatt(np.abs(stimme), 0.3); spricht = np.clip(hk / (np.percentile(hk[hk > 1e-4], 50) * 0.5 + 1e-9), 0, 1)
             spricht = glatt(spricht, 0.35)                       # weiches Ein- und Ausblenden
-            duck = 1 - 0.5 * spricht                             # −6 dB unter der Stimme, voll in Pausen
+            # 29.11.: nur noch −3 dB unter der Stimme (vorher −6 dB) – die Musik läuft gleichmäßiger durch wie im Original
+            duck = 1 - 0.3 * spricht if hasattr(self, "bett_st") else 1 - 0.5 * spricht
             bett = self.m * duck + self.f * (0.6 + 0.4 * duck)
             g = 10 ** ((self._lufs(stimme) - abstand - self._lufs(bett)) / 20); bett *= g
             # Geräusch-Spitzen: kurzzeitiger Pegel (0,4 s) nie über Stimme −3 dB
             w = int(0.4 * SR); ref = np.sqrt(np.mean(stimme[np.abs(stimme) > 0.02] ** 2)) * 10 ** (-3 / 20)
-            kurz = np.sqrt(glatt(bett ** 2, 0.4)) + 1e-9; bett *= np.minimum(1.0, glatt(np.minimum(1.0, ref / kurz), 0.1))
-            mix = stimme + bett
+            kurz = np.sqrt(glatt(bett ** 2, 0.4)) + 1e-9; spitzen = np.minimum(1.0, glatt(np.minimum(1.0, ref / kurz), 0.1)); bett *= spitzen
+            if hasattr(self, "bett_st"):   # Stereo: Musik in Stereo, Stimme und Geräusche mittig (Stimme unverändert)
+                mono_rest = (self.m - self.bett_st.mean(1)) * duck + self.f * (0.6 + 0.4 * duck)
+                fak = (g * spitzen)[:, None]
+                mix = stimme[:, None] + self.bett_st * (duck[:, None] * fak) + (mono_rest[:, None] * fak)
+            else:
+                mix = stimme + bett
             print(f"   Abstand Stimme–Hintergrund: {self._lufs(stimme) - self._lufs(bett):.1f} LU (Ziel {abstand:.0f})")
         if np.abs(self.js).max() > 0:   # Jumpscare-Spur: so laut wie die Stimmspitzen, ungedeckelt
-            mix = mix + self.js * (np.percentile(np.abs(stimme[np.abs(stimme) > 0.02]), 99.5) * 1.1)
+            js = self.js * (np.percentile(np.abs(stimme[np.abs(stimme) > 0.02]), 99.5) * 1.1); mix = mix + (js[:, None] if mix.ndim == 2 else js)
         spitze = np.abs(mix).max()
         # 24.11. abends: kein weicher Begrenzer mehr (veränderte die Stimme), nur noch gleichmäßige Verstärkung
         mix *= 0.9 / np.abs(mix).max()
         sf.write(ziel, mix.astype(np.float32), SR)
         v = np.abs(stimme) > 0.02
-        print(f"{ziel}: {self.DAUER:.2f} s, Stimme {db(stimme[v]):.1f} dB, Hintergrund unter Stimme {db((mix - stimme)[v]):.1f} dB")
+        print(f"{ziel}: {self.DAUER:.2f} s, Stimme {db(stimme[v]):.1f} dB, Hintergrund unter Stimme {db(((mix.mean(1) if mix.ndim == 2 else mix) - stimme * 0.9 / spitze)[v]):.1f} dB" + (" (stereo)" if mix.ndim == 2 else ""))

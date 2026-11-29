@@ -304,6 +304,10 @@ def bauen(drehbuch_pfad: str, ausgabe: str | None = None, video: str | None = No
             if b_sr != A.SR:
                 from scipy.signal import resample_poly
                 b_roh = resample_poly(b_roh, A.SR, b_sr, axis=0).astype(np.float32)
+            # 29.11.: gleiche Aufbereitung wie in der Blockstadt (Pegel geglättet, passender Schleifenpunkt, stereo)
+            import sys as _sys; _sys.path.insert(0, os.path.dirname(bett_pfad).rsplit(os.sep, 1)[0])
+            from tonbib import bett_vorbereiten
+            b_roh, _, _ = bett_vorbereiten(b_roh.astype(np.float64), A.SR); b_roh = b_roh.astype(np.float32)
             ueb = A.sek(1.5); bett = np.zeros((n, 2), np.float32); pos = 0
             while pos < n:
                 y = b_roh.copy()

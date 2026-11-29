@@ -4,6 +4,8 @@
 
 > **BLOCKSTADT SPANNENDER + ENDKONTROLLE + FIGURENSTIMMEN (Jonathan 29.11., Issue #47):** Storys müssen fesseln (Einsatz, alle 8–12 s Steigerung, offene Frage, unerwartete Wendung). Nach dem Fertigstellen das fertige Video komplett überprüfen, bevor es veröffentlicht wird. Eigene Stimmen: du selbst Puck, Opa Gacrux, Mama Kore, Papa Orus (`"opa: …"` in `zeilen.py`, `block/stimme.py`). Details oben in `taeglich/laeufe/blockstadt.md`.
 
+> **MUSIK, FLACKERN, CRAZIER (Jonathan 29.11., Issue #48):** Hintergrundsound klingt näher am Original (automatisch: stereo, gleichmäßiger Pegel, passende Schleife, weniger Ducking – `block/tonbib.py` → `bett_vorbereiten`). Kodieren nur noch mit `block/kodieren.sh` (Filter gegen Flackern). Storys crazier: absurde Regel, Eskalation ich → Familie → Stadt → Welt, sichtbare Crazy-Bilder, große Zahlen, Twist. Details in Issue #48 und `taeglich/laeufe/blockstadt.md`.
+
 > **REALISTISCH, NUR „IN MEINER STADT …“ (Jonathan 26.11., Issue #46):** In Blockstadt-Videos muss alles realistisch aussehen (nichts steckt ineinander, z. B. keine Rakete in einem Objekt, nichts ragt durch Wände/Möbel). Keine Random-Videos wie die Grill-Rakete mehr, nur noch „In meiner Stadt …“-Folgen mit einer Regel.
 
 > **NUR NOCH 3D (Jonathan 26.11., Issue #45):** „Was wäre, wenn du …“/Nische (2D) eingestellt, Lauf 06:17 aus. Blockstadt ab jetzt **eigenständige Folgen**, jeden Tag eine neue verrückte Regel („In meiner Stadt bekommst du Geld fürs Schlafen …“), keine Fortsetzung, keine A/B/C-Frage. Englische Konten bekommen die englische Blockstadt-Folge. Details oben in `taeglich/laeufe/blockstadt.md`.

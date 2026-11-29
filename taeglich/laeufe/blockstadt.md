@@ -8,6 +8,16 @@
 > Englisch liegt Puck von selbst tiefer (140–180 Hz): `GRUPPE=2`–`3` nehmen, das trifft deutlich öfter. Beim Prüfen die
 > Abschnitts-Tonhöhen in `plan.json` → `abschnitte` ansehen.
 >
+> **NEU (Jonathan 29.11., Issue #48) – Musik, Flackern, crazier Storys (DE + EN, auch Querformat 3D):**
+> - **Musik näher am Original:** passiert automatisch in `block/tonbib.py` (`bett_vorbereiten`): Bett in Stereo, Pegel geglättet,
+>   Schleife am passenden Punkt, Ducking nur −3 dB. Nichts von Hand ändern, die Stimme bleibt unbearbeitet (#41).
+> - **Flackern reduzieren:** Kodieren **nur noch** mit `block/kodieren.sh <frames> <mix_fertig.wav> ausgabe/taeglich-<id>.mp4`
+>   (Filter `tmedian` gegen dünne flackernde Kanten, b05: 25 → 3 Stellen). Vorher wie immer `entflackern.py`.
+> - **Crazier Storys:** Die Regel muss absurd und übertrieben sein („wer lügt, schrumpft 1 cm“, „alles, was du 10 s festhältst,
+>   gehört dir“), nicht brav. Eskalationsleiter ich → Familie → ganze Stadt → Land/Welt, mindestens 3 Crazy-Bilder, die man
+>   sieht, große konkrete Zahlen, Twist, der die Regel umdreht oder ausnutzt. Check: Würde ein 12-Jähriger das weitererzählen?
+>   Sonst verrückter machen. Realismus (#46) gilt weiter: Die Idee ist verrückt, die Bilder sehen echt aus.
+>
 > **NEU (Jonathan 29.11., Issue #47) – gilt für jede künftige Folge (DE + EN):**
 > - **SPANNENDER, FESSELND:** Die Geschichte muss einen packen und bis zum Ende festhalten. Pflicht in jeder Folge:
 >   (1) Hook mit Regel + persönlichem Problem in den ersten 3 s („… und ich bin der Einzige, der …“), (2) etwas steht auf dem
@@ -186,7 +196,7 @@ Fehlt für die Geschichte ein Element: es in der Bibliothek bauen (Regeln im Ski
    **Wichtig (25.11.):** Die Cloud-Umgebung schläft ein, sobald keine Aufgabe mehr läuft, und beendet dabei alle Prozesse (auch `setsid nohup`). Den Render deshalb als Bash-Aufgabe mit `run_in_background` und langer Zeitgrenze starten (nicht nur im Hintergrund abkoppeln) und erst nach deren Ende weitermachen. Nach Abbrüchen mit `WEITER=1` fortsetzen und vorher kaputte Bilder suchen (PIL öffnen, Größe 1440×2560) und per `LISTE=` neu rendern. 1440p läuft mit etwa 20–25 Bildern pro Minute (3 Teile).
 9. **Ton:** `tonspur.py` der Folge mit `tonbib.Ton` (Musik nach Stimmung, Geräusche, Karten-Töne) und `T.mischen()` ohne `musik_laut` (Ausgabe „Abstand Stimme–Hintergrund“ muss ≈ 12 LU sein), für YouTube mit `PLAN=plan_yt.json STIMME=stimme_yt.wav MIX=mix_yt.wav`.
 10. **Kodieren und prüfen:**
-    - **1080×1920, unter 100 MB** (GitHub-Grenze): `-vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 18 -maxrate <R> -bufsize <2R> -pix_fmt yuv420p`, dabei R = 8M bis 90 s, darüber R = 760 / Dauer in s (z. B. 110 s → 6.9M). Mehr Bitrate bringt nach TikTok nichts (Test 24.11.). Ton mit `block/lautheit.py` auf −14 LUFS, die Stimme bleibt unbearbeitet (Issue #41).
+    - **Seit 29.11. immer `block/kodieren.sh`** (macht genau das, plus `tmedian` gegen Flackern, #48). **1080×1920, unter 100 MB** (GitHub-Grenze): `-vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 18 -maxrate <R> -bufsize <2R> -pix_fmt yuv420p`, dabei R = 8M bis 90 s, darüber R = 760 / Dauer in s (z. B. 110 s → 6.9M). Mehr Bitrate bringt nach TikTok nichts (Test 24.11.). Ton mit `block/lautheit.py` auf −14 LUFS, die Stimme bleibt unbearbeitet (Issue #41).
     - Kontaktbogen im Halbsekunden-Abstand ansehen.
     - Spracherkennung über die Mischung: Jede Zeile muss erkennbar sein. Werden Wörter verschluckt, Geräusche verschieben oder leiser machen.
 11. **Veröffentlichen:**

@@ -185,6 +185,8 @@ Geräusche:
 - `glitzer(t0, d)`, `jubel(t0, d)`, `voegel(t0, d)`, `schritte(t0, d)`, `uhr(t0, d)`;
 - `kartenToene(zeile_frage, stichwörter)`.
 
+**Seit 29.11. (#48):** Das Bett wird mit `bett_vorbereiten` aufbereitet (Stereo, Pegel über 0,8 s geglättet, Schleifenpunkt mit größter Ähnlichkeit zum Anfang), `mischen()` schreibt dann eine Stereo-Mischung (Stimme mittig, unverändert) und duckt die Musik nur noch um −3 dB. Kodieren mit `kodieren.sh` (tmedian gegen Flackern).
+
 Danach `mischen()`: Der Hintergrund (Musik + Geräusche) wird automatisch so gepegelt, dass die Stimme **12 LU lauter** ist (wie im Vorbild, Jonathan 23.11.). In Sprechpausen kommt die Musik bis zu 6 dB hoch, Geräusch-Spitzen bleiben unter der Stimme. Die Ausgabe nennt den Abstand. `musik_laut=` nur noch für Folge 1.
 
 ## Stimme
