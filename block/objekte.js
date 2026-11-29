@@ -400,8 +400,10 @@ export const limousine = ({ farbe = "#111116", groesse = 1.7 } = {}) => { const 
   an(g, rb(2.1, 0.75, 8, 0.25, lack), 0, 0.7, 0); an(g, rb(1.8, 0.6, 5.4, 0.25, lack), 0, 1.3, -0.4); for (const sx of [-1, 1]) an(g, bx(0.05, 0.4, 5.0, glas), sx * 0.91, 1.35, -0.4);
   for (const [x, z] of [[-0.95, 2.8], [0.95, 2.8], [-0.95, -2.9], [0.95, -2.9]]) { const rd = an(g, zyl(0.42, 0.42, 0.36, mat("#141418"), 18), x, 0.42, z); rd.rotation.z = Math.PI / 2; an(g, zyl(0.24, 0.24, 0.38, metall("#d8dce4"), 12), x, 0.42, z).rotation.z = Math.PI / 2; }
   for (const sx of [-0.7, 0.7]) { an(g, bx(0.45, 0.12, 0.05, leucht(2, 1.95, 1.7)), sx, 0.75, 4.01); an(g, bx(0.45, 0.1, 0.05, leucht(2.4, 0.25, 0.15)), sx, 0.78, -4.01); } an(g, bx(1.2, 0.4, 0.05, metall("#c8ccd4")), 0, 0.55, 4.02); g.scale.setScalar(groesse); return g; };
-export const liegestuhl = ({ farbe = "#3ab0e8" } = {}) => { const g = new THREE.Group(), st = new THREE.MeshStandardMaterial({ map: streifenTex("#ffffff", farbe, 8, true), roughness: 0.8 }), fm = mat("#f4f4f4", 0.4);
-  const liege = an(g, bx(1.6, 0.12, 4, st), 0, 1.0, 0.3); const lehne = an(g, bx(1.6, 0.12, 2, st), 0, 1.75, -2.2); lehne.rotation.x = 0.85; for (const [x, z] of [[-0.75, -1.4], [0.75, -1.4], [-0.75, 2.1], [0.75, 2.1]]) an(g, bx(0.12, 1.0, 0.12, fm), x, 0.5, z); return g; };
+// breite/laenge (29.11.): größere Liege, damit eine liegende Figur ganz darauf passt (nichts ragt über den Rand, Issue #46). Kopfende bleibt bei z = −1.7.
+export const liegestuhl = ({ farbe = "#3ab0e8", breite = 1.6, laenge = 4 } = {}) => { const g = new THREE.Group(), st = new THREE.MeshStandardMaterial({ map: streifenTex("#ffffff", farbe, 8, true), roughness: 0.8 }), fm = mat("#f4f4f4", 0.4);
+  const liege = an(g, bx(breite, 0.12, laenge, st), 0, 1.0, 0.3 + (laenge - 4) / 2); const lehne = an(g, bx(breite, 0.12, 2, st), 0, 1.75, -2.2); lehne.rotation.x = 0.85; const fx = breite / 2 - 0.05, fz = 2.1 + (laenge - 4);
+  for (const [x, z] of [[-fx, -1.4], [fx, -1.4], [-fx, fz], [fx, fz]]) an(g, bx(0.12, 1.0, 0.12, fm), x, 0.5, z); return g; };
 
 // Liste für Katalog und Vorschau (Name → Bau-Funktion mit Standardwerten)
 // ---------- Buntes Reihenhaus (Vergleich 24.11.: Kleinstadt der Vorbild-Videos) ----------

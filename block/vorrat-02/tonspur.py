@@ -1,10 +1,15 @@
 # Ton „Geld fürs Schlafen“: Musik nach Stimmung je Zeile, Geräusche, Mischung mit Stimme 12 LU über dem Hintergrund
-import sys; sys.path.insert(0, ".."); sys.path.insert(0, ".")
+# Gekürzt ohne A/B/C-Frage (29.11., Issue #45): PLAN=plan_kurz.json STIMME=stimme_kurz.wav MIX=mix_kurz.wav python3 tonspur.py
+# Englisch: SPRACHE=en PLAN=en/plan_final.json STIMME=en/stimme_final.wav MIX=en/mix.wav python3 tonspur.py
+import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
 import numpy as np
 from tonbib import Ton, env
 from zeilen import stimmungen
+EN = os.environ.get("SPRACHE") == "en"
+W = {"zehn": "ten", "hundert": "hundred", "millionär": "millionaire", "schäfchen": "sheep", "zehntausend": "thousand", "schnarchte": "snoring", "hellwach": "awake", "nicht": "except", "null": "zero", "moment": "moment"}
 T = Ton()
-T.musik(stimmungen)
+_wz = T.wz; T.wz = lambda wort, zeile, *a, **k: _wz(W.get(wort, wort) if EN else wort, zeile, *a, **k)
+T.musik([("spannung" if s == "grusel" else s) for s in stimmungen[:len(T.Z)]])   # kein Horror: fester Hintergrundsound (Issue #44)
 kasse = lambda t, g=0.08: (T.fx(t, T.glocke(96, 0.9), g), T.fx(t + 0.07, T.glocke(100, 0.7), g * 0.7), T.fx(t, T.klick(0.8), 1))
 def schnarch(t0, d, g=0.05):
     t = t0
@@ -30,5 +35,5 @@ T.fx(T.Z[18] + 0.3, T.glocke(88, 0.6), 0.08); T.fx(T.Z[18] + 0.45, T.glocke(93, 
 ta = T.wz("moment", 20) + 0.3
 T.fx(ta, T.sweep(500, 40, 1.6), 0.25)
 for i in range(10): T.fx(ta + 0.4 + i * 0.3, T.klick(0.25))
-T.kartenToene(21, ["papa", "rausgehen", "bürgermeister"])
+if len(T.Z) > 21: T.kartenToene(21, ["papa", "rausgehen", "bürgermeister"])
 T.mischen()

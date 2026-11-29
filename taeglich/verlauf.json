@@ -1088,15 +1088,48 @@
    "emoji": "💤",
    "serie": "Blockstadt-Vorrat (eigenständig, Jonathan 23.11.)",
    "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
+   "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
    "thema": "Jede Minute Schlaf bringt Geld, ich kann als Einziger nicht schlafen (0 €); Schlafamt misst 0 %; Bürgermeister macht mich zum Nachtwächter, dann gehen alle Laternen aus. Frage: A Papa wecken, B Rausgehen, C Bürgermeister anrufen.",
    "kulisse": "Buntdorf-Platz, Vorstadt-Villa, Schlafamt, Nachtstadt",
-   "fassung": "voll",
-   "status": "vorrat, noch nicht eingeplant",
+   "fassung": "gekürzt ohne A/B/C-Frage (78,1 s, Schnitt nach Zeile 20, Issue #45), neu in 1440p gerendert (29.11.), eine Fassung für alle Plattformen",
+   "status": "eingeplant 29.11. als eigenständige Folge ohne A/B/C-Frage",
    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02.mp4",
    "lufs": -15.1,
    "dauer_s": 86.23,
-   "sprachpruefung": 0.935
+   "sprachpruefung": 0.935,
+   "korrektur_29_11": "Issue #46: Villa, Pool und Liegestuhl von der Fahrbahn auf die Wiese verlegt; Liegestühle größer (O.liegestuhl breite/laenge), damit Opa und Nachbar ganz darauf liegen; Szene zweisprachig (B.T), Dollarscheine in der englischen Fassung",
+   "ton": "fester Hintergrundsound (Issue #44), Stimme 12 LU darüber",
+   "beschreibung": "In meiner Stadt bekommst du Geld fürs Schlafen. Opa hat den Winter verschlafen und ist Millionär. Nur ich kann nicht einschlafen – niemals. Bis heute Nacht der Bürgermeister geschrieben hat … Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "schlafen",
+    "geld"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "en": {
+    "titel": "In my town, you get paid for sleeping",
+    "beschreibung": "In my town, you get paid for sleeping. Grandpa slept through the winter and became a millionaire. Only I can't fall asleep – ever. Until tonight, when the mayor texted me … What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "sleep",
+     "money",
+     "storytime"
+    ],
+    "kommentar_frage": "What rule should my town have next?"
+   }
   },
   {
    "id": "nische-n003",
