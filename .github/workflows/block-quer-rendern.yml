@@ -95,7 +95,7 @@ jobs:
           test "$(ls block/$F/frames | wc -l)" -eq $(( BIS - VON )) || { echo "Bilder fehlen"; exit 1; }
           python3 block/entflackern.py "block/$F/frames"
           mkdir -p stueck
-          ffmpeg -y -v error -framerate 60 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) \
+          ffmpeg -y -v error -framerate 60 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tmedian=radius=1 \
             -c:v libx264 -preset slow -crf 17 -maxrate 24M -bufsize 48M -pix_fmt yuv420p -r 60 -g 120 \
             "stueck/$(printf %03d ${{ matrix.i }}).mp4"
           ffprobe -v error -show_entries stream=width,height,nb_frames -of compact "stueck/$(printf %03d ${{ matrix.i }}).mp4"
