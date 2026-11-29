@@ -55,6 +55,26 @@ def _ruhe_kuerzen(y, sr, max_s=0.1):
     return y[a:b], a / sr
 
 
+# Figurenstimmen (Jonathan 29.11.): „verschiedene Stimmen für Opa, Mama und einem selber“. Du selbst = Erzähler Puck.
+# Im Text eine Zeile mit „opa: …“, „mama: …“ oder „papa: …“ beginnen (nur die wörtliche Rede, ohne „sagt Opa“) –
+# diese Zeile spricht dann die Figurenstimme, ebenfalls unbearbeitet (Issue #41). Stimmen nach den Hörproben vom 7.11.
+FIGUREN = {
+    "opa": ("Gacrux", "ein Opa um die 70: tiefe, warme, etwas raue Stimme, gemütlich und natürlich, wie ein echter Opa im Alltag, nicht vorgelesen",
+            "a grandpa around seventy: deep, warm, slightly rough voice, cozy and natural, like a real grandpa in everyday life, not reading aloud"),
+    "mama": ("Kore", "eine Mutter um die 40: warme, natürliche Frauenstimme, lebendig, wie eine echte Mama im Alltag, nicht vorgelesen",
+             "a mother around forty: warm, natural female voice, lively, like a real mom in everyday life, not reading aloud"),
+    "papa": ("Orus", "ein Vater um die 40: tiefe, warme, volle Männerstimme, natürlich wie ein echter Papa im Alltag, nicht vorgelesen",
+             "a father around forty: deep, warm, full male voice, natural like a real dad in everyday life, not reading aloud"),
+}
+
+
+def sprecher(zeile):
+    """'opa: Hallo' → ('opa', 'Hallo'); sonst (None, zeile)."""
+    import re
+    m = re.match(r"^\s*(%s)\s*:\s*(.*)$" % "|".join(FIGUREN), zeile, re.S | re.I)
+    return (m.group(1).lower(), m.group(2)) if m else (None, zeile)
+
+
 def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
     from ton import gemini as G, audio as A
     G.stimm_kette = lambda y: y
@@ -65,10 +85,20 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
     if EN: G.figur_setzen(ANWEISUNG, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
     else: G.figur_setzen(ANWEISUNG); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
     basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "3"))
-    ordner = Path(ordner); GR = list(range(0, len(zeilen), gruppe)) + [len(zeilen)]
+    ordner = Path(ordner); roh = zeilen; sp = [sprecher(z) for z in roh]; zeilen = [t for _, t in sp]
+    # Abschnitte: höchstens `gruppe` Zeilen, ein neuer Abschnitt bei jedem Sprecherwechsel
+    GR = [0]
+    for i in range(1, len(zeilen)):
+        if sp[i][0] != sp[i - 1][0] or i - GR[-1] >= gruppe: GR.append(i)
+    GR.append(len(zeilen))
     out, anp, info = [], [], []
     for gi in range(len(GR) - 1):
-        teil = zeilen[GR[gi]:GR[gi + 1]]; kand = []
+        teil = zeilen[GR[gi]:GR[gi + 1]]; kand = []; wer = sp[GR[gi]][0]
+        if wer:   # Figurenstimme: eigene Anweisung, keine Auswahl nach Tonhöhe
+            name, de, en = FIGUREN[wer]; G.figur_setzen(en if EN else de, "en" if EN else "de")
+            o = G.sprechen(teil, [0] * len(teil), stimme=name, anfragen=1)
+            print(f"  Abschnitt {gi + 1}: {wer} ({name})", flush=True)
+            info.append((wer, name)); out += o; anp += [1.0] * len(teil); G.STIL = basis; continue
         for v in range(versuche):
             G.STIL = basis.replace(MARKE, " " * (v + 11) + MARKE)
             try: o = G.sprechen(teil, [0] * len(teil), stimme="Puck", anfragen=1)
@@ -96,7 +126,7 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
     t = 0.0; teile = []; plan = []
     for z, g, r in zip(zeilen, out, anp):
         y, ab = _ruhe_kuerzen(angleich(g.audio, r), A.SR)
-        plan.append({"text": z, "start": t, "dauer": len(y) / A.SR, "woerter": [[t + a - ab, t + b - ab, w] for a, b, w, *_ in g.woerter]})
+        plan.append({"text": z, **({"sprecher": sp[len(plan)][0]} if sp[len(plan)][0] else {}), "start": t, "dauer": len(y) / A.SR, "woerter": [[t + a - ab, t + b - ab, w] for a, b, w, *_ in g.woerter]})
         teile += [y, np.zeros(int(PAUSE * A.SR), dtype=np.float32)]; t += len(y) / A.SR + PAUSE
     x = np.concatenate(teile).astype(np.float32)
     # Jonathan 24.11. abends: Stimme NICHT verändern – kein Kompressor, kein EQ, kein Hochpass, keine Tonhöhe.

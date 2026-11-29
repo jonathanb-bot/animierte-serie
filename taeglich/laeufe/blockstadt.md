@@ -1,5 +1,23 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge „In meiner Stadt …“ (07:07, neuer Chat)
 
+> **NEU (Jonathan 29.11., Issue #47) – gilt für jede künftige Folge (DE + EN):**
+> - **SPANNENDER, FESSELND:** Die Geschichte muss einen packen und bis zum Ende festhalten. Pflicht in jeder Folge:
+>   (1) Hook mit Regel + persönlichem Problem in den ersten 3 s („… und ich bin der Einzige, der …“), (2) etwas steht auf dem
+>   Spiel (Geld, Familie, Zuhause, Freund, die ganze Stadt), (3) alle 8–12 s eine Steigerung oder kleine Wendung, nie zwei
+>   ruhige Zeilen hintereinander, (4) offene Frage im Kopf des Zuschauers („Was ist in der Kiste?“), die erst am Ende aufgelöst
+>   wird, (5) Wendung, die keiner kommen sieht, und ein starkes letztes Bild/letzter Satz. Vor dem Sprechen jede Zeile fragen:
+>   „Würde ich hier weiterschauen?“ – wenn nicht, streichen oder schärfer machen.
+> - **NACH DEM FERTIGSTELLEN ALLES ÜBERPRÜFEN (Endkontrolle, vor dem Veröffentlichen):** das fertige MP4 (nicht nur Standbilder)
+>   prüfen: Kontaktbogen im 0,5-s-Abstand über die ganze Länge (Realismus #46: nichts steckt ineinander/ragt durch, Figuren stehen
+>   auf dem Boden, Kamera nicht in Objekten, Gesichter frei, Text im Bild richtig und in der richtigen Sprache), erstes Bild
+>   nicht schwarz, Spracherkennung über die Mischung gegen den Text (jede Zeile, richtige Sprecherstimme), Länge/Bild/Ton synchron,
+>   Untertitel passend zum gesprochenen Wort, Hintergrundsound da, keine Lücke/kein Knacken. Erst wenn alles passt, veröffentlichen;
+>   sonst korrigieren und neu rendern. Ergebnis kurz in `verlauf.json` → `endkontrolle` notieren.
+> - **VERSCHIEDENE STIMMEN:** Du selbst (Erzähler) = Puck, **Opa = Gacrux, Mama = Kore**, Papa = Orus. Jede Folge hat
+>   möglichst 1–3 Zeilen wörtliche Rede von Opa/Mama/Papa. In `zeilen.py` einfach `"opa: Ich habe den ganzen Winter verschlafen!"`
+>   (nur die wörtliche Rede, ohne „sagt Opa“); `block/stimme.py` spricht die Zeile dann mit der Figurenstimme (unbearbeitet,
+>   Issue #41). Englisch genauso (`"mama: …"`). Im Bild sieht man dabei die sprechende Figur.
+>
 > **NEU (Jonathan 26.11., Issue #45) – gilt vor allem, was weiter unten steht:**
 > - **Keine fortlaufende Serie mehr** („keine Folge 4“). Jede Folge ist **eigenständig** und hat eine **neue verrückte Regel der Stadt**,
 >   z. B. „In meiner Stadt bekommst du Geld fürs Schlafen“, „… Geld, wenn dich jemand anlügt“, „… kein Geld fürs Arbeiten“.
