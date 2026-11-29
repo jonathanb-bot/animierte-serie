@@ -1,6 +1,6 @@
 name: Querformat 3D rendern (lange Videos, Blockstadt-Stil)
 
-# Lange Querformat-Videos im 3D-Stil der Blockstadt (Jonathan 24.11., quer/FORMAT-3D.md): 2560×1440, 60 fps.
+# Lange Querformat-Videos im 3D-Stil der Blockstadt (Jonathan 24.11., quer/FORMAT-3D.md): 1920×1080, 30 fps (Jonathan 29.11.: HD und 30 fps reichen; vorher 2560×1440, 60 fps).
 # Ein Bild braucht im Software-Renderer ca. 6 s, darum wird in Stücken (Standard 30 s = 1800 Bilder ≈ 3 h) auf bis zu
 # 20 Rechnern parallel gerendert. Jedes Stück wird entflackert (block/entflackern.py) und gleich kodiert, danach werden die
 # Stücke ohne Neukodierung zusammengesetzt und die fertige Tonspur (block/<folge>/ton.m4a bzw. en/ton.m4a, schon auf −14 LUFS,
@@ -48,12 +48,12 @@ jobs:
           test -f "block/$F/${EN}plan_final.json" || { echo "block/$F/${EN}plan_final.json fehlt"; exit 1; }
           test -f "block/$F/${EN}ton.m4a" || { echo "block/$F/${EN}ton.m4a fehlt (python3 block/lang.py block/$F --ton)"; exit 1; }
           test -f "block/$F/szene.js" || { echo "block/$F/szene.js fehlt"; exit 1; }
-          # Länge wie folge.js: Ende der letzten Zeile + 1,6 s, 60 fps
-          n=$(python3 -c "import json, math; z=json.load(open('block/$F/${EN}plan_final.json'))['zeilen'][-1]; print(math.floor((z['start']+z['dauer']+1.6)*60+0.5))")   # wie Math.round in render.cjs
-          k=$(python3 -c "import math; print(math.ceil($n / (${{ github.event.inputs.stueck }} * 60)))")
+          # Länge wie folge.js: Ende der letzten Zeile + 1,6 s, 30 fps
+          n=$(python3 -c "import json, math; z=json.load(open('block/$F/${EN}plan_final.json'))['zeilen'][-1]; print(math.floor((z['start']+z['dauer']+1.6)*30+0.5))")   # wie Math.round in render.cjs
+          k=$(python3 -c "import math; print(math.ceil($n / (${{ github.event.inputs.stueck }} * 30)))")
           echo "bilder=$n" >> "$GITHUB_OUTPUT"
           echo "liste=$(python3 -c "import json; print(json.dumps(list(range($k))))")" >> "$GITHUB_OUTPUT"
-          echo "$NAME: $n Bilder ($(python3 -c "print(round($n/60/60, 2))") min), $k Stücke"
+          echo "$NAME: $n Bilder ($(python3 -c "print(round($n/30/60, 2))") min), $k Stücke"
 
   rendern:
     needs: plan
@@ -84,19 +84,19 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           (cd block && npm ci --ignore-scripts --no-audit --no-fund)
           npx playwright install --with-deps chromium
-      - name: Stück rendern (2560×1440, 60 fps)
+      - name: Stück rendern (1920×1080, 30 fps)
         run: |
           set -eo pipefail
-          S=$(( ${{ github.event.inputs.stueck }} * 60 )); VON=$(( ${{ matrix.i }} * S )); BIS=$(( VON + S )); N=${{ needs.plan.outputs.bilder }}
+          S=$(( ${{ github.event.inputs.stueck }} * 30 )); VON=$(( ${{ matrix.i }} * S )); BIS=$(( VON + S )); N=${{ needs.plan.outputs.bilder }}
           [ $BIS -gt $N ] && BIS=$N
           echo "Bilder $VON bis $BIS"
-          FOLGE=$F FORMAT=quer SKALA=2 VON=$VON BIS=$BIS ORDNER=frames PLAN=${EN}plan_final.json SPRACHE=${{ github.event.inputs.sprache }} \
+          FOLGE=$F FORMAT=quer SKALA=1.5 FPS=30 VON=$VON BIS=$BIS ORDNER=frames PLAN=${EN}plan_final.json SPRACHE=${{ github.event.inputs.sprache }} \
             node block/render.cjs 2>&1 | sed "/^\[seite\]/d"
           test "$(ls block/$F/frames | wc -l)" -eq $(( BIS - VON )) || { echo "Bilder fehlen"; exit 1; }
           python3 block/entflackern.py "block/$F/frames"
           mkdir -p stueck
-          ffmpeg -y -v error -framerate 60 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tmedian=radius=1 \
-            -c:v libx264 -preset slow -crf 17 -maxrate 24M -bufsize 48M -pix_fmt yuv420p -r 60 -g 120 \
+          ffmpeg -y -v error -framerate 30 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tmedian=radius=1 \
+            -c:v libx264 -preset slow -crf 17 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -r 30 -g 60 \
             "stueck/$(printf %03d ${{ matrix.i }}).mp4"
           ffprobe -v error -show_entries stream=width,height,nb_frames -of compact "stueck/$(printf %03d ${{ matrix.i }}).mp4"
       - uses: actions/upload-artifact@v4
