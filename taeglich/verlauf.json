@@ -1128,7 +1128,8 @@
      "money",
      "storytime"
     ],
-    "kommentar_frage": "What rule should my town have next?"
+    "kommentar_frage": "What rule should my town have next?",
+    "status": "offen 29.11.: englischer 1440p-Render bei 3736/4564 Bildern gestoppt (Zeitgrenze der Hintergrundaufgabe). Fortsetzen: cd block && WEITER=1 SPRACHE=en SKALA=2 ./rendern.sh vorrat-02 en/plan_final.json frames_en, dann lautheit.py mit en/mix.wav, kodieren nach ausgabe/taeglich-block-v02-en.mp4, Endkontrolle (#47), veroeffentlichen.py block-v02 --englisch (IG 19:00, YT 20:30, TikTok 03:30)."
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02.mp4",
