@@ -24,7 +24,7 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
 GRUPPE = 9      # Zeilen pro Gemini-Anfrage
-VERSUCHE = 1
+VERSUCHE = int(os.environ.get("VERSUCHE", "3"))   # 29.11.: bis die Akku-Tonlage (206 Hz, stimme.py) getroffen ist; bricht früh ab
 
 
 def zeilen_laden(ordner: Path, en: bool):

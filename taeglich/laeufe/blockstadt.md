@@ -1,5 +1,13 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge „In meiner Stadt …“ (07:07, neuer Chat)
 
+> **PERFEKTE STIMME = AKKU-FOLGE (Jonathan 29.11. abends):** Die Stimme aus „In meiner Stadt hat jeder einen Akku über dem Kopf“
+> (`block/folge-05`) ist die perfekte Stimme, genau diese Tonlage überall (DE + EN, Blockstadt und Querformat 3D): Puck,
+> **Median 206 Hz, jeder Abschnitt 197–215 Hz** (±0,75 Halbtöne). `block/stimme.py` fragt jeden Abschnitt so lange neu an, bis er
+> im Fenster liegt (`VERSUCHE`, Standard 5), und meldet „ACHTUNG …“, wenn nicht – dann den Abschnitt mit kleineren Stücken neu
+> erzeugen (`neu_en_abschnitt.py <A> <B>` mit `GRUPPE=2`, Beispiel `block/vorrat-02`). Nie pitchen (Issue #41), nur auswählen.
+> Englisch liegt Puck von selbst tiefer (140–180 Hz): `GRUPPE=2`–`3` nehmen, das trifft deutlich öfter. Beim Prüfen die
+> Abschnitts-Tonhöhen in `plan.json` → `abschnitte` ansehen.
+>
 > **NEU (Jonathan 29.11., Issue #47) – gilt für jede künftige Folge (DE + EN):**
 > - **SPANNENDER, FESSELND:** Die Geschichte muss einen packen und bis zum Ende festhalten. Pflicht in jeder Folge:
 >   (1) Hook mit Regel + persönlichem Problem in den ersten 3 s („… und ich bin der Einzige, der …“), (2) etwas steht auf dem

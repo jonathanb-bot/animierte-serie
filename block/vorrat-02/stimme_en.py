@@ -1,4 +1,4 @@
-# Englische Fassung (SPRACHE=en VERSUCHE=2 python3 stimme_en.py): Puck, unbearbeitet (Issue #41) → en/
+# Englische Fassung (SPRACHE=en python3 stimme_en.py): Puck in der Akku-Tonlage 206 Hz (stimme.py), unbearbeitet (Issue #41) → en/
 # Ohne A/B/C-Frage (Issue #45): endet mit Zeile 20, eine Fassung für alle Plattformen (≤ 89 s).
 import sys, json, os; sys.path.insert(0, ".."); os.makedirs("en", exist_ok=True)
 from stimme import erzeugen, zusammen

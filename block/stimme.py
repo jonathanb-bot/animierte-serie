@@ -26,13 +26,20 @@ ANWEISUNG = ("ein fröhliches Kind, das ein Storytime-Video für TikTok erzählt
              "hörbar lächelnd, zügig und ohne lange Pausen, stark betonte Schlüsselwörter, Spannung mit hoher Stimme "
              "aufbauen und bei Pointen kurz innehalten")
 if os.environ.get("SPRACHE") == "en":   # englische Fassung (Jonathan 24.11.: zweiter englischer Post, sobald es mehr Gemini-Schlüssel gibt)
-    ANWEISUNG = ("a cheerful kid telling a TikTok storytime video: bright, energetic and playful, audibly smiling, brisk with no long pauses, "
+    # 29.11.: englisch lag Puck meist bei 140–180 Hz statt der Akku-Tonlage 206 Hz → ausdrücklich hohe, helle Kinderstimme verlangen
+    ANWEISUNG = ("a cheerful ten-year-old kid telling a TikTok storytime video: high, bright childlike voice, energetic and playful, audibly smiling, brisk with no long pauses, "
                  "strongly stressed key words, build suspense with a higher voice and pause briefly before punchlines")
 # Jonathans Regel bleibt: nie flüstern oder hauchen. „Gleichbleibende Lautstärke“ fällt hier weg, weil sie den Vortrag
 # flach machte; die Lautstärke gleicht danach der Kompressor an.
 VOLL = ", immer mit voller, klarer Sprechstimme, niemals flüstern oder hauchen"
 VOLL_EN = ", always in a full, clear speaking voice, never whisper or breathe the words, in natural American English"
-ZIEL_HZ = 200.0
+# PERFEKTE TONLAGE (Jonathan 29.11.): „In meiner Stadt hat jeder einen Akku über dem Kopf“ (folge-05) ist die perfekte Stimme,
+# genau diese Tonlage überall (DE + EN, Blockstadt und Querformat). Gemessen: Median 206 Hz, alle Abschnitte 198–213 Hz,
+# Melodie-Spanne 18–22 HT. Weil die Stimme nie bearbeitet wird (Issue #41), wird nur AUSGEWÄHLT: jeder Abschnitt wird so oft
+# neu angefragt, bis er im Fenster ZIEL_HZ ± FENSTER_HT liegt (höchstens VERSUCHE Mal, sonst der nächstliegende Versuch).
+ZIEL_HZ = 206.0
+FENSTER_HT = 0.75   # ±0,75 Halbtöne ≈ 197–215 Hz
+MIN_SPANNE = 17.0
 PAUSE = 0.12        # zwischen zwei Zeilen (vorher 0,2 + 0,2)
 EXTRA_MAX = 0.45    # längste Spannungspause zusätzlich (Vorbild: Ø 0,47 s)
 
@@ -84,7 +91,7 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
     EN = os.environ.get("SPRACHE") == "en"
     if EN: G.figur_setzen(ANWEISUNG, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
     else: G.figur_setzen(ANWEISUNG); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
-    basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "3"))
+    basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "5"))
     ordner = Path(ordner); roh = zeilen; sp = [sprecher(z) for z in roh]; zeilen = [t for _, t in sp]
     # Abschnitte: höchstens `gruppe` Zeilen, ein neuer Abschnitt bei jedem Sprecherwechsel
     GR = [0]
@@ -107,11 +114,13 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
                 raise
             y = np.concatenate([g.audio for g in o]); fs = _f0s(y, A.SR); f0 = float(np.median(fs))
             st = 12 * np.log2(fs / f0); spanne = float(np.percentile(st, 95) - np.percentile(st, 5))
-            wert = abs(12 * np.log2(f0 / ZIEL_HZ)) - 0.35 * (spanne - 16)
+            ab = abs(12 * np.log2(f0 / ZIEL_HZ)); wert = ab + (0 if ab <= FENSTER_HT else 3) - 0.1 * min(spanne - MIN_SPANNE, 4)
             print(f"  Abschnitt {gi + 1} Versuch {v + 1}: F0 {f0:.0f} Hz, Spanne {spanne:.1f} HT, Wert {wert:.2f}", flush=True)
             kand.append((wert, f0, spanne, o))
-            if abs(12 * np.log2(f0 / ZIEL_HZ)) < 1.5 and spanne > 17: break
+            if ab <= FENSTER_HT and spanne >= MIN_SPANNE: break
         wert, f0, spanne, o = min(kand, key=lambda k: k[0]); info.append((round(f0), round(spanne, 1)))
+        if abs(12 * np.log2(f0 / ZIEL_HZ)) > FENSTER_HT:
+            print(f"  ACHTUNG Abschnitt {gi + 1}: {f0:.0f} Hz liegt außerhalb der Akku-Tonlage {ZIEL_HZ:.0f} Hz ± {FENSTER_HT} HT – neu erzeugen (VERSUCHE erhöhen)", flush=True)
         out += o; anp += [ZIEL_HZ / f0] * len(teil)
 
     def angleich(y, r):

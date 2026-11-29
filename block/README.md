@@ -35,6 +35,8 @@ Ausgewertet wird in der nächsten großen Analyse.
 1. `npm ci --ignore-scripts`, dann den Server starten: `python3 -m http.server 8767 --directory block`.
 2. Stimme erzeugen mit `stimme.py` (gemeinsam für alle Folgen, seit 23.11. abends):
    - `erzeugen(zeilen, ordner)`: Gemini „Puck“, fröhliche Storytime-Anweisung, kurze Abschnitte, Auswahl nach Sprachmelodie, keine Rundfunk-Kette, keine Tonhöhen-Angleichung (Issue #41).
+   - **Tonlage fest (29.11., Jonathan):** genau wie die Akku-Folge `folge-05` – 206 Hz, jeder Abschnitt 197–215 Hz. `erzeugen` fragt neu an, bis ein Abschnitt im Fenster liegt, und meldet sonst „ACHTUNG“. Figurenstimmen: `"opa: …"` (Gacrux), `"mama: …"` (Kore), `"papa: …"` (Orus).
+   - Lange Fassungen über 2 h Renderzeit: `teil_rendern.sh <folge> <plan> <ordner> <von> <bis>` in zwei Hintergrundaufgaben.
    - `zusammen(ordner, extra)` (volle Fassung) und `zusammen(ordner, extra, yt=True, ohne=[…])` (YouTube, höchstens 89 s).
    - Folge 1 nutzt noch ihre eigenen Skripte (`folge-01/stimme4.py`, `zusammen*.py`).
 3. Standbilder prüfen: `node mitten.cjs alle`.
