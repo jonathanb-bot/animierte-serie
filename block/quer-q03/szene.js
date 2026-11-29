@@ -285,7 +285,7 @@ sh(E[18] + 0.1, (t, q) => { morgen(); const w = Math.min(1, (t - Z[18]) / 3.2); 
   stell(ben, BH(-7.6, 0.3, 39.8), Math.PI - 0.15, { ges: "froh" }); zahl(ben, 100); uhrzeit("7:30", "7:30 AM");
   kamera.fahrt(q, BH(5, 6.5, 22), BH(4, 6, 25), BH(-7.6, 3, 32), BH(-7.6, 3, 36), 52); TAG_L(); wisch(t, 18); });
 // 19 Ben: vor der Schule kein Wort (Finger auf den Lippen)
-sh(E[19] + 0.1, (t, q) => { morgen(); anHaltestelle(t, "froh", "ernst", { poseB: { armR: 2.5, armRz: 0.5, kopfNeig: 0.05 } }); nah(q, ben, 5.8, -0.8); TAG_L(); wisch(t, 19); });
+sh(E[19] + 0.1, (t, q) => { morgen(); anHaltestelle(t, "froh", "ernst", { poseB: { armR: 2.5, armRz: 0.5, kopfNeig: 0.05 } }); nah(q, ben, 4.2, -1.1, 0.4, 54); TAG_L(); wisch(t, 19); });
 // 20 Er hält mir sein Handy hin
 sh(E[20] + 0.1, (t, q) => { morgen(); anHaltestelle(t, "staunen", "lachen", { poseB: { armR: 1.45 } }); const zu = BH(-7.6, 3.5, 36.2); handyBen(zu);
   kamera.fahrt(q, BH(-3.2, 4.2, 35.2), BH(-3.6, 4.1, 35.8), BH(-7.6, 3.2, 38.4), BH(-7.6, 3.2, 38.6), 48); TAG_L(); wisch(t, 20); });
@@ -447,7 +447,7 @@ sh(E[66] + 0.1, (t, q) => { nachtRueck(); tuer.oeffne(1); imBett(ichPyj, "schlaf
   tuer.licht.intensity = 6; kamera.fahrt(q, ZI(-4.6, 4.8, -4.2), ZI(-4.2, 4.6, -3.6), ZI(-0.6, 2.6, 2.6), ZI(-0.6, 2.6, 2.8), 56); licht(0.35, "#ffd8a0", 0.5, "#8aa0ff"); wisch(t, 66); });
 // 67 Seit du auf der Welt bist (Papa am Babybett)
 sh(E[67] + 0.1, (t, q) => { nachtRueck(); Rq.ZIMMER.lichterkette.visible = false; babybett.visible = true; babybett.position.copy(ZI(1.6, 0, -2.6)); babybett.rotation.y = RZ;
-  stell(baby, ZI(1.6, 1.95, -2.4), RZ + Math.PI, { liegen: 1, ges: "schlaf" }); stell(papa, ZI(1.6, 0, -0.6), RZ + Math.PI, { ges: "froh", kopfNeig: 0.45, armR: 0.9 }); zahl(papa, 3);
+  stell(baby, ZI(1.6, 1.95, -2.4), RZ + Math.PI, { liegen: 1, ges: "schlaf" }); stell(papa, ZI(1.6, 0, -0.6), RZ + Math.PI, { ges: "froh", kopfNeig: 0.45, armR: 0.2 }); zahl(papa, 3);
   kamera.fahrt(q, ZI(4.6, 4.4, -4.6), ZI(4.2, 4.2, -4.2), ZI(1.5, 2.6, -1.8), ZI(1.5, 2.7, -1.8), 50); licht(0.35, "#ffd8a0", 0.5, "#8aa0ff"); wisch(t, 67); });
 // 68 Ich wollte fragen – gerade noch verkniffen (Hand vor dem Mund)
 sh(E[68] + 0.1, (t, q) => { const zu = t > wz("aber", 68) - 0.2; beiOma(t, zu ? "kneifen" : "reden", "froh", { ich: zu ? { armR: 2.0, armRz: 0.55 } : { armR: 1.0 } }); nah(q, ich, 5.0, 0.8, 0.0); RAUM_L(); wisch(t, 68); });
@@ -465,7 +465,7 @@ const KI = (x, y, z) => DP(-40 + x, y, -14 + z);                       // Kiosk 
 const schein = Al.leinwand(1.0, 0.5, { px: 256 }); Wt.scene.add(schein);
 schein.userData.zeichne((x, w, h) => { x.fillStyle = "#4a8ad8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#1a4a8a"; x.lineWidth = 8; x.strokeRect(6, 6, w - 12, h - 12); x.fillStyle = "#ffffff"; x.font = "900 70px 'Inter Display', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("20 €", w / 2, h / 2 + 4); }, "schein");
 const nachmittag = () => { tag(); Wt.U.uAbend.value = 0.35; Wt.hemi.color.set("#ffe4c8"); };
-const amKiosk = (t, gesI, gesK, o = {}) => { nachmittag(); stell(kevin, KI(1.0, 0.06, 8.2), o.ryK ?? 1.45, { ges: gesK, ...(o.poseK ?? {}) }); zahl(kevin, 0); stell(ich, KI(4.6, 0.06, 8.6), o.ryI ?? -1.6, { ges: gesI, ...(o.poseI ?? {}) }); zahl(ich, 3);
+const amKiosk = (t, gesI, gesK, o = {}) => { nachmittag(); stell(kevin, KI(1.0, 0.06, 9.6), o.ryK ?? 1.45, { ges: gesK, ...(o.poseK ?? {}) }); zahl(kevin, 0); stell(ich, KI(4.6, 0.06, 10.0), o.ryI ?? -1.6, { ges: gesI, ...(o.poseI ?? {}) }); zahl(ich, 3);
   if (o.schein) { schein.visible = true; const h = Fg.handPos(kevin, true); schein.position.copy(h).add(V(0, 0.35, 0)); schein.rotation.set(0, kevin.rotation.y - Math.PI / 2, 0); } };
 // 72 Auf dem Heimweg fast alles schiefgegangen (ich gehe die Hauptstraße entlang)
 sh(E[72] + 0.1, (t, q) => { nachmittag(); const w = Math.min(1, (t - Z[72]) / (E[72] - Z[72])); stell(ich, DP(-8, 0.3, 60 - w * 9), Math.PI, { lauf: 0.65, phase: t * 5.5, ges: "froh" }); zahl(ich, 3); uhrzeit("16:30", "4:30 PM");
@@ -486,12 +486,12 @@ sh(E[77] + 0.1, (t, q) => { amKiosk(t, "ernst", "lachen", { poseK: { armR: 1.35,
 sh(E[78] + 0.3, (t, q) => { amKiosk(t, "ernst", "lachen", { poseK: { armR: 1.35, armRz: -0.25 }, poseI: { kopfNeig: 0.3 } }); const h = Fg.handPos(kevin, true);
   kamera.fahrt(q, h.clone().add(V(-0.4, 1.2, 4.2)), h.clone().add(V(-0.3, 1.0, 3.0)), h.clone().add(V(0.8, 0.3, 0)), h.clone().add(V(0.6, 0.2, 0)), 44); TAG_L(); wisch(t, 78); });
 // 79 Hände in die Hosentaschen und einfach weitergehen
-sh(E[79] + 0.1, (t, q) => { nachmittag(); const w = Math.max(0, Math.min(1, (t - Z[79] - 1.0) / 3.0)); stell(kevin, KI(1.0, 0.06, 8.2), 1.45 + w * 0.6, { ges: w > 0 ? "staunen" : "lachen", armR: w > 0 ? 0.6 : 1.35, armRz: -0.25 }); zahl(kevin, 0);
+sh(E[79] + 0.1, (t, q) => { nachmittag(); const w = Math.max(0, Math.min(1, (t - Z[79] - 1.0) / 3.0)); stell(kevin, KI(1.0, 0.06, 9.6), 1.45 + w * 0.6, { ges: w > 0 ? "staunen" : "lachen", armR: w > 0 ? 0.6 : 1.35, armRz: -0.25 }); zahl(kevin, 0);
   stell(ich, KI(4.6 + w * 7, 0.06, 8.6 + w * 1.5), w > 0 ? 1.4 : -1.6, w > 0 ? { lauf: 0.55, phase: t * 5, ges: "ernst", armL: -0.25, armR: -0.25, armLz: 0.12, armRz: 0.12 } : { ges: "ernst", armL: -0.25, armR: -0.25, armLz: 0.12, armRz: 0.12 }); zahl(ich, 3);
   kamera.fahrt(q, KI(6, 4.2, 20), KI(7, 4.0, 19), KI(4, 3, 8.6), KI(8, 3, 9.4), 50); TAG_L(); wisch(t, 79); });
 // 80 Wörter verkauft man nicht – und diese drei schon gar nicht (ich komme stolz auf die Kamera zu)
 sh(E[80] + 0.3, (t, q) => { nachmittag(); const w = Math.min(1, (t - Z[80]) / (E[80] - Z[80])); stell(ich, KI(11.6 + w * 4, 0.06, 10.1 + w * 1.0), 1.3, { lauf: 0.55, phase: t * 5, ges: "lachen", armL: -0.25, armR: -0.25, armLz: 0.12, armRz: 0.12 }); zahl(ich, 3);
-  stell(kevin, KI(1.0, 0.06, 8.2), 2.0, { ges: "staunen" }); zahl(kevin, 0); ich.updateMatrixWorld(true); const k = Fg.kopfPos(ich);
+  stell(kevin, KI(1.0, 0.06, 9.6), 2.0, { ges: "staunen" }); zahl(kevin, 0); ich.updateMatrixWorld(true); const k = Fg.kopfPos(ich);
   kamera.fahrt(q, ich.localToWorld(V(-0.6, 3.6, 6.4)), ich.localToWorld(V(-0.6, 3.6, 6.0)), k.clone().add(V(0, -0.3, 0)), k.clone().add(V(0, -0.3, 0)), 50); TAG_L(); wisch(t, 80); });
 
 // ===================== 18:00 UHR =====================
@@ -542,7 +542,7 @@ sh(E[88] + 0.1, (t, q) => { abend(); const w = Math.min(1, (t - Z[88]) / (E[88] 
   belloSetzen(g(31, -17, 21, 5), -2.4, t, false); uhrzeit("18:30", "6:30 PM");
   kamera.fahrt(q, DP(2, 14, -24), DP(4, 12, -18), DP(30, 2, -8), DP(22, 2, 2), 54); ABEND_L(); wisch(t, 88); });
 // 89 Mia wirft den Ball, viel zu weit
-sh(E[89] + 0.1, (t, q) => { abend(); miaSetzen(t); ballSetzen(t); mamaPlatz(t, "froh"); ichPlatz(t, "froh"); belloSetzen(DP(21, 0.28, 5), -2.4, t, false);
+sh(E[89] + 0.1, (t, q) => { abend(); miaSetzen(t); ballSetzen(t); mamaPlatz(t, "froh"); ichPlatz(t, "froh"); belloSetzen(DP(22.6, 0.28, 6.8), -2.4, t, false);   // Abstand zu mir (Issue #49)
   kamera.fahrt(q, DP(25, 4.6, 13), DP(24, 4.4, 12.4), DP(13, 3, 7), DP(11, 3, 7), 52); ABEND_L(); wisch(t, 89); });
 // 90 Er rollt über den Gehweg direkt auf die Straße (tief am Boden)
 sh(E[90] + 0.1, (t, q) => { abend(); ballSetzen(t); miaSetzen(t); kamera.fahrt(q, DP(4.0, 1.2, -6), DP(3.6, 1.1, -4.5), DP(6, 0.8, 6.6), DP(-2, 0.6, 5.6), 50); ABEND_L(); wisch(t, 90); });
