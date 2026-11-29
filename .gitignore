@@ -6,3 +6,4 @@ __pycache__/
 block/*/mix14.wav
 block/*/en/stimme.wav
 block/*/en/mix*.wav
+block/*/mix_kurz.wav
