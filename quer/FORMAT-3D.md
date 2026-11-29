@@ -49,7 +49,8 @@ hoch, wie die Spitzen es erlauben (Testfolge −19 LUFS statt −14), die Stimme
   Wird das knapp, kommt die englische Fassung einen Tag später.
 
 ## Festgelegt (Jonathan 24.11.)
-- **60 fps** (entschieden 24.11.): Kamerafahrten und Bewegungen laufen sichtbar flüssiger, YouTube gibt 1440p60 eine höhere Bitrate als 30 fps, und die Renderzeit läuft auf GitHub ohne Arbeit für uns. Passt zu „Qualität vor Quantität“ (Issue #30).
+- **1920×1080 mit 30 fps** (Jonathan 29.11., Issue #49: „HD reicht, 30 fps reichen“; ersetzt 2560×1440/60 fps vom 24.11.). Workflow rendert mit `SKALA=1.5 FPS=30`.
+- **Abnahme (Issue #49):** Standbilder etwa alle 1,5 s (`node block/mitten.cjs <zeiten>`), nicht nur die Mitte jeder Einstellung. Nichts steckt ineinander (Baum im Haus, Mensch in Laterne, Figur in Wand/Möbel), auch nicht während Kamerafahrten. Menschenmengen müssen sichtbar sein, nicht nur ihre Zahlen oder Rufe.
 - **1 langes Video pro Woche, immer samstags** (Deutsch 17:00, Englisch 23:30, ±30 min). Der Lauf startet donnerstags 21:23 (Geschichte, Szenen, Deutsch) und freitags 21:23 (Englisch).
 
 ## Gemini-Verbrauch (Rechnung 24.11.)

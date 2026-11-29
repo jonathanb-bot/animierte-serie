@@ -150,9 +150,11 @@ MENGE.forEach((p, i) => { const c = new THREE.Color(hemdT[i % hemdT.length]); me
   mengeW.b.setColorAt(i, new THREE.Color(["#2a3a5a", "#3a3a3a", "#5a4a3a", "#1a1a22"][i % 4])); mengeW.haar.setColorAt(i, new THREE.Color(["#2a1a10", "#5a3a1a", "#1a1a1a", "#c8a050", "#8a8a8a"][Math.floor(rnd() * 5)])); });
 export const mengeImWeg = (p, kam, ziel, frei = [], dx = 0, dz = 0) => { if (!kam) return false; const c = new THREE.Vector3(p.x + dx, 2.3, p.z + dz); for (const f of frei) if (Math.hypot(f.x - c.x, f.z - c.z) < 2.6) return true; if (Math.hypot(ziel.x - c.x, ziel.z - c.z) < 2.6) return true; if (c.distanceTo(kam) < 3.6) return true; const d = ziel.clone().sub(kam); const L = d.length(); d.normalize(); const v = c.clone().sub(kam); const s = v.dot(d); return s > 0 && s < L - 1.5 && v.sub(d.multiplyScalar(s)).length() < 1.9; };
 export const mengeSetzen = (t, o = {}) => { const { sichtbar = true, armeHoch = () => 0, huepf = () => 0, licht = 0.5, nurBis = MENGE.length, dx = 0, dz = 0, kam = null, ziel = null, frei = [], versteckt = null } = o;
+  // Rückrufe mit nur einem Parameter bekommen den Index (sonst wäre die Position NaN und die Menge unsichtbar, q03 29.11.)
+  const ah = armeHoch.length === 1 ? (p, i) => armeHoch(i) : armeHoch, hf = huepf.length === 1 ? (p, i) => huepf(i) : huepf;
   const imWeg = (p) => versteckt ? versteckt.has(MENGE.indexOf(p)) : mengeImWeg(p, kam, ziel, frei, dx, dz); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), nul = new THREE.Matrix4().makeScale(0, 0, 0);
   MENGE.forEach((p, i) => { p.weg = imWeg(p); if (!sichtbar || i >= nurBis || p.weg) { for (const k in mengeW) mengeW[k].setMatrixAt(i, nul); return; }
-    const hoch = armeHoch(p, i) > 0.5, y = huepf(p, i); q.setFromEuler(new THREE.Euler(0, p.ry + Math.sin(t * 0.7 + p.ph) * 0.15, 0)); v.set(p.x + dx, y, p.z + dz); s.setScalar(0.9 * p.s); m.compose(v, q, s);
+    const hoch = ah(p, i) > 0.5, y = hf(p, i) || 0; q.setFromEuler(new THREE.Euler(0, p.ry + Math.sin(t * 0.7 + p.ph) * 0.15, 0)); v.set(p.x + dx, y, p.z + dz); s.setScalar(0.9 * p.s); m.compose(v, q, s);
     mengeW.b.setMatrixAt(i, m); mengeW.haar.setMatrixAt(i, m); mengeW.g.setMatrixAt(i, m);
     mengeW.k.setMatrixAt(i, hoch ? nul : m); mengeW.h.setMatrixAt(i, hoch ? nul : m); mengeW.ko.setMatrixAt(i, hoch ? m : nul); mengeW.ho.setMatrixAt(i, hoch ? m : nul); });
   for (const k in mengeW) { mengeW[k].instanceMatrix.needsUpdate = true; if (mengeW[k].instanceColor) mengeW[k].instanceColor.needsUpdate = true; }

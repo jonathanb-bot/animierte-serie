@@ -1,3 +1,5 @@
+> **QUERFORMAT 3D: HD 30 FPS, MENGEN SICHTBAR, NICHTS INEINANDER (Jonathan 29.11., Issue #49):** lange 3D-Videos nur noch 1920×1080 mit 30 fps (`block-quer-rendern.yml`, `SKALA=1.5 FPS=30`). Menschenmengen stehen sichtbar im Bild (nicht nur Zahlen/Rufe). Kein Baum im Haus, kein Mensch in einer Laterne, auch nicht während Kamerafahrten – Standbilder alle ~1,5 s prüfen.
+
 # Hinweise für Claude
 
 > **PERFEKTE STIMME = AKKU-FOLGE (Jonathan 29.11., Issue #47):** Puck genau in der Tonlage von „In meiner Stadt hat jeder einen Akku über dem Kopf“ (`block/folge-05`, 206 Hz, jeder Abschnitt 197–215 Hz) – überall (Blockstadt + Querformat 3D, DE + EN). `block/stimme.py` wählt nur passende Gemini-Versuche aus, nie pitchen (#41).

@@ -480,6 +480,7 @@ export const BUNTDORF = (() => {
   for (const [x, z, ry] of [[30, -14, 0], [46, -14, 0], [30, 14, Math.PI], [46, 14, Math.PI]]) { const b = O.bank(); b.position.set(x, 0.28, z); b.rotation.y = ry; b.scale.setScalar(0.75); g.add(b); }
   // Straßen-Deko
   for (let z = -156; z <= 156; z += 18) for (const sx of [-1, 1]) { if (Math.abs(z) < 14) continue; if (sx > 0 && Math.abs(z) < 30) continue;
+    if (sx < 0 && Math.abs(z - 40) < 8) { r(); r(); k++; r(); continue; }   // kein Baum in der Bushaltestelle (Issue #49); Zufallsfolge bleibt gleich
     const b = O.baum({ art: r() < 0.8 ? "rund" : "kegel", groesse: 0.55 + r() * 0.2, saat: k++ }); b.position.set(sx * 8.6, 0.3, z); g.add(b);
     if ((z / 18) % 2 === 0) { const l = O.laterne({ hoehe: 8, an: false, punktlicht: false }); l.position.set(sx * 6.9, 0.3, z + 9); g.add(l); }
     const w = r(); const o = w < 0.25 ? O.bank() : w < 0.4 ? O.hydrant() : w < 0.55 ? O.briefkasten({ farbe: ["#f2c21a", "#2a5ad8"][k % 2] }) : w < 0.7 ? O.blumenkuebel({ farbe: "#c8a060" }) : w < 0.78 ? O.fahrrad() : null;

@@ -207,14 +207,14 @@ const klasse = (gesKinder = "froh", o = {}) => { Al.raumlicht(KL); const G = typ
   [[ben, 0], [k2, 2], [k3, 4], [k4, 5], [k5, 6]].forEach(([f, p], i) => sitzt(f, p, G(i), o.kinder ? o.kinder(i) : {})); };
 const krauseVorn = (t, ges, o = {}) => { stell(krause, loc(KL, o.x ?? -2.6, 0, o.z ?? -5.2), o.ry ?? 0.25, { ges, armR: o.armR ?? 0.3, armRz: o.armRz ?? 0, armL: o.armL ?? 0.2 }); zahl(krause, krauseZahl(t)); };
 // Bushaltestelle im Buntdorf (Gehweg x −10…−6)
-const BH = (x, y, z) => DP(x, y, z);
+const BH = (x, y, z) => DP(x, y, z + 1.8);   // 1,8 weiter unters Dach: vorher stand ich im Schildpfosten (Issue #49)
 const anHaltestelle = (t, gesI, gesB, o = {}) => { stell(ich, BH(-7.6, 0.3, 36.2), o.ryI ?? 0.15, { ges: gesI, ...(o.poseI ?? {}) }); stell(ben, BH(-7.6, 0.3, 39.8), o.ryB ?? Math.PI - 0.15, { ges: gesB, ...(o.poseB ?? {}) });
   zahl(ich, ichZahl(t)); zahl(ben, 100); };
 
 // ===================== HOOK =====================
 // 0 In meiner Stadt darf jeder nur hundert Wörter am Tag sagen (Dorfplatz, Zahlen über allen Köpfen)
 const HOOKZ = (i) => String([100, 87, 64, 92, 41, 100, 73, 18, 55, 100, 96, 33][i % 12]);
-sh(E[0] + 0.1, (t, q) => { tag(); Z_.menge = { dx: C.x, dz: C.z, huepf: (i) => 0.06 * Math.max(0, Math.sin(t * 4 + i)) }; Z_.mengeZahl = { text: HOOKZ, farbe: "#4ef07a", groesse: 0.8 };
+sh(E[0] + 0.1, (t, q) => { tag(); Z_.menge = { dx: C.x, dz: C.z, huepf: (p, i) => 0.06 * Math.max(0, Math.sin(t * 4 + i)) }; Z_.mengeZahl = { text: HOOKZ, farbe: "#4ef07a", groesse: 0.8 };
   Z_.zaehler = { wert: B.T({ de: "100 Wörter am Tag", en: "100 words a day" }), farbe: "gelb", einheit: "" };
   kamera.fahrt(q, V(C.x + 19, 9.5, C.z + 16), V(C.x + 15.5, 8.5, C.z + 13), V(C.x, 3, C.z), V(C.x, 3.4, C.z - 2), 56); TAG_L(); });
 // 1 Mit jedem Wort wird die Zahl kleiner (Nachbarin redet mit dem Bäcker)
@@ -259,14 +259,14 @@ const zettel = Al.leinwand(1.6, 1.2, { px: 512 }); Wt.scene.add(zettel);
 sh(E[11] + 0.1, (t, q) => { kueche(); zettel.visible = true; zettel.position.copy(loc(KU, 4.4, 3.6, -3.28)); zettel.rotation.set(0, 0, 0.05);
   const a = ease((t - Z[11] - 0.3) / 1.6); Al.schreibe(zettel, [B.T({ de: "MILCH", en: "MILK" }), B.T({ de: "KAUFEN", en: "BUY" })], { bg: "#fff3a0", fg: "#2a2a8a", font: "700 150px 'Inter Display', sans-serif", anteil: a });
   stell(mama, loc(KU, 1.4, 0, -2.6), 1.8, { ges: "ernst", armR: 0.9, armRz: -0.2 }); zahl(mama, t > wz("zählt", 11) ? 98 : 100);
-  kamera.fahrt(q, loc(KU, -0.8, 4.4, 1.8), loc(KU, -0.2, 4.2, 1.2), loc(KU, 4.0, 3.6, -3.3), loc(KU, 4.2, 3.6, -3.3), 50); RAUM_L(); wisch(t, 11); });
+  kamera.fahrt(q, loc(KU, 2.2, 4.2, 1.4), loc(KU, 2.6, 4.0, 0.6), loc(KU, 4.0, 3.6, -3.3), loc(KU, 4.2, 3.6, -3.3), 50); RAUM_L(); wisch(t, 11); });
 // 12–13 Hunde zählen nicht: Bello bellt, alle gucken neidisch
 const belloSetzen = (p, ry, t, bellen = true) => { bello.visible = true; bello.position.copy(p); bello.rotation.y = ry; bello.userData.schwanz.rotation.z = Math.sin(t * 12) * 0.5;
   if (bellen && Math.sin(t * 5.5) > 0.2) Al.kopfzahl(p.clone().add(V(0.6, 2.7, 0)), B.T({ de: "WUFF!", en: "WOOF!" }), { farbe: "#ffffff", groesse: 0.55 }); };
 sh(E[12] + 0.1, (t, q) => { kueche(); belloSetzen(loc(KU, -0.2, 0, 3.0), 0.4, t); papaTisch(t, "froh", { armR: 0.8 }); stell(mama, loc(KU, -2.2, 0, -2.4), 0.6, { ges: "froh" }); zahl(mama, 98);
   kamera.fahrt(q, loc(KU, 3.4, 2.2, 4.6), loc(KU, 2.8, 2.1, 4.4), loc(KU, -0.2, 1.6, 3.0), loc(KU, -0.2, 1.9, 2.6), 50); RAUM_L(); wisch(t, 12); });
 sh(E[13] + 0.1, (t, q) => { kueche(); belloSetzen(loc(KU, -0.2, 0, 3.0), 0.4, t); papaTisch(t, "traurig", { armR: 0.6 }); papa.rotation.y = 0.35; stell(mama, loc(KU, -2.2, 0, -2.4), 1.2, { ges: "traurig", kopfNeig: 0.2 }); zahl(mama, 98);
-  kamera.fahrt(q, loc(KU, -1.0, 5.6, 6.0), loc(KU, -0.8, 5.2, 5.4), loc(KU, 0, 2.4, 0), loc(KU, 0, 2.4, 0), 56); RAUM_L(); wisch(t, 13); });
+  kamera.fahrt(q, loc(KU, -1.0, 5.4, 5.0), loc(KU, -0.8, 5.1, 4.5), loc(KU, 0, 2.4, 0), loc(KU, 0, 2.4, 0), 56); RAUM_L(); wisch(t, 13); });
 // 14–16 Mia: „Warum? Warum? Warum?“ – um sieben bei null, guckt beleidigt
 const miaStuhl = (t, ges, o = {}) => { stell(mia, loc(KU, -2.8, 0.0, 0.5), Math.PI / 2, { sitz: 1, ges, ...o }); zahl(mia, miaZahl(t), 0.7); };
 sh(E[14] + 0.1, (t, q) => { kueche(); miaStuhl(t, "froh"); stell(ich, loc(KU, 1.4, 0, 3.6), Math.PI + 0.9, { ges: "froh" }); zahl(ich, 100);
@@ -315,7 +315,7 @@ sh(E[28] + 0.4, (t, q) => { morgen(); anHaltestelle(t, "traurig", "traurig", { r
 sh(E[29] + 0.1, (t, q) => { klasse("froh"); sitzt(ich, 3, "muede"); zahl(ich, 3); krauseVorn(t, "froh"); tafel([B.T({ de: "GUTEN MORGEN!", en: "GOOD MORNING!" })]); uhrzeit("8:00", "8:00 AM");
   kamera.fahrt(q, loc(KL, 4.4, 5.6, 5.4), loc(KL, 4.0, 5.2, 4.6), loc(KL, -0.8, 3.0, -4.0), loc(KL, -0.8, 3.0, -4.2), 62); RAUM_L(); wisch(t, 29); });
 // 30 Lehrer bekommen zweihundert Wörter
-sh(E[30] + 0.1, (t, q) => { klasse("froh"); sitzt(ich, 3, "froh"); krauseVorn(t, "lachen", { armR: 1.0 }); tafel([B.T({ de: "LEHRER = 200", en: "TEACHERS = 200" })]); nah(q, krause, 6.6, 0.8, 0.4); RAUM_L(); wisch(t, 30); });
+sh(E[30] + 0.1, (t, q) => { klasse("froh"); sitzt(ich, 3, "froh"); krauseVorn(t, "lachen", { armR: 1.0 }); tafel([B.T({ de: "LEHRER = 200", en: "TEACHERS = 200" })]); nah(q, krause, 4.6, 0.3, 0.4); RAUM_L(); wisch(t, 30); });
 // 31 Herr Krause ist stolz (Brust raus, Hände in die Seiten)
 sh(E[31] + 0.1, (t, q) => { klasse("froh"); krauseVorn(t, "lachen", { armR: 0.5, armRz: 0.9, armL: 0.5 }); krause.userData.armL.rotation.z = -0.95; Fg.pose; tafel([B.T({ de: "LEHRER = 200", en: "TEACHERS = 200" })]);
   kamera.fahrt(q, loc(KL, -1.0, 2.2, -0.6), loc(KL, -1.2, 2.0, -1.0), loc(KL, -2.6, 4.6, -5.2), loc(KL, -2.6, 4.8, -5.2), 50); RAUM_L(); wisch(t, 31); });
@@ -325,10 +325,10 @@ sh(E[32] + 0.1, (t, q) => { klasse("staunen"); sitzt(ich, 3, "staunen"); zahl(ic
 // 33–34 Rückblick: vor fünfzig Jahren die lauteste Stadt der Welt (Blockstadt am Tag, Menge, Autos)
 const RUF = ["BLA!", "HUP!", "HEY!", "LAUT!", "BLA BLA!", "HALLO!", "NEIN!", "HUUUP!"];
 const rueckblick = () => { tag(); Wt.grade.uniforms.uWarm.value = 1; Z_.vignette = 0.6; Z_.zaehler = { wert: B.T({ de: "vor 50 Jahren", en: "50 years ago" }), farbe: "gelb", einheit: "" }; };
-sh(E[33] + 0.1, (t, q) => { rueckblick(); Z_.menge = { armeHoch: (i) => (i % 3 === 0 ? 1 : 0), huepf: (i) => 0.2 * Math.max(0, Math.sin(t * 7 + i)) };
+sh(E[33] + 0.1, (t, q) => { rueckblick(); Z_.menge = { armeHoch: (p, i) => (i % 3 === 0 ? 1 : 0), huepf: (p, i) => 0.2 * Math.max(0, Math.sin(t * 7 + i)) };
   Z_.mengeZahl = { text: (i) => (Math.sin(t * 4 + i * 1.7) > 0.3 ? RUF[i % RUF.length] : ""), farbe: "#ffffff", groesse: 0.7 };
   kamera.fahrt(q, V(26, 9, 18), V(22, 8, 15), V(0, 3, 0), V(0, 3.5, 0), 58); TAG_L(); wisch(t, 33); });
-sh(E[34] + 0.1, (t, q) => { rueckblick(); Z_.menge = { armeHoch: (i) => (i % 2 ? 1 : 0), huepf: (i) => 0.3 * Math.max(0, Math.sin(t * 9 + i)) };
+sh(E[34] + 0.1, (t, q) => { rueckblick(); Z_.menge = { armeHoch: (p, i) => (i % 2 ? 1 : 0), huepf: (p, i) => 0.3 * Math.max(0, Math.sin(t * 9 + i)) };
   Z_.mengeZahl = { text: (i) => (Math.sin(t * 5 + i * 2.3) > 0 ? RUF[(i * 3) % RUF.length] : ""), farbe: "#ffffff", groesse: 0.75 };
   kamera.fahrt(q, V(30, 4.5, 30), V(25, 4.2, 26), V(0, 3.5, 0), V(-2, 3.5, -2), 56); TAG_L(); wisch(t, 34); });
 // 35 Der Bürgermeister: ab morgen nur noch hundert Wörter (auf dem Denkmal mit Megafon)
@@ -479,7 +479,7 @@ sh(E[75] + 0.1, (t, q) => { const zeig = t > wz("drei", 75) - 0.6; amKiosk(t, "s
   kamera.fahrt(q, KI(2.8, 4.0, 14.2), KI(2.8, 3.9, 13.4), KI(2.6, 3.0, 8.4), KI(2.6, 3.2, 8.4), 48); TAG_L(); wisch(t, 75); });
 // 76 Zwanzig Euro für drei Wörter (ich staune, Rechnung oben)
 sh(E[76] + 0.1, (t, q) => { amKiosk(t, "staunen", "lachen", { schein: true, poseK: { armR: 1.4, armRz: -0.1 } }); Z_.zaehler = { wert: B.T({ de: "20 € = 3 Wörter", en: "$20 = 3 words" }), farbe: "gelb", einheit: "" };
-  nah(q, ich, 5.2, 0.8, 0.1); TAG_L(); wisch(t, 76); });
+  nah(q, ich, 3.0, 2.8, -0.2); TAG_L(); wisch(t, 76); });
 // 77 Kevin hält mir die Hand hin: ein Handschlag, und meine Wörter wären weg
 sh(E[77] + 0.1, (t, q) => { amKiosk(t, "ernst", "lachen", { poseK: { armR: 1.35, armRz: -0.25 } }); kamera.fahrt(q, KI(2.8, 4.6, 16), KI(2.8, 4.4, 15), KI(2.8, 3.0, 8.4), KI(2.8, 3.1, 8.4), 50); TAG_L(); wisch(t, 77); });
 // 78 Ich gucke ganz lange auf seine Hand
@@ -674,7 +674,7 @@ sh(E[123] + 0.1, (t, q) => { zimmerNacht(1); tuer.oeffne(1); tuer.licht.intensit
 sh(E[124] + 0.2, (t, q) => { zimmerNacht(1); tuer.oeffne(1); tuer.licht.intensity = 5; bettNacht("schlaf"); papaAmBett(t, Fg.mund(t) === "reden" ? "reden" : "froh"); nah(q, papa, 4.4, 0.5, -0.5, 42); licht(0.4, "#ffb060", 0.6, "#ffd8a0"); wisch(t, 124); });
 // 125 Seine Drei ist auf null gesprungen
 sh(E[125] + 0.1, (t, q) => { zimmerNacht(1); tuer.oeffne(1); tuer.licht.intensity = 5; bettNacht("schlaf"); papaAmBett(t, "froh"); const k = Fg.kopfPos(papa);
-  kamera.fahrt(q, k.clone().add(V(0, 0.4, 0)).addScaledVector(V(Math.sin(RZ + 0.6), 0, Math.cos(RZ + 0.6)), -5.2), k.clone().add(V(0, 0.8, 0)).addScaledVector(V(Math.sin(RZ + 0.6), 0, Math.cos(RZ + 0.6)), -4.4), k.clone().add(V(0, 1.4, 0)), k.clone().add(V(0, 1.8, 0)), 44); licht(0.4, "#ffb060", 0.6, "#ffd8a0"); wisch(t, 125); });
+  nah(q, papa, 4.4, 0.8, -0.3, 40); licht(0.4, "#ffb060", 0.6, "#ffd8a0"); wisch(t, 125); });
 // 126 Und genau da mache ich die Augen auf
 sh(E[126] + 0.2, (t, q) => { zimmerNacht(1); tuer.oeffne(1); tuer.licht.intensity = 5; bettNacht(t > wz("augen", 126) ? "staunen" : "schlaf"); zahl(ichPyj, 1); papaAmBett(t, "froh"); const kp = bettKopf();
   papa.visible = false; kamera.fahrt(q, ZI(-3.9, 6.0, 2.4), ZI(-3.8, 5.7, 2.7), kp.clone().add(V(0, 0.3, 0)), kp.clone().add(V(0, 0.3, 0)), 44); licht(0.4, "#ffb060", 0.6, "#ffd8a0"); wisch(t, 126); });
