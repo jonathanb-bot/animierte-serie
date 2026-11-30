@@ -2041,7 +2041,18 @@
           "storytime"
         ],
         "kommentar_frage": "What rule should my town have next?"
-      }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b06.mp4",
+        "geplant": {
+          "tiktok": "2026-11-30T18:41:00",
+          "instagram": "2026-11-30T15:01:00",
+          "youtube": "2026-11-30T17:45:00"
+        },
+        "lufs": -15.6,
+        "dauer_s": 80.43
+      },
+      "endkontrolle": "30.11.: fertiges MP4 (1080×1920, 60 fps, 80,4 s, 71 MB, kodieren.sh mit tmedian, entflackern 12 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron, erstes Bild hell (144); Spracherkennung über die Mischung: alle 25 Zeilen erkannt; Bild = Ton 80,43 s, −15,6 LUFS (Spitze −1 dBFS, ohne Begrenzer)."
     }
   ]
 }
