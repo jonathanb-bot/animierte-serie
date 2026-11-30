@@ -82,7 +82,7 @@ def sprecher(zeile):
     return (m.group(1).lower(), m.group(2)) if m else (None, zeile)
 
 
-def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
+def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     from ton import gemini as G, audio as A
     G.stimm_kette = lambda y: y
     G._rauschtor = lambda y, **k: y.astype(np.float32)
@@ -140,7 +140,7 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None):
     x = np.concatenate(teile).astype(np.float32)
     # Jonathan 24.11. abends: Stimme NICHT verändern – kein Kompressor, kein EQ, kein Hochpass, keine Tonhöhe.
     # Nur gleichmäßig verstärkt (Spitze −1 dBFS), damit sie nicht zu leise im Mix landet.
-    x = x * (10 ** (-1 / 20) / max(1e-6, float(np.abs(x).max())))
+    if normieren: x = x * (10 ** (-1 / 20) / max(1e-6, float(np.abs(x).max())))   # normieren=False: Teilstücke, die danach gemeinsam verstärkt werden
     with tempfile.TemporaryDirectory() as d:
         A.schreiben_wav(d + "/v.wav", x)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", d + "/v.wav", "-ar", "48000", str(ordner / "stimme.wav")], check=True)

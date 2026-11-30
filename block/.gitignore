@@ -20,3 +20,7 @@ alles.log
 */mix_yt.wav
 katalog/
 */qtest/
+strich-01/hg/roh_*
+strich-01/teile/
+strich-01/*.log
+strich-01/frames_test/

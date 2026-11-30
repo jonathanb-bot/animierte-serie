@@ -1,0 +1,245 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- strich-01 „Die Verdoppel-Maschine“: 2D-Strichmännchen (Look wie im Vorbild-Video) über gerenderten Küchen-Standbildern.
+     window.renderAt(t) zeichnet das Bild zur Zeit t (s) auf #c (1440×2560). Zeitplan: plan_final.json (?plan=…). -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1440" height="2560"></canvas>
+<script>
+const W = 1440, H = 2560, C = document.getElementById("c"), X = C.getContext("2d");
+const Q = new URLSearchParams(location.search);
+// ---------- Kameras (gleich wie kulisse.html) → Welt-Meter auf Bildpunkte ----------
+const KAM = { weit: { pos: [-0.1, 1.05, 2.05], ziel: [0.15, 0.92, -3.5], fov: 64 }, theke: { pos: [-0.85, 1.2, 0.35], ziel: [1.4, 1.0, -0.75], fov: 56 },
+  tuer: { pos: [-0.05, 1.0, -0.6], ziel: [0.12, 1.0, -4.5], fov: 60 }, nah: { pos: [-0.05, 0.95, 1.7], ziel: [0.03, 0.62, -1.0], fov: 62 } };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+for (const k of Object.values(KAM)) { const f = norm(sub(k.ziel, k.pos)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f); Object.assign(k, { f, r, u, fl: (H / 2) / Math.tan(k.fov * Math.PI / 360) }); }
+function proj(k, p) { const d = sub(p, k.pos), z = dot(d, k.f); return { x: W / 2 + k.fl * dot(d, k.r) / z, y: H / 2 - k.fl * dot(d, k.u) / z, s: k.fl / z, z }; }
+// ---------- Hilfen ----------
+const lerp = (a, b, t) => a + (b - a) * t, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => { t = cl(t); return t * t * (3 - 2 * t); };
+const pop = t => { t = cl(t); return t < 0.6 ? ease(t / 0.6) * 1.12 : lerp(1.12, 1, ease((t - 0.6) / 0.4)); };
+let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const OL = "#141414";   // Konturfarbe
+// ---------- Figuren (Strichmännchen wie im Vorbild) ----------
+// D = Kopfdurchmesser in px; Füße bei (x, y). Pose: arme [[schulterwinkel, ellbogen] links, rechts] in Grad (0 = hängt nach unten),
+// mund: "zu"|"lacht"|"o"|"sauer"|"sorge"|"grinst"|"spricht", augen: "normal"|"gross"|"zu"|"zwinker"|"sauer", gehen: Phase (rad) oder null
+const TYP = {
+  kind: { hoehe: 3.9, hemd: "#e0574e", hose: "#2f4358", hosentyp: "kurz", haar: "stachel", haarfarbe: "#151515", hemdH: 1.12, hemdB: 0.74, beinL: 0.92 },
+  mama: { hoehe: 4.7, hemd: "#e3b33c", hose: "#3d3346", hosentyp: "rock", haar: "bob", haarfarbe: "#151515", hemdH: 1.25, hemdB: 0.7, beinL: 1.55, schuh: "#151515" },
+  papa: { hoehe: 4.9, hemd: "#4f7fb8", hose: "#5c5048", hosentyp: "lang", haar: "kurz", haarfarbe: "#5a3a22", hemdH: 1.45, hemdB: 0.86, beinL: 1.6, bart: true },
+  opa: { hoehe: 4.7, hemd: "#8a5a3a", hose: "#cbb898", hosentyp: "lang", haar: "glatze", haarfarbe: "#e8e8e8", hemdH: 1.4, hemdB: 0.84, beinL: 1.45, brille: true, schnurr: true },
+  oma: { hoehe: 4.5, hemd: "#9a6aa8", hose: "#9a6aa8", hosentyp: "kleid", haar: "dutt", haarfarbe: "#d9d9d9", hemdH: 1.3, hemdB: 0.76, beinL: 1.2, brille: true, schuh: "#3a2a2a" },
+};
+function linie(pts, w, c = OL) { X.strokeStyle = c; X.lineWidth = w; X.lineCap = X.lineJoin = "round"; X.beginPath(); X.moveTo(...pts[0]); for (const p of pts.slice(1)) X.lineTo(...p); X.stroke(); }
+function kreis(x, y, r, fill, w = 0, c = OL) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); if (fill) { X.fillStyle = fill; X.fill(); } if (w) { X.strokeStyle = c; X.lineWidth = w; X.stroke(); } }
+function rrect(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function figur(o) {
+  const T = TYP[o.typ], hoeheM = { kind: 1.28, mama: 1.66, papa: 1.8, opa: 1.7, oma: 1.6 }[o.typ];
+  const hPx = hoeheM * o.s, D = hPx / T.hoehe, lw = Math.max(2, D * 0.045), x0 = o.x, y0 = o.y, sp = o.spiegel ? -1 : 1, t = o.t || 0;
+  const atm = Math.sin(t * 2.2 + (o.ph || 0)) * D * 0.012;                 // Atmen
+  const g = o.gehen != null ? o.gehen : null, hop = g != null ? Math.abs(Math.sin(g)) * D * 0.06 : 0;
+  const beinL = T.beinL * D, hemdH = T.hemdH * D, hemdB = T.hemdB * D;
+  const hueftY = y0 - beinL - hop, schulterY = hueftY - hemdH + atm, kopfY = schulterY - D * 0.47 + atm;
+  X.save(); if (o.alpha != null) X.globalAlpha = o.alpha;
+  // Schatten am Boden
+  X.fillStyle = "rgba(40,20,10,0.22)"; X.beginPath(); X.ellipse(x0, y0 + D * 0.02, D * 0.55, D * 0.1, 0, 0, Math.PI * 2); X.fill();
+  // Beine + Schuhe
+  const bw = Math.max(2.5, D * 0.05), fuss = (fx, fy, r) => { X.fillStyle = T.schuh || OL; X.beginPath(); X.ellipse(fx + r * D * 0.1, fy - D * 0.03, D * 0.15, D * 0.07, 0, Math.PI, 0); X.closePath(); X.fill(); };
+  for (const s of [-1, 1]) { const sw = g != null ? Math.sin(g + (s > 0 ? Math.PI : 0)) * D * 0.28 : 0; const hx = x0 + s * hemdB * 0.18, fx = x0 + s * D * 0.22 + sw, fy = y0 - (g != null ? Math.max(0, Math.sin(g + (s > 0 ? Math.PI : 0))) * D * 0.08 : 0);
+    if (T.hosentyp === "lang") { X.strokeStyle = T.hose; X.lineWidth = D * 0.2; X.lineCap = "butt"; X.beginPath(); X.moveTo(hx, hueftY - 2); X.lineTo(lerp(hx, fx, 0.85), lerp(hueftY, fy, 0.85)); X.stroke(); linie([[lerp(hx, fx, 0.84), lerp(hueftY, fy, 0.84)], [fx, fy - D * 0.04]], bw); }
+    else linie([[hx, hueftY], [fx, fy - D * 0.04]], bw);
+    fuss(fx, fy, s); }
+  // Hose / Rock / Kleid
+  if (T.hosentyp === "kurz") { X.fillStyle = T.hose; rrect(x0 - hemdB * 0.42, hueftY - D * 0.08, hemdB * 0.84, D * 0.5, D * 0.04); X.fill(); X.fillStyle = "rgba(0,0,0,.18)"; X.fillRect(x0 - 1, hueftY + D * 0.12, 2, D * 0.3); }
+  if (T.hosentyp === "rock" || T.hosentyp === "kleid") { X.fillStyle = T.hose; X.beginPath(); const rb = T.hosentyp === "kleid" ? 0.62 : 0.55, rh = T.hosentyp === "kleid" ? 0.85 : 0.72;
+    X.moveTo(x0 - hemdB * 0.42, hueftY - D * 0.1); X.lineTo(x0 + hemdB * 0.42, hueftY - D * 0.1); X.lineTo(x0 + D * rb, hueftY + D * rh); X.lineTo(x0 - D * rb, hueftY + D * rh); X.closePath(); X.fill(); }
+  if (T.hosentyp === "lang") { X.fillStyle = T.hose; rrect(x0 - hemdB * 0.42, hueftY - D * 0.12, hemdB * 0.84, D * 0.3, D * 0.04); X.fill(); }
+  // Arme (hinter dem Oberkörper beginnen)
+  const arme = o.arme || [[8, 0], [8, 0]], aL = D * 1.05;
+  const armPunkte = s => { const [a, e] = arme[s > 0 ? 1 : 0]; const sx = x0 + s * hemdB * 0.47, sy = schulterY + D * 0.12;
+    const w1 = (a + (g != null ? Math.sin(g + (s > 0 ? 0 : Math.PI)) * 14 : 0)) * Math.PI / 180, ex = sx + s * Math.sin(w1) * aL * 0.5, ey = sy + Math.cos(w1) * aL * 0.5;
+    const w2 = w1 + e * Math.PI / 180, hx = ex + s * Math.sin(w2) * aL * 0.5, hy = ey + Math.cos(w2) * aL * 0.5; return [[sx, sy], [ex, ey], [hx, hy]]; };
+  // Oberteil
+  X.fillStyle = T.hemd; rrect(x0 - hemdB / 2, schulterY, hemdB, hemdH + D * 0.02, D * 0.07); X.fill();
+  X.fillStyle = "rgba(0,0,0,.10)"; rrect(x0 + hemdB * 0.12, schulterY, hemdB * 0.38, hemdH + D * 0.02, D * 0.07); X.fill();   // weiche Schattenseite
+  if (o.typ === "kind" || o.typ === "papa") { X.fillStyle = T.hemd; for (const s of [-1, 1]) { X.save(); X.translate(x0 + s * hemdB * 0.45, schulterY + D * 0.14); X.rotate(s * -0.35); rrect(-D * 0.13, -D * 0.12, D * 0.26, D * 0.32, D * 0.05); X.fill(); X.restore(); } }
+  if (o.typ === "mama") { X.fillStyle = "#c9972c"; X.beginPath(); X.moveTo(x0 - D * 0.16, schulterY); X.lineTo(x0, schulterY + D * 0.22); X.lineTo(x0 + D * 0.16, schulterY); X.closePath(); X.fill(); }
+  if (o.typ === "opa") { X.fillStyle = "#e9e2d0"; X.beginPath(); X.moveTo(x0 - D * 0.14, schulterY); X.lineTo(x0, schulterY + D * 0.5); X.lineTo(x0 + D * 0.14, schulterY); X.closePath(); X.fill(); for (let i = 0; i < 3; i++) kreis(x0 + D * 0.06, schulterY + D * (0.62 + i * 0.22), D * 0.025, "#3a2414"); }
+  if (o.typ === "papa") { X.fillStyle = "#e9eef5"; X.beginPath(); X.moveTo(x0 - D * 0.13, schulterY); X.lineTo(x0, schulterY + D * 0.16); X.lineTo(x0 + D * 0.13, schulterY); X.closePath(); X.fill(); }
+  for (const s of [-1, 1]) { const p = armPunkte(s); linie(p, bw); kreis(p[2][0], p[2][1], D * 0.095, "#fbf7f0", lw * 0.9);
+    if (o.haelt && o.haelt[s > 0 ? 1 : 0]) o.haelt[s > 0 ? 1 : 0](p[2][0], p[2][1], D); }
+  // Kopf
+  const kx = x0 + (o.kopfX || 0) * D, ky = kopfY, R = D / 2;
+  if (T.haar === "bob") { X.fillStyle = T.haarfarbe; X.beginPath(); X.moveTo(kx - R * 1.12, ky + R * 0.75); X.quadraticCurveTo(kx - R * 1.3, ky - R * 1.25, kx, ky - R * 1.18); X.quadraticCurveTo(kx + R * 1.3, ky - R * 1.25, kx + R * 1.12, ky + R * 0.75); X.closePath(); X.fill(); }
+  if (T.haar === "dutt") kreis(kx, ky - R * 1.05, R * 0.42, T.haarfarbe, lw * 0.8, "#9a9a9a");
+  kreis(kx, ky, R, "#ffffff", lw);
+  X.save(); X.beginPath(); X.arc(kx, ky, R - lw / 2, 0, 7); X.clip(); X.fillStyle = "rgba(120,100,90,.07)"; X.beginPath(); X.arc(kx + R * 0.35, ky + R * 0.3, R, 0, 7); X.fill(); X.restore();
+  // Haare
+  X.fillStyle = T.haarfarbe;
+  if (T.haar === "stachel") { X.beginPath(); X.moveTo(kx - R * 0.98, ky - R * 0.05); X.quadraticCurveTo(kx - R * 1.05, ky - R * 0.9, kx - R * 0.55, ky - R * 1.0);
+    X.lineTo(kx - R * 0.62, ky - R * 1.38); X.lineTo(kx - R * 0.2, ky - R * 1.08); X.lineTo(kx + R * 0.05, ky - R * 1.48); X.lineTo(kx + R * 0.3, ky - R * 1.06); X.lineTo(kx + R * 0.85, ky - R * 1.32); X.lineTo(kx + R * 0.7, ky - R * 0.92);
+    X.lineTo(kx + R * 1.18, ky - R * 0.88); X.quadraticCurveTo(kx + R * 0.9, ky - R * 0.62, kx + R * 0.95, ky - R * 0.3); X.quadraticCurveTo(kx + R * 0.3, ky - R * 0.62, kx - R * 0.35, ky - R * 0.45); X.quadraticCurveTo(kx - R * 0.75, ky - R * 0.35, kx - R * 0.98, ky - R * 0.05); X.fill(); }
+  if (T.haar === "bob") { X.beginPath(); X.moveTo(kx - R * 1.0, ky - R * 0.05); X.quadraticCurveTo(kx - R * 1.0, ky - R * 1.12, kx, ky - R * 1.1); X.quadraticCurveTo(kx + R * 1.0, ky - R * 1.12, kx + R * 1.0, ky - R * 0.05);
+    X.quadraticCurveTo(kx + R * 0.55, ky - R * 0.42, kx + R * 0.05, ky - R * 0.38); X.lineTo(kx - R * 0.05, ky - R * 0.38); X.quadraticCurveTo(kx - R * 0.55, ky - R * 0.42, kx - R * 1.0, ky - R * 0.05); X.fill(); }
+  if (T.haar === "kurz") { X.beginPath(); X.moveTo(kx - R * 0.97, ky - R * 0.15); X.quadraticCurveTo(kx - R * 0.95, ky - R * 1.15, kx + R * 0.1, ky - R * 1.12); X.quadraticCurveTo(kx + R * 1.05, ky - R * 1.05, kx + R * 0.97, ky - R * 0.15);
+    X.quadraticCurveTo(kx + R * 0.7, ky - R * 0.55, kx + R * 0.2, ky - R * 0.62); X.quadraticCurveTo(kx - R * 0.5, ky - R * 0.6, kx - R * 0.97, ky - R * 0.15); X.fill(); }
+  if (T.haar === "glatze") { for (const s of [-1, 1]) { X.beginPath(); X.ellipse(kx + s * R * 0.9, ky - R * 0.05, R * 0.2, R * 0.32, s * 0.3, 0, 7); X.fill(); X.strokeStyle = "#aaa"; X.lineWidth = lw * 0.6; X.stroke(); } }
+  if (T.haar === "dutt") { X.beginPath(); X.moveTo(kx - R * 0.98, ky - R * 0.05); X.quadraticCurveTo(kx - R * 0.9, ky - R * 1.05, kx, ky - R * 1.03); X.quadraticCurveTo(kx + R * 0.9, ky - R * 1.05, kx + R * 0.98, ky - R * 0.05); X.quadraticCurveTo(kx, ky - R * 0.62, kx - R * 0.98, ky - R * 0.05); X.fill(); X.strokeStyle = "#9a9a9a"; X.lineWidth = lw * 0.6; X.stroke(); }
+  // Gesicht
+  const bl = o.blick || 0, ex = kx + bl * R * 0.12, ey = ky + R * 0.02, aug = o.augen || "normal", zw = o.blinzel ? 1 : 0;
+  for (const s of [-1, 1]) { const ax = ex + s * R * 0.33;
+    if (aug === "zu" || zw || (aug === "zwinker" && s > 0)) linie([[ax - R * 0.13, ey], [ax, ey + R * 0.06], [ax + R * 0.13, ey]], lw * 1.1);
+    else { const gr = aug === "gross" ? 1.3 : 1; X.fillStyle = OL; X.beginPath(); X.ellipse(ax, ey, R * 0.115 * gr, R * 0.17 * gr, 0, 0, 7); X.fill(); kreis(ax + R * 0.04, ey - R * 0.06, R * 0.04 * gr, "#fff"); }
+    // Augenbrauen
+    const bra = aug === "sauer" ? -s * 0.35 : (o.mund === "sorge" ? s * 0.3 : 0), byy = ey - R * (aug === "gross" ? 0.44 : 0.36);
+    linie([[ax - R * 0.14, byy + Math.sin(bra) * R * 0.12 * -1], [ax + R * 0.14, byy + Math.sin(bra) * R * 0.12]], lw * 1.1); }
+  if (T.brille) for (const s of [-1, 1]) kreis(ex + s * R * 0.33, ey, R * 0.24, null, lw * 0.9);
+  if (T.brille) linie([[ex - R * 0.09, ey - R * 0.02], [ex + R * 0.09, ey - R * 0.02]], lw * 0.9);
+  const mx = ex, my = ky + R * 0.5, m = o.mund || "zu", offen = o.sprechen || 0;
+  if (T.schnurr) { X.fillStyle = "#f2f2f2"; X.strokeStyle = "#999"; X.lineWidth = lw * 0.6; X.beginPath(); X.ellipse(mx - R * 0.17, my - R * 0.12, R * 0.2, R * 0.09, -0.25, 0, 7); X.ellipse(mx + R * 0.17, my - R * 0.12, R * 0.2, R * 0.09, 0.25, 0, 7); X.fill(); X.stroke(); }
+  if (T.bart) { X.fillStyle = "rgba(90,58,34,.25)"; X.beginPath(); X.arc(kx, ky + R * 0.25, R * 0.62, 0.15 * Math.PI, 0.85 * Math.PI); X.fill(); }
+  if (offen > 0.05 || m === "spricht") { const o2 = Math.max(0.15, offen); X.fillStyle = "#5a1f1f"; X.beginPath(); X.ellipse(mx, my, R * 0.16, R * 0.05 + R * 0.16 * o2, 0, 0, 7); X.fill(); X.strokeStyle = OL; X.lineWidth = lw; X.stroke(); }
+  else if (m === "o") { kreis(mx, my, R * 0.09, "#5a1f1f", lw); }
+  else if (m === "lacht") { X.fillStyle = "#5a1f1f"; X.beginPath(); X.moveTo(mx - R * 0.26, my - R * 0.05); X.quadraticCurveTo(mx, my + R * 0.42, mx + R * 0.26, my - R * 0.05); X.closePath(); X.fill(); X.strokeStyle = OL; X.lineWidth = lw; X.stroke(); X.fillStyle = "#fff"; X.fillRect(mx - R * 0.18, my - R * 0.04, R * 0.36, R * 0.07); }
+  else if (m === "grinst") { X.strokeStyle = OL; X.lineWidth = lw * 1.1; X.beginPath(); X.moveTo(mx - R * 0.24, my - R * 0.02); X.quadraticCurveTo(mx + R * 0.02, my + R * 0.2, mx + R * 0.28, my - R * 0.12); X.stroke(); }
+  else if (m === "sauer") linie([[mx - R * 0.18, my + R * 0.06], [mx, my - R * 0.02], [mx + R * 0.18, my + R * 0.06]], lw * 1.1);
+  else if (m === "sorge") { X.strokeStyle = OL; X.lineWidth = lw * 1.1; X.beginPath(); X.moveTo(mx - R * 0.2, my + R * 0.05); X.quadraticCurveTo(mx - R * 0.05, my - R * 0.06, mx + R * 0.05, my + R * 0.02); X.quadraticCurveTo(mx + R * 0.14, my + R * 0.08, mx + R * 0.2, my); X.stroke(); }
+  else { X.strokeStyle = OL; X.lineWidth = lw * 1.1; X.beginPath(); X.moveTo(mx - R * 0.15, my - R * 0.02); X.quadraticCurveTo(mx, my + R * 0.1, mx + R * 0.15, my - R * 0.02); X.stroke(); }
+  if (o.schweiss) { X.fillStyle = "#7cc4ef"; X.beginPath(); X.moveTo(kx + R * 0.95, ky - R * 0.5); X.quadraticCurveTo(kx + R * 1.12, ky - R * 0.2, kx + R * 0.97, ky - R * 0.12); X.quadraticCurveTo(kx + R * 0.82, ky - R * 0.2, kx + R * 0.95, ky - R * 0.5); X.fill(); }
+  X.restore();
+  return { kopf: [kx, ky], D, hand: s => armPunkte(s)[2] };
+}
+// ---------- Maschine (gleicher Flat-Stil, Kontur wie die Figuren) ----------
+function maschine(px, py, s, t, an = 1, blitz = 0) {   // px/py = Mitte unten, s = px pro Meter
+  const w = 0.82 * s, h = 0.95 * s, lw = Math.max(2, s * 0.012), x0 = px - w / 2, y0 = py - h;
+  X.fillStyle = "rgba(40,20,10,0.25)"; X.beginPath(); X.ellipse(px, py, w * 0.62, w * 0.09, 0, 0, 7); X.fill();
+  X.fillStyle = "#7d8790"; rrect(x0 + w * 0.06, py - h * 0.12, w * 0.88, h * 0.12, s * 0.02); X.fill(); X.strokeStyle = OL; X.lineWidth = lw; X.stroke();   // Sockel
+  X.fillStyle = "#c2c9cf"; rrect(x0, y0 + h * 0.18, w, h * 0.72, s * 0.04); X.fill(); X.stroke();                                                       // Gehäuse
+  X.fillStyle = "rgba(0,0,0,.1)"; rrect(x0 + w * 0.62, y0 + h * 0.18, w * 0.38, h * 0.72, s * 0.04); X.fill();
+  for (const [ix, iy] of [[0.06, 0.24], [0.94, 0.24], [0.06, 0.84], [0.94, 0.84]]) kreis(x0 + w * ix, y0 + h * iy, s * 0.012, "#8a939b", lw * 0.6);
+  // Trichter oben
+  X.fillStyle = "#e0b248"; X.beginPath(); X.moveTo(x0 + w * 0.2, y0 - h * 0.04); X.lineTo(x0 + w * 0.5, y0 - h * 0.04); X.lineTo(x0 + w * 0.42, y0 + h * 0.18); X.lineTo(x0 + w * 0.28, y0 + h * 0.18); X.closePath(); X.fill(); X.stroke();
+  // Antenne mit Kugel
+  linie([[x0 + w * 0.8, y0 + h * 0.18], [x0 + w * 0.86, y0 - h * 0.12]], lw * 1.3); const lampe = an ? (0.6 + 0.4 * Math.sin(t * 9)) : 0;
+  kreis(x0 + w * 0.86, y0 - h * 0.15, s * 0.035, an ? `rgba(255,${80 + 100 * lampe},70,1)` : "#7a3a30", lw);
+  if (an) { const gr = X.createRadialGradient(x0 + w * 0.86, y0 - h * 0.15, 0, x0 + w * 0.86, y0 - h * 0.15, s * 0.14); gr.addColorStop(0, `rgba(255,120,80,${0.45 * lampe})`); gr.addColorStop(1, "rgba(255,120,80,0)"); X.fillStyle = gr; X.fillRect(x0 + w * 0.6, y0 - h * 0.4, s * 0.3, s * 0.3); }
+  // Anzeige (Bildschirm mit Welle)
+  X.fillStyle = an ? "#123a3a" : "#1a2222"; rrect(x0 + w * 0.1, y0 + h * 0.28, w * 0.5, h * 0.22, s * 0.02); X.fill(); X.stroke();
+  if (an) { X.strokeStyle = "#5ef2c8"; X.lineWidth = lw; X.beginPath(); for (let i = 0; i <= 30; i++) { const xx = x0 + w * (0.13 + 0.44 * i / 30), yy = y0 + h * 0.39 + Math.sin(i * 0.7 + t * 8) * h * 0.06 * (0.5 + blitz); i ? X.lineTo(xx, yy) : X.moveTo(xx, yy); } X.stroke(); X.fillStyle = "#5ef2c8"; X.font = `900 ${s * 0.06}px Inter`; X.fillText("×2", x0 + w * 0.47, y0 + h * 0.33); }
+  // Drehregler
+  for (const [ix, rot] of [[0.72, t * 0.4], [0.86, -t * 0.3]]) { const cx = x0 + w * ix, cy = y0 + h * 0.36; kreis(cx, cy, s * 0.045, "#2b2f34", lw); linie([[cx, cy], [cx + Math.cos(rot) * s * 0.035, cy + Math.sin(rot) * s * 0.035]], lw, "#fff"); }
+  // großer roter Knopf
+  const kx = x0 + w * 0.78, ky = y0 + h * 0.62; X.fillStyle = "#3a3a3a"; rrect(kx - s * 0.07, ky - s * 0.01, s * 0.14, s * 0.05, s * 0.01); X.fill();
+  X.fillStyle = "#e23a2e"; X.beginPath(); X.ellipse(kx, ky - s * 0.01, s * 0.06, s * 0.03, 0, Math.PI, 0); X.lineTo(kx + s * 0.06, ky + s * 0.008); X.ellipse(kx, ky + s * 0.008, s * 0.06, s * 0.025, 0, 0, Math.PI); X.closePath(); X.fill(); X.strokeStyle = OL; X.lineWidth = lw; X.stroke();
+  // Ausgabe-Schale (Klappe)
+  X.fillStyle = "#59626b"; rrect(x0 + w * 0.1, y0 + h * 0.58, w * 0.5, h * 0.24, s * 0.02); X.fill(); X.stroke(); X.fillStyle = "#3b4249"; rrect(x0 + w * 0.13, y0 + h * 0.61, w * 0.44, h * 0.18, s * 0.015); X.fill();
+  // Strahler-Düse links
+  X.fillStyle = "#8a939b"; X.beginPath(); X.moveTo(x0, y0 + h * 0.36); X.lineTo(x0 - w * 0.14, y0 + h * 0.31); X.lineTo(x0 - w * 0.14, y0 + h * 0.49); X.lineTo(x0, y0 + h * 0.44); X.closePath(); X.fill(); X.stroke();
+  // Kabel nach links aus dem Bild
+  X.strokeStyle = "#202020"; X.lineWidth = lw * 1.6; X.beginPath(); X.moveTo(x0 + w * 0.08, py - h * 0.06); X.bezierCurveTo(x0 - w * 0.2, py + h * 0.02, x0 - w * 0.4, py - h * 0.04, x0 - w * 0.9, py + h * 0.01); X.stroke();
+  return { duese: [x0 - w * 0.14, y0 + h * 0.4], schale: [x0 + w * 0.35, y0 + h * 0.7], trichter: [x0 + w * 0.35, y0 - h * 0.04], knopf: [kx, ky - s * 0.02], w, h };
+}
+// ---------- Gegenstände ----------
+function keks(x, y, r) { kreis(x, y, r, "#c98a4a", Math.max(2, r * 0.08)); X.fillStyle = "#4a2a18"; for (const [a, b] of [[-.4, -.3], [.35, -.2], [-.1, .35], [.4, .3], [-.45, .2]]) { X.beginPath(); X.ellipse(x + a * r, y + b * r, r * 0.12, r * 0.09, a, 0, 7); X.fill(); } }
+function schein(x, y, w, wert, rot = 0) { X.save(); X.translate(x, y); X.rotate(rot); const h = w * 0.52, f = { 5: "#9fb4bf", 10: "#e3896f", 20: "#6f9fd6", 40: "#c7a5e0" }[wert] || "#9fd6a0";
+  X.fillStyle = f; rrect(-w / 2, -h / 2, w, h, w * 0.04); X.fill(); X.strokeStyle = OL; X.lineWidth = Math.max(2, w * 0.02); X.stroke(); X.fillStyle = "rgba(255,255,255,.35)"; kreis(-w * 0.18, 0, h * 0.28, "rgba(255,255,255,.35)");
+  X.fillStyle = "#1d1d1d"; X.font = `900 ${h * 0.42}px Inter`; X.textAlign = "center"; X.textBaseline = "middle"; X.fillText(wert + " €", w * 0.18, 0); X.restore(); }
+function blitzEffekt(x, y, r, a) { if (a <= 0) return; X.save(); const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,255,240,${a})`); g.addColorStop(0.35, `rgba(190,255,240,${a * 0.7})`); g.addColorStop(1, "rgba(160,255,230,0)");
+  X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.strokeStyle = `rgba(255,255,255,${a})`; X.lineWidth = r * 0.03; X.lineCap = "round"; for (let i = 0; i < 10; i++) { const w = i * Math.PI / 5 + 0.2; X.beginPath(); X.moveTo(x + Math.cos(w) * r * 0.35, y + Math.sin(w) * r * 0.35); X.lineTo(x + Math.cos(w) * r * (0.6 + 0.15 * (i % 2)), y + Math.sin(w) * r * (0.6 + 0.15 * (i % 2))); X.stroke(); } X.restore(); }
+function strahl(x0, y0, x1, y1, d, t, a = 1) { X.save(); X.globalAlpha = a; X.lineCap = "round"; for (const [w, c] of [[d * 3.2, "rgba(120,255,220,.18)"], [d * 1.8, "rgba(140,255,230,.45)"], [d * 0.7, "rgba(240,255,255,.95)"]]) { X.strokeStyle = c; X.lineWidth = w * (0.9 + 0.1 * Math.sin(t * 40)); X.beginPath(); X.moveTo(x0, y0);
+  for (let i = 1; i <= 12; i++) { const u = i / 12; X.lineTo(lerp(x0, x1, u) + Math.sin(u * 20 + t * 30) * d * 0.25, lerp(y0, y1, u) + Math.cos(u * 17 + t * 25) * d * 0.25); } X.stroke(); } X.restore(); }
+function text(s, x, y, gr, farbe = "#fff", rot = 0) { X.save(); X.translate(x, y); X.rotate(rot); X.font = `900 ${gr}px "Inter Display", Inter, sans-serif`; X.textAlign = "center"; X.textBaseline = "middle"; X.lineJoin = "round";
+  X.lineWidth = gr * 0.2; X.strokeStyle = "#111"; X.strokeText(s, 0, 0); X.fillStyle = farbe; X.fillText(s, 0, 0); X.restore(); }
+// ---------- Kulissen ----------
+const BG = {}; const lade = n => new Promise(r => { const i = new Image(); i.onload = () => { BG[n] = i; r(); }; i.src = `hg/${n}.jpg`; });
+// ---------- Zeitplan ----------
+let P, Z = [], E = [], WOE = [];
+const wz = (wort, zeile, ende = false) => { const w = P.zeilen[zeile].woerter.find(w => w[2].toLowerCase().replace(/[^a-zäöüß0-9]/g, "").startsWith(wort)); return w ? w[ende ? 1 : 0] : Z[zeile]; };
+// Sprechen (Mundöffnung) aus Wortzeiten einer Zeile
+function mundAuf(zeile, t) { const z = P.zeilen[zeile]; if (!z || t < Z[zeile] || t > E[zeile]) return 0; for (const [a, b] of z.woerter) if (t >= a && t <= b) return 0.35 + 0.65 * Math.abs(Math.sin((t - a) * 18)); return 0; }
+const blinzel = (t, ph) => ((t + ph) % 3.7) < 0.12;
+// ---------- Einstellungen ----------
+// Jede Einstellung: von Zeile a bis b (Startzeit = Z[a]), Kamera, Zoom (Fahrt), zeichne(t, k, lt) mit lt = Zeit seit Start
+function einst() {
+  const S = [];
+  const MA = [-0.3, 0, -0.6];   // Maschine in der Welt (Mitte unten)
+  const M = (k, t, an = 1, bl = 0) => { const p = proj(k, MA); return maschine(p.x, p.y, p.s, t, an, bl); };
+  const F = (k, typ, x, z, o = {}) => { const p = proj(k, [x, 0, z]); return figur({ typ, x: p.x, y: p.y, s: p.s, ...o }); };
+  // 0: Hook – du neben der Maschine (nah)
+  S.push({ von: 0, kam: "nah", zoom: [1.0, 1.06], zeichne(t, k) { const m = M(k, t); F(k, "kind", 0.33, -0.5, { t, arme: [[10, 0], [150, -40]], mund: "lacht", augen: t < Z[0] + 1.2 ? "gross" : "normal", blinzel: blinzel(t, 0.3), blick: -1 });
+    if (t > wz("verdoppelt", 0) - 0.1) text("×2", m.trichter[0] + m.w * 0.15, m.trichter[1] - m.h * 0.35, 260 * pop((t - wz("verdoppelt", 0) + 0.1) / 0.4), "#5ef2c8", -0.08); } });
+  // 1: Keks rein → Pling → zwei Kekse
+  S.push({ von: 1, kam: "nah", zoom: [1.12, 1.18], zeichne(t, k) { const tp = wz("pling", 1), m = M(k, t, 1, t > tp && t < tp + 0.6 ? 1 : 0);
+    const kk = F(k, "kind", 0.33, -0.5, { t, arme: t < tp ? [[10, 0], [140, -30]] : [[150, -20], [150, -20]], mund: t < tp ? "grinst" : "lacht", augen: t > tp ? "gross" : "normal", blinzel: blinzel(t, 0.1), blick: -1 });
+    const r = m.w * 0.12;
+    if (t < tp - 0.35) { const h = kk.hand(1); keks(h[0] - r * 0.3, h[1] - r * 0.5, r); }
+    else if (t < tp) { const u = (t - tp + 0.35) / 0.35; keks(lerp(kk.hand(1)[0], m.trichter[0], u), lerp(kk.hand(1)[1], m.trichter[1], u) - Math.sin(u * Math.PI) * m.h * 0.3, r * (1 - 0.3 * u)); }
+    else { const u = pop((t - tp) / 0.35); keks(m.schale[0] - r * 0.9, m.schale[1], r * u); keks(m.schale[0] + r * 0.9, m.schale[1], r * u); text("PLING!", m.trichter[0], m.trichter[1] - m.h * 0.45, 170 * pop((t - tp) / 0.3), "#ffe14d", -0.1); }
+    blitzEffekt(m.schale[0], m.schale[1], m.w * 1.1, t > tp ? 1 - (t - tp) / 0.45 : 0); } });
+  // 2: Taschengeld 5 → 10 → 20 → 40
+  S.push({ von: 2, kam: "nah", zoom: [1.12, 1.2], zeichne(t, k) { const ts = [wz("fünf", 2), wz("zehn", 2), wz("zwanzig", 2), wz("vierzig", 2)], n = ts.filter(x => t >= x - 0.05).length;
+    const m = M(k, t, 1, n > 1 ? 0.6 : 0), kk = F(k, "kind", 0.33, -0.5, { t, arme: n >= 3 ? [[160, -10], [160, -10]] : [[10, 0], [120, -40]], mund: n >= 2 ? "lacht" : "grinst", augen: n >= 3 ? "gross" : "normal", blinzel: blinzel(t, 0.7), blick: -1 });
+    const wert = [5, 5, 10, 20, 40][n], anz = Math.max(1, [1, 1, 2, 4, 8][n]);
+    seed = 11; for (let i = 0; i < anz; i++) { const u = pop((t - ts[Math.max(0, n - 1)]) / 0.4); schein(m.schale[0] + (rnd() - .5) * m.w * 0.5, m.schale[1] - i * m.h * 0.035 - m.h * 0.03, m.w * 0.42 * (i < anz / 2 ? 1 : u), wert, (rnd() - .5) * 0.5); }
+    if (n >= 1) text(wert + " €", W / 2, H * 0.17, 230 * pop((t - ts[n - 1]) / 0.3), n >= 4 ? "#7dff8a" : "#ffffff");
+    for (const x of ts.slice(1)) blitzEffekt(m.schale[0], m.schale[1], m.w * 0.9, t > x ? 1 - (t - x) / 0.35 : 0); } });
+  // 3+4: Mama kommt durch die Tür (tuer), spricht
+  S.push({ von: 3, kam: "tuer", zoom: [1.0, 1.08], zeichne(t, k) { const u = ease((t - Z[3]) / Math.max(0.5, E[3] - Z[3] + 0.6)), z = lerp(-4.7, -3.1, u), geht = u < 1;
+    F(k, "mama", 0.15, z, { t, gehen: geht ? (t - Z[3]) * 7 : null, arme: t > Z[4] ? [[25, 60], [25, 60]] : null, mund: t > Z[4] ? "sauer" : "zu", augen: t > Z[4] ? "sauer" : "normal", sprechen: mundAuf(4, t), blinzel: blinzel(t, 1.1) }); } });
+  // 5: Strahl trifft Mama (weit)
+  S.push({ von: 5, kam: "weit", zoom: [1.0, 1.05], zeichne(t, k) { const tp = wz("pling", 5), ts = Z[5] + 0.6;
+    const mp = proj(k, [-0.35, 0, -2.2]); F(k, "mama", -0.35, -2.2, { t, gehen: t < ts ? (t - Z[5]) * 7 : null, arme: t > tp ? [[60, 20], [60, 20]] : null, mund: t > ts ? "o" : "zu", augen: t > ts ? "gross" : "normal", blinzel: blinzel(t, 0.5) });
+    const m = M(k, t, 1, t > ts ? 1 : 0); F(k, "kind", 0.3, 0.3, { t, mund: t > ts ? "o" : "zu", augen: t > ts ? "gross" : "normal", arme: [[30, 40], [30, 40]], blick: -1 });
+    if (t > ts && t < tp + 0.15) strahl(m.duese[0], m.duese[1], mp.x, mp.y - 1.0 * mp.s, mp.s * 0.05, t);
+    blitzEffekt(mp.x, mp.y - 0.9 * mp.s, mp.s * 1.6, t > tp ? 1 - (t - tp) / 0.5 : 0); if (t > tp) text("PLING!", mp.x, mp.y - 1.95 * mp.s, 170 * pop((t - tp) / 0.3), "#ffe14d", 0.08); } });
+  // 6: Zwei Mamas
+  S.push({ von: 6, kam: "weit", zoom: [1.05, 1.12], zeichne(t, k) { const tz = wz("zimmer", 6), sa = t > tz - 0.2;
+    for (const [x, ph] of [[-0.75, 0], [0.25, 1.3]]) F(k, "mama", x, -2.1, { t, ph, arme: sa ? [[25, 60], [100, -10]] : [[25, 60], [25, 60]], mund: sa ? "spricht" : "sauer", sprechen: sa && t < E[6] ? 0.5 + 0.5 * Math.abs(Math.sin(t * 14)) : 0, augen: "sauer", blinzel: blinzel(t, ph), spiegel: x > 0 });
+    M(k, t); F(k, "kind", 0.3, 0.3, { t, mund: "sorge", augen: "gross", arme: [[20, 30], [20, 30]], schweiss: true, blick: -1 });
+    if (sa) text("ZIMMER AUFRÄUMEN!", W / 2, H * 0.2, 100 * pop((t - tz + 0.2) / 0.3), "#ff6a5a"); } });
+  // 7: Papa holen (tuer): Papa kommt rein
+  S.push({ von: 7, kam: "tuer", zoom: [1.0, 1.06], zeichne(t, k) { const u = ease((t - Z[7]) / 1.6); F(k, "papa", 0.2, lerp(-4.7, -2.6, u), { t, gehen: u < 1 ? (t - Z[7]) * 6.5 : null, mund: "zu", blinzel: blinzel(t, 0.2) });
+    F(k, "kind", lerp(-0.45, -0.25, ease((t - Z[7]) / 1.2)), lerp(-1.9, -2.3, ease((t - Z[7]) / 1.2)), { t, gehen: t < Z[7] + 1.2 ? (t - Z[7]) * 9 : null, arme: [[40, 30], [150, -20]], mund: "sorge", blick: 1, schweiss: true }); } });
+  // 8: Papa: „Lass mich mal ran“ (weit, an der Maschine)
+  S.push({ von: 8, kam: "nah", zoom: [1.12, 1.2], fokus: [0.1, 1.0, -1.0], zeichne(t, k) { M(k, t); F(k, "papa", 0.45, -1.3, { t, arme: [[10, 0], [125, -60]], mund: "grinst", sprechen: mundAuf(8, t), augen: "normal", blinzel: blinzel(t, 0.8), blick: -1 }); } });
+  // 9: roter Knopf, Pling ×3
+  S.push({ von: 9, kam: "nah", zoom: [1.25, 1.35], zeichne(t, k) { const tp = [], z = P.zeilen[9].woerter; for (const w of z) if (/pling/i.test(w[2])) tp.push(w[0]); const n = tp.filter(x => t >= x).length;
+    const m = M(k, t, 1, n ? 1 : 0); const pk = proj(k, [0.45, 0, -1.3]);
+    F(k, "papa", 0.45, -1.3, { t, arme: [[10, 0], [70 + (n ? 5 : 0), -20]], mund: n ? "o" : "grinst", augen: n ? "gross" : "normal", blick: -1 });
+    tp.forEach((x, i) => { blitzEffekt(m.duese[0] - m.w * (0.3 + i * 0.35), m.duese[1] - m.h * 0.1 * i, m.w * 1.2, t > x ? 1 - (t - x) / 0.35 : 0); if (t > x) text("PLING!", W * (0.3 + 0.2 * i), H * (0.18 + 0.06 * i), 125 * pop((t - x) / 0.3), "#ffe14d", (i - 1) * 0.12); }); } });
+  // 10: Sieben Papas streiten
+  S.push({ von: 10, kam: "weit", zoom: [1.0, 1.08], zeichne(t, k) { const pos = [[-0.9, -3.2], [0.4, -3.0], [-0.35, -2.6], [0.8, -2.2], [-1.0, -1.7], [0.1, -1.5], [0.85, -0.9]];
+    pos.forEach(([x, z], i) => F(k, "papa", x, z, { t, ph: i * 0.9, spiegel: i % 2 === 0, arme: [[30 + 60 * Math.abs(Math.sin(t * 3 + i)), 40], [100 + 30 * Math.sin(t * 4 + i), -30]], mund: "spricht", sprechen: 0.4 + 0.6 * Math.abs(Math.sin(t * 11 + i * 2)), augen: "sauer", blinzel: blinzel(t, i) }));
+    M(k, t); F(k, "kind", -0.05, 0.35, { t, arme: [[170, -150], [10, 0]], mund: "sorge", augen: "zu" }); } });
+  // 11: Opa kommt rein (tuer)
+  S.push({ von: 11, kam: "tuer", zoom: [1.0, 1.1], zeichne(t, k) { const u = ease((t - Z[11]) / 2.4); F(k, "opa", 0.15, lerp(-4.6, -2.9, u), { t, gehen: u < 1 ? (t - Z[11]) * 4.5 : null, arme: [[10, 0], [-10, 0]], mund: "zu", augen: "normal", blinzel: blinzel(t, 0.4) });
+    for (const [x, z, i] of [[-0.75, -3.0, 0], [0.75, -2.9, 1]]) F(k, "papa", x, z, { t, ph: i, spiegel: i === 0, mund: "spricht", sprechen: 0.4 + 0.5 * Math.abs(Math.sin(t * 11 + i)), arme: [[60, 30], [70, -20]], augen: "sauer" }); } });
+  // 12: Opa an der Maschine, spricht
+  S.push({ von: 12, kam: "nah", zoom: [1.15, 1.25], fokus: [0.1, 1.0, -1.0], zeichne(t, k) { const m = M(k, t); F(k, "opa", 0.48, -1.2, { t, arme: [[10, 0], [85, -15]], mund: "grinst", sprechen: mundAuf(12, t), augen: t > wz("fünfzig", 12) ? "zu" : "normal", blinzel: blinzel(t, 0.9), blick: -1 }); } });
+  // 13: Stecker ziehen, zwinkern
+  S.push({ von: 13, kam: "nah", zoom: [1.1, 1.18], zeichne(t, k) { const ts = wz("stecker", 13) + 0.2, aus = t > ts, m = M(k, t, aus ? 0 : 1);
+    F(k, "opa", 0.48, -1.2, { t, arme: [[10, 0], [aus ? 150 : 100, aus ? -30 : -20]], haelt: [null, aus ? (x, y, D) => { X.fillStyle = "#e9e9e9"; rrect(x - D * 0.1, y - D * 0.3, D * 0.2, D * 0.18, D * 0.03); X.fill(); X.strokeStyle = OL; X.lineWidth = D * 0.03; X.stroke(); linie([[x - D * 0.05, y - D * 0.3], [x - D * 0.05, y - D * 0.4]], D * 0.03); linie([[x + D * 0.05, y - D * 0.3], [x + D * 0.05, y - D * 0.4]], D * 0.03); } : null],
+      mund: "grinst", augen: t > wz("zugezwinkert", 13) ? "zwinker" : "normal", blick: 1 }); } });
+  // 14: Opa nah: „Was glaubst du, warum du zwei Omas hast?“
+  S.push({ von: 14, kam: "nah", zoom: [1.75, 1.95], fokus: [0.48, 1.45, -1.2], zeichne(t, k) { M(k, t, 0); F(k, "opa", 0.48, -1.2, { t, arme: [[10, 0], [130, -60]], mund: "grinst", sprechen: mundAuf(14, t), augen: t > E[14] - 0.4 ? "zwinker" : "normal", blick: 1 }); } });
+  // 15: Zwei Omas winken in der Tür, du staunst
+  S.push({ von: 15, kam: "tuer", zoom: [1.0, 1.1], zeichne(t, k) { const tw = wz("gewunken", 15) - 0.3, w = t > tw ? Math.sin((t - tw) * 9) * 25 : 0;
+    for (const [x, ph, sg] of [[0.05, 0, false], [0.55, 1.0, true]]) F(k, "oma", x, -3.7, { t, ph, spiegel: sg, arme: [[10, 0], [150 + w, -20]], mund: "lacht", blinzel: blinzel(t, ph) });
+    F(k, "kind", -0.32, -2.05, { t, arme: [[20, 30], [20, 30]], mund: "o", augen: "gross", blick: 1 }); } });
+  return S;
+}
+let S;
+// ---------- Untertitel: ein Wort, weiß, schwarze Kontur, wie im Vorbild ----------
+function untertitel(t) { for (const z of P.zeilen) for (const [a, b, w] of z.woerter) if (t >= a && t < Math.max(b, a + 0.12)) { const u = (t - a) / 0.12; text(w.replace(/[„“"]/g, "").toUpperCase(), W / 2, H * 0.77, 112 * (u < 1 ? lerp(0.85, 1, ease(u)) : 1)); return; } }
+// ---------- Bild zeichnen ----------
+window.renderAt = t => {
+  let i = 0; while (i + 1 < S.length && t >= Z[S[i + 1].von] - 0.05) i++;
+  const e = S[i], t0 = i ? Z[e.von] - 0.05 : 0, t1 = i + 1 < S.length ? Z[S[i + 1].von] - 0.05 : P.dauer + 1.6, u = cl((t - t0) / Math.max(0.1, t1 - t0)), k = KAM[e.kam];
+  const z = lerp(e.zoom[0], e.zoom[1], ease(u)); let fx = W / 2, fy = H * 0.55; if (e.fokus) { const p = proj(k, e.fokus); fx = p.x; fy = p.y; }
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = "#000"; X.fillRect(0, 0, W, H);
+  X.setTransform(z, 0, 0, z, fx - fx * z + (W / 2 - fx) * (z - 1) / z * 0, fy - fy * z); X.drawImage(BG[e.kam], 0, 0, W, H); e.zeichne(t, k);
+  X.setTransform(1, 0, 0, 1, 0, 0); untertitel(t);
+};
+(async () => { P = await (await fetch(Q.get("plan") || "plan_final.json")).json(); Z = P.zeilen.map(z => z.start); E = P.zeilen.map(z => z.start + z.dauer);
+  await Promise.all(["weit", "tuer", "nah"].map(lade)); await document.fonts.load('900 100px "Inter Display"'); await document.fonts.load('900 100px Inter'); S = einst();
+  window.DAUER = P.dauer + 1.6; window.GRENZEN = S.map((e, i) => i + 1 < S.length ? Z[S[i + 1].von] : window.DAUER); window.bereit = true; })();
+</script></body></html>

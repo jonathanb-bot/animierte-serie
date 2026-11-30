@@ -1,0 +1,138 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- strich-01: Küche im Look des Vorbilds (salbeigrüne Wände, cremefarbene Schränke, Terrakotta-Fliesen, mintgrüner Kühlschrank,
+     weiße Tür hinten). Wird als Standbild gerendert (?kamera=weit|theke|tuer), die Figuren zeichnet strich.html darüber. -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.min.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+const q = new URLSearchParams(location.search), W = +(q.get("w") || 1440), H = +(q.get("h") || 2560);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1); document.body.appendChild(renderer.domElement);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.38;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const tex = (w, h, fn, rep) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
+const M = (o) => new THREE.MeshStandardMaterial(o);
+const box = (w, h, d, m, r = 0) => { const g = r ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d); const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; return x; };
+const zyl = (r0, r1, h, m, s = 32) => { const x = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, s), m); x.castShadow = x.receiveShadow = true; return x; };
+const an = (o, x, y, z, p = scene) => { o.position.set(x, y, z); p.add(o); return o; };
+// Raum: Breite 2.8 (x −1.4…1.4), Länge 6 (z −4…2), Höhe 2.6
+const BR = 1.4, Z0 = -4, Z1 = 2.2, HO = 2.6;
+// Texturen
+const fliesen = tex(1024, 1024, (x, w, h) => { const n = 4, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = rnd() * 18 - 9; x.fillStyle = `rgb(${158 + v},${92 + v * .6},${66 + v * .4})`; x.fillRect(i * s, j * s, s, s);
+  for (let k = 0; k < 40; k++) { x.fillStyle = `rgba(${rnd() < .5 ? "90,40,20" : "230,170,130"},${rnd() * .06})`; x.beginPath(); x.ellipse(i * s + rnd() * s, j * s + rnd() * s, rnd() * 40 + 10, rnd() * 20 + 5, rnd() * 3, 0, 7); x.fill(); } }
+  x.strokeStyle = "#8a6a55"; x.lineWidth = 7; for (let i = 0; i <= n; i++) { x.beginPath(); x.moveTo(i * s, 0); x.lineTo(i * s, h); x.stroke(); x.beginPath(); x.moveTo(0, i * s); x.lineTo(w, i * s); x.stroke(); } }, [BR * 2 / 1.5, (Z1 - Z0) / 1.5]);
+const wand = tex(512, 512, (x, w, h) => { x.fillStyle = "#8da285"; x.fillRect(0, 0, w, h); for (let k = 0; k < 600; k++) { x.fillStyle = `rgba(${rnd() < .5 ? "255,255,240" : "40,60,40"},${rnd() * .025})`; x.fillRect(rnd() * w, rnd() * h, rnd() * 30, rnd() * 30); } }, [3, 2]);
+const holz = tex(1024, 256, (x, w, h) => { x.fillStyle = "#8a5634"; x.fillRect(0, 0, w, h); for (let k = 0; k < 90; k++) { x.strokeStyle = `rgba(${rnd() < .5 ? "60,30,15" : "180,120,80"},${rnd() * .25})`; x.lineWidth = rnd() * 3 + 1; x.beginPath(); const y = rnd() * h; x.moveTo(0, y); for (let i = 0; i <= 10; i++) x.lineTo(i * w / 10, y + Math.sin(i + k) * 4); x.stroke(); } }, [2, 1]);
+// Materialien
+const mWand = M({ map: wand, roughness: 0.95 }), mDecke = M({ color: "#efe9dc", roughness: 1 }), mBoden = M({ map: fliesen, roughness: 0.6 });
+const mCreme = M({ color: "#ece3cc", roughness: 0.55 }), mCremeD = M({ color: "#ddd2b6", roughness: 0.6 }), mHolz = M({ map: holz, roughness: 0.5 });
+const mMessing = M({ color: "#b9975b", roughness: 0.3, metalness: 0.9 }), mStahl = M({ color: "#b8bcc0", roughness: 0.25, metalness: 0.9 });
+const mMint = new THREE.MeshPhysicalMaterial({ color: "#9cc9b8", roughness: 0.35, clearcoat: 0.6 }), mWeiss = M({ color: "#f3f0e8", roughness: 0.5 }), mSchwarz = M({ color: "#1d1d1f", roughness: 0.4 });
+// Boden, Decke, Wände
+const boden = an(new THREE.Mesh(new THREE.PlaneGeometry(BR * 2, Z1 - Z0), mBoden), 0, 0, (Z0 + Z1) / 2); boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true;
+const decke = an(new THREE.Mesh(new THREE.PlaneGeometry(BR * 2, Z1 - Z0), mDecke), 0, HO, (Z0 + Z1) / 2); decke.rotation.x = Math.PI / 2;
+{ const FZ_ = -0.9, FB_ = 1.15, FH_ = 1.25, FY_ = 1.55, d = 0.1, x0 = -BR - d / 2;
+  an(box(d, HO, (FZ_ - FB_ / 2) - Z0, mWand), x0, HO / 2, (Z0 + FZ_ - FB_ / 2) / 2);
+  an(box(d, HO, Z1 - (FZ_ + FB_ / 2), mWand), x0, HO / 2, (Z1 + FZ_ + FB_ / 2) / 2);
+  an(box(d, FY_ - FH_ / 2, FB_, mWand), x0, (FY_ - FH_ / 2) / 2, FZ_);
+  an(box(d, HO - FY_ - FH_ / 2, FB_, mWand), x0, (HO + FY_ + FH_ / 2) / 2, FZ_); }
+const wandR = an(new THREE.Mesh(new THREE.PlaneGeometry(Z1 - Z0, HO), mWand), BR, HO / 2, (Z0 + Z1) / 2); wandR.rotation.y = -Math.PI / 2; wandR.receiveShadow = true;
+const wandV = an(new THREE.Mesh(new THREE.PlaneGeometry(BR * 2, HO), mWand), 0, HO / 2, Z1); wandV.rotation.y = Math.PI;
+// Rückwand mit Türöffnung (0.9 breit, 2.05 hoch, Mitte x=0.15)
+const TX = 0.1, TB = 0.95, TH = 2.08;
+an(box(BR + TX - TB / 2, HO, 0.12, mWand), (-BR + TX - TB / 2) / 2, HO / 2, Z0 - 0.06);
+an(box(BR - TX - TB / 2, HO, 0.12, mWand), (BR + TX + TB / 2) / 2, HO / 2, Z0 - 0.06);
+an(box(TB, HO - TH, 0.12, mWand), TX, (HO + TH) / 2, Z0 - 0.06);
+for (const s of [-1, 1]) an(box(0.07, TH + 0.07, 0.16, mWeiss), TX + s * (TB / 2 + 0.035), (TH + 0.07) / 2, Z0 - 0.04);
+an(box(TB + 0.14, 0.07, 0.16, mWeiss), TX, TH + 0.035, Z0 - 0.04);
+// Flur hinter der Tür: warmes Licht, helle Wand, Türblatt offen
+const flurBoden = an(new THREE.Mesh(new THREE.PlaneGeometry(3, 2.2), M({ color: "#b98a62", roughness: .7 })), TX, 0.001, Z0 - 1.2); flurBoden.rotation.x = -Math.PI / 2; flurBoden.receiveShadow = true;
+an(new THREE.Mesh(new THREE.PlaneGeometry(3, HO), M({ color: "#c9b48e", roughness: 1 })), TX, HO / 2, Z0 - 2.2);
+an(box(0.8, 2.0, 0.04, mWeiss), TX + 0.35, 1.0, Z0 - 2.17); an(box(0.6, 0.45, 0.02, mHolz), TX - 0.55, 1.5, Z0 - 2.18);
+const fl = an(new THREE.PointLight("#ffc98a", 0.55, 6, 1.6), TX, 2.2, Z0 - 1.3);
+const blatt = new THREE.Group(); an(blatt, TX - TB / 2 + 0.03, 0, Z0 - 0.08); const tb = box(TB - 0.06, TH - 0.02, 0.04, mWeiss); tb.position.set((TB - 0.06) / 2, TH / 2, 0); blatt.add(tb);
+for (const [yy, hh] of [[0.55, 0.75], [1.5, 0.75]]) { const p = box(TB - 0.3, hh, 0.012, mCremeD); p.position.set((TB - 0.06) / 2, yy, 0.025); blatt.add(p); }
+const kl = zyl(0.025, 0.025, 0.12, mMessing); kl.rotation.z = Math.PI / 2; kl.position.set(TB - 0.16, 1.02, 0.06); blatt.add(kl); blatt.rotation.y = -1.25;
+// Sockelleisten
+for (const s of [-1, 1]) an(box(0.02, 0.09, Z1 - Z0, mWeiss), s * (BR - 0.01), 0.045, (Z0 + Z1) / 2);
+// Rechte Zeile: Unterschränke mit Holzplatte (z −2.6 … 1.6), Herd, Oberschränke, Kühlschrank hinten rechts
+const UT = 0.6, UH = 0.88, za = -2.55, ze = 1.8, xs = BR - UT / 2;
+for (let z = za; z < ze - 0.01; z += 0.6) { const k = an(box(UT - 0.02, UH - 0.1, 0.58, mCreme, 0.01), xs, 0.1 + (UH - 0.1) / 2, z + 0.3);
+  const f = box(0.012, UH - 0.22, 0.46, mCremeD); f.position.set(-UT / 2 + 0.003, 0, 0); k.add(f);
+  const g = zyl(0.012, 0.012, 0.14, mMessing); g.rotation.x = Math.PI / 2; g.position.set(-UT / 2 - 0.02, UH / 2 - 0.2, 0.15); k.add(g); }
+an(box(UT - 0.06, 0.1, ze - za, M({ color: "#2b2622", roughness: .8 })), xs + 0.03, 0.05, (za + ze) / 2);
+an(box(UT + 0.04, 0.045, ze - za + 0.02, mHolz), xs - 0.02, UH + 0.02, (za + ze) / 2);
+an(new THREE.Mesh(new THREE.PlaneGeometry(ze - za, 0.55), M({ color: "#e9e4d8", roughness: .4 })), BR - 0.005, UH + 0.3, (za + ze) / 2).rotation.y = -Math.PI / 2;   // Fliesenspiegel
+// Herd
+an(box(0.5, 0.012, 0.56, mSchwarz), xs, UH + 0.048, -1.2);
+for (const [dx, dz] of [[-.12, -.13], [-.12, .13], [.12, -.13], [.12, .13]]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.006, 8, 32), mStahl); r.rotation.x = Math.PI / 2; an(r, xs + dx, UH + 0.056, -1.2 + dz); }
+const topf = an(zyl(0.12, 0.11, 0.14, mStahl), xs + 0.1, UH + 0.13, -1.33); an(zyl(0.125, 0.125, 0.012, mStahl), xs + 0.1, UH + 0.205, -1.33);
+const kessel = an(zyl(0.07, 0.1, 0.17, mMint), xs - 0.1, UH + 0.14, -1.06); an(zyl(0.015, 0.015, 0.03, mSchwarz), xs - 0.1, UH + 0.24, -1.06);
+// Schneidebrett, Gläser, Kräuter
+an(box(0.3, 0.02, 0.4, mHolz, 0.005), xs - 0.05, UH + 0.052, 0.3);
+for (let i = 0; i < 3; i++) an(zyl(0.04, 0.035, 0.11, new THREE.MeshPhysicalMaterial({ color: "#d8e6e0", roughness: .1, transmission: .7, thickness: .02 })), BR - 0.12, UH + 0.1, 0.9 + i * 0.1);
+const kt = an(zyl(0.07, 0.06, 0.12, M({ color: "#c87a52", roughness: .8 })), BR - 0.14, UH + 0.1, 1.35);
+for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), M({ color: "#5e8a4a", roughness: .9 })); an(b, BR - 0.14 + (rnd() - .5) * .1, UH + 0.2 + rnd() * .08, 1.35 + (rnd() - .5) * .1); }
+// Oberschränke
+for (let z = -2.55; z < 1.2; z += 0.6) { const k = an(box(0.34, 0.72, 0.58, mCreme, 0.01), BR - 0.17, 1.86, z + 0.3); const f = box(0.012, 0.6, 0.48, mCremeD); f.position.set(-0.17, 0, 0); k.add(f);
+  const g = zyl(0.011, 0.011, 0.12, mMessing); g.position.set(-0.19, -0.24, 0.17); k.add(g); }
+an(box(0.36, 0.06, 3.8, mCreme), BR - 0.18, 2.25, -0.65);
+// Dunstabzug über dem Herd
+an(box(0.44, 0.14, 0.62, mStahl, 0.01), BR - 0.24, 1.43, -1.2);
+// Kühlschrank hinten rechts (mint, abgerundet)
+const kuehl = an(box(0.66, 1.78, 0.66, mMint, 0.06), BR - 0.36, 0.89, -3.2);
+const kg = zyl(0.016, 0.016, 0.7, mStahl); kg.position.set(-0.36, 0.25, 0.25); kuehl.add(kg);
+const kg2 = zyl(0.016, 0.016, 0.3, mStahl); kg2.position.set(-0.36, -0.5, 0.25); kuehl.add(kg2);
+for (const [yy, zz, c] of [[0.45, -0.1, "#f3e7a8"], [0.25, 0.08, "#f2d0c0"], [0.6, 0.12, "#cfe0f0"]]) { const z_ = box(0.004, 0.12, 0.1, M({ color: c, roughness: 1 })); z_.position.set(-0.335, yy, zz); kuehl.add(z_); }
+// Linke Wand: Fenster mit Licht, Fensterbank mit Pflanze, Oberschrank vorne links, Mülleimer
+const FZ = -0.9, FB = 1.15, FH = 1.25, FY = 1.55;
+const glas = an(new THREE.Mesh(new THREE.PlaneGeometry(FB, FH), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.3, 2.0), side: THREE.DoubleSide })), -BR - 0.09, FY, FZ); glas.rotation.y = Math.PI / 2;
+for (const s of [-1, 1]) an(box(0.06, FH + 0.1, 0.06, mWeiss), -BR + 0.03, FY, FZ + s * (FB / 2 + 0.03));
+for (const s of [-1, 1]) an(box(0.06, 0.06, FB + 0.12, mWeiss), -BR + 0.03, FY + s * (FH / 2 + 0.03), FZ);
+an(box(0.04, FH, 0.04, mWeiss), -BR + 0.02, FY, FZ); an(box(0.04, 0.04, FB, mWeiss), -BR + 0.02, FY + 0.15, FZ);
+an(box(0.2, 0.035, FB + 0.2, mWeiss), -BR + 0.1, FY - FH / 2 - 0.05, FZ);
+const tp = an(zyl(0.07, 0.055, 0.12, M({ color: "#c47a50", roughness: .8 })), -BR + 0.11, FY - FH / 2 + 0.03, FZ + 0.3);
+for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), M({ color: i % 3 ? "#5f8f4e" : "#4c7a3e", roughness: .9 })); b.scale.set(1, 1.6, 0.6); an(b, -BR + 0.11 + (rnd() - .5) * .14, FY - FH / 2 + 0.16 + rnd() * .2, FZ + 0.3 + (rnd() - .5) * .16); }
+an(box(0.34, 0.72, 0.9, mCreme, 0.01), -BR + 0.17, 1.86, 1.2);
+an(box(0.012, 0.6, 0.8, mCremeD), -BR + 0.345, 1.86, 1.2);
+const muell = an(box(0.3, 0.62, 0.36, mStahl, 0.04), -BR + 0.2, 0.31, -2.2); an(box(0.31, 0.04, 0.37, mSchwarz, 0.015), -BR + 0.2, 0.64, -2.2);
+// Bild an der linken Wand
+const bild = an(box(0.02, 0.36, 0.28, mHolz), -BR + 0.01, 1.62, 0.6); const bi = an(new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.3), M({ map: tex(128, 160, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#e9c99a"); g.addColorStop(1, "#7fa38a"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = "#4d6d5a"; x.beginPath(); x.moveTo(0, h * .7); x.quadraticCurveTo(w * .5, h * .4, w, h * .75); x.lineTo(w, h); x.lineTo(0, h); x.fill(); }), roughness: 1 })), -BR + 0.022, 1.62, 0.6); bi.rotation.y = Math.PI / 2;
+// Deckenlampe
+{ const l = an(zyl(0.22, 0.26, 0.08, M({ color: "#fffaf0", emissive: "#ffe9c8", emissiveIntensity: 0.6 })), 0, HO - 0.04, -0.4); l.castShadow = false; }
+// Licht: weiches Fensterlicht von links, warmes Deckenlicht, Himmel/Boden
+scene.add(new THREE.HemisphereLight("#ffeedd", "#6a4a36", 0.32));
+const sonne = new THREE.DirectionalLight("#ffd9a8", 4.2); sonne.position.set(-6, 3.0, -0.2); sonne.target.position.set(0.6, 0.0, -1.3); scene.add(sonne, sonne.target);
+sonne.castShadow = true; sonne.shadow.mapSize.set(4096, 4096); sonne.shadow.radius = 9; sonne.shadow.bias = -0.0004; sonne.shadow.normalBias = 0.02;
+Object.assign(sonne.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 });
+const dl = new THREE.PointLight("#ffd8a8", 1.6, 7, 1.4); dl.position.set(0, HO - 0.3, -0.4); dl.castShadow = true; dl.shadow.mapSize.set(2048, 2048); dl.shadow.radius = 12; scene.add(dl);
+const fensterLicht = new THREE.RectAreaLight ? null : null;
+const fill = new THREE.PointLight("#ffe8cc", 0.7, 8, 1.5); fill.position.set(0, 1.6, 1.8); scene.add(fill);
+
+// Details: Utensilienbecher, Obstschale, Wanduhr, Brotkasten, Teppich, Lichtschalter
+{ const ub = an(zyl(0.055, 0.05, 0.14, M({ color: "#d9cbb0", roughness: .7 })), BR - 0.12, UH + 0.11, -0.45);
+  for (let i = 0; i < 5; i++) { const st = zyl(0.008, 0.008, 0.28, i % 2 ? mHolz : mStahl, 8); st.rotation.set((rnd() - .5) * .4, 0, (rnd() - .5) * .4); an(st, BR - 0.12 + (rnd() - .5) * .04, UH + 0.24, -0.45 + (rnd() - .5) * .04); }
+  an(zyl(0.14, 0.09, 0.07, M({ color: "#3e6b8c", roughness: .4 })), xs - 0.05, UH + 0.08, 0.95);
+  for (const [c, dx, dz] of [["#d9452e", 0, 0], ["#e7b23a", .06, .05], ["#86a83c", -.05, .06], ["#d9452e", .03, -.06]]) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), M({ color: c, roughness: .5 })); an(f, xs - 0.05 + dx, UH + 0.13, 0.95 + dz); }
+  an(box(0.3, 0.2, 0.42, mHolz, 0.03), xs + 0.05, UH + 0.14, -2.1);
+  const uhr = an(zyl(0.17, 0.17, 0.03, mWeiss), -BR + 0.02, 2.05, -0.1); uhr.rotation.z = Math.PI / 2;
+  const zif = an(new THREE.Mesh(new THREE.CircleGeometry(0.15, 32), M({ map: tex(256, 256, (x, w) => { x.fillStyle = "#fbf7ee"; x.fillRect(0, 0, w, w); x.fillStyle = "#333"; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.fillRect(w / 2 + Math.cos(a) * w * .4 - 4, w / 2 + Math.sin(a) * w * .4 - 4, 8, 8); } x.strokeStyle = "#222"; x.lineWidth = 8; x.beginPath(); x.moveTo(w / 2, w / 2); x.lineTo(w / 2 + 50, w / 2 - 40); x.moveTo(w / 2, w / 2); x.lineTo(w / 2 - 10, w / 2 - 90); x.stroke(); }), roughness: .6 })), -BR + 0.04, 2.05, -0.1); zif.rotation.y = Math.PI / 2;
+  const tep = an(new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.6), M({ map: tex(256, 512, (x, w, h) => { x.fillStyle = "#7a4a3a"; x.fillRect(0, 0, w, h); x.strokeStyle = "#d9b98a"; x.lineWidth = 10; x.strokeRect(18, 18, w - 36, h - 36); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#a86a4a" : "#5a3a30"; x.fillRect(40, 50 + i * 52, w - 80, 26); } }), roughness: 1 })), -0.25, 0.004, -1.6); tep.rotation.x = -Math.PI / 2; tep.receiveShadow = true;
+  an(box(0.02, 0.12, 0.08, mWeiss), -BR + 0.01, 1.15, -2.9); }
+// Kameras
+const KAM = {
+  weit: { pos: [-0.1, 1.05, 2.05], ziel: [0.15, 0.92, -3.5], fov: 64 },        // durch die ganze Küche auf die Tür (wie Vorbild)
+  theke: { pos: [-0.85, 1.2, 0.35], ziel: [1.4, 1.0, -0.75], fov: 56 },      // Blick auf die Arbeitsplatte rechts (Maschine)
+  tuer: { pos: [-0.05, 1.0, -0.6], ziel: [0.12, 1.0, -4.5], fov: 60 },
+  nah: { pos: [-0.05, 0.95, 1.7], ziel: [0.03, 0.62, -1.0], fov: 62 },        // nah an der Maschine (steht bei x −0.45, z 0.2)         // näher an der Tür (Mama, Opa, Omas kommen rein)
+};
+const k = KAM[q.get("kamera") || "weit"]; const cam = new THREE.PerspectiveCamera(k.fov, W / H, 0.05, 50); cam.position.set(...k.pos); cam.lookAt(...k.ziel);
+renderer.render(scene, cam); window.bild = () => renderer.domElement.toDataURL("image/png"); window.bereit = true;
+</script></body></html>
