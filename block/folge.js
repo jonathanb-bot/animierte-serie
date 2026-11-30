@@ -80,6 +80,8 @@ export const ring = (n, r0, r1, t, o = {}) => { for (let i = 0; i < n; i++) { co
   schatten((o.start ?? 0) + i, (o.cx ?? 0) + Math.cos(a) * r, (o.cz ?? 0) + Math.sin(a) * r, Math.atan2(-Math.cos(a), -Math.sin(a)), { g: o.g ?? 1.6, kriech: 0.5 + 0.4 * Math.sin(t * 1.3 + i), aufl: o.aufl ? o.aufl(i, a, r) : 0 }); } };
 
 // ---------- Zustand pro Bild (Folge kann ihn in grund() und in Einstellungen setzen) ----------
+// Z_.menge.ohne = (x, z, p) => true blendet Leute an Weltpunkten aus, die in Objekten stünden (Issue #49, Folge 6).
+const r0ohne = (m) => typeof m.ohne === "function";
 export const Z_ = { menge: null, vignette: 0.35, zaehler: null, plus: null, mengeZahl: null, fovQuer: FOV_QUER };
 // Zahlen über der Menge ohne die Leute, die für die Kamera ausgeblendet sind: Z_.mengeZahl = { text: (i) => "3", farbe }
 // Akku über der Menge statt Zahl (Folge 5): Z_.mengeZahl = { akku: (i) => prozent, groesse }
@@ -126,6 +128,7 @@ export function start(o = {}) {
       if (!VERSTECK.has(key)) { const set = new Set(); const b2 = Math.min(bis, F.DAUER);
         for (const qq of [0.01, 0.2, 0.4, 0.6, 0.8, 0.99]) { const r = window.renderAt(von + (b2 - von) * qq, true); if (!r.menge) continue;
           Rq.MENGE.forEach((p, i) => { if (Rq.mengeImWeg(p, r.kam, r.ziel, r.frei, r.menge.dx ?? 0, r.menge.dz ?? 0)) set.add(i); }); }
+        if (r0ohne(m)) Rq.MENGE.forEach((p, i) => { if (m.ohne(p.x + (m.dx ?? 0), p.z + (m.dz ?? 0), p)) set.add(i); });   // 30.11. (#49): niemand steckt in Brunnen, Baum, Bank, Stand
         VERSTECK.set(key, set); return window.renderAt(t); }
       Rq.mengeSetzen(t, { sichtbar: true, armeHoch: m.armeHoch ?? (() => 0), huepf: m.huepf ?? (() => 0), licht: m.licht ?? (tag ? 1 : 0.5), dx: m.dx ?? 0, dz: m.dz ?? 0, versteckt: VERSTECK.get(key) });
       if (Z_.mengeZahl) { const mz = Z_.mengeZahl; Rq.MENGE.forEach((p, i) => { if (p.weg) return; if (mz.akku) return Al.kopfakku(new THREE.Vector3(p.x + (m.dx ?? 0), 5.5 * p.s, p.z + (m.dz ?? 0)), mz.akku(i), { groesse: mz.groesse ?? 0.8 }); Al.kopfzahl(new THREE.Vector3(p.x + (m.dx ?? 0), 5.6 * p.s, p.z + (m.dz ?? 0)), mz.text(i), { groesse: mz.groesse ?? 0.8, farbe: mz.farbe ?? "#4ef07a" }); }); }

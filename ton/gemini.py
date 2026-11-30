@@ -136,6 +136,9 @@ def _post(body: dict) -> dict:
                     if versuch == 7 or e.code not in (429, 500, 502, 503, 504):
                         raise RuntimeError(f"Gemini-TTS: HTTP {e.code}: {info[:300]}") from e
                     time.sleep(min(120, 15 * (versuch + 1)))
+                except (ConnectionError, TimeoutError, urllib.error.URLError, OSError) as e:   # 30.11.: Verbindung abgerissen → neu versuchen
+                    if isinstance(e, urllib.error.HTTPError) or versuch == 7: raise
+                    time.sleep(min(120, 15 * (versuch + 1)))
             raise RuntimeError("Gemini-TTS: keine Antwort")
         except KontingentErschoepft:
             if _aktiv + 1 >= len(SCHLUESSEL):

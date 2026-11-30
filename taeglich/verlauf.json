@@ -1990,6 +1990,58 @@
         "lufs": -19.5,
         "dauer_s": 71.35
       }
+    },
+    {
+      "id": "block-b06",
+      "datum": "2026-11-30",
+      "titel": "In meiner Stadt bekommst du zehn Euro für jedes Nein",
+      "emoji": "🙅",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Akku-Tonlage, nur Auswahl), Mama Kore, Opa Gacrux, Papa Orus – Gemini, unbearbeitet (Issue #41)",
+      "thema": "Für jedes Nein 10 €, jedes Ja kostet 50 €. Ich habe eine Million, kann mir aber kein Eis kaufen (offene Frage). Mama fragt nach Frühstück (Nein, +10), Opa sagt seit drei Wochen nur Nein und hat mehr Geld als die Bank. Problem: Beim Bäcker sagt Papa auf „Möchten Sie bezahlen?“ Nein – und 2.000 Leute hinter ihm auch; die ganze Stadt ist Millionär und hat Hunger, sogar der Präsident sagt im Fernsehen nur Nein, weltweit kein Brot verkauft. Twist: Ich sage nichts, ich nicke nur – Eis für 0 €, eine Stunde später nickt die ganze Stadt. Zweiter Twist: neue Regel „Jedes Nicken kostet hundert Euro“ – und Opa nickt beim Fernsehen jeden Abend ein.",
+      "kulisse": "Buntdorf-Platz mit Menge, Bäcker- und Eisstand, Küche, Opas Stube (Fernseher), Aula als Pressekonferenz",
+      "elemente": [
+        "O.marktstand (Bäcker/Eis, neu)",
+        "O.eiswaffel (neu)",
+        "Z_.menge.ohne – niemand steht in Brunnen/Bäumen/Bänken (neu, #49)",
+        "Fernseher mit Live-Bild (Präsident)",
+        "Geld-Zähler mit +10/−50/−100",
+        "Zahl/Text über der ganzen Menge",
+        "Figurenstimmen Mama/Opa/Papa (#47)"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt bekommst du zehn Euro für jedes Nein – aber jedes Ja kostet fünfzig. Ich habe eine Million auf dem Konto und kann mir trotzdem kein Eis kaufen. Bis ich eine Idee hatte … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "nein",
+        "geld"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, you get ten dollars for every no",
+        "beschreibung": "In my town, you get ten dollars for every no – but every yes costs fifty. I have a million dollars and still can't buy a single ice cream. Until I had an idea … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "no",
+          "money",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?"
+      }
     }
   ]
 }

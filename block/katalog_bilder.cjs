@@ -2,7 +2,7 @@
 // → block/katalog/<name>.jpg und block/katalog/uebersicht.jpg (Kontaktbogen mit Namen). Server: python3 -m http.server 8767 --directory block
 const { chromium } = require("playwright"); const path = require("path"); const fs = require("fs"); const { execFileSync } = require("child_process");
 const ORDNER = path.join(__dirname, "katalog");
-(async () => { const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+(async () => { await require("./server.cjs")(); const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const p = await b.newPage({ viewport: { width: 720, height: 1280 } }); p.on("pageerror", e => console.log("[fehler]", e.message)); p.on("console", m => { if (!/GL Driver|404/.test(m.text())) console.log("[seite]", m.text()); });
   await p.goto("http://127.0.0.1:8767/katalog.html"); await p.waitForFunction(() => window.bereit === true, null, { timeout: 180000 });
   const alle = await p.evaluate(() => window.NAMEN), gruppen = await p.evaluate(() => window.GRUPPEN); const arg = process.argv[2] || "alle";

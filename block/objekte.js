@@ -652,3 +652,36 @@ export const suppenteller = ({ suppe = "#e0603a", teller = "#f8f8fa" } = {}) => 
   for (let i = 0; i < 5; i++) { const a = i * 1.3; an(g, kugel(0.05, mat("#3aa84a", 0.6), 8), Math.cos(a) * 0.3, 0.31, Math.sin(a) * 0.3).scale.set(1, 0.3, 1); }
   const l = an(g, rb(0.11, 0.04, 0.9, 0.02, metall("#cfd2d8")), 0.5, 0.36, 0.25); l.rotation.set(-0.25, 0.7, 0); return g; };
 
+// Marktstand (30.11., Folge 6 „Nein“): Theke mit Kasse, vier Pfosten, gestreiftes Dach (Unterkante 6,3 m → Erwachsene passen darunter), Schild vorn.
+// ware: "brot" (Brötchen, Brote, Brezeln in Körben) | "eis" (Glas-Vitrine mit 8 Eiswannen) | null. Front schaut nach +z, Verkäufer steht hinten (lokal z ≈ −1,6).
+// Theke 5,6 × 1,6 m, Oberkante 2,3 m. userData.kasse = Kassen-Display (leinwand-artige Fläche, Material tauschbar), userData.schild = Schild-Fläche.
+export const marktstand = ({ name = "BÄCKER", markise = ["#ffffff", "#e84a6a"], ware = "brot", holz = "#c8925a", breite = 5.6 } = {}) => {
+  const g = new THREE.Group(), hm = mat(holz, 0.65), hd = mat("#8a5a32", 0.6);
+  an(g, rb(breite, 2.1, 1.6, 0.08, hm), 0, 1.05, 0); an(g, rb(breite + 0.2, 0.16, 1.8, 0.04, mat("#f4f0e8", 0.45)), 0, 2.2, 0);
+  for (let i = 0; i < 6; i++) an(g, bx(0.06, 1.7, 0.02, hd), -breite / 2 + 0.47 + i * (breite - 0.94) / 5, 1.05, 0.81);   // Bretterfugen vorn
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) an(g, zyl(0.09, 0.09, 6.4, metall("#e8e8ec"), 10), sx * (breite / 2 - 0.1), 3.2, sz * 0.9 - 0.4);
+  const dachM = new THREE.MeshStandardMaterial({ map: streifenTex(markise[0], markise[1], 12), roughness: 0.8, side: THREE.DoubleSide });
+  const d = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite + 0.6, 3.2), dachM), 0, 6.75, -0.2); d.rotation.x = -Math.PI / 2 + 0.28;
+  for (let i = 0; i < 12; i++) { const z = an(g, new THREE.Mesh(new THREE.CircleGeometry((breite + 0.6) / 24, 12, 0, Math.PI), mat(i % 2 ? markise[1] : markise[0], 0.8)), -(breite + 0.6) / 2 + (i + 0.5) * (breite + 0.6) / 12, 6.3, 1.35); z.rotation.z = Math.PI; z.material.side = THREE.DoubleSide; }
+  const st = tex(1024, 200, (x, w, h) => { x.fillStyle = markise[1]; x.fillRect(0, 0, w, h); x.fillStyle = "#ffffff"; x.font = "900 128px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(name, w / 2, h / 2 + 6); });
+  g.userData.schild = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite * 0.8, breite * 0.8 * 0.195), new THREE.MeshStandardMaterial({ map: st, roughness: 0.6 })), 0, 7.65, 1.0);
+  g.userData.schild.rotation.x = -0.08;
+  // Kasse rechts auf der Theke (Display schaut zum Kunden)
+  const k = new THREE.Group(); an(k, rb(0.9, 0.5, 0.7, 0.06, plastik("#3a3e48")), 0, 0.25, 0); const ds = an(k, rb(0.7, 0.45, 0.08, 0.03, plastik("#2a2e38")), 0, 0.75, 0.15); ds.rotation.x = -0.35;
+  g.userData.kasse = an(k, new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.34), leucht(0.4, 1.6, 0.6)), 0, 0.76, 0.2); g.userData.kasse.rotation.x = -0.35;
+  an(g, k, breite / 2 - 0.75, 2.28, -0.2);
+  if (ware === "brot") { const bm = mat("#d8944a", 0.75), dm = mat("#b8743a", 0.75);
+    for (let j = 0; j < 2; j++) { const kx = -breite / 2 + 0.8 + j * 1.2; an(g, zyl(0.55, 0.45, 0.32, mat("#a8783a", 0.8), 16), kx, 2.44, 0.15);
+      for (let i = 0; i < 5; i++) { const b = an(g, kugel(0.2, j === 1 ? dm : bm, 12), kx + Math.cos(i * 1.3) * 0.25, 2.66 + (i === 4 ? 0.1 : 0), 0.15 + Math.sin(i * 1.3) * 0.25); b.scale.set(1.3, 0.7, 0.9); } }
+    for (let i = 0; i < 4; i++) { const b = an(g, zyl(0.12, 0.1, 1.25, bm, 10), -0.05 + i * 0.3, 2.42, 0.05); b.rotation.set(Math.PI / 2, 0, 0); } }   // Baguettes quer auf der Theke, mit Abstand zur Kasse
+  if (ware === "eis") { const vg = new THREE.MeshPhysicalMaterial({ color: "#dff4ff", roughness: 0.05, transparent: true, opacity: 0.32, clearcoat: 1, depthWrite: false });
+    an(g, rb(breite - 1.6, 0.12, 1.2, 0.03, mat("#e8eef2", 0.4)), -0.7, 2.34, 0); const sch = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite - 1.6, 0.9), vg), -0.7, 2.75, 0.62); sch.rotation.x = -0.35;
+    const EIS = ["#f8c8d8", "#8a5a3a", "#fff2c8", "#9ae0a0", "#f0e060", "#c8a0f0", "#f89a7a", "#a8e0f8"];
+    EIS.forEach((c, i) => { const x = -0.7 - (breite - 1.6) / 2 + 0.36 + (i % 4) * ((breite - 2.3) / 3), z = i < 4 ? 0.28 : -0.28; an(g, rb(0.62, 0.2, 0.48, 0.03, metall("#cfd2d8")), x, 2.45, z);
+      const e = an(g, kugel(0.26, mat(c, 0.55), 14), x, 2.55, z); e.scale.set(1.1, 0.5, 0.85); }); }
+  return g; };
+// Eiswaffel mit Kugeln (30.11., Folge 6): Unterkante = Waffelspitze bei y = 0, etwa 0,9 m hoch. In die Hand: position = handPos, rotation passend.
+export const eiswaffel = ({ kugeln = ["#f8c8d8", "#8a5a3a"], waffel = "#d8a050" } = {}) => { const g = new THREE.Group();
+  const w = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 16).rotateX(Math.PI), new THREE.MeshStandardMaterial({ map: tex(64, 64, (x, ww, h) => { x.fillStyle = waffel; x.fillRect(0, 0, ww, h); x.strokeStyle = "rgba(120,70,20,0.55)"; x.lineWidth = 3; for (let i = -64; i < 128; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, 64); x.moveTo(i + 64, 0); x.lineTo(i, 64); x.stroke(); } }), roughness: 0.8 })), 0, 0.3, 0);
+  kugeln.forEach((c, i) => an(g, kugel(0.22, mat(c, 0.5), 16), (i % 2 ? 0.04 : -0.04), 0.66 + i * 0.3, 0)); return g; };
+Object.assign(ALLE, { marktstand, eiswaffel });
