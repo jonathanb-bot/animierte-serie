@@ -2436,6 +2436,12 @@
    "bild_s": 80.43,
    "ton_s": 80.43,
    "lufs": -15.6
+  },
+  "taeglich/block-b06-en.mp4": {
+   "ok": true,
+   "bild_s": 84.9,
+   "ton_s": 84.89,
+   "lufs": -15.5
   }
  },
  "serien": {
@@ -2792,6 +2798,10 @@
   "block-b06": {
    "titel": "In meiner Stadt bekommst du zehn Euro für jedes Nein",
    "datei": "taeglich/block-b06.mp4"
+  },
+  "block-b06-en": {
+   "titel": "In my town, you get ten dollars for every no",
+   "datei": "taeglich/block-b06-en.mp4"
   }
  },
  "taeglich_staffeln": {
