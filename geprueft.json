@@ -2430,6 +2430,12 @@
    "bild_s": 77.6,
    "ton_s": 77.63,
    "lufs": -20.0
+  },
+  "taeglich/block-b06.mp4": {
+   "ok": true,
+   "bild_s": 80.43,
+   "ton_s": 80.43,
+   "lufs": -15.6
   }
  },
  "serien": {
@@ -2782,6 +2788,10 @@
   "block-v02-en": {
    "titel": "In my town, you get paid for sleeping",
    "datei": "taeglich/block-v02-en.mp4"
+  },
+  "block-b06": {
+   "titel": "In meiner Stadt bekommst du zehn Euro für jedes Nein",
+   "datei": "taeglich/block-b06.mp4"
   }
  },
  "taeglich_staffeln": {
