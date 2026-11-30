@@ -4,3 +4,11 @@ plan_test.json
 stimme.log
 neu.log
 *_vor_neu2.*
+en/neu_*/
+en/*_vor*
+en/s_vor11.wav
+en/p_vor11.json
+neu_*.log
+neu_en.log
+neu2.log
+stimme_en.log
