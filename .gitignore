@@ -9,3 +9,5 @@ block/*/en/mix*.wav
 block/*/mix_kurz.wav
 block/*/en_neu/
 block/*/en/stimme_vorher.wav
+block/*/stimme_vorher.wav
+block/*/neu_*/stimme.wav

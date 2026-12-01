@@ -2064,6 +2064,58 @@
         "dauer_s": 80.43
       },
       "endkontrolle": "30.11.: fertiges MP4 (1080×1920, 60 fps, 80,4 s, 71 MB, kodieren.sh mit tmedian, entflackern 12 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron, erstes Bild hell (144); Spracherkennung über die Mischung: alle 25 Zeilen erkannt; Bild = Ton 80,43 s, −15,6 LUFS (Spitze −1 dBFS, ohne Begrenzer)."
+    },
+    {
+      "id": "block-b07",
+      "datum": "2026-12-01",
+      "titel": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter",
+      "emoji": "📱",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Akku-Tonlage, nur Auswahl, alle Abschnitte 198–211 Hz), Mama Kore, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+      "thema": "Jede Stunde Handy kostet 10 cm Größe. Ich habe 5 Stunden Minecraft gespielt – der Küchentisch ist größer als ich; offene Frage: warum ist Opa plötzlich der wichtigste Mensch der Stadt? Mama (‚nur noch ein Rezept‘) schrumpft live, Papa (Fußball) wird kleiner als unser Hund. Eskalation: die ganze Stadt starrt aufs Handy, nach einer Woche ist keiner größer als ein Hydrant, keiner kommt die Busstufe hoch, der Präsident steht auf seinem Rednerpult, weltweit 8 Milliarden geschrumpft. Twist: Opa hatte nie ein Handy, ist als Einziger groß, trägt die Familie auf den Schultern und wird Bürgermeister. Zweiter Twist: Zum Geburtstag schenken wir ihm sein erstes Handy – ‚Wie geht denn dieses Minecraft?‘ – zwölf Stunden später sind alle wieder gleich groß (klein).",
+      "kulisse": "Buntdorf-Platz und Straße mit Menge, Schlafzimmer, Küche, Opas Stube (Fernseher), Bushaltestelle, Aula als Pressekonferenz",
+      "elemente": [
+        "Z_.menge.groesse – ganze Menge schrumpft live (neu)",
+        "O.smartphone mit Bildschirm-Textur (Minecraft, Rezept, Fußball, Hallo Opa) (neu)",
+        "gr(): Figuren live schrumpfen (Muster in der Szene)",
+        "Größen-Schild über dem Kopf (1,40 m → 1,30 m)",
+        "Fernseher mit Eilmeldung + Zähler bis 8 Milliarden",
+        "Figuren auf Opas Schultern",
+        "Figurenstimmen Mama/Papa/Opa (#47)"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter. Nach fünf Stunden Minecraft ist der Küchentisch größer als ich – und mein Opa wird plötzlich der wichtigste Mensch der Stadt … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "handy",
+        "minecraft"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, every hour on your phone costs you ten centimeters",
+        "beschreibung": "In my town, every hour on your phone costs you ten centimeters. After five hours of Minecraft the kitchen table is taller than me – and suddenly my grandpa is the most important person in town … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "phone",
+          "minecraft",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?"
+      }
     }
   ]
 }

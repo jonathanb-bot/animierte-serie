@@ -216,3 +216,9 @@ Neu (30.11., Folge 6 „Nein“):
 - **`Z_.menge.ohne = (x, z, p) => true`** (Gerüst `folge.js`): blendet Leute der Menge an Weltpunkten aus, wo sie in Brunnen, Bäumen, Bänken oder Ständen stünden (Issue #49), und Leute direkt vor der Kamera. Beispiel mit allen Hindernissen des Dorfplatzes: `frei()` in `folge-06/szene.js`. Achtung: Der Brunnen auf dem Dorfplatz hat 8,2 m Radius, die Menge (r 3–20 m) braucht dort immer `ohne`.
 - **Fernseher mit Live-Bild aus einer anderen Kulisse:** `Al.handyBlick(pos, ziel, 96)` + `Al.fernseherAn()` (der Fernseher schneidet aus dem Hochformat einen schmalen Streifen, deshalb fov ≈ 96). Dabei `Al.raumlicht` auf die gefilmte Kulisse setzen, sonst ist das Fernsehbild dunkel.
 - `katalog_bilder.cjs` startet jetzt den eingebauten Server selbst (wie `mitten.cjs`). Objekte heißen dort `objekt-<name>`.
+
+Neu (01.12., Folge 7 „Handy-Zentimeter“):
+- **`Z_.menge.groesse`** (Gerüst `folge.js`, Standard 1): skaliert die ganze Menge, auch live pro Bild (z. B. `groesse: 1 - 0.5 * q` lässt alle schrumpfen). Zahlen/Akkus über den Köpfen wandern mit. Ältere Folgen bleiben pixelgleich.
+- **`O.smartphone({farbe, schirmBild, schirm})`**: Handy 0,94 × 1,66 m (für Blockfiguren-Hände passend), leuchtender Bildschirm mit Canvas-Textur (`schirmBild(ctx, w, h)`, z. B. `LOGO.minecraft`), `userData.schirm` zum Wechseln der Seite. Platzierung in der Hand wie die Eiswaffel (`Fg.handPos`).
+- **Figuren live schrumpfen/wachsen:** Muster `gr(f, k)` in `folge-07/szene.js` (`f.scale.setScalar(0.9 * skala * k)`), im `grund` alle wieder auf 1. Größen-Schild darüber mit `kopfzahl(f, "1,30 m", {hoehe})` – `hoehe` mit der Größe mitskalieren.
+- Kleine Figuren auf den Schultern einer großen: Position pro Bild `f.localToWorld(V(±1.35, 3.95, 0))` (lokal, damit sie beim Gehen mitlaufen).
