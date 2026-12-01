@@ -4,14 +4,14 @@ const path = require("path");
 const FOLGE = process.env.FOLGE || "folge-01"; process.chdir(path.join(__dirname, FOLGE));
 const { execFileSync } = require("child_process");
 const fs = require("fs");
-const FPS = Number(process.env.FPS || 60);
+const FPS = Number(process.env.FPS || 30);   // Jonathan 01.12.: alle 3D-Videos nur noch HD (1080p) mit 30 fps
 const bi = process.argv.indexOf("--bilder"); const nurBilder = bi > 0;
 const von = Number(process.env.VON || 0), bis = process.env.BIS ? Number(process.env.BIS) : null, ordner = process.env.ORDNER || "frames";
 (async () => { await require("./server.cjs")();
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || (require("fs").existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : undefined), args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  // SKALA=1.5 → 1080×1920, SKALA=2 → 1440×2560 (Qualitätstest 24.11.); Standard 1 = 720×1280 wie bisher
+  // Standard seit 01.12. (Jonathan): SKALA=1.5 → 1080×1920 (HD), 30 fps. Andere Werte nur auf ausdrücklichen Wunsch.
   const QUER = process.env.FORMAT === "quer";   // FORMAT=quer: 1280×720 (mit SKALA=2 → 2560×1440), lange Videos
-  const page = await browser.newPage({ viewport: QUER ? { width: 1280, height: 720 } : { width: 720, height: 1280 }, deviceScaleFactor: Number(process.env.SKALA || 1) });
+  const page = await browser.newPage({ viewport: QUER ? { width: 1280, height: 720 } : { width: 720, height: 1280 }, deviceScaleFactor: Number(process.env.SKALA || 1.5) });
   page.on("console", m => console.log("[seite]", m.text()));
   page.on("pageerror", e => console.log("[fehler]", e.message));
   await page.goto((fs.existsSync("szene.js") ? `http://127.0.0.1:8767/folge.html?folge=${FOLGE}&plan=${process.env.PLAN || "plan_final.json"}${process.env.SPRACHE ? "&sprache=" + process.env.SPRACHE : ""}${process.env.FORMAT ? "&format=" + process.env.FORMAT : ""}` : `http://127.0.0.1:8767/${FOLGE}/szene.html${process.env.PLAN ? "?plan=" + process.env.PLAN : ""}`));

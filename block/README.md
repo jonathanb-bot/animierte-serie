@@ -40,7 +40,7 @@ Ausgewertet wird in der nächsten großen Analyse.
    - `zusammen(ordner, extra)` (volle Fassung) und `zusammen(ordner, extra, yt=True, ohne=[…])` (YouTube, höchstens 89 s).
    - Folge 1 nutzt noch ihre eigenen Skripte (`folge-01/stimme4.py`, `zusammen*.py`).
 3. Standbilder prüfen: `node mitten.cjs alle`.
-4. Rendern: in 3 parallelen Teilen, 60 fps. Für eine 95-s-Folge dauert das etwa 55 min.
+4. Rendern: in 3 parallelen Teilen, **seit 01.12. nur HD 1080×1920 mit 30 fps** (`SKALA=1.5 FPS=30`, Issue #50; früher 60 fps). Für eine 95-s-Folge dauert das etwa 55 min.
 5. Ton erzeugen: `python3 tonspur.py` mit `Ton.mischen()`. Die Stimme liegt automatisch 12 LU über dem Hintergrund (wie im Vorbild), für YouTube mit `PLAN=plan_yt.json STIMME=stimme_yt.wav MIX=mix_yt.wav`.
 6. Kodieren: unter 100 MB, weil GitHub keine größeren Dateien annimmt. Zum Beispiel `-c:v libx264 -preset slow -crf 22 -maxrate 7M -bufsize 14M`, Ton auf −14 LUFS.
 7. Veröffentlichen:

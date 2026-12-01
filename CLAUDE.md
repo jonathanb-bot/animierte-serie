@@ -1,3 +1,5 @@
+> **NUR HD + 30 FPS FÜR ALLE 3D-VIDEOS (Jonathan 01.12., Issue #50):** Blockstadt (hochkant 1080×1920) und Querformat 3D (1920×1080) nur noch mit `SKALA=1.5 FPS=30` rendern – Standard in `block/render.cjs` und `block/kodieren.sh`. Kein 1440p, keine 60 fps mehr (ersetzt „ab 25.11. immer SKALA=2“).
+
 > **QUERFORMAT 3D: HD 30 FPS, MENGEN SICHTBAR, NICHTS INEINANDER (Jonathan 29.11., Issue #49):** lange 3D-Videos nur noch 1920×1080 mit 30 fps (`block-quer-rendern.yml`, `SKALA=1.5 FPS=30`). Menschenmengen stehen sichtbar im Bild (nicht nur Zahlen/Rufe). Kein Baum im Haus, kein Mensch in einer Laterne, auch nicht während Kamerafahrten – Standbilder alle ~1,5 s prüfen.
 
 # Hinweise für Claude
