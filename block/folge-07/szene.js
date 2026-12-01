@@ -195,7 +195,6 @@ sh(E[17] + 0.06, (t, q) => { tag(); const u = kl((t - Z[17]) / (E[17] - Z[17]));
 // 18 Die ganze Stadt wählt ihn zum Bürgermeister: Opa mit Amtskette, winzige Menge jubelt, Konfetti
 sh(E[18] + 0.06, (t, q) => { tag(); Wt.U.uAbend.value = 0.4; menge({ groesse: 0.3, ohne: (x, z) => z > DP(0, 0, 13.5).z || nahBei(OPA_P, 3)(x, z), armeHoch: (i) => (i % 2 === 0 ? 1 : 0), huepf: (i) => 0.12 * Math.max(0, Math.sin(t * 6 + i)) });
   Rq.konfettiSetzen(t, true); const K18 = DP(37, 3.4, 20); stellen(opaBM, OPA_P, zu(OPA_P, K18), { ges: "lachen", armL: 2.4, armR: 2.4 });
-  if (t > wz("bürgermeister", 18) - 0.3) hoehe(opaBM, B.T({ de: "BÜRGERMEISTER", en: "MAYOR" }), GOLD, { groesse: 0.8 });
   kamera.fahrt(q, K18, DP(37, 4.0, 18.6), DP(36.4, 4.2, 8), DP(36.4, 4.6, 8), 56); tagLicht(); wisch(t, 18); });
 // 19 Geburtstag: die winzige Familie schiebt ein Geschenk vor Opas Sessel, Ballons
 const FAM_S = [[ich, loc(R_S, -2.9, 0, 1.6), 0.44], [mama, loc(R_S, -2.7, 0, -0.4), 0.34], [papa, loc(R_S, -3.0, 0, 0.6), 0.31]];
@@ -216,7 +215,7 @@ sh(E[21] + 0.06, (t, q) => { stube("#fff0d8"); tvBild.visible = false; stellen(o
 const OPA_ST = loc(R_S, -2.2, 0, 2.2);
 sh(E[22] + 0.06, (t, q) => { const u = kl((t - Z[22] + 0.1) / (E[22] - Z[22] + 0.3)); const farbe = new B.THREE.Color("#fff0d8").lerp(new B.THREE.Color("#6a7ac8"), u);
   stube("#" + farbe.getHexString(), 6 - 2 * u); tvBild.visible = false; stellen(opa, OPA_ST, zu(OPA_ST, loc(R_S, 1.8, 0, 5.2)) + 0.5, { ges: "froh", ...HALTE }); gr(opa, 1 - (1 - KLEIN.opa) * u);
-  Al.handyHalten(opa, Fg.handPos, Fg.kopfPos); zeige("minecraft"); hoehe(opa, GROSS(Math.round((180 - 120 * u) / 10) * 10), u > 0.05 ? ROT : GRUEN, { groesse: 0.6, hoehe: 1.6 });
+  Al.handyHalten(opa, Fg.handPos, Fg.kopfPos); zeige("minecraft");
   Z_.zaehler = { wert: Math.round(12 * u) + " h", einheit: "", farbe: "gelb" };
   kamera.fahrt(q, loc(R_S, 1.8, 2.8, 5.2), loc(R_S, 1.5, 2.4, 5.0), loc(R_S, -2.2, 2.6, 2.2), loc(R_S, -2.2, 1.4, 2.2), 66); innen("#" + farbe.getHexString()); Z_.vignette = 0.45; });
 // 23 Jetzt sind wir endlich wieder alle gleich groß: die ganze Familie winzig auf dem Sofa, jeder mit Handy, der Hund schaut verwirrt
@@ -224,7 +223,7 @@ const SOFA = [[ich, -1.8], [mama, -0.6], [papa, 0.6], [opa, 1.8]];
 sh(DAUER + 1, (t, q) => { stube("#8a9ae8", 4); tvBild.visible = false; R_S.kuchen.visible = false; R_S.teller.visible = false;
   SOFA.forEach(([f, x], i) => { const p = loc(R_S, x, 1.5, -3.0); stellen(f, p, 0, { ges: "froh", ...HALTE }); gr(f, KLEIN[["ich", "mama", "papa", "opa"][i]]); phoneHalten(PHONES[i], f); hoehe(f, GROSS(60), "#ffffff", { groesse: 0.42 }); });
   const ph = loc(R_S, 4.0, 0, -1.2); hund.visible = true; hund.position.copy(ph); hund.rotation.set(0, zu(ph, loc(R_S, 0, 0, -3)), 0); hund.userData.schwanz.rotation.z = 0.3 * Math.sin(t * 4);
-  kamera.fahrt(q, loc(R_S, 0.6, 2.8, 3.4), loc(R_S, 0.8, 3.6, 5.6), loc(R_S, 0.2, 2.2, -3.0), loc(R_S, 0.6, 2.2, -3.0), 50); innen("#a8b0ff"); Z_.vignette = 0.45; wisch(t, 23); });
+  kamera.fahrt(q, loc(R_S, 0.6, 2.8, 3.4), loc(R_S, 0.8, 3.6, 5.6), loc(R_S, 0.0, 2.2, -3.0), loc(R_S, 0.0, 2.2, -3.0), 64); innen("#a8b0ff"); Z_.vignette = 0.45; wisch(t, 23); });
 
 B.start({ grund: (t) => { ALLE_F.forEach(f => gr(f, 1)); pultSchild.visible = false; hund.visible = false; hydrant.visible = false; bus.visible = false; geschenk.visible = false; tvBild.visible = false;
   PHONES.forEach(p => p.visible = false); R_S.kuchen.visible = true; R_S.teller.visible = true; Rq.konfettiSetzen(t, false); } });
