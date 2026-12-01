@@ -1,0 +1,54 @@
+{
+ "dauer": 2.649020833333333,
+ "zeilen": [
+  {
+   "text": "Lass mich mal ran. Ich bin Ingenieur.",
+   "sprecher": "papa",
+   "start": 0.0,
+   "dauer": 2.5290208333333335,
+   "woerter": [
+    [
+     0.0,
+     0.7,
+     "Lass"
+    ],
+    [
+     0.7,
+     0.82,
+     "mich"
+    ],
+    [
+     0.82,
+     1.0,
+     "mal"
+    ],
+    [
+     1.0,
+     1.22,
+     "ran."
+    ],
+    [
+     1.62,
+     1.74,
+     "Ich"
+    ],
+    [
+     1.74,
+     1.86,
+     "bin"
+    ],
+    [
+     1.86,
+     2.36,
+     "Ingenieur."
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   "papa",
+   "Orus"
+  ]
+ ]
+}
