@@ -685,3 +685,14 @@ export const eiswaffel = ({ kugeln = ["#f8c8d8", "#8a5a3a"], waffel = "#d8a050" 
   const w = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 16).rotateX(Math.PI), new THREE.MeshStandardMaterial({ map: tex(64, 64, (x, ww, h) => { x.fillStyle = waffel; x.fillRect(0, 0, ww, h); x.strokeStyle = "rgba(120,70,20,0.55)"; x.lineWidth = 3; for (let i = -64; i < 128; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, 64); x.moveTo(i + 64, 0); x.lineTo(i, 64); x.stroke(); } }), roughness: 0.8 })), 0, 0.3, 0);
   kugeln.forEach((c, i) => an(g, kugel(0.22, mat(c, 0.5), 16), (i % 2 ? 0.04 : -0.04), 0.66 + i * 0.3, 0)); return g; };
 Object.assign(ALLE, { marktstand, eiswaffel });
+// Smartphone zum In-der-Hand-Halten (1.12., Folge 7): mehrere Handys gleichzeitig (Al.handy gibt es nur einmal). Bildschirm leuchtet,
+// eigenes Bild über schirmBild (Zeichenfunktion (ctx, w, h)), z. B. LOGO.minecraft. Vorne = +z (Bildschirm), etwa 0,55 m hoch (Maßstab Figur 4,1 m).
+// In die Hand: position = Fg.handPos(f, true) + kleiner Versatz, scale = f.scale.x * 1.15 (wie Al.handyHalten), lookAt(Kopf).
+export const smartphone = ({ farbe = "#16161c", schirmBild = null, schirm = "#4aa8f0" } = {}) => { const g = new THREE.Group();
+  an(g, rb(0.94, 1.66, 0.11, 0.1, plastik(farbe)), 0, 0, 0); an(g, rb(0.97, 1.69, 0.08, 0.1, metall("#8a8c96")), 0, 0, -0.02);
+  const bild = tex(360, 640, (x, w, h) => { if (schirmBild) schirmBild(x, w, h); else { const v = x.createLinearGradient(0, 0, 0, h); v.addColorStop(0, schirm); v.addColorStop(1, "#1a2a6a"); x.fillStyle = v; x.fillRect(0, 0, w, h);
+    x.fillStyle = "rgba(255,255,255,0.85)"; for (let i = 0; i < 4; i++) x.fillRect(w * 0.12, h * (0.2 + i * 0.17), w * 0.76, h * 0.12); } });
+  const s = an(g, new THREE.Mesh(new THREE.PlaneGeometry(0.81, 1.44), new THREE.MeshBasicMaterial({ map: bild, color: new THREE.Color(1.15, 1.15, 1.15) })), 0, 0, 0.058);
+  an(g, new THREE.Mesh(new THREE.CircleGeometry(0.03, 12), new THREE.MeshBasicMaterial({ color: "#000" })), 0, 0.77, 0.059);
+  g.userData.schirm = s; return g; };
+Object.assign(ALLE, { smartphone });
