@@ -2116,7 +2116,18 @@
         ],
         "kommentar_frage": "What rule should my town have next?",
         "offen": "01.12.: Gemini-Kontingent aufgebraucht, 11 von 12 englischen Abschnitten im Cache (Abschnitt 12 = Zeilen 22–23 fehlt). Am 02.12. ab 09:00 Berlin zuerst nachholen: SPRACHE=en GRUPPE=3 VERSUCHE=8 python3 stimme_en.py in block/folge-07, dann rendern (frames_en), Ton, kodieren, Endkontrolle, --englisch planen."
-      }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07.mp4",
+        "geplant": {
+          "tiktok": "2026-12-01T19:07:00",
+          "instagram": "2026-12-01T14:50:00",
+          "youtube": "2026-12-01T17:04:00"
+        },
+        "lufs": -15.2,
+        "dauer_s": 82.53
+      },
+      "endkontrolle": "01.12.: fertiges MP4 (1080×1920, 30 fps – neue Regel #50, 82,5 s, 61 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar und schrumpft sichtbar, Untertitel/Zähler synchron, erstes Bild hell (138). Dabei korrigiert und neu gerendert: Bürgermeister-Schild (abgeschnitten) entfernt, Zeitraffer ohne überlappendes Größenschild, Schlussbild weiter (alle 4 Figuren und Schilder im Bild). Spracherkennung über die fertige Mischung: alle 24 Zeilen erkannt (de 1.0). Bild = Ton 82,5 s, −15,2 LUFS ohne Begrenzer."
     }
   ]
 }
