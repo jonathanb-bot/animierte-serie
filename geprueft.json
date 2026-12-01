@@ -2442,6 +2442,12 @@
    "bild_s": 84.9,
    "ton_s": 84.89,
    "lufs": -15.5
+  },
+  "taeglich/block-b07.mp4": {
+   "ok": true,
+   "bild_s": 82.53,
+   "ton_s": 82.52,
+   "lufs": -15.2
   }
  },
  "serien": {
@@ -2802,6 +2808,10 @@
   "block-b06-en": {
    "titel": "In my town, you get ten dollars for every no",
    "datei": "taeglich/block-b06-en.mp4"
+  },
+  "block-b07": {
+   "titel": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter",
+   "datei": "taeglich/block-b07.mp4"
   }
  },
  "taeglich_staffeln": {
