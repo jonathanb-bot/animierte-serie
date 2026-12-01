@@ -2114,7 +2114,8 @@
           "minecraft",
           "storytime"
         ],
-        "kommentar_frage": "What rule should my town have next?"
+        "kommentar_frage": "What rule should my town have next?",
+        "offen": "01.12.: Gemini-Kontingent aufgebraucht, 11 von 12 englischen Abschnitten im Cache (Abschnitt 12 = Zeilen 22–23 fehlt). Am 02.12. ab 09:00 Berlin zuerst nachholen: SPRACHE=en GRUPPE=3 VERSUCHE=8 python3 stimme_en.py in block/folge-07, dann rendern (frames_en), Ton, kodieren, Endkontrolle, --englisch planen."
       }
     }
   ]
