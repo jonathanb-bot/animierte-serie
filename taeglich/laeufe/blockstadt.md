@@ -3,7 +3,7 @@
 > **PERFEKTE STIMME = AKKU-FOLGE (Jonathan 29.11. abends):** Die Stimme aus „In meiner Stadt hat jeder einen Akku über dem Kopf“
 > (`block/folge-05`) ist die perfekte Stimme, genau diese Tonlage überall (DE + EN, Blockstadt und Querformat 3D): Puck,
 > **Median 206 Hz, jeder Abschnitt 197–215 Hz** (±0,75 Halbtöne). `block/stimme.py` fragt jeden Abschnitt so lange neu an, bis er
-> im Fenster liegt (`VERSUCHE`, Standard 5), und meldet „ACHTUNG …“, wenn nicht – dann den Abschnitt mit kleineren Stücken neu
+> im Fenster liegt (`VERSUCHE`, Standard 3 – Jonathan 01.12.: weniger Anfragen, lieber knapp außerhalb als Kontingent leer; ACHTUNG-Abschnitte nur neu, wenn deutlich daneben), und meldet „ACHTUNG …“, wenn nicht – dann den Abschnitt mit kleineren Stücken neu
 > erzeugen (`neu_en_abschnitt.py <A> <B>` mit `GRUPPE=2`, Beispiel `block/vorrat-02`). Nie pitchen (Issue #41), nur auswählen.
 > Englisch liegt Puck von selbst tiefer (140–180 Hz): `GRUPPE=2`–`3` nehmen, das trifft deutlich öfter. Beim Prüfen die
 > Abschnitts-Tonhöhen in `plan.json` → `abschnitte` ansehen.

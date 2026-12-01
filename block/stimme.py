@@ -91,7 +91,7 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     EN = os.environ.get("SPRACHE") == "en"
     if EN: G.figur_setzen(ANWEISUNG, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
     else: G.figur_setzen(ANWEISUNG); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
-    basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "5"))
+    basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "3"))   # Jonathan 01.12.: höchstens 3 Versuche (Kontingent), bester wird genommen
     ordner = Path(ordner); roh = zeilen; sp = [sprecher(z) for z in roh]; zeilen = [t for _, t in sp]
     # Abschnitte: höchstens `gruppe` Zeilen, ein neuer Abschnitt bei jedem Sprecherwechsel
     GR = [0]
