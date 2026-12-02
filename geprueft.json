@@ -2454,6 +2454,12 @@
    "bild_s": 85.87,
    "ton_s": 85.87,
    "lufs": -15.0
+  },
+  "taeglich/block-b08.mp4": {
+   "ok": true,
+   "bild_s": 83.97,
+   "ton_s": 83.95,
+   "lufs": -15.5
   }
  },
  "serien": {
@@ -2822,6 +2828,10 @@
   "block-b07-en": {
    "titel": "In my town, every hour on your phone costs you ten centimeters",
    "datei": "taeglich/block-b07-en.mp4"
+  },
+  "block-b08": {
+   "titel": "In meiner Stadt wird alles wahr, was du um Mitternacht sagst",
+   "datei": "taeglich/block-b08.mp4"
   }
  },
  "taeglich_staffeln": {
