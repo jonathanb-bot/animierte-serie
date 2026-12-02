@@ -1,2206 +1,2207 @@
 {
- "_info": "Ein Eintrag pro Kurzvideo (neueste unten). Die Aufgabe liest das vor jedem neuen Video, damit Stimmung, Kulissen, Thema und Vorbild abwechseln. veroeffentlichen.py liest titel/beschreibung/hashtags/tags/emoji und trägt 'veroeffentlicht' nach.",
- "videos": [
-  {
-   "id": "video-001",
-   "datum": "2026-11-01",
-   "titel": "Die Zeit, die dir bleibt",
-   "stimmung": "warm",
-   "thema": "Familie: die meiste gemeinsame Zeit mit den Eltern liegt vor dem Auszug",
-   "kulissen": [
-    "esstisch",
-    "zimmer",
-    "wohnzimmer",
-    "haltestelle",
-    "park",
-    "objekt",
-    "titel",
-    "gesicht"
-   ],
-   "vorbild": "Kurzgesagt / Tim Urbans „The Tail End“-Rechnung: eine überraschende Rechnung über dein eigenes Leben, Bruch, dann ein warmer, konkreter Schluss",
-   "hook": "Du hast deine Eltern schon fast so oft gesehen, wie du sie jemals sehen wirst.",
-   "beschreibung": "Du hast deine Eltern schon fast so oft gesehen, wie du sie jemals sehen wirst. Und dann ruft jemand: „Essen ist fertig!“",
-   "hashtags": [
-    "#familie",
-    "#eltern",
-    "#zeit",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch"
-   ],
-   "tags": [
-    "familie",
-    "eltern",
-    "zeit",
-    "animation",
-    "story"
-   ],
-   "emoji": "🤍",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/video-001.mp4",
-    "geplant": {
-     "tiktok": "2026-11-09T12:00:00"
+  "_info": "Ein Eintrag pro Kurzvideo (neueste unten). Die Aufgabe liest das vor jedem neuen Video, damit Stimmung, Kulissen, Thema und Vorbild abwechseln. veroeffentlichen.py liest titel/beschreibung/hashtags/tags/emoji und trägt 'veroeffentlicht' nach.",
+  "videos": [
+    {
+      "id": "video-001",
+      "datum": "2026-11-01",
+      "titel": "Die Zeit, die dir bleibt",
+      "stimmung": "warm",
+      "thema": "Familie: die meiste gemeinsame Zeit mit den Eltern liegt vor dem Auszug",
+      "kulissen": [
+        "esstisch",
+        "zimmer",
+        "wohnzimmer",
+        "haltestelle",
+        "park",
+        "objekt",
+        "titel",
+        "gesicht"
+      ],
+      "vorbild": "Kurzgesagt / Tim Urbans „The Tail End“-Rechnung: eine überraschende Rechnung über dein eigenes Leben, Bruch, dann ein warmer, konkreter Schluss",
+      "hook": "Du hast deine Eltern schon fast so oft gesehen, wie du sie jemals sehen wirst.",
+      "beschreibung": "Du hast deine Eltern schon fast so oft gesehen, wie du sie jemals sehen wirst. Und dann ruft jemand: „Essen ist fertig!“",
+      "hashtags": [
+        "#familie",
+        "#eltern",
+        "#zeit",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch"
+      ],
+      "tags": [
+        "familie",
+        "eltern",
+        "zeit",
+        "animation",
+        "story"
+      ],
+      "emoji": "🤍",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/video-001.mp4",
+        "geplant": {
+          "tiktok": "2026-11-09T12:00:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 47.37
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 47.37
-   }
-  },
-  {
-   "id": "video-002",
-   "datum": "2026-11-08",
-   "titel": "Ein Prozent",
-   "stimmung": "warm",
-   "thema": "Selbstverbesserung: jeden Tag 1 % besser (Zinseszins, 1,01^365 ≈ 37,8; 0,99^365 ≈ 2,6 %)",
-   "stil": "minimal (schwarzer Grund, leuchtende Linien, Strichfiguren) nach Jonathans Vorlage vom 8.11.",
-   "kulissen": [
-    "minimal"
-   ],
-   "vorbild": "Jonathans Vorlage (englisches Erklär-Short „The first $10,000…“): überraschende Behauptung, „die meisten denken“, warum alle aufgeben, „aber“, Schritt für Schritt, Gegenseite, Erkenntnis",
-   "hook": "Jeden Tag ein Prozent besser. Rechnerisch bist du nach einem Jahr siebenunddreißigmal so gut.",
-   "beschreibung": "Jeden Tag nur ein Prozent besser. Nach einem Monat merkst du fast nichts. Nach einem Jahr bist du ein anderer Mensch.",
-   "hashtags": [
-    "#motivation",
-    "#selbstverbesserung",
-    "#gewohnheiten",
-    "#wissen",
-    "#animation",
-    "#deutsch"
-   ],
-   "tags": [
-    "motivation",
-    "selbstverbesserung",
-    "gewohnheiten",
-    "wissen",
-    "animation",
-    "deutsch"
-   ],
-   "emoji": "📈",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/video-002.mp4",
-    "geplant": {
-     "instagram": "2026-11-13T14:28:00",
-     "youtube": "2026-11-13T14:27:00"
+    {
+      "id": "video-002",
+      "datum": "2026-11-08",
+      "titel": "Ein Prozent",
+      "stimmung": "warm",
+      "thema": "Selbstverbesserung: jeden Tag 1 % besser (Zinseszins, 1,01^365 ≈ 37,8; 0,99^365 ≈ 2,6 %)",
+      "stil": "minimal (schwarzer Grund, leuchtende Linien, Strichfiguren) nach Jonathans Vorlage vom 8.11.",
+      "kulissen": [
+        "minimal"
+      ],
+      "vorbild": "Jonathans Vorlage (englisches Erklär-Short „The first $10,000…“): überraschende Behauptung, „die meisten denken“, warum alle aufgeben, „aber“, Schritt für Schritt, Gegenseite, Erkenntnis",
+      "hook": "Jeden Tag ein Prozent besser. Rechnerisch bist du nach einem Jahr siebenunddreißigmal so gut.",
+      "beschreibung": "Jeden Tag nur ein Prozent besser. Nach einem Monat merkst du fast nichts. Nach einem Jahr bist du ein anderer Mensch.",
+      "hashtags": [
+        "#motivation",
+        "#selbstverbesserung",
+        "#gewohnheiten",
+        "#wissen",
+        "#animation",
+        "#deutsch"
+      ],
+      "tags": [
+        "motivation",
+        "selbstverbesserung",
+        "gewohnheiten",
+        "wissen",
+        "animation",
+        "deutsch"
+      ],
+      "emoji": "📈",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/video-002.mp4",
+        "geplant": {
+          "instagram": "2026-11-13T14:28:00",
+          "youtube": "2026-11-13T14:27:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 67.4
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 67.4
-   }
-  },
-  {
-   "id": "welt-w001",
-   "datum": "2026-11-09",
-   "titel": "Deine Welt – Folge 1: Ein Haus",
-   "emoji": "🏝️",
-   "serie": "Deine Welt (Issue #32)",
-   "stimmung": "spannend",
-   "thema": "Start: eine Insel, ein Haus, 140 Einwohner = Follower; Zuschauer bestimmen alles, Ziel: die ganze Welt",
-   "stil": "leichte 3D-Optik (Kulisse reich, isometrisch)",
-   "kulissen": [
-    "reich",
-    "weltall",
-    "gesicht",
-    "objekt",
-    "titel"
-   ],
-   "beschreibung": "Tag 1: eine Insel, ein Haus, 140 Einwohner. Jeder Follower ist ein Einwohner deines Reichs. Ideen fürs erste Feld: Brunnen, Feld, Hütte oder etwas ganz anderes. Der Kommentar mit den meisten Likes wird gebaut.",
-   "hashtags": [
-    "#deinewelt",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch",
-    "#aufbau",
-    "#reich"
-   ],
-   "tags": [
-    "animation",
-    "story",
-    "deine welt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w001.mp4",
-    "geplant": {
-     "tiktok": "2026-11-10T19:09:00",
-     "instagram": "2026-11-10T19:05:00",
-     "youtube": "2026-11-10T18:41:00"
+    {
+      "id": "welt-w001",
+      "datum": "2026-11-09",
+      "titel": "Deine Welt – Folge 1: Ein Haus",
+      "emoji": "🏝️",
+      "serie": "Deine Welt (Issue #32)",
+      "stimmung": "spannend",
+      "thema": "Start: eine Insel, ein Haus, 140 Einwohner = Follower; Zuschauer bestimmen alles, Ziel: die ganze Welt",
+      "stil": "leichte 3D-Optik (Kulisse reich, isometrisch)",
+      "kulissen": [
+        "reich",
+        "weltall",
+        "gesicht",
+        "objekt",
+        "titel"
+      ],
+      "beschreibung": "Tag 1: eine Insel, ein Haus, 140 Einwohner. Jeder Follower ist ein Einwohner deines Reichs. Ideen fürs erste Feld: Brunnen, Feld, Hütte oder etwas ganz anderes. Der Kommentar mit den meisten Likes wird gebaut.",
+      "hashtags": [
+        "#deinewelt",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch",
+        "#aufbau",
+        "#reich"
+      ],
+      "tags": [
+        "animation",
+        "story",
+        "deine welt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w001.mp4",
+        "geplant": {
+          "tiktok": "2026-11-10T19:09:00",
+          "instagram": "2026-11-10T19:05:00",
+          "youtube": "2026-11-10T18:41:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 77.17
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 77.17
-   }
-  },
-  {
-   "id": "welt-w002",
-   "datum": "2026-11-11",
-   "titel": "Deine Welt – Folge 2: Das Gericht",
-   "emoji": "⚖️",
-   "serie": "Deine Welt (Issue #32)",
-   "stimmung": "spannend",
-   "thema": "Top-Kommentar: ein Gericht, ein Einwohner wird Richter; erstes Urteil: niemand steht über dem Gesetz, das einzige Bett wird verlost, du schläfst draußen",
-   "stil": "leichte 3D-Optik (Kulisse reich, isometrisch)",
-   "kulissen": [
-    "reich",
-    "gesicht",
-    "objekt",
-    "titel"
-   ],
-   "beschreibung": "Tag 2: Auf deiner Insel steht ein Gericht – und das erste Urteil trifft dich selbst. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen fürs nächste Feld: Hütten für alle, ein Feld mit Essen, ein Brunnen oder etwas ganz anderes.",
-   "hashtags": [
-    "#deinewelt",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch",
-    "#aufbau",
-    "#reich"
-   ],
-   "tags": [
-    "animation",
-    "story",
-    "deine welt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w002.mp4",
-    "geplant": {
-     "tiktok": "2026-11-11T18:20:00",
-     "instagram": "2026-11-11T18:06:00",
-     "youtube": "2026-11-11T19:13:00"
+    {
+      "id": "welt-w002",
+      "datum": "2026-11-11",
+      "titel": "Deine Welt – Folge 2: Das Gericht",
+      "emoji": "⚖️",
+      "serie": "Deine Welt (Issue #32)",
+      "stimmung": "spannend",
+      "thema": "Top-Kommentar: ein Gericht, ein Einwohner wird Richter; erstes Urteil: niemand steht über dem Gesetz, das einzige Bett wird verlost, du schläfst draußen",
+      "stil": "leichte 3D-Optik (Kulisse reich, isometrisch)",
+      "kulissen": [
+        "reich",
+        "gesicht",
+        "objekt",
+        "titel"
+      ],
+      "beschreibung": "Tag 2: Auf deiner Insel steht ein Gericht – und das erste Urteil trifft dich selbst. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen fürs nächste Feld: Hütten für alle, ein Feld mit Essen, ein Brunnen oder etwas ganz anderes.",
+      "hashtags": [
+        "#deinewelt",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch",
+        "#aufbau",
+        "#reich"
+      ],
+      "tags": [
+        "animation",
+        "story",
+        "deine welt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w002.mp4",
+        "geplant": {
+          "tiktok": "2026-11-11T18:20:00",
+          "instagram": "2026-11-11T18:06:00",
+          "youtube": "2026-11-11T19:13:00"
+        },
+        "lufs": -14.5,
+        "dauer_s": 79.03
+      }
     },
-    "lufs": -14.5,
-    "dauer_s": 79.03
-   }
-  },
-  {
-   "id": "welt-w003",
-   "datum": "2026-11-12",
-   "titel": "Deine Welt – Folge 3: Ein Dach für alle",
-   "emoji": "⛺",
-   "serie": "Deine Welt (Issue #32)",
-   "stimmung": "spannend",
-   "thema": "Kein Kommentar unter Folge 2 – der zweite Fall beim Richter erzwingt die Entscheidung: zwei Häuser, 20 Zelte, ein Brunnen; dazu die offenen Wünsche von gestern: Werkstatt als erster Schritt zum Raketensilo, Feld fürs Hotel abgesteckt (Kasse reicht noch nicht)",
-   "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse",
-   "kulissen": [
-    "reich",
-    "gesicht",
-    "objekt",
-    "titel"
-   ],
-   "beschreibung": "Tag 3: Auf deiner Insel schläft keiner mehr draußen – und fürs Hotel fehlen noch 215.200 €. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Feld mit Essen, ein Imbiss, ein Hafen fürs erste Boot oder etwas ganz anderes.",
-   "hashtags": [
-    "#deinewelt",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch",
-    "#aufbau",
-    "#insel"
-   ],
-   "tags": [
-    "animation",
-    "story",
-    "deine welt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w003.mp4",
-    "geplant": {
-     "tiktok": "2026-11-12T18:32:00",
-     "instagram": "2026-11-12T18:42:00",
-     "youtube": "2026-11-12T21:16:00"
+    {
+      "id": "welt-w003",
+      "datum": "2026-11-12",
+      "titel": "Deine Welt – Folge 3: Ein Dach für alle",
+      "emoji": "⛺",
+      "serie": "Deine Welt (Issue #32)",
+      "stimmung": "spannend",
+      "thema": "Kein Kommentar unter Folge 2 – der zweite Fall beim Richter erzwingt die Entscheidung: zwei Häuser, 20 Zelte, ein Brunnen; dazu die offenen Wünsche von gestern: Werkstatt als erster Schritt zum Raketensilo, Feld fürs Hotel abgesteckt (Kasse reicht noch nicht)",
+      "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse",
+      "kulissen": [
+        "reich",
+        "gesicht",
+        "objekt",
+        "titel"
+      ],
+      "beschreibung": "Tag 3: Auf deiner Insel schläft keiner mehr draußen – und fürs Hotel fehlen noch 215.200 €. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Feld mit Essen, ein Imbiss, ein Hafen fürs erste Boot oder etwas ganz anderes.",
+      "hashtags": [
+        "#deinewelt",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch",
+        "#aufbau",
+        "#insel"
+      ],
+      "tags": [
+        "animation",
+        "story",
+        "deine welt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w003.mp4",
+        "geplant": {
+          "tiktok": "2026-11-12T18:32:00",
+          "instagram": "2026-11-12T18:42:00",
+          "youtube": "2026-11-12T21:16:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 71.93
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 71.93
-   }
-  },
-  {
-   "id": "welt-w004",
-   "datum": "2026-11-13",
-   "titel": "Deine Welt – Folge 4: Ein Dach aus Holz",
-   "emoji": "🏕️",
-   "serie": "Deine Welt (Issue #32)",
-   "stimmung": "spannend",
-   "thema": "Top-Kommentar von @EllenZaum (Gartenlauben als Steigerung zum Zelt) umgesetzt: 6 Gartenlauben (neuer Bautyp laube, je 4 Betten, 36.000 €). Wendung: erster Herbstregen – 24 trocken, 131 noch im Zelt. Cliffhanger: ein Hochhaus für alle auf einmal wäre der nächste Schritt.",
-   "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse, Namensschild + Kommentar-Sprechblase",
-   "kulissen": [
-    "reich",
-    "objekt",
-    "gesicht",
-    "titel"
-   ],
-   "beschreibung": "Tag 4: Ihr habt Gartenlauben gebaut – echtes Holz statt Zelt. Dann kommt der erste Herbstregen: 24 schlafen trocken, 131 noch im Zelt. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Hochhaus für alle auf einmal, ein Feld mit Essen, ein Imbiss oder etwas ganz anderes.",
-   "hashtags": [
-    "#deinewelt",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch",
-    "#aufbau",
-    "#insel"
-   ],
-   "tags": [
-    "animation",
-    "story",
-    "deine welt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w004.mp4",
-    "geplant": {
-     "tiktok": "2026-11-13T19:10:00",
-     "instagram": "2026-11-13T18:33:00",
-     "youtube": "2026-11-13T19:18:00"
+    {
+      "id": "welt-w004",
+      "datum": "2026-11-13",
+      "titel": "Deine Welt – Folge 4: Ein Dach aus Holz",
+      "emoji": "🏕️",
+      "serie": "Deine Welt (Issue #32)",
+      "stimmung": "spannend",
+      "thema": "Top-Kommentar von @EllenZaum (Gartenlauben als Steigerung zum Zelt) umgesetzt: 6 Gartenlauben (neuer Bautyp laube, je 4 Betten, 36.000 €). Wendung: erster Herbstregen – 24 trocken, 131 noch im Zelt. Cliffhanger: ein Hochhaus für alle auf einmal wäre der nächste Schritt.",
+      "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse, Namensschild + Kommentar-Sprechblase",
+      "kulissen": [
+        "reich",
+        "objekt",
+        "gesicht",
+        "titel"
+      ],
+      "beschreibung": "Tag 4: Ihr habt Gartenlauben gebaut – echtes Holz statt Zelt. Dann kommt der erste Herbstregen: 24 schlafen trocken, 131 noch im Zelt. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Hochhaus für alle auf einmal, ein Feld mit Essen, ein Imbiss oder etwas ganz anderes.",
+      "hashtags": [
+        "#deinewelt",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch",
+        "#aufbau",
+        "#insel"
+      ],
+      "tags": [
+        "animation",
+        "story",
+        "deine welt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w004.mp4",
+        "geplant": {
+          "tiktok": "2026-11-13T19:10:00",
+          "instagram": "2026-11-13T18:33:00",
+          "youtube": "2026-11-13T19:18:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 70.38
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 70.38
-   }
-  },
-  {
-   "id": "welt-w005",
-   "datum": "2026-11-14",
-   "titel": "Deine Welt – Folge 5: Die Halle",
-   "emoji": "🏠",
-   "serie": "Deine Welt (Issue #32)",
-   "stimmung": "spannend",
-   "thema": "Top-Kommentar von @EllenZaum (eine Halle zum Einziehen mit Duschen und Kochgelegenheit) umgesetzt: Gemeinschaftshalle (neuer Bautyp halle, 60 Feldbetten) auf Feld 3,7. Kasse 6.800 € reicht nicht für ein Hochhaus (60.000 €/Stockwerk), deshalb bauen die Einwohner selbst, die Kasse zahlt nur Feldbetten, Duschen und Herd (6.000 €). Wendung: Der Herd ist fertig, aber auf der Insel wächst noch nichts. Cliffhanger: 800 € in der Kasse und morgen früh Hunger.",
-   "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse, Namensschild + Kommentar-Sprechblase",
-   "kulissen": [
-    "reich",
-    "objekt",
-    "gesicht",
-    "titel"
-   ],
-   "beschreibung": "Tag 5: Ihr habt eine Halle gebaut – 60 Feldbetten, Duschen und eine Küche. Nur: Auf der Insel wächst noch nichts zu essen. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Feld mit Kartoffeln, ein Fischerboot, ein Gemüsegarten oder etwas ganz anderes.",
-   "hashtags": [
-    "#deinewelt",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch",
-    "#aufbau",
-    "#insel"
-   ],
-   "tags": [
-    "animation",
-    "story",
-    "deine welt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w005.mp4",
-    "geplant": {
-     "tiktok": "2026-11-14T19:10:00",
-     "instagram": "2026-11-14T18:20:00",
-     "youtube": "2026-11-14T19:17:00"
+    {
+      "id": "welt-w005",
+      "datum": "2026-11-14",
+      "titel": "Deine Welt – Folge 5: Die Halle",
+      "emoji": "🏠",
+      "serie": "Deine Welt (Issue #32)",
+      "stimmung": "spannend",
+      "thema": "Top-Kommentar von @EllenZaum (eine Halle zum Einziehen mit Duschen und Kochgelegenheit) umgesetzt: Gemeinschaftshalle (neuer Bautyp halle, 60 Feldbetten) auf Feld 3,7. Kasse 6.800 € reicht nicht für ein Hochhaus (60.000 €/Stockwerk), deshalb bauen die Einwohner selbst, die Kasse zahlt nur Feldbetten, Duschen und Herd (6.000 €). Wendung: Der Herd ist fertig, aber auf der Insel wächst noch nichts. Cliffhanger: 800 € in der Kasse und morgen früh Hunger.",
+      "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse, Namensschild + Kommentar-Sprechblase",
+      "kulissen": [
+        "reich",
+        "objekt",
+        "gesicht",
+        "titel"
+      ],
+      "beschreibung": "Tag 5: Ihr habt eine Halle gebaut – 60 Feldbetten, Duschen und eine Küche. Nur: Auf der Insel wächst noch nichts zu essen. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Feld mit Kartoffeln, ein Fischerboot, ein Gemüsegarten oder etwas ganz anderes.",
+      "hashtags": [
+        "#deinewelt",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch",
+        "#aufbau",
+        "#insel"
+      ],
+      "tags": [
+        "animation",
+        "story",
+        "deine welt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w005.mp4",
+        "geplant": {
+          "tiktok": "2026-11-14T19:10:00",
+          "instagram": "2026-11-14T18:20:00",
+          "youtube": "2026-11-14T19:17:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 84.1
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 84.1
-   }
-  },
-  {
-   "id": "mond-m001",
-   "datum": "2026-11-14",
-   "titel": "Bis zum Mond – Folge 1: Der Startschuss",
-   "emoji": "🌕",
-   "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
-   "stimmung": "aufbau",
-   "stimme": "Fenrir",
-   "thema": "Städte bauen Türme um die Wette: Kommentar mit deiner Stadt = 1 Stockwerk, Like auf den Kommentar = 1 Stockwerk, Ziel: der Mond",
-   "stil": "leuchtend, Kulisse turm (Turmplatz, Fahrt bis zum Mond, Zielkarte)",
-   "kulissen": [
-    "turm",
-    "titel",
-    "objekt",
-    "gesicht"
-   ],
-   "beschreibung": "Deine Stadt gegen alle: Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Ab 333 Stockwerken seid ihr in den Wolken – das Ziel ist der Mond. Kommentier deine Stadt!",
-   "hashtags": [
-    "#biszummond",
-    "#deinestadt",
-    "#animation",
-    "#turm",
-    "#deutsch",
-    "#mond",
-    "#fyp"
-   ],
-   "tags": [
-    "animation",
-    "bis zum mond",
-    "turm",
-    "stadt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m001.mp4",
-    "geplant": {
-     "tiktok": "2026-11-14T20:46:00",
-     "instagram": "2026-11-14T21:20:00",
-     "youtube": "2026-11-14T21:34:00"
+    {
+      "id": "mond-m001",
+      "datum": "2026-11-14",
+      "titel": "Bis zum Mond – Folge 1: Der Startschuss",
+      "emoji": "🌕",
+      "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
+      "stimmung": "aufbau",
+      "stimme": "Fenrir",
+      "thema": "Städte bauen Türme um die Wette: Kommentar mit deiner Stadt = 1 Stockwerk, Like auf den Kommentar = 1 Stockwerk, Ziel: der Mond",
+      "stil": "leuchtend, Kulisse turm (Turmplatz, Fahrt bis zum Mond, Zielkarte)",
+      "kulissen": [
+        "turm",
+        "titel",
+        "objekt",
+        "gesicht"
+      ],
+      "beschreibung": "Deine Stadt gegen alle: Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Ab 333 Stockwerken seid ihr in den Wolken – das Ziel ist der Mond. Kommentier deine Stadt!",
+      "hashtags": [
+        "#biszummond",
+        "#deinestadt",
+        "#animation",
+        "#turm",
+        "#deutsch",
+        "#mond",
+        "#fyp"
+      ],
+      "tags": [
+        "animation",
+        "bis zum mond",
+        "turm",
+        "stadt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m001.mp4",
+        "geplant": {
+          "tiktok": "2026-11-14T20:46:00",
+          "instagram": "2026-11-14T21:20:00",
+          "youtube": "2026-11-14T21:34:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 67.23
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 67.23
-   }
-  },
-  {
-   "id": "welt-w006",
-   "datum": "2026-11-15",
-   "titel": "Deine Welt – Folge 6: Kartoffeln",
-   "emoji": "🥔",
-   "serie": "Deine Welt (Issue #32)",
-   "stimmung": "aufbau",
-   "thema": "Top-Kommentar von @EllenZaum (Kartoffeln und Hochbeete für jeden, 2 Likes) als Hauptbau: Kartoffelacker auf 3 Feldern (neuer Bodentyp acker, −9.000 €) und 8 Hochbeete (neuer Bautyp hochbeet, −4.000 €). Zweiter Kommentar von @mark_mffr (Katze gegen 30.000 € Spende, 1 Like): Katzenhaus mit Katze (neuer Bautyp katze), Spende in die Kasse. Wendung: Kartoffeln brauchen rund 90 Tage, bis dahin kommt Essen per Boot für 1.700 €/Tag. Cliffhanger: Die Kasse (18.500 €) reicht knapp 11 Tage – die Insel braucht etwas, das Geld verdient. Erste Folge mit Stimme Puck.",
-   "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse, Namensschilder + 2 Kommentar-Sprechblasen",
-   "kulissen": [
-    "reich",
-    "objekt",
-    "gesicht",
-    "titel"
-   ],
-   "beschreibung": "Tag 6: Ihr habt Kartoffeln und Hochbeete gepflanzt, und Mark bekommt eine Katze. Nur: Bis zur Ernte dauert es 90 Tage, und das Geld reicht für 11. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Fischerboot, ein Markt, ein Imbiss am Strand oder etwas ganz anderes.",
-   "hashtags": [
-    "#deinewelt",
-    "#animation",
-    "#story",
-    "#storytime",
-    "#deutsch",
-    "#aufbau",
-    "#insel"
-   ],
-   "tags": [
-    "animation",
-    "story",
-    "deine welt"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w006.mp4",
-    "geplant": {
-     "tiktok": "2026-11-15T18:06:00",
-     "instagram": "2026-11-15T18:32:00",
-     "youtube": "2026-11-15T18:34:00"
+    {
+      "id": "welt-w006",
+      "datum": "2026-11-15",
+      "titel": "Deine Welt – Folge 6: Kartoffeln",
+      "emoji": "🥔",
+      "serie": "Deine Welt (Issue #32)",
+      "stimmung": "aufbau",
+      "thema": "Top-Kommentar von @EllenZaum (Kartoffeln und Hochbeete für jeden, 2 Likes) als Hauptbau: Kartoffelacker auf 3 Feldern (neuer Bodentyp acker, −9.000 €) und 8 Hochbeete (neuer Bautyp hochbeet, −4.000 €). Zweiter Kommentar von @mark_mffr (Katze gegen 30.000 € Spende, 1 Like): Katzenhaus mit Katze (neuer Bautyp katze), Spende in die Kasse. Wendung: Kartoffeln brauchen rund 90 Tage, bis dahin kommt Essen per Boot für 1.700 €/Tag. Cliffhanger: Die Kasse (18.500 €) reicht knapp 11 Tage – die Insel braucht etwas, das Geld verdient. Erste Folge mit Stimme Puck.",
+      "stil": "leichte 3D-Optik (Kulisse reich, isometrisch), Spielstand-Leiste mit Kasse, Namensschilder + 2 Kommentar-Sprechblasen",
+      "kulissen": [
+        "reich",
+        "objekt",
+        "gesicht",
+        "titel"
+      ],
+      "beschreibung": "Tag 6: Ihr habt Kartoffeln und Hochbeete gepflanzt, und Mark bekommt eine Katze. Nur: Bis zur Ernte dauert es 90 Tage, und das Geld reicht für 11. Jeder Follower ist ein Einwohner. Der Kommentar mit den meisten Likes wird gebaut. Ideen: ein Fischerboot, ein Markt, ein Imbiss am Strand oder etwas ganz anderes.",
+      "hashtags": [
+        "#deinewelt",
+        "#animation",
+        "#story",
+        "#storytime",
+        "#deutsch",
+        "#aufbau",
+        "#insel"
+      ],
+      "tags": [
+        "animation",
+        "story",
+        "deine welt"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/welt-w006.mp4",
+        "geplant": {
+          "tiktok": "2026-11-15T18:06:00",
+          "instagram": "2026-11-15T18:32:00",
+          "youtube": "2026-11-15T18:34:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 80.43
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 80.43
-   }
-  },
-  {
-   "id": "mond-m002",
-   "datum": "2026-11-15",
-   "titel": "Bis zum Mond – Folge 2: Hildesheim legt vor",
-   "emoji": "🌕",
-   "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
-   "stimmung": "aufbau",
-   "stimme": "Fenrir",
-   "thema": "Tag 2: 15 Städte, 27 Stockwerke aus echten Kommentaren. Hildesheim vorne (6), Duell Freiburg/Stuttgart (je 3), Dorf Leimersheim auf Platz 4, Ebensee aus Österreich, 57 Feuer-Emojis zählen nicht",
-   "stil": "leuchtend, Kulisse turm (Turmplatz mit 15 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Rangliste, Fahrt bis zu den Wolken); neu: schilder=, schild_px=, stock_hoehe=",
-   "kulissen": [
-    "turm",
-    "titel"
-   ],
-   "beschreibung": "Tag 2: Fünfzehn Städte bauen schon mit – und Hildesheim liegt vorne. Freiburg und Stuttgart sind nur drei Stockwerke dahinter. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
-   "hashtags": [
-    "#biszummond",
-    "#deinestadt",
-    "#hildesheim",
-    "#animation",
-    "#turm",
-    "#deutsch",
-    "#fyp"
-   ],
-   "tags": [
-    "animation",
-    "bis zum mond",
-    "turm",
-    "stadt",
-    "hildesheim"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m002.mp4",
-    "geplant": {
-     "tiktok": "2026-11-15T21:38:00",
-     "instagram": "2026-11-15T21:37:00",
-     "youtube": "2026-11-15T21:53:00"
+    {
+      "id": "mond-m002",
+      "datum": "2026-11-15",
+      "titel": "Bis zum Mond – Folge 2: Hildesheim legt vor",
+      "emoji": "🌕",
+      "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
+      "stimmung": "aufbau",
+      "stimme": "Fenrir",
+      "thema": "Tag 2: 15 Städte, 27 Stockwerke aus echten Kommentaren. Hildesheim vorne (6), Duell Freiburg/Stuttgart (je 3), Dorf Leimersheim auf Platz 4, Ebensee aus Österreich, 57 Feuer-Emojis zählen nicht",
+      "stil": "leuchtend, Kulisse turm (Turmplatz mit 15 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Rangliste, Fahrt bis zu den Wolken); neu: schilder=, schild_px=, stock_hoehe=",
+      "kulissen": [
+        "turm",
+        "titel"
+      ],
+      "beschreibung": "Tag 2: Fünfzehn Städte bauen schon mit – und Hildesheim liegt vorne. Freiburg und Stuttgart sind nur drei Stockwerke dahinter. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
+      "hashtags": [
+        "#biszummond",
+        "#deinestadt",
+        "#hildesheim",
+        "#animation",
+        "#turm",
+        "#deutsch",
+        "#fyp"
+      ],
+      "tags": [
+        "animation",
+        "bis zum mond",
+        "turm",
+        "stadt",
+        "hildesheim"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m002.mp4",
+        "geplant": {
+          "tiktok": "2026-11-15T21:38:00",
+          "instagram": "2026-11-15T21:37:00",
+          "youtube": "2026-11-15T21:53:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 64.08
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 64.08
-   }
-  },
-  {
-   "id": "video-003",
-   "datum": "2026-11-16",
-   "titel": "Der Schmetterlingseffekt",
-   "stimmung": "warm",
-   "stimme": "Orus",
-   "thema": "Schmetterlingseffekt und Zeitreisen: Bradbury 1952, Lorenz 1961 (gerundete Zahl, Kaffeepause), Fehler verdoppelt sich alle ~4 Tage, Wettergrenze ~2 Wochen, Möwe→Schmetterling (Vortragstitel 1972), Flügelschlag kann Tornado auch verhindern, Großvater-Paradoxon, Novikov, Viele Welten, Los-Alamos-Simulation 2020",
-   "stil": "minimal (wie video-002), neue Motive schmetterling, pfad, lorenz, verdoppeln, faecher, weiche, foto, zeitlinie, attraktor",
-   "kulissen": [
-    "minimal"
-   ],
-   "vorbild": "Jonathans Idee 15.11.: wie „Ein Prozent“, vorher Deep Research (reports/Schmetterlingseffekt und Zeitreisen.md)",
-   "hook": "Du reist in die Vergangenheit und zertrittst nur einen einzigen Schmetterling. Und deine ganze Gegenwart ist eine andere.",
-   "beschreibung": "Ein zertretener Schmetterling, und deine ganze Gegenwart ist anders? Was hinter dem Schmetterlingseffekt wirklich steckt – vom Wetter bis zur Zeitreise.",
-   "hashtags": [
-    "#schmetterlingseffekt",
-    "#zeitreise",
-    "#wissen",
-    "#chaostheorie",
-    "#animation",
-    "#deutsch"
-   ],
-   "tags": [
-    "schmetterlingseffekt",
-    "zeitreise",
-    "wissen",
-    "chaostheorie",
-    "animation"
-   ],
-   "emoji": "🦋",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/video-003.mp4",
-    "geplant": {
-     "tiktok": "2026-11-17T18:26:00",
-     "instagram": "2026-11-17T18:45:00",
-     "youtube": "2026-11-17T19:11:00"
+    {
+      "id": "video-003",
+      "datum": "2026-11-16",
+      "titel": "Der Schmetterlingseffekt",
+      "stimmung": "warm",
+      "stimme": "Orus",
+      "thema": "Schmetterlingseffekt und Zeitreisen: Bradbury 1952, Lorenz 1961 (gerundete Zahl, Kaffeepause), Fehler verdoppelt sich alle ~4 Tage, Wettergrenze ~2 Wochen, Möwe→Schmetterling (Vortragstitel 1972), Flügelschlag kann Tornado auch verhindern, Großvater-Paradoxon, Novikov, Viele Welten, Los-Alamos-Simulation 2020",
+      "stil": "minimal (wie video-002), neue Motive schmetterling, pfad, lorenz, verdoppeln, faecher, weiche, foto, zeitlinie, attraktor",
+      "kulissen": [
+        "minimal"
+      ],
+      "vorbild": "Jonathans Idee 15.11.: wie „Ein Prozent“, vorher Deep Research (reports/Schmetterlingseffekt und Zeitreisen.md)",
+      "hook": "Du reist in die Vergangenheit und zertrittst nur einen einzigen Schmetterling. Und deine ganze Gegenwart ist eine andere.",
+      "beschreibung": "Ein zertretener Schmetterling, und deine ganze Gegenwart ist anders? Was hinter dem Schmetterlingseffekt wirklich steckt – vom Wetter bis zur Zeitreise.",
+      "hashtags": [
+        "#schmetterlingseffekt",
+        "#zeitreise",
+        "#wissen",
+        "#chaostheorie",
+        "#animation",
+        "#deutsch"
+      ],
+      "tags": [
+        "schmetterlingseffekt",
+        "zeitreise",
+        "wissen",
+        "chaostheorie",
+        "animation"
+      ],
+      "emoji": "🦋",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/video-003.mp4",
+        "geplant": {
+          "tiktok": "2026-11-17T18:26:00",
+          "instagram": "2026-11-17T18:45:00",
+          "youtube": "2026-11-17T19:11:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 88.42
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 88.42
-   }
-  },
-  {
-   "id": "mond-m003",
-   "datum": "2026-11-16",
-   "titel": "Bis zum Mond – Folge 3: Die Jagd beginnt",
-   "emoji": "🌕",
-   "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
-   "stimmung": "aufbau",
-   "stimme": "Fenrir",
-   "thema": "Tag 3: 16 Städte, 31 Stockwerke. Stuttgart holt auf (4, Platz 2, nur 2 hinter Hildesheim mit 6), Hamm springt von Platz 13 auf 4 (zweiter Kommentar unter Folge 2), Baden-Baden neu (Ellen: „mein Geburtsort“). Hildesheim seit gestern +0. Cliffhanger: 2 Likes auf Stuttgart = Gleichstand",
-   "stil": "leuchtend, Kulisse turm (Turmplatz mit 16 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Rangliste, Fahrt bis zu den Wolken); neu: modus=duell (zwei Türme groß nebeneinander mit Abstand-Klammer und Tafeln)",
-   "kulissen": [
-    "turm",
-    "titel"
-   ],
-   "beschreibung": "Tag 3: Stuttgart holt auf – nur noch zwei Stockwerke hinter Hildesheim. Hamm springt von Platz 13 auf Platz 4, und Baden-Baden ist neu dabei. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
-   "hashtags": [
-    "#biszummond",
-    "#deinestadt",
-    "#stuttgart",
-    "#hildesheim",
-    "#animation",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "bis zum mond",
-    "turm",
-    "stadt",
-    "stuttgart",
-    "hildesheim"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m003.mp4",
-    "geplant": {
-     "tiktok": "2026-11-16T20:56:00",
-     "instagram": "2026-11-16T21:54:00",
-     "youtube": "2026-11-16T22:26:00"
+    {
+      "id": "mond-m003",
+      "datum": "2026-11-16",
+      "titel": "Bis zum Mond – Folge 3: Die Jagd beginnt",
+      "emoji": "🌕",
+      "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
+      "stimmung": "aufbau",
+      "stimme": "Fenrir",
+      "thema": "Tag 3: 16 Städte, 31 Stockwerke. Stuttgart holt auf (4, Platz 2, nur 2 hinter Hildesheim mit 6), Hamm springt von Platz 13 auf 4 (zweiter Kommentar unter Folge 2), Baden-Baden neu (Ellen: „mein Geburtsort“). Hildesheim seit gestern +0. Cliffhanger: 2 Likes auf Stuttgart = Gleichstand",
+      "stil": "leuchtend, Kulisse turm (Turmplatz mit 16 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Rangliste, Fahrt bis zu den Wolken); neu: modus=duell (zwei Türme groß nebeneinander mit Abstand-Klammer und Tafeln)",
+      "kulissen": [
+        "turm",
+        "titel"
+      ],
+      "beschreibung": "Tag 3: Stuttgart holt auf – nur noch zwei Stockwerke hinter Hildesheim. Hamm springt von Platz 13 auf Platz 4, und Baden-Baden ist neu dabei. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
+      "hashtags": [
+        "#biszummond",
+        "#deinestadt",
+        "#stuttgart",
+        "#hildesheim",
+        "#animation",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "bis zum mond",
+        "turm",
+        "stadt",
+        "stuttgart",
+        "hildesheim"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m003.mp4",
+        "geplant": {
+          "tiktok": "2026-11-16T20:56:00",
+          "instagram": "2026-11-16T21:54:00",
+          "youtube": "2026-11-16T22:26:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 66.62
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 66.62
-   }
-  },
-  {
-   "id": "raub-r001",
-   "datum": "2026-11-16",
-   "titel": "Der letzte Raub – Folge 1: Acht Millionen. Eine Schwester.",
-   "emoji": "🏦",
-   "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
-   "stimmung": "spannend",
-   "stimme": "Orus",
-   "thema": "Mitmach-Thriller: Du willst 8 Mio. aus der AUREON-Bank holen, eigentlich wegen deiner unschuldig inhaftierten Schwester Lea. Mara zeigt den ATLAS-Auszug (3/41 Seiten), Gruppe mit Jona und Karo („Niemand bleibt zurück“), Voss wartet in der leeren Bank. Entscheidung A Wahrheit sagen / B Ziel für dich behalten",
-   "stil": "leuchtend, neue Kulissen engine/raub.js (bankfassade, bankhalle, versteck, raubdetail, entscheidung), neue Figuren r_du (immer von hinten), mara, jona, karo, voss, lea",
-   "kulissen": [
-    "bankfassade",
-    "raubdetail",
-    "titel",
-    "versteck",
-    "gesicht",
-    "bankhalle",
-    "entscheidung"
-   ],
-   "beschreibung": "Du willst acht Millionen aus einer Bank holen. Aber eigentlich geht es um deine Schwester, die unschuldig im Gefängnis sitzt. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
-   "hashtags": [
-    "#derletzteraub",
-    "#ihrentscheidet",
-    "#thriller",
-    "#animation",
-    "#story",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "der letzte raub",
-    "thriller",
-    "story",
-    "ihr entscheidet"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r001.mp4",
-    "geplant": {
-     "tiktok": "2026-11-16T22:21:00",
-     "instagram": "2026-11-16T22:45:00",
-     "youtube": "2026-11-16T23:43:00"
+    {
+      "id": "raub-r001",
+      "datum": "2026-11-16",
+      "titel": "Der letzte Raub – Folge 1: Acht Millionen. Eine Schwester.",
+      "emoji": "🏦",
+      "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
+      "stimmung": "spannend",
+      "stimme": "Orus",
+      "thema": "Mitmach-Thriller: Du willst 8 Mio. aus der AUREON-Bank holen, eigentlich wegen deiner unschuldig inhaftierten Schwester Lea. Mara zeigt den ATLAS-Auszug (3/41 Seiten), Gruppe mit Jona und Karo („Niemand bleibt zurück“), Voss wartet in der leeren Bank. Entscheidung A Wahrheit sagen / B Ziel für dich behalten",
+      "stil": "leuchtend, neue Kulissen engine/raub.js (bankfassade, bankhalle, versteck, raubdetail, entscheidung), neue Figuren r_du (immer von hinten), mara, jona, karo, voss, lea",
+      "kulissen": [
+        "bankfassade",
+        "raubdetail",
+        "titel",
+        "versteck",
+        "gesicht",
+        "bankhalle",
+        "entscheidung"
+      ],
+      "beschreibung": "Du willst acht Millionen aus einer Bank holen. Aber eigentlich geht es um deine Schwester, die unschuldig im Gefängnis sitzt. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
+      "hashtags": [
+        "#derletzteraub",
+        "#ihrentscheidet",
+        "#thriller",
+        "#animation",
+        "#story",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "der letzte raub",
+        "thriller",
+        "story",
+        "ihr entscheidet"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r001.mp4",
+        "geplant": {
+          "tiktok": "2026-11-16T22:21:00",
+          "instagram": "2026-11-16T22:45:00",
+          "youtube": "2026-11-16T23:43:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 74.12
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 74.12
-   }
-  },
-  {
-   "id": "mond-m004",
-   "datum": "2026-11-17",
-   "titel": "Bis zum Mond – Folge 4: Die neue Nummer eins",
-   "emoji": "🌕",
-   "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
-   "stimmung": "aufbau",
-   "stimme": "Fenrir",
-   "thema": "Tag 4: 21 Städte, 56 Stockwerke (gestern 31). Stuttgart überholt Hildesheim: 4→13 (@leeon_112 „Stuttgart“ mit 6 Likes), 7 Stockwerke Vorsprung. Bremen neu und gleich Platz 2 mit 6 (Lukas schreibt sechsmal Bremen), gleichauf mit Hildesheim (seit zwei Tagen +0). Neu: Bern (erste Stadt aus der Schweiz, jetzt 3 Länder), Görlitz, Wermsdorf, Friedeburg. Cliffhanger: ein Kommentar mit vielen Likes, und die Krone wechselt wieder",
-   "stil": "leuchtend, Kulisse turm (Turmplatz mit 21 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, zwei Duelle, Rangliste, Fahrt bis zu den Wolken); neu: krone= (goldene Krone über dem Spitzenreiter)",
-   "kulissen": [
-    "turm",
-    "titel"
-   ],
-   "beschreibung": "Tag 4: Stuttgart überholt Hildesheim und trägt die Krone – sieben Stockwerke Vorsprung. Bremen ist neu und springt direkt auf Platz 2, Bern bringt die Schweiz dazu. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
-   "hashtags": [
-    "#biszummond",
-    "#deinestadt",
-    "#stuttgart",
-    "#bremen",
-    "#animation",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "bis zum mond",
-    "turm",
-    "stadt",
-    "stuttgart",
-    "bremen",
-    "hildesheim"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m004.mp4",
-    "geplant": {
-     "tiktok": "2026-11-17T20:57:00",
-     "instagram": "2026-11-17T21:25:00",
-     "youtube": "2026-11-17T21:32:00"
+    {
+      "id": "mond-m004",
+      "datum": "2026-11-17",
+      "titel": "Bis zum Mond – Folge 4: Die neue Nummer eins",
+      "emoji": "🌕",
+      "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
+      "stimmung": "aufbau",
+      "stimme": "Fenrir",
+      "thema": "Tag 4: 21 Städte, 56 Stockwerke (gestern 31). Stuttgart überholt Hildesheim: 4→13 (@leeon_112 „Stuttgart“ mit 6 Likes), 7 Stockwerke Vorsprung. Bremen neu und gleich Platz 2 mit 6 (Lukas schreibt sechsmal Bremen), gleichauf mit Hildesheim (seit zwei Tagen +0). Neu: Bern (erste Stadt aus der Schweiz, jetzt 3 Länder), Görlitz, Wermsdorf, Friedeburg. Cliffhanger: ein Kommentar mit vielen Likes, und die Krone wechselt wieder",
+      "stil": "leuchtend, Kulisse turm (Turmplatz mit 21 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, zwei Duelle, Rangliste, Fahrt bis zu den Wolken); neu: krone= (goldene Krone über dem Spitzenreiter)",
+      "kulissen": [
+        "turm",
+        "titel"
+      ],
+      "beschreibung": "Tag 4: Stuttgart überholt Hildesheim und trägt die Krone – sieben Stockwerke Vorsprung. Bremen ist neu und springt direkt auf Platz 2, Bern bringt die Schweiz dazu. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
+      "hashtags": [
+        "#biszummond",
+        "#deinestadt",
+        "#stuttgart",
+        "#bremen",
+        "#animation",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "bis zum mond",
+        "turm",
+        "stadt",
+        "stuttgart",
+        "bremen",
+        "hildesheim"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m004.mp4",
+        "geplant": {
+          "tiktok": "2026-11-17T20:57:00",
+          "instagram": "2026-11-17T21:25:00",
+          "youtube": "2026-11-17T21:32:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 63.42
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 63.42
-   }
-  },
-  {
-   "id": "raub-r002",
-   "datum": "2026-11-17",
-   "titel": "Der letzte Raub – Folge 2: Die erste Warnung",
-   "emoji": "🏦",
-   "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
-   "stimmung": "spannend",
-   "stimme": "Orus",
-   "thema": "Keine Entscheidung zu Folge 1 (kein Kommentar): Du schweigst, Karo verlangt bis morgen die Wahrheit, nur Mara kennt deinen Grund. Nachts steht jemand oben in der Bank, morgens liegt ein Umschlag vor deiner Tür: Foto eurer Gruppe aus einem Bankfenster, eine goldene Nadel spiegelt sich, Rückseite „Einer von euch wurde bereits bezahlt.“ Jona dreht sein Handy um. Entscheidung A allen das Foto zeigen / B dich zuerst nur Mara anvertrauen",
-   "stil": "leuchtend, engine/raub.js neu: raubdetail motiv=umschlag/fotonah/fotorueck, bankfassade beobachter=1",
-   "kulissen": [
-    "versteck",
-    "gesicht",
-    "bankfassade",
-    "raubdetail",
-    "entscheidung"
-   ],
-   "beschreibung": "Du hast geschwiegen. Jetzt liegt ein Foto von euch vor deiner Tür, aufgenommen aus der Bank. Und auf der Rückseite steht: Einer von euch wurde bereits bezahlt. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
-   "hashtags": [
-    "#derletzteraub",
-    "#ihrentscheidet",
-    "#thriller",
-    "#animation",
-    "#story",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "der letzte raub",
-    "thriller",
-    "story",
-    "ihr entscheidet"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r002.mp4",
-    "geplant": {
-     "tiktok": "2026-11-17T22:36:00",
-     "instagram": "2026-11-17T22:58:00",
-     "youtube": "2026-11-17T23:43:00"
+    {
+      "id": "raub-r002",
+      "datum": "2026-11-17",
+      "titel": "Der letzte Raub – Folge 2: Die erste Warnung",
+      "emoji": "🏦",
+      "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
+      "stimmung": "spannend",
+      "stimme": "Orus",
+      "thema": "Keine Entscheidung zu Folge 1 (kein Kommentar): Du schweigst, Karo verlangt bis morgen die Wahrheit, nur Mara kennt deinen Grund. Nachts steht jemand oben in der Bank, morgens liegt ein Umschlag vor deiner Tür: Foto eurer Gruppe aus einem Bankfenster, eine goldene Nadel spiegelt sich, Rückseite „Einer von euch wurde bereits bezahlt.“ Jona dreht sein Handy um. Entscheidung A allen das Foto zeigen / B dich zuerst nur Mara anvertrauen",
+      "stil": "leuchtend, engine/raub.js neu: raubdetail motiv=umschlag/fotonah/fotorueck, bankfassade beobachter=1",
+      "kulissen": [
+        "versteck",
+        "gesicht",
+        "bankfassade",
+        "raubdetail",
+        "entscheidung"
+      ],
+      "beschreibung": "Du hast geschwiegen. Jetzt liegt ein Foto von euch vor deiner Tür, aufgenommen aus der Bank. Und auf der Rückseite steht: Einer von euch wurde bereits bezahlt. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
+      "hashtags": [
+        "#derletzteraub",
+        "#ihrentscheidet",
+        "#thriller",
+        "#animation",
+        "#story",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "der letzte raub",
+        "thriller",
+        "story",
+        "ihr entscheidet"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r002.mp4",
+        "geplant": {
+          "tiktok": "2026-11-17T22:36:00",
+          "instagram": "2026-11-17T22:58:00",
+          "youtube": "2026-11-17T23:43:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 67.22
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 67.22
-   }
-  },
-  {
-   "id": "mond-m005",
-   "datum": "2026-11-18",
-   "titel": "Bis zum Mond – Folge 5: Die Nacht der Kommentare",
-   "emoji": "🌕",
-   "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
-   "stimmung": "aufbau",
-   "stimme": "Fenrir",
-   "thema": "Tag 5: 26 Städte aus 4 Ländern, 270 Stockwerke (gestern 56). Suceava (Rumänien) neu und sofort Platz 1 mit 76 (@f_e_m_a_n_u_e_l, 38 Kommentare mit je 1 Like). Hamburg neu mit 50 (@ilyas.1887_15, 50 Kommentare, 0 Likes). Stuttgart 13→42 (7 Kommentare, 35 Likes, @leeon_112), verliert die Krone. Bremen 24, Wermsdorf 18, neu Dörpen 14 (@HenryHempen), München 8, Luhe. Cliffhanger: 26 Likes auf Hamburg und die Krone ist wieder weg",
-   "stil": "leuchtend, Kulisse turm (Turmplatz mit 26 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Duell Stuttgart–Suceava, Rangliste, Fahrt über den Kölner Dom bis zu den Wolken); neu: land= (Landesflaggen auf Schildern, Duell-Tafeln, Rangliste)",
-   "kulissen": [
-    "turm",
-    "titel"
-   ],
-   "beschreibung": "Tag 5: Über Nacht wachsen 214 Stockwerke. Suceava aus Rumänien springt von null auf Platz 1, Hamburg kommt mit 50 Kommentaren – aber ohne ein einziges Like. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
-   "hashtags": [
-    "#biszummond",
-    "#deinestadt",
-    "#hamburg",
-    "#stuttgart",
-    "#suceava",
-    "#animation",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "bis zum mond",
-    "turm",
-    "stadt",
-    "hamburg",
-    "stuttgart",
-    "suceava",
-    "rumänien"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m005.mp4",
-    "geplant": {
-     "tiktok": "2026-11-18T22:24:00",
-     "instagram": "2026-11-18T22:18:00",
-     "youtube": "2026-11-18T22:15:00"
+    {
+      "id": "mond-m005",
+      "datum": "2026-11-18",
+      "titel": "Bis zum Mond – Folge 5: Die Nacht der Kommentare",
+      "emoji": "🌕",
+      "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
+      "stimmung": "aufbau",
+      "stimme": "Fenrir",
+      "thema": "Tag 5: 26 Städte aus 4 Ländern, 270 Stockwerke (gestern 56). Suceava (Rumänien) neu und sofort Platz 1 mit 76 (@f_e_m_a_n_u_e_l, 38 Kommentare mit je 1 Like). Hamburg neu mit 50 (@ilyas.1887_15, 50 Kommentare, 0 Likes). Stuttgart 13→42 (7 Kommentare, 35 Likes, @leeon_112), verliert die Krone. Bremen 24, Wermsdorf 18, neu Dörpen 14 (@HenryHempen), München 8, Luhe. Cliffhanger: 26 Likes auf Hamburg und die Krone ist wieder weg",
+      "stil": "leuchtend, Kulisse turm (Turmplatz mit 26 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Duell Stuttgart–Suceava, Rangliste, Fahrt über den Kölner Dom bis zu den Wolken); neu: land= (Landesflaggen auf Schildern, Duell-Tafeln, Rangliste)",
+      "kulissen": [
+        "turm",
+        "titel"
+      ],
+      "beschreibung": "Tag 5: Über Nacht wachsen 214 Stockwerke. Suceava aus Rumänien springt von null auf Platz 1, Hamburg kommt mit 50 Kommentaren – aber ohne ein einziges Like. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
+      "hashtags": [
+        "#biszummond",
+        "#deinestadt",
+        "#hamburg",
+        "#stuttgart",
+        "#suceava",
+        "#animation",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "bis zum mond",
+        "turm",
+        "stadt",
+        "hamburg",
+        "stuttgart",
+        "suceava",
+        "rumänien"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m005.mp4",
+        "geplant": {
+          "tiktok": "2026-11-18T22:24:00",
+          "instagram": "2026-11-18T22:18:00",
+          "youtube": "2026-11-18T22:15:00"
+        },
+        "lufs": -14.5,
+        "dauer_s": 78.85
+      }
     },
-    "lufs": -14.5,
-    "dauer_s": 78.85
-   }
-  },
-  {
-   "id": "raub-r003",
-   "datum": "2026-11-18",
-   "titel": "Der letzte Raub – Folge 3: Noch eine Nacht",
-   "emoji": "🏦",
-   "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
-   "stimmung": "spannend",
-   "stimme": "Orus",
-   "thema": "Keine Entscheidung zu Folge 2 (kein Kommentar): Karos Frist ist abgelaufen, du schweigst weiter, Jonas Handy liegt wieder verdeckt. Mara findet im Archiv der Bank eine Notiz aus dem Büro der Direktion: ATLAS wird morgen 20:00 vernichtet, der Überfall muss morgen sein. Die Journalistin Hanna Wendt hat damals als Einzige mit Zweifeln über Lea geschrieben. Entscheidung A Hanna vor dem Überfall einweihen / B warten, bis du das Original hast",
-   "stil": "leuchtend, engine/raub.js neu: archiv, raubdetail motiv=notiz/zeitung, Figur hanna",
-   "kulissen": [
-    "versteck",
-    "gesicht",
-    "archiv",
-    "raubdetail",
-    "bankfassade",
-    "entscheidung"
-   ],
-   "beschreibung": "Karos Frist ist vorbei und du schweigst immer noch. Dann findet Mara eine Notiz: Morgen um 20 Uhr wird der letzte Beweis für Leas Unschuld vernichtet. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
-   "hashtags": [
-    "#derletzteraub",
-    "#ihrentscheidet",
-    "#thriller",
-    "#animation",
-    "#story",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "der letzte raub",
-    "thriller",
-    "story",
-    "ihr entscheidet"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r003.mp4",
-    "geplant": {
-     "tiktok": "2026-11-18T23:53:00",
-     "instagram": "2026-11-18T23:54:00",
-     "youtube": "2026-11-18T23:55:00"
+    {
+      "id": "raub-r003",
+      "datum": "2026-11-18",
+      "titel": "Der letzte Raub – Folge 3: Noch eine Nacht",
+      "emoji": "🏦",
+      "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
+      "stimmung": "spannend",
+      "stimme": "Orus",
+      "thema": "Keine Entscheidung zu Folge 2 (kein Kommentar): Karos Frist ist abgelaufen, du schweigst weiter, Jonas Handy liegt wieder verdeckt. Mara findet im Archiv der Bank eine Notiz aus dem Büro der Direktion: ATLAS wird morgen 20:00 vernichtet, der Überfall muss morgen sein. Die Journalistin Hanna Wendt hat damals als Einzige mit Zweifeln über Lea geschrieben. Entscheidung A Hanna vor dem Überfall einweihen / B warten, bis du das Original hast",
+      "stil": "leuchtend, engine/raub.js neu: archiv, raubdetail motiv=notiz/zeitung, Figur hanna",
+      "kulissen": [
+        "versteck",
+        "gesicht",
+        "archiv",
+        "raubdetail",
+        "bankfassade",
+        "entscheidung"
+      ],
+      "beschreibung": "Karos Frist ist vorbei und du schweigst immer noch. Dann findet Mara eine Notiz: Morgen um 20 Uhr wird der letzte Beweis für Leas Unschuld vernichtet. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
+      "hashtags": [
+        "#derletzteraub",
+        "#ihrentscheidet",
+        "#thriller",
+        "#animation",
+        "#story",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "der letzte raub",
+        "thriller",
+        "story",
+        "ihr entscheidet"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r003.mp4",
+        "geplant": {
+          "tiktok": "2026-11-18T23:53:00",
+          "instagram": "2026-11-18T23:54:00",
+          "youtube": "2026-11-18T23:55:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 72.08
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 72.08
-   }
-  },
-  {
-   "id": "mond-m006",
-   "datum": "2026-11-20",
-   "titel": "Bis zum Mond – Folge 6: Der Norden greift an",
-   "emoji": "🌕",
-   "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
-   "stimmung": "aufbau",
-   "stimme": "Fenrir",
-   "thema": "Tag 6: 29 Städte, 343 Stockwerke. Der Norden: Hamburg 50, Bremen 24→29, neu Bremerhaven 15 (@blaulicht_bhv „Bremerhaven auf die 1“), neu Lübeck 9 (@lukes.k.2012); zusammen 103. Neu auch Bielefeld 15 (@ErenGüzel-c8s). Duell: Stuttgart 42→46, nur 4 hinter Hamburg. Aufsteiger Luhe-Wildenau 1→13 (@Jonas_YT-HD), Wermsdorf 18→26 durch Likes, Baden-Baden 3→6 (@EllenZaum ruft zum Liken auf). Suceava bleibt vorne mit 76 (seit Tag 5 +0). Cliffhanger: 5 Likes auf Stuttgart und Hamburg fällt auf Platz 3.",
-   "stil": "leuchtend, Kulisse turm (Turmplatz mit 29 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Duell Hamburg–Stuttgart, Rangliste, Fahrt am Turm von Suceava bis zu den Wolken)",
-   "kulissen": [
-    "turm",
-    "titel"
-   ],
-   "beschreibung": "Tag 6: Hamburg, Bremen, Bremerhaven und Lübeck bauen zusammen schon 103 Stockwerke – und Stuttgart liegt nur noch 4 hinter Hamburg. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
-   "hashtags": [
-    "#biszummond",
-    "#deinestadt",
-    "#hamburg",
-    "#bremen",
-    "#stuttgart",
-    "#animation",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "bis zum mond",
-    "turm",
-    "stadt",
-    "hamburg",
-    "bremen",
-    "bremerhaven",
-    "lübeck",
-    "stuttgart"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m006.mp4",
-    "geplant": {
-     "tiktok": "2026-11-20T21:56:00",
-     "instagram": "2026-11-20T20:43:00",
-     "youtube": "2026-11-20T22:04:00"
+    {
+      "id": "mond-m006",
+      "datum": "2026-11-20",
+      "titel": "Bis zum Mond – Folge 6: Der Norden greift an",
+      "emoji": "🌕",
+      "serie": "Bis zum Mond (Jonathans Idee 14.11.)",
+      "stimmung": "aufbau",
+      "stimme": "Fenrir",
+      "thema": "Tag 6: 29 Städte, 343 Stockwerke. Der Norden: Hamburg 50, Bremen 24→29, neu Bremerhaven 15 (@blaulicht_bhv „Bremerhaven auf die 1“), neu Lübeck 9 (@lukes.k.2012); zusammen 103. Neu auch Bielefeld 15 (@ErenGüzel-c8s). Duell: Stuttgart 42→46, nur 4 hinter Hamburg. Aufsteiger Luhe-Wildenau 1→13 (@Jonas_YT-HD), Wermsdorf 18→26 durch Likes, Baden-Baden 3→6 (@EllenZaum ruft zum Liken auf). Suceava bleibt vorne mit 76 (seit Tag 5 +0). Cliffhanger: 5 Likes auf Stuttgart und Hamburg fällt auf Platz 3.",
+      "stil": "leuchtend, Kulisse turm (Turmplatz mit 29 Türmen, Nahaufnahmen mit Kommentar-Sprechblasen, Duell Hamburg–Stuttgart, Rangliste, Fahrt am Turm von Suceava bis zu den Wolken)",
+      "kulissen": [
+        "turm",
+        "titel"
+      ],
+      "beschreibung": "Tag 6: Hamburg, Bremen, Bremerhaven und Lübeck bauen zusammen schon 103 Stockwerke – und Stuttgart liegt nur noch 4 hinter Hamburg. Jeder Kommentar mit deiner Stadt ist ein Stockwerk, jedes Like darauf noch eins. Kommentier deine Stadt!",
+      "hashtags": [
+        "#biszummond",
+        "#deinestadt",
+        "#hamburg",
+        "#bremen",
+        "#stuttgart",
+        "#animation",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "bis zum mond",
+        "turm",
+        "stadt",
+        "hamburg",
+        "bremen",
+        "bremerhaven",
+        "lübeck",
+        "stuttgart"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/mond-m006.mp4",
+        "geplant": {
+          "tiktok": "2026-11-20T21:56:00",
+          "instagram": "2026-11-20T20:43:00",
+          "youtube": "2026-11-20T22:04:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 66.65
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 66.65
-   }
-  },
-  {
-   "id": "raub-r004",
-   "datum": "2026-11-20",
-   "titel": "Der letzte Raub – Folge 4: Er hat auf dich gewartet",
-   "emoji": "🏦",
-   "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
-   "stimmung": "spannend",
-   "stimme": "Orus",
-   "thema": "Abstimmung Folge 3: B (@EllenZaum, YouTube) – du weihst Hanna Wendt nicht ein. Um 18:58 beginnt der Überfall, Alarm färbt die Schalterhalle rot, sechs Kunden ducken sich. Karo: „Vier rein. Vier raus.“ Jonas Handy summt wieder. Direktor Voss tritt ruhig aus seinem Büro, nicht überrascht: „Deine Schwester hat denselben Fehler gemacht.“ Jona und Karo hören zum ersten Mal von einer Schwester. Entscheidung A am Geld festhalten / B ATLAS offen zum Ziel machen",
-   "stil": "leuchtend, engine/raub.js unverändert (bankhalle alarm=1 leute=6, raubdetail motiv=tasche/fotonah)",
-   "kulissen": [
-    "bankfassade",
-    "raubdetail",
-    "bankhalle",
-    "gesicht",
-    "entscheidung"
-   ],
-   "beschreibung": "Du hast niemanden eingeweiht. Dann geht in der Bank der Alarm los, und Direktor Voss kommt ganz ruhig aus seinem Büro. Er weiß, wer du bist. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
-   "hashtags": [
-    "#derletzteraub",
-    "#ihrentscheidet",
-    "#thriller",
-    "#animation",
-    "#story",
-    "#deutsch"
-   ],
-   "tags": [
-    "animation",
-    "der letzte raub",
-    "thriller",
-    "story",
-    "ihr entscheidet"
-   ],
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r004.mp4",
-    "geplant": {
-     "tiktok": "2026-11-20T23:00:00",
-     "instagram": "2026-11-20T23:26:00",
-     "youtube": "2026-11-20T23:55:00"
+    {
+      "id": "raub-r004",
+      "datum": "2026-11-20",
+      "titel": "Der letzte Raub – Folge 4: Er hat auf dich gewartet",
+      "emoji": "🏦",
+      "serie": "Der letzte Raub – Ihr entscheidet (Jonathans Auftrag 16.11., Issue #35)",
+      "stimmung": "spannend",
+      "stimme": "Orus",
+      "thema": "Abstimmung Folge 3: B (@EllenZaum, YouTube) – du weihst Hanna Wendt nicht ein. Um 18:58 beginnt der Überfall, Alarm färbt die Schalterhalle rot, sechs Kunden ducken sich. Karo: „Vier rein. Vier raus.“ Jonas Handy summt wieder. Direktor Voss tritt ruhig aus seinem Büro, nicht überrascht: „Deine Schwester hat denselben Fehler gemacht.“ Jona und Karo hören zum ersten Mal von einer Schwester. Entscheidung A am Geld festhalten / B ATLAS offen zum Ziel machen",
+      "stil": "leuchtend, engine/raub.js unverändert (bankhalle alarm=1 leute=6, raubdetail motiv=tasche/fotonah)",
+      "kulissen": [
+        "bankfassade",
+        "raubdetail",
+        "bankhalle",
+        "gesicht",
+        "entscheidung"
+      ],
+      "beschreibung": "Du hast niemanden eingeweiht. Dann geht in der Bank der Alarm los, und Direktor Voss kommt ganz ruhig aus seinem Büro. Er weiß, wer du bist. Ihr entscheidet: Kommentiere A oder B, der Top-Kommentar bestimmt die nächste Folge.",
+      "hashtags": [
+        "#derletzteraub",
+        "#ihrentscheidet",
+        "#thriller",
+        "#animation",
+        "#story",
+        "#deutsch"
+      ],
+      "tags": [
+        "animation",
+        "der letzte raub",
+        "thriller",
+        "story",
+        "ihr entscheidet"
+      ],
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/raub-r004.mp4",
+        "geplant": {
+          "tiktok": "2026-11-20T23:00:00",
+          "instagram": "2026-11-20T23:26:00",
+          "youtube": "2026-11-20T23:55:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 76.62
+      }
     },
-    "lufs": -14.6,
-    "dauer_s": 76.62
-   }
-  },
-  {
-   "id": "nische-n001",
-   "datum": "2026-11-22",
-   "titel": "Dein Handy zählt die Abende",
-   "emoji": "📱",
-   "serie": "Was wäre, wenn du … (Gewinner-Nische, Issue #39) – eigenständig",
-   "art": "praemisse",
-   "idee_nr": 1,
-   "stimmung": "warm",
-   "stimme": "Orus",
-   "thema": "Dein Handy zeigt, wie viele Abende du noch mit deinen Eltern hast. Die Zahl sinkt, wenn du dich zurückziehst (Finte 1: sie steigt, als du mit Mama kochst – sie zählt nicht ihre Zeit, sondern wie du lebst). Papas Zähler für Opa steht auf 11, du bringst ihn zum Anrufen, Opa sitzt am Sonntag am Tisch. Fakt: Auszug im Schnitt mit 24,1 Jahren (Destatis 2026). Finte 2/Ende: Mamas Handy zählt die Abende mit dir – seit deiner Geburt.",
-   "stil": "leuchtend, nur vorhandene Kulissen (handy, grossstadt, esstisch, wohnzimmer, gesicht, titel, landschaft, lebenszeit), Paletten orange/rosa/blau/lila",
-   "kulissen": [
-    "handy",
-    "grossstadt",
-    "esstisch",
-    "wohnzimmer",
-    "gesicht",
-    "titel",
-    "landschaft",
-    "lebenszeit"
-   ],
-   "beschreibung": "Ab heute zeigt dein Handy, wie viele Abende du noch mit deinen Eltern hast. Und jeden Morgen ist die Zahl ein Stück kleiner.",
-   "hashtags": [
-    "#waswärewenn",
-    "#animation",
-    "#familie",
-    "#story"
-   ],
-   "tags": [
-    "was wäre wenn",
-    "animation",
-    "familie",
-    "eltern",
-    "story"
-   ],
-   "kommentar_frage": "Wie viele Abende pro Woche verbringst du gerade mit deinen Eltern?",
-   "en": {
-    "titel": "Your Phone Counts the Evenings",
-    "beschreibung": "Starting today, your phone shows how many evenings you have left with your parents. And every morning, the number gets smaller.",
-    "hashtags": [
-     "#whatif",
-     "#animation",
-     "#family",
-     "#story"
-    ],
-    "tags": [
-     "what if",
-     "animation",
-     "family",
-     "parents",
-     "story"
-    ],
-    "kommentar_frage": "How many evenings a week do you actually spend with your parents right now?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n001-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-23T01:27:00",
-      "instagram": "2026-11-22T21:44:00",
-      "youtube": "2026-11-22T23:14:00"
-     },
-     "lufs": -14.6,
-     "dauer_s": 69.42
+    {
+      "id": "nische-n001",
+      "datum": "2026-11-22",
+      "titel": "Dein Handy zählt die Abende",
+      "emoji": "📱",
+      "serie": "Was wäre, wenn du … (Gewinner-Nische, Issue #39) – eigenständig",
+      "art": "praemisse",
+      "idee_nr": 1,
+      "stimmung": "warm",
+      "stimme": "Orus",
+      "thema": "Dein Handy zeigt, wie viele Abende du noch mit deinen Eltern hast. Die Zahl sinkt, wenn du dich zurückziehst (Finte 1: sie steigt, als du mit Mama kochst – sie zählt nicht ihre Zeit, sondern wie du lebst). Papas Zähler für Opa steht auf 11, du bringst ihn zum Anrufen, Opa sitzt am Sonntag am Tisch. Fakt: Auszug im Schnitt mit 24,1 Jahren (Destatis 2026). Finte 2/Ende: Mamas Handy zählt die Abende mit dir – seit deiner Geburt.",
+      "stil": "leuchtend, nur vorhandene Kulissen (handy, grossstadt, esstisch, wohnzimmer, gesicht, titel, landschaft, lebenszeit), Paletten orange/rosa/blau/lila",
+      "kulissen": [
+        "handy",
+        "grossstadt",
+        "esstisch",
+        "wohnzimmer",
+        "gesicht",
+        "titel",
+        "landschaft",
+        "lebenszeit"
+      ],
+      "beschreibung": "Ab heute zeigt dein Handy, wie viele Abende du noch mit deinen Eltern hast. Und jeden Morgen ist die Zahl ein Stück kleiner.",
+      "hashtags": [
+        "#waswärewenn",
+        "#animation",
+        "#familie",
+        "#story"
+      ],
+      "tags": [
+        "was wäre wenn",
+        "animation",
+        "familie",
+        "eltern",
+        "story"
+      ],
+      "kommentar_frage": "Wie viele Abende pro Woche verbringst du gerade mit deinen Eltern?",
+      "en": {
+        "titel": "Your Phone Counts the Evenings",
+        "beschreibung": "Starting today, your phone shows how many evenings you have left with your parents. And every morning, the number gets smaller.",
+        "hashtags": [
+          "#whatif",
+          "#animation",
+          "#family",
+          "#story"
+        ],
+        "tags": [
+          "what if",
+          "animation",
+          "family",
+          "parents",
+          "story"
+        ],
+        "kommentar_frage": "How many evenings a week do you actually spend with your parents right now?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n001-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-23T01:27:00",
+            "instagram": "2026-11-22T21:44:00",
+            "youtube": "2026-11-22T23:14:00"
+          },
+          "lufs": -14.6,
+          "dauer_s": 69.42
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n001.mp4",
+        "geplant": {
+          "tiktok": "2026-11-22T19:21:00",
+          "instagram": "2026-11-22T12:10:00",
+          "youtube": "2026-11-22T17:25:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 71.92
+      }
+    },
+    {
+      "id": "nische-n002",
+      "datum": "2026-11-23",
+      "titel": "Nur dein Opa darf es wissen",
+      "emoji": "🎟️",
+      "serie": "Was wäre, wenn du … (Gewinner-Nische, Issue #39) – eigenständig",
+      "art": "praemisse",
+      "idee_nr": 2,
+      "stimmung": "spannend",
+      "stimme": "Orus",
+      "thema": "Du gewinnst 30 Millionen, Opas Regel: sieben Tage niemandem etwas sagen. Du schweigst, aber gibst Geld aus und ignorierst deine Freundin (Finte 1: nicht die anderen verändern sich, sondern du). Rehook: Opa lächelt, als kenne er das. Fakt: Monopoly-Versuch von Paul Piff (UC Berkeley) – wer per Münzwurf doppelt Geld bekam, wurde unhöflicher und hielt den Sieg für verdient. Finte 2/Ende: Opa hat 1986 selbst eine Million Mark gewonnen und damit still Haus, Mamas Studium und dein erstes Fahrrad bezahlt – jetzt weißt nur du es.",
+      "stil": "leuchtend, nur vorhandene Kulissen (kiosk, objekt, handy, gesicht, esstisch, grossstadt, titel, kueche, landschaft), Paletten lila/orange/tuerkis/rosa",
+      "kulissen": [
+        "kiosk",
+        "objekt",
+        "handy",
+        "gesicht",
+        "esstisch",
+        "grossstadt",
+        "titel",
+        "kueche",
+        "landschaft"
+      ],
+      "beschreibung": "Du gewinnst dreißig Millionen, und nur dein Opa darf es wissen. Sieben Tage lang sagst du es niemandem – und dann zeigt dir Opa, warum.",
+      "hashtags": [
+        "#waswärewenn",
+        "#animation",
+        "#lotto",
+        "#opa"
+      ],
+      "tags": [
+        "was wäre wenn",
+        "animation",
+        "lotto",
+        "opa",
+        "familie",
+        "story"
+      ],
+      "kommentar_frage": "Wem würdest du als Erstes von dreißig Millionen erzählen – oder niemandem?",
+      "en": {
+        "titel": "Only Your Grandpa Can Know",
+        "beschreibung": "You win thirty million, and only your grandpa can know. For seven days you tell no one – and then Grandpa shows you why.",
+        "hashtags": [
+          "#whatif",
+          "#animation",
+          "#lottery",
+          "#grandpa"
+        ],
+        "tags": [
+          "what if",
+          "animation",
+          "lottery",
+          "grandpa",
+          "family",
+          "story"
+        ],
+        "kommentar_frage": "Who's the first person you'd tell about winning thirty million – or would you tell no one?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n002-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-24T00:52:00",
+            "instagram": "2026-11-23T22:04:00",
+            "youtube": "2026-11-23T23:31:00"
+          },
+          "lufs": -14.6,
+          "dauer_s": 65.25
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n002.mp4",
+        "geplant": {
+          "tiktok": "2026-11-23T18:39:00",
+          "instagram": "2026-11-23T11:38:00",
+          "youtube": "2026-11-23T17:32:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 66.82
+      }
+    },
+    {
+      "id": "block-b01",
+      "datum": "2026-11-23",
+      "titel": "In meiner Stadt geht nie ein Licht aus",
+      "emoji": "🏮",
+      "serie": "Blockstadt-Test (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini)",
+      "folge": 1,
+      "thema": "Stromausfall in der Nachtstadt, Schatten kommen aus dem Dunkeln; Polizei-Kreis, Omas Himmelslaternen vertreiben die Schatten; Ende: unter dem Bett bewegt sich etwas. Frage: A Licht an, B Papa rufen, C unters Bett schauen.",
+      "beschreibung": "In meiner Stadt geht nachts nie ein Licht aus. Denn im Dunkeln kommen die Schatten. Und jetzt liegt einer unter meinem Bett. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#gruselgeschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Licht an 💡 B: Papa rufen 📣 C: Unters Bett schauen 👀 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "Licht anmachen",
+        "B": "Papa rufen",
+        "C": "selbst unter das Bett schauen"
+      },
+      "plattformen": [
+        "tiktok",
+        "instagram"
+      ],
+      "fassung": "voll",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b01.mp4",
+        "geplant": {
+          "tiktok": "2026-11-23T21:29:00",
+          "instagram": "2026-11-23T14:57:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 112.45
+      },
+      "ergebnis": {
+        "stand": "2026-11-24T06:09Z",
+        "stimmen": {
+          "A": 2,
+          "B": 1,
+          "C": 0
+        },
+        "gewinner": "A",
+        "antwort": "Licht anmachen",
+        "quelle": "block/stimmen.py 1 (TikTok B, YouTube 2× A)"
+      }
+    },
+    {
+      "id": "block-b01k",
+      "datum": "2026-11-23",
+      "titel": "In meiner Stadt geht nie ein Licht aus",
+      "emoji": "🏮",
+      "serie": "Blockstadt-Test (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini)",
+      "folge": 1,
+      "thema": "Stromausfall in der Nachtstadt, Schatten kommen aus dem Dunkeln; Polizei-Kreis, Omas Himmelslaternen vertreiben die Schatten; Ende: unter dem Bett bewegt sich etwas. Frage: A Licht an, B Papa rufen, C unters Bett schauen.",
+      "beschreibung": "In meiner Stadt geht nachts nie ein Licht aus. Denn im Dunkeln kommen die Schatten. Und jetzt liegt einer unter meinem Bett. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#gruselgeschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Licht an 💡 B: Papa rufen 📣 C: Unters Bett schauen 👀 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "Licht anmachen",
+        "B": "Papa rufen",
+        "C": "selbst unter das Bett schauen"
+      },
+      "plattformen": [
+        "youtube"
+      ],
+      "fassung": "YouTube ≤89 s (ohne Zeile 3, kürzere Pausen)",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b01k.mp4",
+        "geplant": {
+          "youtube": "2026-11-23T19:58:00"
+        },
+        "lufs": -14.6,
+        "dauer_s": 88.7
+      }
+    },
+    {
+      "id": "block-v01",
+      "datum": "2026-11-24",
+      "titel": "In meiner Stadt sieht jeder, wie oft du lügst",
+      "emoji": "🔢",
+      "serie": "Blockstadt-Vorrat (eigenständig, Jonathan 23.11.)",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
+      "thema": "Lügen-Zahl über jedem Kopf, ich habe seit Geburt eine 0; Bürgermeister sagt auf dem Dorfplatz 'die Stadt ist sicher' und alle Zahlen springen +1 – nur meine auf 1. Frage: A Papa fragen, B Zum Bürgermeister, C Lüge selbst suchen.",
+      "kulisse": "Buntdorf (bunte Häuser, Dorfplatz)",
+      "fassung": "voll",
+      "status": "vorrat, noch nicht eingeplant",
+      "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v01.mp4",
+      "lufs": -14.6,
+      "dauer_s": 81.35,
+      "sprachpruefung": 0.965
+    },
+    {
+      "id": "block-v02",
+      "datum": "2026-11-24",
+      "titel": "In meiner Stadt bekommst du Geld fürs Schlafen",
+      "emoji": "💤",
+      "serie": "Blockstadt-Vorrat (eigenständig, Jonathan 23.11.)",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
+      "thema": "Jede Minute Schlaf bringt Geld, ich kann als Einziger nicht schlafen (0 €); Schlafamt misst 0 %; Bürgermeister macht mich zum Nachtwächter, dann gehen alle Laternen aus. Frage: A Papa wecken, B Rausgehen, C Bürgermeister anrufen.",
+      "kulisse": "Buntdorf-Platz, Vorstadt-Villa, Schlafamt, Nachtstadt",
+      "fassung": "gekürzt ohne A/B/C-Frage (78,1 s, Schnitt nach Zeile 20, Issue #45), neu in 1440p gerendert (29.11.), eine Fassung für alle Plattformen",
+      "status": "eingeplant 29.11. als eigenständige Folge ohne A/B/C-Frage",
+      "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02.mp4",
+      "lufs": -15.1,
+      "dauer_s": 86.23,
+      "sprachpruefung": 0.935,
+      "korrektur_29_11": "Issue #46: Villa, Pool und Liegestuhl von der Fahrbahn auf die Wiese verlegt; Liegestühle größer (O.liegestuhl breite/laenge), damit Opa und Nachbar ganz darauf liegen; Szene zweisprachig (B.T), Dollarscheine in der englischen Fassung",
+      "ton": "fester Hintergrundsound (Issue #44), Stimme 12 LU darüber",
+      "beschreibung": "In meiner Stadt bekommst du Geld fürs Schlafen. Opa hat den Winter verschlafen und ist Millionär. Nur ich kann nicht einschlafen – niemals. Bis heute Nacht der Bürgermeister geschrieben hat … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "schlafen",
+        "geld"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, you get paid for sleeping",
+        "beschreibung": "In my town, you get paid for sleeping. Grandpa slept through the winter and became a millionaire. Only I can't fall asleep – ever. Until tonight, when the mayor texted me … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "sleep",
+          "money",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?",
+        "status": "fertig 29.11. abends: neu vertont in Akku-Tonlage (Abschnitte 198–211 Hz, gesamt 203 Hz), 1440p/60 fps aus frames_en2, 77,6 s, eingeplant IG 22:22, YT 23:36, TikTok 00:49",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-30T00:49:00",
+            "instagram": "2026-11-29T22:22:00",
+            "youtube": "2026-11-29T23:36:00"
+          },
+          "lufs": -20.0,
+          "dauer_s": 77.6
+        },
+        "endkontrolle": {
+          "datum": "2026-11-29",
+          "kontaktbogen_0_5s": "ok, alle Szenen realistisch, englische Schrift und $ korrekt",
+          "erstes_bild_helligkeit": 144.9,
+          "entflackern": "21 Einzelbilder ersetzt, geprüft",
+          "spracherkennung": "95,8 % Übereinstimmung, Abweichungen nur Zahlen als Ziffern",
+          "sync": "Stimme 0,0–75,9 s, Bild 77,6 s",
+          "hintergrundsound": "hintergrund.wav, 12 LU unter Stimme",
+          "lautheit": "-20,0 LUFS (fester Faktor, Stimme unbearbeitet)"
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02.mp4",
+        "geplant": {
+          "tiktok": "2026-11-29T19:23:00",
+          "instagram": "2026-11-29T11:57:00",
+          "youtube": "2026-11-29T17:04:00"
+        },
+        "lufs": -20.7,
+        "dauer_s": 78.07
+      }
+    },
+    {
+      "id": "nische-n003",
+      "datum": "2026-11-24",
+      "titel": "Dein Spiegelbild ist eine Sekunde zu spät",
+      "emoji": "🪞",
+      "serie": "Was wäre, wenn du … (Gewinner-Nische, Issue #39) – eigenständig",
+      "art": "grusel",
+      "idee_nr": 10,
+      "stimmung": "grusel",
+      "stimme": "Orus",
+      "thema": "Um 23:12 bewegt sich dein Spiegelbild eine Sekunde zu spät, auch in der Handykamera; bei deiner Mama ist alles normal. Finte 1: Mama schaut dich an und wird kreidebleich – nicht der Spiegel ist zu spät, du bist es. Schleife 2: der Stoffvogel deiner Schwester trifft dich, bevor du ihn fliegen siehst, um Mitternacht sind es zwei Sekunden, Mama hält deine Hand. Fakt: Eagleman & Sejnowski (Salk Institute, Science 2000) – das Gehirn setzt die Wahrnehmung aus etwa 80 ms danach zusammen. Finte 2/Ende: 3 Uhr, du stehst still, dein Spiegelbild hebt die Hand und lächelt – dann hebt sich deine Hand von allein.",
+      "stil": "leuchtend, Grusel-Look (@look 0.75, palette blau), neue Kulisse spiegel (Bad bei Nacht, Blick über die Schulter), Handy mit Selfie-Kamera, Wurf im Kinderzimmer",
+      "kulissen": [
+        "spiegel",
+        "gesicht",
+        "handy",
+        "titel",
+        "zimmer",
+        "esstisch",
+        "objekt",
+        "grossstadt"
+      ],
+      "beschreibung": "Dein Spiegelbild bewegt sich eine Sekunde zu spät. Deine Mama sieht nichts davon – bis sie dich ansieht.",
+      "hashtags": [
+        "#waswärewenn",
+        "#gruselgeschichte",
+        "#animation",
+        "#spiegel"
+      ],
+      "tags": [
+        "was wäre wenn",
+        "grusel",
+        "animation",
+        "spiegel",
+        "familie",
+        "story"
+      ],
+      "kommentar_frage": "Würdest du heute Nacht noch in den Spiegel schauen?",
+      "nur_englisch": "Deutsch pausiert ab 24.11. (Blockstadt-Serie), deutsches Drehbuch nur Vorlage",
+      "en": {
+        "titel": "Your Reflection Is One Second Late",
+        "beschreibung": "Your reflection moves one second too late. Your mom doesn't notice a thing – until she looks at you.",
+        "hashtags": [
+          "#whatif",
+          "#scarystories",
+          "#animation",
+          "#mirror"
+        ],
+        "tags": [
+          "what if",
+          "scary story",
+          "animation",
+          "mirror",
+          "family",
+          "story"
+        ],
+        "kommentar_frage": "Would you still look in the mirror tonight?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n003-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-25T00:53:00",
+            "instagram": "2026-11-24T22:26:00",
+            "youtube": "2026-11-24T23:22:00"
+          },
+          "lufs": -14.6,
+          "dauer_s": 71.1
+        }
+      }
+    },
+    {
+      "id": "block-b02",
+      "datum": "2026-11-24",
+      "titel": "Unter meinem Bett sitzt ein kleiner Schatten",
+      "emoji": "🌑",
+      "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
+      "folge": 2,
+      "thema": "Setzt Abstimmung zu Folge 1 um (A: Licht an). Unter dem Bett sitzt ein winziger, ängstlicher Schatten – ich nenne ihn Krümel. Beweis-Montage: Papas Brötchen weg, Wort an der Tafel gegessen, nur Kuchenkrümel bei Oma. Wendepunkt: Fernsehen meldet 1.000 € pro Schatten, Oma schaut auf meinen Schatten. Nachts auf dem Dach: Stromausfall-Welle, über dem Kraftwerk öffnen sich zwei riesige Augen – Krümels Mama; Polizei rückt mit Scheinwerfern an. Frage: A zu seiner Mama lassen, B verstecken, C Papa alles erzählen.",
+      "kulisse": "Kinderzimmer (Lichterkette), Buntdorf, Küche, Klassenzimmer, Omas Stube, Dach in der Nachtstadt, Kraftwerk",
+      "elemente": [
+        "struktur: true",
+        "Lichterkette im Kinderzimmer",
+        "BUNTDORF",
+        "KUECHE + Brötchen (neu)",
+        "KLASSE + Tafel (Wort verschwindet)",
+        "STUBE + Fernseher-Meldung",
+        "Geld-Zähler",
+        "Text über dem Kopf (KRÜMEL, 1×–5×, Uhr)",
+        "Propellermütze",
+        "Riesen-Schatten (g 62)",
+        "Stromausfall-Welle",
+        "Polizei-Kreis + Suchscheinwerfer",
+        "Wisch-Übergang"
+      ],
+      "beschreibung": "Ihr wolltet Licht – also habe ich das Licht angemacht. Unter meinem Bett saß ein winziger Schatten … und heute Nacht ist seine Mama gekommen. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#gruselgeschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Krümel zu seiner Mama lassen 🫂 B: Ihn verstecken 🙈 C: Papa alles erzählen 👨 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "Krümel zu seiner Mama lassen",
+        "B": "ihn verstecken",
+        "C": "Papa alles erzählen"
+      },
+      "plattformen": [
+        "tiktok",
+        "instagram"
+      ],
+      "fassung": "voll",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b02.mp4",
+        "geplant": {
+          "tiktok": "2026-11-24T19:12:00",
+          "instagram": "2026-11-24T11:43:00"
+        },
+        "lufs": -14.5,
+        "dauer_s": 85.75
+      },
+      "ergebnis": {
+        "stand": "2026-11-25T06:10Z",
+        "stimmen": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "gewinner": "A",
+        "antwort": "Krümel zu seiner Mama lassen",
+        "quelle": "block/stimmen.py 2 (TikTok 2× A)"
+      }
+    },
+    {
+      "id": "block-b02k",
+      "datum": "2026-11-24",
+      "titel": "Unter meinem Bett sitzt ein kleiner Schatten",
+      "emoji": "🌑",
+      "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
+      "folge": 2,
+      "thema": "Setzt Abstimmung zu Folge 1 um (A: Licht an). Unter dem Bett sitzt ein winziger, ängstlicher Schatten – ich nenne ihn Krümel. Beweis-Montage: Papas Brötchen weg, Wort an der Tafel gegessen, nur Kuchenkrümel bei Oma. Wendepunkt: Fernsehen meldet 1.000 € pro Schatten, Oma schaut auf meinen Schatten. Nachts auf dem Dach: Stromausfall-Welle, über dem Kraftwerk öffnen sich zwei riesige Augen – Krümels Mama; Polizei rückt mit Scheinwerfern an. Frage: A zu seiner Mama lassen, B verstecken, C Papa alles erzählen.",
+      "kulisse": "Kinderzimmer (Lichterkette), Buntdorf, Küche, Klassenzimmer, Omas Stube, Dach in der Nachtstadt, Kraftwerk",
+      "elemente": [
+        "struktur: true",
+        "Lichterkette im Kinderzimmer",
+        "BUNTDORF",
+        "KUECHE + Brötchen (neu)",
+        "KLASSE + Tafel (Wort verschwindet)",
+        "STUBE + Fernseher-Meldung",
+        "Geld-Zähler",
+        "Text über dem Kopf (KRÜMEL, 1×–5×, Uhr)",
+        "Propellermütze",
+        "Riesen-Schatten (g 62)",
+        "Stromausfall-Welle",
+        "Polizei-Kreis + Suchscheinwerfer",
+        "Wisch-Übergang"
+      ],
+      "beschreibung": "Ihr wolltet Licht – also habe ich das Licht angemacht. Unter meinem Bett saß ein winziger Schatten … und heute Nacht ist seine Mama gekommen. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#gruselgeschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Krümel zu seiner Mama lassen 🫂 B: Ihn verstecken 🙈 C: Papa alles erzählen 👨 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "Krümel zu seiner Mama lassen",
+        "B": "ihn verstecken",
+        "C": "Papa alles erzählen"
+      },
+      "plattformen": [
+        "youtube"
+      ],
+      "fassung": "YouTube: dieselbe volle Fassung (85,8 s ≤ 89 s)",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b02k.mp4",
+        "geplant": {
+          "youtube": "2026-11-24T17:38:00"
+        },
+        "lufs": -14.5,
+        "dauer_s": 85.75
+      }
+    },
+    {
+      "id": "block-b03",
+      "datum": "2026-11-25",
+      "titel": "Ich habe Krümel zu seiner Mama gebracht",
+      "emoji": "🌃",
+      "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
+      "folge": 3,
+      "thema": "Setzt Abstimmung zu Folge 2 um (A: Krümel zu seiner Mama lassen, 2:0:0). Ich renne mit Krümel in der Kapuze durch die dunkle Stadt, Polizei überall, auf dem Großbildschirm mein Gesicht: GESUCHT 10.000 €. Papa ruft an – statt Ärger: „Steig ein, ich fahre.“ Mit dem Werkstattwagen durchs Kraftwerkstor, oben auf dem Kühlturm vor dem riesigen Auge. Krümel schwebt zu seiner Mama, sie schließt sanft die Augen, die ganze Stadt bekommt wieder Licht, alle jubeln, Papa: „Das Mutigste, was ich je gesehen habe.“ Zu Hause klopft es: draußen viele kleine Schatten mit Zettel „HILF UNS!“. Frage: A alle reinlassen, B Oma um Hilfe fragen, C Fenster zumachen.",
+      "kulisse": "Einkaufsstraße bei Nacht, Platz mit Großbildschirm und Polizei, Kraftwerkstor, Kühlturm oben, Stadt von oben, Kinderzimmer mit Fenster",
+      "elemente": [
+        "struktur: true",
+        "einkaufsstrasse() bei Nacht",
+        "Großbildschirm mit Fahndungsfoto (Handy-Kamera) + Plakat GESUCHT (leinwand)",
+        "Geld-Zähler rot (10.000 €)",
+        "Handy-Seite Anruf PAPA",
+        "Werkstattwagen (neu)",
+        "Schranke am Kraftwerkstor (neu)",
+        "Kühlturm oben + Riese (g 62)",
+        "Goldstaub-Spur",
+        "Strom-zurück-Welle (uAn)",
+        "Menge jubelt + Konfetti + Polizist",
+        "viele kleine Schatten vor dem Fenster",
+        "Zettel HILF UNS! (leinwand)",
+        "Wisch-Übergang"
+      ],
+      "beschreibung": "Ihr habt entschieden: Krümel darf zu seiner Mama. Papa hat mich zum Kraftwerk gefahren … und dann hat es an meinem Fenster geklopft. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Alle reinlassen 🤗 B: Oma um Hilfe fragen 👵 C: Das Fenster zumachen 🪟 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "alle reinlassen",
+        "B": "Oma um Hilfe fragen",
+        "C": "das Fenster zumachen"
+      },
+      "plattformen": [
+        "tiktok",
+        "instagram"
+      ],
+      "fassung": "voll (88,8 s, alle Zeilen, nur kürzere Pausen – gilt auch für YouTube)",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b03.mp4",
+        "geplant": {
+          "tiktok": "2026-11-25T19:16:00",
+          "instagram": "2026-11-25T15:19:00"
+        },
+        "lufs": -19.2,
+        "dauer_s": 88.77
+      },
+      "ergebnis": {
+        "stand": "2026-11-26T06:09",
+        "stimmen": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "gewinner": "A",
+        "text": "alle reinlassen",
+        "umgesetzt_in": "block-b04"
+      }
+    },
+    {
+      "id": "block-b03k",
+      "datum": "2026-11-25",
+      "titel": "Ich habe Krümel zu seiner Mama gebracht",
+      "emoji": "🌃",
+      "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
+      "folge": 3,
+      "thema": "Setzt Abstimmung zu Folge 2 um (A: Krümel zu seiner Mama lassen, 2:0:0). Ich renne mit Krümel in der Kapuze durch die dunkle Stadt, Polizei überall, auf dem Großbildschirm mein Gesicht: GESUCHT 10.000 €. Papa ruft an – statt Ärger: „Steig ein, ich fahre.“ Mit dem Werkstattwagen durchs Kraftwerkstor, oben auf dem Kühlturm vor dem riesigen Auge. Krümel schwebt zu seiner Mama, sie schließt sanft die Augen, die ganze Stadt bekommt wieder Licht, alle jubeln, Papa: „Das Mutigste, was ich je gesehen habe.“ Zu Hause klopft es: draußen viele kleine Schatten mit Zettel „HILF UNS!“. Frage: A alle reinlassen, B Oma um Hilfe fragen, C Fenster zumachen.",
+      "kulisse": "Einkaufsstraße bei Nacht, Platz mit Großbildschirm und Polizei, Kraftwerkstor, Kühlturm oben, Stadt von oben, Kinderzimmer mit Fenster",
+      "elemente": [
+        "struktur: true",
+        "einkaufsstrasse() bei Nacht",
+        "Großbildschirm mit Fahndungsfoto (Handy-Kamera) + Plakat GESUCHT (leinwand)",
+        "Geld-Zähler rot (10.000 €)",
+        "Handy-Seite Anruf PAPA",
+        "Werkstattwagen (neu)",
+        "Schranke am Kraftwerkstor (neu)",
+        "Kühlturm oben + Riese (g 62)",
+        "Goldstaub-Spur",
+        "Strom-zurück-Welle (uAn)",
+        "Menge jubelt + Konfetti + Polizist",
+        "viele kleine Schatten vor dem Fenster",
+        "Zettel HILF UNS! (leinwand)",
+        "Wisch-Übergang"
+      ],
+      "beschreibung": "Ihr habt entschieden: Krümel darf zu seiner Mama. Papa hat mich zum Kraftwerk gefahren … und dann hat es an meinem Fenster geklopft. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Alle reinlassen 🤗 B: Oma um Hilfe fragen 👵 C: Das Fenster zumachen 🪟 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "alle reinlassen",
+        "B": "Oma um Hilfe fragen",
+        "C": "das Fenster zumachen"
+      },
+      "plattformen": [
+        "youtube"
+      ],
+      "fassung": "YouTube: dieselbe Fassung (88,8 s ≤ 89 s)",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b03k.mp4",
+        "geplant": {
+          "youtube": "2026-11-25T17:06:00"
+        },
+        "lufs": -19.2,
+        "dauer_s": 88.77
+      },
+      "ergebnis": {
+        "stand": "2026-11-26T06:09",
+        "stimmen": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "gewinner": "A",
+        "text": "alle reinlassen",
+        "umgesetzt_in": "block-b04"
+      }
+    },
+    {
+      "id": "block-b04",
+      "datum": "2026-11-26",
+      "titel": "Ich habe alle 44 Schatten reingelassen",
+      "emoji": "✨",
+      "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
+      "folge": 4,
+      "thema": "Setzt Abstimmung zu Folge 3 um (A: alle reinlassen, 4:0:0). 44 kleine Schatten ziehen in mein Zimmer (Zähler), sie haben riesigen Hunger: Zeitraffer 06:00 Wecker aufgegessen, 07:00 Kühlschrank leer bis auf einen rülpsenden Schatten, 08:00 drei im Helm von Papa, bei Oma der ganze Kuchen mit Teller. Oma: Schatten werden riesig, wenn sie traurig sind, und leuchten, wenn sie glücklich sind. Party im Kinderzimmer, erst einer, dann alle 44 leuchten golden, das ganze Haus strahlt wie eine Laterne. Dann hält ein schwarzer Lastwagen „Schattenfänger“, jemand klingelt. Frage: A Tür zuhalten, B übers Dach fliehen, C aufmachen.",
+      "kulisse": "Kinderzimmer bei Nacht, Küche, Omas Stube mit Fernseher, Party im Kinderzimmer, Stadt mit leuchtendem Haus, Straße mit Lastwagen, Haustür mit Klingel",
+      "elemente": [
+        "struktur: true",
+        "Schatten-Zähler 1→44 (Z_.zaehler)",
+        "Zeitraffer mit Uhr in der Welt (Wecker 06:00, Küchenuhr 07:00/08:00)",
+        "Kühlschrank mit Tür (neu, objekte.js)",
+        "Blick aus dem Kühlschrank",
+        "Bauhelm in der Hand (neu)",
+        "Text in der Welt: RÜLPS!",
+        "Kuchen + Teller verschwinden (STUBE)",
+        "Fernseher zeigt den Riesen-Schatten",
+        "goldene Schatten (neu, wesen.js gold)",
+        "Party: Konfetti im Raum, Banner PARTY!, Musik-Handy",
+        "leuchtendes Haus (neu, leuchtfassade)",
+        "Schattenfänger-Lastwagen (werkstattwagen kasten/schrift)",
+        "Mann mit Sonnenbrille + Klingelschild (leinwand)",
+        "Wisch-Übergang"
+      ],
+      "beschreibung": "Ihr habt entschieden: alle reinlassen. 44 kleine Schatten haben alles aufgegessen … bis sie auf unserer Party golden geleuchtet haben. Und dann hat es geklingelt. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Die Tür zuhalten 🚪 B: Mit allen übers Dach fliehen 🏠 C: Aufmachen 🔓 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "die Tür zuhalten",
+        "B": "übers Dach fliehen",
+        "C": "aufmachen"
+      },
+      "plattformen": [
+        "tiktok",
+        "instagram"
+      ],
+      "fassung": "voll (85,8 s, alle Zeilen – gilt auch für YouTube)",
+      "en": {
+        "titel": "I let all 44 shadows in",
+        "beschreibung": "You decided: let them all in. 44 little shadows ate everything … until they glowed gold at our party. And then someone rang the doorbell. What should I do: A, B or C? Tell me in the comments – most votes decide what happens next!",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "shadows",
+          "choose",
+          "storytime"
+        ],
+        "kommentar_frage": "What should I do? A: Hold the door shut 🚪 B: Escape over the roof with all of them 🏠 C: Open it 🔓 – most votes decide the next episode!",
+        "antworten": {
+          "A": "hold the door shut",
+          "B": "escape over the roof",
+          "C": "open it"
+        },
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-27T03:33:00",
+            "instagram": "2026-11-26T18:59:00"
+          },
+          "lufs": -18.1,
+          "dauer_s": 86.15
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04.mp4",
+        "geplant": {
+          "tiktok": "2026-11-26T18:58:00",
+          "instagram": "2026-11-26T12:53:00"
+        },
+        "lufs": -19.1,
+        "dauer_s": 85.83
+      }
+    },
+    {
+      "id": "block-b04k",
+      "datum": "2026-11-26",
+      "titel": "Ich habe alle 44 Schatten reingelassen",
+      "emoji": "✨",
+      "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
+      "folge": 4,
+      "thema": "Setzt Abstimmung zu Folge 3 um (A: alle reinlassen, 4:0:0). 44 kleine Schatten ziehen in mein Zimmer (Zähler), sie haben riesigen Hunger: Zeitraffer 06:00 Wecker aufgegessen, 07:00 Kühlschrank leer bis auf einen rülpsenden Schatten, 08:00 drei im Helm von Papa, bei Oma der ganze Kuchen mit Teller. Oma: Schatten werden riesig, wenn sie traurig sind, und leuchten, wenn sie glücklich sind. Party im Kinderzimmer, erst einer, dann alle 44 leuchten golden, das ganze Haus strahlt wie eine Laterne. Dann hält ein schwarzer Lastwagen „Schattenfänger“, jemand klingelt. Frage: A Tür zuhalten, B übers Dach fliehen, C aufmachen.",
+      "kulisse": "Kinderzimmer bei Nacht, Küche, Omas Stube mit Fernseher, Party im Kinderzimmer, Stadt mit leuchtendem Haus, Straße mit Lastwagen, Haustür mit Klingel",
+      "elemente": [
+        "struktur: true",
+        "Schatten-Zähler 1→44 (Z_.zaehler)",
+        "Zeitraffer mit Uhr in der Welt (Wecker 06:00, Küchenuhr 07:00/08:00)",
+        "Kühlschrank mit Tür (neu, objekte.js)",
+        "Blick aus dem Kühlschrank",
+        "Bauhelm in der Hand (neu)",
+        "Text in der Welt: RÜLPS!",
+        "Kuchen + Teller verschwinden (STUBE)",
+        "Fernseher zeigt den Riesen-Schatten",
+        "goldene Schatten (neu, wesen.js gold)",
+        "Party: Konfetti im Raum, Banner PARTY!, Musik-Handy",
+        "leuchtendes Haus (neu, leuchtfassade)",
+        "Schattenfänger-Lastwagen (werkstattwagen kasten/schrift)",
+        "Mann mit Sonnenbrille + Klingelschild (leinwand)",
+        "Wisch-Übergang"
+      ],
+      "beschreibung": "Ihr habt entschieden: alle reinlassen. 44 kleine Schatten haben alles aufgegessen … bis sie auf unserer Party golden geleuchtet haben. Und dann hat es geklingelt. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "schatten",
+        "mitmachen",
+        "story"
+      ],
+      "kommentar_frage": "Was soll ich tun? A: Die Tür zuhalten 🚪 B: Mit allen übers Dach fliehen 🏠 C: Aufmachen 🔓 – die meisten Stimmen entscheiden die nächste Folge!",
+      "antworten": {
+        "A": "die Tür zuhalten",
+        "B": "übers Dach fliehen",
+        "C": "aufmachen"
+      },
+      "plattformen": [
+        "youtube"
+      ],
+      "fassung": "YouTube: dieselbe Fassung (85,8 s ≤ 89 s)",
+      "en": {
+        "titel": "I let all 44 shadows in",
+        "beschreibung": "You decided: let them all in. 44 little shadows ate everything … until they glowed gold at our party. And then someone rang the doorbell. What should I do: A, B or C? Tell me in the comments – most votes decide what happens next!",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "shadows",
+          "choose",
+          "storytime"
+        ],
+        "kommentar_frage": "What should I do? A: Hold the door shut 🚪 B: Escape over the roof with all of them 🏠 C: Open it 🔓 – most votes decide the next episode!",
+        "antworten": {
+          "A": "hold the door shut",
+          "B": "escape over the roof",
+          "C": "open it"
+        },
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04k-en.mp4",
+          "geplant": {
+            "youtube": "2026-11-26T20:47:00"
+          },
+          "lufs": -18.1,
+          "dauer_s": 86.15
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04k.mp4",
+        "geplant": {
+          "youtube": "2026-11-26T17:01:00"
+        },
+        "lufs": -19.1,
+        "dauer_s": 85.83
+      }
+    },
+    {
+      "id": "block-v03",
+      "datum": "2026-11-24",
+      "titel": "In meiner Stadt bekommst du für jede gute Tat einen Stern",
+      "emoji": "⭐",
+      "serie": "Blockstadt-Vorrat (eigenständig, Story-Richtung „Herz“)",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
+      "thema": "Sterne für gute Taten im Glas am Fenster; der Hausmeister hat ein leeres Glas, alle halten ihn für geizig; falsche Beschuldigung, Zusammenbruch, Oma erzählt: er verschenkt jede Nacht heimlich seine Sterne – mein erster Stern war von ihm. Frage: A Entschuldigung, B Danke, C meine 12 Sterne.",
+      "kulisse": "Buntdorf mit Schule, Kinderzimmer, Stube, Klasse, Krankenhaus, Buntdorf bei Nacht",
+      "fassung": "voll (reicht auch für YouTube)",
+      "status": "vorrat, noch nicht eingeplant",
+      "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v03.mp4",
+      "lufs": -15.4,
+      "dauer_s": 73.93,
+      "sprachpruefung": 0.915
+    },
+    {
+      "id": "block-v04",
+      "datum": "2026-11-25",
+      "titel": "In meiner Stadt bekommst du hundert Dollar, wenn dich jemand anlügt",
+      "emoji": "💵",
+      "serie": "Blockstadt-Vorrat (eigenständig, Storyline von Jonathan 24.11.)",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
+      "thema": "+100 $ für jede Lüge, die man hört, −500 $ für jede eigene; ich werde mit Fang-Fragen reich, nur mein bester Freund lügt nie – bis er mit Koffer vor der Tür steht und zweimal lügt. Frage: A festhalten, B heimlich folgen, C seine Mama anrufen.",
+      "kulisse": "Blockstadt, Stube, Klasse, Kinderzimmer, Haustür am Abend",
+      "fassung": "gekürzt ohne A/B/C-Frage (68,55 s, Schnitt nach Zeile 20, Issue #45), eine Fassung für alle Plattformen",
+      "status": "eingeplant 27.11. als eigenständige Folge ohne A/B/C-Frage (IG 12:29, YT 17:51 storys4youytube, TikTok 18:34)",
+      "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v04.mp4",
+      "lufs": -21.7,
+      "dauer_s": 77.91,
+      "technik": "1440p gerendert (SKALA=2), 1080p H.264 crf 18 maxrate 8M, Ton lautheit.py (Spitze der unbearbeiteten Stimme begrenzt die Lautheit)",
+      "ton": "fester Hintergrundsound (Issue #44)",
+      "beschreibung": "In meiner Stadt bringt dir jede Lüge, die du hörst, hundert Dollar – aber jede eigene kostet fünfhundert. Ich bin mit Fang-Fragen reich geworden. Nur mein bester Freund lügt nie … bis heute Abend. Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "lügen",
+        "bester freund"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, you get 100 dollars every time someone lies to you",
+        "beschreibung": "In my town, every lie you hear pays you 100 dollars – but every lie you tell costs you 500. I got rich with trick questions. Only my best friend never lies … until tonight. What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "lies",
+          "best friend",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v04-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-28T03:52:00",
+            "instagram": "2026-11-27T18:34:00",
+            "youtube": "2026-11-27T20:20:00"
+          },
+          "lufs": -20.2,
+          "dauer_s": 70.02
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v04.mp4",
+        "geplant": {
+          "tiktok": "2026-11-27T18:34:00",
+          "instagram": "2026-11-27T12:29:00",
+          "youtube": "2026-11-27T17:51:00"
+        },
+        "lufs": -21.5,
+        "dauer_s": 68.55
+      }
+    },
+    {
+      "id": "block-v05",
+      "datum": "2026-11-25",
+      "titel": "Um den Grill anzuzünden, habe ich eine Rakete von der NASA geklaut",
+      "emoji": "🚀",
+      "serie": "Blockstadt-Vorrat (Random-Folge, Jonathan 24.11.)",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
+      "thema": "Rakete von der NASA für den Grill, Grill an und ich auch, durch die Wolken, Sprit leer, Absturz, per Lieferando Express-Trampolin bestellt, sanfte Landung auf Papas Liegestuhl; Pointe: Papa fragt nach den Würstchen, Fahrer will fünf Sterne. Keine Mitmach-Frage.",
+      "kulisse": "Vorstadt-Garten, NASA-Gelände, Flug durch Wolken, Liefer-App",
+      "fassung": "voll (54,7 s, reicht auch für YouTube)",
+      "status": "vorrat, noch nicht eingeplant",
+      "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v05.mp4",
+      "lufs": -18.0,
+      "dauer_s": 54.7,
+      "ton": "fester Hintergrundsound (Issue #44)",
+      "technik": "1440p gerendert (SKALA=2), 1080p H.264 crf 18 maxrate 8M, Ton lautheit.py"
+    },
+    {
+      "id": "nische-n004",
+      "datum": "2026-11-25",
+      "titel": "So baust du einen Tunnel unter dem Meer",
+      "emoji": "🚇",
+      "serie": "So baust du … (Test Mittwoch, MASTER 3b, Jonathan 22.11.) – eigenständig",
+      "art": "bau",
+      "idee_nr": 31,
+      "stimmung": "spannend",
+      "stimme": "Orus",
+      "thema": "Naive Lösung: Betonrohr ins Meer werfen. Aber voller Luft – es schwimmt; also Ballasttanks. Aber Schiffsanker – also ein Graben (12 m tief, 100 m breit, 15 Mio. m³ Schlamm). Aber 18 km Meer zwischen Deutschland und Dänemark – also eine Fabrik, Stücke à 217 m und 73.000 t, 89 davon. Deine Familie sitzt im ersten Zug. Aber der Spalt zwischen zwei Stücken – Gummidichtung, Wasser abpumpen, und das Meer selbst presst die Stücke zusammen (je tiefer, desto fester). Zuschütten mit Kies, Sand und Stein. Fähre 45 min, Zug 7 min, längster Absenktunnel der Welt. Ende: „Glückwunsch, du hast gerade den Fehmarnbelt-Tunnel gebaut.“",
+      "quellen": [
+        "Femern A/S, Factsheet Fehmarnbelt-Tunnel, Nov. 2025",
+        "Arup 2026: erstes Element abgesenkt, längster Absenktunnel der Welt (>3× Transbay Tube)",
+        "Trelleborg: GINA-Dichtung"
+      ],
+      "stil": "leuchtend, @look 0, palette tuerkis/orange, neue Kulisse meertunnel (Schnitt durchs Meer, Bau Schritt für Schritt), Issue #41: Stimme unbearbeitet (@stimme roh, kein @klang studio)",
+      "kulissen": [
+        "meertunnel",
+        "titel"
+      ],
+      "beschreibung": "Wirf ein Betonrohr ins Meer, und deine Familie fährt unter Wasser – so einfach ist es nicht. So entsteht Schritt für Schritt ein Tunnel unter der Ostsee.",
+      "hashtags": [
+        "#sobaustdu",
+        "#tunnel",
+        "#animation",
+        "#fehmarnbelt"
+      ],
+      "tags": [
+        "so baust du",
+        "tunnel",
+        "fehmarnbelt",
+        "ingenieur",
+        "animation",
+        "familie"
+      ],
+      "kommentar_frage": "Würdest du als Erste/r durch einen Tunnel unter dem Meer fahren?",
+      "nur_englisch": "Deutsch pausiert ab 24.11. (Blockstadt-Serie), deutsches Drehbuch nur Vorlage",
+      "en": {
+        "titel": "How to Build a Tunnel Under the Sea",
+        "beschreibung": "Drop a concrete tube into the sea and your family can drive underwater – if only it were that easy. Here's how the world's longest immersed tunnel is built, step by step.",
+        "hashtags": [
+          "#engineering",
+          "#tunnel",
+          "#animation",
+          "#howitsmade"
+        ],
+        "tags": [
+          "how to build",
+          "tunnel",
+          "engineering",
+          "fehmarnbelt",
+          "animation",
+          "family"
+        ],
+        "kommentar_frage": "Would you ride the very first train through a tunnel under the sea?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n004-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-26T01:18:00",
+            "instagram": "2026-11-25T21:57:00",
+            "youtube": "2026-11-25T23:47:00"
+          },
+          "lufs": -15.9,
+          "dauer_s": 71.22
+        }
+      }
+    },
+    {
+      "id": "nische-n005",
+      "datum": "2026-11-26",
+      "titel": "Du bist wieder zwölf",
+      "emoji": "⏰",
+      "serie": "Was wäre, wenn du … (Issue #39) – eigenständig",
+      "art": "praemisse",
+      "idee_nr": 3,
+      "stimmung": "warm",
+      "stimme": "Orus",
+      "thema": "Dein Wecker klingelt, du bist wieder zwölf, mit allem Wissen von heute – nur bis Mitternacht. Du kennst jede Antwort im Mathe-Test und das Ergebnis vom Finale, könntest reich werden (A). Finte 1: Nach der Schule steht dein Opa vor der Tür und fragt, ob du mit an den See kommst – damals hast du Nein gesagt, drei Jahre später war er nicht mehr da (B). Diesmal Ja: Steine hüpfen, Opa erzählt von einem Sommer, als wäre er ihn zweimal erlebt. Fakt Cornell 1994: 3 von 4 bereuen mehr, was sie nicht getan haben. Finte 2: „Danke, dass du diesmal mitgekommen bist.“ – Opa erinnert sich auch.",
+      "quellen": [
+        "Gilovich & Medvec, Cornell University, The temporal pattern to the experience of regret, JPSP 1994 (45 von 60 = 75 % bereuten Nicht-Getanes mehr)"
+      ],
+      "stil": "leuchtend, @look 0, palette orange/tuerkis/rosa/lila, Kulissen zimmer, handy, klassenzimmer, wohnzimmer, see, landschaft; Issue #41: Stimme unbearbeitet (@stimme roh, kein @klang studio), Hintergrundsound #44; Figurenstimme Gacrux (2 Zeilen)",
+      "kulissen": [
+        "zimmer",
+        "handy",
+        "klassenzimmer",
+        "wohnzimmer",
+        "see",
+        "landschaft",
+        "titel",
+        "objekt",
+        "gesicht"
+      ],
+      "beschreibung": "Dein Wecker klingelt, und du bist wieder zwölf – mit allem, was du heute weißt, aber nur bis Mitternacht. Du könntest reich werden. Doch dann steht dein Opa vor der Tür.",
+      "hashtags": [
+        "#waswärewenn",
+        "#opa",
+        "#animation"
+      ],
+      "tags": [
+        "was wäre wenn",
+        "zeitreise",
+        "opa",
+        "familie",
+        "bereuen",
+        "animation"
+      ],
+      "kommentar_frage": "Wofür würdest du deinen einen Tag mit zwölf nutzen?",
+      "nur_englisch": "Deutsch pausiert ab 24.11. (Blockstadt-Serie), deutsches Drehbuch nur Vorlage",
+      "en": {
+        "titel": "You're Twelve Again",
+        "beschreibung": "Your alarm goes off and you're twelve again – with everything you know today, but only until midnight. You could get rich. Then your grandpa rings the doorbell.",
+        "hashtags": [
+          "#whatif",
+          "#grandpa",
+          "#animation"
+        ],
+        "tags": [
+          "what if",
+          "time travel",
+          "grandpa",
+          "family",
+          "regret",
+          "animation"
+        ],
+        "kommentar_frage": "What would you do with one more day at twelve?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n005-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-27T01:07:00",
+            "instagram": "2026-11-26T22:13:00",
+            "youtube": "2026-11-26T23:08:00"
+          },
+          "lufs": -17.0,
+          "dauer_s": 68.68
+        }
+      }
+    },
+    {
+      "id": "block-b05",
+      "datum": "2026-11-28",
+      "titel": "In meiner Stadt hat jeder einen Akku über dem Kopf",
+      "emoji": "🔋",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
+      "thema": "Jeder hat einen Akku über dem Kopf, bei 0 % schläfst du sofort ein (Mann auf der Bank, Lehrer mitten im Satz, Oma über der Suppe, Papa lädt auf dem Sofa). Mein Akku steht seit Geburt auf 100 % (Minecraft die ganze Nacht, zehn Runden um den Brunnen). Wendung (Herz): Nachts sitzt Mama mit 1 % an meinem Bett, ein Lichtfaden läuft von ihrem Akku zu meinem – sie hat mir jede Nacht ihren geschenkt. Sie schläft bei 0 % ein, ich nehme ihre Hand und gebe zurück: 90, 70, 50 – zum ersten Mal bin ich müde, das schönste Gefühl der Welt.",
+      "kulisse": "Buntdorf-Platz mit Brunnen und Bank, Klasse, Küche, Stube (Fernseher), Kinderzimmer bei Nacht",
+      "elemente": [
+        "Al.kopfakku (Akku über dem Kopf, auch Menge)",
+        "Al.akkuStrahl (Lichtfaden)",
+        "O.suppenteller",
+        "LOGO.minecraft",
+        "Laufender Akku-Zähler oben",
+        "Story-Richtung Herz"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt hat jeder einen Akku über dem Kopf. Ist er leer, schläfst du sofort ein – egal wo. Nur meiner steht immer auf 100 %. Heute Nacht habe ich herausgefunden, warum. Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "akku",
+        "mama"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, everyone has a battery above their head",
+        "beschreibung": "In my town, everyone has a battery above their head. When it hits zero, you fall asleep instantly – anywhere. Only mine is always at 100%. Tonight I found out why. What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "battery",
+          "mom",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b05-en.mp4",
+          "geplant": {
+            "tiktok": "2026-11-29T03:02:00",
+            "instagram": "2026-11-28T18:33:00",
+            "youtube": "2026-11-28T20:44:00"
+          },
+          "lufs": -18.6,
+          "dauer_s": 78.83
+        }
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b05.mp4",
+        "geplant": {
+          "tiktok": "2026-11-28T19:04:00",
+          "instagram": "2026-11-28T12:51:00",
+          "youtube": "2026-11-28T17:48:00"
+        },
+        "lufs": -19.5,
+        "dauer_s": 71.35
+      }
+    },
+    {
+      "id": "block-b06",
+      "datum": "2026-11-30",
+      "titel": "In meiner Stadt bekommst du zehn Euro für jedes Nein",
+      "emoji": "🙅",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Akku-Tonlage, nur Auswahl), Mama Kore, Opa Gacrux, Papa Orus – Gemini, unbearbeitet (Issue #41)",
+      "thema": "Für jedes Nein 10 €, jedes Ja kostet 50 €. Ich habe eine Million, kann mir aber kein Eis kaufen (offene Frage). Mama fragt nach Frühstück (Nein, +10), Opa sagt seit drei Wochen nur Nein und hat mehr Geld als die Bank. Problem: Beim Bäcker sagt Papa auf „Möchten Sie bezahlen?“ Nein – und 2.000 Leute hinter ihm auch; die ganze Stadt ist Millionär und hat Hunger, sogar der Präsident sagt im Fernsehen nur Nein, weltweit kein Brot verkauft. Twist: Ich sage nichts, ich nicke nur – Eis für 0 €, eine Stunde später nickt die ganze Stadt. Zweiter Twist: neue Regel „Jedes Nicken kostet hundert Euro“ – und Opa nickt beim Fernsehen jeden Abend ein.",
+      "kulisse": "Buntdorf-Platz mit Menge, Bäcker- und Eisstand, Küche, Opas Stube (Fernseher), Aula als Pressekonferenz",
+      "elemente": [
+        "O.marktstand (Bäcker/Eis, neu)",
+        "O.eiswaffel (neu)",
+        "Z_.menge.ohne – niemand steht in Brunnen/Bäumen/Bänken (neu, #49)",
+        "Fernseher mit Live-Bild (Präsident)",
+        "Geld-Zähler mit +10/−50/−100",
+        "Zahl/Text über der ganzen Menge",
+        "Figurenstimmen Mama/Opa/Papa (#47)"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt bekommst du zehn Euro für jedes Nein – aber jedes Ja kostet fünfzig. Ich habe eine Million auf dem Konto und kann mir trotzdem kein Eis kaufen. Bis ich eine Idee hatte … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "nein",
+        "geld"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, you get ten dollars for every no",
+        "beschreibung": "In my town, you get ten dollars for every no – but every yes costs fifty. I have a million dollars and still can't buy a single ice cream. Until I had an idea … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "no",
+          "money",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b06-en.mp4",
+          "geplant": {
+            "tiktok": "2026-12-01T03:01:00",
+            "instagram": "2026-11-30T19:35:00",
+            "youtube": "2026-11-30T20:41:00"
+          },
+          "lufs": -15.5,
+          "dauer_s": 84.9
+        },
+        "endkontrolle": "30.11.: fertiges MP4 (1080×1920, 60 fps, 84,9 s, 73 MB, kodieren.sh, entflackern 10 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder/Zähler ($), nichts ineinander, Menge sichtbar, Untertitel synchron, erstes Bild hell (144); Spracherkennung (en 1.0): alle 25 Zeilen erkannt, nur in Zeile 1 verschluckt Puck „dollars“ nach „fifty“ (Zähler zeigt −50 $, verständlich; Neu-Sprechen hätte 5 h Neu-Render bedeutet). −15,5 LUFS ohne Begrenzer."
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b06.mp4",
+        "geplant": {
+          "tiktok": "2026-11-30T18:41:00",
+          "instagram": "2026-11-30T15:01:00",
+          "youtube": "2026-11-30T17:45:00"
+        },
+        "lufs": -15.6,
+        "dauer_s": 80.43
+      },
+      "endkontrolle": "30.11.: fertiges MP4 (1080×1920, 60 fps, 80,4 s, 71 MB, kodieren.sh mit tmedian, entflackern 12 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron, erstes Bild hell (144); Spracherkennung über die Mischung: alle 25 Zeilen erkannt; Bild = Ton 80,43 s, −15,6 LUFS (Spitze −1 dBFS, ohne Begrenzer)."
+    },
+    {
+      "id": "block-b07",
+      "datum": "2026-12-01",
+      "titel": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter",
+      "emoji": "📱",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Akku-Tonlage, nur Auswahl, alle Abschnitte 198–211 Hz), Mama Kore, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+      "thema": "Jede Stunde Handy kostet 10 cm Größe. Ich habe 5 Stunden Minecraft gespielt – der Küchentisch ist größer als ich; offene Frage: warum ist Opa plötzlich der wichtigste Mensch der Stadt? Mama (‚nur noch ein Rezept‘) schrumpft live, Papa (Fußball) wird kleiner als unser Hund. Eskalation: die ganze Stadt starrt aufs Handy, nach einer Woche ist keiner größer als ein Hydrant, keiner kommt die Busstufe hoch, der Präsident steht auf seinem Rednerpult, weltweit 8 Milliarden geschrumpft. Twist: Opa hatte nie ein Handy, ist als Einziger groß, trägt die Familie auf den Schultern und wird Bürgermeister. Zweiter Twist: Zum Geburtstag schenken wir ihm sein erstes Handy – ‚Wie geht denn dieses Minecraft?‘ – zwölf Stunden später sind alle wieder gleich groß (klein).",
+      "kulisse": "Buntdorf-Platz und Straße mit Menge, Schlafzimmer, Küche, Opas Stube (Fernseher), Bushaltestelle, Aula als Pressekonferenz",
+      "elemente": [
+        "Z_.menge.groesse – ganze Menge schrumpft live (neu)",
+        "O.smartphone mit Bildschirm-Textur (Minecraft, Rezept, Fußball, Hallo Opa) (neu)",
+        "gr(): Figuren live schrumpfen (Muster in der Szene)",
+        "Größen-Schild über dem Kopf (1,40 m → 1,30 m)",
+        "Fernseher mit Eilmeldung + Zähler bis 8 Milliarden",
+        "Figuren auf Opas Schultern",
+        "Figurenstimmen Mama/Papa/Opa (#47)"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter. Nach fünf Stunden Minecraft ist der Küchentisch größer als ich – und mein Opa wird plötzlich der wichtigste Mensch der Stadt … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "handy",
+        "minecraft"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, every hour on your phone costs you ten centimeters",
+        "beschreibung": "In my town, every hour on your phone costs you ten centimeters. After five hours of Minecraft the kitchen table is taller than me – and suddenly my grandpa is the most important person in town … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "phone",
+          "minecraft",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?",
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07-en.mp4",
+          "geplant": {
+            "tiktok": "2026-12-03T03:39:00",
+            "instagram": "2026-12-02T19:02:00",
+            "youtube": "2026-12-02T20:04:00"
+          },
+          "lufs": -15.0,
+          "dauer_s": 85.87
+        },
+        "endkontrolle": "02.12.: fertiges MP4 (1080×1920, 30 fps, 85,9 s, 63 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder (1.40 m, DAY 7, BREAKING NEWS, HELLO GRANDPA), nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron (Stundenzähler an EN-Wortfolge angepasst), erstes Bild hell (138); Puck alle Abschnitte 203–213 Hz (nur Auswahl); Spracherkennung (en 1.0) über die Mischung: alle 24 Zeilen erkannt. Bild = Ton 85,9 s, −15,0 LUFS ohne Begrenzer."
+      },
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07.mp4",
+        "geplant": {
+          "tiktok": "2026-12-01T19:07:00",
+          "instagram": "2026-12-01T14:50:00",
+          "youtube": "2026-12-01T17:04:00"
+        },
+        "lufs": -15.2,
+        "dauer_s": 82.53
+      },
+      "endkontrolle": "01.12.: fertiges MP4 (1080×1920, 30 fps – neue Regel #50, 82,5 s, 61 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar und schrumpft sichtbar, Untertitel/Zähler synchron, erstes Bild hell (138). Dabei korrigiert und neu gerendert: Bürgermeister-Schild (abgeschnitten) entfernt, Zeitraffer ohne überlappendes Größenschild, Schlussbild weiter (alle 4 Figuren und Schilder im Bild). Spracherkennung über die fertige Mischung: alle 24 Zeilen erkannt (de 1.0). Bild = Ton 82,5 s, −15,2 LUFS ohne Begrenzer."
+    },
+    {
+      "id": "block-b08",
+      "datum": "2026-12-02",
+      "titel": "In meiner Stadt wird alles wahr, was du um Mitternacht sagst",
+      "emoji": "🕛",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 203–219 Hz, Zeilen 13–16 neu angefragt 216/184 Hz, Zeile 21 und 23 knapp darüber – Kontingent), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
+      "thema": "Alles, was du um Mitternacht sagst, wird eine Stunde lang wahr; offene Frage: Was hat Opa im Schlaf gesagt? Ich rufe ‚eine Million Euro‘ – das Zimmer ist voller Geld, Mama bekommt einen Pool im Vorgarten, Papa einen roten Sportwagen. Eskalation: die ganze Stadt ruft gleichzeitig – Torte so groß wie ein Haus, Hund so groß wie ein Hochhaus, der Präsident fliegt live zum Mond, drei Milliarden Wünsche. Einsatz: um 1 Uhr ist alles weg – auch die Rakete, mit dem Präsidenten auf dem Mond. Twist: Opa murmelt um 0:59 ‚Ich wünschte, diese Stunde würde nie enden‘ – die Uhr bleibt für immer auf 00:59 stehen, alles bleibt. Zweiter Twist: jetzt wird für immer wahr, was irgendwer sagt – Mama: ‚Jetzt aber sofort ins Bett!‘ – Zack, ich schlafe. Gute Nacht.",
+      "kulisse": "Nachtstadt-Platz mit Menge, Riesentorte und Riesenhund, Kinderzimmer bei Nacht (Wecker), Vorstadt bei Nacht (Pool, Sportwagen), Aula als Pressekonferenz (LIVE), Opas Stube (Eilmeldung), Weltall/Mond",
+      "elemente": [
+        "Geld liegt flach im Zimmer (geldBoden, flackerfrei gestaffelt, neu)",
+        "Große Uhr auf der Videowand (00:59 ∞, neu)",
+        "Präsident und Rakete auf dem Mond (aufMond, neu)",
+        "Riesen-Objekte auf freiem Pflaster: O.hund ×14, O.torte ×5 (neu)",
+        "Pool und Sportwagen ploppen auf (pop)",
+        "Countdown-/Uhr-Zähler oben",
+        "Figurenstimmen Papa/Opa/Mama (#47)"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt wird alles, was du um Mitternacht sagst, eine Stunde lang wahr. Ich habe mir eine Million gewünscht – aber dann hat mein Opa im Schlaf etwas gesagt, das alles verändert … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "mitternacht",
+        "wunsch"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, everything you say at midnight comes true",
+        "beschreibung": "In my town, everything you say at midnight comes true for one hour. I wished for a million dollars – but then my grandpa said something in his sleep that changed everything … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "midnight",
+          "wish",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?",
+        "offen": "02.12.: Gemini-Kontingent nach 10 von 12 englischen Abschnitten leer (Abschnitte 11–12 = Mama „Now go to bed right this second!“ + „Boom. Good night.“ fehlen). Cache als FLAC in block/folge-08/en_cache/ (LIESMICH.md). Am 03.12. ab 09:00 Berlin zuerst nachholen: Cache wiederherstellen, SPRACHE=en GRUPPE=3 python3 stimme_en.py, Spracherkennung (en), tonspur.py mit en/-Dateien, rendern (frames_en, SPRACHE=en, SKALA=1.5 FPS=30), kodieren.sh, Endkontrolle, --englisch planen (IG 19:00, YT 20:30, TikTok 03:30)."
+      },
+      "endkontrolle": "02.12.: fertiges MP4 (1080×1920, 30 fps, 84,0 s, 62 MB, kodieren.sh, entflackern 1 Stelle) komplett geprüft – Kontaktbogen alle 0,5 s: Riesenhund/Torte frei auf dem Pflaster (Hund vom Hochhaus bei z −96 auf den Platz verlegt), Menge nie in Objekten, Pool im freigeräumten Vorgarten, Präsident steht auf dem Mond (sitzend schwebte er – korrigiert, Zeile 20 neu gerendert), Text im Bild deutsch, Untertitel synchron, erstes Bild hell (82); Spracherkennung (de 1.0): alle 24 Zeilen erkannt (Zeile 18 nur wegen Ziffern ‚0 Uhr 59‘), richtige Sprecher (Papa Orus, Opa Gacrux, Mama Kore). −15,5 LUFS ohne Begrenzer, Abstand Stimme–Hintergrund 12 LU.",
+      "veroeffentlicht": {
+        "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b08.mp4",
+        "geplant": {
+          "tiktok": "2026-12-02T18:54:00",
+          "instagram": "2026-12-02T12:05:00",
+          "youtube": "2026-12-02T17:49:00"
+        },
+        "lufs": -15.5,
+        "dauer_s": 83.97
+      }
     }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n001.mp4",
-    "geplant": {
-     "tiktok": "2026-11-22T19:21:00",
-     "instagram": "2026-11-22T12:10:00",
-     "youtube": "2026-11-22T17:25:00"
-    },
-    "lufs": -14.6,
-    "dauer_s": 71.92
-   }
-  },
-  {
-   "id": "nische-n002",
-   "datum": "2026-11-23",
-   "titel": "Nur dein Opa darf es wissen",
-   "emoji": "🎟️",
-   "serie": "Was wäre, wenn du … (Gewinner-Nische, Issue #39) – eigenständig",
-   "art": "praemisse",
-   "idee_nr": 2,
-   "stimmung": "spannend",
-   "stimme": "Orus",
-   "thema": "Du gewinnst 30 Millionen, Opas Regel: sieben Tage niemandem etwas sagen. Du schweigst, aber gibst Geld aus und ignorierst deine Freundin (Finte 1: nicht die anderen verändern sich, sondern du). Rehook: Opa lächelt, als kenne er das. Fakt: Monopoly-Versuch von Paul Piff (UC Berkeley) – wer per Münzwurf doppelt Geld bekam, wurde unhöflicher und hielt den Sieg für verdient. Finte 2/Ende: Opa hat 1986 selbst eine Million Mark gewonnen und damit still Haus, Mamas Studium und dein erstes Fahrrad bezahlt – jetzt weißt nur du es.",
-   "stil": "leuchtend, nur vorhandene Kulissen (kiosk, objekt, handy, gesicht, esstisch, grossstadt, titel, kueche, landschaft), Paletten lila/orange/tuerkis/rosa",
-   "kulissen": [
-    "kiosk",
-    "objekt",
-    "handy",
-    "gesicht",
-    "esstisch",
-    "grossstadt",
-    "titel",
-    "kueche",
-    "landschaft"
-   ],
-   "beschreibung": "Du gewinnst dreißig Millionen, und nur dein Opa darf es wissen. Sieben Tage lang sagst du es niemandem – und dann zeigt dir Opa, warum.",
-   "hashtags": [
-    "#waswärewenn",
-    "#animation",
-    "#lotto",
-    "#opa"
-   ],
-   "tags": [
-    "was wäre wenn",
-    "animation",
-    "lotto",
-    "opa",
-    "familie",
-    "story"
-   ],
-   "kommentar_frage": "Wem würdest du als Erstes von dreißig Millionen erzählen – oder niemandem?",
-   "en": {
-    "titel": "Only Your Grandpa Can Know",
-    "beschreibung": "You win thirty million, and only your grandpa can know. For seven days you tell no one – and then Grandpa shows you why.",
-    "hashtags": [
-     "#whatif",
-     "#animation",
-     "#lottery",
-     "#grandpa"
-    ],
-    "tags": [
-     "what if",
-     "animation",
-     "lottery",
-     "grandpa",
-     "family",
-     "story"
-    ],
-    "kommentar_frage": "Who's the first person you'd tell about winning thirty million – or would you tell no one?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n002-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-24T00:52:00",
-      "instagram": "2026-11-23T22:04:00",
-      "youtube": "2026-11-23T23:31:00"
-     },
-     "lufs": -14.6,
-     "dauer_s": 65.25
-    }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n002.mp4",
-    "geplant": {
-     "tiktok": "2026-11-23T18:39:00",
-     "instagram": "2026-11-23T11:38:00",
-     "youtube": "2026-11-23T17:32:00"
-    },
-    "lufs": -14.6,
-    "dauer_s": 66.82
-   }
-  },
-  {
-   "id": "block-b01",
-   "datum": "2026-11-23",
-   "titel": "In meiner Stadt geht nie ein Licht aus",
-   "emoji": "🏮",
-   "serie": "Blockstadt-Test (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini)",
-   "folge": 1,
-   "thema": "Stromausfall in der Nachtstadt, Schatten kommen aus dem Dunkeln; Polizei-Kreis, Omas Himmelslaternen vertreiben die Schatten; Ende: unter dem Bett bewegt sich etwas. Frage: A Licht an, B Papa rufen, C unters Bett schauen.",
-   "beschreibung": "In meiner Stadt geht nachts nie ein Licht aus. Denn im Dunkeln kommen die Schatten. Und jetzt liegt einer unter meinem Bett. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#gruselgeschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Licht an 💡 B: Papa rufen 📣 C: Unters Bett schauen 👀 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "Licht anmachen",
-    "B": "Papa rufen",
-    "C": "selbst unter das Bett schauen"
-   },
-   "plattformen": [
-    "tiktok",
-    "instagram"
-   ],
-   "fassung": "voll",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b01.mp4",
-    "geplant": {
-     "tiktok": "2026-11-23T21:29:00",
-     "instagram": "2026-11-23T14:57:00"
-    },
-    "lufs": -14.6,
-    "dauer_s": 112.45
-   },
-   "ergebnis": {
-    "stand": "2026-11-24T06:09Z",
-    "stimmen": {
-     "A": 2,
-     "B": 1,
-     "C": 0
-    },
-    "gewinner": "A",
-    "antwort": "Licht anmachen",
-    "quelle": "block/stimmen.py 1 (TikTok B, YouTube 2× A)"
-   }
-  },
-  {
-   "id": "block-b01k",
-   "datum": "2026-11-23",
-   "titel": "In meiner Stadt geht nie ein Licht aus",
-   "emoji": "🏮",
-   "serie": "Blockstadt-Test (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini)",
-   "folge": 1,
-   "thema": "Stromausfall in der Nachtstadt, Schatten kommen aus dem Dunkeln; Polizei-Kreis, Omas Himmelslaternen vertreiben die Schatten; Ende: unter dem Bett bewegt sich etwas. Frage: A Licht an, B Papa rufen, C unters Bett schauen.",
-   "beschreibung": "In meiner Stadt geht nachts nie ein Licht aus. Denn im Dunkeln kommen die Schatten. Und jetzt liegt einer unter meinem Bett. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#gruselgeschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Licht an 💡 B: Papa rufen 📣 C: Unters Bett schauen 👀 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "Licht anmachen",
-    "B": "Papa rufen",
-    "C": "selbst unter das Bett schauen"
-   },
-   "plattformen": [
-    "youtube"
-   ],
-   "fassung": "YouTube ≤89 s (ohne Zeile 3, kürzere Pausen)",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b01k.mp4",
-    "geplant": {
-     "youtube": "2026-11-23T19:58:00"
-    },
-    "lufs": -14.6,
-    "dauer_s": 88.7
-   }
-  },
-  {
-   "id": "block-v01",
-   "datum": "2026-11-24",
-   "titel": "In meiner Stadt sieht jeder, wie oft du lügst",
-   "emoji": "🔢",
-   "serie": "Blockstadt-Vorrat (eigenständig, Jonathan 23.11.)",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
-   "thema": "Lügen-Zahl über jedem Kopf, ich habe seit Geburt eine 0; Bürgermeister sagt auf dem Dorfplatz 'die Stadt ist sicher' und alle Zahlen springen +1 – nur meine auf 1. Frage: A Papa fragen, B Zum Bürgermeister, C Lüge selbst suchen.",
-   "kulisse": "Buntdorf (bunte Häuser, Dorfplatz)",
-   "fassung": "voll",
-   "status": "vorrat, noch nicht eingeplant",
-   "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v01.mp4",
-   "lufs": -14.6,
-   "dauer_s": 81.35,
-   "sprachpruefung": 0.965
-  },
-  {
-   "id": "block-v02",
-   "datum": "2026-11-24",
-   "titel": "In meiner Stadt bekommst du Geld fürs Schlafen",
-   "emoji": "💤",
-   "serie": "Blockstadt-Vorrat (eigenständig, Jonathan 23.11.)",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
-   "thema": "Jede Minute Schlaf bringt Geld, ich kann als Einziger nicht schlafen (0 €); Schlafamt misst 0 %; Bürgermeister macht mich zum Nachtwächter, dann gehen alle Laternen aus. Frage: A Papa wecken, B Rausgehen, C Bürgermeister anrufen.",
-   "kulisse": "Buntdorf-Platz, Vorstadt-Villa, Schlafamt, Nachtstadt",
-   "fassung": "gekürzt ohne A/B/C-Frage (78,1 s, Schnitt nach Zeile 20, Issue #45), neu in 1440p gerendert (29.11.), eine Fassung für alle Plattformen",
-   "status": "eingeplant 29.11. als eigenständige Folge ohne A/B/C-Frage",
-   "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02.mp4",
-   "lufs": -15.1,
-   "dauer_s": 86.23,
-   "sprachpruefung": 0.935,
-   "korrektur_29_11": "Issue #46: Villa, Pool und Liegestuhl von der Fahrbahn auf die Wiese verlegt; Liegestühle größer (O.liegestuhl breite/laenge), damit Opa und Nachbar ganz darauf liegen; Szene zweisprachig (B.T), Dollarscheine in der englischen Fassung",
-   "ton": "fester Hintergrundsound (Issue #44), Stimme 12 LU darüber",
-   "beschreibung": "In meiner Stadt bekommst du Geld fürs Schlafen. Opa hat den Winter verschlafen und ist Millionär. Nur ich kann nicht einschlafen – niemals. Bis heute Nacht der Bürgermeister geschrieben hat … Welche Regel soll meine Stadt als Nächstes haben?",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "in meiner stadt",
-    "blockstadt",
-    "schlafen",
-    "geld"
-   ],
-   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "en": {
-    "titel": "In my town, you get paid for sleeping",
-    "beschreibung": "In my town, you get paid for sleeping. Grandpa slept through the winter and became a millionaire. Only I can't fall asleep – ever. Until tonight, when the mayor texted me … What rule should my town have next?",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "in my town",
-     "sleep",
-     "money",
-     "storytime"
-    ],
-    "kommentar_frage": "What rule should my town have next?",
-    "status": "fertig 29.11. abends: neu vertont in Akku-Tonlage (Abschnitte 198–211 Hz, gesamt 203 Hz), 1440p/60 fps aus frames_en2, 77,6 s, eingeplant IG 22:22, YT 23:36, TikTok 00:49",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-30T00:49:00",
-      "instagram": "2026-11-29T22:22:00",
-      "youtube": "2026-11-29T23:36:00"
-     },
-     "lufs": -20.0,
-     "dauer_s": 77.6
-    },
-    "endkontrolle": {
-     "datum": "2026-11-29",
-     "kontaktbogen_0_5s": "ok, alle Szenen realistisch, englische Schrift und $ korrekt",
-     "erstes_bild_helligkeit": 144.9,
-     "entflackern": "21 Einzelbilder ersetzt, geprüft",
-     "spracherkennung": "95,8 % Übereinstimmung, Abweichungen nur Zahlen als Ziffern",
-     "sync": "Stimme 0,0–75,9 s, Bild 77,6 s",
-     "hintergrundsound": "hintergrund.wav, 12 LU unter Stimme",
-     "lautheit": "-20,0 LUFS (fester Faktor, Stimme unbearbeitet)"
-    }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v02.mp4",
-    "geplant": {
-     "tiktok": "2026-11-29T19:23:00",
-     "instagram": "2026-11-29T11:57:00",
-     "youtube": "2026-11-29T17:04:00"
-    },
-    "lufs": -20.7,
-    "dauer_s": 78.07
-   }
-  },
-  {
-   "id": "nische-n003",
-   "datum": "2026-11-24",
-   "titel": "Dein Spiegelbild ist eine Sekunde zu spät",
-   "emoji": "🪞",
-   "serie": "Was wäre, wenn du … (Gewinner-Nische, Issue #39) – eigenständig",
-   "art": "grusel",
-   "idee_nr": 10,
-   "stimmung": "grusel",
-   "stimme": "Orus",
-   "thema": "Um 23:12 bewegt sich dein Spiegelbild eine Sekunde zu spät, auch in der Handykamera; bei deiner Mama ist alles normal. Finte 1: Mama schaut dich an und wird kreidebleich – nicht der Spiegel ist zu spät, du bist es. Schleife 2: der Stoffvogel deiner Schwester trifft dich, bevor du ihn fliegen siehst, um Mitternacht sind es zwei Sekunden, Mama hält deine Hand. Fakt: Eagleman & Sejnowski (Salk Institute, Science 2000) – das Gehirn setzt die Wahrnehmung aus etwa 80 ms danach zusammen. Finte 2/Ende: 3 Uhr, du stehst still, dein Spiegelbild hebt die Hand und lächelt – dann hebt sich deine Hand von allein.",
-   "stil": "leuchtend, Grusel-Look (@look 0.75, palette blau), neue Kulisse spiegel (Bad bei Nacht, Blick über die Schulter), Handy mit Selfie-Kamera, Wurf im Kinderzimmer",
-   "kulissen": [
-    "spiegel",
-    "gesicht",
-    "handy",
-    "titel",
-    "zimmer",
-    "esstisch",
-    "objekt",
-    "grossstadt"
-   ],
-   "beschreibung": "Dein Spiegelbild bewegt sich eine Sekunde zu spät. Deine Mama sieht nichts davon – bis sie dich ansieht.",
-   "hashtags": [
-    "#waswärewenn",
-    "#gruselgeschichte",
-    "#animation",
-    "#spiegel"
-   ],
-   "tags": [
-    "was wäre wenn",
-    "grusel",
-    "animation",
-    "spiegel",
-    "familie",
-    "story"
-   ],
-   "kommentar_frage": "Würdest du heute Nacht noch in den Spiegel schauen?",
-   "nur_englisch": "Deutsch pausiert ab 24.11. (Blockstadt-Serie), deutsches Drehbuch nur Vorlage",
-   "en": {
-    "titel": "Your Reflection Is One Second Late",
-    "beschreibung": "Your reflection moves one second too late. Your mom doesn't notice a thing – until she looks at you.",
-    "hashtags": [
-     "#whatif",
-     "#scarystories",
-     "#animation",
-     "#mirror"
-    ],
-    "tags": [
-     "what if",
-     "scary story",
-     "animation",
-     "mirror",
-     "family",
-     "story"
-    ],
-    "kommentar_frage": "Would you still look in the mirror tonight?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n003-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-25T00:53:00",
-      "instagram": "2026-11-24T22:26:00",
-      "youtube": "2026-11-24T23:22:00"
-     },
-     "lufs": -14.6,
-     "dauer_s": 71.1
-    }
-   }
-  },
-  {
-   "id": "block-b02",
-   "datum": "2026-11-24",
-   "titel": "Unter meinem Bett sitzt ein kleiner Schatten",
-   "emoji": "🌑",
-   "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
-   "folge": 2,
-   "thema": "Setzt Abstimmung zu Folge 1 um (A: Licht an). Unter dem Bett sitzt ein winziger, ängstlicher Schatten – ich nenne ihn Krümel. Beweis-Montage: Papas Brötchen weg, Wort an der Tafel gegessen, nur Kuchenkrümel bei Oma. Wendepunkt: Fernsehen meldet 1.000 € pro Schatten, Oma schaut auf meinen Schatten. Nachts auf dem Dach: Stromausfall-Welle, über dem Kraftwerk öffnen sich zwei riesige Augen – Krümels Mama; Polizei rückt mit Scheinwerfern an. Frage: A zu seiner Mama lassen, B verstecken, C Papa alles erzählen.",
-   "kulisse": "Kinderzimmer (Lichterkette), Buntdorf, Küche, Klassenzimmer, Omas Stube, Dach in der Nachtstadt, Kraftwerk",
-   "elemente": [
-    "struktur: true",
-    "Lichterkette im Kinderzimmer",
-    "BUNTDORF",
-    "KUECHE + Brötchen (neu)",
-    "KLASSE + Tafel (Wort verschwindet)",
-    "STUBE + Fernseher-Meldung",
-    "Geld-Zähler",
-    "Text über dem Kopf (KRÜMEL, 1×–5×, Uhr)",
-    "Propellermütze",
-    "Riesen-Schatten (g 62)",
-    "Stromausfall-Welle",
-    "Polizei-Kreis + Suchscheinwerfer",
-    "Wisch-Übergang"
-   ],
-   "beschreibung": "Ihr wolltet Licht – also habe ich das Licht angemacht. Unter meinem Bett saß ein winziger Schatten … und heute Nacht ist seine Mama gekommen. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#gruselgeschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Krümel zu seiner Mama lassen 🫂 B: Ihn verstecken 🙈 C: Papa alles erzählen 👨 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "Krümel zu seiner Mama lassen",
-    "B": "ihn verstecken",
-    "C": "Papa alles erzählen"
-   },
-   "plattformen": [
-    "tiktok",
-    "instagram"
-   ],
-   "fassung": "voll",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b02.mp4",
-    "geplant": {
-     "tiktok": "2026-11-24T19:12:00",
-     "instagram": "2026-11-24T11:43:00"
-    },
-    "lufs": -14.5,
-    "dauer_s": 85.75
-   },
-   "ergebnis": {
-    "stand": "2026-11-25T06:10Z",
-    "stimmen": {
-     "A": 2,
-     "B": 0,
-     "C": 0
-    },
-    "gewinner": "A",
-    "antwort": "Krümel zu seiner Mama lassen",
-    "quelle": "block/stimmen.py 2 (TikTok 2× A)"
-   }
-  },
-  {
-   "id": "block-b02k",
-   "datum": "2026-11-24",
-   "titel": "Unter meinem Bett sitzt ein kleiner Schatten",
-   "emoji": "🌑",
-   "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
-   "folge": 2,
-   "thema": "Setzt Abstimmung zu Folge 1 um (A: Licht an). Unter dem Bett sitzt ein winziger, ängstlicher Schatten – ich nenne ihn Krümel. Beweis-Montage: Papas Brötchen weg, Wort an der Tafel gegessen, nur Kuchenkrümel bei Oma. Wendepunkt: Fernsehen meldet 1.000 € pro Schatten, Oma schaut auf meinen Schatten. Nachts auf dem Dach: Stromausfall-Welle, über dem Kraftwerk öffnen sich zwei riesige Augen – Krümels Mama; Polizei rückt mit Scheinwerfern an. Frage: A zu seiner Mama lassen, B verstecken, C Papa alles erzählen.",
-   "kulisse": "Kinderzimmer (Lichterkette), Buntdorf, Küche, Klassenzimmer, Omas Stube, Dach in der Nachtstadt, Kraftwerk",
-   "elemente": [
-    "struktur: true",
-    "Lichterkette im Kinderzimmer",
-    "BUNTDORF",
-    "KUECHE + Brötchen (neu)",
-    "KLASSE + Tafel (Wort verschwindet)",
-    "STUBE + Fernseher-Meldung",
-    "Geld-Zähler",
-    "Text über dem Kopf (KRÜMEL, 1×–5×, Uhr)",
-    "Propellermütze",
-    "Riesen-Schatten (g 62)",
-    "Stromausfall-Welle",
-    "Polizei-Kreis + Suchscheinwerfer",
-    "Wisch-Übergang"
-   ],
-   "beschreibung": "Ihr wolltet Licht – also habe ich das Licht angemacht. Unter meinem Bett saß ein winziger Schatten … und heute Nacht ist seine Mama gekommen. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#gruselgeschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Krümel zu seiner Mama lassen 🫂 B: Ihn verstecken 🙈 C: Papa alles erzählen 👨 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "Krümel zu seiner Mama lassen",
-    "B": "ihn verstecken",
-    "C": "Papa alles erzählen"
-   },
-   "plattformen": [
-    "youtube"
-   ],
-   "fassung": "YouTube: dieselbe volle Fassung (85,8 s ≤ 89 s)",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b02k.mp4",
-    "geplant": {
-     "youtube": "2026-11-24T17:38:00"
-    },
-    "lufs": -14.5,
-    "dauer_s": 85.75
-   }
-  },
-  {
-   "id": "block-b03",
-   "datum": "2026-11-25",
-   "titel": "Ich habe Krümel zu seiner Mama gebracht",
-   "emoji": "🌃",
-   "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
-   "folge": 3,
-   "thema": "Setzt Abstimmung zu Folge 2 um (A: Krümel zu seiner Mama lassen, 2:0:0). Ich renne mit Krümel in der Kapuze durch die dunkle Stadt, Polizei überall, auf dem Großbildschirm mein Gesicht: GESUCHT 10.000 €. Papa ruft an – statt Ärger: „Steig ein, ich fahre.“ Mit dem Werkstattwagen durchs Kraftwerkstor, oben auf dem Kühlturm vor dem riesigen Auge. Krümel schwebt zu seiner Mama, sie schließt sanft die Augen, die ganze Stadt bekommt wieder Licht, alle jubeln, Papa: „Das Mutigste, was ich je gesehen habe.“ Zu Hause klopft es: draußen viele kleine Schatten mit Zettel „HILF UNS!“. Frage: A alle reinlassen, B Oma um Hilfe fragen, C Fenster zumachen.",
-   "kulisse": "Einkaufsstraße bei Nacht, Platz mit Großbildschirm und Polizei, Kraftwerkstor, Kühlturm oben, Stadt von oben, Kinderzimmer mit Fenster",
-   "elemente": [
-    "struktur: true",
-    "einkaufsstrasse() bei Nacht",
-    "Großbildschirm mit Fahndungsfoto (Handy-Kamera) + Plakat GESUCHT (leinwand)",
-    "Geld-Zähler rot (10.000 €)",
-    "Handy-Seite Anruf PAPA",
-    "Werkstattwagen (neu)",
-    "Schranke am Kraftwerkstor (neu)",
-    "Kühlturm oben + Riese (g 62)",
-    "Goldstaub-Spur",
-    "Strom-zurück-Welle (uAn)",
-    "Menge jubelt + Konfetti + Polizist",
-    "viele kleine Schatten vor dem Fenster",
-    "Zettel HILF UNS! (leinwand)",
-    "Wisch-Übergang"
-   ],
-   "beschreibung": "Ihr habt entschieden: Krümel darf zu seiner Mama. Papa hat mich zum Kraftwerk gefahren … und dann hat es an meinem Fenster geklopft. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Alle reinlassen 🤗 B: Oma um Hilfe fragen 👵 C: Das Fenster zumachen 🪟 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "alle reinlassen",
-    "B": "Oma um Hilfe fragen",
-    "C": "das Fenster zumachen"
-   },
-   "plattformen": [
-    "tiktok",
-    "instagram"
-   ],
-   "fassung": "voll (88,8 s, alle Zeilen, nur kürzere Pausen – gilt auch für YouTube)",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b03.mp4",
-    "geplant": {
-     "tiktok": "2026-11-25T19:16:00",
-     "instagram": "2026-11-25T15:19:00"
-    },
-    "lufs": -19.2,
-    "dauer_s": 88.77
-   },
-   "ergebnis": {
-    "stand": "2026-11-26T06:09",
-    "stimmen": {
-     "A": 4,
-     "B": 0,
-     "C": 0
-    },
-    "gewinner": "A",
-    "text": "alle reinlassen",
-    "umgesetzt_in": "block-b04"
-   }
-  },
-  {
-   "id": "block-b03k",
-   "datum": "2026-11-25",
-   "titel": "Ich habe Krümel zu seiner Mama gebracht",
-   "emoji": "🌃",
-   "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
-   "folge": 3,
-   "thema": "Setzt Abstimmung zu Folge 2 um (A: Krümel zu seiner Mama lassen, 2:0:0). Ich renne mit Krümel in der Kapuze durch die dunkle Stadt, Polizei überall, auf dem Großbildschirm mein Gesicht: GESUCHT 10.000 €. Papa ruft an – statt Ärger: „Steig ein, ich fahre.“ Mit dem Werkstattwagen durchs Kraftwerkstor, oben auf dem Kühlturm vor dem riesigen Auge. Krümel schwebt zu seiner Mama, sie schließt sanft die Augen, die ganze Stadt bekommt wieder Licht, alle jubeln, Papa: „Das Mutigste, was ich je gesehen habe.“ Zu Hause klopft es: draußen viele kleine Schatten mit Zettel „HILF UNS!“. Frage: A alle reinlassen, B Oma um Hilfe fragen, C Fenster zumachen.",
-   "kulisse": "Einkaufsstraße bei Nacht, Platz mit Großbildschirm und Polizei, Kraftwerkstor, Kühlturm oben, Stadt von oben, Kinderzimmer mit Fenster",
-   "elemente": [
-    "struktur: true",
-    "einkaufsstrasse() bei Nacht",
-    "Großbildschirm mit Fahndungsfoto (Handy-Kamera) + Plakat GESUCHT (leinwand)",
-    "Geld-Zähler rot (10.000 €)",
-    "Handy-Seite Anruf PAPA",
-    "Werkstattwagen (neu)",
-    "Schranke am Kraftwerkstor (neu)",
-    "Kühlturm oben + Riese (g 62)",
-    "Goldstaub-Spur",
-    "Strom-zurück-Welle (uAn)",
-    "Menge jubelt + Konfetti + Polizist",
-    "viele kleine Schatten vor dem Fenster",
-    "Zettel HILF UNS! (leinwand)",
-    "Wisch-Übergang"
-   ],
-   "beschreibung": "Ihr habt entschieden: Krümel darf zu seiner Mama. Papa hat mich zum Kraftwerk gefahren … und dann hat es an meinem Fenster geklopft. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Alle reinlassen 🤗 B: Oma um Hilfe fragen 👵 C: Das Fenster zumachen 🪟 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "alle reinlassen",
-    "B": "Oma um Hilfe fragen",
-    "C": "das Fenster zumachen"
-   },
-   "plattformen": [
-    "youtube"
-   ],
-   "fassung": "YouTube: dieselbe Fassung (88,8 s ≤ 89 s)",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b03k.mp4",
-    "geplant": {
-     "youtube": "2026-11-25T17:06:00"
-    },
-    "lufs": -19.2,
-    "dauer_s": 88.77
-   },
-   "ergebnis": {
-    "stand": "2026-11-26T06:09",
-    "stimmen": {
-     "A": 4,
-     "B": 0,
-     "C": 0
-    },
-    "gewinner": "A",
-    "text": "alle reinlassen",
-    "umgesetzt_in": "block-b04"
-   }
-  },
-  {
-   "id": "block-b04",
-   "datum": "2026-11-26",
-   "titel": "Ich habe alle 44 Schatten reingelassen",
-   "emoji": "✨",
-   "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
-   "folge": 4,
-   "thema": "Setzt Abstimmung zu Folge 3 um (A: alle reinlassen, 4:0:0). 44 kleine Schatten ziehen in mein Zimmer (Zähler), sie haben riesigen Hunger: Zeitraffer 06:00 Wecker aufgegessen, 07:00 Kühlschrank leer bis auf einen rülpsenden Schatten, 08:00 drei im Helm von Papa, bei Oma der ganze Kuchen mit Teller. Oma: Schatten werden riesig, wenn sie traurig sind, und leuchten, wenn sie glücklich sind. Party im Kinderzimmer, erst einer, dann alle 44 leuchten golden, das ganze Haus strahlt wie eine Laterne. Dann hält ein schwarzer Lastwagen „Schattenfänger“, jemand klingelt. Frage: A Tür zuhalten, B übers Dach fliehen, C aufmachen.",
-   "kulisse": "Kinderzimmer bei Nacht, Küche, Omas Stube mit Fernseher, Party im Kinderzimmer, Stadt mit leuchtendem Haus, Straße mit Lastwagen, Haustür mit Klingel",
-   "elemente": [
-    "struktur: true",
-    "Schatten-Zähler 1→44 (Z_.zaehler)",
-    "Zeitraffer mit Uhr in der Welt (Wecker 06:00, Küchenuhr 07:00/08:00)",
-    "Kühlschrank mit Tür (neu, objekte.js)",
-    "Blick aus dem Kühlschrank",
-    "Bauhelm in der Hand (neu)",
-    "Text in der Welt: RÜLPS!",
-    "Kuchen + Teller verschwinden (STUBE)",
-    "Fernseher zeigt den Riesen-Schatten",
-    "goldene Schatten (neu, wesen.js gold)",
-    "Party: Konfetti im Raum, Banner PARTY!, Musik-Handy",
-    "leuchtendes Haus (neu, leuchtfassade)",
-    "Schattenfänger-Lastwagen (werkstattwagen kasten/schrift)",
-    "Mann mit Sonnenbrille + Klingelschild (leinwand)",
-    "Wisch-Übergang"
-   ],
-   "beschreibung": "Ihr habt entschieden: alle reinlassen. 44 kleine Schatten haben alles aufgegessen … bis sie auf unserer Party golden geleuchtet haben. Und dann hat es geklingelt. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Die Tür zuhalten 🚪 B: Mit allen übers Dach fliehen 🏠 C: Aufmachen 🔓 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "die Tür zuhalten",
-    "B": "übers Dach fliehen",
-    "C": "aufmachen"
-   },
-   "plattformen": [
-    "tiktok",
-    "instagram"
-   ],
-   "fassung": "voll (85,8 s, alle Zeilen – gilt auch für YouTube)",
-   "en": {
-    "titel": "I let all 44 shadows in",
-    "beschreibung": "You decided: let them all in. 44 little shadows ate everything … until they glowed gold at our party. And then someone rang the doorbell. What should I do: A, B or C? Tell me in the comments – most votes decide what happens next!",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "shadows",
-     "choose",
-     "storytime"
-    ],
-    "kommentar_frage": "What should I do? A: Hold the door shut 🚪 B: Escape over the roof with all of them 🏠 C: Open it 🔓 – most votes decide the next episode!",
-    "antworten": {
-     "A": "hold the door shut",
-     "B": "escape over the roof",
-     "C": "open it"
-    },
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-27T03:33:00",
-      "instagram": "2026-11-26T18:59:00"
-     },
-     "lufs": -18.1,
-     "dauer_s": 86.15
-    }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04.mp4",
-    "geplant": {
-     "tiktok": "2026-11-26T18:58:00",
-     "instagram": "2026-11-26T12:53:00"
-    },
-    "lufs": -19.1,
-    "dauer_s": 85.83
-   }
-  },
-  {
-   "id": "block-b04k",
-   "datum": "2026-11-26",
-   "titel": "Ich habe alle 44 Schatten reingelassen",
-   "emoji": "✨",
-   "serie": "Blockstadt (Jonathan 22./23.11.): Ich-Erzählung, Blockfiguren, Mitmach-Frage am Ende, nächste Folge setzt den Top-Kommentar um",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung, unbearbeitet – Issue #41)",
-   "folge": 4,
-   "thema": "Setzt Abstimmung zu Folge 3 um (A: alle reinlassen, 4:0:0). 44 kleine Schatten ziehen in mein Zimmer (Zähler), sie haben riesigen Hunger: Zeitraffer 06:00 Wecker aufgegessen, 07:00 Kühlschrank leer bis auf einen rülpsenden Schatten, 08:00 drei im Helm von Papa, bei Oma der ganze Kuchen mit Teller. Oma: Schatten werden riesig, wenn sie traurig sind, und leuchten, wenn sie glücklich sind. Party im Kinderzimmer, erst einer, dann alle 44 leuchten golden, das ganze Haus strahlt wie eine Laterne. Dann hält ein schwarzer Lastwagen „Schattenfänger“, jemand klingelt. Frage: A Tür zuhalten, B übers Dach fliehen, C aufmachen.",
-   "kulisse": "Kinderzimmer bei Nacht, Küche, Omas Stube mit Fernseher, Party im Kinderzimmer, Stadt mit leuchtendem Haus, Straße mit Lastwagen, Haustür mit Klingel",
-   "elemente": [
-    "struktur: true",
-    "Schatten-Zähler 1→44 (Z_.zaehler)",
-    "Zeitraffer mit Uhr in der Welt (Wecker 06:00, Küchenuhr 07:00/08:00)",
-    "Kühlschrank mit Tür (neu, objekte.js)",
-    "Blick aus dem Kühlschrank",
-    "Bauhelm in der Hand (neu)",
-    "Text in der Welt: RÜLPS!",
-    "Kuchen + Teller verschwinden (STUBE)",
-    "Fernseher zeigt den Riesen-Schatten",
-    "goldene Schatten (neu, wesen.js gold)",
-    "Party: Konfetti im Raum, Banner PARTY!, Musik-Handy",
-    "leuchtendes Haus (neu, leuchtfassade)",
-    "Schattenfänger-Lastwagen (werkstattwagen kasten/schrift)",
-    "Mann mit Sonnenbrille + Klingelschild (leinwand)",
-    "Wisch-Übergang"
-   ],
-   "beschreibung": "Ihr habt entschieden: alle reinlassen. 44 kleine Schatten haben alles aufgegessen … bis sie auf unserer Party golden geleuchtet haben. Und dann hat es geklingelt. Was soll ich tun: A, B oder C? Schreib es in die Kommentare – die meisten Stimmen entscheiden, wie es weitergeht!",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "schatten",
-    "mitmachen",
-    "story"
-   ],
-   "kommentar_frage": "Was soll ich tun? A: Die Tür zuhalten 🚪 B: Mit allen übers Dach fliehen 🏠 C: Aufmachen 🔓 – die meisten Stimmen entscheiden die nächste Folge!",
-   "antworten": {
-    "A": "die Tür zuhalten",
-    "B": "übers Dach fliehen",
-    "C": "aufmachen"
-   },
-   "plattformen": [
-    "youtube"
-   ],
-   "fassung": "YouTube: dieselbe Fassung (85,8 s ≤ 89 s)",
-   "en": {
-    "titel": "I let all 44 shadows in",
-    "beschreibung": "You decided: let them all in. 44 little shadows ate everything … until they glowed gold at our party. And then someone rang the doorbell. What should I do: A, B or C? Tell me in the comments – most votes decide what happens next!",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "shadows",
-     "choose",
-     "storytime"
-    ],
-    "kommentar_frage": "What should I do? A: Hold the door shut 🚪 B: Escape over the roof with all of them 🏠 C: Open it 🔓 – most votes decide the next episode!",
-    "antworten": {
-     "A": "hold the door shut",
-     "B": "escape over the roof",
-     "C": "open it"
-    },
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04k-en.mp4",
-     "geplant": {
-      "youtube": "2026-11-26T20:47:00"
-     },
-     "lufs": -18.1,
-     "dauer_s": 86.15
-    }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b04k.mp4",
-    "geplant": {
-     "youtube": "2026-11-26T17:01:00"
-    },
-    "lufs": -19.1,
-    "dauer_s": 85.83
-   }
-  },
-  {
-   "id": "block-v03",
-   "datum": "2026-11-24",
-   "titel": "In meiner Stadt bekommst du für jede gute Tat einen Stern",
-   "emoji": "⭐",
-   "serie": "Blockstadt-Vorrat (eigenständig, Story-Richtung „Herz“)",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, Storytime-Anweisung)",
-   "thema": "Sterne für gute Taten im Glas am Fenster; der Hausmeister hat ein leeres Glas, alle halten ihn für geizig; falsche Beschuldigung, Zusammenbruch, Oma erzählt: er verschenkt jede Nacht heimlich seine Sterne – mein erster Stern war von ihm. Frage: A Entschuldigung, B Danke, C meine 12 Sterne.",
-   "kulisse": "Buntdorf mit Schule, Kinderzimmer, Stube, Klasse, Krankenhaus, Buntdorf bei Nacht",
-   "fassung": "voll (reicht auch für YouTube)",
-   "status": "vorrat, noch nicht eingeplant",
-   "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v03.mp4",
-   "lufs": -15.4,
-   "dauer_s": 73.93,
-   "sprachpruefung": 0.915
-  },
-  {
-   "id": "block-v04",
-   "datum": "2026-11-25",
-   "titel": "In meiner Stadt bekommst du hundert Dollar, wenn dich jemand anlügt",
-   "emoji": "💵",
-   "serie": "Blockstadt-Vorrat (eigenständig, Storyline von Jonathan 24.11.)",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
-   "thema": "+100 $ für jede Lüge, die man hört, −500 $ für jede eigene; ich werde mit Fang-Fragen reich, nur mein bester Freund lügt nie – bis er mit Koffer vor der Tür steht und zweimal lügt. Frage: A festhalten, B heimlich folgen, C seine Mama anrufen.",
-   "kulisse": "Blockstadt, Stube, Klasse, Kinderzimmer, Haustür am Abend",
-   "fassung": "gekürzt ohne A/B/C-Frage (68,55 s, Schnitt nach Zeile 20, Issue #45), eine Fassung für alle Plattformen",
-   "status": "eingeplant 27.11. als eigenständige Folge ohne A/B/C-Frage (IG 12:29, YT 17:51 storys4youytube, TikTok 18:34)",
-   "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v04.mp4",
-   "lufs": -21.7,
-   "dauer_s": 77.91,
-   "technik": "1440p gerendert (SKALA=2), 1080p H.264 crf 18 maxrate 8M, Ton lautheit.py (Spitze der unbearbeiteten Stimme begrenzt die Lautheit)",
-   "ton": "fester Hintergrundsound (Issue #44)",
-   "beschreibung": "In meiner Stadt bringt dir jede Lüge, die du hörst, hundert Dollar – aber jede eigene kostet fünfhundert. Ich bin mit Fang-Fragen reich geworden. Nur mein bester Freund lügt nie … bis heute Abend. Welche Regel soll meine Stadt als Nächstes haben?",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "in meiner stadt",
-    "blockstadt",
-    "lügen",
-    "bester freund"
-   ],
-   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "en": {
-    "titel": "In my town, you get 100 dollars every time someone lies to you",
-    "beschreibung": "In my town, every lie you hear pays you 100 dollars – but every lie you tell costs you 500. I got rich with trick questions. Only my best friend never lies … until tonight. What rule should my town have next?",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "in my town",
-     "lies",
-     "best friend",
-     "storytime"
-    ],
-    "kommentar_frage": "What rule should my town have next?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v04-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-28T03:52:00",
-      "instagram": "2026-11-27T18:34:00",
-      "youtube": "2026-11-27T20:20:00"
-     },
-     "lufs": -20.2,
-     "dauer_s": 70.02
-    }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v04.mp4",
-    "geplant": {
-     "tiktok": "2026-11-27T18:34:00",
-     "instagram": "2026-11-27T12:29:00",
-     "youtube": "2026-11-27T17:51:00"
-    },
-    "lufs": -21.5,
-    "dauer_s": 68.55
-   }
-  },
-  {
-   "id": "block-v05",
-   "datum": "2026-11-25",
-   "titel": "Um den Grill anzuzünden, habe ich eine Rakete von der NASA geklaut",
-   "emoji": "🚀",
-   "serie": "Blockstadt-Vorrat (Random-Folge, Jonathan 24.11.)",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
-   "thema": "Rakete von der NASA für den Grill, Grill an und ich auch, durch die Wolken, Sprit leer, Absturz, per Lieferando Express-Trampolin bestellt, sanfte Landung auf Papas Liegestuhl; Pointe: Papa fragt nach den Würstchen, Fahrer will fünf Sterne. Keine Mitmach-Frage.",
-   "kulisse": "Vorstadt-Garten, NASA-Gelände, Flug durch Wolken, Liefer-App",
-   "fassung": "voll (54,7 s, reicht auch für YouTube)",
-   "status": "vorrat, noch nicht eingeplant",
-   "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-v05.mp4",
-   "lufs": -18.0,
-   "dauer_s": 54.7,
-   "ton": "fester Hintergrundsound (Issue #44)",
-   "technik": "1440p gerendert (SKALA=2), 1080p H.264 crf 18 maxrate 8M, Ton lautheit.py"
-  },
-  {
-   "id": "nische-n004",
-   "datum": "2026-11-25",
-   "titel": "So baust du einen Tunnel unter dem Meer",
-   "emoji": "🚇",
-   "serie": "So baust du … (Test Mittwoch, MASTER 3b, Jonathan 22.11.) – eigenständig",
-   "art": "bau",
-   "idee_nr": 31,
-   "stimmung": "spannend",
-   "stimme": "Orus",
-   "thema": "Naive Lösung: Betonrohr ins Meer werfen. Aber voller Luft – es schwimmt; also Ballasttanks. Aber Schiffsanker – also ein Graben (12 m tief, 100 m breit, 15 Mio. m³ Schlamm). Aber 18 km Meer zwischen Deutschland und Dänemark – also eine Fabrik, Stücke à 217 m und 73.000 t, 89 davon. Deine Familie sitzt im ersten Zug. Aber der Spalt zwischen zwei Stücken – Gummidichtung, Wasser abpumpen, und das Meer selbst presst die Stücke zusammen (je tiefer, desto fester). Zuschütten mit Kies, Sand und Stein. Fähre 45 min, Zug 7 min, längster Absenktunnel der Welt. Ende: „Glückwunsch, du hast gerade den Fehmarnbelt-Tunnel gebaut.“",
-   "quellen": [
-    "Femern A/S, Factsheet Fehmarnbelt-Tunnel, Nov. 2025",
-    "Arup 2026: erstes Element abgesenkt, längster Absenktunnel der Welt (>3× Transbay Tube)",
-    "Trelleborg: GINA-Dichtung"
-   ],
-   "stil": "leuchtend, @look 0, palette tuerkis/orange, neue Kulisse meertunnel (Schnitt durchs Meer, Bau Schritt für Schritt), Issue #41: Stimme unbearbeitet (@stimme roh, kein @klang studio)",
-   "kulissen": [
-    "meertunnel",
-    "titel"
-   ],
-   "beschreibung": "Wirf ein Betonrohr ins Meer, und deine Familie fährt unter Wasser – so einfach ist es nicht. So entsteht Schritt für Schritt ein Tunnel unter der Ostsee.",
-   "hashtags": [
-    "#sobaustdu",
-    "#tunnel",
-    "#animation",
-    "#fehmarnbelt"
-   ],
-   "tags": [
-    "so baust du",
-    "tunnel",
-    "fehmarnbelt",
-    "ingenieur",
-    "animation",
-    "familie"
-   ],
-   "kommentar_frage": "Würdest du als Erste/r durch einen Tunnel unter dem Meer fahren?",
-   "nur_englisch": "Deutsch pausiert ab 24.11. (Blockstadt-Serie), deutsches Drehbuch nur Vorlage",
-   "en": {
-    "titel": "How to Build a Tunnel Under the Sea",
-    "beschreibung": "Drop a concrete tube into the sea and your family can drive underwater – if only it were that easy. Here's how the world's longest immersed tunnel is built, step by step.",
-    "hashtags": [
-     "#engineering",
-     "#tunnel",
-     "#animation",
-     "#howitsmade"
-    ],
-    "tags": [
-     "how to build",
-     "tunnel",
-     "engineering",
-     "fehmarnbelt",
-     "animation",
-     "family"
-    ],
-    "kommentar_frage": "Would you ride the very first train through a tunnel under the sea?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n004-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-26T01:18:00",
-      "instagram": "2026-11-25T21:57:00",
-      "youtube": "2026-11-25T23:47:00"
-     },
-     "lufs": -15.9,
-     "dauer_s": 71.22
-    }
-   }
-  },
-  {
-   "id": "nische-n005",
-   "datum": "2026-11-26",
-   "titel": "Du bist wieder zwölf",
-   "emoji": "⏰",
-   "serie": "Was wäre, wenn du … (Issue #39) – eigenständig",
-   "art": "praemisse",
-   "idee_nr": 3,
-   "stimmung": "warm",
-   "stimme": "Orus",
-   "thema": "Dein Wecker klingelt, du bist wieder zwölf, mit allem Wissen von heute – nur bis Mitternacht. Du kennst jede Antwort im Mathe-Test und das Ergebnis vom Finale, könntest reich werden (A). Finte 1: Nach der Schule steht dein Opa vor der Tür und fragt, ob du mit an den See kommst – damals hast du Nein gesagt, drei Jahre später war er nicht mehr da (B). Diesmal Ja: Steine hüpfen, Opa erzählt von einem Sommer, als wäre er ihn zweimal erlebt. Fakt Cornell 1994: 3 von 4 bereuen mehr, was sie nicht getan haben. Finte 2: „Danke, dass du diesmal mitgekommen bist.“ – Opa erinnert sich auch.",
-   "quellen": [
-    "Gilovich & Medvec, Cornell University, The temporal pattern to the experience of regret, JPSP 1994 (45 von 60 = 75 % bereuten Nicht-Getanes mehr)"
-   ],
-   "stil": "leuchtend, @look 0, palette orange/tuerkis/rosa/lila, Kulissen zimmer, handy, klassenzimmer, wohnzimmer, see, landschaft; Issue #41: Stimme unbearbeitet (@stimme roh, kein @klang studio), Hintergrundsound #44; Figurenstimme Gacrux (2 Zeilen)",
-   "kulissen": [
-    "zimmer",
-    "handy",
-    "klassenzimmer",
-    "wohnzimmer",
-    "see",
-    "landschaft",
-    "titel",
-    "objekt",
-    "gesicht"
-   ],
-   "beschreibung": "Dein Wecker klingelt, und du bist wieder zwölf – mit allem, was du heute weißt, aber nur bis Mitternacht. Du könntest reich werden. Doch dann steht dein Opa vor der Tür.",
-   "hashtags": [
-    "#waswärewenn",
-    "#opa",
-    "#animation"
-   ],
-   "tags": [
-    "was wäre wenn",
-    "zeitreise",
-    "opa",
-    "familie",
-    "bereuen",
-    "animation"
-   ],
-   "kommentar_frage": "Wofür würdest du deinen einen Tag mit zwölf nutzen?",
-   "nur_englisch": "Deutsch pausiert ab 24.11. (Blockstadt-Serie), deutsches Drehbuch nur Vorlage",
-   "en": {
-    "titel": "You're Twelve Again",
-    "beschreibung": "Your alarm goes off and you're twelve again – with everything you know today, but only until midnight. You could get rich. Then your grandpa rings the doorbell.",
-    "hashtags": [
-     "#whatif",
-     "#grandpa",
-     "#animation"
-    ],
-    "tags": [
-     "what if",
-     "time travel",
-     "grandpa",
-     "family",
-     "regret",
-     "animation"
-    ],
-    "kommentar_frage": "What would you do with one more day at twelve?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/nische-n005-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-27T01:07:00",
-      "instagram": "2026-11-26T22:13:00",
-      "youtube": "2026-11-26T23:08:00"
-     },
-     "lufs": -17.0,
-     "dauer_s": 68.68
-    }
-   }
-  },
-  {
-   "id": "block-b05",
-   "datum": "2026-11-28",
-   "titel": "In meiner Stadt hat jeder einen Akku über dem Kopf",
-   "emoji": "🔋",
-   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
-   "art": "blockstadt",
-   "stimme": "Puck (Kinderstimme, Gemini, unbearbeitet, Issue #41)",
-   "thema": "Jeder hat einen Akku über dem Kopf, bei 0 % schläfst du sofort ein (Mann auf der Bank, Lehrer mitten im Satz, Oma über der Suppe, Papa lädt auf dem Sofa). Mein Akku steht seit Geburt auf 100 % (Minecraft die ganze Nacht, zehn Runden um den Brunnen). Wendung (Herz): Nachts sitzt Mama mit 1 % an meinem Bett, ein Lichtfaden läuft von ihrem Akku zu meinem – sie hat mir jede Nacht ihren geschenkt. Sie schläft bei 0 % ein, ich nehme ihre Hand und gebe zurück: 90, 70, 50 – zum ersten Mal bin ich müde, das schönste Gefühl der Welt.",
-   "kulisse": "Buntdorf-Platz mit Brunnen und Bank, Klasse, Küche, Stube (Fernseher), Kinderzimmer bei Nacht",
-   "elemente": [
-    "Al.kopfakku (Akku über dem Kopf, auch Menge)",
-    "Al.akkuStrahl (Lichtfaden)",
-    "O.suppenteller",
-    "LOGO.minecraft",
-    "Laufender Akku-Zähler oben",
-    "Story-Richtung Herz"
-   ],
-   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
-   "beschreibung": "In meiner Stadt hat jeder einen Akku über dem Kopf. Ist er leer, schläfst du sofort ein – egal wo. Nur meiner steht immer auf 100 %. Heute Nacht habe ich herausgefunden, warum. Welche Regel soll meine Stadt als Nächstes haben?",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "in meiner stadt",
-    "blockstadt",
-    "akku",
-    "mama"
-   ],
-   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "en": {
-    "titel": "In my town, everyone has a battery above their head",
-    "beschreibung": "In my town, everyone has a battery above their head. When it hits zero, you fall asleep instantly – anywhere. Only mine is always at 100%. Tonight I found out why. What rule should my town have next?",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "in my town",
-     "battery",
-     "mom",
-     "storytime"
-    ],
-    "kommentar_frage": "What rule should my town have next?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b05-en.mp4",
-     "geplant": {
-      "tiktok": "2026-11-29T03:02:00",
-      "instagram": "2026-11-28T18:33:00",
-      "youtube": "2026-11-28T20:44:00"
-     },
-     "lufs": -18.6,
-     "dauer_s": 78.83
-    }
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b05.mp4",
-    "geplant": {
-     "tiktok": "2026-11-28T19:04:00",
-     "instagram": "2026-11-28T12:51:00",
-     "youtube": "2026-11-28T17:48:00"
-    },
-    "lufs": -19.5,
-    "dauer_s": 71.35
-   }
-  },
-  {
-   "id": "block-b06",
-   "datum": "2026-11-30",
-   "titel": "In meiner Stadt bekommst du zehn Euro für jedes Nein",
-   "emoji": "🙅",
-   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
-   "art": "blockstadt",
-   "stimme": "Puck (Akku-Tonlage, nur Auswahl), Mama Kore, Opa Gacrux, Papa Orus – Gemini, unbearbeitet (Issue #41)",
-   "thema": "Für jedes Nein 10 €, jedes Ja kostet 50 €. Ich habe eine Million, kann mir aber kein Eis kaufen (offene Frage). Mama fragt nach Frühstück (Nein, +10), Opa sagt seit drei Wochen nur Nein und hat mehr Geld als die Bank. Problem: Beim Bäcker sagt Papa auf „Möchten Sie bezahlen?“ Nein – und 2.000 Leute hinter ihm auch; die ganze Stadt ist Millionär und hat Hunger, sogar der Präsident sagt im Fernsehen nur Nein, weltweit kein Brot verkauft. Twist: Ich sage nichts, ich nicke nur – Eis für 0 €, eine Stunde später nickt die ganze Stadt. Zweiter Twist: neue Regel „Jedes Nicken kostet hundert Euro“ – und Opa nickt beim Fernsehen jeden Abend ein.",
-   "kulisse": "Buntdorf-Platz mit Menge, Bäcker- und Eisstand, Küche, Opas Stube (Fernseher), Aula als Pressekonferenz",
-   "elemente": [
-    "O.marktstand (Bäcker/Eis, neu)",
-    "O.eiswaffel (neu)",
-    "Z_.menge.ohne – niemand steht in Brunnen/Bäumen/Bänken (neu, #49)",
-    "Fernseher mit Live-Bild (Präsident)",
-    "Geld-Zähler mit +10/−50/−100",
-    "Zahl/Text über der ganzen Menge",
-    "Figurenstimmen Mama/Opa/Papa (#47)"
-   ],
-   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
-   "beschreibung": "In meiner Stadt bekommst du zehn Euro für jedes Nein – aber jedes Ja kostet fünfzig. Ich habe eine Million auf dem Konto und kann mir trotzdem kein Eis kaufen. Bis ich eine Idee hatte … Welche Regel soll meine Stadt als Nächstes haben?",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "in meiner stadt",
-    "blockstadt",
-    "nein",
-    "geld"
-   ],
-   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "en": {
-    "titel": "In my town, you get ten dollars for every no",
-    "beschreibung": "In my town, you get ten dollars for every no – but every yes costs fifty. I have a million dollars and still can't buy a single ice cream. Until I had an idea … What rule should my town have next?",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "in my town",
-     "no",
-     "money",
-     "storytime"
-    ],
-    "kommentar_frage": "What rule should my town have next?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b06-en.mp4",
-     "geplant": {
-      "tiktok": "2026-12-01T03:01:00",
-      "instagram": "2026-11-30T19:35:00",
-      "youtube": "2026-11-30T20:41:00"
-     },
-     "lufs": -15.5,
-     "dauer_s": 84.9
-    },
-    "endkontrolle": "30.11.: fertiges MP4 (1080×1920, 60 fps, 84,9 s, 73 MB, kodieren.sh, entflackern 10 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder/Zähler ($), nichts ineinander, Menge sichtbar, Untertitel synchron, erstes Bild hell (144); Spracherkennung (en 1.0): alle 25 Zeilen erkannt, nur in Zeile 1 verschluckt Puck „dollars“ nach „fifty“ (Zähler zeigt −50 $, verständlich; Neu-Sprechen hätte 5 h Neu-Render bedeutet). −15,5 LUFS ohne Begrenzer."
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b06.mp4",
-    "geplant": {
-     "tiktok": "2026-11-30T18:41:00",
-     "instagram": "2026-11-30T15:01:00",
-     "youtube": "2026-11-30T17:45:00"
-    },
-    "lufs": -15.6,
-    "dauer_s": 80.43
-   },
-   "endkontrolle": "30.11.: fertiges MP4 (1080×1920, 60 fps, 80,4 s, 71 MB, kodieren.sh mit tmedian, entflackern 12 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron, erstes Bild hell (144); Spracherkennung über die Mischung: alle 25 Zeilen erkannt; Bild = Ton 80,43 s, −15,6 LUFS (Spitze −1 dBFS, ohne Begrenzer)."
-  },
-  {
-   "id": "block-b07",
-   "datum": "2026-12-01",
-   "titel": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter",
-   "emoji": "📱",
-   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
-   "art": "blockstadt",
-   "stimme": "Puck (Akku-Tonlage, nur Auswahl, alle Abschnitte 198–211 Hz), Mama Kore, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
-   "thema": "Jede Stunde Handy kostet 10 cm Größe. Ich habe 5 Stunden Minecraft gespielt – der Küchentisch ist größer als ich; offene Frage: warum ist Opa plötzlich der wichtigste Mensch der Stadt? Mama (‚nur noch ein Rezept‘) schrumpft live, Papa (Fußball) wird kleiner als unser Hund. Eskalation: die ganze Stadt starrt aufs Handy, nach einer Woche ist keiner größer als ein Hydrant, keiner kommt die Busstufe hoch, der Präsident steht auf seinem Rednerpult, weltweit 8 Milliarden geschrumpft. Twist: Opa hatte nie ein Handy, ist als Einziger groß, trägt die Familie auf den Schultern und wird Bürgermeister. Zweiter Twist: Zum Geburtstag schenken wir ihm sein erstes Handy – ‚Wie geht denn dieses Minecraft?‘ – zwölf Stunden später sind alle wieder gleich groß (klein).",
-   "kulisse": "Buntdorf-Platz und Straße mit Menge, Schlafzimmer, Küche, Opas Stube (Fernseher), Bushaltestelle, Aula als Pressekonferenz",
-   "elemente": [
-    "Z_.menge.groesse – ganze Menge schrumpft live (neu)",
-    "O.smartphone mit Bildschirm-Textur (Minecraft, Rezept, Fußball, Hallo Opa) (neu)",
-    "gr(): Figuren live schrumpfen (Muster in der Szene)",
-    "Größen-Schild über dem Kopf (1,40 m → 1,30 m)",
-    "Fernseher mit Eilmeldung + Zähler bis 8 Milliarden",
-    "Figuren auf Opas Schultern",
-    "Figurenstimmen Mama/Papa/Opa (#47)"
-   ],
-   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
-   "beschreibung": "In meiner Stadt kostet dich jede Stunde am Handy zehn Zentimeter. Nach fünf Stunden Minecraft ist der Küchentisch größer als ich – und mein Opa wird plötzlich der wichtigste Mensch der Stadt … Welche Regel soll meine Stadt als Nächstes haben?",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "in meiner stadt",
-    "blockstadt",
-    "handy",
-    "minecraft"
-   ],
-   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "en": {
-    "titel": "In my town, every hour on your phone costs you ten centimeters",
-    "beschreibung": "In my town, every hour on your phone costs you ten centimeters. After five hours of Minecraft the kitchen table is taller than me – and suddenly my grandpa is the most important person in town … What rule should my town have next?",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "in my town",
-     "phone",
-     "minecraft",
-     "storytime"
-    ],
-    "kommentar_frage": "What rule should my town have next?",
-    "veroeffentlicht": {
-     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07-en.mp4",
-     "geplant": {
-      "tiktok": "2026-12-03T03:39:00",
-      "instagram": "2026-12-02T19:02:00",
-      "youtube": "2026-12-02T20:04:00"
-     },
-     "lufs": -15.0,
-     "dauer_s": 85.87
-    },
-    "endkontrolle": "02.12.: fertiges MP4 (1080×1920, 30 fps, 85,9 s, 63 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder (1.40 m, DAY 7, BREAKING NEWS, HELLO GRANDPA), nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron (Stundenzähler an EN-Wortfolge angepasst), erstes Bild hell (138); Puck alle Abschnitte 203–213 Hz (nur Auswahl); Spracherkennung (en 1.0) über die Mischung: alle 24 Zeilen erkannt. Bild = Ton 85,9 s, −15,0 LUFS ohne Begrenzer."
-   },
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07.mp4",
-    "geplant": {
-     "tiktok": "2026-12-01T19:07:00",
-     "instagram": "2026-12-01T14:50:00",
-     "youtube": "2026-12-01T17:04:00"
-    },
-    "lufs": -15.2,
-    "dauer_s": 82.53
-   },
-   "endkontrolle": "01.12.: fertiges MP4 (1080×1920, 30 fps – neue Regel #50, 82,5 s, 61 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar und schrumpft sichtbar, Untertitel/Zähler synchron, erstes Bild hell (138). Dabei korrigiert und neu gerendert: Bürgermeister-Schild (abgeschnitten) entfernt, Zeitraffer ohne überlappendes Größenschild, Schlussbild weiter (alle 4 Figuren und Schilder im Bild). Spracherkennung über die fertige Mischung: alle 24 Zeilen erkannt (de 1.0). Bild = Ton 82,5 s, −15,2 LUFS ohne Begrenzer."
-  },
-  {
-   "id": "block-b08",
-   "datum": "2026-12-02",
-   "titel": "In meiner Stadt wird alles wahr, was du um Mitternacht sagst",
-   "emoji": "🕛",
-   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
-   "art": "blockstadt",
-   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 203–219 Hz, Zeilen 13–16 neu angefragt 216/184 Hz, Zeile 21 und 23 knapp darüber – Kontingent), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
-   "thema": "Alles, was du um Mitternacht sagst, wird eine Stunde lang wahr; offene Frage: Was hat Opa im Schlaf gesagt? Ich rufe ‚eine Million Euro‘ – das Zimmer ist voller Geld, Mama bekommt einen Pool im Vorgarten, Papa einen roten Sportwagen. Eskalation: die ganze Stadt ruft gleichzeitig – Torte so groß wie ein Haus, Hund so groß wie ein Hochhaus, der Präsident fliegt live zum Mond, drei Milliarden Wünsche. Einsatz: um 1 Uhr ist alles weg – auch die Rakete, mit dem Präsidenten auf dem Mond. Twist: Opa murmelt um 0:59 ‚Ich wünschte, diese Stunde würde nie enden‘ – die Uhr bleibt für immer auf 00:59 stehen, alles bleibt. Zweiter Twist: jetzt wird für immer wahr, was irgendwer sagt – Mama: ‚Jetzt aber sofort ins Bett!‘ – Zack, ich schlafe. Gute Nacht.",
-   "kulisse": "Nachtstadt-Platz mit Menge, Riesentorte und Riesenhund, Kinderzimmer bei Nacht (Wecker), Vorstadt bei Nacht (Pool, Sportwagen), Aula als Pressekonferenz (LIVE), Opas Stube (Eilmeldung), Weltall/Mond",
-   "elemente": [
-    "Geld liegt flach im Zimmer (geldBoden, flackerfrei gestaffelt, neu)",
-    "Große Uhr auf der Videowand (00:59 ∞, neu)",
-    "Präsident und Rakete auf dem Mond (aufMond, neu)",
-    "Riesen-Objekte auf freiem Pflaster: O.hund ×14, O.torte ×5 (neu)",
-    "Pool und Sportwagen ploppen auf (pop)",
-    "Countdown-/Uhr-Zähler oben",
-    "Figurenstimmen Papa/Opa/Mama (#47)"
-   ],
-   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
-   "beschreibung": "In meiner Stadt wird alles, was du um Mitternacht sagst, eine Stunde lang wahr. Ich habe mir eine Million gewünscht – aber dann hat mein Opa im Schlaf etwas gesagt, das alles verändert … Welche Regel soll meine Stadt als Nächstes haben?",
-   "hashtags": [
-    "#animation",
-    "#geschichte"
-   ],
-   "tags": [
-    "animation",
-    "geschichte",
-    "in meiner stadt",
-    "blockstadt",
-    "mitternacht",
-    "wunsch"
-   ],
-   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "en": {
-    "titel": "In my town, everything you say at midnight comes true",
-    "beschreibung": "In my town, everything you say at midnight comes true for one hour. I wished for a million dollars – but then my grandpa said something in his sleep that changed everything … What rule should my town have next?",
-    "hashtags": [
-     "#animation",
-     "#story"
-    ],
-    "tags": [
-     "animation",
-     "story",
-     "in my town",
-     "midnight",
-     "wish",
-     "storytime"
-    ],
-    "kommentar_frage": "What rule should my town have next?"
-   },
-   "endkontrolle": "02.12.: fertiges MP4 (1080×1920, 30 fps, 84,0 s, 62 MB, kodieren.sh, entflackern 1 Stelle) komplett geprüft – Kontaktbogen alle 0,5 s: Riesenhund/Torte frei auf dem Pflaster (Hund vom Hochhaus bei z −96 auf den Platz verlegt), Menge nie in Objekten, Pool im freigeräumten Vorgarten, Präsident steht auf dem Mond (sitzend schwebte er – korrigiert, Zeile 20 neu gerendert), Text im Bild deutsch, Untertitel synchron, erstes Bild hell (82); Spracherkennung (de 1.0): alle 24 Zeilen erkannt (Zeile 18 nur wegen Ziffern ‚0 Uhr 59‘), richtige Sprecher (Papa Orus, Opa Gacrux, Mama Kore). −15,5 LUFS ohne Begrenzer, Abstand Stimme–Hintergrund 12 LU.",
-   "veroeffentlicht": {
-    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b08.mp4",
-    "geplant": {
-     "tiktok": "2026-12-02T18:54:00",
-     "instagram": "2026-12-02T12:05:00",
-     "youtube": "2026-12-02T17:49:00"
-    },
-    "lufs": -15.5,
-    "dauer_s": 83.97
-   }
-  }
- ]
+  ]
 }
