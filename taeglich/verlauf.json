@@ -2138,6 +2138,59 @@
         "dauer_s": 82.53
       },
       "endkontrolle": "01.12.: fertiges MP4 (1080×1920, 30 fps – neue Regel #50, 82,5 s, 61 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar und schrumpft sichtbar, Untertitel/Zähler synchron, erstes Bild hell (138). Dabei korrigiert und neu gerendert: Bürgermeister-Schild (abgeschnitten) entfernt, Zeitraffer ohne überlappendes Größenschild, Schlussbild weiter (alle 4 Figuren und Schilder im Bild). Spracherkennung über die fertige Mischung: alle 24 Zeilen erkannt (de 1.0). Bild = Ton 82,5 s, −15,2 LUFS ohne Begrenzer."
+    },
+    {
+      "id": "block-b08",
+      "datum": "2026-12-02",
+      "titel": "In meiner Stadt wird alles wahr, was du um Mitternacht sagst",
+      "emoji": "🕛",
+      "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+      "art": "blockstadt",
+      "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 203–219 Hz, Zeilen 13–16 neu angefragt 216/184 Hz, Zeile 21 und 23 knapp darüber – Kontingent), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
+      "thema": "Alles, was du um Mitternacht sagst, wird eine Stunde lang wahr; offene Frage: Was hat Opa im Schlaf gesagt? Ich rufe ‚eine Million Euro‘ – das Zimmer ist voller Geld, Mama bekommt einen Pool im Vorgarten, Papa einen roten Sportwagen. Eskalation: die ganze Stadt ruft gleichzeitig – Torte so groß wie ein Haus, Hund so groß wie ein Hochhaus, der Präsident fliegt live zum Mond, drei Milliarden Wünsche. Einsatz: um 1 Uhr ist alles weg – auch die Rakete, mit dem Präsidenten auf dem Mond. Twist: Opa murmelt um 0:59 ‚Ich wünschte, diese Stunde würde nie enden‘ – die Uhr bleibt für immer auf 00:59 stehen, alles bleibt. Zweiter Twist: jetzt wird für immer wahr, was irgendwer sagt – Mama: ‚Jetzt aber sofort ins Bett!‘ – Zack, ich schlafe. Gute Nacht.",
+      "kulisse": "Nachtstadt-Platz mit Menge, Riesentorte und Riesenhund, Kinderzimmer bei Nacht (Wecker), Vorstadt bei Nacht (Pool, Sportwagen), Aula als Pressekonferenz (LIVE), Opas Stube (Eilmeldung), Weltall/Mond",
+      "elemente": [
+        "Geld liegt flach im Zimmer (geldBoden, flackerfrei gestaffelt, neu)",
+        "Große Uhr auf der Videowand (00:59 ∞, neu)",
+        "Präsident und Rakete auf dem Mond (aufMond, neu)",
+        "Riesen-Objekte auf freiem Pflaster: O.hund ×14, O.torte ×5 (neu)",
+        "Pool und Sportwagen ploppen auf (pop)",
+        "Countdown-/Uhr-Zähler oben",
+        "Figurenstimmen Papa/Opa/Mama (#47)"
+      ],
+      "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+      "beschreibung": "In meiner Stadt wird alles, was du um Mitternacht sagst, eine Stunde lang wahr. Ich habe mir eine Million gewünscht – aber dann hat mein Opa im Schlaf etwas gesagt, das alles verändert … Welche Regel soll meine Stadt als Nächstes haben?",
+      "hashtags": [
+        "#animation",
+        "#geschichte"
+      ],
+      "tags": [
+        "animation",
+        "geschichte",
+        "in meiner stadt",
+        "blockstadt",
+        "mitternacht",
+        "wunsch"
+      ],
+      "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+      "en": {
+        "titel": "In my town, everything you say at midnight comes true",
+        "beschreibung": "In my town, everything you say at midnight comes true for one hour. I wished for a million dollars – but then my grandpa said something in his sleep that changed everything … What rule should my town have next?",
+        "hashtags": [
+          "#animation",
+          "#story"
+        ],
+        "tags": [
+          "animation",
+          "story",
+          "in my town",
+          "midnight",
+          "wish",
+          "storytime"
+        ],
+        "kommentar_frage": "What rule should my town have next?"
+      },
+      "endkontrolle": "02.12.: fertiges MP4 (1080×1920, 30 fps, 84,0 s, 62 MB, kodieren.sh, entflackern 1 Stelle) komplett geprüft – Kontaktbogen alle 0,5 s: Riesenhund/Torte frei auf dem Pflaster (Hund vom Hochhaus bei z −96 auf den Platz verlegt), Menge nie in Objekten, Pool im freigeräumten Vorgarten, Präsident steht auf dem Mond (sitzend schwebte er – korrigiert, Zeile 20 neu gerendert), Text im Bild deutsch, Untertitel synchron, erstes Bild hell (82); Spracherkennung (de 1.0): alle 24 Zeilen erkannt (Zeile 18 nur wegen Ziffern ‚0 Uhr 59‘), richtige Sprecher (Papa Orus, Opa Gacrux, Mama Kore). −15,5 LUFS ohne Begrenzer, Abstand Stimme–Hintergrund 12 LU."
     }
   ]
 }

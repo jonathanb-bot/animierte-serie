@@ -190,8 +190,8 @@ sh(E[19] + 0.06, (t, q) => { tag0(); riesen(t, { torte: false, hundRy: Math.PI /
   kamera.fahrt(q, V(29, 2.0, -3), V(28, 2.2, -5), V(8, 17, -34), V(8, 19, -34), 66); nachtLicht(); wisch(t, 19, wz("riesenhund", 19) - 0.2 - Z[19] + 0.06); });
 // 20 Und der Präsident bleibt für immer auf dem Mond (sitzt, winkt traurig, Erde im Hintergrund)
 sh(E[20] + 0.06, (t, q) => { WA.an(true); mondRakete.visible = false; const p = aufMond(-2, 32); const kam = p.clone().add(V(4, 2.0, 11));
-  stellen(praesident, p.clone().add(V(0, -0.1, 0)), zu(p, kam), { sitz: 1, ges: "traurig", armL: 0.3, armR: 1.8 + 0.4 * Math.sin(t * 4) });
-  const k = p.clone().add(V(0, 1.8, 0)); kamera.fahrt(q, kam, p.clone().add(V(3.4, 2.2, 9.5)), k, k, 50); licht(1.2, "#ffffff", 0.8, "#a0c0ff"); wisch(t, 20); });
+  stellen(praesident, p.clone().add(V(0, -0.15, 0)), zu(p, kam), { ges: "traurig", armL: 0.3, armR: 1.8 + 0.4 * Math.sin(t * 4) });   // steht (sitzend schwebte er, Endkontrolle #46)
+  const k = p.clone().add(V(0, 2.6, 0)); kamera.fahrt(q, kam, p.clone().add(V(3.4, 2.2, 9.5)), k, k, 50); licht(1.2, "#ffffff", 0.8, "#a0c0ff"); wisch(t, 20); });
 // 21 Aber jetzt wird für immer wahr, was irgendwer sagt: Mama kommt ins Zimmer, ich stehe im Geld
 sh(E[21] + 0.06, (t, q) => { zimmerNacht(5); Rq.weckerZeichnen("00:59"); geldBoden.visible = true; ichZimmer(t > wz("wahr", 21) ? "schwitzen" : "froh");
   const u = kl((t - Z[21]) / (E[21] - Z[21])); mama.visible = true; mama.position.lerpVectors(ZI(3.8, 0, -4.0), ZI(2.6, 0, -1.4), u); mama.rotation.set(0, zm.rotation.y - 0.6, 0); Fg.pose(mama, { lauf: u < 1 ? 0.6 : 0, phase: t * 5, ges: "ernst" });
