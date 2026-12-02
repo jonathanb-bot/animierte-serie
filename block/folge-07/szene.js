@@ -114,7 +114,7 @@ const amFenster = (ges = "froh") => { stellen(ich, ZI(0.0, 0, -2.4), Math.PI / 4
   const kam = Fg.kopfPos(ich).add(V(0.9, 0.5, -1.4).applyAxisAngle(V(0, 1, 0), Math.PI / 4 + Math.PI)); Al.handyHalten(ich, Fg.handPos, Fg.kopfPos, { zu: kam }); return kam; };
 sh(E[1] + 0.06, (t, q) => { const kam = amFenster("froh"); const ts = wz("stunden", 1), tm = wz("minecraft", 1);
   const k2 = kam.clone().lerp(Al.handy.position, 0.15 * B.easeIO(q)); blick(k2, Al.handy.position); Wt.cam.fov = 40 - q * 4; licht(0.35, "#8ab0ff", 0.4); Z_.vignette = 0.45;
-  Z_.zaehler = { wert: Math.round(B.zaehlen(t, Z[1], ts, 0, 5)) + " h", einheit: "", farbe: "gelb" }; if (t > tm) { Z_.zaehler = { wert: "−50 cm", einheit: "", farbe: "rot" }; Z_.plus = { text: "−50 cm", t0: tm, farbe: "rot" }; }
+  Z_.zaehler = { wert: Math.round(B.zaehlen(t, Z[1], ts, 0, 5)) + " h", einheit: "", farbe: "gelb" }; const te = Math.max(ts, tm); if (t > te) { Z_.zaehler = { wert: "−50 cm", einheit: "", farbe: "rot" }; Z_.plus = { text: "−50 cm", t0: te, farbe: "rot" }; }
   wisch(t, 1); });
 // 2 Heute Morgen: der Küchentisch ist größer als ich (tiefe Kamera, ich klein vor dem Tisch)
 const ICH_K = () => loc(R_K, -1.0, 0, 2.75);
