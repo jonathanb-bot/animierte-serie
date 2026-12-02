@@ -222,3 +222,10 @@ Neu (01.12., Folge 7 „Handy-Zentimeter“):
 - **`O.smartphone({farbe, schirmBild, schirm})`**: Handy 0,94 × 1,66 m (für Blockfiguren-Hände passend), leuchtender Bildschirm mit Canvas-Textur (`schirmBild(ctx, w, h)`, z. B. `LOGO.minecraft`), `userData.schirm` zum Wechseln der Seite. Platzierung in der Hand wie die Eiswaffel (`Fg.handPos`).
 - **Figuren live schrumpfen/wachsen:** Muster `gr(f, k)` in `folge-07/szene.js` (`f.scale.setScalar(0.9 * skala * k)`), im `grund` alle wieder auf 1. Größen-Schild darüber mit `kopfzahl(f, "1,30 m", {hoehe})` – `hoehe` mit der Größe mitskalieren.
 - Kleine Figuren auf den Schultern einer großen: Position pro Bild `f.localToWorld(V(±1.35, 3.95, 0))` (lokal, damit sie beim Gehen mitlaufen).
+
+Neu (02.12., Folge 8 „Mitternacht“):
+- **Geld liegt im Zimmer** (Muster `geldBoden` in `folge-08/szene.js`): InstancedMesh mit `Al.geldW.material`, flach (`rotateX(−π/2)`), als Kind von `Rq.zimmer`, jeder Schein 3,5 mm höher als der vorige (kein Z-Kampf → kein Flackern), Bett und Nachttisch ausgespart. `Al.geldSetzen` dazu nur kurz (fällt sonst durch den Zimmerboden, der auf Welt-y 24 liegt).
+- **Große Uhr auf dem Platz:** `Al.videowand` + `Al.leinwand(9, 6, {leuchtet: true})` davor auf y 14 (die Videowand zeigt sonst nur das Handy-Weltbild, keine `handySeite`).
+- **Auf dem Mond stehen:** `aufMond(x, z)` in `folge-08/szene.js` setzt Figuren/Rakete auf die Oberfläche der Mondkugel im `WELTALL` (Mitte lokal (−120, 110, −160), Radius 40).
+- **Riesen-Objekte auf dem Nacht-Platz:** `O.hund` ×14 (längs zur x-Achse bei (0, 0, −34)) und `O.torte` ×5 bei (−30, 0, −34) stehen frei auf dem Pflaster. Achtung: bei (0, −96) steht ein Hochhaus (32×32) – Riesen nie dorthin. `Wt.LOTS` vorher prüfen.
+- **Vorgarten freiräumen:** `Al.VORSTADT.g.children.filter(...)` nach Position, Kübel/Bäume pro Einstellung ausblenden (Pool im Vorgarten, Haus bei Vorstadt-z ≈ −20; vor dem Haus bei z ≈ 4 steht die Bushaltestelle).
