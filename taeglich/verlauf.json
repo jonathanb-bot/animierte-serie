@@ -2115,7 +2115,17 @@
           "storytime"
         ],
         "kommentar_frage": "What rule should my town have next?",
-        "offen": "01.12.: Gemini-Kontingent aufgebraucht, 11 von 12 englischen Abschnitten im Cache (Abschnitt 12 = Zeilen 22–23 fehlt). Am 02.12. ab 09:00 Berlin zuerst nachholen: SPRACHE=en GRUPPE=3 VERSUCHE=8 python3 stimme_en.py in block/folge-07, dann rendern (frames_en), Ton, kodieren, Endkontrolle, --englisch planen."
+        "veroeffentlicht": {
+          "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07-en.mp4",
+          "geplant": {
+            "tiktok": "2026-12-03T03:39:00",
+            "instagram": "2026-12-02T19:02:00",
+            "youtube": "2026-12-02T20:04:00"
+          },
+          "lufs": -15.0,
+          "dauer_s": 85.87
+        },
+        "endkontrolle": "02.12.: fertiges MP4 (1080×1920, 30 fps, 85,9 s, 63 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder (1.40 m, DAY 7, BREAKING NEWS, HELLO GRANDPA), nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron (Stundenzähler an EN-Wortfolge angepasst), erstes Bild hell (138); Puck alle Abschnitte 203–213 Hz (nur Auswahl); Spracherkennung (en 1.0) über die Mischung: alle 24 Zeilen erkannt. Bild = Ton 85,9 s, −15,0 LUFS ohne Begrenzer."
       },
       "veroeffentlicht": {
         "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b07.mp4",
