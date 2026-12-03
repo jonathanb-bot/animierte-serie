@@ -2460,6 +2460,12 @@
    "bild_s": 83.97,
    "ton_s": 83.95,
    "lufs": -15.5
+  },
+  "taeglich/block-b08-en.mp4": {
+   "ok": true,
+   "bild_s": 89.0,
+   "ton_s": 88.98,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -2832,6 +2838,10 @@
   "block-b08": {
    "titel": "In meiner Stadt wird alles wahr, was du um Mitternacht sagst",
    "datei": "taeglich/block-b08.mp4"
+  },
+  "block-b08-en": {
+   "titel": "In my town, everything you say at midnight comes true",
+   "datei": "taeglich/block-b08-en.mp4"
   }
  },
  "taeglich_staffeln": {
