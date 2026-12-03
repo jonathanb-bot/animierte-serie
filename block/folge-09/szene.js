@@ -13,7 +13,7 @@ await B.laden(); const { Z, E, DAUER } = B.F;
 const EN_ = B.SPRACHE === "en";
 // Englische Fassung: deutsche Stichwörter → englische Wörter derselben Zeile
 const EN = { gehalt: "salary", fünf: "five", sprechen: "talk", zahltag: "payday", dreitausend: "thousand", acht: "eight", achterbahn: "coaster", garten: "yard",
-  kinder: "kids", einkaufsstraße: "street", schlange: "line", kilometer: "miles", neun: "nine", schule: "school", welt: "world", rechnung: "bill",
+  kinder: "kids", einkaufsstraße: "street", schlange: "line", kilometer: "mile", neun: "nine", schule: "school", welt: "world", rechnung: "bill",
   miete: "rent", strom: "power", essen: "food", kaputt: "broken", pleite: "broke", null: "zero", eins: "one", schwester: "sister", jahr: "year",
   laufen: "walk", euro: "dollar", rathaus: "hall", stadt: "town", gesetz: "law", brei: "mush" };
 const wz = (w, i) => { try { return B.F.wz(EN_ ? (EN[w] ?? w) : w, i); } catch (e) { if (B.F.plan.probe) return B.F.Z[i] + 0.6; throw e; } };
@@ -151,7 +151,7 @@ const Q_X = DP(0, 0, 0).x, Q_Z = DP(0, 0, 18).z;
 sh(E[8] + 0.06, (t, q) => { tag(); TS.visible = true; Z_.menge = { dx: Q_X, dz: Q_Z, ohne: (x, z) => Math.abs(x - Q_X) > 2.4 || z > DP(0, 0, 40.5).z };
   Z_.mengeZahl = { text: () => betrag(5), farbe: ROT, groesse: 0.55 };
   const pp = DP(0.2, 0.05, 41.0); stellen(papa, pp, Math.PI, { ges: "traurig", armL: 0.3, armR: 1.2 }); Al.kopfzahl(papa, betrag(5), { farbe: ROT, groesse: 0.7 });
-  if (t > wz("kilometer", 8) - 0.3) Z_.zaehler = { wert: B.T({ de: "2 km", en: "1.2 miles" }), einheit: "", farbe: "gelb" };
+  if (t > wz("kilometer", 8) - 0.3) Z_.zaehler = { wert: B.T({ de: "2 km", en: "1 mile" }), einheit: "", farbe: "gelb" };
   kamera.fahrt(q, DP(5.6, 3.3, 45.5), DP(5.5, 3.2, 44.8), DP(3.8, 2.4, 35.5), DP(3.8, 2.4, 34.8), 60); tagLicht(); wisch(t, 8); });
 // 9 Die neue Präsidentin ist neun: Aula, Banner „SCHULE VERBOTEN“, Kinder jubeln; Zähler Schulen weltweit → 0
 const pultSchild = Al.leinwand(2.2, 0.6, { px: 512 }); pultSchild.position.copy(A.pos(0, 4.1, -24.27)); Wt.scene.add(pultSchild);
