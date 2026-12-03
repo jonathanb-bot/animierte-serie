@@ -157,11 +157,11 @@ sh(E[8] + 0.06, (t, q) => { tag(); TS.visible = true; Z_.menge = { dx: Q_X, dz: 
 const pultSchild = Al.leinwand(2.2, 0.6, { px: 512 }); pultSchild.position.copy(A.pos(0, 4.1, -24.27)); Wt.scene.add(pultSchild);
 Al.schreibe(pultSchild, [B.T({ de: "PRÄSIDENTIN", en: "PRESIDENT" })], { bg: "#1e2a5a", fg: "#ffd23a", font: "900 96px 'Inter Display', Inter, sans-serif" });
 sh(E[9] + 0.06, (t, q) => { const ts = wz("schule", 9) - 0.2, tw = wz("welt", 9) - 0.3; Al.raumlicht(A, 30); pultSchild.visible = true;
-  A.kinder(1, t > ts ? 0.5 : 0, t); Al.schreibe(A.banner, [t > ts ? B.T({ de: "SCHULE VERBOTEN", en: "NO MORE SCHOOL" }) : B.T({ de: "LIVE", en: "LIVE" })], { bg: "#c82a2a", fg: "#ffffff", font: "900 200px 'Inter Display', Inter, sans-serif" });
+  A.kinder(1, t > ts ? 0.5 : 0, t); Al.schreibe(A.banner, [t > ts ? B.T({ de: "SCHULFREI", en: "NO SCHOOL" }) : B.T({ de: "LIVE", en: "LIVE" })], { bg: "#c82a2a", fg: "#ffffff", font: "900 200px 'Inter Display', Inter, sans-serif" });
   stellen(praesidentin, A.pos(2.8, 2.2, -25.6), -0.15, { ges: t > ts ? "lachen" : Fg.mund(t), armL: 0.45, armR: t > ts ? 2.5 + 0.2 * Math.sin(t * 6) : 0.6, armLz: 0.15, armRz: -0.2 });
   Al.kopfzahl(praesidentin, "9", { farbe: GOLD, groesse: 0.7, hoehe: 2.0 });
   if (t > tw) Z_.zaehler = { wert: B.T({ de: "SCHULEN WELTWEIT: 0", en: "SCHOOLS WORLDWIDE: 0" }), einheit: "", farbe: "gelb" };
-  const k = kopfZiel(praesidentin, -0.3); kamera.fahrt(q, A.pos(4.5, 6.4, -6.0), A.pos(4.0, 6.2, -9.0), V(k.x - 0.6, k.y - 1.4, k.z), V(k.x - 0.6, k.y - 1.2, k.z), 54); licht(0.8, "#fff4e4", 0.5, "#e0e8ff"); wisch(t, 9); });
+  const k = kopfZiel(praesidentin, -0.3); kamera.fahrt(q, A.pos(4.5, 6.4, -6.0), A.pos(4.0, 6.2, -9.0), V(k.x - 1.4, k.y - 1.4, k.z), V(k.x - 1.4, k.y - 1.2, k.z), 54); licht(0.8, "#fff4e4", 0.5, "#e0e8ff"); wisch(t, 9); });
 // 10 Doch dann kommt die erste Rechnung: Küche, ich halte den langen Zettel
 const zettel = (f) => { f.updateMatrixWorld(true); const h = Fg.handPos(f, true), h2 = Fg.handPos(f, false); rechnung.visible = true; rechnung.position.set((h.x + h2.x) / 2, (h.y + h2.y) / 2 - 0.3, (h.z + h2.z) / 2); rechnung.rotation.set(0, f.rotation.y, 0); rechnung.translateZ(0.25); };
 const ICH_KS = loc(R_K, 2.4, 0, -2.4);
@@ -192,14 +192,14 @@ sh(E[14] + 0.06, (t, q) => { stube("#e8f0ff"); const te = wz("eins", 14) - 0.2;
   else TV([B.T({ de: "1 KONTO", en: "1 ACCOUNT" }), betrag(36000)], { bg: "#123a22", fg: "#4ef07a" });
   kamera.fahrt(q, loc(R_S, -1.6, 3.3, 1.0), loc(R_S, -1.0, 3.3, 1.0), loc(R_S, 6.8, 3.2, 1), loc(R_S, 6.8, 3.2, 1), 44); innen(0.7); wisch(t, 14); });
 // 15 Meine kleine Schwester, ein Jahr alt: Babybett, „36.000 €“ über ihrem Kopf
-sh(E[15] + 0.06, (t, q) => { zimmerTag(); babyImBett(baby, t > wz("schwester", 15) ? "lachen" : "froh", { armL: 1.2, armR: 1.2 }); Al.kopfzahl(baby, betrag(36000), { farbe: GRUEN, groesse: 0.8, hoehe: 2.6 });
+sh(E[15] + 0.06, (t, q) => { zimmerTag(); babyImBett(baby, t > wz("schwester", 15) ? "lachen" : "froh", { armL: 1.2, armR: 1.2 }); Al.kopfzahl(baby, betrag(36000), { farbe: GRUEN, groesse: 0.7, hoehe: 3.8 });
   if (t > wz("jahr", 15) - 0.4) Z_.zaehler = { wert: B.T({ de: "1 JAHR", en: "1 YEAR" }), einheit: "", farbe: "gelb" };
   const k = kopfZiel(baby, 0.2); kamera.fahrt(q, ZI(2.2, 4.4, 0.8), ZI(2.4, 4.0, 0.0), k, k, 52); licht(0.7, "#ffe8d0", 0.4, "#f0d0ff"); wisch(t, 15); });
 // 16 Sie hat nie etwas ausgegeben, sie kann ja noch nicht mal laufen: Baby will aufstehen und plumpst zurück; ich staune daneben
 sh(E[16] + 0.06, (t, q) => { zimmerTag(); const tl = wz("laufen", 16); const hoch = t > tl - 0.8 && t < tl ? Math.sin(Math.PI * (t - tl + 0.8) / 0.8) : 0;
-  babyImBett(baby, t > tl ? "lachen" : "froh", { armL: 1.5 + hoch, armR: 1.5 + hoch, huepf: 0.25 * hoch }); Al.kopfzahl(baby, betrag(36000), { farbe: GRUEN, groesse: 0.8, hoehe: 2.6 });
+  babyImBett(baby, t > tl ? "lachen" : "froh", { armL: 1.5 + hoch, armR: 1.5 + hoch, huepf: 0.25 * hoch }); Al.kopfzahl(baby, betrag(36000), { farbe: GRUEN, groesse: 0.7, hoehe: 3.8 });
   const pi = ZI(4.4, 0, -1.4); stellen(ich, pi, zu(pi, ZI(...BETT_L)), { ges: "staunen", armL: 0.5, armR: 0.5 }); Al.kopfzahl(ich, betrag(0), { farbe: ROT, groesse: 0.6 });
-  ZF(q, [0.2, 4.6, 2.2], [0.4, 4.4, 1.7], [3.2, 2.9, -2.4], [3.2, 2.9, -2.4], 60); licht(0.7, "#ffe8d0", 0.4, "#f0d0ff"); wisch(t, 16); });
+  ZF(q, [0.9, 5.2, 3.4], [1.0, 5.0, 2.9], [3.4, 3.6, -2.4], [3.4, 3.6, -2.4], 64); licht(0.7, "#ffe8d0", 0.4, "#f0d0ff"); wisch(t, 16); });
 // 17 Also verkauft ihr die ganze Stadt alles – für einen Euro: Baby im Kinderwagen auf dem Platz, alle Kinder davor mit „1 €“
 const WAGEN_P = DP(22, 0.28, 0);
 sh(E[17] + 0.06, (t, q) => { tag(); babyImWagen(baby, WAGEN_P, -Math.PI / 2, "lachen", { armL: 1.4, armR: 1.4 });
