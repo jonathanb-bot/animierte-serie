@@ -229,3 +229,12 @@ Neu (02.12., Folge 8 „Mitternacht“):
 - **Auf dem Mond stehen:** `aufMond(x, z)` in `folge-08/szene.js` setzt Figuren/Rakete auf die Oberfläche der Mondkugel im `WELTALL` (Mitte lokal (−120, 110, −160), Radius 40).
 - **Riesen-Objekte auf dem Nacht-Platz:** `O.hund` ×14 (längs zur x-Achse bei (0, 0, −34)) und `O.torte` ×5 bei (−30, 0, −34) stehen frei auf dem Pflaster. Achtung: bei (0, −96) steht ein Hochhaus (32×32) – Riesen nie dorthin. `Wt.LOTS` vorher prüfen.
 - **Vorgarten freiräumen:** `Al.VORSTADT.g.children.filter(...)` nach Position, Kübel/Bäume pro Einstellung ausblenden (Pool im Vorgarten, Haus bei Vorstadt-z ≈ −20; vor dem Haus bei z ≈ 4 steht die Bushaltestelle).
+
+Neu (03.12., Folge 9 „Gehalt“):
+- **Rathaus:** `O.schule({name: "RATHAUS", banner})` im `BUNTDORF` bei (−72, 0.05, −28), Front zur Querstraße (+z). Schild über dem Eingang per `Al.leinwand(12, 3.2)` bei (−72, 9.6, −20.7) („VERKAUFT FÜR 1 €“, „GESETZ NR. 1“).
+- **Baby mit Krone im Kinderwagen:** Figur mit `baby: true, krone: true, skala: 0.45`; `O.kinderwagen` ×1,35, Baby sitzt bei lokal (0, 2.25, −0.25) (Muster `babyImWagen` in `folge-09/szene.js`). Im Babybett (`O.babybett`, Kinderzimmer lokal (2.6, 0, −3.4)) sitzt es auf y 1,95, Blick zimmer-lokal +z. Zahl über dem Baby-Kopf mit `hoehe: 2.6` (großer Kopf verdeckt sonst die Zahl).
+- **Kinder-Menge:** `Z_.menge = {…, groesse: 0.72}` – die normale Menge als Kinder.
+- **Warteschlange aus der Menge:** `ohne: (x, z) => Math.abs(x - X) > 2.4 || z > Ende` auf der Buntdorf-Hauptstraße. Achtung: Leute auf der Linie Kamera → Ziel werden ausgeblendet – das Ziel nah vor die Kamera und seitlich neben die Schlange legen (Beispiel Zeile 8).
+- **Nasenschilder:** `Al.leinwand(3.9, 1.5)` quer zur Fassade über dem Gehweg (Buntdorf x ±8,1, y 6,4), so liest man sie die Straße entlang (an der Fassade selbst sieht man sie nur streifend).
+- **Achterbahn im Garten:** `O.achterbahn({laenge: 40, hoehe: 11})`, `rotation.y = π/2`, hinter dem Haus der rechten Vorstadt-Seite bei `VORSTADT.pos(50, 0.04, −24)` (dort ist nur Rasen).
+- **Küche ist klein:** Kameras innen nur bis lokal |x|, |z| ≈ 4,5; für Gruppen mit Zahlen über den Köpfen besser draußen (Dorfplatz).

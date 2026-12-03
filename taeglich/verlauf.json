@@ -2210,6 +2210,61 @@
     "lufs": -15.5,
     "dauer_s": 83.97
    }
+  },
+  {
+   "id": "block-b09",
+   "datum": "2026-12-03",
+   "titel": "In meiner Stadt bekommen Kinder das Gehalt und Eltern nur Taschengeld",
+   "emoji": "💸",
+   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+   "art": "blockstadt",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Zeilen 3 und 19–21 neu angefragt 209/205/211 Hz, zwei Abschnitte knapp daneben 193/254 Hz – Kontingent), Papa Orus, Mama Kore, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "thema": "Kinder bekommen das Gehalt, Eltern nur 5 € Taschengeld; offene Frage: Am Ende gehört alles jemandem, der noch nicht mal sprechen kann. Ich bekomme 3.000 € und kaufe eine Achterbahn für den Garten, Papa muss um acht ins Bett (‚Nur noch zehn Minuten Fernsehen!‘). Eskalation: alle Kinder bekommen Gehalt, ein Zehnjähriger kauft die Einkaufsstraße, die Eltern stehen 2 km Schlange für Taschengeld, die neue Präsidentin ist neun und verbietet die Schule weltweit. Einsatz: Miete, Strom, Essen, Achterbahn kaputt – nach einer Woche ist jedes Kind pleite (Mama: ‚Willkommen im echten Leben‘). Twist: nur ein Konto ist nicht auf null – meine einjährige Schwester (36.000 €, hat nie etwas ausgegeben). Alle verkaufen ihr alles für 1 €: Achterbahn, Einkaufsstraße, Rathaus. Zweiter Twist: ihr erstes Gesetz ‚Für alle nur noch Brei‘ – Opa: ‚Endlich! Ich hab sowieso keine Zähne mehr!‘",
+   "kulisse": "Buntdorf-Platz mit Kinder-Menge, Hauptstraße als Einkaufsstraße, Taschengeld-Schalter mit Eltern-Schlange, Küche, Stube, Kinderzimmer mit Babybett, Garten mit Achterbahn (Vorstadt), Aula als Pressekonferenz, Rathaus",
+   "elemente": [
+    "O.schule als Rathaus (neu eingesetzt)",
+    "Baby mit Krone im Kinderwagen (neu)",
+    "Kinder-Menge (Z_.menge.groesse 0.72)",
+    "Warteschlange aus der Menge (Streifen über ohne, Kamera neben der Achse)",
+    "O.achterbahn im Garten hinter dem Haus",
+    "Nasenschilder „VERKAUFT“ an Ladenfronten (neu)",
+    "Taschengeld-Schalter (O.marktstand)",
+    "Geld-Zähler mit Plus/Minus",
+    "Zahlen über Köpfen (Familie, Menge)",
+    "Figurenstimmen Papa/Mama/Opa (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt bekommen Kinder das Gehalt – und Eltern nur fünf Euro Taschengeld. Am Anfang war das das Beste, was mir je passiert ist. Am Ende gehört alles jemandem, der noch nicht mal sprechen kann … Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "gehalt",
+    "taschengeld"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "en": {
+    "titel": "In my town, kids get the salary and parents only get allowance",
+    "beschreibung": "In my town, kids get the salary – and parents only get five dollars allowance. At first it was the best thing ever. In the end, everything belongs to someone who can't even talk … What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "salary",
+     "allowance",
+     "storytime"
+    ],
+    "kommentar_frage": "What rule should my town have next?"
+   }
   }
  ]
 }

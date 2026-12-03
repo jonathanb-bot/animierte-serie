@@ -123,12 +123,12 @@ const stube = (farbe = null) => { Al.raumlicht(R_S, 6, farbe); };
 const uhrAn = () => { R_S.tv.updateMatrixWorld(true); wanduhr.visible = true; wanduhr.position.copy(R_S.tv.localToWorld(V(0, 2.25, 0.12))); wanduhr.quaternion.copy(R_S.tv.getWorldQuaternion(new B.THREE.Quaternion())); };
 sh(E[3] + 0.06, (t, q) => { stube(); uhrAn(); TV([B.T({ de: "FUSSBALL", en: "FOOTBALL" }), "2 : 1"], { bg: "#2a8a4a" }); const ta = wz("acht", 3) - 0.3;
   stellen(papa, PAPA_S, Math.PI / 2, { sitz: 1, ges: t > ta ? "traurig" : "froh", armL: 0.35, armR: 0.35 }); Al.kopfzahl(papa, betrag(5), { farbe: ROT, groesse: 0.8 });
-  stellen(ich, ICH_S, zu(ICH_S, PAPA_S), { ges: "ernst", armR: t > ta ? 1.5 : 0.3, armRz: -0.1 }); if (t > ta) Z_.zaehler = { wert: "20:00", einheit: "", farbe: "rot" };
+  stellen(ich, ICH_S, zu(ICH_S, PAPA_S), { ges: "ernst", armR: t > ta ? 1.5 : 0.3, armRz: -0.1 }); if (t > ta) Z_.zaehler = { wert: B.T({ de: "20:00", en: "8:00 PM" }), einheit: "", farbe: "rot" };
   kamera.fahrt(q, loc(R_S, 3.4, 5.8, 4.6), loc(R_S, 2.8, 5.6, 4.3), loc(R_S, -3.8, 3.4, 0.4), loc(R_S, -3.8, 3.4, 0.4), 62); innen(0.7); wisch(t, 3); });
 // 4 Papa: „Bitte! Nur noch zehn Minuten Fernsehen!“ (bettelt, Hände zusammen)
 sh(E[4] + 0.06, (t, q) => { stube(); uhrAn(); TV([B.T({ de: "FUSSBALL", en: "FOOTBALL" }), "2 : 1"], { bg: "#2a8a4a" });
   stellen(papa, PAPA_S, Math.PI / 2, { sitz: 1, ges: Fg.mund(t) === "reden" ? "reden" : "traurig", armL: 1.5, armR: 1.5, armLz: 0.45, armRz: -0.45 });
-  const k = kopfZiel(papa, -0.5); kamera.fahrt(q, loc(R_S, -1.2, 4.4, 2.2), loc(R_S, -1.7, 4.3, 1.8), k, k, 48); innen(0.7); Z_.zaehler = { wert: "20:00", einheit: "", farbe: "rot" }; wisch(t, 4); });
+  const k = kopfZiel(papa, -0.5); kamera.fahrt(q, loc(R_S, -1.2, 4.4, 2.2), loc(R_S, -1.7, 4.3, 1.8), k, k, 48); innen(0.7); Z_.zaehler = { wert: B.T({ de: "20:00", en: "8:00 PM" }), einheit: "", farbe: "rot" }; wisch(t, 4); });
 // 5 Achterbahn im Garten: Wagen fährt, ich jubele, Zähler 3.000 → 400 €
 const vorstadtTag = () => { Al.VORSTADT.nacht(false); tag(); };
 const ICH_B = VS(59, 0.04, -10);
