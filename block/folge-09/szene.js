@@ -160,7 +160,7 @@ sh(E[9] + 0.06, (t, q) => { const ts = wz("schule", 9) - 0.2, tw = wz("welt", 9)
   A.kinder(1, t > ts ? 0.5 : 0, t); Al.schreibe(A.banner, [t > ts ? B.T({ de: "SCHULFREI", en: "NO SCHOOL" }) : B.T({ de: "LIVE", en: "LIVE" })], { bg: "#c82a2a", fg: "#ffffff", font: "900 200px 'Inter Display', Inter, sans-serif" });
   stellen(praesidentin, A.pos(2.8, 2.2, -25.6), -0.15, { ges: t > ts ? "lachen" : Fg.mund(t), armL: 0.45, armR: t > ts ? 2.5 + 0.2 * Math.sin(t * 6) : 0.6, armLz: 0.15, armRz: -0.2 });
   Al.kopfzahl(praesidentin, "9", { farbe: GOLD, groesse: 0.7, hoehe: 2.0 });
-  if (t > tw) Z_.zaehler = { wert: B.T({ de: "SCHULEN WELTWEIT: 0", en: "SCHOOLS WORLDWIDE: 0" }), einheit: "", farbe: "gelb" };
+  void tw;   // kein Zähler hier: er lag über dem Banner (Endkontrolle 04.12.)
   const k = kopfZiel(praesidentin, -0.3); kamera.fahrt(q, A.pos(4.5, 6.4, -6.0), A.pos(4.0, 6.2, -9.0), V(k.x - 1.4, k.y - 1.4, k.z), V(k.x - 1.4, k.y - 1.2, k.z), 54); licht(0.8, "#fff4e4", 0.5, "#e0e8ff"); wisch(t, 9); });
 // 10 Doch dann kommt die erste Rechnung: Küche, ich halte den langen Zettel
 const zettel = (f) => { f.updateMatrixWorld(true); const h = Fg.handPos(f, true), h2 = Fg.handPos(f, false); rechnung.visible = true; rechnung.position.set((h.x + h2.x) / 2, (h.y + h2.y) / 2 - 0.3, (h.z + h2.z) / 2); rechnung.rotation.set(0, f.rotation.y, 0); rechnung.translateZ(0.25); };
@@ -188,7 +188,7 @@ sh(E[13] + 0.1, (t, q) => { tag(); Wt.U.uGewitter.value = kl((t - Z[13]) / 1.2) 
   kamera.fahrt(q, K, DP(36.8, 4.6, 22.4), DP(37, 3.0, 9), DP(37, 3.3, 6), 58); licht(1.1, "#d8e0f0", 0.8, "#ffffff"); wisch(t, 13); });
 // 14 Alle Konten stehen auf null – bis auf eins (Fernseher: Bank-Übersicht)
 sh(E[14] + 0.06, (t, q) => { stube("#e8f0ff"); const te = wz("eins", 14) - 0.2;
-  if (t < te) TV([B.T({ de: "ALLE KONTEN", en: "ALL ACCOUNTS" }), betrag(0)], { bg: "#1a1a22", fg: "#ff4a4a" });
+  if (t < te) TV([B.T({ de: "ALLE KONTEN", en: "EVERYONE" }), betrag(0)], { bg: "#1a1a22", fg: "#ff4a4a" });
   else TV([B.T({ de: "1 KONTO", en: "1 ACCOUNT" }), betrag(36000)], { bg: "#123a22", fg: "#4ef07a" });
   kamera.fahrt(q, loc(R_S, -1.6, 3.3, 1.0), loc(R_S, -1.0, 3.3, 1.0), loc(R_S, 6.8, 3.2, 1), loc(R_S, 6.8, 3.2, 1), 44); innen(0.7); wisch(t, 14); });
 // 15 Meine kleine Schwester, ein Jahr alt: Babybett, „36.000 €“ über ihrem Kopf
