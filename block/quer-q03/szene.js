@@ -217,6 +217,11 @@ const klasse = (gesKinder = "froh", o = {}) => { Al.raumlicht(KL); const G = typ
 const krauseVorn = (t, ges, o = {}) => { stell(krause, loc(KL, o.x ?? -2.6, 0, o.z ?? -5.2), o.ry ?? 0.25, { ges, armR: o.armR ?? 0.3, armRz: o.armRz ?? 0, armL: o.armL ?? 0.2 }); zahl(krause, krauseZahl(t)); };
 // Bushaltestelle im Buntdorf (Gehweg x −10…−6)
 const BH = (x, y, z) => DP(x, y, z + 1.8);   // 1,8 weiter unters Dach: vorher stand ich im Schildpfosten (Issue #49)
+// 04.12. (#49): Die Ladenmarkise hinter der Haltestelle ragte bis über uns – Bens Handy steckte darin. Markise + Volant dieses Ladens 1 m zur Wand.
+{ Wt.scene.updateMatrixWorld(true); const bx = new THREE.Box3(), a0 = BH(-7.6, 0, 36.2), ziel = [];
+  Wt.scene.traverse(o => { if (!o.isMesh || o.geometry.type !== "PlaneGeometry" || !o.material.map) return; bx.setFromObject(o);
+    if (bx.max.x > a0.x - 1.2 && bx.max.x < a0.x + 0.2 && bx.min.z < a0.z + 4 && bx.max.z > a0.z - 4 && bx.min.y > 2 && bx.max.y < 6) ziel.push(o); });
+  ziel.forEach(o => { const w = o.getWorldPosition(V(0, 0, 0)); w.x -= 1.0; o.position.copy(o.parent.worldToLocal(w)); }); console.log("Markise verschoben:", ziel.length); }
 const anHaltestelle = (t, gesI, gesB, o = {}) => { stell(ich, BH(-7.6, 0.3, 36.2), o.ryI ?? 0.15, { ges: gesI, ...(o.poseI ?? {}) }); stell(ben, BH(-7.6, 0.3, 39.8), o.ryB ?? Math.PI - 0.15, { ges: gesB, ...(o.poseB ?? {}) });
   zahl(ich, ichZahl(t)); zahl(ben, 100); };
 
@@ -266,7 +271,7 @@ sh(E[10] + 0.1, (t, q) => { kueche(); const zeig = t > Z[10] + 0.5; stell(mama, 
 // 11 Schreiben zählt auch (Zettel am Kühlschrank: jedes Wort −1)
 const zettel = Al.leinwand(1.6, 1.2, { px: 512 }); Wt.scene.add(zettel);
 sh(E[11] + 0.1, (t, q) => { kueche(); zettel.visible = true; zettel.position.copy(loc(KU, 4.4, 3.6, -3.28)); zettel.rotation.set(0, 0, 0.05);
-  const a = ease((t - Z[11] - 0.3) / 1.6); Al.schreibe(zettel, [B.T({ de: "MILCH", en: "MILK" }), B.T({ de: "KAUFEN", en: "BUY" })], { bg: "#fff3a0", fg: "#2a2a8a", font: "700 150px 'Inter Display', sans-serif", anteil: a });
+  const a = ease((t - Z[11] - 0.3) / 1.6); Al.schreibe(zettel, [B.T({ de: "MILCH", en: "BUY" }), B.T({ de: "KAUFEN", en: "MILK" })], { bg: "#fff3a0", fg: "#2a2a8a", font: "700 150px 'Inter Display', sans-serif", anteil: a });
   stell(mama, loc(KU, 1.4, 0, -2.6), 1.8, { ges: "ernst", armR: 0.9, armRz: -0.2 }); zahl(mama, t > wz("zählt", 11) ? 98 : 100);
   kamera.fahrt(q, loc(KU, 2.2, 4.2, 1.4), loc(KU, 2.6, 4.0, 0.6), loc(KU, 4.0, 3.6, -3.3), loc(KU, 4.2, 3.6, -3.3), 50); RAUM_L(); wisch(t, 11); });
 // 12–13 Hunde zählen nicht: Bello bellt, alle gucken neidisch
@@ -298,9 +303,9 @@ sh(E[19] + 0.1, (t, q) => { morgen(); anHaltestelle(t, "froh", "ernst", { poseB:
 // 20 Er hält mir sein Handy hin
 sh(E[20] + 0.1, (t, q) => { morgen(); anHaltestelle(t, "staunen", "lachen", { poseB: { armR: 1.45 } }); const zu = BH(-7.6, 3.5, 36.2); handyBen(zu);
   kamera.fahrt(q, BH(-3.2, 4.2, 35.2), BH(-3.6, 4.1, 35.8), BH(-7.6, 3.2, 38.4), BH(-7.6, 3.2, 38.6), 48); TAG_L(); wisch(t, 20); });
-// 21 Das neue Minecraft-Update (Flug zum Bildschirm)
+// 21 Das neue Minecraft-Update (Flug zum Bildschirm; 04.12.: Flug startet erst hinter meinem Kopf, vorher war die Kamera kurz in meinem Kopf, #49)
 sh(E[21] + 0.1, (t, q) => { morgen(); anHaltestelle(t, "staunen", "lachen", { poseB: { armR: 1.45 } }); const von = BH(-7.4, 3.8, 35.6); handyBen(von); Al.handy.visible = true;
-  kamera.insHandy(Math.min(1, q * 1.15), von, 50); TAG_L(); });
+  kamera.insHandy(Math.min(1, 0.6 + q * 0.75), von, 50); TAG_L(); });
 // 22–23 Ich rede und rede (Zahl rast nach unten)
 sh(E[22] + 0.1, (t, q) => { morgen(); anHaltestelle(t, Fg.mund(t) === "reden" ? "lachen" : "reden", "froh", { poseI: { armL: 1.0 + 0.6 * Math.sin(t * 7), armR: 1.0 + 0.6 * Math.sin(t * 7 + 1.5), armLz: 0.4, armRz: 0.4 } }); nah(q, ich, 5.6, 0.7); TAG_L(); wisch(t, 22); });
 sh(E[23] + 0.1, (t, q) => { morgen(); anHaltestelle(t, Fg.mund(t), "staunen", { poseI: { armL: 1.6 + 0.9 * Math.sin(t * 8), armR: 1.6 + 0.9 * Math.sin(t * 8 + 2), armLz: 0.5, armRz: 0.5, huepf: 0.15 * Math.abs(Math.sin(t * 8)) } });
@@ -332,7 +337,7 @@ sh(E[31] + 0.1, (t, q) => { klasse("froh"); krauseVorn(t, "lachen", { armR: 0.5,
 sh(E[32] + 0.1, (t, q) => { klasse("staunen"); sitzt(ich, 3, "staunen"); zahl(ich, 3); krauseVorn(t, "froh", { x: 1.6, z: -5.6, ry: -0.3, armR: 1.4 }); tafel([B.T({ de: "WOHER KOMMT", en: "WHERE DOES" }), B.T({ de: "DIE REGEL?", en: "THE RULE COME FROM?" })], ease((t - Z[32]) / 2.2));
   kamera.fahrt(q, loc(KL, 2.6, 4.2, 4.2), loc(KL, 2.0, 4.1, 3.4), loc(KL, 0, 3.8, -6), loc(KL, 0, 3.9, -6), 56); RAUM_L(); wisch(t, 32); });
 // 33–34 Rückblick: vor fünfzig Jahren die lauteste Stadt der Welt (Blockstadt am Tag, Menge, Autos)
-const RUF = ["BLA!", "HUP!", "HEY!", "LAUT!", "BLA BLA!", "HALLO!", "NEIN!", "HUUUP!"];
+const RUF = EN_ ? ["BLAH!", "HONK!", "HEY!", "LOUD!", "BLAH BLAH!", "HELLO!", "NO!", "HOOONK!"] : ["BLA!", "HUP!", "HEY!", "LAUT!", "BLA BLA!", "HALLO!", "NEIN!", "HUUUP!"];
 const rueckblick = () => { tag(); Wt.grade.uniforms.uWarm.value = 1; Z_.vignette = 0.6; Z_.zaehler = { wert: B.T({ de: "vor 50 Jahren", en: "50 years ago" }), farbe: "gelb", einheit: "" }; };
 sh(E[33] + 0.1, (t, q) => { rueckblick(); Z_.menge = { armeHoch: (p, i) => (i % 3 === 0 ? 1 : 0), huepf: (p, i) => 0.2 * Math.max(0, Math.sin(t * 7 + i)) };
   Z_.mengeZahl = { text: (i) => (Math.sin(t * 4 + i * 1.7) > 0.3 ? RUF[i % RUF.length] : ""), farbe: "#ffffff", groesse: 0.7 };
