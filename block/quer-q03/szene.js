@@ -8,7 +8,16 @@ const { V, sh, licht, kamera, ease, easeIO, lerp, lerpV, Fg, Al, Rq, Wt, Z_, THR
 await B.laden(); const { Z, E, DAUER } = B.F;
 const PL = B.F.plan.zeilen;
 // Englische Fassung (?sprache=en): deutsche Stichwörter → englische Wörter derselben Zeile (beim Freitag-Teil ergänzen)
-const EN = {};
+const EN = { "6:klingelt": "ringing", "6:hundert": "hundred", "7:kaffee": "coffee", "11:zählt": "counts", "17:morgen": "morning",
+  "35:hundert": "hundred", "37:und": "and", "37:mündlicher": "oral", "40:ein": "two", "40:dann": "then", "41:eiffelturm": "eiffel",
+  "44:eins": "a", "44:plus": "plus", "49:aber": "but", "49:kopf": "head", "52:brokkoli": "broccoli", "68:aber": "but", "75:drei": "three",
+  "84:neunzig": "ninety", "84:siebzig": "seventy", "84:vierzig": "forty", "84:zehn": "ten", "86:fast": "almost", "95:mia": "mia",
+  "95:stopp": "stop", "98:ball": "ball", "102:ausgemacht": "off", "105:schafe": "sheep", "117:gebellt": "barked", "119:zwölf": "twelve",
+  "119:augen": "eyes", "126:augen": "eyes", "129:auch": "always", "133:hundert": "hundred" };
+const EN_ = B.SPRACHE === "en";
+// Wörter vor der wörtlichen Rede (zählen nicht): deutsch/englisch verschieden lang
+const AB = EN_ ? { 37: 6, 61: 2, 65: 4, 69: 6, 134: 4 } : { 37: 7, 61: 3, 65: 4, 69: 6, 134: 4 };
+const NOTE = EN_ ? "A+" : "1+";
 const wz = (w, i) => B.F.wz(B.SPRACHE === "en" ? (EN[i + ":" + w] ?? EN[w] ?? w) : w, i);
 const wort = (i, k) => (PL[i].woerter[Math.min(k, PL[i].woerter.length - 1)] ?? [PL[i].start])[0];   // Start des k-ten Worts einer Zeile
 const gesagt = (t, i, ab = 0) => PL[i].woerter.slice(ab).filter(w => w[0] <= t).length;              // bis t gesprochene Wörter (ab Wort „ab“)
@@ -66,12 +75,12 @@ const ichZahl = (t) => { if (t < T_MORGEN()) return 100; if (t < Z[22]) return 9
 const papaZahl = (t) => { if (t < wz("kaffee", 7)) return 100; if (t < Z[83]) return 99; if (t < Z[84]) return Math.round(B.zaehlen(t, Z[83] + 0.3, E[83], 99, 91));
   if (t < E[84] + 0.3) return t < wz("neunzig", 84) ? 91 : t < wz("siebzig", 84) ? 90 : t < wz("vierzig", 84) ? 70 : t < wz("zehn", 84) ? 40 : 10;
   if (t < Z[124]) return 3; if (t < wz("hundert", 133)) return 3 - gesagt(t, 124); if (t < Z[134]) return 100;
-  if (t < E[134]) return 100 - gesagt(t, 134, 4); if (t < E[136]) return Math.round(B.zaehlen(t, Z[135], E[136] - 0.3, 92, 0)); return 3; };
+  if (t < E[134]) return 100 - gesagt(t, 134, AB[134]); if (t < E[136]) return Math.round(B.zaehlen(t, Z[135], E[136] - 0.3, 92, 0)); return 3; };
 const miaZahl = (t) => t < Z[15] ? 3 : t < E[16] + 30 ? Math.max(0, 3 - gesagt(t, 15)) : 0;
 // Oma spricht in den Zeilen 61–69 (nur ihre wörtliche Rede zählt)
-const OMA_REDE = [[61, 3], [62, 0], [63, 0], [65, 4], [66, 0], [67, 0], [69, 6]];
+const OMA_REDE = [[61, AB[61]], [62, 0], [63, 0], [65, AB[65]], [66, 0], [67, 0], [69, AB[69]]];
 const omaZahl = (t) => 90 - OMA_REDE.reduce((n, [i, ab]) => n + gesagt(t, i, ab), 0);
-const krauseZahl = (t) => t < wz("und", 37) ? 163 : t < wz("eins", 44) ? 163 - Math.min(5, gesagt(t, 37, 7)) : t < wz("plus", 44) + 0.2 ? 157 : 156;
+const krauseZahl = (t) => t < wz("und", 37) ? 163 : t < wz("eins", 44) ? 163 - Math.min(5, gesagt(t, 37, AB[37])) : t < wz("plus", 44) + 0.2 ? 157 : 156;
 
 // ---------- Neue Kulissen-Teile ----------
 const kasten = (x, z, Bw, T, H, wand, boden, lampe = 12, farbe = "#fff4e4") => { const g = new THREE.Group(); g.position.set(x, 0, z); Wt.scene.add(g);
@@ -363,11 +372,11 @@ sh(E[42] + 0.1, (t, q) => { klasse((i) => i % 2 ? "lachen" : "staunen"); eiffel(
 sh(E[43] + 0.1, (t, q) => { klasse("lachen", { kinder: (i) => ({ huepf: 0.12 * Math.abs(Math.sin(t * 8 + i)), armL: 0.4, armLz: 0.6 }) }); eiffel(); eiffelPose(t, 1); krauseVorn(t, "lachen", { x: -3.8, z: -4.4, ry: 0.7 });
   kamera.fahrt(q, loc(KL, 6.6, 6.2, -6.0), loc(KL, 6.2, 6.0, -5.4), loc(KL, -1.0, 2.6, 1.2), loc(KL, -1.0, 2.6, 1.6), 62); RAUM_L(); wisch(t, 43); });
 // 44 Herr Krause schreibt „Eins plus“ an die Tafel
-sh(E[44] + 0.1, (t, q) => { klasse("froh"); const a = ease((t - wz("eins", 44) + 0.1) / (wz("plus", 44) - wz("eins", 44) + 0.6)); tafel(["1+"], a);
+sh(E[44] + 0.1, (t, q) => { klasse("froh"); const a = ease((t - wz("eins", 44) + 0.1) / (wz("plus", 44) - wz("eins", 44) + 0.6)); tafel([NOTE], a);
   krauseVorn(t, "lachen", { x: 0.8, z: -5.6, ry: -0.5, armR: 1.9, armRz: 0.25 });
   kamera.fahrt(q, loc(KL, -2.4, 4.0, 1.4), loc(KL, -2.1, 3.9, 0.8), loc(KL, 0.4, 3.9, -6.6), loc(KL, 0.4, 3.9, -6.6), 52); RAUM_L(); wisch(t, 44); });
 // 45 Das hat ihn zwei Wörter gekostet – gern
-sh(E[45] + 0.1, (t, q) => { klasse("froh"); tafel(["1+"]); krauseVorn(t, "lachen", { x: 0.8, z: -5.0, ry: 0.3 }); sitzt(ich, 3, "lachen"); zahl(ich, 3);
+sh(E[45] + 0.1, (t, q) => { klasse("froh"); tafel([NOTE]); krauseVorn(t, "lachen", { x: 0.8, z: -5.0, ry: 0.3 }); sitzt(ich, 3, "lachen"); zahl(ich, 3);
   nah(q, krause, 6.2, 0.9, 0.6); RAUM_L(); wisch(t, 45); });
 
 // ===================== 12:00 UHR =====================
@@ -463,7 +472,7 @@ const kevin = Fg.figur({ haut: "#e8c0a0", hemd: "#c83a3a", hose: "#2a2a34", haar
 const kiosk = O.reihenhaus({ wand: "#9cc8e8", stock: 2, breite: 12, tiefe: 12, laden: "KIOSK", markise: ["#ffd23a", "#e84a3a"], tuer: "#c83a3a", dach: "flach", saat: 77 }); kiosk.position.copy(DP(-40, 0.05, -14)); Wt.scene.add(kiosk);
 const KI = (x, y, z) => DP(-40 + x, y, -14 + z);                       // Kiosk lokal, Front bei z = +6 (schaut zur Querstraße)
 const schein = Al.leinwand(1.0, 0.5, { px: 256 }); Wt.scene.add(schein);
-schein.userData.zeichne((x, w, h) => { x.fillStyle = "#4a8ad8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#1a4a8a"; x.lineWidth = 8; x.strokeRect(6, 6, w - 12, h - 12); x.fillStyle = "#ffffff"; x.font = "900 70px 'Inter Display', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("20 €", w / 2, h / 2 + 4); }, "schein");
+schein.userData.zeichne((x, w, h) => { x.fillStyle = "#4a8ad8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#1a4a8a"; x.lineWidth = 8; x.strokeRect(6, 6, w - 12, h - 12); x.fillStyle = "#ffffff"; x.font = "900 70px 'Inter Display', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(EN_ ? "$20" : "20 €", w / 2, h / 2 + 4); }, "schein");
 const nachmittag = () => { tag(); Wt.U.uAbend.value = 0.35; Wt.hemi.color.set("#ffe4c8"); };
 const amKiosk = (t, gesI, gesK, o = {}) => { nachmittag(); stell(kevin, KI(1.0, 0.06, 9.6), o.ryK ?? 1.45, { ges: gesK, ...(o.poseK ?? {}) }); zahl(kevin, 0); stell(ich, KI(4.6, 0.06, 10.0), o.ryI ?? -1.6, { ges: gesI, ...(o.poseI ?? {}) }); zahl(ich, 3);
   if (o.schein) { schein.visible = true; const h = Fg.handPos(kevin, true); schein.position.copy(h).add(V(0, 0.35, 0)); schein.rotation.set(0, kevin.rotation.y - Math.PI / 2, 0); } };
@@ -612,7 +621,7 @@ sh(E[108] + 0.1, (t, q) => { zimmerNacht(1); Rq.weckerZeichnen("23:10", true); a
 sh(E[109] + 0.1, (t, q) => { kamera.luft(q, V(0, 10, 0), 300, 270, 190, 170, 0.6, 0.9, 54); licht(0.8, "#ffd8b0", 1.0); wisch(t, 109); });
 // 110–111 Gedanken: Herr Krause mit der Eins plus, Oma mit ihrem Geheimnis (warm erinnert)
 const erinnern = () => { Wt.grade.uniforms.uWarm.value = 1; Z_.vignette = 0.62; };
-sh(E[110] + 0.1, (t, q) => { erinnern(); klasse("lachen"); tafel(["1+"]); krauseVorn(Z[46], "lachen", { x: 0.8, z: -5.0, ry: 0.3 }); sitzt(ich, 3, "lachen");
+sh(E[110] + 0.1, (t, q) => { erinnern(); klasse("lachen"); tafel([NOTE]); krauseVorn(Z[46], "lachen", { x: 0.8, z: -5.0, ry: 0.3 }); sitzt(ich, 3, "lachen");
   kamera.fahrt(q, loc(KL, 2.8, 4.6, 2.4), loc(KL, 2.4, 4.4, 1.8), loc(KL, 0.4, 3.8, -5.2), loc(KL, 0.4, 3.8, -5.2), 52); RAUM_L(); wisch(t, 110); });
 sh(E[111] + 0.1, (t, q) => { erinnern(); stube(); const zw = t > Z[111] + 0.8 && t < Z[111] + 1.5; omaSofa(zw ? "kneifen" : "lachen", { kopfDreh: -0.3 }); nah(q, oma, 5.0, -0.5, 0.0); RAUM_L(); wisch(t, 111); });
 // 112 Mia sicher in ihrem Bett – wegen zwei Wörtern (Mias Zimmer mit Nachtlicht)
