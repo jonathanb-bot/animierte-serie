@@ -2213,7 +2213,7 @@
   },
   {
    "id": "block-b09",
-   "datum": "2026-12-03",
+   "datum": "2026-12-04",
    "titel": "In meiner Stadt bekommen Kinder das Gehalt und Eltern nur Taschengeld",
    "emoji": "💸",
    "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
@@ -2263,7 +2263,26 @@
      "allowance",
      "storytime"
     ],
-    "kommentar_frage": "What rule should my town have next?"
+    "kommentar_frage": "What rule should my town have next?",
+    "endkontrolle": "04.12.: fertiges MP4 (1080×1920, 30 fps, 87,8 s, 71 MB, kodieren.sh) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder (SOLD, ALLOWANCE, NO SCHOOL, BILL/RENT/POWER/FOOD, EVERYONE $0, 1 ACCOUNT, OUR BOSS, LAW NO. 1, ONLY MUSH, 8:00 PM), nichts ineinander, Menge sichtbar, Zähler/Untertitel synchron, erstes Bild hell; korrigiert: „ALL ACCOUNTS“ war am Fernseher abgeschnitten → „EVERYONE“. Spracherkennung (en 1.0): alle 23 Zeilen vollständig (Zeilen 2/3 nur Zahlschreibweise). Puck-Abschnitte 189–222 Hz (nur Auswahl, #41), −14,3 LUFS ohne Begrenzer.",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b09-en.mp4",
+     "geplant": {
+      "youtube": "2026-12-04T20:33:00"
+     },
+     "lufs": -15.1,
+     "dauer_s": 87.73
+    }
+   },
+   "endkontrolle": "04.12.: fertiges MP4 (1080×1920, 30 fps, 88,4 s, 72 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander, Menge sichtbar (Kinder auf dem Platz, Eltern-Schlange, Rathaus), Zähler/Untertitel synchron, erstes Bild hell (140). Dabei korrigiert und Teile neu gerendert: Banner „SCHULE VERBOTEN“ abgeschnitten → „SCHULFREI“ ganz im Bild, Zähler über dem Banner entfernt, „36.000 €“ über dem Baby war vom Kopf verdeckt → höher, Schwester-Einstellung weiter. Spracherkennung (de 1.0) über die fertige Mischung: alle 23 Zeilen erkannt (Zeile 16 „nie“ mit medium bestätigt). Bild = Ton 88,4 s, −15,2 LUFS ohne Begrenzer. Wegen Gemini-Kontingent (03.12. alle Schlüssel leer bis 09:00) einen Tag später veröffentlicht.",
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b09.mp4",
+    "geplant": {
+     "tiktok": "2026-12-04T19:18:00",
+     "instagram": "2026-12-04T12:13:00"
+    },
+    "lufs": -15.2,
+    "dauer_s": 88.37
    }
   }
  ]
