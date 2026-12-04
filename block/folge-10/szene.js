@@ -55,12 +55,17 @@ const kopfZiel = (f, dy = 0) => { f.updateMatrixWorld(true); const k = Fg.kopfPo
 const rueck = (f, von, nach, u, t, o = {}) => { const p = von.clone().lerp(nach, kl(u)); stellen(f, p, zu(nach, von), { lauf: o.lauf ?? 0.8, phase: -t * (o.tempo ?? 5), ges: o.ges ?? "froh", armL: o.armL ?? 0, armR: o.armR ?? 0, armLz: o.armLz ?? 0, armRz: o.armRz ?? 0, renn: o.renn ?? 0 }); return p; };
 
 // ---- Kulisse: Läden an der Platz-Rückseite (Hausfronten bei Buntdorf-z −24,2; Platz-Pflaster y 0,28) ----
-const BAECK = O.laden({ name: B.T({ de: "BÄCKEREI", en: "BAKERY" }), wand: "#f4b8c8", markise: ["#ffffff", "#e84a6a"], breite: 11.6 }); BAECK.position.copy(DP(20, 0.05, -23.3)); Wt.scene.add(BAECK);
-const SUPER = O.laden({ name: B.T({ de: "SUPERMARKT", en: "SUPERMARKET" }), wand: "#b8e4a8", markise: ["#ffffff", "#4ab84a"], breite: 11.6 }); SUPER.position.copy(DP(32, 0.05, -23.3)); Wt.scene.add(SUPER);
-const AUTO = O.gluehbirnenladen({ name: B.T({ de: "AUTOHAUS", en: "CAR DEALER" }), wand: "#a8cff0", breite: 11.6 }); AUTO.position.copy(DP(44, 0.05, -23.3)); Wt.scene.add(AUTO);
-const AUTO_TUER = DP(47.7, 0.28, -22.6), SUPER_TUER = DP(35.7, 0.28, -22.6), BAECK_TUER = DP(23.7, 0.28, -22.6);
+// Die drei Häuser dort werden für diese Folge gegen Reihenhäuser mit eigenem Laden getauscht (sonst stünde ihre Markise durch eine vorgesetzte Fassade, #46)
+Al.BUNTDORF.g.children.forEach(c => { if (Math.abs(c.position.z + 30.2) < 0.01 && [20, 32, 44].some(x => Math.abs(c.position.x - x) < 0.01)) c.visible = false; });
+const laden = (x, de, en, wand, markise, tuer, stock) => { const h = O.reihenhaus({ wand, stock, breite: 12, laden: B.T({ de, en }), markise, tuer, saat: 70 + x }); h.position.copy(DP(x, 0.05, -30.2)); Wt.scene.add(h); return h; };
+laden(20, "BÄCKEREI", "BAKERY", "#f4b8c4", ["#ffffff", "#e84a6a"], "#c83a3a", 3);
+laden(32, "SUPERMARKT", "SUPERMARKET", "#b8e4a8", ["#ffffff", "#4ab84a"], "#2a7a4a", 4);
+laden(44, "AUTOHAUS", "CAR DEALER", "#a8cff0", ["#ffffff", "#2a6ae8"], "#2a5ad8", 3);
+const AUTO_TUER = DP(48.44, 0.28, -23.4);
+// Bank vor dem Autohaus (Buntdorf 46 | −14) stünde zwischen Kamera und Papa → für diese Folge weg
+Al.BUNTDORF.g.children.forEach(c => { if (Math.abs(c.position.x - 46) < 0.01 && Math.abs(c.position.z + 14) < 0.01) c.visible = false; });
 // Papas neuer Sportwagen vor dem Autohaus (quer, Front nach −x), Preisschild „0 €“
-const CAR = O.sportwagen({ farbe: "#e82a2a", groesse: 1.7 }); CAR.position.copy(DP(42, 0.28, -18.2)); CAR.rotation.y = -Math.PI / 2; Wt.scene.add(CAR);
+const CAR = O.sportwagen({ farbe: "#e82a2a", groesse: 1.7 }); CAR.position.copy(DP(40.5, 0.28, -19.0)); CAR.rotation.y = -Math.PI / 2; Wt.scene.add(CAR);
 const preis = Al.leinwand(2.4, 1.2, { px: 512 }); Wt.scene.add(preis);
 // Einkaufswagen: 3 für Mama (hintereinander, Spitze Richtung Laden), 1 für eine Passantin
 const WAGEN = [0, 1, 2, 3].map(i => { const w = O.einkaufswagen({ griff: ["#e83a3a", "#2a8ae8", "#f2c21a", "#4ab84a"][i], saat: 7 + i * 13 }); w.scale.setScalar(0.92); Wt.scene.add(w); return w; });
@@ -100,7 +105,7 @@ const zuschauer = (o = {}) => { Z_.menge = { dx: MC.x, dz: MC.z, huepf: o.huepf 
 
 // ---- Einstellungen ----
 // 0 Hook: Platz am Morgen – Leute kommen rückwärts aus den Läden (Einkaufswagen, Tüten), „0 €“ grün über ihnen; ich vorn, staune
-const ICH_0 = DP(28.5, 0.28, -6.0);
+const ICH_0 = DP(30.5, 0.28, -5.0);
 const passanten = (t, u) => {
   rueck(PASS[0], DP(25.4, 0.28, -18.4), DP(25.4, 0.28, -13.0), u, t, { ges: "lachen", armL: 1.1, armR: 1.1, armLz: 0.15, armRz: -0.15 });
   const w = WAGEN[3]; w.visible = true; w.position.copy(PASS[0].position.clone().add(V(0, 0, -2.3))); w.rotation.set(0, Math.PI, 0);
@@ -110,7 +115,7 @@ const passanten = (t, u) => {
 sh(E[0] + 0.1, (t, q) => { tag(); const tr = wz("rückwärts", 0); passanten(t, (t - Z[0]) / (E[0] - Z[0]) * 0.8);
   stellen(ich, ICH_0, zu(ICH_0, DP(31, 0, 6)), { ges: t > tr ? "staunen" : "froh", armL: 0.3, armR: 0.3 });
   if (t > tr - 0.2) karte("GRATIS", "FREE", "gruen");
-  kamera.fahrt(q, DP(32.5, 4.6, 6.5), DP(32.2, 4.4, 5.2), DP(31, 3.6, -14), DP(31, 3.6, -14.5), 60); tagLicht(); });
+  kamera.fahrt(q, DP(31.5, 4.4, 4.5), DP(31.3, 4.3, 3.4), DP(31, 3.4, -14), DP(31, 3.4, -14.5), 60); tagLicht(); });
 // 1 Gegenregel: ein Schritt nach vorne = 1.000 € (Karte); ich versuche rückwärts und wackle (kneifen)
 sh(E[1] + 0.06, (t, q) => { tag(); const tt = wz("tausend", 1), tr = wz("rückwärts", 1);
   const vor = kl((t - (tt - 0.6)) / 0.5), wackel = t > tr - 0.2 ? Math.sin((t - tr) * 9) * 0.22 * kl((t - tr + 0.2) / 0.3) : 0;
@@ -127,19 +132,19 @@ const PAPA_A = DP(49.5, 0.28, -11.0);
 const t3n = () => wz("null", 3) - 0.35;
 sh(t3n(), (t, q) => { tag(); const u = (t - Z[3]) / (t3n() - Z[3]); CAR.visible = false;
   rueck(papa, PAPA_A, AUTO_TUER.clone().add(V(0, 0, 1.2)), u * 1.05, t, { ges: "lachen", armL: 0.3, armR: 0.3, tempo: 4.5 });
-  kamera.fahrt(q, DP(40.5, 4.4, -6.0), DP(41.0, 4.3, -7.0), DP(46.5, 3.6, -19), DP(46.8, 3.6, -20), 56); tagLicht(); wisch(t, 3); });
-const preisSchild = (text, farbe = "#2a9a4a") => { preis.visible = true; preis.position.copy(DP(42, 2.45, -16.25)); preis.rotation.set(0, 0, 0); Al.schreibe(preis, [text], { bg: farbe, fg: "#ffffff", font: "900 150px 'Inter Display', Inter, sans-serif" }); };
+  kamera.fahrt(q, DP(53.0, 4.4, -4.0), DP(52.6, 4.3, -5.0), DP(48.0, 3.4, -18), DP(48.2, 3.4, -19), 56); tagLicht(); wisch(t, 3); });
+const preisSchild = (text, farbe = "#2a9a4a") => { preis.visible = true; preis.position.copy(DP(40.5, 2.45, -17.05)); preis.rotation.set(0, 0, 0); Al.schreibe(preis, [text], { bg: farbe, fg: "#ffffff", font: "900 150px 'Inter Display', Inter, sans-serif" }); };
 sh(E[3] + 0.06, (t, q) => { tag(); CAR.visible = true; const tn = t3n() + 0.35; preisSchild(betrag(0));
-  stellen(papa, DP(48.6, 0.28, -15.0), -0.5, { ges: "lachen", armL: 0.3, armR: t > tn ? 2.6 : 1.0 }); geld(0, "gruen"); if (t > tn) plus(betrag(0), tn);
-  kamera.fahrt(q, DP(40.0, 3.6, -7.0), DP(40.6, 3.6, -7.6), DP(43.5, 2.6, -17), DP(43.5, 2.6, -17), 54); tagLicht(); wisch(t, 3, t3n() - Z[3] + 0.06); });
+  stellen(papa, DP(48.6, 0.28, -16.6), -0.5, { ges: "lachen", armL: 0.3, armR: t > tn ? 2.6 : 1.0 }); geld(0, "gruen"); if (t > tn) plus(betrag(0), tn);
+  kamera.fahrt(q, DP(43.6, 4.2, -2.5), DP(43.6, 4.2, -3.5), DP(43.0, 2.6, -18), DP(43.0, 2.6, -18), 64); tagLicht(); wisch(t, 3, t3n() - Z[3] + 0.06); });
 // 4 Papa: „Gratis! Ich kann ihn halt nur rückwärts fahren!“ (am Wagen, zeigt nach hinten)
 sh(E[4] + 0.06, (t, q) => { tag(); CAR.visible = true; preisSchild(betrag(0));
-  const p = DP(48.6, 0.28, -15.0); stellen(papa, p, -0.5, { ges: Fg.mund(t) === "reden" ? "reden" : "lachen", armL: t > wz("rückwärts", 4) - 0.3 ? 1.6 : 0.3, armLz: 0.6, armR: 0.9 });
-  const k = kopfZiel(papa, -0.7); kamera.fahrt(q, V(k.x - 2.4, k.y + 0.2, k.z + 5.2), V(k.x - 2.0, k.y + 0.2, k.z + 4.6), V(k.x - 0.6, k.y, k.z), V(k.x - 0.6, k.y, k.z), 50); tagLicht(); wisch(t, 4); });
+  const p = DP(48.6, 0.28, -16.6); stellen(papa, p, -0.5, { ges: Fg.mund(t) === "reden" ? "reden" : "lachen", armL: t > wz("rückwärts", 4) - 0.3 ? 1.6 : 0.3, armLz: 0.6, armR: 0.9 });
+  const k = kopfZiel(papa, -0.7); kamera.fahrt(q, V(k.x - 2.4, k.y + 0.4, k.z + 6.8), V(k.x - 2.1, k.y + 0.4, k.z + 6.0), V(k.x - 0.9, k.y - 0.3, k.z), V(k.x - 0.9, k.y - 0.3, k.z), 50); tagLicht(); wisch(t, 4); });
 // 5 Mama zieht rückwärts drei volle Einkaufswagen aus dem Supermarkt
 sh(E[5] + 0.06, (t, q) => { tag(); const u = (t - Z[5]) / (E[5] - Z[5]); mamaZug(t, -12.4 + 3.6 * u);
   if (t > wz("einkaufswagen", 5) - 0.3) karte("3 × 🛒 = 0 €", "3 × 🛒 = $0", "gruen");
-  kamera.fahrt(q, DP(43.5, 5.6, -2.0), DP(43.0, 5.4, -3.0), DP(35.5, 2.4, -16), DP(35.8, 2.4, -14.5), 58); tagLicht(); wisch(t, 5); });
+  kamera.fahrt(q, DP(44.0, 4.6, -17.0), DP(43.6, 4.5, -16.0), DP(36.0, 2.8, -12.0), DP(36.0, 2.8, -10.5), 58); tagLicht(); wisch(t, 5); });
 // 6 Mama: „Null Euro! Ich liebe diese Stadt!“ (Nahaufnahme, „0 €“ grün)
 sh(E[6] + 0.06, (t, q) => { tag(); mamaZug(t, -8.8, { lauf: 0, ges: Fg.mund(t) === "reden" ? "reden" : "lachen" }); Al.kopfzahl(mama, betrag(0), { farbe: GRUEN, groesse: 0.7 });
   const k = kopfZiel(mama, -0.6); kamera.fahrt(q, V(k.x + 2.2, k.y + 0.4, k.z - 5.4), V(k.x + 1.9, k.y + 0.3, k.z - 4.8), k, k, 48); tagLicht(); wisch(t, 6); });
@@ -154,7 +159,7 @@ sh(E[8] + 0.06, (t, q) => { tag(); const t0 = Z[8] + 0.2, t1 = wz("fünftausend"
   const ph = ((t - t0) / ((t1 - t0) / 4)) % 1, st = t > t0 && n < 4 ? Math.sin(ph * Math.PI) : 0;
   stellen(ich, ICH_B.clone().add(V(0, 0, -1.0 - 0.45 * Math.min(4, (t - t0) / ((t1 - t0) / 4)) * (t > t0 ? 1 : 0))), Math.PI, { lauf: n < 4 ? 0.6 : 0, phase: t * 6, ges: "kneifen", neig: 0.35 * st, armL: 1.2 * st, armR: 1.2 * st, armLz: 0.5, armRz: -0.5 });
   geld(-1000 - 1000 * n); if (n > 0) plus("−" + betrag(1000), t0 + (t1 - t0) * (n - 1) / 4 + (n === 4 ? (t1 - t0) / 4 : 0) - 0.05, "rot");
-  const k = kopfZiel(ich, -0.6); kamera.fahrt(q, V(k.x + 3.0, k.y + 0.3, k.z + 3.2), V(k.x + 2.6, k.y + 0.3, k.z + 2.6), k, V(k.x, k.y, k.z - 0.6), 50); tagLicht(); wisch(t, 8); });
+  const k = kopfZiel(ich, -0.6); kamera.fahrt(q, V(k.x + 2.6, k.y + 0.3, k.z - 4.8), V(k.x + 2.3, k.y + 0.3, k.z - 4.4), k, V(k.x, k.y, k.z - 0.6), 50); tagLicht(); wisch(t, 8); });
 // 9 Bald läuft die ganze Stadt rückwärts – sogar die Busse (Hauptstraße, Bus fährt mit dem Heck voran an der Kamera vorbei)
 sh(E[9] + 0.06, (t, q) => { tag(); const u = (t - Z[9]) / (E[9] - Z[9]); const tb = wz("busse", 9);
   laeufer(t, -40 - 6 * u, { nur: (i) => i % 3 !== 1 && i < 12, beiseite: 1 });
@@ -167,10 +172,10 @@ sh(E[10] + 0.06, (t, q) => { tag(); const u = (t - Z[10]) / (E[10] - Z[10]); BAN
   kamera.fahrt(q, DP(-2.5, 11, 78), DP(-2.0, 10, 72), DP(1, 2.0, 34), DP(1, 2.0, 32), 50); tagLicht(); wisch(t, 10); });
 // 11 Auf der ganzen Welt fliegen Flugzeuge rückwärts (drei Flieger mit dem Heck voran über der Stadt)
 sh(E[11] + 0.06, (t, q) => { tag(); const u = (t - Z[11]) / (E[11] - Z[11]);
-  FLIEGER.forEach((f, i) => { f.visible = true; const p0 = DP(-60 + i * 55, 70 + i * 14, -140 - i * 40); f.position.copy(p0.add(V(0, 0, 0))); f.rotation.set(0.05, Math.PI / 2 + 0.25 * (i - 1), 0);
+  FLIEGER.forEach((f, i) => { f.visible = true; const p0 = DP(-34 + i * 32, 40 + i * 9, -80 - i * 22); f.position.copy(p0.add(V(0, 0, 0))); f.rotation.set(0.05, Math.PI / 2 + 0.25 * (i - 1), 0);
     const r = V(0, 0, -1).applyEuler(f.rotation); f.position.addScaledVector(r, (u - 0.5) * 40); });
   if (t > wz("welt", 11) - 0.3) karte("WELTWEIT ✈", "WORLDWIDE ✈", "gelb");
-  kamera.fahrt(q, DP(10, 2.4, 20), DP(10, 2.6, 18), DP(0, 60, -120), DP(0, 66, -126), 62); tagLicht(); wisch(t, 11); });
+  kamera.fahrt(q, DP(10, 2.4, 20), DP(10, 2.6, 18), DP(0, 42, -80), DP(0, 46, -84), 62); tagLicht(); wisch(t, 11); });
 // 12 Doch rückwärts sieht keiner, wo er hinläuft (Kamera fährt vor den Läufern her, fröhliche Gesichter)
 sh(E[12] + 0.06, (t, q) => { tag(); const u = (t - Z[12]) / (E[12] - Z[12]); const Zg = 18 - 4 * u; laeufer(t, Zg); zuschauer();
   kamera.fahrt(q, DP(1.6, 4.4, Zg + 44), DP(1.2, 4.3, Zg + 43), DP(0, 3.4, Zg + 26), DP(0, 3.4, Zg + 25), 50); tagLicht(); Z_.vignette = 0.45; wisch(t, 12); });
@@ -201,10 +206,10 @@ const ZB_STOP = -12.6;   // Bus-Mitte; Heck (lokal −8 → Welt +8) bei z −4,
 sh(E[17] + 0.06, (t, q) => { tag(); const ts = wz("seite", 17) - 0.4, th = wz("hält", 17) - 0.2; laeufer(t, 8, { beiseite: kl((t - ts) / 0.6), steh: t > ts + 0.6 }); zuschauer();
   bus(ZB_STOP - Math.max(0, th - t) * 7);
   stellen(ich, ICH_V, Math.PI, { ges: t < th ? "schreien" : "angst", armL: t < th ? 2.6 : 1.5, armR: t < th ? 2.6 : 1.5, armLz: 0.3, armRz: -0.3 });
-  kamera.fahrt(q, DP(-7.5, 5.0, 10), DP(-7.2, 4.9, 9), DP(0, 3.0, -4), DP(0, 3.0, -4.5), 58); tagLicht(); wisch(t, 17); });
+  kamera.fahrt(q, DP(-4.4, 5.6, -13.5), DP(-4.4, 5.6, -14.5), DP(0, 2.4, 3), DP(0, 2.4, 4), 60); tagLicht(); wisch(t, 17); });
 // 18 Minus 100.000 € – ich bin pleite (Nahaufnahme vor dem Bus-Heck, Zähler rot)
 sh(E[18] + 0.06, (t, q) => { tag(); laeufer(t, 8, { beiseite: 1, steh: true, ges: () => "staunen" }); bus(ZB_STOP); zuschauer();
-  stellen(ich, ICH_V, 0, { ges: t > wz("pleite", 18) - 0.3 ? "weinen" : "traurig", armL: 0.2, armR: 0.2 }); geld(-105000); Al.kopfzahl(ich, betrag(-105000), { farbe: ROT, groesse: 0.7 });
+  stellen(ich, ICH_V, 0, { ges: t > wz("pleite", 18) - 0.3 ? "weinen" : "traurig", armL: 0.2, armR: 0.2 }); geld(-105000);
   const k = kopfZiel(ich, -0.6); kamera.fahrt(q, V(k.x + 1.2, k.y + 0.4, k.z + 5.6), V(k.x + 1.0, k.y + 0.4, k.z + 5.0), k, k, 50); tagLicht(); wisch(t, 18); });
 // 19 Zehntausend Leute drehen sich um und machen einen Schritt auf mich zu („+1.000 €“ über jedem)
 sh(E[19] + 0.06, (t, q) => { tag(); const tu = wz("um", 19), ts = wz("schritt", 19) - 0.2; const s = kl((t - ts) / 0.5);
@@ -224,8 +229,8 @@ sh(E[20] + 0.06, (t, q) => { tag(); const tm = wz("millionen", 20) - 0.4;
 // 21 Opa: „Siehst du? Wer nach vorne schaut, kommt weiter.“ (Opa neben mir, Hand auf meiner Schulter, Geld liegt noch in der Luft)
 sh(DAUER + 1, (t, q) => { tag(); laeufer(t, 8, { beiseite: 1, steh: true, um: 1, schritt: 1.2, ges: () => "froh" }); bus(ZB_STOP);
   stellen(ich, ICH_V, 0.25, { ges: "lachen", armL: 0.3, armR: 0.3 }); geld(10000000);
-  const po = ICH_V.clone().add(V(-2.6, 0, 0.4)); stellen(opa, po, 0.5, { ges: Fg.mund(t) === "reden" ? "reden" : "froh", armL: 0.3, armR: 1.0, armRz: -0.9 });
-  const k = kopfZiel(opa, -0.9); kamera.fahrt(q, V(k.x + 1.6, k.y + 0.4, k.z + 6.4), V(k.x + 1.4, k.y + 0.4, k.z + 5.6), V(k.x + 1.2, k.y - 0.2, k.z), V(k.x + 1.2, k.y - 0.2, k.z), 50); tagLicht(); wisch(t, 21); });
+  const po = ICH_V.clone().add(V(-2.6, 0, 0.4)); stellen(opa, po, 0.5, { ges: Fg.mund(t) === "reden" ? "reden" : "froh", armL: 0.3, armR: 0.3 });
+  const k = kopfZiel(opa, -1.3); kamera.fahrt(q, V(k.x + 1.4, k.y + 0.8, k.z + 8.6), V(k.x + 1.3, k.y + 0.8, k.z + 7.8), V(k.x + 1.3, k.y - 0.3, k.z), V(k.x + 1.3, k.y - 0.3, k.z), 50); tagLicht(); wisch(t, 21); });
 
 B.start({ grund: (t) => { ALLE_F.forEach(f => f.visible = false); [CAR, preis, BANNER, BUS, ...WAGEN, ...FLIEGER].forEach(o => o.visible = false);
   Wt.U.uGewitter.value = 0; Rq.konfettiW.position.set(0, 0, 0); Rq.konfettiW.scale.set(1, 1, 1); } });
