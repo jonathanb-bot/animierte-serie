@@ -2466,6 +2466,12 @@
    "bild_s": 89.0,
    "ton_s": 88.98,
    "lufs": -15.1
+  },
+  "taeglich/block-b09.mp4": {
+   "ok": true,
+   "bild_s": 88.37,
+   "ton_s": 88.36,
+   "lufs": -15.2
   }
  },
  "serien": {
@@ -2842,6 +2848,10 @@
   "block-b08-en": {
    "titel": "In my town, everything you say at midnight comes true",
    "datei": "taeglich/block-b08-en.mp4"
+  },
+  "block-b09": {
+   "titel": "In meiner Stadt bekommen Kinder das Gehalt und Eltern nur Taschengeld",
+   "datei": "taeglich/block-b09.mp4"
   }
  },
  "taeglich_staffeln": {
