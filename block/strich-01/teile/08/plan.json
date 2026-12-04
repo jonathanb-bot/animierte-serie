@@ -1,0 +1,59 @@
+{
+ "dauer": 4.05,
+ "zeilen": [
+  {
+   "text": "Was glaubst du, warum du zwei Omas hast?",
+   "sprecher": "opa",
+   "start": 0.0,
+   "dauer": 3.93,
+   "woerter": [
+    [
+     0.0,
+     0.56,
+     "Was"
+    ],
+    [
+     0.56,
+     1.24,
+     "glaubst"
+    ],
+    [
+     1.24,
+     1.44,
+     "du,"
+    ],
+    [
+     1.74,
+     2.04,
+     "warum"
+    ],
+    [
+     2.04,
+     2.32,
+     "du"
+    ],
+    [
+     2.32,
+     2.78,
+     "zwei"
+    ],
+    [
+     2.78,
+     3.44,
+     "Omas"
+    ],
+    [
+     3.44,
+     3.68,
+     "hast?"
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   "opa",
+   "Gacrux"
+  ]
+ ]
+}
