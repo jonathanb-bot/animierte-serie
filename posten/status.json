@@ -11049,5 +11049,15 @@
   "konto": "storys4you_eng",
   "http": 201,
   "am": "2026-12-03T06:52:54.677Z"
+ },
+ "taeglich-yt-b09": {
+  "ok": true,
+  "zeit": "2026-12-04T17:55:00",
+  "zernioId": "6b126ad42f7c8ef0f3ca9a0a",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4youytube",
+  "http": 201,
+  "am": "2026-12-04T07:25:08.610Z"
  }
 }
