@@ -4,6 +4,7 @@
 // Vorschau jedes Objekts: node block/katalog_bilder.cjs <name> → block/katalog/<name>.jpg (siehe KATALOG.md).
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 const mat = (c, r = 0.7, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 const plastik = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3 });
@@ -696,3 +697,46 @@ export const smartphone = ({ farbe = "#16161c", schirmBild = null, schirm = "#4a
   an(g, new THREE.Mesh(new THREE.CircleGeometry(0.03, 12), new THREE.MeshBasicMaterial({ color: "#000" })), 0, 0.77, 0.059);
   g.userData.schirm = s; return g; };
 Object.assign(ALLE, { smartphone });
+
+// Einkaufswagen (04.12., Folge 10 „Rückwärts“): Drahtkorb aus dünnen Metallstäben (eine zusammengefügte Geometrie → wenige Meshes,
+// flackerfrei), roter Griff, vier Lenkrollen. Maßstab für Blockfiguren: Griff ca. 3,0 m hoch (Hand einer Erwachsenen-Figur), Korb 3,2 × 2,0 m.
+// Vorne = +z (Korbspitze), Griff hinten bei z ≈ −1,9. voll: true legt bunte Waren in den Korb (fester Zufall). Mehrere Wagen in einer
+// Reihe: Abstand 3,6 m (stehen ineinander verschachtelt nicht, sondern frei hintereinander, Issue #46).
+export const einkaufswagen = ({ griff = "#e83a3a", voll = true, saat = 7 } = {}) => {
+  const g = new THREE.Group(), em = metall("#c8ccd4"), geo = []; const stab = (x0, y0, z0, x1, y1, z1, d = 0.05) => {
+    const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1), l = a.distanceTo(b); const gm = new THREE.BoxGeometry(d, d, l);
+    const m = new THREE.Matrix4().lookAt(a, b, new THREE.Vector3(0, 1, 0)); m.setPosition(a.clone().add(b).multiplyScalar(0.5)); gm.applyMatrix4(m); geo.push(gm); };
+  // Korb: oben 2,0 × 3,2 m (y 2,9), unten schmaler (1,7 × 2,7 m, y 1,6)
+  const W0 = 1.0, W1 = 0.85, Y0 = 2.9, Y1 = 1.6, ZA = -1.6, ZB = 1.6, ZB1 = 1.25, ZA1 = -1.45;
+  const lerp = (a, b, u) => a + (b - a) * u;
+  for (let i = 0; i <= 10; i++) { const u = i / 10, z0 = lerp(ZA, ZB, u), z1 = lerp(ZA1, ZB1, u); for (const s of [-1, 1]) stab(s * W0, Y0, z0, s * W1, Y1, z1, 0.04); }   // Seitenwände senkrecht
+  for (let j = 0; j <= 4; j++) { const u = j / 4, y = lerp(Y1, Y0, u), w = lerp(W1, W0, u), za = lerp(ZA1, ZA, u), zb = lerp(ZB1, ZB, u); for (const s of [-1, 1]) stab(s * w, y, za, s * w, y, zb, 0.04);
+    stab(-w, y, zb, w, y, zb, 0.04); stab(-w, y, za, w, y, za, 0.04); }                                                                                           // waagerechte Drähte
+  for (let i = 0; i <= 6; i++) { const u = i / 6; stab(lerp(-W0, W0, u), Y0, ZB, lerp(-W1, W1, u), Y1, ZB1, 0.04); stab(lerp(-W0, W0, u), Y0, ZA, lerp(-W1, W1, u), Y1, ZA1, 0.04); }   // Vorder-/Rückwand
+  for (let i = 0; i <= 6; i++) { const u = i / 6; stab(lerp(-W1, W1, u), Y1, ZA1, lerp(-W1, W1, u), Y1, ZB1, 0.04); }                                               // Boden
+  for (const s of [-1, 1]) { stab(s * W0, Y0 + 0.02, ZA, s * W0, Y0 + 0.02, ZB, 0.09); stab(s * 0.8, 0.45, -1.7, s * 0.8, 0.45, 1.5, 0.09);                        // oberer Rand, Fahrgestell
+    stab(s * 0.8, 0.45, -1.7, s * W1, Y1, ZA1, 0.09); stab(s * 0.8, 0.45, 1.5, s * W1 * 0.9, Y1, ZB1 * 0.9, 0.08); stab(s * W0, Y0, ZA, s * 0.95, 3.0, -1.95, 0.08); }   // Streben, Griffarme
+  stab(-W0, Y0 + 0.02, ZB, W0, Y0 + 0.02, ZB, 0.09); stab(-W0, Y0 + 0.02, ZA, W0, Y0 + 0.02, ZA, 0.09);
+  for (let i = 0; i <= 5; i++) { const u = i / 5; stab(lerp(-0.8, 0.8, u), 0.5, -1.4, lerp(-0.8, 0.8, u), 0.5, 1.3, 0.035); }                                     // Ablage unten
+  const draht = new THREE.Mesh(mergeGeometries(geo), em); g.add(draht);
+  const gr = an(g, rb(2.1, 0.22, 0.22, 0.1, plastik(griff)), 0, 3.0, -1.98);
+  for (const [x, z] of [[-0.8, -1.55], [0.8, -1.55], [-0.8, 1.35], [0.8, 1.35]]) { an(g, bx(0.12, 0.3, 0.12, em), x, 0.32, z); const r = an(g, zyl(0.2, 0.2, 0.14, mat("#1a1a1e", 0.6), 16), x, 0.2, z); r.rotation.z = Math.PI / 2; }
+  if (voll) { let s = saat; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; const F = ["#e84a4a", "#f2c21a", "#3a8ae8", "#4ab84a", "#f4f4f4", "#e8803a", "#c85ae8"];
+    for (let i = 0; i < 14; i++) { const art = r(), f = F[Math.floor(r() * F.length)], x = (r() - 0.5) * 1.3, z = (r() - 0.5) * 2.4, y = 1.75 + Math.floor(i / 7) * 0.55;
+      if (art < 0.55) { const w = 0.45 + r() * 0.3, h = 0.5 + r() * 0.5, d = 0.35 + r() * 0.25; const k = an(g, rb(w, h, d, 0.05, plastik(f)), x, y + h / 2, z); k.rotation.y = r() * 3; }   // Packungen
+      else if (art < 0.8) { const fl = an(g, zyl(0.16, 0.16, 0.9, plastik(f), 12), x, y + 0.45, z); an(fl, zyl(0.07, 0.12, 0.25, plastik(f), 10), 0, 0.55, 0); }                              // Flaschen
+      else an(g, kugel(0.28, plastik(r() < 0.5 ? "#e8402a" : "#f2c21a"), 14), x, y + 0.28, z); } }                                                                                     // Obst
+  return g; };
+Object.assign(ALLE, { einkaufswagen });
+
+// Spruchband über der Straße (04.12., Folge 10): zwei Metallmasten, dazwischen ein Banner mit Text (Start/Ziel eines Laufs, Fest, Demo).
+// Lokal: Banner entlang x (−breite/2 … +breite/2), Unterkante auf hoehe, Text auf beiden Seiten lesbar. text: String (vorher B.T(...) auflösen).
+export const spruchband = ({ text = "START", breite = 13, hoehe = 7.5, farbe = "#e83a3a", schrift = "#ffffff" } = {}) => {
+  const g = new THREE.Group(), em = metall("#b8bcc4"), H = 2.0;
+  for (const s of [-1, 1]) { an(g, zyl(0.16, 0.2, hoehe + H + 0.4, em, 12), s * breite / 2, (hoehe + H + 0.4) / 2, 0); an(g, zyl(0.5, 0.55, 0.3, metall("#5a5e68"), 16), s * breite / 2, 0.15, 0); }
+  const t = tex(1536, 240, (x, w, h) => { x.fillStyle = farbe; x.fillRect(0, 0, w, h); x.fillStyle = schrift; let px = 170; x.font = `900 ${px}px 'Inter Display', Inter, sans-serif`;
+    while (x.measureText(text).width > w * 0.92 && px > 40) { px -= 6; x.font = `900 ${px}px 'Inter Display', Inter, sans-serif`; } x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, w / 2, h / 2 + 8); });
+  const bm = new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, side: THREE.DoubleSide }); const b = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite - 0.4, H), bm), 0, hoehe + H / 2, 0);
+  b.material.side = THREE.FrontSide; const b2 = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite - 0.4, H), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 })), 0, hoehe + H / 2, -0.02); b2.rotation.y = Math.PI;
+  return g; };
+Object.assign(ALLE, { spruchband });

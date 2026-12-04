@@ -238,3 +238,11 @@ Neu (03.12., Folge 9 „Gehalt“):
 - **Nasenschilder:** `Al.leinwand(3.9, 1.5)` quer zur Fassade über dem Gehweg (Buntdorf x ±8,1, y 6,4), so liest man sie die Straße entlang (an der Fassade selbst sieht man sie nur streifend).
 - **Achterbahn im Garten:** `O.achterbahn({laenge: 40, hoehe: 11})`, `rotation.y = π/2`, hinter dem Haus der rechten Vorstadt-Seite bei `VORSTADT.pos(50, 0.04, −24)` (dort ist nur Rasen).
 - **Küche ist klein:** Kameras innen nur bis lokal |x|, |z| ≈ 4,5; für Gruppen mit Zahlen über den Köpfen besser draußen (Dorfplatz).
+
+Neu (04.12., Folge 10 „Rückwärts“):
+- **`O.einkaufswagen({griff, voll, saat})`**: Drahtkorb aus dünnen Metallstäben (eine zusammengefügte Geometrie, flackerfrei), roter Griff, Lenkrollen, bunte Waren (`voll`). Griff ca. 3,0 m hoch, vorne = +z, Griff bei lokal z −1,98. Mehrere Wagen als Zug: Abstand 3,3 m (× Skala), dann liegt der Griff des hinteren an der Spitze des vorderen (Muster `mamaZug` in `folge-10/szene.js`). Vorschau `objekt-einkaufswagen`.
+- **`O.spruchband({text, breite, hoehe, farbe, schrift})`**: Banner zwischen zwei Masten über der Straße (Start/Ziel, Fest). Text beidseitig lesbar; über der Buntdorf-Hauptstraße `breite: 13.4` (Masten am Bordstein).
+- **Läden an der Platz-Rückseite** (Buntdorf, Hausfronten bei z −24,2): `O.laden`/`O.gluehbirnenladen` mit `breite: 11.6` bei (20 | 32 | 44, 0.05, −23.3) → Tür bei x + 3,7. Davor ist freies Platz-Pflaster (Bänke bei z −14 beachten).
+- **Rückwärts gehen** (Muster `rueck` in `folge-10/szene.js`): Figur schaut zur Startseite, bewegt sich zum Ziel, `phase` nimmt ab (Beine laufen rückwärts). Läufer-Feld aus 30 Fg-Figuren (`laeufer`, 3 Spalten × 10 Reihen, `beiseite` 0…1 = an die Fahrbahnränder, `um` = umdrehen).
+- **Bus fährt rückwärts:** `O.bus` mit `rotation.y = π`, Bewegung +z (Heck voran). Flugzeuge mit dem Heck voran: entlang lokal −z verschieben.
+- Achtung Buntdorf-Hauptstraße: geparkte Autos bei x ±4,4 (z −128, −96, −70, 52, 78, 104, 130) – stehen sie im Bild einer Menge auf der Fahrbahn, für die Folge ausblenden (Beispiel oben in `folge-10/szene.js`). Rechte Straßenseite ohne Bäume/Deko nur bei |z| < 30 (Platz-Öffnung).
