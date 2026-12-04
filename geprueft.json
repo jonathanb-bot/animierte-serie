@@ -2472,6 +2472,12 @@
    "bild_s": 88.37,
    "ton_s": 88.36,
    "lufs": -15.2
+  },
+  "taeglich/block-b09-en.mp4": {
+   "ok": true,
+   "bild_s": 87.73,
+   "ton_s": 87.74,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -2852,6 +2858,10 @@
   "block-b09": {
    "titel": "In meiner Stadt bekommen Kinder das Gehalt und Eltern nur Taschengeld",
    "datei": "taeglich/block-b09.mp4"
+  },
+  "block-b09-en": {
+   "titel": "In my town, kids get the salary and parents only get allowance",
+   "datei": "taeglich/block-b09-en.mp4"
   }
  },
  "taeglich_staffeln": {
