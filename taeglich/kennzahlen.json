@@ -433,7 +433,55 @@
    },
    "erkenntnis": "Beide TikTok-Konten nach dem Masse-Test erholt (Median neue Videos ~680, kein neuer Kanal nötig). Regel im ersten Satz (v04) hält auf TikTok am besten, eigenständige Folgen schlagen Fortsetzungen auf Instagram klar, Random (v05) schwächste TikTok-Bindung.",
    "vidiq_credits_danach": 4
+  },
+  {
+   "datum": "2026-12-05T09:39",
+   "quelle": "Wochenanalyse (Zernio 457 Posts; vidIQ 154 Credits, nicht genutzt – neue Kanäle nicht verbunden)",
+   "tiktok": {
+    "follower": 77,
+    "median_letzte_20": 408,
+    "median_neu": 640,
+    "bestwert_bindung_3_6_10": "b07 62/54/49 %"
+   },
+   "instagram": {
+    "follower": 37,
+    "aufrufe_30_tage": 56170,
+    "reichweite_30_tage": 32351,
+    "median_letzte_20": 196,
+    "median_neu": 1294,
+    "ausreisser": "v02 13.608"
+   },
+   "youtube": {
+    "kanal": "storys4youytube",
+    "abonnenten": 39,
+    "aufrufe_30_tage": 21837,
+    "minuten_30_tage": 12895,
+    "abos_30_tage": "+49/-10",
+    "median_letzte_20": 2198,
+    "median_neu": 2651,
+    "quer_q03": 510
+   },
+   "tiktok_eng": {
+    "follower": 4,
+    "median_letzte_20": 672,
+    "median_neu": 726
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 10093,
+    "median_letzte_20": 170,
+    "median_neu": 186
+   },
+   "youtube_eng": {
+    "follower": 42,
+    "aufrufe_30_tage": 14525,
+    "minuten_30_tage": 5949,
+    "median_letzte_20": 75,
+    "median_neu": 1041
+   },
+   "erkenntnis": "Eigenständige Regel-Folgen tragen: YouTube de (2.651) und Instagram de (1.294) sind jetzt die stärksten Konten, v02 'Geld fürs Schlafen' erster Ausreißer (13.608, 6,6 Teilen/Speichern je 1.000). TikTok de/en stabil bei ~650–730 ohne zweite Welle. Beste TikTok-Hooks mit persönlichem Geständnis im Satz 2 (b07, b08).",
+   "vidiq_credits_danach": 154
   }
  ],
- "letzte_analyse": "taeglich/analyse/2026-11-08.md"
+ "letzte_analyse": "taeglich/analyse/2026-12-05-woche.md"
 }
