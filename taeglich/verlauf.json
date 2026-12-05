@@ -2336,6 +2336,16 @@
      "storytime"
     ],
     "kommentar_frage": "What rule should my town have next?"
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b10.mp4",
+    "geplant": {
+     "tiktok": "2026-12-05T18:53:00",
+     "instagram": "2026-12-05T12:21:00",
+     "youtube": "2026-12-05T17:38:00"
+    },
+    "lufs": -15.1,
+    "dauer_s": 88.27
    }
   }
  ]
