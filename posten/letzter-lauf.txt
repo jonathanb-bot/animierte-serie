@@ -1,4 +1,4 @@
 Verbundene Konten: tiktok:storys4you.de1, instagram:sto.rys4you, tiktok:storys4you_eng (2. Zernio-Konto), youtube:storys4youytube (2. Zernio-Konto), youtube:storys4you_eng (3. Zernio-Konto), instagram:sory4you_eng (3. Zernio-Konto)
-  taeglich-yt-en-b09: Prüfung ok (Bild, Ton, Lautstärke)
-✓ taeglich-yt-en-b09 eingeplant für 2026-12-04T20:33:00 (6b1272321c6ba272f90d4e36)
+  quer-yt-q03-en: Prüfung ok (Bild, Ton, Lautstärke)
+✓ quer-yt-q03-en eingeplant für 2026-12-05T23:53:00 (6b1355392df82c1102f3365f)
 Fertig: 1 neu eingeplant, 0 Fehler.
