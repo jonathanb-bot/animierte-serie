@@ -2,7 +2,7 @@
 # Geräusche: Glitzer/Kasse bei „gratis“, Minus-Töne bei jedem Schritt nach vorne, Motor beim Sportwagen, Einkaufswagen-Klappern,
 # Rückfahr-Piepen der Busse, Jubel beim Marathon, Flugzeug-Rauschen, Bus-Hupe + Piepen bei der Gefahr, Schritte beim Rennen,
 # Bremsen + Stille, Donner bei „pleite“, Schritte der Menge + Kassen-Regen beim Twist, Fanfare-Glitzer am Ende.
-# Englisch: SPRACHE=en PLAN=en/plan_final.json STIMME=en/stimme_final.wav MIX=en/mix.wav python3 tonspur.py
+# Englisch: SPRACHE=en PLAN=en/plan_yt.json STIMME=en/stimme_yt.wav MIX=en/mix.wav python3 tonspur.py
 import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
 from tonbib import Ton, env
 from zeilen import stimmungen
@@ -36,13 +36,13 @@ for k in range(8): T.fx(T.Z[5] + 0.3 + k * 0.28, T.klick(0.8), 0.04)
 kasse(w("null", 6), 0.07)
 # 7 Ein Schritt: Minus; 8 viermal stolpern: 4 Minus-Töne
 minus(w("tausend", 7), 0.07)
-for k in range(4): minus(T.Z[8] + 0.2 + k * 0.35, 0.05)
+for k in range(4 if T.E[8] - T.Z[8] > 0.1 else 0): minus(T.Z[8] + 0.2 + k * 0.35, 0.05)
 # 9 Busse: Rückfahr-Piepen
 rueckpiep(w("busse", 9) - 0.1, 3)
 # 10 Marathon: Jubel + Schritte
 T.jubel(T.Z[10] + 0.2, T.E[10] - T.Z[10] + 0.4); T.schritte(T.Z[10], T.E[10] - T.Z[10], abst=0.18, g=0.04)
 # 11 Flugzeuge: Rauschen
-T.fx(T.Z[11], T.rausch(T.E[11] - T.Z[11] + 0.5, 150, 1200) * env(T.E[11] - T.Z[11] + 0.5, 0.6, 0.8), 0.04)
+if T.E[11] - T.Z[11] > 0.1: T.fx(T.Z[11], T.rausch(T.E[11] - T.Z[11] + 0.5, 150, 1200) * env(T.E[11] - T.Z[11] + 0.5, 0.6, 0.8), 0.04)
 # 12 Geheimnis-Pling
 pling(T.Z[12] + 0.2, 0.04)
 # 13 Bus kommt: Rückfahr-Piepen + Hupe
