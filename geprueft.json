@@ -2484,6 +2484,12 @@
    "bild_s": 88.27,
    "ton_s": 88.28,
    "lufs": -15.1
+  },
+  "taeglich/block-b10-en.mp4": {
+   "ok": true,
+   "bild_s": 88.47,
+   "ton_s": 88.45,
+   "lufs": -15.0
   }
  },
  "serien": {
@@ -2872,6 +2878,10 @@
   "block-b10": {
    "titel": "In meiner Stadt ist alles gratis – aber nur, wenn du rückwärts läufst",
    "datei": "taeglich/block-b10.mp4"
+  },
+  "block-b10-en": {
+   "titel": "In my town, everything is free – but only if you walk backwards",
+   "datei": "taeglich/block-b10-en.mp4"
   }
  },
  "taeglich_staffeln": {
