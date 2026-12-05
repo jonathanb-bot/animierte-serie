@@ -2335,7 +2335,18 @@
      "free",
      "storytime"
     ],
-    "kommentar_frage": "What rule should my town have next?"
+    "kommentar_frage": "What rule should my town have next?",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b10-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-06T03:44:00",
+      "instagram": "2026-12-05T19:08:00",
+      "youtube": "2026-12-05T20:02:00"
+     },
+     "lufs": -15.0,
+     "dauer_s": 88.47
+    },
+    "endkontrolle": "05.12.: fertiges MP4 (1080×1920, 30 fps, 88,5 s, 81 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder (FREE, 1 STEP FORWARD = $1,000, BACKWARDS MARATHON, 10,000, 100 STEPS, $0), nichts ineinander, Läufer-Menge sichtbar, Zähler/Untertitel synchron, erstes Bild hell (173). Korrigiert und neu gerendert: „10,000 RUNNERS“ und „100 STEPS = −$100,000“ waren abgeschnitten/umgebrochen → „10,000“ bzw. „−$100,000“; Zähler nach der YouTube-Kürzung (Zeilen 8 Stolpern + 11 Flugzeuge weggelassen statt Stimme zu bearbeiten, #41) −1.000 → −101.000 → 10.000.000 $ passend zum Text. Spracherkennung (en 1.0): alle 20 gesprochenen Zeilen erkannt (Abweichungen nur Zahlschreibweise). Puck-Abschnitte 195–213 Hz (nur Auswahl, mehrfach neu angefragt), −15,0 LUFS ohne Begrenzer."
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b10.mp4",
