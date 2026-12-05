@@ -2284,6 +2284,59 @@
     "lufs": -15.2,
     "dauer_s": 88.37
    }
+  },
+  {
+   "id": "block-b10",
+   "datum": "2026-12-05",
+   "titel": "In meiner Stadt ist alles gratis – aber nur, wenn du rückwärts läufst",
+   "emoji": "🔙",
+   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+   "art": "blockstadt",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl), Papa Orus, Mama Kore, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "thema": "Alles gratis, aber nur rückwärts laufend; jeder Schritt nach vorne kostet 1.000 €, und ich kann nicht rückwärts laufen. Offene Frage: Am Ende rettet genau das 10.000 Menschen. Papa holt rückwärts einen Sportwagen für 0 € (‚Ich kann ihn halt nur rückwärts fahren!‘), Mama schiebt drei volle Einkaufswagen raus, ich stolpere zum Bäcker: −5.000 €. Eskalation: ganze Stadt rückwärts, sogar die Busse, Rückwärts-Marathon mit 10.000 Läufern, Flugzeuge weltweit rückwärts. Wendung: rückwärts sieht keiner, wo er hinläuft – ein Bus kommt rückwärts auf die Läufer zu, nur ich sehe ihn. 100 Schritte = −100.000 €, ich renne trotzdem, alle springen zur Seite, ich bin pleite. Twist: 10.000 Leute drehen sich um und machen einen Schritt auf mich zu → 10 Millionen €. Opa: ‚Wer nach vorne schaut, kommt weiter.‘",
+   "kulisse": "Buntdorf-Platz mit Läden, Autohaus mit Sportwagen, Supermarkt mit Einkaufswagen, Bäcker, Marathon-Strecke mit Banner und Läufer-Menge, Bus Linie 7, Flugzeuge am Himmel",
+   "elemente": [
+    "O.einkaufswagen (bunte Griffe)",
+    "Rückwärts-Marathon-Banner",
+    "Läufer-Menge",
+    "Bus rückwärts (Linie 7)",
+    "Flugzeuge am Himmel",
+    "Geld-Zähler mit Plus/Minus",
+    "Zahlen über Köpfen",
+    "Figurenstimmen Papa/Mama/Opa (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt ist alles gratis – aber nur, wenn du rückwärts läufst. Jeder Schritt nach vorne kostet tausend Euro. Und ich kann nicht rückwärts laufen … Am Ende rettet genau das zehntausend Menschen. Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "rückwärts",
+    "gratis"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "en": {
+    "titel": "In my town, everything is free – but only if you walk backwards",
+    "beschreibung": "In my town, everything is free – but only if you walk backwards. Every step forward costs a thousand dollars. And I can't walk backwards … In the end, that's exactly what saves ten thousand people. What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "backwards",
+     "free",
+     "storytime"
+    ],
+    "kommentar_frage": "What rule should my town have next?"
+   }
   }
  ]
 }
