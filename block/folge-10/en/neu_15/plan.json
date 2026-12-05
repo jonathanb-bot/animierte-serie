@@ -1,0 +1,88 @@
+{
+ "dauer": 7.01,
+ "zeilen": [
+  {
+   "text": "To warn them, I must run forward. A hundred steps. A hundred thousand dollars.",
+   "start": 0.0,
+   "dauer": 6.89,
+   "woerter": [
+    [
+     0.0,
+     0.46,
+     "To"
+    ],
+    [
+     0.46,
+     0.74,
+     "warn"
+    ],
+    [
+     0.74,
+     0.92,
+     "them,"
+    ],
+    [
+     1.24,
+     1.38,
+     "I"
+    ],
+    [
+     1.38,
+     1.88,
+     "must"
+    ],
+    [
+     1.88,
+     2.38,
+     "run"
+    ],
+    [
+     2.38,
+     2.96,
+     "forward."
+    ],
+    [
+     3.34,
+     3.54,
+     "A"
+    ],
+    [
+     3.54,
+     3.98,
+     "hundred"
+    ],
+    [
+     3.98,
+     4.48,
+     "steps."
+    ],
+    [
+     5.04,
+     5.18,
+     "A"
+    ],
+    [
+     5.18,
+     5.48,
+     "hundred"
+    ],
+    [
+     5.48,
+     6.02,
+     "thousand"
+    ],
+    [
+     6.02,
+     6.64,
+     "dollars."
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   208,
+   14.3
+  ]
+ ]
+}
