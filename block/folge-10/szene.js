@@ -25,6 +25,8 @@ const pop = (t, t0, d = 0.28) => { const u = kl((t - t0) / d); return u <= 0 ? 0
 const betrag = (n) => { const s = Math.abs(Math.round(n)).toLocaleString(EN_ ? "en-US" : "de-DE"); return (n < 0 ? "−" : "") + (EN_ ? "$" + s : s + " €"); };
 const geld = (wert, farbe) => { Z_.zaehler = { wert: betrag(wert), einheit: "", farbe: farbe ?? (wert < 0 ? "rot" : "gruen") }; };
 const plus = (text, t0, farbe = "gruen") => { Z_.plus = { text, t0, farbe }; };
+// Englisch ohne Stolper-Zeile 8 (YouTube-Kürzung): Stand vor dem Rennen −1.000 statt −5.000
+const VOR = () => (E[8] - Z[8] > 0.1 ? 5000 : 1000);
 const karte = (de, en, farbe = "gelb") => { Z_.zaehler = { wert: B.T({ de, en }), einheit: "", farbe }; };
 const GRUEN = "#4ef07a", ROT = "#ff4a4a", GOLD = "#ffd23a";
 
@@ -168,7 +170,7 @@ sh(E[9] + 0.06, (t, q) => { tag(); const u = (t - Z[9]) / (E[9] - Z[9]); const t
 // 10 Rückwärts-Marathon: Start-Banner, 30 Läufer rückwärts, Zuschauer auf dem Platz, Zähler 10.000
 sh(E[10] + 0.06, (t, q) => { tag(); const u = (t - Z[10]) / (E[10] - Z[10]); BANNER.visible = true; laeufer(t, 24 - 5 * u);
   zuschauer({ armeHoch: (i) => (i % 2 ? 1 : 0), huepf: (i) => 0.06 * Math.max(0, Math.sin(t * 6 + i)) });
-  if (t > wz("zehntausend", 10) - 0.4) karte("10.000 LÄUFER", "10,000 RUNNERS", "gelb");
+  if (t > wz("zehntausend", 10) - 0.4) karte("10.000 LÄUFER", "10,000", "gelb");
   kamera.fahrt(q, DP(-2.5, 11, 78), DP(-2.0, 10, 72), DP(1, 2.0, 34), DP(1, 2.0, 32), 50); tagLicht(); wisch(t, 10); });
 // 11 Auf der ganzen Welt fliegen Flugzeuge rückwärts (drei Flieger mit dem Heck voran über der Stadt)
 sh(E[11] + 0.06, (t, q) => { tag(); const u = (t - Z[11]) / (E[11] - Z[11]);
@@ -191,15 +193,15 @@ sh(E[14] + 0.06, (t, q) => { tag(); const u = (t - Z[14]) / (E[14] - Z[14]); con
   kamera.fahrt(q, DP(11.6, 5.0, 27.5), DP(11.4, 4.9, 26.8), DP(2, 2.6, -24), DP(2, 2.6, -26), 52); tagLicht(); wisch(t, 14); });
 // 15 Um sie zu warnen: 100 Schritte = 100.000 € (Nahaufnahme, schwitzen, Karte)
 sh(E[15] + 0.06, (t, q) => { tag(); laeufer(t, 9.5 - 1.0 * (t - Z[15]) / (E[15] - Z[15])); zuschauer();
-  stellen(ich, ICH_R, Math.PI + 0.12, { ges: "schwitzen", armL: 0.3, armR: 0.3 }); geld(-5000);
-  if (t > wz("schritte", 15) - 0.3) karte(t > wz("hunderttausend", 15) - 0.3 ? "100 SCHRITTE = −100.000 €" : "100 SCHRITTE", t > wz("hunderttausend", 15) - 0.3 ? "100 STEPS = −$100,000" : "100 STEPS", "rot");
+  stellen(ich, ICH_R, Math.PI + 0.12, { ges: "schwitzen", armL: 0.3, armR: 0.3 }); geld(-VOR());
+  if (t > wz("schritte", 15) - 0.3) karte(t > wz("hunderttausend", 15) - 0.3 ? "100 SCHRITTE = −100.000 €" : "100 SCHRITTE", t > wz("hunderttausend", 15) - 0.3 ? "−$100,000" : "100 STEPS", "rot");
   const k = kopfZiel(ich, -0.5); kamera.fahrt(q, V(k.x - 1.6, k.y + 0.3, k.z - 5.2), V(k.x - 1.4, k.y + 0.3, k.z - 4.6), k, k, 48); tagLicht(); wisch(t, 15); });
 // 16 Ich renne trotzdem: vom Platz-Rand nach vorne, an den Läufern vorbei (Zähler stürzt)
 const ICH_V = DP(0, 0.05, -1.6);
 const lauf16 = (u) => { const a = ICH_R, m = DP(8.8, 0.3, 1.0), b = ICH_V; return u < 0.75 ? a.clone().lerp(m, u / 0.75) : m.clone().lerp(b, (u - 0.75) / 0.25); };
 sh(E[16] + 0.06, (t, q) => { tag(); const u = kl((t - Z[16]) / (E[16] - Z[16] + 0.4)); laeufer(t, 8.5 - 0.5 * u); zuschauer(); bus(-50 + 4 * u);
   const p = lauf16(u); stellen(ich, p, zu(p, lauf16(Math.min(1, u + 0.05)).add(V(0, 0, -0.01))), { renn: 1, phase: t * 9, ges: "angst" });
-  geld(B.zaehlen(t, Z[16], E[16], -5000, -105000)); if (t > Z[16] + 0.2) plus("−" + betrag(100000), Z[16] + 0.2, "rot");
+  geld(B.zaehlen(t, Z[16], E[16], -VOR(), -VOR() - 100000)); if (t > Z[16] + 0.2) plus("−" + betrag(100000), Z[16] + 0.2, "rot");
   kamera.fahrt(q, DP(14.0, 4.6, 10), DP(13.0, 4.4, 2), V(p.x, 2.6, p.z), V(p.x, 2.6, p.z), 56); tagLicht(); wisch(t, 16); });
 // 17 Ich schreie, alle springen zur Seite, der Bus hält einen Meter vor mir
 const ZB_STOP = -12.6;   // Bus-Mitte; Heck (lokal −8 → Welt +8) bei z −4,6, ich stehe bei −1,6
@@ -209,20 +211,20 @@ sh(E[17] + 0.06, (t, q) => { tag(); const ts = wz("seite", 17) - 0.4, th = wz("h
   kamera.fahrt(q, DP(-4.4, 5.6, -13.5), DP(-4.4, 5.6, -14.5), DP(0, 2.4, 3), DP(0, 2.4, 4), 60); tagLicht(); wisch(t, 17); });
 // 18 Minus 100.000 € – ich bin pleite (Nahaufnahme vor dem Bus-Heck, Zähler rot)
 sh(E[18] + 0.06, (t, q) => { tag(); laeufer(t, 8, { beiseite: 1, steh: true, ges: () => "staunen" }); bus(ZB_STOP); zuschauer();
-  stellen(ich, ICH_V, 0, { ges: t > wz("pleite", 18) - 0.3 ? "weinen" : "traurig", armL: 0.2, armR: 0.2 }); geld(-105000);
+  stellen(ich, ICH_V, 0, { ges: t > wz("pleite", 18) - 0.3 ? "weinen" : "traurig", armL: 0.2, armR: 0.2 }); geld(-VOR() - 100000);
   const k = kopfZiel(ich, -0.6); kamera.fahrt(q, V(k.x + 1.2, k.y + 0.4, k.z + 5.6), V(k.x + 1.0, k.y + 0.4, k.z + 5.0), k, k, 50); tagLicht(); wisch(t, 18); });
 // 19 Zehntausend Leute drehen sich um und machen einen Schritt auf mich zu („+1.000 €“ über jedem)
 sh(E[19] + 0.06, (t, q) => { tag(); const tu = wz("um", 19), ts = wz("schritt", 19) - 0.2; const s = kl((t - ts) / 0.5);
   laeufer(t, 8, { beiseite: 1, steh: s <= 0 || s >= 1, um: t > tu - 0.2 ? 1 : 0, schritt: 1.2 * s, ges: () => "froh", zahl: t > ts + 0.3 ? () => "+" + betrag(1000) : null });
   bus(ZB_STOP); zuschauer({ armeHoch: () => (t > ts ? 1 : 0) });
-  stellen(ich, ICH_V, 0, { ges: "staunen", armL: 0.3, armR: 0.3 }); geld(-105000);
+  stellen(ich, ICH_V, 0, { ges: "staunen", armL: 0.3, armR: 0.3 }); geld(-VOR() - 100000);
   kamera.fahrt(q, DP(3.9, 4.6, -6.0), DP(3.9, 4.8, -6.8), DP(0, 2.8, 8), DP(0, 2.8, 9), 62); tagLicht(); wisch(t, 19); });
 // 20 Zehn Millionen Euro – die Stadt schenkt alles mir (Geldregen, Konfetti, Zähler steigt)
 sh(E[20] + 0.06, (t, q) => { tag(); const tm = wz("millionen", 20) - 0.4;
   laeufer(t, 8, { beiseite: 1, steh: true, um: 1, schritt: 1.2, ges: () => "lachen", arme: (i) => (i % 2 ? 2.6 : 2.2), huepf: (i) => 0.12 * Math.max(0, Math.sin(t * 7 + i)) });
   bus(ZB_STOP); zuschauer({ armeHoch: () => 1, huepf: (i) => 0.08 * Math.max(0, Math.sin(t * 6 + i)) });
   stellen(ich, ICH_V, 0, { ges: "lachen", armL: 2.6, armR: 2.6, huepf: 0.12 * Math.abs(Math.sin(t * 7)) });
-  geld(t < Z[20] + 0.3 ? -105000 : B.zaehlen(t, Z[20] + 0.3, tm + 0.3, -105000, 10000000)); if (t > tm) plus("+" + betrag(10000000), tm);
+  geld(t < Z[20] + 0.3 ? -VOR() - 100000 : B.zaehlen(t, Z[20] + 0.3, tm + 0.3, -VOR() - 100000, 10000000)); if (t > tm) plus("+" + betrag(10000000), tm);
   Al.geldSetzen(t, t > Z[20] + 0.2, { x: ICH_V.x, y: 12, z: ICH_V.z + 2, t0: Z[20] + 0.2, kraft: 4 });
   Rq.konfettiW.position.copy(ICH_V.clone().add(V(0, 0, 4))); Rq.konfettiSetzen(t, t > tm);
   kamera.fahrt(q, DP(-3.0, 5.4, 9.5), DP(-2.6, 6.0, 11.5), DP(0, 2.6, -1.8), DP(0, 2.8, -1.8), 60); tagLicht(); wisch(t, 20); });
