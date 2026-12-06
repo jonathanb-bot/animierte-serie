@@ -2490,6 +2490,12 @@
    "bild_s": 88.47,
    "ton_s": 88.45,
    "lufs": -15.0
+  },
+  "taeglich/block-b11.mp4": {
+   "ok": true,
+   "bild_s": 81.3,
+   "ton_s": 81.28,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -2882,6 +2888,10 @@
   "block-b10-en": {
    "titel": "In my town, everything is free – but only if you walk backwards",
    "datei": "taeglich/block-b10-en.mp4"
+  },
+  "block-b11": {
+   "titel": "In meiner Stadt bekommst du 100 € für jede Stunde Zocken – aber jede verlorene Runde kostet 1.000 €",
+   "datei": "taeglich/block-b11.mp4"
   }
  },
  "taeglich_staffeln": {
