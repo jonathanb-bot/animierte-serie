@@ -11,3 +11,4 @@ block/*/en_neu/
 block/*/en/stimme_vorher.wav
 block/*/stimme_vorher.wav
 block/*/neu_*/stimme.wav
+block/*/en/neu_*/stimme.wav
