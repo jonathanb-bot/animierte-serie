@@ -132,7 +132,7 @@ sh(E[2] + 0.06, (t, q) => { tag(); stube(4, "#c8b8ff"); TV({ logo: true }); cons
 // 3 Papa zockt die ganze Nacht Fortnite: +800 € (Zähler steigt), Raum dunkel, Fernseher leuchtet
 sh(E[3] + 0.06, (t, q) => { nacht(); stube(5, "#8a9aff"); TV({ spieler: 37 }); papaSitzt(t > wz("achthundert", 3) ? "lachen" : "froh");
   const tf = wz("fortnite", 3); geld(t < tf ? 0 : B.zaehlen(t, tf, wz("achthundert", 3) + 0.2, 0, 800)); if (t > wz("achthundert", 3)) plus("+" + betrag(800), wz("achthundert", 3));
-  Rq.weckerZeichnen && 0; const kp = kopfZiel(papa, -0.9); kamera.fahrt(q, loc(R, 4.6, 4.3, -1.6), loc(R, 4.2, 4.2, -1.3), kp, kp, 58); licht(0.6, "#9aa8ff", 0.6, "#6a7aff"); wisch(t, 3); });
+  Rq.weckerZeichnen && 0; const kp = kopfZiel(papa, -1.4); kamera.fahrt(q, loc(R, 4.6, 5.4, -1.6), loc(R, 4.2, 5.3, -1.3), kp, kp, 58); licht(0.6, "#9aa8ff", 0.6, "#6a7aff"); wisch(t, 3); });
 // 4 Papa: „Ich hab gekündigt! Zocken ist jetzt mein Job!“ (springt auf, Arme hoch)
 sh(E[4] + 0.06, (t, q) => { nacht(); stube(7, "#a8b4ff"); TV({ spieler: 37 }); const p = loc(R, 1.2, 0.07, -0.6), cp = loc(R, 5.4, 4.6, -1.8);
   stellen(papa, p, zu(p, cp), { ges: redet(t, "lachen"), armL: 2.6, armR: 2.6, armLz: 0.3, armRz: -0.3 }); geld(800);
@@ -176,7 +176,7 @@ sh(E[11] + 0.06, (t, q) => { tag(); stube(7); TV({ banner: VERL() }); const p = 
 sh(E[12] + 0.06, (t, q) => { tag(); stube(6); const t3 = wz("drei", 12), t2 = wz("zwei", 12), t1 = wz("eins", 12), tv = wz("verloren", 12);
   TV(t > tv ? { banner: VERL() } : t > t1 ? { zahl: 1 } : t > t2 ? { zahl: 2 } : t > t3 ? { zahl: 3 } : { spieler: 2 });
   const port = ichSitzt(t > tv ? "weinen" : "schwitzen"); kabelLegen(port); geld(-3000000);
-  kamera.fahrt(q, loc(R, -2.1, 3.8, 2.6), loc(R, -1.6, 3.7, 2.3), KAM_TV, KAM_TV, 48); innen(); wisch(t, 12); });
+  kamera.fahrt(q, loc(R, -3.6, 5.5, 3.4), loc(R, -3.1, 5.3, 3.1), loc(R, 6.8, 2.8, 1), loc(R, 6.8, 2.8, 1), 46); innen(); wisch(t, 12); });
 // 13 Doch dann sehe ich das Kabel: Kamera am Boden das Kabel entlang bis zum losen Stecker – die Buchse der Konsole ist leer
 sh(E[13] + 0.06, (t, q) => { tag(); stube(7); TV({ banner: VERL() }); const port = ichSitzt("staunen"); kabelLegen(port);
   const te = wz("eingesteckt", 13); if (t > te - 0.4) karte("NIE EINGESTECKT", "NEVER PLUGGED IN", "rot");
@@ -214,7 +214,7 @@ sh(E[18] + 0.06, (t, q) => { nacht(); stube(8, "#9aa8ff"); const tp = wz("papa",
 // 19 Papa: „Neeein! Ich war fast im Finale!“
 sh(DAUER + 1, (t, q) => { nacht(); stube(8, "#9aa8ff"); TV({ banner: B.T({ de: "VERBINDUNG GETRENNT", en: "CONTROLLER DISCONNECTED" }), bannerFarbe: "#2a2a3a" });
   papaSitzt(redet(t, "weinen"), { armL: 0.3, armR: 0.3, kopfNeig: -0.15 }); PAD2.visible = false;
-  const k = kopfZiel(papa, -0.7); kamera.fahrt(q, V(k.x + 4.6, k.y - 0.2, k.z - 1.0), V(k.x + 4.0, k.y - 0.2, k.z - 0.9), k, k, 50); licht(0.45, "#9aa8ff", 0.6, "#6a7aff"); wisch(t, 19); });
+  const k = kopfZiel(papa, -0.7); kamera.fahrt(q, V(k.x + 4.6, k.y + 0.9, k.z - 1.0), V(k.x + 4.0, k.y + 0.8, k.z - 0.9), V(k.x, k.y - 0.4, k.z), V(k.x, k.y - 0.4, k.z), 50); licht(0.45, "#9aa8ff", 0.6, "#6a7aff"); wisch(t, 19); });
 
 B.start({ grund: (t) => { ALLE_F.forEach(f => f.visible = false); [tvBild, PAD, PAD2, ...PADS, ...PADS_Z, KABEL, OPAKABEL, ...NASEN, ...NASEN2, BUS, SCHILD].forEach(o => o.visible = false);
   Wt.U.uGewitter.value = 0; Rq.konfettiW.position.set(0, 0, 0); Rq.konfettiW.scale.set(1, 1, 1); Rq.konfettiSetzen(t, false); } });

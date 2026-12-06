@@ -2359,6 +2359,62 @@
     "dauer_s": 88.27
    },
    "endkontrolle": "05.12.: fertiges MP4 (1080×1920, 30 fps, 88,3 s, 82 MB, kodieren.sh, entflackern 3 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander (Bus fährt vor mir durchs Bild, hält vor den Läufern), Läufer-Menge sichtbar, Zähler (−1.000 → −5.000 → −105.000 → 10.000.000 €)/Untertitel synchron, Schilder deutsch (GRATIS, 1 SCHRITT VOR = 1.000 €, RÜCKWÄRTS-MARATHON, 10.000 LÄUFER, WELTWEIT), erstes Bild hell (173). Spracherkennung (de 1.0) über die fertige Mischung: alle 22 Zeilen erkannt (Abweichungen nur Zahlschreibweise); Bremsgeräusch hinter „hält“ verschoben, damit „Der Bus“ frei bleibt. Bild = Ton 88,3 s, −14,5 LUFS ohne Begrenzer."
+  },
+  {
+   "id": "block-b11",
+   "datum": "2026-12-06",
+   "titel": "In meiner Stadt bekommst du 100 € für jede Stunde Zocken – aber jede verlorene Runde kostet 1.000 €",
+   "emoji": "🎮",
+   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+   "art": "blockstadt",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Zeilen 8–10 neu angefragt → 206/208 Hz, zwei Abschnitte knapp daneben 195/196 Hz), Papa Orus, Mama Kore, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "thema": "100 € pro Stunde Zocken, jede verlorene Runde −1.000 €; Satz 2 Geständnis: ich habe noch nie eine Runde gewonnen. Offene Frage: Wer ist daran schuld? Papa zockt nachts Fortnite (+800 €, ‚Ich hab gekündigt! Zocken ist jetzt mein Job!‘), ich verliere: −1.000, −10.000. Eskalation: Schule wird Spielhalle, 5.000 Leute zocken vor dem Riesenbildschirm, weltweit geht keiner mehr arbeiten (Läden ‚BIN ZOCKEN‘). Nach einem Jahr −3 Millionen, Mama: ‚Noch eine verlorene Runde, und wir verkaufen das Haus!‘ (Schild ZU VERKAUFEN). Letzte Runde 3-2-1 verloren. Wendung: mein Controller war nie eingesteckt – Opa hat jeden Abend den Stecker für sein Hörgerät gezogen (‚Ich dachte, das ist mein Ladekabel!‘). Die Stadt streicht alle 3.000 Niederlagen, erste Runde mit Kabel gewonnen. Schluss: Opa lädt jetzt bei Papa – ‚Neeein! Ich war fast im Finale!‘",
+   "kulisse": "Wohnzimmer (Stube, Sofa zum Fernseher gedreht, Lowboard + Konsole), Klassenzimmer als Spielhalle, Platz mit Menge vor dem Riesenbildschirm, Buntdorf-Hauptstraße mit Nasenschildern",
+   "elemente": [
+    "O.konsole (neu)",
+    "O.controller (neu)",
+    "O.kabel/kabelSetzen mit losem Stecker (neu)",
+    "O.lowboard (neu)",
+    "O.hoergeraet (neu)",
+    "LOGO.fortnite + LOGO.fortniteSpiel auf Fernseher/Tafel/Riesenbildschirm (neu, #42)",
+    "Riesenbildschirm mit eigener Leinwand",
+    "Nasenschilder „BIN ZOCKEN“",
+    "Menge auf dem Platz",
+    "Geld-Zähler mit Plus/Minus",
+    "Figurenstimmen Papa/Mama/Opa (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (81,4 s, ≤ 85 s laut aktuell.md, keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt bekommst du hundert Euro für jede Stunde Zocken – aber jede verlorene Runde kostet tausend. Und ich habe noch nie eine einzige Runde gewonnen … Am Ende finde ich raus, wer daran schuld ist. Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "zocken",
+    "fortnite"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "en": {
+    "titel": "In my town, you get $100 for every hour of gaming – but every lost round costs $1,000",
+    "beschreibung": "In my town, you get a hundred dollars for every hour of gaming – but every round you lose costs a thousand. And I have never won a single round … In the end, I find out who's to blame. What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "gaming",
+     "fortnite",
+     "storytime"
+    ],
+    "kommentar_frage": "What rule should my town have next?"
+   }
   }
  ]
 }
