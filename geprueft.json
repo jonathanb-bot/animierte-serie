@@ -2496,6 +2496,12 @@
    "bild_s": 81.3,
    "ton_s": 81.28,
    "lufs": -15.1
+  },
+  "taeglich/block-b11-en.mp4": {
+   "ok": true,
+   "bild_s": 88.13,
+   "ton_s": 88.13,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -2892,6 +2898,10 @@
   "block-b11": {
    "titel": "In meiner Stadt bekommst du 100 € für jede Stunde Zocken – aber jede verlorene Runde kostet 1.000 €",
    "datei": "taeglich/block-b11.mp4"
+  },
+  "block-b11-en": {
+   "titel": "In my town, you get $100 for every hour of gaming – but every lost round costs $1,000",
+   "datei": "taeglich/block-b11-en.mp4"
   }
  },
  "taeglich_staffeln": {
