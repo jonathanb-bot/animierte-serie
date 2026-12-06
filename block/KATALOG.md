@@ -246,3 +246,13 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **Rückwärts gehen** (Muster `rueck` in `folge-10/szene.js`): Figur schaut zur Startseite, bewegt sich zum Ziel, `phase` nimmt ab (Beine laufen rückwärts). Läufer-Feld aus 30 Fg-Figuren (`laeufer`, 3 Spalten × 10 Reihen, `beiseite` 0…1 = an die Fahrbahnränder, `um` = umdrehen).
 - **Bus fährt rückwärts:** `O.bus` mit `rotation.y = π`, Bewegung +z (Heck voran). Flugzeuge mit dem Heck voran: entlang lokal −z verschieben.
 - Achtung Buntdorf-Hauptstraße: geparkte Autos bei x ±4,4 (z −128, −96, −70, 52, 78, 104, 130) – stehen sie im Bild einer Menge auf der Fahrbahn, für die Folge ausblenden (Beispiel oben in `folge-10/szene.js`). Rechte Straßenseite ohne Bäume/Deko nur bei |z| < 30 (Platz-Öffnung).
+
+## Zocken (06.12., Folge 11 „Zocken“)
+- **`O.konsole({farbe, streifen, led})`**: Spielkonsole (weiß, schwarzer Mittelstreifen, blaues Leuchtband, USB-Buchsen vorne), 1,5 × 0,36 × 1,1 m, passt auf `O.lowboard`. `userData.port` = Buchse (für `O.kabel`), `userData.led`.
+- **`O.controller({farbe, tasten, licht})`**: Gamepad mit Griffen, Steuerkreuz, 4 bunten Tasten, 2 Sticks, Leuchtleiste; Tasten oben (+y), Buchse vorne (`userData.port`). In beide Hände: Muster `controllerHalten` in `folge-11/szene.js` (Mitte der Hände, Skala `f.scale.x · 2,1`, Pose `armL/armR 1,15, armLz/armRz ±0,32`).
+- **`O.kabel(punkte, {farbe, dicke, stecker})`** + **`O.kabelSetzen(k, punkte)`**: weiches Kabel (CatmullRom-Schlauch) durch Weltpunkte, `stecker: true` = loses Ende mit Stecker. `kabelSetzen` baut nur neu, wenn sich die Punkte ändern (kein Speicherleck, kein Flackern). Kabel immer über `y ≈ 0,07` auf den Boden legen.
+- **`O.lowboard({farbe, breite})`**: TV-Möbel, Oberkante y 1,0; unter `STUBE.tv` bei Stube-lokal (6,15 | 1), `rotation.y = −π/2`.
+- **`O.hoergeraet()`**: Hörgerät hinter dem Ohr mit Lade-LED; an `f.userData.kopfG` hängen, lokal (−0,66 | 0,66 | −0,12), Skala 2,2.
+- **`LOGO.fortnite(x, w, h)`** (Schriftzug auf lila Sturmhimmel) und **`LOGO.fortniteSpiel(x, w, h, {banner, bannerFarbe, zahl, spieler})`** (Spielbild: Insel, Sturm, Figur, Anzeige; Banner „VERLOREN“/„#1 VICTORY ROYALE“, Countdown-Zahl) – für Fernseher (`leinwand` vor `STUBE.tv`), Tafel (`KLASSE.tafel.userData.zeichne`) und Riesenbildschirm.
+- **Riesenbildschirm mit eigenem Bild:** `Al.HANDY.wandSchirm.material = leinwand(9, 16, {leuchtet: true}).material` (Hochformat wie die Videowand; eine Leinwand davor verschwindet im Rahmen).
+- **Stube umstellen:** `STUBE.sofa` drehen (`rotation.y = π/2` → schaut zum Fernseher), Couchtisch als Gruppe bei Stube-lokal (0 | 0,3) finden und versetzen. Sitzen auf dem Sofa: Kind (skala 0,78) y 0,62, Papa (1,1) y 0,2.

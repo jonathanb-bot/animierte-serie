@@ -36,6 +36,24 @@ export const LOGO = {
         x.fillStyle = "rgba(255,255,255,0.18)"; x.fillRect(X, Y, px, px * 0.18); x.fillStyle = "rgba(0,0,0,0.18)"; x.fillRect(X + px * 0.25, Y + px * 0.45, px * 0.25, px * 0.25); }));
       cx += (m[0].length + 1) * px; }
     x.strokeStyle = "#1a1a1a"; x.lineWidth = Math.max(2, px * 0.08); cx = x0; for (const c of wort) { const m = F[c]; m.forEach((zeile, j) => [...zeile].forEach((v, i) => { if (v === "1") x.strokeRect(cx + i * px, y0 + j * px, px, px); })); cx += (m[0].length + 1) * px; } },
+  // Fortnite: Schriftzug in hohen, fetten, leicht verzerrten Großbuchstaben (weiß → hellblau, dunkler Rand), darüber lila Nachthimmel mit Sturm-Wolken
+  fortnite(x, w, h, { hintergrund = true } = {}) { if (hintergrund) { const v = x.createLinearGradient(0, 0, 0, h); v.addColorStop(0, "#2a1a6a"); v.addColorStop(0.6, "#6a3ac8"); v.addColorStop(1, "#c86ae8"); x.fillStyle = v; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 7; i++) { x.fillStyle = `rgba(160,90,255,${0.18 + 0.05 * (i % 3)})`; x.beginPath(); x.ellipse(w * ((i * 0.37) % 1), h * (0.12 + 0.06 * (i % 3)), w * 0.22, h * 0.07, 0, 0, 7); x.fill(); } }
+    const fs = Math.round(Math.min(h * 0.42, w * 0.2)); x.save(); x.translate(w / 2, h * 0.52); x.scale(0.72, 1); x.font = `900 ${fs}px 'Inter Display', Inter, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    const g = x.createLinearGradient(0, -fs / 2, 0, fs / 2); g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#e8f0ff"); g.addColorStop(1, "#9ac8ff");
+    x.lineJoin = "round"; x.lineWidth = fs * 0.16; x.strokeStyle = "#160c3a"; x.strokeText("FORTNITE", 0, fs * 0.04); x.fillStyle = g; x.fillText("FORTNITE", 0, 0); x.restore(); },
+  // Fortnite-Spielbild für Fernseher/Riesenbildschirm: Insel mit Wiese, Bäumen, Haus, Sturm am Rand, Spielfigur von hinten, Anzeige oben rechts
+  // („SPIELER 12“); banner: Text quer über dem Bild (z. B. "VERLOREN", "#1 VICTORY ROYALE"), bannerFarbe; zahl: großer Countdown.
+  fortniteSpiel(x, w, h, { banner = null, bannerFarbe = "#e82a3a", zahl = null, spieler = 12 } = {}) { const v = x.createLinearGradient(0, 0, 0, h * 0.6); v.addColorStop(0, "#5aa8ff"); v.addColorStop(1, "#bfe4ff"); x.fillStyle = v; x.fillRect(0, 0, w, h);
+    x.fillStyle = "rgba(150,80,255,0.55)"; x.fillRect(0, 0, w * 0.12, h); x.fillRect(w * 0.88, 0, w * 0.12, h);
+    x.fillStyle = "#5cc04a"; x.beginPath(); x.moveTo(0, h * 0.58); x.quadraticCurveTo(w * 0.3, h * 0.48, w * 0.55, h * 0.56); x.quadraticCurveTo(w * 0.8, h * 0.62, w, h * 0.54); x.lineTo(w, h); x.lineTo(0, h); x.fill();
+    for (const [a, b, s] of [[0.18, 0.55, 1], [0.27, 0.53, 0.8], [0.74, 0.58, 1.1]]) { x.fillStyle = "#7a5232"; x.fillRect(w * a - w * 0.006 * s, h * b - h * 0.08 * s, w * 0.012 * s, h * 0.08 * s); x.fillStyle = "#2a8a3a"; x.beginPath(); x.arc(w * a, h * b - h * 0.1 * s, h * 0.06 * s, 0, 7); x.fill(); }
+    x.fillStyle = "#e8d8b8"; x.fillRect(w * 0.46, h * 0.44, w * 0.12, h * 0.1); x.fillStyle = "#c84a3a"; x.beginPath(); x.moveTo(w * 0.445, h * 0.445); x.lineTo(w * 0.52, h * 0.38); x.lineTo(w * 0.595, h * 0.445); x.fill();
+    const cx = w * 0.5, cy = h * 0.86; x.fillStyle = "#2a2a3a"; x.fillRect(cx - w * 0.035, cy - h * 0.2, w * 0.07, h * 0.14); x.fillStyle = "#e8b890"; x.beginPath(); x.arc(cx, cy - h * 0.25, h * 0.055, 0, 7); x.fill(); x.fillStyle = "#6a3a1a"; x.beginPath(); x.arc(cx, cy - h * 0.26, h * 0.055, Math.PI, 0); x.fill(); x.fillStyle = "#3a6ac8"; x.fillRect(cx - w * 0.05, cy - h * 0.07, w * 0.1, h * 0.1);
+    x.fillStyle = "rgba(0,0,0,0.45)"; x.fillRect(w * 0.76, h * 0.04, w * 0.21, h * 0.09); x.fillStyle = "#fff"; x.font = `900 ${Math.round(h * 0.06)}px 'Inter Display', Inter, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("👤 " + spieler, w * 0.865, h * 0.087);
+    x.fillStyle = "rgba(0,0,0,0.45)"; x.fillRect(w * 0.03, h * 0.86, w * 0.24, h * 0.06); x.fillStyle = "#4ef07a"; x.fillRect(w * 0.035, h * 0.87, w * 0.2, h * 0.04);
+    if (zahl !== null) { x.font = `900 ${Math.round(h * 0.5)}px 'Inter Display', Inter, sans-serif`; x.lineWidth = h * 0.03; x.strokeStyle = "#160c3a"; x.strokeText(String(zahl), w / 2, h * 0.42); x.fillStyle = "#ffd23a"; x.fillText(String(zahl), w / 2, h * 0.42); }
+    if (banner) { x.fillStyle = bannerFarbe; x.fillRect(0, h * 0.3, w, h * 0.26); x.fillStyle = "#fff"; let fs = Math.round(h * 0.17); x.font = `900 ${fs}px 'Inter Display', Inter, sans-serif`; while (x.measureText(banner).width > w * 0.92 && fs > 20) { fs -= 4; x.font = `900 ${fs}px 'Inter Display', Inter, sans-serif`; } x.fillText(banner, w / 2, h * 0.435); } },
 };
 const CACHE = new Map();
 export const logoTextur = (name, w = 512, h = 512, o = {}) => { const k = name + w + "x" + h + JSON.stringify(o); if (CACHE.has(k)) return CACHE.get(k);

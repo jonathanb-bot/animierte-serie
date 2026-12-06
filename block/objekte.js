@@ -740,3 +740,44 @@ export const spruchband = ({ text = "START", breite = 13, hoehe = 7.5, farbe = "
   b.material.side = THREE.FrontSide; const b2 = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite - 0.4, H), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 })), 0, hoehe + H / 2, -0.02); b2.rotation.y = Math.PI;
   return g; };
 Object.assign(ALLE, { spruchband });
+
+// ---------- Zocken (06.12., Folge 11 „Zocken“) ----------
+// Spielkonsole: flacher weißer Block mit schwarzem Mittelstreifen, blaues Leuchtband, zwei USB-Buchsen vorne. Etwa 1,5 × 0,36 × 1,1 m
+// (passt auf O.lowboard). Vorne = +z. userData.port = lokale Position der linken Buchse (für O.kabel), userData.led = Leuchtband-Material.
+export const konsole = ({ farbe = "#f2f2f4", streifen = "#16161c", led = [0.4, 0.9, 2.4] } = {}) => { const g = new THREE.Group();
+  an(g, rb(1.5, 0.15, 1.1, 0.04, plastik(farbe)), 0, 0.075, 0); an(g, rb(1.42, 0.08, 1.04, 0.02, plastik(streifen)), 0, 0.19, 0); an(g, rb(1.5, 0.13, 1.1, 0.04, plastik(farbe)), 0, 0.29, 0);
+  const lm = leucht(...led); an(g, bx(1.2, 0.025, 0.02, lm), 0, 0.19, 0.53); g.userData.led = lm;
+  for (const x of [-0.42, -0.28]) an(g, bx(0.09, 0.04, 0.02, mat("#0a0a0e", 0.5)), x, 0.075, 0.555);
+  g.userData.port = new THREE.Vector3(-0.42, 0.075, 0.56); return g; };
+// Controller (Gamepad): Körper mit zwei Griffen, Steuerkreuz, vier bunte Tasten, zwei Sticks, Leuchtleiste. Etwa 0,7 m breit
+// (Maßstab Figur 4,1 m). Tasten oben = +y, vorne = +z (zum Fernseher), Buchse vorne mittig: userData.port. In die Hände:
+// Mitte zwischen Fg.handPos(f, true) und Fg.handPos(f, false), Blick vom Kopf weg (Muster `controllerHalten` in folge-11/szene.js).
+export const controller = ({ farbe = "#1c1c24", tasten = ["#4ad86a", "#e84a4a", "#4a8ae8", "#e8c040"], licht = [0.5, 0.8, 2.2] } = {}) => { const g = new THREE.Group(), m = plastik(farbe);
+  an(g, rb(0.56, 0.13, 0.3, 0.06, m), 0, 0, 0);
+  for (const s of [-1, 1]) { const gr = an(g, rb(0.17, 0.14, 0.34, 0.07, m), s * 0.25, -0.02, -0.12); gr.rotation.y = s * 0.35; gr.rotation.x = -0.25; }
+  const dm = mat("#3a3a44", 0.5); an(g, bx(0.11, 0.03, 0.035, dm), -0.17, 0.075, 0.03); an(g, bx(0.035, 0.03, 0.11, dm), -0.17, 0.075, 0.03);
+  tasten.forEach((c, i) => an(g, zyl(0.022, 0.022, 0.03, mat(c, 0.35), 12), 0.17 + [0, 0.045, 0, -0.045][i], 0.075, 0.03 + [-0.045, 0, 0.045, 0][i]));
+  for (const x of [-0.08, 0.08]) { an(g, zyl(0.038, 0.042, 0.04, mat("#2a2a32", 0.6), 14), x, 0.08, -0.07); an(g, zyl(0.042, 0.042, 0.015, mat("#3a3a44", 0.8), 14), x, 0.105, -0.07); }
+  an(g, bx(0.2, 0.012, 0.03, leucht(...licht)), 0, 0.066, 0.12);
+  g.userData.port = new THREE.Vector3(0, 0, 0.16); return g; };
+// Kabel: weicher Schlauch durch Punkte (Welt- oder Gruppenkoordinaten), CatmullRom, z. B. vom Controller-Port über den Boden zur Konsole.
+// kabelSetzen(k, punkte) baut die Form neu (alte Geometrie wird freigegeben) – nur aufrufen, wenn sich die Punkte ändern.
+// stecker: true setzt am Ende einen kleinen Stecker (Kabel endet lose).
+const kabelGeo = (punkte, dicke) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkte.map(p => p.clone()), false, "centripetal"), Math.max(24, punkte.length * 12), dicke, 8, false);
+export const kabel = (punkte, { farbe = "#16161a", dicke = 0.025, stecker = false } = {}) => { const k = new THREE.Mesh(kabelGeo(punkte, dicke), mat(farbe, 0.55)); k.userData.dicke = dicke; k.frustumCulled = false;
+  if (stecker) { const s = new THREE.Group(); an(s, rb(0.07, 0.07, 0.16, 0.02, plastik("#1c1c22")), 0, 0, 0); an(s, bx(0.05, 0.02, 0.07, metall("#d8dce4")), 0, 0, 0.11); k.add(s); k.userData.stecker = s; }
+  kabelSetzen(k, punkte); return k; };
+export const kabelSetzen = (k, punkte) => { const sig = punkte.map(p => p.toArray().map(v => v.toFixed(3)).join(",")).join(";"); if (k.userData.sig === sig) return; k.userData.sig = sig;
+  k.geometry.dispose(); k.geometry = kabelGeo(punkte, k.userData.dicke);
+  const s = k.userData.stecker; if (s) { const a = punkte[punkte.length - 2], b = punkte[punkte.length - 1]; s.position.copy(b); s.lookAt(b.clone().add(b.clone().sub(a))); } };
+// TV-Möbel (Lowboard) aus Holz mit zwei Fächern, 4,6 × 1,0 × 1,1 m, Oberkante y 1,0. Vorne = +z.
+export const lowboard = ({ farbe = "#8a5a3a", breite = 4.6 } = {}) => { const g = new THREE.Group(), m = mat(farbe, 0.6);
+  an(g, rb(breite, 0.92, 1.1, 0.05, m), 0, 0.54, 0); for (const s of [-1, 1]) an(g, bx(breite / 2 - 0.3, 0.6, 0.02, mat(new THREE.Color(farbe).multiplyScalar(0.7), 0.6)), s * breite / 4, 0.54, 0.56);
+  for (const s of [-1, 1]) for (const t of [-1, 1]) an(g, zyl(0.06, 0.05, 0.08, metall("#3a3a40"), 8), s * (breite / 2 - 0.2), 0.04, t * 0.4);
+  return g; };
+// Hörgerät hinter dem Ohr (beige Bogen + grüne Lade-LED), etwa 0,25 m. Als Kind an den Kopf einer Figur hängen: f.userData.kopfG.add(h),
+// Position lokal am Ohr (Muster in folge-11/szene.js). userData.led = LED-Material (rot ↔ grün).
+export const hoergeraet = ({ farbe = "#e8c8a8" } = {}) => { const g = new THREE.Group(), m = plastik(farbe);
+  const b = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 10, 20, Math.PI * 1.1), m), 0, 0, 0); b.rotation.y = Math.PI / 2; b.rotation.x = -0.3;
+  const led = leucht(0.3, 2.2, 0.5); an(g, kugel(0.022, led, 10), 0, 0.1, -0.03); g.userData.led = led; return g; };
+Object.assign(ALLE, { konsole, controller, lowboard, hoergeraet });

@@ -1,0 +1,68 @@
+{
+ "dauer": 4.13,
+ "zeilen": [
+  {
+   "text": "Und ich? Nach einem Jahr habe ich minus drei Millionen.",
+   "start": 0.0,
+   "dauer": 4.01,
+   "woerter": [
+    [
+     0.0,
+     0.58,
+     "Und"
+    ],
+    [
+     0.58,
+     0.94,
+     "ich?"
+    ],
+    [
+     1.3,
+     1.44,
+     "Nach"
+    ],
+    [
+     1.44,
+     1.94,
+     "einem"
+    ],
+    [
+     1.94,
+     2.22,
+     "Jahr"
+    ],
+    [
+     2.22,
+     2.42,
+     "habe"
+    ],
+    [
+     2.42,
+     2.54,
+     "ich"
+    ],
+    [
+     2.54,
+     2.9,
+     "minus"
+    ],
+    [
+     2.9,
+     3.42,
+     "drei"
+    ],
+    [
+     3.42,
+     3.76,
+     "Millionen."
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   208,
+   21.9
+  ]
+ ]
+}
