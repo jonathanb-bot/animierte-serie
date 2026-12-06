@@ -179,7 +179,7 @@ sh(E[12] + 0.06, (t, q) => { tag(); stube(6); const t3 = wz("drei", 12), t2 = wz
   kamera.fahrt(q, loc(R, -3.6, 5.5, 3.4), loc(R, -3.1, 5.3, 3.1), loc(R, 6.8, 2.8, 1), loc(R, 6.8, 2.8, 1), 46); innen(); wisch(t, 12); });
 // 13 Doch dann sehe ich das Kabel: Kamera am Boden das Kabel entlang bis zum losen Stecker – die Buchse der Konsole ist leer
 sh(E[13] + 0.06, (t, q) => { tag(); stube(7); TV({ banner: VERL() }); const port = ichSitzt("staunen"); kabelLegen(port);
-  const te = wz("eingesteckt", 13); if (t > te - 0.4) karte("NIE EINGESTECKT", "NEVER PLUGGED IN", "rot");
+  const te = wz("eingesteckt", 13); if (t > te - 0.4) karte("NIE EINGESTECKT", "UNPLUGGED!", "rot");
   const u = kl((t - Z[13]) / (E[13] - Z[13])); const c0 = loc(R, 2.2, 1.0, 5.6), c1 = loc(R, 3.6, 0.9, 4.4);
   kamera.fahrt(q, c0, c1, loc(R, 4.4, 0.2, 3.6), LOSE.clone().add(V(0.1, 0.25, 0)), 50); innen(); Z_.vignette = 0.4; wisch(t, 13); });
 // 14 Jeden Abend hat jemand den Stecker gezogen – Licht an: Opa, im Sessel, das Kabel am Hörgerät

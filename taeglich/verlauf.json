@@ -2413,7 +2413,16 @@
      "fortnite",
      "storytime"
     ],
-    "kommentar_frage": "What rule should my town have next?"
+    "kommentar_frage": "What rule should my town have next?",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b11-en.mp4",
+     "geplant": {
+      "youtube": "2026-12-06T20:42:00"
+     },
+     "lufs": -15.1,
+     "dauer_s": 88.13
+    },
+    "endkontrolle": "06.12.: fertiges MP4 (1080×1920, 30 fps, 88,1 s, 69 MB, kodieren.sh, entflackern 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: englische Schilder und Dollar (+$100 / HOUR, LOST = −$1,000, 0 WINS, DEFEAT, SCHOOL = ARCADE, 5,000, WORLDWIDE, GONE GAMING, FOR SALE, DEBT FREE, I WON!, CONTROLLER DISCONNECTED), keine deutschen Reste, nichts ineinander, Zähler/Untertitel synchron, erstes Bild hell (127). Korrigiert und neu gerendert: Karte „NEVER PLUGGED IN“ war zu breit → „UNPLUGGED!“. Spracherkennung (en 1.0): alle 20 Zeilen erkannt (Abweichungen nur Zahlschreibweise, Papas „Nooo!“ als „That“). Puck-Abschnitte 193–219 Hz (Zeilen 0–1 und 9–10 neu angefragt → 203/199 Hz; zwei Abschnitte knapp daneben 193/219 Hz – nur Auswahl, #41), Zusatzpausen raus für ≤ 89 s, −15,1 LUFS ohne Begrenzer."
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b11.mp4",
