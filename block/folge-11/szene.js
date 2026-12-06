@@ -18,7 +18,7 @@ const EN = { zocken: "gaming", verlorene: "lose", tausend: "thousand", gewonnen:
   gekündigt: "quit", verloren: "lost", zehntausend: "thousand", niederlagen: "losses", stadt: "town", schule: "school", spielhalle: "arcade",
   fünftausend: "thousand", riesenbildschirm: "screen", welt: "world", arbeit: "work", jahr: "year", millionen: "million", haus: "house",
   drei: "three", zwei: "two", eins: "one", kabel: "cable", eingesteckt: "plugged", opa: "grandpa", hörgerät: "hearing", ladekabel: "charger",
-  dreitausend: "thousand", weg: "gone", gewonnen17: "win", papa: "dad", neeein: "nooo", finale: "final", stunde: "hour", jeden: "every", stecker: "plug" };
+  dreitausend: "thousand", weg: "gone", gewonnen17: "win", papa: "console", neeein: "nooo", finale: "final", stunde: "hour", jeden: "every", stecker: "plug" };
 const wz = (w, i) => { try { return B.F.wz(EN_ ? (EN[w + i] ?? EN[w] ?? w) : w, i); } catch (e) { if (B.F.plan.probe) return B.F.Z[i] + 0.6; throw e; } };
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const betrag = (n) => { const s = Math.abs(Math.round(n)).toLocaleString(EN_ ? "en-US" : "de-DE"); return (n < 0 ? "−" : "") + (EN_ ? "$" + s : s + " €"); };

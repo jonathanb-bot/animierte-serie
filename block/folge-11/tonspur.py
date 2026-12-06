@@ -9,7 +9,7 @@ from zeilen import stimmungen
 EN = os.environ.get("SPRACHE") == "en"
 W = {"zocken": "gaming", "tausend": "thousand", "verlorene": "lose", "achthundert": "hundred", "verloren": "lost", "zehntausend": "thousand",
      "spielhalle": "arcade", "fünftausend": "thousand", "millionen": "million", "haus": "house", "drei": "three", "zwei": "two", "eins": "one",
-     "kabel": "cable", "eingesteckt": "plugged", "hörgerät": "hearing", "weg": "gone", "gewonnen": "win", "papa": "dad", "opa": "grandpa"}
+     "kabel": "cable", "eingesteckt": "plugged", "hörgerät": "hearing", "weg": "gone", "gewonnen": "win", "papa": "console", "opa": "grandpa"}
 T = Ton()
 def w(wort, zeile, ende=False):
     try: return T.wz(W.get(wort, wort) if EN else wort, zeile, ende)
