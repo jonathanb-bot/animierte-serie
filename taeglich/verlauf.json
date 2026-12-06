@@ -2414,7 +2414,18 @@
      "storytime"
     ],
     "kommentar_frage": "What rule should my town have next?"
-   }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b11.mp4",
+    "geplant": {
+     "tiktok": "2026-12-06T19:22:00",
+     "instagram": "2026-12-06T11:55:00",
+     "youtube": "2026-12-06T17:11:00"
+    },
+    "lufs": -15.1,
+    "dauer_s": 81.3
+   },
+   "endkontrolle": "06.12.: fertiges MP4 (1080×1920, 30 fps, 81,3 s, 66 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander (Sofa zum Fernseher gedreht, Couchtisch versetzt, Kabel auf dem Boden, Menge frei vor dem Riesenbildschirm), Schilder deutsch (+100 € / STUNDE, VERLOREN = −1.000 €, 0 SIEGE, SCHULE = SPIELHALLE, 5.000, WELTWEIT, BIN ZOCKEN, ZU VERKAUFEN, NIE EINGESTECKT, SCHULDENFREI, GEWONNEN!), Zähler/Untertitel synchron, erstes Bild hell (127). Korrigiert und neu gerendert: Einstellung 12 (Kamera hinter meinem Kopf), 3 und 19 (Deckenlampe blendete). Spracherkennung (de 1.0) über die fertige Mischung: alle 20 Zeilen erkannt, richtige Sprecher (Papa/Mama/Opa), Abweichungen nur Zahlschreibweise. Bild = Ton 81,3 s, −15,1 LUFS ohne Begrenzer, Hintergrundsound da."
   }
  ]
 }
