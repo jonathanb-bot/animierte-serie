@@ -69,7 +69,7 @@ export const FIGUREN = [];
 // o: haut, hemd, hose, haare, frisur ('kurz','zopf','dutt','strubbel','glatze'), helm, weste, muetze, brille, kapuze, schuhe, skala,
 //    jacke (offene Jacke über dem Hemd), brust (Zeichen/Emoji auf der Brust, brustFarbe), struktur (Stoff- und Haarstruktur, für neue Folgen),
 //    propeller (Propellermütze; true oder 4 Farben; drehen: f.userData.propeller.rotation.y = t * 12), sonnenbrille, muster { hemd, hose: streifen|karo|punkte },
-//    schuhLoch (Löcher vorne in den Schuhen, Zehen schauen raus; arme Figur), kragen (breiter Halskragen; true oder Farbe), krone (goldene Krone), zylinder (Zylinderhut; true oder Farbe, zylinderBand), goldkette, baby (großer Kopf; mit skala ≈ 0.45)
+//    schuhLoch (Löcher vorne in den Schuhen, Zehen schauen raus; arme Figur), kragen (breiter Halskragen; true oder Farbe), krone (goldene Krone), zylinder (Zylinderhut; true oder Farbe, zylinderBand), goldkette, baby (großer Kopf; mit skala ≈ 0.45), bart (Vollbart; true = grau oder Farbe)
 export const figur = (o) => {
   const sk = o.skala ?? 1, haut = o.haut ?? "#e8b98a";
   const f = new THREE.Group(); const hautM = plastik(haut);
@@ -103,6 +103,8 @@ export const figur = (o) => {
   if (o.zylinder) { const zm = plastik(o.zylinder === true ? "#1a1a1e" : o.zylinder); const z = new THREE.Group(); z.position.y = 1.3; kopfG.add(z); const k = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.3, 24), zm); k.position.y = 0.65; z.add(k);
     const kr = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.08, 28), zm); z.add(kr); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.63, 0.63, 0.2, 24), plastik(o.zylinderBand ?? "#e8b830")); band.position.y = 0.2; z.add(band); }
   if (o.goldkette) { const gm = new THREE.MeshStandardMaterial({ color: "#f0c030", metalness: 0.85, roughness: 0.25 }); const kette = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.07, 8, 28, Math.PI), gm); kette.rotation.z = Math.PI; kette.position.set(0, 3.82, 0.54); kette.scale.set(1, 1.2, 1); f.userData_kette = [kette, new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 16), gm)]; f.userData_kette[1].rotation.x = Math.PI / 2; f.userData_kette[1].position.set(0, 3.05, 0.56); }
+  if (o.bart) { const bm2 = plastik(o.bart === true ? "#d8d8d8" : o.bart); if (S) strukturieren(bm2, "haar"); const b = rb(1.32, 0.56, 0.5, 0.2, bm2); b.position.set(0, 0.06, 0.44); kopfG.add(b);   // Vollbart unter dem Mund (07.12., Folge 12)
+    for (const sx of [-1, 1]) { const k = rb(0.22, 0.6, 0.9, 0.1, bm2); k.position.set(sx * 0.6, 0.32, 0.12); kopfG.add(k); } }
   if (o.brille) { const bm = new THREE.MeshStandardMaterial({ color: "#222", roughness: 0.3 }); for (const ex of [-0.31, 0.31]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.03, 6, 16), bm); r.position.set(ex, 0.72, 0.66); kopfG.add(r); } const st = rb(0.24, 0.04, 0.04, 0.01, bm); st.position.set(0, 0.74, 0.66); kopfG.add(st); }
   const hemdM = (o.kapuze || o.stoff) ? stoff(o.hemd) : plastik(o.hemd); if (S) strukturieren(hemdM); mustern(hemdM, o.muster?.hemd);
   const torso = rb(2, 2, 1, 0.12, hemdM); torso.position.y = 2.95; koerper.add(torso); if (f.userData_kragen) { koerper.add(f.userData_kragen); delete f.userData_kragen; } if (f.userData_kette) { f.userData_kette.forEach(k => koerper.add(k)); delete f.userData_kette; }

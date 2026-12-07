@@ -47,6 +47,7 @@ const FO = {
   herrscher: { haut: "#d89a6a", hemd: "#f4ecdc", hose: "#e8b830", haare: "#1a1a1a", kragen: "#2a4ab8", krone: true, struktur: true, skala: 0.85 },
   reicher: { haut: "#f0c8a8", hemd: "#f4f4f4", jacke: "#1a1a1e", hose: "#1a1a1e", haare: "#e8e8e8", frisur: "glatze", zylinder: true, goldkette: true, sonnenbrille: true, struktur: true, skala: 1.05 },
   baby: { haut: "#f2d0b0", hemd: "#c8e0f8", hose: "#c8e0f8", schuhe: "#c8e0f8", haare: "#5a3418", frisur: "glatze", baby: true, struktur: true, skala: 0.45 },
+  alt: { haut: "#f0c8a0", hemd: "#2ab0a0", hose: "#2a3a5a", haare: "#d4d4d4", frisur: "strubbel", kapuze: true, brille: true, bart: true, struktur: true, skala: 1.0, schuhe: "#e8e8e8" },
   kind: { haut: "#8a5a3a", hemd: "#e85a9a", hose: "#3a3a5a", haare: "#1a1a1a", frisur: "zopf", kapuze: true, brust: "★", skala: 0.78 },
 };
 const F = {}; for (const [n, o] of Object.entries(FO)) F[n] = () => Fg.figur(o);
@@ -65,6 +66,9 @@ for (const id of Object.keys(HR.REAL)) { let obj = null;
   E["schrei-" + id] = { gruppe: "Animation (horror_real.js)", zeige: () => { halter.clear(); obj = obj || HR.real(id); halter.add(obj); obj.position.set(0, 0, 0); obj.rotation.y = 0; HR.ranim(obj, 0.5, "schrei"); halter.updateMatrixWorld(true); const b = HR.jumpscareBlick(obj, 0.85); const z = blick(b.pos, b.ziel, b.fov); licht(2.2, "#ffd8c8", z); Wt.key.position.copy(b.pos).add(V(0, 1.5, 0)); } }; }
 E["real-vergleich"] = { gruppe: "Horrorfiguren realistisch (horror_real.js)", zeige: () => { halter.clear(); const g = new THREE.Group(); let x = 0; for (const id of ["michaelmyers", "nun", "pennywise", "jason", "slenderman", "huggywuggy"]) { const f = HR.real(id); HR.rpose(f, {}); f.position.set(x, 0, 0); g.add(f); x += id === "huggywuggy" ? 0 : 3.2; if (id === "slenderman") x += 4; } const ich = Fg.figur({ haut: "#f0c8a0", hemd: "#e8a020", hose: "#2a3a5a", haare: "#5a3418", frisur: "strubbel", kapuze: true, skala: 0.78, struktur: true }); ich.position.set(-3.2, 0, 0); g.add(ich); imStudio(g, { dreh: 0, hoehe: 0.12, rand: 1.05 }); } };
 for (const id of H.HORROR_IDS) { let obj = null; E["horror-" + id] = { gruppe: "Horrorfiguren (horror.js)", zeige: () => { obj = obj || H.horror(id); obj.visible = true; if (obj.userData.koerper) Fg.pose(obj, { ges: "froh" }); imStudio(obj, { dreh: -0.35, hoehe: 0.25, rand: 1.15 }); } }; }
+// Varianten (07.12., Folge 12): Gemüsesorten, Gemüsestand
+for (const art of ["karotte", "brokkoli", "gurke", "tomate", "rosenkohl"]) { let obj = null; E["objekt-gemuese-" + art] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.gemuese({ art }); imStudio(obj); } }; }
+{ let obj = null; E["objekt-marktstand-gemuese"] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.marktstand({ name: "GEMÜSE", markise: ["#ffffff", "#3aa84a"], ware: "gemuese" }); imStudio(obj); } }; }
 for (const [n, bau] of Object.entries(O.ALLE)) { let obj = null; E["objekt-" + n] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || bau(); imStudio(obj); } }; }
 for (const n of Object.keys(F)) E["figur-" + n] = { gruppe: "Figuren", zeige: () => { halter.clear(); const f = FIG[n]; f.visible = true; f.position.copy(STUDIO); f.rotation.set(0, -0.35, 0); Fg.pose(f, { armR: 0.3, ges: "froh" });
   const h = 4.3 * f.scale.y; blick(STUDIO.clone().add(V(-3.4 * h / 4, h * 0.66, 11 * h / 4)), STUDIO.clone().add(V(0, h * 0.56, 0))); studioLicht.intensity = 1.2; licht(1.5, "#fff0e0", STUDIO.clone().add(V(0, h * 0.5, 0))); } };

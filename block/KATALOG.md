@@ -256,3 +256,12 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **`LOGO.fortnite(x, w, h)`** (Schriftzug auf lila Sturmhimmel) und **`LOGO.fortniteSpiel(x, w, h, {banner, bannerFarbe, zahl, spieler})`** (Spielbild: Insel, Sturm, Figur, Anzeige; Banner „VERLOREN“/„#1 VICTORY ROYALE“, Countdown-Zahl) – für Fernseher (`leinwand` vor `STUBE.tv`), Tafel (`KLASSE.tafel.userData.zeichne`) und Riesenbildschirm.
 - **Riesenbildschirm mit eigenem Bild:** `Al.HANDY.wandSchirm.material = leinwand(9, 16, {leuchtet: true}).material` (Hochformat wie die Videowand; eine Leinwand davor verschwindet im Rahmen).
 - **Stube umstellen:** `STUBE.sofa` drehen (`rotation.y = π/2` → schaut zum Fernseher), Couchtisch als Gruppe bei Stube-lokal (0 | 0,3) finden und versetzen. Sitzen auf dem Sofa: Kind (skala 0,78) y 0,62, Papa (1,1) y 0,2.
+
+## Gemüse (07.12., Folge 12 „Gemüse“)
+- **`O.gemuese({art, saat})`**: `karotte` (≈ 1,0 m, liegt entlang x, Spitze +x, Rillen), `brokkoli` (≈ 0,8 m hoch), `gurke` (≈ 1,1 m, entlang x, Noppen), `tomate` (Ø 0,55 m, Kelchblätter), `rosenkohl` (Ø 0,34 m, Blattschichten). Unterkante y = 0 → auf Tischplatte (Küche: y 2,85) legen. Vorschau `objekt-gemuese-<art>`.
+- **`O.schuessel({art, n, radius})`**: weiße Schüssel mit Gemüse-Haufen; `userData.stuecke` einzeln ausblenden = „aufessen“ (Muster `aufessen` in `folge-12/szene.js`). In der Küche mit Skala 0,55–0,62 benutzen, sonst zu groß für Kinderfiguren.
+- **`O.tuete({text, farbe, offen})`**: Gummibärchen-Tüte mit Schweißnaht-Zacken und Bärchen-Druck, `offen: true` = Bärchen schauen oben raus. **`O.gummibaer({farbe})`** (≈ 0,2 m, glänzend), **`O.bonbon({farbe})`** (Glanzpapier, gedrehte Enden).
+- **`O.marktstand({ware: "gemuese", sorten})`**: Holzkisten mit Karotten, Brokkoli, Tomaten, Gurken, Rosenkohl; `userData.kisten[art]` einzeln ausblenden → „ausverkauft“. Vorschau `objekt-marktstand-gemuese`.
+- **Figuren-Option `bart`** (`true` = grau oder Farbe): Vollbart unter dem Mund mit Koteletten; Vorschau `figur-alt` (ich mit 51: grau, Brille, Bart, Kinderpulli, skala 1.0).
+- **Achtung `kopfzahl`-Höhe:** `hoehe` unter ≈ 2 steckt die Zahl im Kopf/Haar (unsichtbar) – für sitzende Figuren `hoehe: 2.1`.
+- **Aushang mit Kleingedrucktem:** `Al.leinwand(3.6, 4.6)` an der Rathaus-Front bei `BUNTDORF.pos(−64,5, 5,4, −20,55)` (über den Büschen), unterste Zeile mit 19-px-Schrift, davor eine leuchtende „Lupen“-Tafel.

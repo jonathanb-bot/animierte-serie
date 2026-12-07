@@ -656,7 +656,7 @@ export const suppenteller = ({ suppe = "#e0603a", teller = "#f8f8fa" } = {}) => 
 // Marktstand (30.11., Folge 6 „Nein“): Theke mit Kasse, vier Pfosten, gestreiftes Dach (Unterkante 6,3 m → Erwachsene passen darunter), Schild vorn.
 // ware: "brot" (Brötchen, Brote, Brezeln in Körben) | "eis" (Glas-Vitrine mit 8 Eiswannen) | null. Front schaut nach +z, Verkäufer steht hinten (lokal z ≈ −1,6).
 // Theke 5,6 × 1,6 m, Oberkante 2,3 m. userData.kasse = Kassen-Display (leinwand-artige Fläche, Material tauschbar), userData.schild = Schild-Fläche.
-export const marktstand = ({ name = "BÄCKER", markise = ["#ffffff", "#e84a6a"], ware = "brot", holz = "#c8925a", breite = 5.6 } = {}) => {
+export const marktstand = ({ name = "BÄCKER", markise = ["#ffffff", "#e84a6a"], ware = "brot", holz = "#c8925a", breite = 5.6, sorten = null } = {}) => {
   const g = new THREE.Group(), hm = mat(holz, 0.65), hd = mat("#8a5a32", 0.6);
   an(g, rb(breite, 2.1, 1.6, 0.08, hm), 0, 1.05, 0); an(g, rb(breite + 0.2, 0.16, 1.8, 0.04, mat("#f4f0e8", 0.45)), 0, 2.2, 0);
   for (let i = 0; i < 6; i++) an(g, bx(0.06, 1.7, 0.02, hd), -breite / 2 + 0.47 + i * (breite - 0.94) / 5, 1.05, 0.81);   // Bretterfugen vorn
@@ -680,6 +680,13 @@ export const marktstand = ({ name = "BÄCKER", markise = ["#ffffff", "#e84a6a"],
     const EIS = ["#f8c8d8", "#8a5a3a", "#fff2c8", "#9ae0a0", "#f0e060", "#c8a0f0", "#f89a7a", "#a8e0f8"];
     EIS.forEach((c, i) => { const x = -0.7 - (breite - 1.6) / 2 + 0.36 + (i % 4) * ((breite - 2.3) / 3), z = i < 4 ? 0.28 : -0.28; an(g, rb(0.62, 0.2, 0.48, 0.03, metall("#cfd2d8")), x, 2.45, z);
       const e = an(g, kugel(0.26, mat(c, 0.55), 14), x, 2.55, z); e.scale.set(1.1, 0.5, 0.85); }); }
+  if (ware === "gemuese") {   // 07.12., Folge 12: Holzkisten mit Gemüse; userData.kisten[art] = Inhalt (einzeln ausblenden → „ausverkauft“)
+    g.userData.kisten = {}; const SORTEN = sorten ?? ["karotte", "brokkoli", "tomate", "gurke", "rosenkohl"], kb = (breite - 1.7) / SORTEN.length;
+    SORTEN.forEach((art, i) => { const kx = -breite / 2 + 0.35 + kb * (i + 0.5); const k = new THREE.Group(); an(g, k, kx, 2.3, 0.1);
+      an(k, bx(kb - 0.08, 0.06, 1.1, mat("#b8824a", 0.7)), 0, 0.03, 0); for (const s of [-1, 1]) { an(k, bx(kb - 0.08, 0.3, 0.06, mat("#c8925a", 0.7)), 0, 0.18, s * 0.52); an(k, bx(0.06, 0.3, 1.1, mat("#c8925a", 0.7)), s * (kb / 2 - 0.07), 0.18, 0); }
+      const inh = new THREE.Group(); k.add(inh); g.userData.kisten[art] = inh; const r = zufall(i + 5), n = art === "rosenkohl" ? 14 : art === "tomate" ? 6 : 5;
+      for (let j = 0; j < n; j++) { const s = gemuese({ art, saat: j + i * 7 }); const sk = art === "karotte" || art === "gurke" ? Math.min(1, (kb - 0.2) / 1.1) : 1; s.scale.setScalar(sk);
+        s.position.set((r() - 0.5) * (kb - 0.45), 0.06 + (j % 2) * 0.08, (r() - 0.5) * 0.65); s.rotation.y = art === "karotte" || art === "gurke" ? (r() - 0.5) * 0.5 : r() * 6; inh.add(s); } }); }
   return g; };
 // Eiswaffel mit Kugeln (30.11., Folge 6): Unterkante = Waffelspitze bei y = 0, etwa 0,9 m hoch. In die Hand: position = handPos, rotation passend.
 export const eiswaffel = ({ kugeln = ["#f8c8d8", "#8a5a3a"], waffel = "#d8a050" } = {}) => { const g = new THREE.Group();
@@ -781,3 +788,50 @@ export const hoergeraet = ({ farbe = "#e8c8a8" } = {}) => { const g = new THREE.
   const b = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 10, 20, Math.PI * 1.1), m), 0, 0, 0); b.rotation.y = Math.PI / 2; b.rotation.x = -0.3;
   const led = leucht(0.3, 2.2, 0.5); an(g, kugel(0.022, led, 10), 0, 0.1, -0.03); g.userData.led = led; return g; };
 Object.assign(ALLE, { konsole, controller, lowboard, hoergeraet });
+
+// ---------- Gemüse und Süßes (07.12., Folge 12 „Gemüse“) ----------
+// Gemüse einzeln, Maßstab Blockfigur (Hand ≈ 0,96 m): art "karotte" (≈ 1,0 m lang, liegt entlang x, Spitze bei +x), "brokkoli" (≈ 0,8 m hoch),
+// "gurke" (≈ 1,1 m, entlang x), "tomate" (Ø 0,55 m), "rosenkohl" (Ø 0,34 m, Blätter in Schichten). Unterkante bei y = 0 (liegend).
+export const gemuese = ({ art = "karotte", saat = 3 } = {}) => { const g = new THREE.Group(), r = zufall(saat);
+  if (art === "karotte") { const k = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.95, 14).rotateZ(-Math.PI / 2), mat("#f07a1a", 0.55)), 0, 0.17, 0);
+    for (let i = 0; i < 4; i++) { const x = -0.3 + i * 0.18, rr = 0.17 * (0.475 - x) / 0.95; const ri = an(g, new THREE.Mesh(new THREE.TorusGeometry(rr, 0.008, 6, 20), mat("#d8641a", 0.6)), x, 0.17, 0); ri.rotation.y = Math.PI / 2; }
+    for (let i = 0; i < 4; i++) { const b = an(g, rb(0.06, 0.42, 0.14, 0.03, mat(i % 2 ? "#3aa84a" : "#4ac85a", 0.7)), -0.52 - 0.12, 0.2 + 0.05, (i - 1.5) * 0.06); b.rotation.z = 1.2 + (i - 1.5) * 0.18; b.rotation.x = (i - 1.5) * 0.3; } }
+  else if (art === "brokkoli") { an(g, zyl(0.1, 0.14, 0.45, mat("#8ac86a", 0.7), 12), 0, 0.22, 0); const km = mat("#2e8a3a", 0.85), kh = mat("#3aa84a", 0.85);
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, rr = i ? 0.17 + r() * 0.05 : 0; an(g, kugel(0.16 + r() * 0.05, i % 2 ? km : kh, 12), Math.cos(a) * rr, 0.6 + (i ? 0 : 0.08) + r() * 0.05, Math.sin(a) * rr); } }
+  else if (art === "gurke") { const k = an(g, new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.8, 6, 14).rotateZ(Math.PI / 2), mat("#2e6a2a", 0.5)), 0, 0.15, 0);
+    for (let i = 0; i < 10; i++) an(g, kugel(0.025, mat("#4a8a3a", 0.6), 6), -0.4 + i * 0.09, 0.15 + Math.sin(i * 2.1) * 0.1, 0.13 * Math.cos(i * 2.1)); }
+  else if (art === "tomate") { const k = an(g, kugel(0.27, new THREE.MeshPhysicalMaterial({ color: "#e83a2a", roughness: 0.3, clearcoat: 0.8 }), 18), 0, 0.26, 0); k.scale.set(1, 0.85, 1);
+    for (let i = 0; i < 5; i++) { const b = an(g, rb(0.05, 0.02, 0.16, 0.01, mat("#3a8a3a", 0.7)), Math.cos(i * 1.256) * 0.06, 0.49, Math.sin(i * 1.256) * 0.06); b.rotation.y = -i * 1.256; } an(g, zyl(0.02, 0.02, 0.08, mat("#3a8a3a", 0.7), 6), 0, 0.53, 0); }
+  else if (art === "rosenkohl") { const k1 = mat("#7ab84a", 0.8), k2 = mat("#5a9a3a", 0.8); an(g, kugel(0.15, k1, 14), 0, 0.17, 0);
+    for (let i = 0; i < 5; i++) { const a = i * 1.257 + r() * 0.3; const b = an(g, kugel(0.1, i % 2 ? k2 : k1, 10), Math.cos(a) * 0.08, 0.13 + (i % 2) * 0.05, Math.sin(a) * 0.08); b.scale.set(1, 1.15, 0.55); b.rotation.y = -a + Math.PI / 2; }
+    an(g, zyl(0.05, 0.06, 0.05, mat("#c8d8a0", 0.8), 10), 0, 0.03, 0); }
+  return g; };
+// Schüssel voll Gemüse (Rosenkohl-Berg usw.): art wie gemuese, n Stück als Haufen. Ø ≈ 1,6 m, Unterkante y = 0. userData.stuecke = einzelne Teile (ausblendbar zum „Aufessen“).
+export const schuessel = ({ art = "rosenkohl", n = 26, farbe = "#f4f0e8", radius = 0.8 } = {}) => { const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: farbe, roughness: 0.3, clearcoat: 0.6, side: THREE.DoubleSide });
+  an(g, new THREE.Mesh(new THREE.SphereGeometry(radius, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2.4), m), 0, radius * 0.92, 0);
+  an(g, zyl(radius * 0.4, radius * 0.45, 0.08, m, 24), 0, 0.04, 0); const r = zufall(11); g.userData.stuecke = [];
+  for (let i = 0; i < n; i++) { const lage = Math.floor(i / 9), rr = (radius * 0.7 - lage * 0.18) * Math.sqrt(r()), a = r() * 6.283; const s = gemuese({ art, saat: i + 2 });
+    s.scale.setScalar(art === "rosenkohl" ? 1 : 0.5); s.position.set(Math.cos(a) * rr, radius * 0.55 + lage * 0.2 + r() * 0.05, Math.sin(a) * rr); s.rotation.y = r() * 6; g.add(s); g.userData.stuecke.push(s); }
+  return g; };
+// Tüte Gummibärchen: Kissen-Form mit gezackten Schweißnähten oben/unten, bunter Druck (Bärchen + Schriftzug), ≈ 0,9 × 1,2 m. Vorne = +z, Unterkante y = 0.
+// text: Schriftzug (vorher B.T(...) auflösen). offen: oben aufgerissen (Bärchen schauen raus).
+export const tuete = ({ text = "GUMMIBÄRCHEN", farbe = "#e83a3a", offen = false } = {}) => { const g = new THREE.Group();
+  const t = tex(512, 640, (x, w, h) => { const v = x.createLinearGradient(0, 0, 0, h); v.addColorStop(0, farbe); v.addColorStop(1, new THREE.Color(farbe).multiplyScalar(0.7).getStyle()); x.fillStyle = v; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#ffd23a"; x.beginPath(); x.ellipse(w / 2, h * 0.3, w * 0.44, h * 0.12, -0.08, 0, 7); x.fill(); x.fillStyle = farbe; let px = 78; x.font = `900 ${px}px 'Inter Display', Inter, sans-serif`;
+    while (x.measureText(text).width > w * 0.8 && px > 30) { px -= 4; x.font = `900 ${px}px 'Inter Display', Inter, sans-serif`; } x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, w / 2, h * 0.3 + 4);
+    const bf = ["#ffd23a", "#4ad86a", "#ffffff", "#ff8a3a", "#e8e8ff"]; [[0.3, 0.62], [0.55, 0.58], [0.75, 0.68], [0.42, 0.8], [0.66, 0.86]].forEach(([bxp, byp], i) => { const cx = w * bxp, cy = h * byp; x.fillStyle = bf[i];
+      x.beginPath(); x.ellipse(cx, cy, 34, 42, 0, 0, 7); x.fill(); x.beginPath(); x.arc(cx, cy - 52, 26, 0, 7); x.fill(); for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 20, cy - 72, 10, 0, 7); x.fill(); x.beginPath(); x.arc(cx + s * 34, cy - 12, 11, 0, 7); x.fill(); x.beginPath(); x.arc(cx + s * 18, cy + 40, 12, 0, 7); x.fill(); }
+      x.fillStyle = "rgba(0,0,0,0.6)"; x.beginPath(); x.arc(cx - 9, cy - 56, 3.5, 0, 7); x.arc(cx + 9, cy - 56, 3.5, 0, 7); x.fill(); }); });
+  const m = new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.25, clearcoat: 0.9 }); const k = an(g, rb(0.9, 1.05, 0.22, 0.1, m), 0, 0.6, 0); k.scale.z = 1;
+  const nm = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(farbe).multiplyScalar(0.85), roughness: 0.3, clearcoat: 0.8 });
+  for (const y of [0.06, 1.13]) for (let i = 0; i < 9; i++) { const z = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.08, 4), nm), -0.4 + i * 0.1, y + (y > 1 ? 0.03 : -0.03), 0); if (y < 1) z.rotation.z = Math.PI; z.scale.z = 0.4; }
+  if (offen) { const bf = ["#ffd23a", "#4ad86a", "#ff5a3a", "#ff8a3a"]; for (let i = 0; i < 4; i++) { const b = gummibaer({ farbe: bf[i] }); b.scale.setScalar(0.9); b.position.set(-0.24 + i * 0.16, 1.05 + (i % 2) * 0.06, 0); b.rotation.z = (i - 1.5) * 0.25; g.add(b); } }
+  return g; };
+// einzelnes Gummibärchen (≈ 0,2 m hoch, durchscheinend glänzend). Unterkante y = 0.
+export const gummibaer = ({ farbe = "#ff5a3a" } = {}) => { const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: farbe, roughness: 0.15, clearcoat: 1, transmission: 0.15, thickness: 0.1 });
+  const k = an(g, kugel(0.055, m, 12), 0, 0.07, 0); k.scale.set(1, 1.2, 0.8); an(g, kugel(0.045, m, 12), 0, 0.165, 0); for (const s of [-1, 1]) { an(g, kugel(0.018, m, 8), s * 0.03, 0.205, 0); an(g, kugel(0.022, m, 8), s * 0.05, 0.1, 0.01); an(g, kugel(0.024, m, 8), s * 0.03, 0.02, 0.01); }
+  return g; };
+// Praline/Bonbon in Glanzpapier mit gedrehten Enden (≈ 0,35 m breit). Unterkante y = 0.
+export const bonbon = ({ farbe = "#e84ac8" } = {}) => { const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: farbe, roughness: 0.15, clearcoat: 1, metalness: 0.2 });
+  const k = an(g, kugel(0.09, m, 14), 0, 0.09, 0); k.scale.set(1.2, 1, 1); for (const s of [-1, 1]) { const e = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.1, 8), m), s * 0.15, 0.09, 0); e.rotation.z = s * Math.PI / 2; } return g; };
+Object.assign(ALLE, { gemuese, schuessel, tuete, gummibaer, bonbon });
