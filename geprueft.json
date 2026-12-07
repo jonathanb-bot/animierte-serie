@@ -2502,6 +2502,12 @@
    "bild_s": 88.13,
    "ton_s": 88.13,
    "lufs": -15.1
+  },
+  "taeglich/block-b12.mp4": {
+   "ok": true,
+   "bild_s": 71.67,
+   "ton_s": 71.66,
+   "lufs": -15.5
   }
  },
  "serien": {
@@ -2902,6 +2908,10 @@
   "block-b11-en": {
    "titel": "In my town, you get $100 for every hour of gaming – but every lost round costs $1,000",
    "datei": "taeglich/block-b11-en.mp4"
+  },
+  "block-b12": {
+   "titel": "In meiner Stadt bekommst du 50 € für jedes Gemüse – aber jede Süßigkeit macht dich ein Jahr älter",
+   "datei": "taeglich/block-b12.mp4"
   }
  },
  "taeglich_staffeln": {
