@@ -147,11 +147,11 @@ const KE = kasten(2600, -1400, 16, 12, 9, std({ map: ziegel(4, 2), roughness: 0.
   for (let i = 0; i < 9; i++) { const st = box(0.5, (i + 1) * 0.555, 2.6, std({ color: i % 2 ? "#9a8a78" : "#a89880", roughness: 0.85 })); st.position.set(-8.75 - 0.25 - i * 0.5, (i + 1) * 0.555 / 2, -3.0); g.add(st); KE.stufen.push(st); }
   const bodenTH = box(1.0, 0.2, 2.6, th); bodenTH.position.set(-8.5, -0.1, -3.0); g.add(bodenTH);
   const flur = box(6, 0.2, 6, std({ color: "#b8a080", roughness: 0.8 })); flur.position.set(-16.5, 4.9, -3.0); g.add(flur);
-  for (const sz of [-1, 1]) { const tw = box(13, 11, 0.25, std({ color: "#e8dcc4", roughness: 0.9 })); tw.position.set(-14.5, 4.5, -3.0 + sz * 1.42); g.add(tw); }
-  const decke = box(13, 0.2, 3.1, std({ color: "#e8e4dc", roughness: 0.9 })); decke.position.set(-14.5, 10.0, -3.0); g.add(decke);
-  const ende = box(0.3, 11, 3.1, std({ color: "#e8dcc4", roughness: 0.9 })); ende.position.set(-21, 4.5, -3.0); g.add(ende);
+  for (const sz of [-1, 1]) { const tw = box(13, 13, 0.25, std({ color: "#e8dcc4", roughness: 0.9 })); tw.position.set(-14.5, 5.5, -3.0 + sz * 1.42); g.add(tw); }
+  const decke = box(13, 0.2, 3.1, std({ color: "#e8e4dc", roughness: 0.9 })); decke.position.set(-14.5, 12.0, -3.0); g.add(decke);
+  const ende = box(0.3, 13, 3.1, std({ color: "#e8dcc4", roughness: 0.9 })); ende.position.set(-21, 5.5, -3.0); g.add(ende);
   KE.tl = new THREE.PointLight("#ffd8a8", 0, 9, 1.6); KE.tl.position.set(-9.6, 4.2, -3.0); g.add(KE.tl);
-  KE.flurL = new THREE.PointLight("#9ab0ff", 0, 16, 1.5); KE.flurL.position.set(-12.5, 8.5, -3.0); g.add(KE.flurL);
+  KE.flurL = new THREE.PointLight("#9ab0ff", 0, 16, 1.5); KE.flurL.position.set(-13.5, 10.5, -3.0); g.add(KE.flurL);
   // meine Zimmertür oben im Flur (Hausschuhe davor)
   KE.zimmertuer = Al.leinwand(2.6, 4.2, { px: 512 }); KE.zimmertuer.position.set(-17.5, 7.0, -1.76); KE.zimmertuer.rotation.y = Math.PI; g.add(KE.zimmertuer);
   KE.zimmertuer.userData.zeichne((x, w, h) => { x.fillStyle = "#f4efe4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#c8bca8"; x.lineWidth = 12; x.strokeRect(30, 30, w - 60, h * 0.42); x.strokeRect(30, h * 0.5, w - 60, h * 0.45);
@@ -377,7 +377,7 @@ const tuerOffen = (a = 1) => { KE.auf(a); KE.flurL.intensity = 18; };
 const T_AUS0 = wz("aus", 0) - 0.6;
 // 0 Stadt hell → um Punkt zehn geht überall der Strom aus (Luft über dem Platz, unser Haus golden)
 sh(E[0] + 0.1, (t, q) => { nacht("welle", T_AUS0); hausLeuchtet(1); uhrzeit(t < T_AUS0 + 0.2 ? "21:59" : "22:00", t < T_AUS0 + 0.2 ? "9:59 PM" : "10:00 PM");
-  kamera.luft(q, V(HAUS.x, 10, HF - 30), 170, 150, 120, 104, Math.PI - 0.4, Math.PI - 0.2, 54); NACHT_L(); });
+  kamera.fahrt(q, V(HAUS.x - 6, 110, -40), V(HAUS.x - 2, 92, -26), V(HAUS.x, 14, HF), V(HAUS.x, 18, HF), 54); NACHT_L(); });
 // 1 Straße für Straße (Straße mit Laternen, Fenster gehen aus)
 sh(E[1] + 0.1, (t, q) => { nacht("welle", T_AUS0); hausLeuchtet(1); kamera.fahrt(q, V(-60, 4, 40), V(-60, 5, 20), V(-60, 6, -120), V(-58, 8, -140), 52); NACHT_L(); wisch(t, 1); });
 // 2 Nur ein Haus leuchtet: unseres
@@ -440,7 +440,7 @@ sh(E[20] + 0.1, (t, q) => { stube(); tvBild.visible = true; opaSessel("ernst", {
   kamera.fahrt(q, loc(ST, 2.5, 4.0, 3.8), loc(ST, 1.6, 4.4, 2.8), loc(ST, -3.2, 3.6, -1.4), loc(ST, -1.8, 5.0, -5.6), 46); RAUM_L(); wisch(t, 20); });
 // 21 Opa nimmt seine Thermoskanne und geht in den Keller (Treppenhaus runter)
 sh(E[21] + 0.1, (t, q) => { keller(0); KE.auf(0); KE.flurL.intensity = 8; KE.tl.intensity = 6; const w = easeIO((t - Z[21]) / (E[21] - Z[21]));
-  const x = lerp(-16.5, -10.0, w);
+  const x = lerp(-16.5, -11.6, w);
   stell(opa, KEL(x, stufeY(x), -3.0), Math.PI / 2, { lauf: 0.5, phase: t * 4, ges: "ernst", armR: 0.6 });
   KE.kanne.visible = true; KE.kanne.position.copy(Fg.handPos(opa, true)).sub(KE.g.position).add(V(0, -0.3, 0));
   kamera.fahrt(q, KEL(-8.6, 1.6, -2.0), KEL(-8.7, 1.8, -2.1), KEL(-14.5, 8.4, -3.0), KEL(-11.0, 4.6, -3.0), 58); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 21); });
@@ -454,8 +454,8 @@ sh(E[24] + 0.1, (t, q) => { keller(1); KE.auf(0); KE.flurL.intensity = 6; KE.kan
   stell(ichPyj, KEL(x, stufeY(x), -3.0), Math.PI / 2, { lauf: 0.35, phase: t * 3, ges: "angst", armL: 0.7, armR: 0.7, neig: 0.15 });
   kamera.fahrt(q, KEL(-9.0, 2.6, -2.2), KEL(-9.2, 3.0, -2.3), Fg.kopfPos(ichPyj), Fg.kopfPos(ichPyj), 50); licht(0.35, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 24); });
 // 25 Durchs Schlüsselloch: warmes gelbes Licht, Geräusch wie ein Zug
-sh(E[25] + 0.1, (t, q) => { keller(1); KE.auf(0); KE.flurL.intensity = 5; stell(ichPyj, KEL(-8.7, 0, -2.5), Math.PI / 2 + 0.25, { ges: "staunen", neig: 0.35, kopfNeig: 0.2 });
-  kamera.fahrt(q, KEL(-8.35, 2.7, -4.05), KEL(-8.35, 2.5, -3.95), Fg.kopfPos(ichPyj).add(V(0, -0.4, 0)), KEL(-8.2, 2.0, -2.3), 50); licht(0.3, "#ffd090", 0.3, "#8aa0ff"); wisch(t, 25); });
+sh(E[25] + 0.1, (t, q) => { keller(1); KE.auf(0); KE.flurL.intensity = 5; stell(ichPyj, KEL(-9.1, 0, -2.4), Math.PI / 2 + 0.25, { ges: "staunen", neig: 0.35, kopfNeig: 0.2 });
+  ichPyj.visible = false; kamera.fahrt(q, KEL(-9.8, 2.4, -2.4), KEL(-9.2, 2.0, -2.3), KEL(-8.05, 1.75, -2.1), KEL(-8.05, 1.72, -2.1), 36); licht(0.3, "#ffd090", 0.3, "#8aa0ff"); wisch(t, 25); });
 // 26 Jemand atmet schwer (mein Gesicht im Schlüsselloch-Licht)
 sh(E[26] + 0.3, (t, q) => { keller(1); KE.auf(0); KE.flurL.intensity = 4; stell(ichPyj, KEL(-8.7, 0, -2.5), Math.PI / 2 + 0.25, { ges: "angst", neig: 0.35, kopfNeig: 0.2, atmen: 1 });
   funkenL.position.copy(KEL(-8.3, 1.8, -2.2)); funkenL.color.set("#ffb060"); funkenL.intensity = 6 + 2 * Math.sin(t * 3); nah(q, ichPyj, 3.6, -0.6, 0.2, 44); licht(0.25, "#ffc070", 0.2, "#8aa0ff"); wisch(t, 26); });
@@ -550,7 +550,7 @@ sh(E[48] + 0.1, (t, q) => { kueche(); stell(opa, loc(KU, -1.0, 0, 1.6), 0.3, { g
   opa.position.x += 0.03 * Math.sin(t * 27); kamera.fahrt(q, loc(KU, 1.6, 3.0, 5.6), loc(KU, 1.2, 2.8, 4.8), loc(KU, -1.0, 2.6, 1.6), loc(KU, -1.0, 2.8, 1.6), 50); RAUM_L(); wisch(t, 48); });
 // 49 Ich frage ihn, was er da unten macht – er lächelt nur
 sh(E[49] + 0.1, (t, q) => { kueche(); KU.schale.visible = false; stell(opa, loc(KU, -1.0, 0, 1.6), 0.3, { ges: t > wz("gelächelt", 49) - 0.6 ? "froh" : "muede", kopfNeig: 0.1 }); stell(ichPyj, loc(KU, 2.2, 0, 1.2), -Math.PI / 2 - 0.3, { ges: Fg.mund(t), armL: 0.8, armLz: 0.3 });
-  kamera.fahrt(q, loc(KU, 0.4, 3.8, 4.4), loc(KU, 0.2, 3.7, 4.2), loc(KU, 0.4, 3.0, 1.4), loc(KU, 0.2, 3.1, 1.4), 54); RAUM_L(); wisch(t, 49); });
+  kamera.fahrt(q, loc(KU, 0.4, 3.8, 4.4), loc(KU, 0.2, 3.7, 4.2), loc(KU, 0.4, 3.0, 1.4), loc(KU, 0.2, 3.1, 1.4), 64); RAUM_L(); wisch(t, 49); });
 // 50 Opa (Gacrux): „Ich passe auf, dass es bei dir nie dunkel wird.“
 sh(E[50] + 0.35, (t, q) => { kueche(); KU.schale.visible = false; stell(opa, loc(KU, -1.0, 0, 1.6), 0.3, { ges: Fg.mund(t) === "reden" ? "reden" : "froh", kopfNeig: 0.15, armR: 0.7, armRz: -0.2 }); stell(ichPyj, loc(KU, 2.2, 0, 1.2), -Math.PI / 2 - 0.3, { ges: "staunen" });
   kamera.fahrt(q, loc(KU, -2.6, 3.9, 4.3), loc(KU, -2.4, 3.8, 4.0), Fg.kopfPos(opa).add(V(0, -0.2, 0)), Fg.kopfPos(opa).add(V(0, -0.15, 0)), 44); RAUM_L(); wisch(t, 50); });
@@ -597,7 +597,7 @@ sh(E[61] + 0.1, (t, q) => { nacht(); hausLeuchtet(1); familieTuer("staunen"); co
 sh(E[62] + 0.1, (t, q) => { nacht(); hausLeuchtet(1); familieTuer("staunen", "angst", "angst"); stell(bm, DOOR(-2, 0, -7.6), 0.7, { ges: Fg.mund(t) === "reden" ? "schreien" : "ernst", armR: 1.5, armRz: -0.1 });
   kamera.fahrt(q, DOOR(4.8, 4.6, -6.4), DOOR(4.4, 4.5, -6.6), Fg.kopfPos(bm).add(V(0, -0.3, 0)), Fg.kopfPos(bm).add(V(0, -0.3, 0)), 48); GOLD_L(); wisch(t, 62); });
 // 63 Sonst verlieren Sie Ihre Arbeit – und Ihre Wohnung gleich mit
-sh(E[63] + 0.3, (t, q) => { nacht(); hausLeuchtet(1); familieTuer("angst", "traurig", "angst"); stell(bm, DOOR(-2, 0, -7.6), 0.7, { ges: "ernst", armR: 1.5, armRz: -0.1 }); nah(q, papa, 5.0, 0.8, 0.2, 44); GOLD_L(); wisch(t, 63); });
+sh(E[63] + 0.3, (t, q) => { nacht(); hausLeuchtet(1); familieTuer("angst", "traurig", "angst"); stell(bm, DOOR(-2, 0, -7.6), 0.7, { ges: "ernst", armR: 1.5, armRz: -0.1 }); kamera.fahrt(q, DOOR(1.2, 4.4, -9.4), DOOR(1.3, 4.3, -8.6), Fg.kopfPos(papa).add(V(0, -0.3, 0)), Fg.kopfPos(papa).add(V(0, -0.3, 0)), 44); GOLD_L(); wisch(t, 63); });
 // 64 Papa guckt nur auf seine Schuhe
 sh(E[64] + 0.1, (t, q) => { nacht(); hausLeuchtet(1); familieTuer("traurig", "traurig", "traurig"); Fg.pose(papa, { ges: "traurig", kopfNeig: 0.55 }); kamera.fahrt(q, DOOR(0.4, 1.4, -8.6), DOOR(0.8, 1.6, -8.0), DOOR(1.6, 3.6, -3.0), DOOR(1.6, 4.4, -3.0), 48); GOLD_L(); wisch(t, 64); });
 // 65 Spät in der Nacht höre ich ihn in der Küche (ich lausche an der Tür)
@@ -629,16 +629,16 @@ sh(E[71] + 0.1, (t, q) => { nacht("an"); hausLeuchtet(1); kwWagen.visible = true
 // 72 Opa im Sessel, so müde, dass er kaum aufstehen kann
 sh(E[72] + 0.1, (t, q) => { stube(8); opaSessel("muede", { kopfNeig: 0.35 }); wanduhrZ("21:56"); kamera.fahrt(q, loc(ST, -1.2, 3.2, 3.8), loc(ST, -1.8, 3.0, 3.0), Fg.kopfPos(opa).add(V(0, -0.6, 0)), Fg.kopfPos(opa).add(V(0, -0.5, 0)), 46); RAUM_L(0.4); wisch(t, 72); });
 // 73 Um zwei vor zehn versucht er es trotzdem – zur Kellertür (Flur, oben an der Treppe)
-sh(E[73] + 0.1, (t, q) => { keller(0); KE.auf(0); KE.flurL.intensity = 14; uhrzeit("21:58", "9:58 PM"); const w = easeIO((t - Z[73] - 0.6) / (E[73] - Z[73] - 0.6)); const x = lerp(-18.5, -13.8, w);
+sh(E[73] + 0.1, (t, q) => { keller(0); KE.auf(0); KE.flurL.intensity = 14; uhrzeit("21:58", "9:58 PM"); const w = easeIO((t - Z[73] - 0.6) / (E[73] - Z[73] - 0.6)); const x = lerp(-19.5, -15.4, w);
   stell(opa, KEL(x, stufeY(x), -3.0), Math.PI / 2, { lauf: 0.35, phase: t * 2.5, ges: "muede", neig: 0.2 }); stell(ichPyj, KEL(-19.2, 5, -2.4), Math.PI / 2 + 0.3, { ges: "traurig" });
-  kamera.fahrt(q, KEL(-12.2, 8.6, -2.2), KEL(-12.6, 8.4, -2.4), Fg.kopfPos(opa).add(V(0, -0.6, 0)), Fg.kopfPos(opa).add(V(0, -0.6, 0)), 54); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 73); });
+  kamera.fahrt(q, KEL(-11.4, 10.4, -2.6), KEL(-11.8, 10.2, -2.7), Fg.kopfPos(opa).add(V(0, -0.8, 0)), Fg.kopfPos(opa).add(V(0, -0.8, 0)), 56); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 73); });
 // 74 Auf der Treppe bleibt er stehen – seine Beine wollen nicht mehr
 sh(E[74] + 0.1, (t, q) => { keller(0); KE.auf(0); KE.flurL.intensity = 10; KE.tl.intensity = 10; const k = easeIO((t - wz("stehen", 74)) / 1.0); stell(opa, KEL(-11.0, stufeY(-11.0), -3.0), Math.PI / 2, { ges: k > 0.3 ? "schwitzen" : "muede", neig: 0.2 + 0.25 * k, kopfNeig: 0.3, armL: 0.6 * k, armLz: 0.5 * k });
   kamera.fahrt(q, KEL(-8.7, 2.2, -2.0), KEL(-8.8, 2.4, -2.2), Fg.kopfPos(opa).add(V(0, -1.2, 0)), Fg.kopfPos(opa).add(V(0, -1.0, 0)), 52); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 74); });
 // 75 Er setzt sich auf eine Stufe und drückt mir seinen Schlüssel in die Hand
 sh(E[75] + 0.1, (t, q) => { keller(0); KE.auf(0); KE.flurL.intensity = 10; KE.tl.intensity = 10; opaTreppe("muede", { armR: 1.1 }); stell(ichPyj, KEL(-8.7, 0, -3.8), -Math.PI / 2 + 0.2, { ges: "staunen", armL: 1.1, armLz: -0.2 });
   schluessel.visible = true; schluessel.position.copy(Fg.handPos(opa, true).lerp(Fg.handPos(ichPyj, false), easeIO((t - wz("schlüssel", 75)) / 0.8))).add(V(0, 0.2, 0));
-  kamera.fahrt(q, KEL(-8.4, 2.6, -2.0), KEL(-8.5, 2.8, -2.1), KEL(-9.8, 3.4, -3.2), KEL(-9.8, 3.6, -3.2), 56); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 75); });
+  kamera.fahrt(q, KEL(-14.2, 7.8, -2.6), KEL(-13.8, 7.6, -2.6), KEL(-9.2, 2.6, -3.4), KEL(-9.2, 2.8, -3.4), 48); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 75); });
 // 76 Opa (Gacrux): „Du musst treten. Ganz schnell. Bevor der Hebel fällt.“
 sh(E[76] + 0.35, (t, q) => { keller(0); KE.auf(0); KE.flurL.intensity = 10; KE.tl.intensity = 10; opaTreppe(Fg.mund(t) === "reden" ? "reden" : "ernst", { armR: 1.6, kopfNeig: 0 }); kamera.fahrt(q, KEL(-8.6, 4.6, -2.2), KEL(-8.7, 4.5, -2.3), Fg.kopfPos(opa).add(V(0, -0.2, 0)), Fg.kopfPos(opa).add(V(0, -0.15, 0)), 44); licht(0.55, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 76); });
 // 77 Treten? Ich schließe auf – und sehe es (Tür geht auf, Licht von innen)
@@ -670,7 +670,7 @@ sh(E[84] + 0.3, (t, q) => { rueck(); const an = ease((t - wz("dunkel", 84) - 0.2
   kamera.fahrt(q, ZI(4.4, 4.6, -4.8), ZI(4.0, 4.4, -4.4), ZI(1.5, 3.0, -1.6), ZI(1.5, 3.2, -1.4), 50); licht(0.3 + 0.4 * an, "#ffc890", 0.4, "#8aa0ff"); wisch(t, 84); });
 // 85 Ich setze mich auf das Fahrrad – meine Füße kommen kaum an die Pedale
 sh(E[85] + 0.1, (t, q) => { kellerHell(0); kellerIch(t, 0, "ernst", ichPyj); ichPyj.userData.beinL.rotation.x = -0.5; ichPyj.userData.beinR.rotation.x = -0.9;
-  kamera.fahrt(q, KEL(1.2, 1.0, 5.2), KEL(1.2, 1.4, 4.4), KEL(1.0, 1.4, 0.6), KEL(1.0, 2.8, 0.6), 50); licht(0.5, "#ffd8a0", 0.3, "#8aa0ff"); wisch(t, 85); });
+  kamera.fahrt(q, KEL(1.2, 3.4, 6.0), KEL(1.2, 3.6, 5.2), KEL(1.2, 3.0, 0.6), KEL(1.2, 3.2, 0.6), 50); licht(0.5, "#ffd8a0", 0.3, "#8aa0ff"); wisch(t, 85); });
 // 86 Im Kraftwerk: zehn Uhr – Papa zieht den Hebel
 const T_HEB86 = wz("gezogen", 86) - 0.3;
 sh(E[86] + 0.1, (t, q) => { leit(); const a = easeIO((t - T_HEB86) / 0.5); hebel(a); tafelZeichnen(1 - easeIO((t - T_HEB86 - 0.3) / 0.8), 1); uhrZeigen(t < wz("zehn", 86) ? "21:59" : "22:00", t >= wz("zehn", 86));
@@ -703,7 +703,7 @@ sh(E[93] + 0.1, (t, q) => { nacht(); hausLeuchtet(1); stell(bm, DOOR(-3, 0, -9),
 // 94 Er stürmt mit Papa ins Haus – die Treppe runter, direkt in den Keller
 sh(wz("treppe", 94) - 0.1, (t, q) => { nacht(); hausLeuchtet(1); const w = easeIO((t - Z[94]) / 1.6); stell(bm, DOOR(lerp(-3, -0.6, w), 0, lerp(-9, -1.2, w)), 0.25, { renn: 1, phase: t * 9, ges: "schreien" }); stell(papaH, DOOR(lerp(-6, -2.6, w), 0, lerp(-7, -1.0, w)), 0.4, { renn: 1, phase: t * 9 + 1, ges: "angst" });
   kamera.fahrt(q, DOOR(-4, 4.2, -17), DOOR(-3, 4.0, -15), DOOR(-1, 3, -1), DOOR(-1, 3, -1), 50); GOLD_L(); wisch(t, 94); });
-sh(E[94] + 0.1, (t, q) => { kellerHell(0.35); kellerIch(t, 1.6, "schwitzen", ichPyj); const w = easeIO((t - wz("treppe", 94)) / (E[94] - wz("treppe", 94))); const x = lerp(-17, -12.5, w);
+sh(E[94] + 0.1, (t, q) => { kellerHell(0.35); opa.visible = false; kellerIch(t, 1.6, "schwitzen", ichPyj); const w = easeIO((t - wz("treppe", 94)) / (E[94] - wz("treppe", 94))); const x = lerp(-17, -12.5, w);
   stell(bm, KEL(x, stufeY(x), -2.4), Math.PI / 2, { renn: 1, phase: t * 9, ges: "schreien" }); stell(papaH, KEL(x - 2.2, stufeY(x - 2.2), -3.5), Math.PI / 2, { renn: 1, phase: t * 9 + 1, ges: "angst" });
   kamera.fahrt(q, KEL(-8.6, 1.4, -1.9), KEL(-8.7, 1.6, -2.0), KEL(-13, 6, -3), KEL(-12, 5, -3), 58); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); });
 // 95 Da saß ich – knallroter Kopf, Beine wie Feuer
@@ -716,7 +716,7 @@ sh(E[97] + 0.1, (t, q) => { kellerHell(0.12); kellerIch(t, 0.8, "kneifen", ichPy
 // 98 Da hat er es verstanden: acht Jahre lang, jede Nacht
 sh(E[98] + 0.3, (t, q) => { kellerHell(0.12); stell(papaH, KEL(-6.4, 0, -2.4), Math.PI / 2 + 0.3, { ges: "traurig" }); nah(q, papaH, 5.0, 0.6, 0, 44); licht(0.4, "#ffc070", 0.3, "#8aa0ff"); wisch(t, 98); });
 // 99 Papa (Orus): „Papa. Warum hast du nie etwas gesagt?“
-sh(E[99] + 0.35, (t, q) => { kellerHell(0.12); stell(papaH, KEL(-6.8, 0, -3.0), -Math.PI / 2, { ges: Fg.mund(t) === "reden" ? "reden" : "traurig" }); KE.tl.intensity = 10; kamera.fahrt(q, KEL(-9.4, 4.4, -1.9), KEL(-9.5, 4.5, -1.95), Fg.kopfPos(papaH), Fg.kopfPos(papaH), 46); licht(0.4, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 99); });
+sh(E[99] + 0.35, (t, q) => { kellerHell(0.12); stell(papaH, KEL(-6.6, 0, -2.2), -0.3, { ges: Fg.mund(t) === "reden" ? "reden" : "traurig" }); KE.tl.intensity = 10; kamera.fahrt(q, KEL(-7.6, 4.8, 1.6), KEL(-7.6, 4.8, 1.3), Fg.kopfPos(papaH), Fg.kopfPos(papaH), 46); licht(0.4, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 99); });
 // 100 Opa (Gacrux): „Weil man ein Versprechen am besten leise hält.“
 sh(E[100] + 0.4, (t, q) => { kellerHell(0.12); opaTreppe(Fg.mund(t) === "reden" ? "reden" : "froh", { kopfNeig: -0.05 }); KE.tl.intensity = 10; kamera.fahrt(q, KEL(-7.9, 4.9, -2.4), KEL(-8.1, 4.9, -2.5), Fg.kopfPos(opa), Fg.kopfPos(opa), 44); licht(0.5, "#a8b8ff", 0.3, "#8aa0ff"); wisch(t, 100); });
 // 101 Meine Beine können nicht mehr – die Glühbirne geht aus
@@ -769,7 +769,7 @@ sh(E[112] + 0.1, (t, q) => { nacht("aus"); Wt.U.uAn.value = T_AN; hausLeuchtet(1
 sh(E[113] + 0.3, (t, q) => { nacht("an"); hausLeuchtet(1); masse(t, { anteil: 1, rad: true, tritt: 1.2 }); uhrzeit("22:30", "10:30 PM"); Rq.konfettiSetzen(t, true); Rq.konfettiW.position.copy(DOOR(0, 0, -20));
   kamera.luft(q, V(HAUS.x, 10, HF - 30), 190, 170, 130, 115, Math.PI - 0.1, Math.PI + 0.25, 58); GOLD_L(); wisch(t, 113); });
 // 114 Mitten auf dem Platz: der Bürgermeister auf einem goldenen Fahrrad
-sh(E[114] + 0.1, (t, q) => { nacht("an"); hausLeuchtet(1); masse(t, { anteil: 1, rad: true, tritt: 1.2, ohne: nichtNah(DOOR(0, 0, -30), 9) }); goldRad.visible = true; goldRad.position.copy(DOOR(0, 0.25, -30)); goldRad.rotation.y = Math.PI + 0.4;
+sh(E[114] + 0.1, (t, q) => { nacht("an"); hausLeuchtet(1); masse(t, { anteil: 1, rad: true, tritt: 1.2, ohne: (x, z) => nichtNah(DOOR(0, 0, -30), 9)(x, z) || nichtNah(DOOR(-5, 0, -39), 7)(x, z) }); goldRad.visible = true; goldRad.position.copy(DOOR(0, 0.25, -30)); goldRad.rotation.y = Math.PI + 0.4;
   auf(bm, goldRad, t, 1.5, { ges: "lachen" }); kamera.fahrt(q, DOOR(-6, 5, -40), DOOR(-4, 4.4, -38), DOOR(0, 3.4, -30), DOOR(0, 3.6, -30), 50); GOLD_L(); wisch(t, 114); });
 // 115 Mit Zylinder.
 sh(E[115] + 0.3, (t, q) => { nacht("an"); hausLeuchtet(1); masse(t, { anteil: 1, rad: true, tritt: 1.2, ohne: nichtNah(DOOR(0, 0, -30), 9) }); goldRad.visible = true; goldRad.position.copy(DOOR(0, 0.25, -30)); goldRad.rotation.y = Math.PI + 0.4;
@@ -791,7 +791,7 @@ sh(E[118] + 0.1, (t, q) => { tagHell(); eisStand.visible = true; eisStand.positi
   Al.kopfzahl(yilmazK, "🏆 41 km", { groesse: 0.7, hoehe: 2.3 }); kamera.fahrt(q, DOOR(5, 3.2, -40), DOOR(6, 3.0, -37), DOOR(7.5, 3, -28), DOOR(7.5, 3, -28), 50); TAG_L(); wisch(t, 118); });
 // 119 Papa zieht immer noch den Hebel – dann fährt er nach Hause und tritt mit
 sh(wz("dann", 119) - 0.1, (t, q) => { leit(); const a = easeIO((t - Z[119] - 0.4) / 0.5); hebel(a); tafelZeichnen(1 - a, 1); uhrZeigen("22:00", true); stell(papaH, LS.pos(0.4, 0, 0.9), Math.PI, { ges: "lachen", armR: 1.5 - 0.6 * a, armL: 1.5 - 0.6 * a, armRz: 0.25, armLz: -0.25 });
-  kamera.fahrt(q, LS.pos(-4.6, 4.8, 2.6), LS.pos(-4.0, 4.6, 2.0), LS.pos(0, 4.4, -0.6), LS.pos(0, 4.4, -0.8), 50); RAUM_L(0.8); wisch(t, 119); });
+  kamera.fahrt(q, LS.pos(5.2, 4.6, -1.9), LS.pos(4.8, 4.5, -1.7), LS.pos(0.2, 4.4, 0), LS.pos(0.2, 4.3, -0.1), 50); RAUM_L(0.8); wisch(t, 119); });
 sh(E[119] + 0.1, (t, q) => { nacht("an"); hausLeuchtet(1); masse(t, { anteil: 1, rad: true, tritt: 1.2, ohne: nichtNah(DOOR(0, 0, -16), 8) }); raeder[0].visible = true; raeder[0].position.copy(DOOR(0, 0.25, -16)); raeder[0].rotation.y = Math.PI + 0.5;
   auf(papaH, raeder[0], t, 1.4, { ges: "lachen" }); kamera.fahrt(q, DOOR(-5, 4.4, -24), DOOR(-4, 4.2, -22.5), DOOR(0, 3.6, -16), DOOR(0, 3.6, -16), 50); GOLD_L(); });
 // 120 Auf dem Satellitenfoto ist unser Land kein schwarzer Fleck mehr, sondern ein riesiges Leuchten
@@ -810,7 +810,7 @@ sh(E[124] + 0.1, (t, q) => { keller(0.55); KE.auf(0); KE.an(1.5); kellerIch(t, 0
 sh(E[125] + 0.3, (t, q) => { keller(0.75); KE.auf(0); KE.an(1.5); kellerIch(t, 0.7, "froh", ichPyj); kamera.fahrt(q, KEL(2.6, 5.6, 3.2), KEL(2.6, 6.0, 2.6), KE.birne.getWorldPosition(V(0, 0, 0)).add(V(0, -0.6, 0)), KE.birne.getWorldPosition(V(0, 0, 0)), 40); GOLD_L(); wisch(t, 125); });
 // 126 Sondern damit es bei Opa nie dunkel wird (Opas Lampe leuchtet, er schläft, Kamera fährt zum Fenster hinaus auf die leuchtende Stadt)
 sh(DAUER + 1, (t, q) => { STROM_AN(); Rq.ZIMMER.lichterkette.visible = true; Rq.ZIMMER.schirm.material = Rq.ZIMMER.schirmAn; Rq.ZIMMER.licht.intensity = 12; Rq.ZIMMER.licht.color.set("#ffb060"); Wt.hemi.intensity = 0.35; Rq.weckerZeichnen("22:00", true);
-  opaBett("schlaf"); kamera.fahrt(q, ZI(-0.6, 3.6, 3.0), ZI(1.4, 5.6, -2.6), ZI(-2.2, 2.6, 3.4), ZI(-2.2, 2.4, 2.4), 48); licht(0.5, "#ffc890", 0.4, "#8aa0ff"); wisch(t, 126); });
+  opaBett("schlaf"); kamera.fahrt(q, ZI(0.8, 4.4, 1.4), ZI(1.8, 6.0, -2.4), ZI(-2.2, 2.6, 3.4), ZI(-2.2, 2.4, 2.0), 50); licht(0.5, "#ffc890", 0.4, "#8aa0ff"); wisch(t, 126); });
 
 B.start({ eigeneAutos: true,
   grund: (t) => { Wt.autosSetzen(t, 1e9, new Set(), (v) => Math.abs(v.x - HAUS.x) < 90 && v.z > -80 && v.z < HF + 14); KABEL.visible = false; MASSE.visible = false; limo.visible = false; KE.kanne.visible = false; schuhe.visible = false; tvBild.visible = false; wanduhr.visible = false; handyB.visible = false; handyB.scale.setScalar(1);
