@@ -181,7 +181,16 @@
     "keller",
     "deutsch"
    ],
-   "laenge_s": 487
+   "laenge_s": 487,
+   "veroeffentlicht": {
+    "de": {
+     "post": "quer-yt-q04",
+     "zernio_id": "6b1c80613b56393cf7cc277f",
+     "zeit": "2026-12-12T17:16",
+     "laenge_s": 485.5,
+     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q04/quer-q04.mp4"
+    }
+   }
   },
   {
    "id": "q05",
