@@ -161,12 +161,27 @@
   {
    "id": "q04",
    "arbeitstitel": "In meiner Stadt geht jede Nacht um 22 Uhr der Strom aus – nur bei uns nicht",
-   "muster": "Regel + Geheimnis + Grusel-Spannung, Wendung alle 60–90 s",
+   "muster": "Regel + Geheimnis im Keller + Eskalation (Ben → Nachbarn → 20.000 → Welt) + Herz-Twist (Opa tritt seit 2.920 Nächten)",
    "arbeitstitel_2d": "Was wäre, wenn du deinen Opa mit 17 treffen könntest?",
    "muster_2d": "Was wäre, wenn du … + Familie",
-   "welt": "Nachtstadt (Stromausfall-Shader), Keller, Vorstadt",
-   "regel": "Stromausfall 22 Uhr, nur unser Haus leuchtet",
-   "stil": "3d"
+   "welt": "Nachtstadt mit Stromausfall-Welle und Kraftwerk, unser Hochhaus am Platz, Stube, Küche, Kinderzimmer; neu: Keller mit Fahrrad-Dynamo, Kraftwerks-Leitstand mit rotem Hebel, Bad, Treppenhaus, große Menge mit Fahrrädern",
+   "regel": "Um 22 Uhr geht überall der Strom aus (Papa zieht im Kraftwerk den Hebel), nur unser Haus leuchtet",
+   "stil": "3d",
+   "titel": "In meiner Stadt geht um 22 Uhr ÜBERALL der Strom aus – nur bei uns nicht (Geheimnis im Keller)",
+   "beschreibung": "In meiner Stadt geht jede Nacht um Punkt zehn Uhr überall der Strom aus. In jedem Haus, in jeder Straße. Nur in unserem Haus bleibt das Licht an – und keiner weiß, warum. Erst kommt mein bester Freund Ben zum Handyladen, dann die Nachbarn, dann dreihundert Leute, dann zwanzigtausend. Ein Satellitenfoto geht um die Welt, sogar die NASA ruft an. Und dann will der Bürgermeister uns den Strom abstellen. Für immer. Dabei kommt das Licht gar nicht vom Kraftwerk. Es kommt aus unserem Keller, in den Opa jeden Abend um zwei vor zehn verschwindet.\n\nWelche Regel soll meine Stadt als Nächstes haben?",
+   "tags": [
+    "in meiner stadt",
+    "stromausfall",
+    "animation",
+    "geschichte",
+    "story",
+    "blockstadt",
+    "opa",
+    "familie",
+    "keller",
+    "deutsch"
+   ],
+   "laenge_s": 487
   },
   {
    "id": "q05",
