@@ -1,541 +1,541 @@
 {
-  "_info": "Kennzahlen je Lauf (vidIQ). Schwellen: TikTok Creator Rewards ab 10.000 Followern + 100.000 Aufrufen in 30 Tagen (nur Videos über 1 Minute zählen); YouTube-Partnerprogramm ab 1.000 Abonnenten + 10 Mio. Shorts-Aufrufen in 90 Tagen; Instagram ca. 10.000 Follower. Erreichte Schwellen in 'meilensteine' vermerken und Jonathan per PushNotification melden.",
-  "schwellen": {
-    "tiktok_follower": 10000,
-    "youtube_abonnenten": 1000,
-    "instagram_follower": 10000
+ "_info": "Kennzahlen je Lauf (vidIQ). Schwellen: TikTok Creator Rewards ab 10.000 Followern + 100.000 Aufrufen in 30 Tagen (nur Videos über 1 Minute zählen); YouTube-Partnerprogramm ab 1.000 Abonnenten + 10 Mio. Shorts-Aufrufen in 90 Tagen; Instagram ca. 10.000 Follower. Erreichte Schwellen in 'meilensteine' vermerken und Jonathan per PushNotification melden.",
+ "schwellen": {
+  "tiktok_follower": 10000,
+  "youtube_abonnenten": 1000,
+  "instagram_follower": 10000
+ },
+ "meilensteine": [],
+ "verlauf": [
+  {
+   "datum": "2026-11-01",
+   "youtube": {
+    "kanal": "Storys4you (@sto.rys4you)",
+    "abonnenten": 30,
+    "aufrufe": 11231,
+    "videos": 16
+   },
+   "instagram": {
+    "konto": "sto.rys4you",
+    "zugang": "nur öffentlich (manuell verbunden)"
+   },
+   "tiktok": {
+    "konto": "storys4you.de1",
+    "zugang": "vidIQ hat keine TikTok-Kontodaten"
+   },
+   "hinweis": "YouTube-Analytics für 1.–31.10. noch leer (Daten kommen ca. 2 Tage verzögert)."
   },
-  "meilensteine": [],
-  "verlauf": [
-    {
-      "datum": "2026-11-01",
-      "youtube": {
-        "kanal": "Storys4you (@sto.rys4you)",
-        "abonnenten": 30,
-        "aufrufe": 11231,
-        "videos": 16
-      },
-      "instagram": {
-        "konto": "sto.rys4you",
-        "zugang": "nur öffentlich (manuell verbunden)"
-      },
-      "tiktok": {
-        "konto": "storys4you.de1",
-        "zugang": "vidIQ hat keine TikTok-Kontodaten"
-      },
-      "hinweis": "YouTube-Analytics für 1.–31.10. noch leer (Daten kommen ca. 2 Tage verzögert)."
+  {
+   "datum": "2026-11-01T21:50",
+   "quelle": "Analyse vor der Staffel (Zernio 41 Posts + vidIQ)",
+   "tiktok": {
+    "follower": 60,
+    "follower_30_tage": "+8/-0",
+    "likes_gesamt": 1137,
+    "videos": 13,
+    "hook_3s_median": 0.58,
+    "wiedergabe_s": "23–32",
+    "fuer_dich": "86–96 %",
+    "neue_zuschauer": "76–79 %"
+   },
+   "instagram": {
+    "follower": 4,
+    "aufrufe_30_tage": 19166,
+    "reichweite_30_tage": 10109,
+    "aktive_konten": 191,
+    "median_aufrufe": 1335
+   },
+   "youtube": {
+    "abonnenten": 30,
+    "abos_30_tage": "+3",
+    "aufrufe_30_tage": 1409,
+    "minuten_30_tage": 1038,
+    "median_aufrufe": 395,
+    "gute_shorts_bindung": "64–77 %"
+   },
+   "erkenntnis": "Teile, die mit Titel/Rückblick beginnen oder mit Check/Endkarte enden, floppen (Faktor 0,1–0,2); Mittelteile direkt in der Handlung 1,5–5,7. Hooks müssen ohne Vorwissen funktionieren (77 % neue Zuschauer).",
+   "vidiq_credits_danach": 124
+  },
+  {
+   "datum": "2026-11-02T21:42",
+   "quelle": "Analyse vor der Staffel (Zernio 61 Posts + vidIQ kostenlos)",
+   "tiktok": {
+    "follower": 61,
+    "follower_30_tage": "+10/-0",
+    "likes_30_tage": 1204,
+    "videos": 15,
+    "bindung_7s": "23–38 %",
+    "wiedergabe_s": "17–35",
+    "fuer_dich": "93–97 %"
+   },
+   "instagram": {
+    "follower": 6,
+    "aufrufe_30_tage": 21974,
+    "reichweite_30_tage": 11055,
+    "aktive_konten": 217
+   },
+   "youtube": {
+    "abonnenten": 40,
+    "abonnenten_zernio": 36,
+    "abos_30_tage": "+13",
+    "aufrufe_30_tage": 5877,
+    "minuten_30_tage": 2177,
+    "aufrufe_gesamt_vidiq": 13606,
+    "videos": 25
+   },
+   "erkenntnis": "YouTube: alle Posts 04:30–12:30 über 600 Aufrufe, alle 14:30–00:30 unter 135 (Uhrzeit statt Inhalt). TikTok verliert 62–77 % in den ersten 7 s. Instagram: Handlungs-Einstiege 3–5x vor Titel/Rückblick.",
+   "vidiq_credits_danach": 144
+  },
+  {
+   "datum": "2026-11-03T21:45",
+   "quelle": "Analyse vor der Staffel (Zernio 84 Posts + vidIQ channel_analytics)",
+   "tiktok": {
+    "follower": 63,
+    "follower_metrik": 65,
+    "follower_30_tage": "+12/-0",
+    "likes_30_tage": 1309,
+    "videos": 17,
+    "bester_post": "mann-tiktok-teil-1: 46 % nach 5 s, 38 % nach 10 s, Ø 47 s, 4 Follows, 68,9 Aufrufe/h",
+    "fuer_dich": "96–98 %"
+   },
+   "tiktok_eng": {
+    "konto": "storys4you_eng",
+    "follower": 0,
+    "videos": 0
+   },
+   "instagram": {
+    "follower": 6,
+    "aufrufe_30_tage": 24433,
+    "reichweite_30_tage": 12299,
+    "aktive_konten": 223,
+    "posts_3_11": "10 Reels, je 116–309 Aufrufe"
+   },
+   "youtube": {
+    "abonnenten": 51,
+    "abonnenten_zernio": 48,
+    "aufrufe_gesamt_vidiq": 17647,
+    "videos": 37,
+    "aufrufe_heute": "+4.041",
+    "gute_shorts_bindung": "62–77 %",
+    "analytics_zernio": "HTTP 429 (Kontingent), kein Posting-Fehler"
+   },
+   "erkenntnis": "Kühne Prämisse im ersten Satz („Stell dir vor, du bist der einzige Mann …“) + Humor hält auf TikTok am besten (Tendenz). YouTube/Instagram: im 2-Stunden-Takt bekommen nur die ersten 2–3 Posts des Tages Reichweite (YouTube 02:30/04:30 >1.000, Rest 1–106).",
+   "vidiq_credits_danach": 139
+  },
+  {
+   "datum": "2026-11-04T21:45",
+   "quelle": "Analyse vor der Staffel (Zernio 110 Posts + vidIQ kostenlos)",
+   "tiktok": {
+    "follower": 65,
+    "follower_metrik": 66,
+    "follower_30_tage": "+14/-0",
+    "likes_30_tage": 1384,
+    "videos": 19,
+    "teil1_effekt": "mann-teil-1 Ø 46,7 s/5 Follows gegen Teil 2–3 17–18 s/0; alien-teil-1 37,3 s gegen Teil 2–5 18–25 s",
+    "fuer_dich": "97–98 %"
+   },
+   "tiktok_eng": {
+    "konto": "storys4you_eng",
+    "follower": 0,
+    "videos": 0
+   },
+   "instagram": {
+    "follower": 7,
+    "aufrufe_30_tage": 26277,
+    "reichweite_30_tage": 13445,
+    "aktive_konten": 233,
+    "interaktionen_30_tage": 339,
+    "posts_4_11": "126–236 Aufrufe je Reel; mann-kurz Ø 15–16 s, alien-kurz Ø ca. 8 s"
+   },
+   "youtube": {
+    "abonnenten": 55,
+    "abonnenten_zernio": 52,
+    "aufrufe_gesamt_vidiq": 21117,
+    "videos": 48,
+    "aufrufe_heute": "+3.470",
+    "neue_shorts_4_11": "bester 89 Aufrufe (04:30), Rest 5–67",
+    "analytics_zernio": "HTTP 429 (Kontingent), kein Posting-Fehler"
+   },
+   "erkenntnis": "Nur Teil 1 einer Serie hält: spätere Teile verlieren zwischen 5 und 30 s die Hälfte, weil ihre Prämisse Vorwissen braucht → jede Folge braucht die Grund-Regel der Welt im ersten Satz (E3 in s03).",
+   "vidiq_credits_danach": 139
+  },
+  {
+   "datum": "2026-11-05T21:50",
+   "quelle": "Analyse vor der Staffel (Zernio 126 Posts + vidIQ channel_analytics je Video/Tag + Ausreißer)",
+   "tiktok": {
+    "follower": 67,
+    "follower_metrik": 68,
+    "follower_30_tage": "+16/-0",
+    "likes_30_tage": 1411,
+    "videos": 19,
+    "mann_teil_4": "36 % nach 4 s, 19 % nach 12 s, Ø 14,4 s, 1 Follow",
+    "aufrufe_spanne": "768–1.115",
+    "fuer_dich": "94–97 %"
+   },
+   "tiktok_eng": {
+    "konto": "storys4you_eng",
+    "follower": 0,
+    "videos": 0
+   },
+   "instagram": {
+    "follower": 7,
+    "aufrufe_30_tage": 27677,
+    "reichweite_30_tage": 14172,
+    "aktive_konten": 244,
+    "interaktionen_30_tage": 352,
+    "median_je_reel_2h_takt": "135–233",
+    "video_001": "381 Aufrufe, 39,2/h, Ø 16,1 s, 2 Saves"
+   },
+   "youtube": {
+    "abonnenten": 54,
+    "aufrufe_gesamt_vidiq": 22078,
+    "videos": 54,
+    "aufrufe_30_tage_zernio": 21198,
+    "abos_30_tage": "+49/-7",
+    "kanal_je_tag_vidiq": {
+     "2026-10-30": 4469,
+     "2026-10-31": 5704,
+     "2026-11-01": 4126,
+     "2026-11-02": 5491,
+     "2026-11-03": 1700
     },
-    {
-      "datum": "2026-11-01T21:50",
-      "quelle": "Analyse vor der Staffel (Zernio 41 Posts + vidIQ)",
-      "tiktok": {
-        "follower": 60,
-        "follower_30_tage": "+8/-0",
-        "likes_gesamt": 1137,
-        "videos": 13,
-        "hook_3s_median": 0.58,
-        "wiedergabe_s": "23–32",
-        "fuer_dich": "86–96 %",
-        "neue_zuschauer": "76–79 %"
-      },
-      "instagram": {
-        "follower": 4,
-        "aufrufe_30_tage": 19166,
-        "reichweite_30_tage": 10109,
-        "aktive_konten": 191,
-        "median_aufrufe": 1335
-      },
-      "youtube": {
-        "abonnenten": 30,
-        "abos_30_tage": "+3",
-        "aufrufe_30_tage": 1409,
-        "minuten_30_tage": 1038,
-        "median_aufrufe": 395,
-        "gute_shorts_bindung": "64–77 %"
-      },
-      "erkenntnis": "Teile, die mit Titel/Rückblick beginnen oder mit Check/Endkarte enden, floppen (Faktor 0,1–0,2); Mittelteile direkt in der Handlung 1,5–5,7. Hooks müssen ohne Vorwissen funktionieren (77 % neue Zuschauer).",
-      "vidiq_credits_danach": 124
-    },
-    {
-      "datum": "2026-11-02T21:42",
-      "quelle": "Analyse vor der Staffel (Zernio 61 Posts + vidIQ kostenlos)",
-      "tiktok": {
-        "follower": 61,
-        "follower_30_tage": "+10/-0",
-        "likes_30_tage": 1204,
-        "videos": 15,
-        "bindung_7s": "23–38 %",
-        "wiedergabe_s": "17–35",
-        "fuer_dich": "93–97 %"
-      },
-      "instagram": {
-        "follower": 6,
-        "aufrufe_30_tage": 21974,
-        "reichweite_30_tage": 11055,
-        "aktive_konten": 217
-      },
-      "youtube": {
-        "abonnenten": 40,
-        "abonnenten_zernio": 36,
-        "abos_30_tage": "+13",
-        "aufrufe_30_tage": 5877,
-        "minuten_30_tage": 2177,
-        "aufrufe_gesamt_vidiq": 13606,
-        "videos": 25
-      },
-      "erkenntnis": "YouTube: alle Posts 04:30–12:30 über 600 Aufrufe, alle 14:30–00:30 unter 135 (Uhrzeit statt Inhalt). TikTok verliert 62–77 % in den ersten 7 s. Instagram: Handlungs-Einstiege 3–5x vor Titel/Rückblick.",
-      "vidiq_credits_danach": 144
-    },
-    {
-      "datum": "2026-11-03T21:45",
-      "quelle": "Analyse vor der Staffel (Zernio 84 Posts + vidIQ channel_analytics)",
-      "tiktok": {
-        "follower": 63,
-        "follower_metrik": 65,
-        "follower_30_tage": "+12/-0",
-        "likes_30_tage": 1309,
-        "videos": 17,
-        "bester_post": "mann-tiktok-teil-1: 46 % nach 5 s, 38 % nach 10 s, Ø 47 s, 4 Follows, 68,9 Aufrufe/h",
-        "fuer_dich": "96–98 %"
-      },
-      "tiktok_eng": {
-        "konto": "storys4you_eng",
-        "follower": 0,
-        "videos": 0
-      },
-      "instagram": {
-        "follower": 6,
-        "aufrufe_30_tage": 24433,
-        "reichweite_30_tage": 12299,
-        "aktive_konten": 223,
-        "posts_3_11": "10 Reels, je 116–309 Aufrufe"
-      },
-      "youtube": {
-        "abonnenten": 51,
-        "abonnenten_zernio": 48,
-        "aufrufe_gesamt_vidiq": 17647,
-        "videos": 37,
-        "aufrufe_heute": "+4.041",
-        "gute_shorts_bindung": "62–77 %",
-        "analytics_zernio": "HTTP 429 (Kontingent), kein Posting-Fehler"
-      },
-      "erkenntnis": "Kühne Prämisse im ersten Satz („Stell dir vor, du bist der einzige Mann …“) + Humor hält auf TikTok am besten (Tendenz). YouTube/Instagram: im 2-Stunden-Takt bekommen nur die ersten 2–3 Posts des Tages Reichweite (YouTube 02:30/04:30 >1.000, Rest 1–106).",
-      "vidiq_credits_danach": 139
-    },
-    {
-      "datum": "2026-11-04T21:45",
-      "quelle": "Analyse vor der Staffel (Zernio 110 Posts + vidIQ kostenlos)",
-      "tiktok": {
-        "follower": 65,
-        "follower_metrik": 66,
-        "follower_30_tage": "+14/-0",
-        "likes_30_tage": 1384,
-        "videos": 19,
-        "teil1_effekt": "mann-teil-1 Ø 46,7 s/5 Follows gegen Teil 2–3 17–18 s/0; alien-teil-1 37,3 s gegen Teil 2–5 18–25 s",
-        "fuer_dich": "97–98 %"
-      },
-      "tiktok_eng": {
-        "konto": "storys4you_eng",
-        "follower": 0,
-        "videos": 0
-      },
-      "instagram": {
-        "follower": 7,
-        "aufrufe_30_tage": 26277,
-        "reichweite_30_tage": 13445,
-        "aktive_konten": 233,
-        "interaktionen_30_tage": 339,
-        "posts_4_11": "126–236 Aufrufe je Reel; mann-kurz Ø 15–16 s, alien-kurz Ø ca. 8 s"
-      },
-      "youtube": {
-        "abonnenten": 55,
-        "abonnenten_zernio": 52,
-        "aufrufe_gesamt_vidiq": 21117,
-        "videos": 48,
-        "aufrufe_heute": "+3.470",
-        "neue_shorts_4_11": "bester 89 Aufrufe (04:30), Rest 5–67",
-        "analytics_zernio": "HTTP 429 (Kontingent), kein Posting-Fehler"
-      },
-      "erkenntnis": "Nur Teil 1 einer Serie hält: spätere Teile verlieren zwischen 5 und 30 s die Hälfte, weil ihre Prämisse Vorwissen braucht → jede Folge braucht die Grund-Regel der Welt im ersten Satz (E3 in s03).",
-      "vidiq_credits_danach": 139
-    },
-    {
-      "datum": "2026-11-05T21:50",
-      "quelle": "Analyse vor der Staffel (Zernio 126 Posts + vidIQ channel_analytics je Video/Tag + Ausreißer)",
-      "tiktok": {
-        "follower": 67,
-        "follower_metrik": 68,
-        "follower_30_tage": "+16/-0",
-        "likes_30_tage": 1411,
-        "videos": 19,
-        "mann_teil_4": "36 % nach 4 s, 19 % nach 12 s, Ø 14,4 s, 1 Follow",
-        "aufrufe_spanne": "768–1.115",
-        "fuer_dich": "94–97 %"
-      },
-      "tiktok_eng": {
-        "konto": "storys4you_eng",
-        "follower": 0,
-        "videos": 0
-      },
-      "instagram": {
-        "follower": 7,
-        "aufrufe_30_tage": 27677,
-        "reichweite_30_tage": 14172,
-        "aktive_konten": 244,
-        "interaktionen_30_tage": 352,
-        "median_je_reel_2h_takt": "135–233",
-        "video_001": "381 Aufrufe, 39,2/h, Ø 16,1 s, 2 Saves"
-      },
-      "youtube": {
-        "abonnenten": 54,
-        "aufrufe_gesamt_vidiq": 22078,
-        "videos": 54,
-        "aufrufe_30_tage_zernio": 21198,
-        "abos_30_tage": "+49/-7",
-        "kanal_je_tag_vidiq": {
-          "2026-10-30": 4469,
-          "2026-10-31": 5704,
-          "2026-11-01": 4126,
-          "2026-11-02": 5491,
-          "2026-11-03": 1700
-        },
-        "median_neue_shorts": {
-          "2026-11-01": 505,
-          "2026-11-03": 18,
-          "2026-11-04": 13,
-          "2026-11-05": 3
-        }
-      },
-      "erkenntnis": "YouTube spielt neue Shorts seit 3.11. kaum noch aus (Median 13 bzw. 3, Bindung gut) – Takt 12/Tag und späte Teile ohne Einstieg; Teil-1-Effekt auf TikTok zum 3. Mal bestätigt; video-001 (Lebenszeit) bestes Instagram-Reel der Woche.",
-      "posting_fehler": 0,
-      "vidiq_credits_danach": 124
-    },
-    {
-      "datum": "2026-11-06T21:45",
-      "quelle": "Analyse vor der Staffel (Zernio 132 Posts, YouTube-Analytics 429; vidIQ nur kostenlos)",
-      "tiktok": {
-        "follower": 68,
-        "follower_30_tage": "+17/-0",
-        "likes_30_tage": 1420,
-        "videos": 21,
-        "s02_teil_1": "72 s, 255 Aufrufe in 9 h, 41 %/30 %/21 %/19 % nach 2/4/10/30 s, Ø 16,1 s, Abschluss 14,8 %, 0 Follows"
-      },
-      "tiktok_eng": {
-        "konto": "storys4you_eng",
-        "follower": 1,
-        "likes_30_tage": 14,
-        "videos": 3,
-        "s02_teil_1": "839 Aufrufe in 21 h, Ø 10,3 s"
-      },
-      "instagram": {
-        "follower": 7,
-        "aufrufe_30_tage": 29866,
-        "reichweite_30_tage": 15156,
-        "aktive_konten": 272,
-        "interaktionen_30_tage": 401,
-        "s02_f01": "574 Aufrufe in 12 h, 47,4/h, Ø 29,9 s (41 %), Abbruch 38,6 %, 24 Likes"
-      },
-      "youtube": {
-        "abonnenten": 54,
-        "aufrufe_gesamt_vidiq": 22246,
-        "videos": 56,
-        "aufrufe_letzter_tag": 168,
-        "s02_f01": "28 Aufrufe in 10 h",
-        "zernio_analytics": "HTTP 429, Kontingent erschöpft"
-      },
-      "erkenntnis": "Erste Kurzvideo-Folge (s02-f01, kühne Prämisse + Zahl) ist das stärkste Instagram-Reel pro Stunde (47,4/h, Ø 30 s); auf TikTok flacht ihre Kurve nach 10 s ab, der Verlust liegt in 0–4 s; YouTube weiter fast ohne Ausspielung.",
-      "posting_fehler": 0,
-      "vidiq_credits_danach": 124
-    },
-    {
-      "datum": "2026-11-07T21:50",
-      "quelle": "Analyse vor der Staffel (Zernio 167 Posts, 0 Fehler; vidIQ channel_analytics top_videos 30.10.–7.11., 5 Credits)",
-      "tiktok": {
-        "follower": 69,
-        "follower_30_tage": "+18/-0",
-        "likes_30_tage": 1472,
-        "videos": 25,
-        "taeglich_de": "s01-Teile 1–4 und s02-Teil 1: 245–281 Aufrufe je Post (Test-Topf, keine 2. Welle), 29–31 % nach 4 s",
-        "video_001_v2": "210 Aufrufe in 1 h, 25 Likes, 71/55/49 % nach 1/2/4 s, 33 % nach 10 s (bester Start aller TikToks, sehr jung)"
-      },
-      "tiktok_eng": {
-        "konto": "storys4you_eng",
-        "follower": 1,
-        "likes_30_tage": 33,
-        "videos": 7,
-        "s02": "260–956 Aufrufe je Teil, 55–65 % nach 2 s"
-      },
-      "instagram": {
-        "follower": 8,
-        "aufrufe_30_tage": 31649,
-        "reichweite_30_tage": 16161,
-        "aktive_konten": 296,
-        "interaktionen_30_tage": 427,
-        "s02_f01": "1.654 Aufrufe in 36 h, 45,8/h, Ø 39,9 s (55 %), Abbruch 33,9 %, 47 Likes",
-        "s01_f01_f06": "124–177 Aufrufe je Reel, Ø 7–16 s, Abbruch 44–68 %"
-      },
-      "instagram_eng": {
-        "follower": 1,
-        "aufrufe_30_tage": 608,
-        "hinweis": "s02-f01–f04 1–5 Aufrufe, ab f05 65–168"
-      },
-      "youtube": {
-        "abonnenten": 53,
-        "aufrufe_gesamt_vidiq": 22474,
-        "aufrufe_30_tage_zernio": 23514,
-        "aufrufe_letzter_tag": 228,
-        "taeglich_de": "s02-f01 39, s01-f01–f05 4–178 Aufrufe"
-      },
-      "youtube_eng": {
-        "abonnenten": 10,
-        "s02": "f02 1.254, f03 1.107, f05–f07 184–296 Aufrufe"
-      },
-      "erkenntnis": "s02-f01 bleibt auf Instagram über 36 h bei 45,8/h und Ø 40 s, s01 (Rätsel-Einstieg) bleibt im Test-Topf; video-001 (Aussage über dein Leben) hat den stärksten TikTok-Start aller Posts; englisches YouTube wird ausgespielt, deutsches nicht.",
-      "posting_fehler": 0,
-      "vidiq_credits_danach": 109
-    },
-    {
-      "datum": "2026-11-08T21:50",
-      "quelle": "Analyse vor der Staffel (Zernio 181 Posts, 0 Posting-Fehler, YouTube-Analytics HTTP 429 Tageskontingent; vidIQ heute nicht abgefragt)",
-      "tiktok": {
-        "follower": 69,
-        "follower_30_tage": "+18/-0",
-        "likes_30_tage": 1501,
-        "videos": 29,
-        "taeglich_de": "s01-Teile 1–4, s02-Teil 1: 250–284 Aufrufe je Post (Test-Topf)",
-        "s03": "Teil 1 269 Aufrufe (12 h), 34/14/10 % nach 3/6/9 s; Teil 2 163 (7 h), 18/10 % nach 3/6 s – schwächster Start aller Kurzvideos",
-        "video_001_v2": "441 Aufrufe in 24 h, 41 Likes, 3 Saves, 1 Share, 57/46/36 % nach 3/6/10 s, Abschluss 13,1 % (Bestwert bestätigt)"
-      },
-      "tiktok_eng": {
-        "konto": "storys4you_eng",
-        "follower": 1,
-        "likes_30_tage": 74,
-        "videos": 12,
-        "s02": "255–959 Aufrufe je Teil",
-        "s03": "Teil 1 273, 23 % nach 3 s"
-      },
-      "instagram": {
-        "follower": 8,
-        "aufrufe_30_tage": 32542,
-        "reichweite_30_tage": 16623,
-        "aktive_konten": 302,
-        "interaktionen_30_tage": 438,
-        "s02_f01": "1.658 Aufrufe in 58 h (steht), Ø 39,9 s",
-        "s01_f09": "334 Aufrufe in 5 h, 8 Likes (Hook mit „deinem Opa“) – einzige s01-Folge über dem Test-Topf",
-        "s01_rest": "127–178 Aufrufe je Reel, Ø 7–20 s"
-      },
-      "instagram_eng": {
-        "follower": 1,
-        "aufrufe_30_tage": 613
-      },
-      "youtube": {
-        "abonnenten": 53,
-        "aufrufe_gesamt_zernio": 22625,
-        "aufrufe_letzter_tag_ca": 151,
-        "taeglich_de": "s01/s02 Median 17 Aufrufe je Short (1–220)"
-      },
-      "youtube_eng": {
-        "abonnenten": 10,
-        "s02": "Median 252 Aufrufe je Short (4–1.253)"
-      },
-      "erkenntnis": "Horror lang (s03) verliert auf TikTok zwischen 3 und 6 s am meisten (34→14 %), weil nach dem Hook Vorgeschichte kommt; Hooks mit dir und deiner Familie (video-001, s01-f09, s02-f01) halten. YouTube deutsch weiter gedrosselt.",
-      "posting_fehler": 0,
-      "vidiq_credits_danach": 109
-    },
-    {
-      "datum": "2026-11-21T13:50",
-      "quelle": "Große Auswertung (Zernio 481 Posts + vidIQ YouTube Studio)",
-      "tiktok": {
-        "follower": 75,
-        "followers_30_tage": "+27/-3",
-        "likes_gesamt": 1826,
-        "videos": 85,
-        "median_letzte_20": 11
-      },
-      "instagram": {
-        "follower": 18,
-        "aufrufe_30_tage": 56166,
-        "reichweite_30_tage": 29193,
-        "median_letzte_20": 164
-      },
-      "youtube": {
-        "abonnenten": 69,
-        "aufrufe_30_tage": 28399,
-        "minuten_30_tage": 8549,
-        "abos_30_tage": "+73/-11",
-        "median_letzte_20": 8.5,
-        "angesehen_anteil_median": 0.55
-      },
-      "tiktok_eng": {
-        "follower": 5,
-        "median_letzte_20": 195
-      },
-      "youtube_eng": {
-        "follower": 22,
-        "aufrufe_30_tage": 6329,
-        "median_letzte_20": 3
-      },
-      "instagram_eng": {
-        "follower": 4,
-        "median_letzte_20": 112
-      },
-      "erkenntnis": "Masse-Test bringt beide TikTok-Konten an die 0-Grenze; Instagram deutsch hält; YouTube beide Kanäle gedrosselt; Bis zum Mond einzige Mitmach-Serie mit echter Beteiligung."
-    },
-    {
-      "datum": "2026-11-28T09:39",
-      "quelle": "Wochenanalyse (Zernio 417 Posts, 0 Fehler; vidIQ 4 Credits, nicht genutzt)",
-      "tiktok": {
-        "follower": 77,
-        "followers_30_tage": "+29/-3",
-        "likes_gesamt": 1957,
-        "videos": 94,
-        "median_letzte_20": 13,
-        "median_neu": 681,
-        "v04_bindung_3_6_10": "58/42/37 %"
-      },
-      "instagram": {
-        "follower": 19,
-        "aufrufe_30_tage": 61705,
-        "reichweite_30_tage": 32506,
-        "median_letzte_20": 152,
-        "median_neu": 176
-      },
-      "youtube": {
-        "kanal": "storys4youytube (neu)",
-        "abonnenten": 8,
-        "aufrufe_30_tage": 1218,
-        "minuten_30_tage": 506,
-        "hinweis": "keine Post-Zahlen über Zernio"
-      },
-      "youtube_alt": {
-        "kanal": "@sto.rys4you",
-        "abonnenten": 74,
-        "aufrufe_gesamt": 29902
-      },
-      "tiktok_eng": {
-        "follower": 4,
-        "likes_gesamt": 622,
-        "median_letzte_20": 3,
-        "median_neu": 672
-      },
-      "instagram_eng": {
-        "follower": 5,
-        "aufrufe_30_tage": 8663,
-        "median_letzte_20": 125.5,
-        "median_neu": 188
-      },
-      "youtube_eng": {
-        "follower": 24,
-        "aufrufe_30_tage": 8603,
-        "minuten_30_tage": 2969,
-        "median_letzte_20": 21.5,
-        "median_neu": 119
-      },
-      "erkenntnis": "Beide TikTok-Konten nach dem Masse-Test erholt (Median neue Videos ~680, kein neuer Kanal nötig). Regel im ersten Satz (v04) hält auf TikTok am besten, eigenständige Folgen schlagen Fortsetzungen auf Instagram klar, Random (v05) schwächste TikTok-Bindung.",
-      "vidiq_credits_danach": 4
-    },
-    {
-      "datum": "2026-12-05T09:39",
-      "quelle": "Wochenanalyse (Zernio 457 Posts; vidIQ 154 Credits, nicht genutzt – neue Kanäle nicht verbunden)",
-      "tiktok": {
-        "follower": 77,
-        "median_letzte_20": 408,
-        "median_neu": 640,
-        "bestwert_bindung_3_6_10": "b07 62/54/49 %"
-      },
-      "instagram": {
-        "follower": 37,
-        "aufrufe_30_tage": 56170,
-        "reichweite_30_tage": 32351,
-        "median_letzte_20": 196,
-        "median_neu": 1294,
-        "ausreisser": "v02 13.608"
-      },
-      "youtube": {
-        "kanal": "storys4youytube",
-        "abonnenten": 39,
-        "aufrufe_30_tage": 21837,
-        "minuten_30_tage": 12895,
-        "abos_30_tage": "+49/-10",
-        "median_letzte_20": 2198,
-        "median_neu": 2651,
-        "quer_q03": 510
-      },
-      "tiktok_eng": {
-        "follower": 4,
-        "median_letzte_20": 672,
-        "median_neu": 726
-      },
-      "instagram_eng": {
-        "follower": 5,
-        "aufrufe_30_tage": 10093,
-        "median_letzte_20": 170,
-        "median_neu": 186
-      },
-      "youtube_eng": {
-        "follower": 42,
-        "aufrufe_30_tage": 14525,
-        "minuten_30_tage": 5949,
-        "median_letzte_20": 75,
-        "median_neu": 1041
-      },
-      "erkenntnis": "Eigenständige Regel-Folgen tragen: YouTube de (2.651) und Instagram de (1.294) sind jetzt die stärksten Konten, v02 'Geld fürs Schlafen' erster Ausreißer (13.608, 6,6 Teilen/Speichern je 1.000). TikTok de/en stabil bei ~650–730 ohne zweite Welle. Beste TikTok-Hooks mit persönlichem Geständnis im Satz 2 (b07, b08).",
-      "vidiq_credits_danach": 154
-    },
-    {
-      "datum": "2026-12-12T09:39",
-      "quelle": "Wochenanalyse (Zernio 473 Posts; vidIQ 154 Credits, nicht genutzt – neue Kanäle nicht verbunden)",
-      "tiktok": {
-        "follower": 80,
-        "median_letzte_20": 640,
-        "median_neu": 654,
-        "bestwert_bindung_3_6_10": "b07 63/54/49 %",
-        "neu_woche": "b10 706, b11 558, b12 732"
-      },
-      "instagram": {
-        "follower": 39,
-        "aufrufe_30_tage": 43971,
-        "reichweite_30_tage": 25749,
-        "median_letzte_20": 615,
-        "median_neu": 859,
-        "ausreisser": "v02 15.611",
-        "trend": "b08–b12 595–802, Abbruch 31–34 %"
-      },
-      "youtube": {
-        "kanal": "storys4youytube",
-        "abonnenten": 69,
-        "aufrufe_30_tage": 38320,
-        "minuten_30_tage": 24143,
-        "abos_30_tage": "+84/-18",
-        "median_letzte_20": 2260,
-        "median_neu": 2357,
-        "ausreisser": "b09 8.864",
-        "quer_q03": 1114
-      },
-      "tiktok_eng": {
-        "follower": 4,
-        "median_letzte_20": 690,
-        "median_neu": 730,
-        "ausreisser": "b10 2.548"
-      },
-      "instagram_eng": {
-        "follower": 5,
-        "aufrufe_30_tage": 8500,
-        "median_letzte_20": 179,
-        "median_neu": 197,
-        "ausreisser": "b10 1.417"
-      },
-      "youtube_eng": {
-        "follower": 51,
-        "aufrufe_30_tage": 14304,
-        "minuten_30_tage": 8499,
-        "median_letzte_20": 384,
-        "median_neu": 1092,
-        "quer_q03": 709
-      },
-      "erkenntnis": "YouTube de bleibt stärkstes Konto (2.357, b09 Rollentausch Kind/Eltern 8.864). Wunsch-Regeln mit Geld/Vorteil fürs Kind tragen (v02, b09, b10). Instagram de fällt (859, neue Folgen ~600, Abbruch 31–34 % bei langem Doppelsatz-Einstieg). Lücke 08.–11.12. ohne Folge, b12 EN fehlt.",
-      "vidiq_credits_danach": 154
+    "median_neue_shorts": {
+     "2026-11-01": 505,
+     "2026-11-03": 18,
+     "2026-11-04": 13,
+     "2026-11-05": 3
     }
-  ],
-  "letzte_analyse": "2026-12-12"
+   },
+   "erkenntnis": "YouTube spielt neue Shorts seit 3.11. kaum noch aus (Median 13 bzw. 3, Bindung gut) – Takt 12/Tag und späte Teile ohne Einstieg; Teil-1-Effekt auf TikTok zum 3. Mal bestätigt; video-001 (Lebenszeit) bestes Instagram-Reel der Woche.",
+   "posting_fehler": 0,
+   "vidiq_credits_danach": 124
+  },
+  {
+   "datum": "2026-11-06T21:45",
+   "quelle": "Analyse vor der Staffel (Zernio 132 Posts, YouTube-Analytics 429; vidIQ nur kostenlos)",
+   "tiktok": {
+    "follower": 68,
+    "follower_30_tage": "+17/-0",
+    "likes_30_tage": 1420,
+    "videos": 21,
+    "s02_teil_1": "72 s, 255 Aufrufe in 9 h, 41 %/30 %/21 %/19 % nach 2/4/10/30 s, Ø 16,1 s, Abschluss 14,8 %, 0 Follows"
+   },
+   "tiktok_eng": {
+    "konto": "storys4you_eng",
+    "follower": 1,
+    "likes_30_tage": 14,
+    "videos": 3,
+    "s02_teil_1": "839 Aufrufe in 21 h, Ø 10,3 s"
+   },
+   "instagram": {
+    "follower": 7,
+    "aufrufe_30_tage": 29866,
+    "reichweite_30_tage": 15156,
+    "aktive_konten": 272,
+    "interaktionen_30_tage": 401,
+    "s02_f01": "574 Aufrufe in 12 h, 47,4/h, Ø 29,9 s (41 %), Abbruch 38,6 %, 24 Likes"
+   },
+   "youtube": {
+    "abonnenten": 54,
+    "aufrufe_gesamt_vidiq": 22246,
+    "videos": 56,
+    "aufrufe_letzter_tag": 168,
+    "s02_f01": "28 Aufrufe in 10 h",
+    "zernio_analytics": "HTTP 429, Kontingent erschöpft"
+   },
+   "erkenntnis": "Erste Kurzvideo-Folge (s02-f01, kühne Prämisse + Zahl) ist das stärkste Instagram-Reel pro Stunde (47,4/h, Ø 30 s); auf TikTok flacht ihre Kurve nach 10 s ab, der Verlust liegt in 0–4 s; YouTube weiter fast ohne Ausspielung.",
+   "posting_fehler": 0,
+   "vidiq_credits_danach": 124
+  },
+  {
+   "datum": "2026-11-07T21:50",
+   "quelle": "Analyse vor der Staffel (Zernio 167 Posts, 0 Fehler; vidIQ channel_analytics top_videos 30.10.–7.11., 5 Credits)",
+   "tiktok": {
+    "follower": 69,
+    "follower_30_tage": "+18/-0",
+    "likes_30_tage": 1472,
+    "videos": 25,
+    "taeglich_de": "s01-Teile 1–4 und s02-Teil 1: 245–281 Aufrufe je Post (Test-Topf, keine 2. Welle), 29–31 % nach 4 s",
+    "video_001_v2": "210 Aufrufe in 1 h, 25 Likes, 71/55/49 % nach 1/2/4 s, 33 % nach 10 s (bester Start aller TikToks, sehr jung)"
+   },
+   "tiktok_eng": {
+    "konto": "storys4you_eng",
+    "follower": 1,
+    "likes_30_tage": 33,
+    "videos": 7,
+    "s02": "260–956 Aufrufe je Teil, 55–65 % nach 2 s"
+   },
+   "instagram": {
+    "follower": 8,
+    "aufrufe_30_tage": 31649,
+    "reichweite_30_tage": 16161,
+    "aktive_konten": 296,
+    "interaktionen_30_tage": 427,
+    "s02_f01": "1.654 Aufrufe in 36 h, 45,8/h, Ø 39,9 s (55 %), Abbruch 33,9 %, 47 Likes",
+    "s01_f01_f06": "124–177 Aufrufe je Reel, Ø 7–16 s, Abbruch 44–68 %"
+   },
+   "instagram_eng": {
+    "follower": 1,
+    "aufrufe_30_tage": 608,
+    "hinweis": "s02-f01–f04 1–5 Aufrufe, ab f05 65–168"
+   },
+   "youtube": {
+    "abonnenten": 53,
+    "aufrufe_gesamt_vidiq": 22474,
+    "aufrufe_30_tage_zernio": 23514,
+    "aufrufe_letzter_tag": 228,
+    "taeglich_de": "s02-f01 39, s01-f01–f05 4–178 Aufrufe"
+   },
+   "youtube_eng": {
+    "abonnenten": 10,
+    "s02": "f02 1.254, f03 1.107, f05–f07 184–296 Aufrufe"
+   },
+   "erkenntnis": "s02-f01 bleibt auf Instagram über 36 h bei 45,8/h und Ø 40 s, s01 (Rätsel-Einstieg) bleibt im Test-Topf; video-001 (Aussage über dein Leben) hat den stärksten TikTok-Start aller Posts; englisches YouTube wird ausgespielt, deutsches nicht.",
+   "posting_fehler": 0,
+   "vidiq_credits_danach": 109
+  },
+  {
+   "datum": "2026-11-08T21:50",
+   "quelle": "Analyse vor der Staffel (Zernio 181 Posts, 0 Posting-Fehler, YouTube-Analytics HTTP 429 Tageskontingent; vidIQ heute nicht abgefragt)",
+   "tiktok": {
+    "follower": 69,
+    "follower_30_tage": "+18/-0",
+    "likes_30_tage": 1501,
+    "videos": 29,
+    "taeglich_de": "s01-Teile 1–4, s02-Teil 1: 250–284 Aufrufe je Post (Test-Topf)",
+    "s03": "Teil 1 269 Aufrufe (12 h), 34/14/10 % nach 3/6/9 s; Teil 2 163 (7 h), 18/10 % nach 3/6 s – schwächster Start aller Kurzvideos",
+    "video_001_v2": "441 Aufrufe in 24 h, 41 Likes, 3 Saves, 1 Share, 57/46/36 % nach 3/6/10 s, Abschluss 13,1 % (Bestwert bestätigt)"
+   },
+   "tiktok_eng": {
+    "konto": "storys4you_eng",
+    "follower": 1,
+    "likes_30_tage": 74,
+    "videos": 12,
+    "s02": "255–959 Aufrufe je Teil",
+    "s03": "Teil 1 273, 23 % nach 3 s"
+   },
+   "instagram": {
+    "follower": 8,
+    "aufrufe_30_tage": 32542,
+    "reichweite_30_tage": 16623,
+    "aktive_konten": 302,
+    "interaktionen_30_tage": 438,
+    "s02_f01": "1.658 Aufrufe in 58 h (steht), Ø 39,9 s",
+    "s01_f09": "334 Aufrufe in 5 h, 8 Likes (Hook mit „deinem Opa“) – einzige s01-Folge über dem Test-Topf",
+    "s01_rest": "127–178 Aufrufe je Reel, Ø 7–20 s"
+   },
+   "instagram_eng": {
+    "follower": 1,
+    "aufrufe_30_tage": 613
+   },
+   "youtube": {
+    "abonnenten": 53,
+    "aufrufe_gesamt_zernio": 22625,
+    "aufrufe_letzter_tag_ca": 151,
+    "taeglich_de": "s01/s02 Median 17 Aufrufe je Short (1–220)"
+   },
+   "youtube_eng": {
+    "abonnenten": 10,
+    "s02": "Median 252 Aufrufe je Short (4–1.253)"
+   },
+   "erkenntnis": "Horror lang (s03) verliert auf TikTok zwischen 3 und 6 s am meisten (34→14 %), weil nach dem Hook Vorgeschichte kommt; Hooks mit dir und deiner Familie (video-001, s01-f09, s02-f01) halten. YouTube deutsch weiter gedrosselt.",
+   "posting_fehler": 0,
+   "vidiq_credits_danach": 109
+  },
+  {
+   "datum": "2026-11-21T13:50",
+   "quelle": "Große Auswertung (Zernio 481 Posts + vidIQ YouTube Studio)",
+   "tiktok": {
+    "follower": 75,
+    "followers_30_tage": "+27/-3",
+    "likes_gesamt": 1826,
+    "videos": 85,
+    "median_letzte_20": 11
+   },
+   "instagram": {
+    "follower": 18,
+    "aufrufe_30_tage": 56166,
+    "reichweite_30_tage": 29193,
+    "median_letzte_20": 164
+   },
+   "youtube": {
+    "abonnenten": 69,
+    "aufrufe_30_tage": 28399,
+    "minuten_30_tage": 8549,
+    "abos_30_tage": "+73/-11",
+    "median_letzte_20": 8.5,
+    "angesehen_anteil_median": 0.55
+   },
+   "tiktok_eng": {
+    "follower": 5,
+    "median_letzte_20": 195
+   },
+   "youtube_eng": {
+    "follower": 22,
+    "aufrufe_30_tage": 6329,
+    "median_letzte_20": 3
+   },
+   "instagram_eng": {
+    "follower": 4,
+    "median_letzte_20": 112
+   },
+   "erkenntnis": "Masse-Test bringt beide TikTok-Konten an die 0-Grenze; Instagram deutsch hält; YouTube beide Kanäle gedrosselt; Bis zum Mond einzige Mitmach-Serie mit echter Beteiligung."
+  },
+  {
+   "datum": "2026-11-28T09:39",
+   "quelle": "Wochenanalyse (Zernio 417 Posts, 0 Fehler; vidIQ 4 Credits, nicht genutzt)",
+   "tiktok": {
+    "follower": 77,
+    "followers_30_tage": "+29/-3",
+    "likes_gesamt": 1957,
+    "videos": 94,
+    "median_letzte_20": 13,
+    "median_neu": 681,
+    "v04_bindung_3_6_10": "58/42/37 %"
+   },
+   "instagram": {
+    "follower": 19,
+    "aufrufe_30_tage": 61705,
+    "reichweite_30_tage": 32506,
+    "median_letzte_20": 152,
+    "median_neu": 176
+   },
+   "youtube": {
+    "kanal": "storys4youytube (neu)",
+    "abonnenten": 8,
+    "aufrufe_30_tage": 1218,
+    "minuten_30_tage": 506,
+    "hinweis": "keine Post-Zahlen über Zernio"
+   },
+   "youtube_alt": {
+    "kanal": "@sto.rys4you",
+    "abonnenten": 74,
+    "aufrufe_gesamt": 29902
+   },
+   "tiktok_eng": {
+    "follower": 4,
+    "likes_gesamt": 622,
+    "median_letzte_20": 3,
+    "median_neu": 672
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 8663,
+    "median_letzte_20": 125.5,
+    "median_neu": 188
+   },
+   "youtube_eng": {
+    "follower": 24,
+    "aufrufe_30_tage": 8603,
+    "minuten_30_tage": 2969,
+    "median_letzte_20": 21.5,
+    "median_neu": 119
+   },
+   "erkenntnis": "Beide TikTok-Konten nach dem Masse-Test erholt (Median neue Videos ~680, kein neuer Kanal nötig). Regel im ersten Satz (v04) hält auf TikTok am besten, eigenständige Folgen schlagen Fortsetzungen auf Instagram klar, Random (v05) schwächste TikTok-Bindung.",
+   "vidiq_credits_danach": 4
+  },
+  {
+   "datum": "2026-12-05T09:39",
+   "quelle": "Wochenanalyse (Zernio 457 Posts; vidIQ 154 Credits, nicht genutzt – neue Kanäle nicht verbunden)",
+   "tiktok": {
+    "follower": 77,
+    "median_letzte_20": 408,
+    "median_neu": 640,
+    "bestwert_bindung_3_6_10": "b07 62/54/49 %"
+   },
+   "instagram": {
+    "follower": 37,
+    "aufrufe_30_tage": 56170,
+    "reichweite_30_tage": 32351,
+    "median_letzte_20": 196,
+    "median_neu": 1294,
+    "ausreisser": "v02 13.608"
+   },
+   "youtube": {
+    "kanal": "storys4youytube",
+    "abonnenten": 39,
+    "aufrufe_30_tage": 21837,
+    "minuten_30_tage": 12895,
+    "abos_30_tage": "+49/-10",
+    "median_letzte_20": 2198,
+    "median_neu": 2651,
+    "quer_q03": 510
+   },
+   "tiktok_eng": {
+    "follower": 4,
+    "median_letzte_20": 672,
+    "median_neu": 726
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 10093,
+    "median_letzte_20": 170,
+    "median_neu": 186
+   },
+   "youtube_eng": {
+    "follower": 42,
+    "aufrufe_30_tage": 14525,
+    "minuten_30_tage": 5949,
+    "median_letzte_20": 75,
+    "median_neu": 1041
+   },
+   "erkenntnis": "Eigenständige Regel-Folgen tragen: YouTube de (2.651) und Instagram de (1.294) sind jetzt die stärksten Konten, v02 'Geld fürs Schlafen' erster Ausreißer (13.608, 6,6 Teilen/Speichern je 1.000). TikTok de/en stabil bei ~650–730 ohne zweite Welle. Beste TikTok-Hooks mit persönlichem Geständnis im Satz 2 (b07, b08).",
+   "vidiq_credits_danach": 154
+  },
+  {
+   "datum": "2026-12-12T09:39",
+   "quelle": "Wochenanalyse (Zernio 473 Posts; vidIQ 154 Credits, nicht genutzt – neue Kanäle nicht verbunden)",
+   "tiktok": {
+    "follower": 80,
+    "median_letzte_20": 640,
+    "median_neu": 654,
+    "bestwert_bindung_3_6_10": "b07 63/54/49 %",
+    "neu_woche": "b10 706, b11 558, b12 732"
+   },
+   "instagram": {
+    "follower": 39,
+    "aufrufe_30_tage": 43971,
+    "reichweite_30_tage": 25749,
+    "median_letzte_20": 615,
+    "median_neu": 859,
+    "ausreisser": "v02 15.611",
+    "trend": "b08–b12 595–802, Abbruch 31–34 %"
+   },
+   "youtube": {
+    "kanal": "storys4youytube",
+    "abonnenten": 69,
+    "aufrufe_30_tage": 38320,
+    "minuten_30_tage": 24143,
+    "abos_30_tage": "+84/-18",
+    "median_letzte_20": 2260,
+    "median_neu": 2357,
+    "ausreisser": "b09 8.864",
+    "quer_q03": 1114
+   },
+   "tiktok_eng": {
+    "follower": 4,
+    "median_letzte_20": 690,
+    "median_neu": 730,
+    "ausreisser": "b10 2.548"
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 8500,
+    "median_letzte_20": 179,
+    "median_neu": 197,
+    "ausreisser": "b10 1.417"
+   },
+   "youtube_eng": {
+    "follower": 51,
+    "aufrufe_30_tage": 14304,
+    "minuten_30_tage": 8499,
+    "median_letzte_20": 384,
+    "median_neu": 1092,
+    "quer_q03": 709
+   },
+   "erkenntnis": "YouTube de bleibt stärkstes Konto (2.357, b09 Rollentausch Kind/Eltern 8.864). Wunsch-Regeln mit Geld/Vorteil fürs Kind tragen (v02, b09, b10). Instagram de fällt (859, neue Folgen ~600, Abbruch 31–34 % bei langem Doppelsatz-Einstieg). Lücke 08.–11.12. ohne Folge, b12 EN fehlt.",
+   "vidiq_credits_danach": 154
+  }
+ ],
+ "letzte_analyse": "taeglich/analyse/2026-12-12-woche.md"
 }
