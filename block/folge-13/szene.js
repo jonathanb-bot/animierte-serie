@@ -94,7 +94,7 @@ const OPA_ZAUN = VS(12.5, 0.08, 1.2), ZAUN_X = VS(11.2, 0, 0).x;
 // 0 Hook: Dorfplatz, ich halte eine Eiswaffel hoch – der Zähler läuft 1 … 10 Sekunden, dann „MEINS!“ über dem Eis
 sh(E[0] + 0.1, (t, q) => { tag(); const tz = wz("zehn", 0), tf = wz("festhältst", 0);
   stellen(ich, ICH_H, zu(ICH_H, HK), { ges: t > tf ? "lachen" : "staunen", armR: 1.9, armRz: -0.15, armL: 0.35 }); inHand(EIS, ich, true, -0.05, -Math.PI / 2);
-  if (t > tz - 0.3) sek(t, tz - 0.3, tf + 0.2); if (t > tf + 0.25) Al.kopfzahl(EIS.position.clone().add(V(0, 0.9, 0)), B.T({ de: "MEINS!", en: "MINE!" }), { farbe: GRUEN, groesse: 0.7, hoehe: 0 });
+  if (t > tz - 0.3) sek(t, tz - 0.3, tf + 0.2); if (t > tf + 0.25) Al.kopfzahl(ich, B.T({ de: "MEINS!", en: "MINE!" }), { farbe: GRUEN, groesse: 0.7, hoehe: 2.3 });
   kamera.fahrt(q, HK, DP(36.9, 3.8, 21.6), DP(36.7, 3.2, 13.5), DP(36.7, 3.3, 13.2), 60); tagLicht(); });
 // 1 Geständnis: Küche nachts, Papas Autoschlüssel in meiner Hand, Zähler 1 … 10, dann „AUTO: MEINS“
 sh(E[1] + 0.06, (t, q) => { nacht(); kueche(4, "#8a9aff"); const ta = wz("autoschlüssel", 1);
@@ -159,7 +159,7 @@ sh(E[12] + 0.06, (t, q) => { stube(); stellen(opa, OPA_ST, RY_L, { ges: redet(t,
 const haendeOpaIch = (gesO, gesI) => { stellen(opa, OPA_ST, RY_L, { ges: gesO, armL: 0.9, armR: 0.35 }); stellen(ich, ICH_ST, RY_R, { ges: gesI, armL: 0.35, armR: 1.0 });
   return handInHand(opa, false, ich, true); };
 sh(E[13] + 0.06, (t, q) => { stube(); const tg = wz("gehöre", 13); haendeOpaIch("lachen", t > tg ? "angst" : "staunen");
-  if (t < tg) sek(t, Z[13], tg - 0.2); else { schild(ich, "OPAS", "GRANDPA'S", ROT, { hoehe: 2.3 }); karte("ICH = OPAS", "ME = GRANDPA'S", "rot"); }
+  if (t < tg) sek(t, Z[13], tg - 0.2); else { karte("ICH = OPAS", "ME = GRANDPA'S", "rot"); }
   kamera.fahrt(q, KAM_ST, KAM_ST.clone().add(V(-0.6, -0.2, 0)), loc(R_S, 0.2, 2.8, 3.6), loc(R_S, 0.2, 2.8, 3.6), 64); innen(); wisch(t, 13); });
 // 14 Ich muss ihm jeden Abend die Füße massieren: Opa im Sessel (Abendlicht), ich beuge mich zu seinen Füßen
 sh(E[14] + 0.06, (t, q) => { stube("#ffc890", 6); opaSitzt("lachen", { kopfNeig: -0.1 }); const p = loc(R_S, -3.2, 0, 2.7);

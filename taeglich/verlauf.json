@@ -2488,7 +2488,18 @@
      "blocky"
     ],
     "kommentar_frage": "What rule should my town have next?"
-   }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b13.mp4",
+    "geplant": {
+     "tiktok": "2026-12-12T18:41:00",
+     "instagram": "2026-12-12T11:34:00",
+     "youtube": "2026-12-12T17:39:00"
+    },
+    "lufs": -15.8,
+    "dauer_s": 69.83
+   },
+   "endkontrolle": "12.12.: fertiges MP4 (1080×1920, 30 fps, 69,8 s, 62 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (140 Bilder): nichts steckt ineinander, Hände berühren sich nur, Opa hinter dem Zaun, Menge nie im Bus; zwei abgeschnittene Beschriftungen („MEINS!“ am Rand, „OPAS“ links) korrigiert und neu gerendert. Erstes Bild Helligkeit 161 (nicht schwarz). Spracherkennung über das MP4: alle 21 Zeilen ≥ 0,75, Figurenstimmen Papa/Opa/Mama richtig. Bild/Ton 69,83/69,82 s, Hintergrundsound da (Abstand 12,0 LU), keine Lücke. Kurz unruhig: Zähler-Ziffern beim schnellen Hochzählen (tmedian), 1 Geldschein fliegt bei 63,5 s kurz vors Bild."
   }
  ]
 }
