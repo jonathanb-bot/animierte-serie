@@ -1,0 +1,58 @@
+{
+ "dauer": 4.01,
+ "zeilen": [
+  {
+   "text": "Nur Mama hält seit neun Sekunden meine Hand.",
+   "start": 0.0,
+   "dauer": 3.89,
+   "woerter": [
+    [
+     0.0,
+     0.56,
+     "Nur"
+    ],
+    [
+     0.56,
+     0.98,
+     "Mama"
+    ],
+    [
+     0.98,
+     1.42,
+     "hält"
+    ],
+    [
+     1.42,
+     1.72,
+     "seit"
+    ],
+    [
+     1.72,
+     2.24,
+     "neun"
+    ],
+    [
+     2.24,
+     3.02,
+     "Sekunden"
+    ],
+    [
+     3.02,
+     3.36,
+     "meine"
+    ],
+    [
+     3.36,
+     3.68,
+     "Hand."
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   188,
+   19.5
+  ]
+ ]
+}
