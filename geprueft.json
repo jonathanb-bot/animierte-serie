@@ -2514,6 +2514,12 @@
    "bild_s": 69.83,
    "ton_s": 69.82,
    "lufs": -15.8
+  },
+  "taeglich/block-b13-en.mp4": {
+   "ok": true,
+   "bild_s": 82.13,
+   "ton_s": 82.13,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -2922,6 +2928,10 @@
   "block-b13": {
    "titel": "In meiner Stadt gehört dir alles, was du 10 Sekunden festhältst",
    "datei": "taeglich/block-b13.mp4"
+  },
+  "block-b13-en": {
+   "titel": "In my town, everything you hold for 10 seconds is yours",
+   "datei": "taeglich/block-b13-en.mp4"
   }
  },
  "taeglich_staffeln": {
