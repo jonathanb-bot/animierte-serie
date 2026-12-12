@@ -2487,7 +2487,18 @@
      "storytime",
      "blocky"
     ],
-    "kommentar_frage": "What rule should my town have next?"
+    "kommentar_frage": "What rule should my town have next?",
+    "endkontrolle": "12.12.: MP4 1080×1920 30 fps 82,1 s; Kontaktbogen 0,5 s (165 Bilder) ohne deutsche Reste, alle Karten englisch ($, SEC); erstes Bild Helligkeit 163; keine Lücken; ASR Sprache en, 19/21 ≥ 0,75, Rest nur Zahlschreibweise ($100, 8, 9, 10); Stimme alle Abschnitte 205–216 Hz; entflackern 4 Stellen",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b13-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-13T03:21:00",
+      "instagram": "2026-12-12T19:29:00",
+      "youtube": "2026-12-12T20:05:00"
+     },
+     "lufs": -15.1,
+     "dauer_s": 82.13
+    }
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b13.mp4",
