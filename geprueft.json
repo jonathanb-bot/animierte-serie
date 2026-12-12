@@ -2508,6 +2508,12 @@
    "bild_s": 71.67,
    "ton_s": 71.66,
    "lufs": -15.5
+  },
+  "taeglich/block-b13.mp4": {
+   "ok": true,
+   "bild_s": 69.83,
+   "ton_s": 69.82,
+   "lufs": -15.8
   }
  },
  "serien": {
@@ -2912,6 +2918,10 @@
   "block-b12": {
    "titel": "In meiner Stadt bekommst du 50 € für jedes Gemüse – aber jede Süßigkeit macht dich ein Jahr älter",
    "datei": "taeglich/block-b12.mp4"
+  },
+  "block-b13": {
+   "titel": "In meiner Stadt gehört dir alles, was du 10 Sekunden festhältst",
+   "datei": "taeglich/block-b13.mp4"
   }
  },
  "taeglich_staffeln": {
