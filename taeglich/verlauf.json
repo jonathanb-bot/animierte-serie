@@ -2435,6 +2435,60 @@
     "dauer_s": 81.3
    },
    "endkontrolle": "06.12.: fertiges MP4 (1080×1920, 30 fps, 81,3 s, 66 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s: nichts ineinander (Sofa zum Fernseher gedreht, Couchtisch versetzt, Kabel auf dem Boden, Menge frei vor dem Riesenbildschirm), Schilder deutsch (+100 € / STUNDE, VERLOREN = −1.000 €, 0 SIEGE, SCHULE = SPIELHALLE, 5.000, WELTWEIT, BIN ZOCKEN, ZU VERKAUFEN, NIE EINGESTECKT, SCHULDENFREI, GEWONNEN!), Zähler/Untertitel synchron, erstes Bild hell (127). Korrigiert und neu gerendert: Einstellung 12 (Kamera hinter meinem Kopf), 3 und 19 (Deckenlampe blendete). Spracherkennung (de 1.0) über die fertige Mischung: alle 20 Zeilen erkannt, richtige Sprecher (Papa/Mama/Opa), Abweichungen nur Zahlschreibweise. Bild = Ton 81,3 s, −15,1 LUFS ohne Begrenzer, Hintergrundsound da."
+  },
+  {
+   "id": "block-b13",
+   "datum": "2026-12-12",
+   "titel": "In meiner Stadt gehört dir alles, was du 10 Sekunden festhältst",
+   "emoji": "✋",
+   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+   "art": "blockstadt",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 198–213 Hz, Zeilen 18–19 neu angefragt → 213 Hz), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
+   "thema": "Alles, was du zehn Sekunden festhältst, gehört dir; Satz 2 Geständnis: gestern aus Versehen Papas Autoschlüssel festgehalten → mit 11 gehört mir sein Auto (Papa: ‚Gib mir sofort mein Auto zurück!‘). Offene Frage: Was passiert, wenn du einen Menschen festhältst? Eskalation: Opa hält den Gartenzaun → ihm gehört das ganze Haus (‚Ab heute zahlt ihr Miete. Hundert Euro am Tag!‘), Mama hält den Kühlschrank (Joghurt 5 €), 300 Leute halten einen Bus, im Fernsehen umarmt ein Mann den Eiffelturm – ihm gehört Paris. Auflösung: Opas ‚Zaubertrick‘ (‚Gib mir mal deine Hand.‘) – jetzt gehöre ich Opa, Füße massieren. Wendung: Opa schläft im Sessel ein, ich halte seine Hand 8-9-10 → Opa und alles, was ihm gehört, ist meins (Haus, Sparbuch 2 Mio. €). Schluss-Twist: Mama hält seit neun Sekunden meine Hand – ‚Und wem gehörst du jetzt?‘",
+   "kulisse": "Buntdorf-Dorfplatz (Eis), Küche (nachts, Schlüssel; Mama am Kühlschrank), Vorstadt (rotes Auto, Gartenzaun, Haus), Platz am Tag mit Bus und Menge, Stube (Fernseher, Sessel)",
+   "elemente": [
+    "O.autoschluessel (neu)",
+    "Händchenhalten handInHand (neu)",
+    "Sekunden-Zähler 1…10 (Karte)",
+    "Mama bewacht den Kühlschrank (neu)",
+    "Fernseher mit gezeichneten Nachrichten (Eiffelturm)",
+    "Menge rund um den Bus (ohne-Bereich)",
+    "Geldregen + Zähler 2.000.000 €",
+    "Konfetti",
+    "Figurenstimmen Papa/Opa/Mama (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (69,9 s, ≤ 85 s laut aktuell.md, keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt gehört dir alles, was du zehn Sekunden festhältst. Und ich habe gestern aus Versehen Papas Autoschlüssel festgehalten … Aber keiner weiß, was passiert, wenn du einen Menschen festhältst. Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "10 sekunden",
+    "storytime"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "en": {
+    "titel": "In my town, everything you hold for 10 seconds is yours",
+    "beschreibung": "In my town, everything you hold for ten seconds is yours. And yesterday, I accidentally held my dad's car keys … But nobody knows what happens if you hold a person. What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "10 seconds",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What rule should my town have next?"
+   }
   }
  ]
 }

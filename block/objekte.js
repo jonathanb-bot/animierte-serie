@@ -835,3 +835,14 @@ export const gummibaer = ({ farbe = "#ff5a3a" } = {}) => { const g = new THREE.G
 export const bonbon = ({ farbe = "#e84ac8" } = {}) => { const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: farbe, roughness: 0.15, clearcoat: 1, metalness: 0.2 });
   const k = an(g, kugel(0.09, m, 14), 0, 0.09, 0); k.scale.set(1.2, 1, 1); for (const s of [-1, 1]) { const e = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.1, 8), m), s * 0.15, 0.09, 0); e.rotation.z = s * Math.PI / 2; } return g; };
 Object.assign(ALLE, { gemuese, schuessel, tuete, gummibaer, bonbon });
+
+// Autoschlüssel (Folge 13 „Festhalten“): schwarzer Funkschlüssel mit 3 Tasten und rotem Logo-Punkt, Metallbart, Schlüsselring.
+// Etwa 0,4 m lang (passt in die Hand der Kinderfigur), Mitte des Griffs bei (0, 0, 0), Bart zeigt nach +x.
+export const autoschluessel = ({ farbe = "#1a1a20", logo = "#e82a2a" } = {}) => { const g = new THREE.Group(), griff = mat(farbe, 0.35, 0.1), metall = mat("#c8ccd4", 0.25, 0.9);
+  an(g, rb(0.2, 0.07, 0.13, 0.03, griff), 0, 0, 0); an(g, rb(0.16, 0.03, 0.1, 0.012, mat("#2a2a32", 0.5)), 0, 0.035, 0);
+  for (const [x, c] of [[-0.05, "#3a3a44"], [0, "#3a3a44"], [0.05, "#3a3a44"]]) an(g, zyl(0.018, 0.018, 0.02, mat(c, 0.4), 12), x, 0.052, 0.015);
+  an(g, zyl(0.016, 0.016, 0.01, mat(logo, 0.3, 0.2), 12), 0, 0.052, -0.035);
+  an(g, bx(0.18, 0.025, 0.035, metall), 0.18, 0, 0); for (const x of [0.13, 0.19, 0.24]) an(g, bx(0.02, 0.025, 0.02, metall), x, 0, 0.022);
+  const ring = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 8, 20), metall), -0.13, 0, 0); ring.rotation.x = Math.PI / 2;
+  return g; };
+Object.assign(ALLE, { autoschluessel });

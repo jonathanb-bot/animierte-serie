@@ -265,3 +265,9 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **Figuren-Option `bart`** (`true` = grau oder Farbe): Vollbart unter dem Mund mit Koteletten; Vorschau `figur-alt` (ich mit 51: grau, Brille, Bart, Kinderpulli, skala 1.0).
 - **Achtung `kopfzahl`-Höhe:** `hoehe` unter ≈ 2 steckt die Zahl im Kopf/Haar (unsichtbar) – für sitzende Figuren `hoehe: 2.1`.
 - **Aushang mit Kleingedrucktem:** `Al.leinwand(3.6, 4.6)` an der Rathaus-Front bei `BUNTDORF.pos(−64,5, 5,4, −20,55)` (über den Büschen), unterste Zeile mit 19-px-Schrift, davor eine leuchtende „Lupen“-Tafel.
+
+## Festhalten (12.12., Folge 13 „Festhalten“)
+- **`O.autoschluessel({farbe, logo})`**: schwarzer Funkschlüssel mit 3 Tasten, rotem Logo-Punkt, Metallbart und Schlüsselring, ≈ 0,4 m – passt in die Hand der Kinderfigur (`inHand`, Muster in `folge-13/szene.js`).
+- **Händchenhalten ohne Ineinanderstecken:** `handInHand(a, rechtsA, b, rechtsB, abstand)` in `folge-13/szene.js` verschiebt Figur b waagerecht, bis ihre Hand an der Hand von a liegt. Achtung Seiten: Bei einer Figur mit Blick nach +x (`ry = π/2`) liegt die **linke** Hand auf der +z-Seite. Stehen zwei Figuren nebeneinander (beide Blick +x), gilt: linke Hand der Figur bei kleinerem z ↔ rechte Hand der Figur bei größerem z. Arme dazu nur leicht heben (`armL/armR` 0,8–1,0).
+- **Stube: freie Fläche** für stehende Figuren ist z 1,5…5 (Couchtisch bei z 0,3, Sofa bei z −3,6). Kamera dann von der Fernseher-Seite (`loc(STUBE, 6.3, 4.6, 3.0)`, Blick nach −x) – von vorn ist der Raum zu kurz.
+- **Mama bewacht den Kühlschrank:** vor der Kühlschranktür (`loc(KUECHE, 4.6, 0, −2.55)`), Arme seitlich ausgestreckt (`armLz 1.05`, `armRz −1.05`), die Hände liegen an den Kanten.
