@@ -2520,6 +2520,12 @@
    "bild_s": 82.13,
    "ton_s": 82.13,
    "lufs": -15.1
+  },
+  "taeglich/block-b14.mp4": {
+   "ok": true,
+   "bild_s": 83.1,
+   "ton_s": 83.09,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -2932,6 +2938,10 @@
   "block-b13-en": {
    "titel": "In my town, everything you hold for 10 seconds is yours",
    "datei": "taeglich/block-b13-en.mp4"
+  },
+  "block-b14": {
+   "titel": "In meiner Stadt ist jeden Montag ein Kind 24 Stunden Bürgermeister",
+   "datei": "taeglich/block-b14.mp4"
   }
  },
  "taeglich_staffeln": {
