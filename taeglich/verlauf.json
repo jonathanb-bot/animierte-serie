@@ -2511,6 +2511,47 @@
     "dauer_s": 69.83
    },
    "endkontrolle": "12.12.: fertiges MP4 (1080×1920, 30 fps, 69,8 s, 62 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (140 Bilder): nichts steckt ineinander, Hände berühren sich nur, Opa hinter dem Zaun, Menge nie im Bus; zwei abgeschnittene Beschriftungen („MEINS!“ am Rand, „OPAS“ links) korrigiert und neu gerendert. Erstes Bild Helligkeit 161 (nicht schwarz). Spracherkennung über das MP4: alle 21 Zeilen ≥ 0,75, Figurenstimmen Papa/Opa/Mama richtig. Bild/Ton 69,83/69,82 s, Hintergrundsound da (Abstand 12,0 LU), keine Lücke. Kurz unruhig: Zähler-Ziffern beim schnellen Hochzählen (tmedian), 1 Geldschein fliegt bei 63,5 s kurz vors Bild."
+  },
+  {
+   "id": "block-b14",
+   "datum": "2026-12-13",
+   "titel": "In meiner Stadt ist jeden Montag ein Kind 24 Stunden Bürgermeister",
+   "emoji": "👑",
+   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+   "art": "blockstadt",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 195–216 Hz, Zeilen 0–2 und 13–15 in 2er-Stücken neu angefragt → 198/203 und 208/216 Hz), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
+   "thema": "Jeden Montag ist das jüngste Kind 24 Stunden Bürgermeister; Satz 2 Geständnis: heute Nacht schon 100 Gesetze geschrieben (Papierstapel). Eskalation: Gesetz 1 Lehrer machen unsere Hausaufgaben → Gesetz 2 Papa: ‚Jawohl, Herr Bürgermeister!‘ → Gesetz 3: 1.000 € pro Kind und Tag, 12.000 Kinder = 12 Mio. € → Fernsehen: 190 Länder wollen einen Kinder-Montag. Offene Frage (Opa, blass): ‚Vor sechzig Jahren hat ein Kind nicht mehr aufgehört.‘ Einsatz: Stadtkasse leer (Tresor), um Mitternacht zurückzahlen, sonst nimmt die Stadt unser Haus (Mama: ‚Zwölf Millionen Euro? Bist du verrückt?‘). Wendung: 23:59 Gesetz 100 ‚Ab heute ist jeden Tag Montag!‘ → Mitternacht, immer noch Montag. Twist: Opa hat genau das vor 60 Jahren gemacht – seit 22.000 Tagen ist Montag. Schluss-Twist: Gesetz 3 gilt jetzt auch jeden Tag – jeden Tag 12 Mio. € mehr Schulden, für immer.",
+   "kulisse": "Buntdorf-Rathausplatz mit Kinder-Menge (Tag + Abendrot), Kinderzimmer nachts (Wecker 23:59/00:00), Klassenzimmer, Küche, Stube (Fernseher, Sessel, Wandkalender), Rathaussaal (Aula-Bühne mit Tresor), Vorstadt bei Abendrot",
+   "elemente": [
+    "O.papierstapel (neu)",
+    "O.tresor (neu)",
+    "Krone + Amtskette an der Ich-Figur",
+    "Opa wird blass (zweite Figur, hellere Haut)",
+    "Gesetz-Blatt in beiden Händen (leinwand)",
+    "Wandkalender MONTAG Nr. 1 → 22.000",
+    "Kinder-Menge mit freiem Gang",
+    "+1.000 € über jedem Kind (mengeZahl)",
+    "Geldregen + Zähler 12.000.000 €",
+    "Schulden-Zähler rast nach unten",
+    "Fernseher mit Globus (190 Länder)",
+    "Figurenstimmen Papa/Opa/Mama (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (83,1 s, ≤ 85 s; Zeilen ‚Nur Opa wird ganz blass‘ und ‚Nur Opa grinst‘ weggelassen, Bild zeigt beides; keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt ist jeden Montag das jüngste Kind 24 Stunden Bürgermeister. Und heute bin ich dran – mit hundert neuen Gesetzen … Aber Opa sagt: Vor sechzig Jahren hat ein Kind nicht mehr aufgehört. Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "bürgermeister",
+    "storytime"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "endkontrolle": "13.12.: fertiges MP4 (1080×1920, 30 fps, 83,1 s, 61 MB, kodieren.sh, entflackern 8 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (166 Bilder): nichts ineinander, Menge nur auf freiem Pflaster mit freiem Gang, Figuren auf dem Boden, Zähler/Karten/Untertitel synchron, Text im Bild deutsch; dabei korrigiert: Schild ‚STADT?‘ steckte im Hausdach → verschoben, Bilder 1305–1426 neu gerendert. Erstes Bild hell (107). Spracherkennung (de 0,99) über die Mischung: alle gesprochenen Zeilen erkannt, Abweichungen nur Zahlschreibweise (24, 100, 12.000, 22.000). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −14,4 LUFS ohne Begrenzer, Bild = Ton."
   }
  ]
 }

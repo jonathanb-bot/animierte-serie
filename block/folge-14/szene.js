@@ -116,7 +116,7 @@ sh(E[0] + 0.1, (t, q) => { tag(); rhText("KINDER-MONTAG", "KIDS' MONDAY"); jubel
 // 1 Geständnis: Kinderzimmer nachts, neben mir ein riesiger Papierstapel, ich halte ein Gesetz-Blatt, Zähler 1 … 100 GESETZE
 sh(E[1] + 0.06, (t, q) => { nacht(); zimmerNacht(4); Rq.weckerZeichnen("03:00"); stapelZimmer(); const th = wz("hundert", 1);
   stellen(ich, ICH_Z, zu(ICH_Z, KAM_Z), { ges: t > th ? "lachen" : "idee", armL: 0.95, armR: 0.95, armLz: 0.15, armRz: -0.15 });
-  blattHoch(ich, KAM_Z, -0.2); blattText([B.T({ de: "GESETZ", en: "LAW" }), "Nr. 1"]);
+  blattHoch(ich, KAM_Z, -0.2); blattText([B.T({ de: "GESETZ", en: "LAW" }), B.T({ de: "Nr. 1", en: "No. 1" })]);
   if (t > th - 0.8) { const n = Math.round(B.zaehlen(t, th - 0.8, th + 0.2, 1, 100)); karte(B.T({ de: "GESETZE: ", en: "LAWS: " }) + n, B.T({ de: "GESETZE: ", en: "LAWS: " }) + n, n >= 100 ? "gruen" : "gelb"); }
   ZF(q, [3.4, 3.6, -4.6], [3.2, 3.4, -4.2], [1.6, 2.4, 1.6], [1.6, 2.4, 1.6], 52); nachtLicht(); Z_.vignette = 0.5; wisch(t, 1); });
 // 2 Gesetz eins: Lehrer machen unsere Hausaufgaben – Lehrer schwitzt am Schülertisch vor einem Stapel, ich am Lehrerpult, Tafel
@@ -177,7 +177,7 @@ sh(E[10] + 0.06, (t, q) => { saal(); const tl = wz("leer", 10);
 const ICH_V = VS(7.6, 0.3, 6.2);
 sh(E[11] + 0.06, (t, q) => { vorstadt(); const th = wz("haus", 11);
   stellen(ichK, ICH_V, zu(ICH_V, VS(18, 0, 2)), { ges: t > th - 0.3 ? "angst" : "schwitzen", armL: 0.35, armR: 0.35 });
-  geld(-12000000, "rot"); if (t > th - 0.3) schild(VS(17.5, 8.0, 2.5), "STADT?", "CITY'S?", ROT, { hoehe: 0, groesse: 2.2 });
+  geld(-12000000, "rot"); if (t > th - 0.3) schild(VS(11.0, 9.4, 7.0), "STADT?", "CITY'S?", ROT, { hoehe: 0, groesse: 1.6 });
   kamera.fahrt(q, VS(-3.0, 4.6, 16.0), VS(-2.4, 4.4, 14.6), VS(14, 4.4, 2.5), VS(14, 4.8, 2.5), 58); abendLicht(); wisch(t, 11); });
 // 12 Mama: „Zwölf Millionen Euro? Bist du verrückt?“ (Nahaufnahme vor dem Haus, Abendrot)
 const MAMA_V = VS(9.4, 0.3, 2.2);
@@ -187,12 +187,12 @@ sh(E[12] + 0.06, (t, q) => { vorstadt(); stellen(mama, MAMA_V, zu(MAMA_V, ICH_V)
 // 13 Es ist 23:59 – ich habe noch ein Gesetz (Kinderzimmer nachts, Wecker 23:59, ich schreibe)
 sh(E[13] + 0.06, (t, q) => { nacht(); zimmerNacht(3); Rq.weckerZeichnen("23:59"); stapelZimmer(); karte("23:59", "11:59 PM", "rot");
   stellen(ichK, ICH_Z, zu(ICH_Z, KAM_Z), { ges: t > wz("gesetz", 13) - 0.3 ? "idee" : "schwitzen", armL: 0.9, armR: 0.9, armLz: 0.15, armRz: -0.15, kopfNeig: 0.2 });
-  blattHoch(ichK, KAM_Z, -0.25); blattText([B.T({ de: "GESETZ", en: "LAW" }), "Nr. 100"]);
+  blattHoch(ichK, KAM_Z, -0.25); blattText([B.T({ de: "GESETZ", en: "LAW" }), B.T({ de: "Nr. 100", en: "No. 100" })]);
   ZF(q, [3.6, 3.4, -5.0], [3.4, 3.3, -4.6], [1.2, 2.4, 2.8], [1.2, 2.4, 2.8], 54); nachtLicht(); Z_.vignette = 0.55; wisch(t, 13); });
 // 14 Gesetz hundert: Ab heute ist jeden Tag Montag! (Blatt hoch über dem Kopf)
 sh(E[14] + 0.06, (t, q) => { nacht(); zimmerNacht(4); Rq.weckerZeichnen("23:59"); stapelZimmer(); const tm = wz("montag", 14);
   stellen(ichK, ICH_Z, zu(ICH_Z, KAM_Z), { ges: "lachen", armL: 2.7, armR: 2.7, armLz: 0.15, armRz: -0.15 });
-  blattHoch(ichK, KAM_Z, 0.55); blattText(t > tm - 0.4 ? [B.T({ de: "JEDEN TAG", en: "EVERY DAY" }), B.T({ de: "MONTAG!", en: "MONDAY!" })] : [B.T({ de: "GESETZ", en: "LAW" }), "Nr. 100"]);
+  blattHoch(ichK, KAM_Z, 0.55); blattText(t > tm - 0.4 ? [B.T({ de: "JEDEN TAG", en: "EVERY DAY" }), B.T({ de: "MONTAG!", en: "MONDAY!" })] : [B.T({ de: "GESETZ", en: "LAW" }), B.T({ de: "Nr. 100", en: "No. 100" })]);
   karte("GESETZ 100", "LAW 100", "gelb");
   ZF(q, [3.0, 2.8, -4.0], [3.0, 3.0, -3.6], [2.2, 3.8, 0.8], [2.2, 4.0, 0.8], 56); nachtLicht(); wisch(t, 14); });
 // 15 Mitternacht – immer noch Montag, ich muss nie zurückzahlen (Wecker 00:00, Karte „MONTAG“, Konfetti im Zimmer)
@@ -211,7 +211,7 @@ sh(E[17] + 0.06, (t, q) => { stube("#ffe0b0", 7); opaSitzt(redet(t, "lachen"), {
   kamera.fahrt(q, loc(R_S, 0.8, 4.4, 4.0), loc(R_S, 0.5, 4.3, 3.7), loc(R_S, -4.2, 2.8, -0.2), loc(R_S, -4.2, 2.8, -0.2), 54); innen(0.6, "#ffd8b0"); wisch(t, 17); });
 // 18 Darum ist bei uns seit 22.000 Tagen Montag (Wandkalender „MONTAG“, Zähler 1 → 22.000 MONTAGE)
 sh(E[18] + 0.06, (t, q) => { stube("#ffe0b0", 7); opaSitzt("lachen"); const tz = wz("zweiundzwanzigtausend", 18);
-  const n = Math.round(B.zaehlen(t, Z[18] + 0.2, tz + 0.5, 1, 22000)); kalender.visible = true; kalenderText("Nr. " + zahl(n));
+  const n = Math.round(B.zaehlen(t, Z[18] + 0.2, tz + 0.5, 1, 22000)); kalender.visible = true; kalenderText(B.T({ de: "Nr. ", en: "No. " }) + zahl(n));
   karte(zahl(n) + " MONTAGE", zahl(n) + " MONDAYS", n >= 22000 ? "rot" : "gelb");
   kamera.fahrt(q, loc(R_S, -0.8, 4.4, 4.2), loc(R_S, -1.6, 4.3, 3.9), loc(R_S, -6.8, 3.9, 3.4), loc(R_S, -6.8, 3.9, 3.4), 52); innen(0.6, "#ffd8b0"); wisch(t, 18); });
 // 19 Aber mein Gesetz drei gilt jetzt auch jeden Tag – wieder Geldregen auf dem Rathausplatz, ich erschrecke
