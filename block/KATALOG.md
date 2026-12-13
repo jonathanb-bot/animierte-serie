@@ -271,3 +271,12 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **Händchenhalten ohne Ineinanderstecken:** `handInHand(a, rechtsA, b, rechtsB, abstand)` in `folge-13/szene.js` verschiebt Figur b waagerecht, bis ihre Hand an der Hand von a liegt. Achtung Seiten: Bei einer Figur mit Blick nach +x (`ry = π/2`) liegt die **linke** Hand auf der +z-Seite. Stehen zwei Figuren nebeneinander (beide Blick +x), gilt: linke Hand der Figur bei kleinerem z ↔ rechte Hand der Figur bei größerem z. Arme dazu nur leicht heben (`armL/armR` 0,8–1,0).
 - **Stube: freie Fläche** für stehende Figuren ist z 1,5…5 (Couchtisch bei z 0,3, Sofa bei z −3,6). Kamera dann von der Fernseher-Seite (`loc(STUBE, 6.3, 4.6, 3.0)`, Blick nach −x) – von vorn ist der Raum zu kurz.
 - **Mama bewacht den Kühlschrank:** vor der Kühlschranktür (`loc(KUECHE, 4.6, 0, −2.55)`), Arme seitlich ausgestreckt (`armLz 1.05`, `armRz −1.05`), die Hände liegen an den Kanten.
+
+## Kinder-Bürgermeister (13.12., Folge 14)
+- **`O.papierstapel({n, titel, saat})`**: Stapel aus n Blättern (je 0,012 m, in Paketen leicht verdreht), oberstes Blatt mit roter Überschrift und Schreiblinien. Unterkante y = 0 → auf Boden/Tisch stellen. n = 100 ≈ 1,2 m („hundert Gesetze“ neben dem Bett).
+- **`O.tresor({farbe, offen, titel})`**: Stahltresor 2,2 × 3,0 × 1,8 m, Tür nach links aufgeschwenkt (`offen` 0…1, `userData.tuer`), innen zwei leere Fächer mit Licht, Drehrad, Schild oben („STADTKASSE“). Steht auf der Aula-Bühne bei `A.pos(7.6, 2.2, −28.4)` neben dem Pult (nicht ins Pult stellen: Pult bei x −1,2…1,2, z −25,7…−24,3).
+- **Ich als Bürgermeister:** `Fg.figur({...ICH, krone: true, goldkette: true})` (Krone + Amtskette).
+- **„Wird blass“:** zweite Figur mit hellerer Haut (`haut: "#ece4de"`) und im Satz umschalten.
+- **Gesetz-Blatt mit beiden Händen:** `Al.leinwand(1.1, 1.5)` in der Mitte zwischen beiden `handPos`, `lookAt(Kamera)`. Bei Armen > 1,4 rad steht das Blatt vor dem Gesicht – für „vor dem Bauch“ Arme ≈ 0,9.
+- **Kinder-Menge mit freiem Gang:** in `kinder({ohne})` zusätzlich einen Streifen `|x − ich.x| < 1,8` freihalten → Kamera sieht mich durch die Menge, Kinder stehen links/rechts.
+- **Kinderzimmer, freie Fläche:** x 0,5…5,5, z −5…3 (Bett bei x −4,3…−0,1). Kamera `ZI(3.2, 3.4, −4.2)` sieht mich, Stapel und Nachttisch mit Wecker.

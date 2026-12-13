@@ -846,3 +846,31 @@ export const autoschluessel = ({ farbe = "#1a1a20", logo = "#e82a2a" } = {}) => 
   const ring = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 8, 20), metall), -0.13, 0, 0); ring.rotation.x = Math.PI / 2;
   return g; };
 Object.assign(ALLE, { autoschluessel });
+// Papierstapel (13.12., Folge 14 „Kinder-Bürgermeister“: „hundert Gesetze“). Blätter A4-artig (0,6 × 0,85 m im Figurenmaßstab), leicht
+// verdreht gestapelt, oberstes Blatt mit Überschrift (titel) und Schreiblinien. Unterkante y = 0 → auf Tisch/Boden/Bett stellen.
+// n = Zahl der Blätter (sichtbar als Höhe, je 0,012 m). Fester Zufall → flackerfrei. userData.oben = oberstes Blatt (Mesh).
+export const papierstapel = ({ n = 60, titel = "GESETZ", saat = 3 } = {}) => { const g = new THREE.Group(), r = zufall(saat), pm = mat("#f6f4ee", 0.85), pm2 = mat("#ebe8de", 0.85);
+  const k = Math.max(1, Math.round(n / 6));   // Pakete statt einzelner Blätter (weniger Meshes)
+  for (let i = 0; i < k; i++) { const b = an(g, bx(0.6, 0.012 * n / k - 0.004, 0.85, i % 2 ? pm : pm2), (r() - 0.5) * 0.06, (i + 0.5) * 0.012 * n / k, (r() - 0.5) * 0.06); b.rotation.y = (r() - 0.5) * 0.14; }
+  const ob = tex(256, 360, (x, w, h) => { x.fillStyle = "#fbfaf6"; x.fillRect(0, 0, w, h); x.fillStyle = "#c82a2a"; x.font = "900 44px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.fillText(titel, w / 2, 62);
+    x.strokeStyle = "#5a6a8a"; x.lineWidth = 5; x.lineCap = "round"; for (let j = 0; j < 7; j++) { x.beginPath(); x.moveTo(28, 110 + j * 34); x.lineTo(w - 28 - ((j * 37) % 70), 110 + j * 34); x.stroke(); } });
+  const o = an(g, new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.85).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: ob, roughness: 0.85 })), 0, 0.012 * n + 0.004, 0); o.rotation.y = 0.04; g.userData.oben = o;
+  return g; };
+// Tresor (13.12., Folge 14: „Stadtkasse – leer“). Stahlschrank 2,2 × 3,0 × 1,8 m, Front nach +z, Tür nach links aufgeschwenkt (offen 0…1),
+// innen zwei leere Fächer mit Licht, Drehrad + Griff an der Tür. Unterkante y = 0. userData.tuer = Türgruppe (rotation.y), userData.schild = Fläche oben (Material tauschbar).
+export const tresor = ({ farbe = "#5a6068", offen = 1, titel = "STADTKASSE" } = {}) => { const g = new THREE.Group(), st = metall(farbe), dunkel = mat("#2a2e34", 0.6), innen = mat("#8a8f96", 0.5, 0.3);
+  const W = 2.2, H = 3.0, D = 1.8, w = 0.16;
+  an(g, rb(W, w, D, 0.04, st), 0, w / 2, 0); an(g, rb(W, w, D, 0.04, st), 0, H - w / 2, 0);
+  for (const s of [-1, 1]) an(g, rb(w, H, D, 0.04, st), s * (W - w) / 2, H / 2, 0);
+  an(g, bx(W - 2 * w, H - 2 * w, w, dunkel), 0, H / 2, -D / 2 + w / 2);
+  an(g, bx(W - 2 * w, 0.06, D - w, innen), 0, H * 0.5, 0.02); an(g, bx(W - 2 * w, 0.06, D - w, innen), 0, w + 0.03, 0.02);
+  const l = an(g, new THREE.Mesh(new THREE.PlaneGeometry(W - 0.5, 0.06), new THREE.MeshBasicMaterial({ color: "#fff2c8" })), 0, H - w - 0.05, -0.2); l.rotation.x = Math.PI / 2;
+  const tuer = new THREE.Group(); an(g, tuer, -W / 2, 0, D / 2); g.userData.tuer = tuer;
+  an(tuer, rb(W, H, 0.32, 0.05, st), W / 2, H / 2, 0.16);
+  const rad = new THREE.Group(); an(tuer, rad, W / 2, H * 0.55, 0.36); an(rad, zyl(0.36, 0.36, 0.1, metall("#c8ccd2"), 28), 0, 0, 0).rotation.x = Math.PI / 2;
+  for (let i = 0; i < 3; i++) { const sp = an(rad, bx(0.9, 0.07, 0.07, metall("#c8ccd2")), 0, 0, 0.08); sp.rotation.z = i * Math.PI / 3; }
+  an(tuer, rb(0.18, 0.7, 0.14, 0.04, metall("#d8dce2")), W * 0.85, H * 0.55, 0.38);
+  const sch = tex(512, 128, (x, ww, h) => { x.fillStyle = "#c8a040"; x.fillRect(0, 0, ww, h); x.fillStyle = "#2a2010"; x.font = "900 70px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(titel, ww / 2, h / 2 + 4); });
+  g.userData.schild = an(tuer, new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), new THREE.MeshStandardMaterial({ map: sch, roughness: 0.4, metalness: 0.3 })), W / 2, H * 0.84, 0.33);
+  tuer.rotation.y = -offen * 1.9; return g; };
+Object.assign(ALLE, { papierstapel, tresor });
