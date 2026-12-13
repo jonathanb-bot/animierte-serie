@@ -2561,6 +2561,35 @@
     },
     "lufs": -15.1,
     "dauer_s": 83.1
+   },
+   "en": {
+    "titel": "In my town, every Monday a kid is mayor for 24 hours",
+    "beschreibung": "In my town, every Monday the youngest kid is mayor for 24 hours. And today it's my turn – with a hundred new laws … But Grandpa says: sixty years ago, one kid never stopped. What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "mayor",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What rule should my town have next?",
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 198–213 Hz, Zeile 15 neu 225 Hz, Zeilen 10–11 nur 188 Hz (Neuanfrage scheiterte am Tageskontingent, alle 7 Schlüssel), Zeile 20 218 Hz; Papa Orus, Opa Gacrux, Mama Kore",
+    "endkontrolle": "13.12.: MP4 1080×1920 30 fps 85,0 s; Kontaktbogen 0,5 s (170 Bilder) ohne deutsche Reste (LAW, No., $, 11:59 PM, CITY HALL, CITY'S?, MONDAYS); Schild ‚CITY'S?‘ wie DE korrigiert (Bilder 1367–1515 neu); keine Lücken; ASR Sprache en 0,99, alle gesprochenen Zeilen erkannt, Abweichungen nur Zahlschreibweise; entflackern 6 Stellen; Abstand Stimme–Hintergrund 12 LU, −15,4 LUFS ohne Begrenzer",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b14-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-14T03:50:00",
+      "instagram": "2026-12-13T19:22:00",
+      "youtube": "2026-12-13T20:23:00"
+     },
+     "lufs": -15.4,
+     "dauer_s": 85.0
+    }
    }
   }
  ]
