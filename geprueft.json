@@ -2526,6 +2526,12 @@
    "bild_s": 83.1,
    "ton_s": 83.09,
    "lufs": -15.1
+  },
+  "taeglich/block-b14-en.mp4": {
+   "ok": true,
+   "bild_s": 85.0,
+   "ton_s": 84.99,
+   "lufs": -15.4
   }
  },
  "serien": {
@@ -2942,6 +2948,10 @@
   "block-b14": {
    "titel": "In meiner Stadt ist jeden Montag ein Kind 24 Stunden Bürgermeister",
    "datei": "taeglich/block-b14.mp4"
+  },
+  "block-b14-en": {
+   "titel": "In my town, every Monday a kid is mayor for 24 hours",
+   "datei": "taeglich/block-b14-en.mp4"
   }
  },
  "taeglich_staffeln": {
