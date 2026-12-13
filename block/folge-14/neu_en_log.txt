@@ -1,0 +1,66 @@
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.7 s abgeschnitten
+    1 Zeilen zugeordnet (12 Wörter erkannt, Skript 12)
+  Abschnitt 1 Versuch 1: F0 232 Hz, Spanne 10.3 HT, Wert 5.72
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.3 s abgeschnitten
+    1 Zeilen zugeordnet (12 Wörter erkannt, Skript 12)
+  Abschnitt 1 Versuch 2: F0 250 Hz, Spanne 8.4 HT, Wert 7.21
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    1 Zeilen zugeordnet (12 Wörter erkannt, Skript 12)
+  Abschnitt 1 Versuch 3: F0 225 Hz, Spanne 9.6 HT, Wert 5.30
+  ACHTUNG Abschnitt 1: 225 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+Dauer 4.5 Abschnitte (F0, Spanne): [(225, 9.6)]
+Zeilen 15–15 eingesetzt: [[225, 9.6]], Länge 87.16 s
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.5 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 1 Versuch 1: F0 208 Hz, Spanne 11.7 HT, Wert 0.68
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.3 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 1 Versuch 2: F0 174 Hz, Spanne 18.0 HT, Wert 5.83
+    Gemini (Puck): 1 Zeilen …
+    Gemini (Puck): 1 Zeilen …
+Traceback (most recent call last):
+  File "/home/user/animierte-serie/ton/gemini.py", line 130, in _post
+    return json.load(urllib.request.urlopen(req, timeout=300))
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/animierte-serie/block/folge-14/neu_abschnitt.py", line 15, in <module>
+    erzeugen(zeilen[A:B], N, gruppe=int(os.environ.get("GRUPPE", "2")))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/animierte-serie/block/folge-14/../stimme.py", line 111, in erzeugen
+    try: o = G.sprechen(teil, [0] * len(teil), stimme="Puck", anfragen=1)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/animierte-serie/ton/gemini.py", line 326, in sprechen
+    x = _kuerzen(_block_audio(texte, stimme, log), MAX_PAUSE)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/animierte-serie/ton/gemini.py", line 175, in _block_audio
+    x = _anfrage(text, stimme)
+  File "/home/user/animierte-serie/ton/gemini.py", line 153, in _anfrage
+    d = _post(body)
+  File "/home/user/animierte-serie/ton/gemini.py", line 134, in _post
+    raise KontingentErschoepft(
+        f"Gemini-Tageskontingent aufgebraucht (Schlüssel {_aktiv + 1} von {len(SCHLUESSEL)}).") from e
+ton.gemini.KontingentErschoepft: Gemini-Tageskontingent aufgebraucht (Schlüssel 7 von 7).

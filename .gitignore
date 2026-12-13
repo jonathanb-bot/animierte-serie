@@ -12,3 +12,8 @@ block/*/en/stimme_vorher.wav
 block/*/stimme_vorher.wav
 block/*/neu_*/stimme.wav
 block/*/en/neu_*/stimme.wav
+block/*/frames/
+block/*/frames_en/
+block/*/frames_flacker/
+block/*/frames_en_flacker/
+block/*/bilder/

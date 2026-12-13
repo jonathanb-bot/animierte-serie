@@ -1,0 +1,41 @@
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.0 s abgeschnitten
+    2 Zeilen zugeordnet (18 Wörter erkannt, Skript 18)
+  Abschnitt 1 Versuch 1: F0 225 Hz, Spanne 16.9 HT, Wert 4.56
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.5 s abgeschnitten
+    2 Zeilen zugeordnet (18 Wörter erkannt, Skript 18)
+  Abschnitt 1 Versuch 2: F0 208 Hz, Spanne 14.5 HT, Wert 0.40
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.6 s abgeschnitten
+    2 Zeilen zugeordnet (18 Wörter erkannt, Skript 18)
+  Abschnitt 1 Versuch 3: F0 200 Hz, Spanne 14.6 HT, Wert 0.75
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.9 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 1: F0 216 Hz, Spanne 13.9 HT, Wert 4.15
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.4 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 2: F0 188 Hz, Spanne 21.5 HT, Wert 4.16
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.7 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 3: F0 291 Hz, Spanne 16.2 HT, Wert 9.06
+  ACHTUNG Abschnitt 2: 216 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+Dauer 14.4 Abschnitte (F0, Spanne): [(208, 14.5), (216, 13.9)]
+Zeilen 13–15 eingesetzt: [[208, 14.5], [216, 13.9]], Länge 83.14 s
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.8 s abgeschnitten
+    2 Zeilen zugeordnet (25 Wörter erkannt, Skript 25)
+  Abschnitt 1 Versuch 1: F0 198 Hz, Spanne 18.4 HT, Wert 0.59
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.0 s abgeschnitten
+    1 Zeilen zugeordnet (9 Wörter erkannt, Skript 9)
+  Abschnitt 2 Versuch 1: F0 188 Hz, Spanne 18.9 HT, Wert 4.37
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.5 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 9)
+  Abschnitt 2 Versuch 2: F0 203 Hz, Spanne 30.6 HT, Wert -0.11
+Dauer 14.2 Abschnitte (F0, Spanne): [(198, 18.4), (203, 30.6)]
+Zeilen 0–2 eingesetzt: [[198, 18.4], [203, 30.6]], Länge 84.91 s
