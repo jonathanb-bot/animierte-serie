@@ -2551,7 +2551,17 @@
     "storytime"
    ],
    "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
-   "endkontrolle": "13.12.: fertiges MP4 (1080×1920, 30 fps, 83,1 s, 61 MB, kodieren.sh, entflackern 8 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (166 Bilder): nichts ineinander, Menge nur auf freiem Pflaster mit freiem Gang, Figuren auf dem Boden, Zähler/Karten/Untertitel synchron, Text im Bild deutsch; dabei korrigiert: Schild ‚STADT?‘ steckte im Hausdach → verschoben, Bilder 1305–1426 neu gerendert. Erstes Bild hell (107). Spracherkennung (de 0,99) über die Mischung: alle gesprochenen Zeilen erkannt, Abweichungen nur Zahlschreibweise (24, 100, 12.000, 22.000). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −14,4 LUFS ohne Begrenzer, Bild = Ton."
+   "endkontrolle": "13.12.: fertiges MP4 (1080×1920, 30 fps, 83,1 s, 61 MB, kodieren.sh, entflackern 8 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (166 Bilder): nichts ineinander, Menge nur auf freiem Pflaster mit freiem Gang, Figuren auf dem Boden, Zähler/Karten/Untertitel synchron, Text im Bild deutsch; dabei korrigiert: Schild ‚STADT?‘ steckte im Hausdach → verschoben, Bilder 1305–1426 neu gerendert. Erstes Bild hell (107). Spracherkennung (de 0,99) über die Mischung: alle gesprochenen Zeilen erkannt, Abweichungen nur Zahlschreibweise (24, 100, 12.000, 22.000). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −14,4 LUFS ohne Begrenzer, Bild = Ton.",
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b14.mp4",
+    "geplant": {
+     "tiktok": "2026-12-13T19:22:00",
+     "instagram": "2026-12-13T11:45:00",
+     "youtube": "2026-12-13T17:11:00"
+    },
+    "lufs": -15.1,
+    "dauer_s": 83.1
+   }
   }
  ]
 }
