@@ -2532,6 +2532,12 @@
    "bild_s": 85.0,
    "ton_s": 84.99,
    "lufs": -15.4
+  },
+  "taeglich/block-b15.mp4": {
+   "ok": true,
+   "bild_s": 75.23,
+   "ton_s": 75.22,
+   "lufs": -15.8
   }
  },
  "serien": {
@@ -2952,6 +2958,10 @@
   "block-b14-en": {
    "titel": "In my town, every Monday a kid is mayor for 24 hours",
    "datei": "taeglich/block-b14-en.mp4"
+  },
+  "block-b15": {
+   "titel": "In meiner Stadt bekommst du für jede Eins 1.000 €",
+   "datei": "taeglich/block-b15.mp4"
   }
  },
  "taeglich_staffeln": {
