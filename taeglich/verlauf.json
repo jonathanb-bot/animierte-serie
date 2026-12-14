@@ -2645,7 +2645,18 @@
      "blocky"
     ],
     "kommentar_frage": "What rule should my town have next?",
-    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 193–211 Hz nach Neuanfragen (Zeilen 1–4, 13–14, 16–17), Zeile 14 237 Hz; Papa Orus, Opa Gacrux, Mama Kore"
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 193–211 Hz nach Neuanfragen (Zeilen 1–4, 13–14, 16–17), Zeile 14 237 Hz; Papa Orus, Opa Gacrux, Mama Kore",
+    "endkontrolle": "14.12.: MP4 1080×1920 30 fps 80,1 s, 66 MB; Kontaktbogen 0,5 s (160 Bilder) ohne deutsche Reste (MATH/ENGLISH/SPANISH, A, $, DRIVING TEST, BREAKING NEWS, TOO MANY A'S, 10 TESTS, SMARTEST TOWN IN THE WORLD); nichts ineinander; entflackern 3 Stellen; ASR Sprache en 0,99, alle 19 Zeilen erkannt; erstes Bild hell (110); Abstand Stimme–Hintergrund 12 LU, −16,2 LUFS ohne Begrenzer",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b15-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-15T03:00:00",
+      "instagram": "2026-12-14T19:07:00",
+      "youtube": "2026-12-14T20:40:00"
+     },
+     "lufs": -16.3,
+     "dauer_s": 80.07
+    }
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b15.mp4",
