@@ -1,7 +1,23 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge „In meiner Stadt …“ (07:07, neuer Chat)
 
+> **NICHT IMMER „IN MEINER STADT“, AUCH RANDOM + SPANNEND, FLÜSSIGERE STIMME (Jonathan 14.12. abends, Issue #52) – geht allem Älteren vor:**
+> - Eine Folge **muss nicht mehr mit „In meiner Stadt …“ anfangen**. Erlaubt sind wieder **spannende und random Storys** (ersetzt den Teil
+>   „keine Random-Videos, nur noch ‚In meiner Stadt …‘“ aus #45/#46). Abwechseln: „In meiner Stadt …“-Regel, Geschichte (#51), freie spannende
+>   oder verrückte Storys. Nie zwei Tage hintereinander derselbe Einstieg.
+> - Was bleibt: Du-/Ich-Erzählung (#31), Hook in den ersten 3 s mit Zahl oder unmöglichem Bild und persönlichem Problem, alle 8–12 s eine
+>   Steigerung, offene Frage, Twist, starkes letztes Bild (#47), crazy Bilder (#48), **realistische Bilder** (#46: nichts steckt ineinander),
+>   Familie mit eigener Stimme, 70–80 s, keine A/B/C-Frage, keine Fortsetzung. Random heißt verrückte Idee, nicht unlogisch: die Story braucht
+>   trotzdem einen roten Faden („Grill-Rakete“ v05 war zu beliebig).
+> - Beispiele für freie Einstiege: „Ich habe aus Versehen 1 € im Jahr 1492 liegen lassen.“ · „Heute Nacht hat mein Hund 40.000 € überwiesen.“ ·
+>   „Seit gestern bin ich der einzige Mensch, der Opas Gedanken hört.“
+> - **Melodie flüssiger:** `block/stimme.py` fragt jetzt 5 Zeilen pro Gemini-Antwort an (vorher 3; `GRUPPE`), sagt Puck „Sätze fließend
+>   verbinden, nicht nach jedem Satz absetzen“, wählt Versuche auch nach kleinem Tonhöhen-Sprung zum vorigen Abschnitt aus und legt Zeilen aus
+>   derselben Antwort mit kürzerer Pause (0,06 s) aneinander. Die Stimme bleibt unbearbeitet (#41). Neuanfragen einzelner Zeilen
+>   (`neu_abschnitt.py`) nur bei deutlichen Ausreißern (> 1,5 Halbtöne) und dann den ganzen Abschnitt, nicht einzelne Zeilen – jeder
+>   Flicken ist ein Bruch in der Melodie. In `stimme.py` der Folge `erzeugen(zeilen, ".")` ohne `gruppe=3`.
+
 > **GESCHICHTE ALS THEMA (Jonathan 14.12. abends, Issue #51): Ab der Folge am 15.12. mehr geschichtliche Themen ausprobieren.**
-> Das Format bleibt: „In meiner Stadt …“ mit einer verrückten Regel, Satz 1 nur Regel + Zahl (≤ 12 Wörter), Satz 2 Geständnis mit Bild,
+> Das Format kann „In meiner Stadt …“ mit einer verrückten Regel sein (muss aber nicht, #52), Satz 1 nur Regel + Zahl (≤ 12 Wörter), Satz 2 Geständnis mit Bild,
 > Wunsch/Geld für dich als Kind, Eskalation ich → Familie → Stadt → Welt, Twist, 70–80 s, Familie mit eigener Stimme (#45–#48, aktuell.md).
 > Neu: Die Regel oder die Handlung führt durch **echte Geschichte**. Jedes Ereignis wird sichtbar gezeigt (eigene Kulisse/Objekt, Jahreszahl als Karte).
 > - **Fakten müssen stimmen** (vorher prüfen: Jahr, Ort, Person) und werden direkt erzählt, nie „Echter Fakt“ (#2). Lieber bekannte Ereignisse,
