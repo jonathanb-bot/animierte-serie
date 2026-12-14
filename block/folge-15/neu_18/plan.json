@@ -1,0 +1,48 @@
+{
+ "dauer": 2.8,
+ "zeilen": [
+  {
+   "text": "Und heute schreibe ich zehn Arbeiten.",
+   "start": 0.0,
+   "dauer": 2.68,
+   "woerter": [
+    [
+     0.0,
+     0.58,
+     "Und"
+    ],
+    [
+     0.58,
+     0.98,
+     "heute"
+    ],
+    [
+     0.98,
+     1.4,
+     "schreibe"
+    ],
+    [
+     1.4,
+     1.54,
+     "ich"
+    ],
+    [
+     1.54,
+     1.86,
+     "zehn"
+    ],
+    [
+     1.86,
+     2.56,
+     "Arbeiten."
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   235,
+   19.5
+  ]
+ ]
+}
