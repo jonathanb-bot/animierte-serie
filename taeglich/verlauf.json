@@ -2591,6 +2591,72 @@
      "dauer_s": 85.0
     }
    }
+  },
+  {
+   "id": "block-b15",
+   "datum": "2026-12-14",
+   "titel": "In meiner Stadt bekommst du für jede Eins 1.000 €",
+   "emoji": "✏️",
+   "serie": "Blockstadt „In meiner Stadt …“ (eigenständig, Issue #45)",
+   "art": "blockstadt",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 200–219 Hz, Schlusszeile 225 Hz; Zeilen 0–4 und 16–18 neu angefragt), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
+   "thema": "Für jede Eins tausend Euro; Satz 2 Geständnis mit Bild: goldener Stift gefunden, der nur Einsen schreibt. Eskalation: 10 Arbeiten, 10 Einsen = 10.000 € → Papa: erste Eins seines Lebens (Führerschein) → halbe Stadt vor unserem Haus, ich verleihe den Stift für 100 € pro Eins, 50.000 Einsen = 5 Mio. € → Fernsehen: klügste Stadt der Welt. Offene Frage (Opa): ‚Den habe ich vor fünfzig Jahren weggeworfen. Aus gutem Grund.‘ Wendung: Eilmeldung – ab sofort kostet jede Eins 1.000 €, auch die von heute → alle 50.000 wollen das Geld von mir (−50 Mio. €), Mama: ‚Wirf das Ding sofort weg!‘ Twist: Ich werfe den Stift weg – am nächsten Morgen liegt er wieder auf meinem Tisch. Schluss: ‚Und heute schreibe ich zehn Arbeiten.‘ (−10.000 €)",
+   "kulisse": "Klassenzimmer (Tafel, Schülertisch), Kinderzimmer nachts und morgens, Küche, Stube (Fernseher), Vorstadt-Straße mit Menge (Tag + Abendrot)",
+   "elemente": [
+    "O.goldstift (neu)",
+    "O.klassenarbeit (neu)",
+    "Menge nur auf der Vorstadt-Fahrbahn",
+    "Zahl/Note über jedem Kopf (mengeZahl 1, 100 €, −1.000 €)",
+    "Geldregen in der Klasse und über der Straße",
+    "Zähler 10.000 → 5 Mio. → −50 Mio. → −10.000",
+    "Fernseher Globus #1 + Eilmeldung",
+    "Wurf des Stifts in den Abendhimmel",
+    "Figurenstimmen Papa/Opa/Mama (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (75,3 s, ≤ 85 s, keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt bekommst du für jede Eins tausend Euro. Und ich habe einen goldenen Stift gefunden, der nur Einsen schreibt … Aber Opa sagt: Den habe ich vor fünfzig Jahren weggeworfen. Aus gutem Grund. Welche Regel soll meine Stadt als Nächstes haben?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "in meiner stadt",
+    "blockstadt",
+    "schule",
+    "storytime"
+   ],
+   "kommentar_frage": "Welche Regel soll meine Stadt als Nächstes haben?",
+   "endkontrolle": "14.12.: fertiges MP4 (1080×1920, 30 fps, 75,2 s, 63 MB, kodieren.sh, entflackern 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (150 Bilder): nichts ineinander, Menge nur auf der Fahrbahn, Stift in der Hand bzw. auf der Tischplatte, Figuren auf dem Boden, Zähler/Karten/Untertitel synchron, Text im Bild deutsch. Vorher in Standbildern korrigiert: Papa saß mit den Beinen in der Küchentischplatte → steht jetzt; Fernseher-Einstellung ohne Klötze im Vordergrund. Erstes Bild hell (111). Spracherkennung (de 0,99) über die Mischung: alle Zeilen erkannt, Abweichungen nur Zahlschreibweise. Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −15,7 LUFS ohne Begrenzer, Bild = Ton.",
+   "en": {
+    "titel": "In my town, you get $1,000 for every A",
+    "beschreibung": "In my town, you get a thousand dollars for every A. And I found a golden pen that only writes A's … But Grandpa says: I threw that away fifty years ago. For a good reason. What rule should my town have next?",
+    "hashtags": [
+     "#animation",
+     "#story"
+    ],
+    "tags": [
+     "animation",
+     "story",
+     "in my town",
+     "school",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What rule should my town have next?",
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 193–211 Hz nach Neuanfragen (Zeilen 1–4, 13–14, 16–17), Zeile 14 237 Hz; Papa Orus, Opa Gacrux, Mama Kore"
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b15.mp4",
+    "geplant": {
+     "tiktok": "2026-12-14T18:57:00",
+     "instagram": "2026-12-14T11:59:00",
+     "youtube": "2026-12-14T17:58:00"
+    },
+    "lufs": -15.8,
+    "dauer_s": 75.23
+   }
   }
  ]
 }
