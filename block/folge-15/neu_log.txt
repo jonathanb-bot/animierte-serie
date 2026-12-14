@@ -1,0 +1,29 @@
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 19.7 s abgeschnitten
+    2 Zeilen zugeordnet (16 Wörter erkannt, Skript 16)
+  Abschnitt 1 Versuch 1: F0 242 Hz, Spanne 13.4 HT, Wert 6.18
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.9 s abgeschnitten
+    2 Zeilen zugeordnet (16 Wörter erkannt, Skript 16)
+  Abschnitt 1 Versuch 2: F0 176 Hz, Spanne 20.2 HT, Wert 5.42
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.4 s abgeschnitten
+    2 Zeilen zugeordnet (16 Wörter erkannt, Skript 16)
+  Abschnitt 1 Versuch 3: F0 216 Hz, Spanne 18.0 HT, Wert 3.73
+  ACHTUNG Abschnitt 1: 216 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.9 s abgeschnitten
+    1 Zeilen zugeordnet (6 Wörter erkannt, Skript 6)
+  Abschnitt 2 Versuch 1: F0 244 Hz, Spanne 14.8 HT, Wert 6.17
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.5 s abgeschnitten
+    1 Zeilen zugeordnet (6 Wörter erkannt, Skript 6)
+  Abschnitt 2 Versuch 2: F0 225 Hz, Spanne 12.9 HT, Wert 4.97
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.6 s abgeschnitten
+    1 Zeilen zugeordnet (6 Wörter erkannt, Skript 6)
+  Abschnitt 2 Versuch 3: F0 264 Hz, Spanne 12.2 HT, Wert 7.81
+  ACHTUNG Abschnitt 2: 225 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+Dauer 9.2 Abschnitte (F0, Spanne): [(216, 18.0), (225, 12.9)]
+Zeilen 16–18 eingesetzt: [[216, 18.0], [225, 12.9]], Länge 69.74 s
+    Gemini (Puck): 2 Zeilen …
