@@ -1,5 +1,22 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge „In meiner Stadt …“ (07:07, neuer Chat)
 
+> **GESCHICHTE ALS THEMA (Jonathan 14.12. abends, Issue #51): Ab der Folge am 15.12. mehr geschichtliche Themen ausprobieren.**
+> Das Format bleibt: „In meiner Stadt …“ mit einer verrückten Regel, Satz 1 nur Regel + Zahl (≤ 12 Wörter), Satz 2 Geständnis mit Bild,
+> Wunsch/Geld für dich als Kind, Eskalation ich → Familie → Stadt → Welt, Twist, 70–80 s, Familie mit eigener Stimme (#45–#48, aktuell.md).
+> Neu: Die Regel oder die Handlung führt durch **echte Geschichte**. Jedes Ereignis wird sichtbar gezeigt (eigene Kulisse/Objekt, Jahreszahl als Karte).
+> - **Fakten müssen stimmen** (vorher prüfen: Jahr, Ort, Person) und werden direkt erzählt, nie „Echter Fakt“ (#2). Lieber bekannte Ereignisse,
+>   die jedes Kind kennt: Pyramiden (Cheops-Pyramide, vor über 4.500 Jahren), Buchdruck (Gutenberg, um 1450), Kolumbus erreicht Amerika (1492),
+>   erste Mondlandung (Apollo 11, Juli 1969, Neil Armstrong), Mauerfall in Berlin (9. November 1989), Dinosaurier, Römer, Ritterburgen.
+> - Keine Kriegs- oder Gewaltbilder, keine echten Opfer; Krieg höchstens in einem Halbsatz erwähnen. Realismus #46 bleibt (nichts steckt ineinander).
+> - Bibliothek nutzen: `WUESTE` + `O.pyramide`, `THRONSAAL`, `O.krone`, `O.fackel`, `O.rakete` + `WELTALL` (Mond). Fehlt etwas (Segelschiff,
+>   Berliner Mauer, Ritterburg, Römer-Helm, Druckerpresse), es **in der Bibliothek** bauen und in `KATALOG.md` eintragen.
+> - Ideen (Empfehlung zuerst, jede nur einmal, danach unten in „Benutzte Regeln“ eintragen):
+>   1. „In meiner Stadt bekommst du für jede Jahreszahl, die du weißt, tausend Euro.“ – „Und ich habe heute Nacht das ganze Geschichtsbuch
+>      auswendig gelernt.“ Beweis-Montage durch 1492, 1969, 1989 … mit Zähler; Opa: „Ich war 1989 an der Mauer.“
+>   2. „In meiner Stadt kannst du für einen Euro einen Tag in jedes Jahr der Geschichte reisen.“ – „Und ich habe gestern mein Handy im Jahr 1492 vergessen.“
+>   3. „In meiner Stadt lebt jede Straße in einem anderen Jahrhundert.“ – „Und mein Schulweg führt durch drei davon.“
+> - In `verlauf.json` → `thema` „Geschichte“ vermerken, damit die Wochenanalyse (19.12.) Geschichte gegen die bisherigen Regeln vergleichen kann.
+
 > **PERFEKTE STIMME = AKKU-FOLGE (Jonathan 29.11. abends):** Die Stimme aus „In meiner Stadt hat jeder einen Akku über dem Kopf“
 > (`block/folge-05`) ist die perfekte Stimme, genau diese Tonlage überall (DE + EN, Blockstadt und Querformat 3D): Puck,
 > **Median 206 Hz, jeder Abschnitt 197–215 Hz** (±0,75 Halbtöne). `block/stimme.py` fragt jeden Abschnitt so lange neu an, bis er

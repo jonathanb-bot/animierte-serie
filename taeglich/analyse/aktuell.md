@@ -30,6 +30,7 @@ Ein Punkt ist ab 6 Posts je Variante belastbar, darunter gilt er als „Tendenz�
 8. Keine Random-Folgen, keine A/B/C-Frage, keine Fortsetzung, höchstens 2 Videos am Tag pro Plattform.
 
 ## Reihenfolge der nächsten Regeln
+0. **Jonathan 14.12.: ab 15.12. mehr geschichtliche Themen** – vor den Regeln unten zuerst eine Geschichts-Regel (Ideen und Grenzen oben in `taeglich/laeufe/blockstadt.md`, „GESCHICHTE ALS THEMA“). Test: in der nächsten Wochenanalyse gegen die Wunsch-Regeln vergleichen.
 9. Noch im Vorrat:
    - **v03 „Gute Tat = Stern“** zuerst.
    - **v01 „Lügen-Zahl“** nur mit neuem Satz 2 (Geständnis).
