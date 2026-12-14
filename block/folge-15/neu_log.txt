@@ -27,3 +27,9 @@
 Dauer 9.2 Abschnitte (F0, Spanne): [(216, 18.0), (225, 12.9)]
 Zeilen 16–18 eingesetzt: [[216, 18.0], [225, 12.9]], Länge 69.74 s
     Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 19.7 s abgeschnitten
+    2 Zeilen zugeordnet (19 Wörter erkannt, Skript 18)
+  Abschnitt 1 Versuch 1: F0 200 Hz, Spanne 21.6 HT, Wert 0.11
+Dauer 9.0 Abschnitte (F0, Spanne): [(200, 21.6)]
+Zeilen 3–4 eingesetzt: [[200, 21.6]], Länge 69.21 s
+    Gemini (Puck): 2 Zeilen …

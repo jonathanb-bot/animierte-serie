@@ -10,3 +10,8 @@
     2 Zeilen zugeordnet (16 Wörter erkannt, Skript 16)
   Abschnitt 2 Versuch 2: F0 254 Hz, Spanne 15.8 HT, Wert 6.74
     Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 25.0 s abgeschnitten
+    2 Zeilen zugeordnet (15 Wörter erkannt, Skript 16)
+  Abschnitt 2 Versuch 3: F0 262 Hz, Spanne 15.9 HT, Wert 7.29
+  ACHTUNG Abschnitt 2: 254 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Puck): 1 Zeilen …
