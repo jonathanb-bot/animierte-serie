@@ -874,3 +874,30 @@ export const tresor = ({ farbe = "#5a6068", offen = 1, titel = "STADTKASSE" } = 
   g.userData.schild = an(tuer, new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), new THREE.MeshStandardMaterial({ map: sch, roughness: 0.4, metalness: 0.3 })), W / 2, H * 0.84, 0.33);
   tuer.rotation.y = -offen * 1.9; return g; };
 Object.assign(ALLE, { papierstapel, tresor });
+// Goldener Stift (14.12., Folge 15 „Goldener Stift“: „Er schreibt nur Einsen“). Füller ≈ 1,0 m (im Figurenmaßstab, passt in die Kinderhand
+// wie der Autoschlüssel), Längsachse +y, Spitze unten bei y = 0, Kappe oben. Gold mit sanftem Eigenleuchten (glow 0…1, flackerfrei),
+// Clip, schwarze Griffzone, silberne Feder mit roter Tinte. userData.leucht = Material (emissiveIntensity live setzen).
+export const goldstift = ({ glow = 0.6, gold = "#ffc83a" } = {}) => { const g = new THREE.Group();
+  const au = new THREE.MeshStandardMaterial({ color: gold, roughness: 0.22, metalness: 0.85, emissive: new THREE.Color("#ffb020"), emissiveIntensity: glow });
+  const schwarz = mat("#1a1a22", 0.35), silber = mat("#e4e8ee", 0.2, 0.9), tinte = mat("#d82a2a", 0.4);
+  an(g, new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.12, 14), silber), 0, 0.06, 0).rotation.x = Math.PI;   // Feder
+  an(g, zyl(0.012, 0.012, 0.03, tinte, 8), 0, 0.012, 0);
+  an(g, zyl(0.055, 0.04, 0.16, schwarz, 20), 0, 0.2, 0);                                                       // Griffzone
+  an(g, zyl(0.062, 0.058, 0.5, au, 24), 0, 0.53, 0);                                                            // Schaft
+  an(g, zyl(0.068, 0.068, 0.04, mat("#fff0b0", 0.2, 0.9), 24), 0, 0.79, 0);                                   // Ring
+  an(g, zyl(0.066, 0.062, 0.2, au, 24), 0, 0.91, 0); an(g, kugel(0.066, au, 20), 0, 1.01, 0);                   // Kappe
+  an(g, rb(0.03, 0.26, 0.03, 0.012, mat("#fff0b0", 0.2, 0.9)), 0, 0.88, 0.075);                                // Clip
+  g.userData.leucht = au; return g; };
+// Klassenarbeit (14.12., Folge 15): Blatt 1,1 × 1,5 m (wie das Gesetz-Blatt in der Hand), Fach oben, Schreiblinien, große rote Note im Kreis.
+// Senkrechte Fläche, Vorderseite +z (beidseitig sichtbar). userData.setze(fach, note, farbe) zeichnet neu.
+export const klassenarbeit = ({ fach = "MATHE", note = "1", farbe = "#d82a2a" } = {}) => { const c = document.createElement("canvas"); c.width = 512; c.height = 700;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide }));
+  const g = new THREE.Group(); g.add(m);
+  g.userData.setze = (f, n, fa = farbe) => { const x = c.getContext("2d"), w = c.width, h = c.height; x.fillStyle = "#fbfaf4"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#1e2a5a"; x.font = "900 68px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(f, w / 2, 70);
+    x.strokeStyle = "#8a9ab8"; x.lineWidth = 6; x.lineCap = "round"; for (let j = 0; j < 8; j++) { x.beginPath(); x.moveTo(40, 150 + j * 38); x.lineTo(w - 40 - ((j * 53) % 120), 150 + j * 38); x.stroke(); }
+    if (n) { x.strokeStyle = fa; x.lineWidth = 16; x.beginPath(); x.arc(w * 0.62, h * 0.76, 120, 0, 7); x.stroke(); x.fillStyle = fa; x.font = "900 230px 'Inter Display', Inter, sans-serif"; x.fillText(n, w * 0.62, h * 0.77 + 8); }
+    t.needsUpdate = true; };
+  g.userData.setze(fach, note, farbe); return g; };
+Object.assign(ALLE, { goldstift, klassenarbeit });

@@ -280,3 +280,10 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **Gesetz-Blatt mit beiden Händen:** `Al.leinwand(1.1, 1.5)` in der Mitte zwischen beiden `handPos`, `lookAt(Kamera)`. Bei Armen > 1,4 rad steht das Blatt vor dem Gesicht – für „vor dem Bauch“ Arme ≈ 0,9.
 - **Kinder-Menge mit freiem Gang:** in `kinder({ohne})` zusätzlich einen Streifen `|x − ich.x| < 1,8` freihalten → Kamera sieht mich durch die Menge, Kinder stehen links/rechts.
 - **Kinderzimmer, freie Fläche:** x 0,5…5,5, z −5…3 (Bett bei x −4,3…−0,1). Kamera `ZI(3.2, 3.4, −4.2)` sieht mich, Stapel und Nachttisch mit Wecker.
+
+## Goldener Stift (14.12., Folge 15 „Goldener Stift“)
+- **`O.goldstift({glow, gold})`**: goldener Füller ≈ 1,0 m (passt in die Kinderhand), Spitze unten bei y = 0, Kappe mit Clip oben, sanftes Eigenleuchten (`userData.leucht.emissiveIntensity`, langsam pulsieren lassen, nie flackern). In der Faust: Position = `Fg.handPos(f, true)` + (0, −0,32, 0), `rotation.y = f.rotation.y`, leicht kippen (`rotateX(0.2)`). Liegend auf einer Tischplatte: `rotation.z = π/2`, y = Platte + 0,07 (Muster `inHand`/`liegt` in `folge-15/szene.js`).
+- **`O.klassenarbeit({fach, note, farbe})`**: Blatt 1,1 × 1,5 m mit Fach oben, Schreiblinien und großer roter Note im Kreis, beidseitig sichtbar; `userData.setze(fach, note)` zeichnet neu. Vor dem Bauch halten wie das Gesetz-Blatt (Arme ≈ 0,95–1,0, Mitte der Hände + 0,1–0,3, `lookAt(Kamera)`).
+- **Menge auf der Vorstadt-Straße:** `Z_.menge = {dx, dz: Straßenmitte, ohne: (x, z) => |x − Mitte| > 5,4 || nah bei mir}` – Leute nur auf der Fahrbahn, nie in Gärten, Zäunen oder Bäumen. Ich stehe auf dem Gehweg vor unserem Haus (`VORSTADT.pos(8, 0.3, −20)`).
+- **Küche:** Papa (skala 1,1) nicht an den Tisch setzen – seine Beine ragen in die Tischplatte. Papa steht (`loc(KUECHE, −1, 0, 2.8)`), das Kind sitzt.
+- **Kinderzimmer-Tisch:** `O.tisch({breite: 2.6, tiefe: 1.6})` bei Zimmer-lokal (4,6 | 1,6); Kind steht dahinter bei (4,7 | 3,1) mit Blick zur Kamera `ZI(4.0, 3.8, −3.6)`.
