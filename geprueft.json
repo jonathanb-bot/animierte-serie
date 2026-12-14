@@ -2538,6 +2538,12 @@
    "bild_s": 75.23,
    "ton_s": 75.22,
    "lufs": -15.8
+  },
+  "taeglich/block-b15-en.mp4": {
+   "ok": true,
+   "bild_s": 80.07,
+   "ton_s": 80.06,
+   "lufs": -16.3
   }
  },
  "serien": {
@@ -2962,6 +2968,10 @@
   "block-b15": {
    "titel": "In meiner Stadt bekommst du für jede Eins 1.000 €",
    "datei": "taeglich/block-b15.mp4"
+  },
+  "block-b15-en": {
+   "titel": "In my town, you get $1,000 for every A",
+   "datei": "taeglich/block-b15-en.mp4"
   }
  },
  "taeglich_staffeln": {
