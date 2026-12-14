@@ -24,13 +24,11 @@ sys.path.insert(0, str(WURZEL))
 
 ANWEISUNG = ("ein fröhliches Kind, das ein Storytime-Video für TikTok erzählt: hell, energiegeladen und verspielt, "
              "hörbar lächelnd, zügig und ohne lange Pausen, stark betonte Schlüsselwörter, Spannung mit hoher Stimme "
-             "aufbauen und bei Pointen kurz innehalten; die Sätze fließend verbinden wie eine durchgehende Erzählung, nicht nach jedem Satz absetzen "
-             "und nicht jeden Satz mit fallender Stimme beenden")   # Jonathan 14.12.: „die Melodie flüssiger machen“
+             "aufbauen und bei Pointen kurz innehalten")
 if os.environ.get("SPRACHE") == "en":   # englische Fassung (Jonathan 24.11.: zweiter englischer Post, sobald es mehr Gemini-Schlüssel gibt)
     # 29.11.: englisch lag Puck meist bei 140–180 Hz statt der Akku-Tonlage 206 Hz → ausdrücklich hohe, helle Kinderstimme verlangen
     ANWEISUNG = ("a cheerful ten-year-old kid telling a TikTok storytime video: high, bright childlike voice, energetic and playful, audibly smiling, brisk with no long pauses, "
-                 "strongly stressed key words, build suspense with a higher voice and pause briefly before punchlines; flow smoothly from sentence to sentence "
-                 "like one continuous story, do not stop or drop your voice after every sentence")
+                 "strongly stressed key words, build suspense with a higher voice and pause briefly before punchlines")
 # Jonathans Regel bleibt: nie flüstern oder hauchen. „Gleichbleibende Lautstärke“ fällt hier weg, weil sie den Vortrag
 # flach machte; die Lautstärke gleicht danach der Kompressor an.
 VOLL = ", immer mit voller, klarer Sprechstimme, niemals flüstern oder hauchen"
@@ -42,10 +40,7 @@ VOLL_EN = ", always in a full, clear speaking voice, never whisper or breathe th
 ZIEL_HZ = 206.0
 FENSTER_HT = 0.75   # ±0,75 Halbtöne ≈ 197–215 Hz
 MIN_SPANNE = 17.0
-PAUSE = 0.12        # zwischen zwei Zeilen aus verschiedenen Abschnitten (vorher 0,2 + 0,2)
-PAUSE_IN = 0.06     # Jonathan 14.12. „Melodie flüssiger“: innerhalb eines Abschnitts (eine Gemini-Antwort) kürzer, der Satzfluss bleibt
-SPRUNG_HT = 0.5     # Strafe je Halbton Abstand zum vorigen Puck-Abschnitt (gleichmäßige Melodie über die Schnitte)
-GRUPPE = 5          # Jonathan 14.12.: größere Abschnitte = weniger Schnitte in der Sprachmelodie (vorher 3)
+PAUSE = 0.12        # zwischen zwei Zeilen (vorher 0,2 + 0,2)
 EXTRA_MAX = 0.45    # längste Spannungspause zusätzlich (Vorbild: Ø 0,47 s)
 
 
@@ -87,8 +82,7 @@ def sprecher(zeile):
     return (m.group(1).lower(), m.group(2)) if m else (None, zeile)
 
 
-def erzeugen(zeilen, ordner=".", gruppe=None, versuche=None, normieren=True):
-    gruppe = max(gruppe or 0, int(os.environ.get("GRUPPE", GRUPPE)))   # 14.12.: nie kleiner als GRUPPE (außer GRUPPE=… gesetzt, z. B. neu_abschnitt.py)
+def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     from ton import gemini as G, audio as A
     G.stimm_kette = lambda y: y
     G._rauschtor = lambda y, **k: y.astype(np.float32)
@@ -104,14 +98,14 @@ def erzeugen(zeilen, ordner=".", gruppe=None, versuche=None, normieren=True):
     for i in range(1, len(zeilen)):
         if sp[i][0] != sp[i - 1][0] or i - GR[-1] >= gruppe: GR.append(i)
     GR.append(len(zeilen))
-    out, anp, info, absch = [], [], [], []; f0_vor = None
+    out, anp, info = [], [], []
     for gi in range(len(GR) - 1):
         teil = zeilen[GR[gi]:GR[gi + 1]]; kand = []; wer = sp[GR[gi]][0]
         if wer:   # Figurenstimme: eigene Anweisung, keine Auswahl nach Tonhöhe
             name, de, en = FIGUREN[wer]; G.figur_setzen(en if EN else de, "en" if EN else "de")
             o = G.sprechen(teil, [0] * len(teil), stimme=name, anfragen=1)
             print(f"  Abschnitt {gi + 1}: {wer} ({name})", flush=True)
-            info.append((wer, name)); out += o; anp += [1.0] * len(teil); absch += [gi] * len(teil); G.STIL = basis; continue
+            info.append((wer, name)); out += o; anp += [1.0] * len(teil); G.STIL = basis; continue
         for v in range(versuche):
             G.STIL = basis.replace(MARKE, " " * (v + 11) + MARKE)
             try: o = G.sprechen(teil, [0] * len(teil), stimme="Puck", anfragen=1)
@@ -121,14 +115,13 @@ def erzeugen(zeilen, ordner=".", gruppe=None, versuche=None, normieren=True):
             y = np.concatenate([g.audio for g in o]); fs = _f0s(y, A.SR); f0 = float(np.median(fs))
             st = 12 * np.log2(fs / f0); spanne = float(np.percentile(st, 95) - np.percentile(st, 5))
             ab = abs(12 * np.log2(f0 / ZIEL_HZ)); wert = ab + (0 if ab <= FENSTER_HT else 3) - 0.1 * min(spanne - MIN_SPANNE, 4)
-            if f0_vor: wert += SPRUNG_HT * min(abs(12 * np.log2(f0 / f0_vor)), 3)   # 14.12.: kein Sprung zum vorigen Abschnitt
             print(f"  Abschnitt {gi + 1} Versuch {v + 1}: F0 {f0:.0f} Hz, Spanne {spanne:.1f} HT, Wert {wert:.2f}", flush=True)
             kand.append((wert, f0, spanne, o))
             if ab <= FENSTER_HT and spanne >= MIN_SPANNE: break
         wert, f0, spanne, o = min(kand, key=lambda k: k[0]); info.append((round(f0), round(spanne, 1)))
         if abs(12 * np.log2(f0 / ZIEL_HZ)) > FENSTER_HT:
             print(f"  ACHTUNG Abschnitt {gi + 1}: {f0:.0f} Hz liegt außerhalb der Akku-Tonlage {ZIEL_HZ:.0f} Hz ± {FENSTER_HT} HT – neu erzeugen (VERSUCHE erhöhen)", flush=True)
-        out += o; anp += [ZIEL_HZ / f0] * len(teil); absch += [gi] * len(teil); f0_vor = f0
+        out += o; anp += [ZIEL_HZ / f0] * len(teil)
 
     def angleich(y, r):
         return y   # Jonathan 24.11. abends: Stimme auf natürlicher Höhe lassen, keine Tonhöhen-Änderung mehr
@@ -142,7 +135,7 @@ def erzeugen(zeilen, ordner=".", gruppe=None, versuche=None, normieren=True):
     t = 0.0; teile = []; plan = []
     for z, g, r in zip(zeilen, out, anp):
         y, ab = _ruhe_kuerzen(angleich(g.audio, r), A.SR)
-        plan.append({"text": z, "abschnitt": absch[len(plan)], **({"sprecher": sp[len(plan)][0]} if sp[len(plan)][0] else {}), "start": t, "dauer": len(y) / A.SR, "woerter": [[t + a - ab, t + b - ab, w] for a, b, w, *_ in g.woerter]})
+        plan.append({"text": z, **({"sprecher": sp[len(plan)][0]} if sp[len(plan)][0] else {}), "start": t, "dauer": len(y) / A.SR, "woerter": [[t + a - ab, t + b - ab, w] for a, b, w, *_ in g.woerter]})
         teile += [y, np.zeros(int(PAUSE * A.SR), dtype=np.float32)]; t += len(y) / A.SR + PAUSE
     x = np.concatenate(teile).astype(np.float32)
     # Jonathan 24.11. abends: Stimme NICHT verändern – kein Kompressor, kein EQ, kein Hochpass, keine Tonhöhe.
@@ -183,8 +176,7 @@ def zusammen(ordner=".", extra=None, yt=False, ohne=None, ziel=88.9, tempo=None,
             vorher = neu[-1]["start"] + neu[-1]["dauer"]; neu.append({"text": z["text"], "start": vorher - 0.25, "dauer": 0.0, "woerter": []}); continue
         a = int(z["start"] * sr); b = int((z["start"] + z["dauer"]) * sr); y = x[a:b]; off = t - z["start"]
         neu.append({"text": z["text"], "start": t, "dauer": len(y) / sr, "woerter": [[w[0] + off, w[1] + off, w[2]] for w in z["woerter"]]})
-        gleich = i + 1 < len(p["zeilen"]) and "abschnitt" in z and z.get("abschnitt") == p["zeilen"][i + 1].get("abschnitt")
-        pause = (PAUSE_IN if gleich else PAUSE) + fak * extra.get(i, 0); teile += [y, np.zeros(int(pause * sr), np.float32)]; t += len(y) / sr + pause
+        pause = PAUSE + fak * extra.get(i, 0); teile += [y, np.zeros(int(pause * sr), np.float32)]; t += len(y) / sr + pause
     y = np.concatenate(teile); name = "yt" if yt else "final"
     sf.write(ordner / f"stimme_{name}.wav", y, sr)
     json.dump({"dauer": len(y) / sr, "zeilen": neu}, open(ordner / f"plan_{name}.json", "w"), ensure_ascii=False, indent=1)

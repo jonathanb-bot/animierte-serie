@@ -51,7 +51,9 @@ def bett_vorbereiten(x, sr=SR):
     wo das Ende dem Anfang am ähnlichsten ist. Gibt (stereo, Länge eines Durchlaufs, Überblendung) zurück.
     Wird auch von ton/mix.py benutzt."""
     x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]; SR_ = sr
-    mid = x.mean(1); k = int(0.8 * SR_); c = np.concatenate([[0.0], np.cumsum(mid ** 2)]); a = np.arange(len(mid)) - k // 2
+    # 14.12. (Jonathan: „Musik flüssiger“): Fenster 0,8 → 0,5 s – füllt die Löcher vom herausgetrennten Sprecher enger,
+    # Pegelsprünge je 0,5 s 2,7 → 1,7 dB, je 1 s 1,1 → 0,9 dB (gemessen an musik/hintergrund.wav); die einzelnen Töne bleiben.
+    mid = x.mean(1); k = int(0.5 * SR_); c = np.concatenate([[0.0], np.cumsum(mid ** 2)]); a = np.arange(len(mid)) - k // 2
     env = np.sqrt((c[np.clip(a + k, 0, len(mid))] - c[np.clip(a, 0, len(mid))]) / k) + 1e-9
     ziel = np.median(env[env > env.max() * 0.02]); g = np.clip(ziel / env, 10 ** (-6 / 20), 10 ** (9 / 20))
     k2 = int(0.3 * SR_); c2 = np.concatenate([[0.0], np.cumsum(g)]); a2 = np.arange(len(g)) - k2 // 2
@@ -278,16 +280,19 @@ class Ton:
             hk = glatt(np.abs(stimme), 0.3); spricht = np.clip(hk / (np.percentile(hk[hk > 1e-4], 50) * 0.5 + 1e-9), 0, 1)
             spricht = glatt(spricht, 0.35)                       # weiches Ein- und Ausblenden
             # 29.11.: nur noch −3 dB unter der Stimme (vorher −6 dB) – die Musik läuft gleichmäßiger durch wie im Original
-            duck = 1 - 0.3 * spricht if hasattr(self, "bett_st") else 1 - 0.5 * spricht
-            bett = self.m * duck + self.f * (0.6 + 0.4 * duck)
-            g = 10 ** ((self._lufs(stimme) - abstand - self._lufs(bett)) / 20); bett *= g
-            # Geräusch-Spitzen: kurzzeitiger Pegel (0,4 s) nie über Stimme −3 dB
+            # 14.12. (Jonathan: „Musik flüssiger“): beim festen Hintergrundsound kaum noch Ducking (−1 dB, langsam über 1,5 s statt
+            # −3 dB je Zeile) – die Musik läuft gleichmäßig durch, den Abstand 12 LU macht der feste Gesamtfaktor g.
+            if hasattr(self, "bett_st"): duck = 1 - 0.11 * glatt(spricht, 1.5)
+            else: duck = 1 - 0.5 * spricht
+            musik = self.m * duck; fx = self.f * (0.6 + 0.4 * duck); bett = musik + fx
+            g = 10 ** ((self._lufs(stimme) - abstand - self._lufs(bett)) / 20)
+            # Geräusch-Spitzen: kurzzeitiger Pegel (0,4 s) nie über Stimme −3 dB – seit 14.12. nur die Geräusche absenken, nicht die Musik
             w = int(0.4 * SR); ref = np.sqrt(np.mean(stimme[np.abs(stimme) > 0.02] ** 2)) * 10 ** (-3 / 20)
-            kurz = np.sqrt(glatt(bett ** 2, 0.4)) + 1e-9; spitzen = np.minimum(1.0, glatt(np.minimum(1.0, ref / kurz), 0.1)); bett *= spitzen
+            kurz = np.sqrt(glatt((bett * g) ** 2, 0.4)) + 1e-9; spitzen = np.minimum(1.0, glatt(np.minimum(1.0, ref / kurz), 0.1))
+            bett = (musik + fx * spitzen) * g
             if hasattr(self, "bett_st"):   # Stereo: Musik in Stereo, Stimme und Geräusche mittig (Stimme unverändert)
-                mono_rest = (self.m - self.bett_st.mean(1)) * duck + self.f * (0.6 + 0.4 * duck)
-                fak = (g * spitzen)[:, None]
-                mix = stimme[:, None] + self.bett_st * (duck[:, None] * fak) + (mono_rest[:, None] * fak)
+                mono_rest = (self.m - self.bett_st.mean(1)) * duck * g + fx * spitzen * g
+                mix = stimme[:, None] + self.bett_st * (duck * g)[:, None] + mono_rest[:, None]
             else:
                 mix = stimme + bett
             print(f"   Abstand Stimme–Hintergrund: {self._lufs(stimme) - self._lufs(bett):.1f} LU (Ziel {abstand:.0f})")

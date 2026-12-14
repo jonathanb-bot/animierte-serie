@@ -1,6 +1,6 @@
-# Lauf „Blockstadt“: täglich 1 eigenständige Folge „In meiner Stadt …“ (07:07, neuer Chat)
+# Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
-> **NICHT IMMER „IN MEINER STADT“, AUCH RANDOM + SPANNEND, FLÜSSIGERE STIMME (Jonathan 14.12. abends, Issue #52) – geht allem Älteren vor:**
+> **NICHT IMMER „IN MEINER STADT“, AUCH RANDOM + SPANNEND, MUSIK FLÜSSIGER (Jonathan 14.12. abends, Issue #52) – geht allem Älteren vor:**
 > - Eine Folge **muss nicht mehr mit „In meiner Stadt …“ anfangen**. Erlaubt sind wieder **spannende und random Storys** (ersetzt den Teil
 >   „keine Random-Videos, nur noch ‚In meiner Stadt …‘“ aus #45/#46). Abwechseln: „In meiner Stadt …“-Regel, Geschichte (#51), freie spannende
 >   oder verrückte Storys. Nie zwei Tage hintereinander derselbe Einstieg.
@@ -10,11 +10,10 @@
 >   trotzdem einen roten Faden („Grill-Rakete“ v05 war zu beliebig).
 > - Beispiele für freie Einstiege: „Ich habe aus Versehen 1 € im Jahr 1492 liegen lassen.“ · „Heute Nacht hat mein Hund 40.000 € überwiesen.“ ·
 >   „Seit gestern bin ich der einzige Mensch, der Opas Gedanken hört.“
-> - **Melodie flüssiger:** `block/stimme.py` fragt jetzt 5 Zeilen pro Gemini-Antwort an (vorher 3; `GRUPPE`), sagt Puck „Sätze fließend
->   verbinden, nicht nach jedem Satz absetzen“, wählt Versuche auch nach kleinem Tonhöhen-Sprung zum vorigen Abschnitt aus und legt Zeilen aus
->   derselben Antwort mit kürzerer Pause (0,06 s) aneinander. Die Stimme bleibt unbearbeitet (#41). Neuanfragen einzelner Zeilen
->   (`neu_abschnitt.py`) nur bei deutlichen Ausreißern (> 1,5 Halbtöne) und dann den ganzen Abschnitt, nicht einzelne Zeilen – jeder
->   Flicken ist ein Bruch in der Melodie. In `stimme.py` der Folge `erzeugen(zeilen, ".")` ohne `gruppe=3`.
+> - **Melodie = Hintergrundmusik flüssiger (Jonathan 14.12.):** passiert automatisch in `block/tonbib.py`: Pegelausgleich des Betts mit
+>   0,5-s-Fenster (füllt die Löcher vom herausgetrennten Sprecher), beim festen Hintergrundsound nur noch −1 dB langsames Ducking (vorher −3 dB
+>   je Zeile), Geräusch-Spitzen senken nur die Geräusche, nicht die Musik. Gemessen an b15: Pegelsprünge > 4 dB 28 → 8. Nichts von Hand ändern,
+>   die Stimme bleibt unbearbeitet (#41), an der Stimme selbst ändert sich nichts.
 
 > **GESCHICHTE ALS THEMA (Jonathan 14.12. abends, Issue #51): Ab der Folge am 15.12. mehr geschichtliche Themen ausprobieren.**
 > Das Format kann „In meiner Stadt …“ mit einer verrückten Regel sein (muss aber nicht, #52), Satz 1 nur Regel + Zahl (≤ 12 Wörter), Satz 2 Geständnis mit Bild,
@@ -23,10 +22,17 @@
 > - **Fakten müssen stimmen** (vorher prüfen: Jahr, Ort, Person) und werden direkt erzählt, nie „Echter Fakt“ (#2). Lieber bekannte Ereignisse,
 >   die jedes Kind kennt: Pyramiden (Cheops-Pyramide, vor über 4.500 Jahren), Buchdruck (Gutenberg, um 1450), Kolumbus erreicht Amerika (1492),
 >   erste Mondlandung (Apollo 11, Juli 1969, Neil Armstrong), Mauerfall in Berlin (9. November 1989), Dinosaurier, Römer, Ritterburgen.
-> - Keine Kriegs- oder Gewaltbilder, keine echten Opfer; Krieg höchstens in einem Halbsatz erwähnen. Realismus #46 bleibt (nichts steckt ineinander).
+> - **Auch Kriegsgeschichte und Taktiken sind erwünscht (Jonathan 14.12.: „wie Taktiken vom Vietnamkrieg“):** die Tricks, Verstecke und
+>   Erfindungen stehen im Mittelpunkt, nicht das Töten: keine Toten, kein Blut, keine Kampfszenen im Bild, niemanden verherrlichen, nüchtern
+>   und korrekt bleiben. Beispiele: Tunnel von Củ Chi (Vietnamkrieg, über 200 km Gänge auf mehreren Ebenen, Küchen mit Öfen, die den Rauch weit
+>   weg leiteten, winzige getarnte Eingänge), Ho-Chi-Minh-Pfad (Versorgungswege durch den Dschungel von Laos und Kambodscha), die „Geisterarmee“
+>   im Zweiten Weltkrieg (aufblasbare Gummi-Panzer und Lautsprecher-Lärm als Täuschung), die Enigma und Alan Turing, die römische
+>   „Schildkröte“, das Trojanische Pferd (Sage, als Sage erzählen). Zahlen und Namen vor dem Schreiben nachprüfen. Realismus #46 bleibt.
 > - Bibliothek nutzen: `WUESTE` + `O.pyramide`, `THRONSAAL`, `O.krone`, `O.fackel`, `O.rakete` + `WELTALL` (Mond). Fehlt etwas (Segelschiff,
 >   Berliner Mauer, Ritterburg, Römer-Helm, Druckerpresse), es **in der Bibliothek** bauen und in `KATALOG.md` eintragen.
 > - Ideen (Empfehlung zuerst, jede nur einmal, danach unten in „Benutzte Regeln“ eintragen):
+>   0. Frei, ohne „In meiner Stadt“ (#52): „Unter meinem Kinderzimmer habe ich einen Tunnel gefunden. Er ist 200 Kilometer lang.“ – Opa
+>      erkennt ihn: So haben sie im Vietnamkrieg gebaut (Củ Chi): getarnte Eingänge, Küche ohne Rauch, Schlafräume unter der Erde.
 >   1. „In meiner Stadt bekommst du für jede Jahreszahl, die du weißt, tausend Euro.“ – „Und ich habe heute Nacht das ganze Geschichtsbuch
 >      auswendig gelernt.“ Beweis-Montage durch 1492, 1969, 1989 … mit Zähler; Opa: „Ich war 1989 an der Mauer.“
 >   2. „In meiner Stadt kannst du für einen Euro einen Tag in jedes Jahr der Geschichte reisen.“ – „Und ich habe gestern mein Handy im Jahr 1492 vergessen.“
