@@ -126,7 +126,7 @@ MONTAGE.forEach((m, i) => { const ziel = C(m.weit, 0.05, m.dz), a = m.auto;
   sh(m.t0 + 0.8, (t, q) => { sonne(); aufRampe(a, ease(q) * 0.999); const p = a.position; kamera.fahrt(q, C(-30, 3.5, 26), C(-16, 6, 24), p.clone().add(V(0, 2, 0)), p.clone().add(V(0, 3, 0)), 50); sonnenLicht(); if (i) wisch(t, m.t0); });
   sh(m.t0 + 1.8, (t, q) => { sonne(); const p = imFlug(a, ease(q * 0.9), ziel, m.H, 0.15 * Math.sin(q * 3)); kamera.fahrt(q, p.clone().add(V(-12, 2, 20)), p.clone().add(V(-8, 1, 16)), p, p, 54); sonnenLicht(); wisch(t, m.t0 + 0.8); });
   sh(m.t0 + 2.9, (t, q) => { sonne(); const tc = m.t0 + 1.85; if (t < tc) imFlug(a, 0.9 + 0.1 * kl((t - m.t0 - 1.8) / 0.05), ziel, m.H); else amBoden(a, ziel); O.crashSetzen(a, t, tc, { kraft: 1.1, saat: 80 + i });
-    m.coins.userData.setze(t, tc, { x: ziel.x, y: 1.5, z: ziel.z, kraft: 0.9 }); blitz(t, tc, 0.45);
+    m.coins.userData.setze(t, tc, { x: ziel.x, y: 1.5, z: ziel.z, kraft: 0.9 }); 
     kamera.fahrt(q, ziel.clone().add(V(-16, 3.2, 15)), ziel.clone().add(V(-13, 2.6, 12)), ziel.clone().add(V(0, 1.4, 0)), ziel.clone().add(V(0, 1.2, 0)), 54); sonnenLicht(); wisch(t, m.t0 + 1.8); }); });
 // Turbo aus den Trümmern des Charger (16,7–18 s)
 const CH = MONTAGE[2], CH_Z = C(CH.weit, 0.05, CH.dz);
@@ -135,15 +135,15 @@ sh(18.0, (t, q) => { sonne(); amBoden(CH.auto, CH_Z); O.crashSetzen(CH.auto, t, 
   inHand(TURBO, F3, true, 0.1, 0); TURBO.rotation.y += t * 1.2; TURBO.userData.glanz.emissiveIntensity = 0.3 + 0.5 * hoch;
   const k = kopf(F3, 0.3); kamera.fahrt(q, k.clone().add(V(-7.5, -1.6, 9.5)), k.clone().add(V(-6.5, -1.8, 8.2)), k, k.clone().add(V(0, 0.8, 0)), 50); sonnenLicht(); wisch(t, 16.7); });
 // 3 (18–26 s) enge Garage A: ich schraube am kleinen, verbeulten Auto, Rangliste an der Wand (ich ganz unten), Freunde lachen freundlich
-const garageA = () => { Al.raumlicht(null); GA.userData.licht.intensity = 60; KLEIN.visible = true; KLEIN.position.copy(LA(2.4, 0.05, -1.2)); KLEIN.rotation.set(0, ryA(0), 0);
+const garageA = () => { Al.raumlicht(null); GA.userData.licht.intensity = 28; KLEIN.visible = true; KLEIN.position.copy(LA(2.4, 0.05, -1.2)); KLEIN.rotation.set(0, ryA(0), 0);
   RL_A.visible = true; RL_A.position.copy(LA(1.6, 4.3, -5.75)); RL_A.rotation.set(0, ryA(0), 0); rangliste(RL_A, false); };
-const ICH_A = LA(5.0, 0.06, -0.2), F1_A = LA(-4.6, 0.06, 0.8), F2_A = LA(-2.6, 0.06, -3.0);
-sh(22.0, (t, q) => { sonne(); garageA(); stellen(ICH, ICH_A, zu(ICH_A, LA(3.4, 0, 1.6)), { ges: "ernst", armR: 1.1 + 0.25 * Math.sin(t * 9), armRz: -0.1, armL: 0.9, neig: 0.25 }); inHand(WZ[0], ICH, true, -0.1, 1.2 + 0.4 * Math.sin(t * 9));
-  kamera.fahrt(q, LA(-3.4, 4.4, 5.6), LA(-3.0, 4.2, 5.2), LA(2.8, 3.2, -2.8), LA(3.0, 3.3, -3.0), 60); licht(0.9, "#fff0d8", 0.6, "#ffffff"); wisch(t, 18.0); });
+const ICH_A = LA(0.1, 0.06, 2.7), F1_A = LA(-4.6, 0.06, 0.8), F2_A = LA(-2.6, 0.06, -3.0);
+sh(22.0, (t, q) => { sonne(); garageA(); stellen(ICH, ICH_A, zu(ICH_A, LA(1.6, 0, 1.0)), { ges: "ernst", armR: 1.1 + 0.25 * Math.sin(t * 9), armRz: -0.1, armL: 0.9, neig: 0.25 }); inHand(WZ[0], ICH, true, -0.1, 1.2 + 0.4 * Math.sin(t * 9));
+  kamera.fahrt(q, LA(5.4, 4.2, 5.6), LA(5.2, 4.1, 5.2), LA(-1.2, 2.8, -1.4), LA(-1.0, 2.9, -1.8), 62); licht(0.9, "#fff0d8", 0.6, "#ffffff"); wisch(t, 18.0); });
 sh(26.0, (t, q) => { sonne(); garageA(); const tb = Z[4] + 0.9;
-  stellen(ICH, ICH_A, zu(ICH_A, F1_A), { ges: t > tb ? "lachen" : "froh", armR: 0.9, armL: 0.35 }); inHand(WZ[0], ICH, true, -0.1, 0.8);
+  stellen(ICH, ICH_A, zu(ICH_A, LA(4.0, 0, 6.0)), { ges: t > tb ? "lachen" : "froh", armR: 0.9, armL: 0.35 }); inHand(WZ[0], ICH, true, -0.1, 0.8);
   stellen(F1, F1_A, zu(F1_A, ICH_A), { ges: "lachen", armL: 0.35, armR: 0.5 }); stellen(F2, F2_A, zu(F2_A, ICH_A), { ges: "lachen", armL: 0.6, armR: 0.4, huepf: 0.05 * Math.abs(Math.sin(t * 8)) });
-  kamera.fahrt(q, LA(1.0, 4.0, 5.8), LA(0.8, 3.9, 5.4), LA(-3.2, 2.6, -1.2), LA(-3.4, 2.7, -1.6), 62); licht(0.9, "#fff0d8", 0.6, "#ffffff"); wisch(t, 22.0); });
+  kamera.fahrt(q, LA(5.4, 4.0, 5.4), LA(5.2, 3.9, 5.0), LA(-2.6, 2.6, -0.4), LA(-2.8, 2.7, -0.8), 64); licht(0.9, "#fff0d8", 0.6, "#ffffff"); wisch(t, 22.0); });
 // 4 (26–36 s) großes Garagentor öffnet sich langsam, Nebel, Gegenlicht: weißer Jesko Absolut; Freunde lassen die Werkzeuge fallen, ich grinse
 const JB = LB(0, 0.07, -1.0), TOR_0 = 26.2, TOR_1 = 30.2, T_FALL = 31.0;
 const garageB = (t) => { GB.userData.tor(ease((t - TOR_0) / (TOR_1 - TOR_0))); GB.userData.licht.intensity = 120; JESKO.visible = true; JESKO.position.copy(JB); JESKO.rotation.set(0, ryA(0), 0); O.crashSetzen(JESKO, 0, 1);
@@ -162,16 +162,16 @@ const schiffe = (t) => SCHIFFE.forEach(({ s, u, dz, dy }, i) => { const p = TOP.
 sh(J_HOCH, (t, q) => { sonne(); JESKO.visible = true; aufRampe(JESKO, ease((t - J_T0) / (J_HOCH - J_T0)) * 0.999); const p = JESKO.position; kamera.fahrt(q, C(-70, 4, -14), C(-40, 6, -16), p.clone().add(V(4, 1.5, 0)), p.clone().add(V(4, 3, 0)), 52); sonnenLicht(); wisch(t, 36.0); });
 sh(40.0, (t, q) => { sonne(); schiffe(t); JESKO.visible = true; const p = imFlug(JESKO, jFlug(t), J_LAND, J_H); kamera.fahrt(q, p.clone().add(V(-26, 9, 22)), p.clone().add(V(-20, 7, 18)), p, p, 56); sonnenLicht(); wisch(t, J_HOCH); });
 sh(42.4, (t, q) => { sonne(); schiffe(t); JESKO.visible = true; const p = imFlug(JESKO, jFlug(t), J_LAND, J_H); kamera.fahrt(q, p.clone().add(V(-30, 18, -40)), p.clone().add(V(-22, 12, -34)), p.clone().add(V(10, -30, 0)), p.clone().add(V(6, -14, 0)), 62); sonnenLicht(); wisch(t, 40.0); });
-sh(J_LANDUNG + 0.05, (t, q) => { sonne(); schiffe(t); JESKO.visible = true; const p = imFlug(JESKO, jFlug(t), J_LAND, J_H); kamera.fahrt(q, p.clone().add(V(-8, 2, 16)), p.clone().add(V(-9, 3, 14)), p, p, 52); sonnenLicht(); wisch(t, 42.4); });
+sh(J_LANDUNG + 0.05, (t, q) => { sonne(); schiffe(t); JESKO.visible = true; weite(TAFEL, 0); const p = imFlug(JESKO, jFlug(t), J_LAND, J_H); kamera.fahrt(q, p.clone().add(V(-14, 4, 26)), p.clone().add(V(-15, 5, 24)), p, p, 52); sonnenLicht(); wisch(t, 42.4); });
 const jeskoWrack = (t) => { JESKO.visible = true; amBoden(JESKO, J_LAND); O.crashSetzen(JESKO, t, J_LANDUNG, { kraft: 1.7, saat: 91 }); J_COINS.userData.setze(t, J_LANDUNG, { x: J_LAND.x, y: 1.6, z: J_LAND.z, kraft: 1.3 }); Al.rauch(t, true, { x: J_LAND.x, y: 1.5, z: J_LAND.z, t0: J_LANDUNG, staerke: 1.3 }); };
-sh(46.2, (t, q) => { sonne(); jeskoWrack(t); blitz(t, J_LANDUNG, 0.8); weite(TAFEL, B.zaehlen(t, J_LANDUNG + 0.3, 45.9, 0, 1104));
+sh(46.2, (t, q) => { sonne(); jeskoWrack(t);  weite(TAFEL, B.zaehlen(t, J_LANDUNG + 0.3, 45.9, 0, 1104));
   kamera.fahrt(q, C(1084, 11, -10), C(1087, 12, -16), C(1098, 13, -44), C(1099, 14, -46), 56); sonnenLicht(); wisch(t, J_LANDUNG + 0.05); });
 sh(48.0, (t, q) => { sonne(); jeskoWrack(t); const sp = t > 46.75; rangliste(TAFEL, sp); if (sp) { Rq.konfettiW.position.copy(C(1100, -4, -36)); Rq.konfettiW.scale.set(0.8, 0.7, 0.8); Rq.konfettiSetzen(t, true); }
   const ziel = TAFEL.position.clone(); kamera.fahrt(q, ziel.clone().add(V(4, -3, 22)), ziel.clone().add(V(3, -2.5, 19)), ziel, ziel, 58); sonnenLicht(); wisch(t, 46.2); });
 // 6 (48 s–Ende) ich lässig vor dem rauchenden Wrack, drehe mich zur Kamera, zeige nach unten; Schluss-Einblendung
 const ICH_W = C(1092, 0.06, 13), KAM_W = C(1089, 3.6, 22.5);
-sh(DAUER + 1, (t, q) => { sonne(); jeskoWrack(t); const dreh = ease((t - 48.4) / 0.8), zeig = ease((t - (Z[9] ?? 51) + 0.6) / 0.35);
-  stellen(ICH, ICH_W, zu(ICH_W, J_LAND) * (1 - dreh) + zu(ICH_W, KAM_W) * dreh, { ges: "lachen", armR: 0.35 + 0.35 * zeig, armRz: -0.05, armL: 0.35, kopfNeig: -0.04 });
+sh(DAUER + 1, (t, q) => { sonne(); jeskoWrack(t); rangliste(TAFEL, true); const dreh = ease((t - 48.4) / 0.8), zeig = ease((t - (Z[9] ?? 51) + 0.6) / 0.35);
+  stellen(ICH, ICH_W, zu(ICH_W, J_LAND) * (1 - dreh) + zu(ICH_W, KAM_W) * dreh, { ges: "lachen", armR: 0.35 + 0.5 * zeig, armRz: 0.15 * zeig, armL: 0.35, kopfNeig: -0.04 + 0.12 * zeig });   // zeigt deutlich nach unten-vorn (auf den Link)
   const k = kopf(ICH, -0.9); kamera.fahrt(q, KAM_W, KAM_W.clone().add(V(0.3, -0.2, -1.8)), k.clone().add(V(-1.2, 0, 0)), k.clone().add(V(-1.0, -0.4, 0)), 54); sonnenLicht(); wisch(t, 48.0);
   const ein = ease((t - (Z[8] + 1.5)) / 0.35); KARTE.style.display = ein > 0 ? "block" : "none"; KARTE.style.opacity = ein; KARTE.style.transform = `scale(${0.85 + 0.15 * ein})`; });
 
