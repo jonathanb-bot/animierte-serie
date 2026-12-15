@@ -1,0 +1,9 @@
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.5 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 32)
+  Abschnitt 1 Versuch 1: F0 232 Hz, Spanne 26.9 HT, Wert 4.65
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.5 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 32)
+  Abschnitt 1 Versuch 2: F0 200 Hz, Spanne 15.5 HT, Wert 0.66
+    Gemini (Puck): 3 Zeilen …
