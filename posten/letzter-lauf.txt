@@ -1,9 +1,9 @@
 Verbundene Konten: tiktok:storys4you.de1, instagram:sto.rys4you, tiktok:storys4you_eng (2. Zernio-Konto), youtube:storys4youytube (2. Zernio-Konto), youtube:storys4you_eng (3. Zernio-Konto), instagram:sory4you_eng (3. Zernio-Konto)
-  taeglich-tiktok-cfp01: Prüfung ok (Bild, Ton, Lautstärke)
-✓ taeglich-tiktok-cfp01 eingeplant für 2026-12-15T15:53:00 (6b21289329439c7fb634527d)
+  taeglich-tiktok-en-cfp01: Prüfung ok (Bild, Ton, Lautstärke)
+✓ taeglich-tiktok-en-cfp01 eingeplant für 2026-12-15T22:20:00 (6b212a4631f8f76e7c6ede47)
   KI-Kennzeichnung laut Zernio: "videoMadeWithAi":false, "videoMadeWithAi":false
-  taeglich-insta-cfp01: Prüfung ok (Bild, Ton, Lautstärke)
-✓ taeglich-insta-cfp01 eingeplant für 2026-12-15T14:20:00 (6b2128979e3e40ac217b7233)
-  taeglich-yt-cfp01: Prüfung ok (Bild, Ton, Lautstärke)
-✓ taeglich-yt-cfp01 eingeplant für 2026-12-15T14:22:00 (6b21289929439c7fb6345297)
+  taeglich-insta-en-cfp01: Prüfung ok (Bild, Ton, Lautstärke)
+✓ taeglich-insta-en-cfp01 eingeplant für 2026-12-15T21:13:00 (6b212a4a90980da4f33525c6)
+  taeglich-yt-en-cfp01: Prüfung ok (Bild, Ton, Lautstärke)
+✓ taeglich-yt-en-cfp01 eingeplant für 2026-12-15T22:20:00 (6b212a4dc9349e43d851991d)
 Fertig: 3 neu eingeplant, 0 Fehler.
