@@ -901,3 +901,55 @@ export const klassenarbeit = ({ fach = "MATHE", note = "1", farbe = "#d82a2a" } 
     t.needsUpdate = true; };
   g.userData.setze(fach, note, farbe); return g; };
 Object.assign(ALLE, { goldstift, klassenarbeit });
+
+// ---------- Tunnel und Geschichte (15.12., Folge 16 „Tunnel“, Issue #51: Tunnel von Cu Chi) ----------
+// Falltür im Boden: Loch (dunkler Verlauf, wirkt tief) mit Holzrahmen, Leiterholme, Klappe an der Hinterkante (−z). Mitte = Loch, Boden y = 0.
+// offen 0…1 (1 = Klappe senkrecht nach hinten), laub: Laub auf der Klappe (getarnter Eingang wie in Cu Chi), userData.setze(offen), userData.glut(0…1) = warmes Licht von unten.
+// Figur „steckt im Loch“: Figur mit y ≈ −2 in die Lochmitte stellen – die Lochfläche verdeckt den Körper darunter (Boden ist undurchsichtig).
+export const falltuer = ({ breite = 2.4, tiefe = 2.4, offen = 1, laub = false, holz = "#7a5232", leiter = true } = {}) => { const g = new THREE.Group(), hm = mat(holz, 0.8);
+  const lochTex = tex(256, 256, (x, w, h) => { const r = x.createRadialGradient(w / 2, h / 2, 6, w / 2, h / 2, w * 0.72); r.addColorStop(0, "#020101"); r.addColorStop(0.55, "#120a05"); r.addColorStop(1, "#4a2e18"); x.fillStyle = r; x.fillRect(0, 0, w, h); });
+  const lochM = new THREE.MeshBasicMaterial({ map: lochTex, color: new THREE.Color(1, 1, 1) });
+  const loch = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite, tiefe).rotateX(-Math.PI / 2), lochM), 0, 0.03, 0);
+  for (const [w, d, x, z] of [[breite + 0.5, 0.25, 0, -tiefe / 2 - 0.125], [breite + 0.5, 0.25, 0, tiefe / 2 + 0.125], [0.25, tiefe, -breite / 2 - 0.125, 0], [0.25, tiefe, breite / 2 + 0.125, 0]]) an(g, rb(w, 0.14, d, 0.04, hm), x, 0.07, z);
+  if (leiter) { const lm = mat("#a87a4a", 0.85); for (const sx of [-1, 1]) an(g, rb(0.12, 0.9, 0.12, 0.03, lm), sx * 0.5, 0.2, -tiefe / 2 + 0.35); an(g, rb(1.1, 0.09, 0.09, 0.03, lm), 0, 0.42, -tiefe / 2 + 0.35); }
+  const klappe = new THREE.Group(); klappe.position.set(0, 0.14, -tiefe / 2); g.add(klappe);
+  const brett = new THREE.Group(); brett.position.z = tiefe / 2; klappe.add(brett); const n = 5;
+  for (let i = 0; i < n; i++) an(brett, rb(breite / n - 0.04, 0.12, tiefe, 0.03, mat(i % 2 ? holz : new THREE.Color(holz).multiplyScalar(0.88), 0.8)), -breite / 2 + (i + 0.5) * breite / n, 0.06, 0);
+  for (const z of [-tiefe * 0.3, tiefe * 0.3]) an(brett, rb(breite - 0.1, 0.1, 0.2, 0.03, hm), 0, -0.05, z);
+  const ring = an(brett, new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 20), metall("#4a4a50")), 0, 0.14, tiefe / 2 - 0.35); ring.rotation.x = Math.PI / 2;
+  if (laub) { const r = zufall(11); const farben = ["#5a8a3a", "#7a6a2a", "#8a5a2a", "#4a7a32", "#a07a3a"]; for (let i = 0; i < 70; i++) { const b = an(brett, kugel(0.22 + r() * 0.18, mat(farben[i % 5], 0.9), 8), (r() - 0.5) * (breite + 0.4), 0.16, (r() - 0.5) * (tiefe + 0.4)); b.scale.set(1, 0.18, 0.6); b.rotation.y = r() * 3; } }
+  g.userData.setze = (o) => { klappe.rotation.x = -1.75 * o; };
+  g.userData.glut = (q) => { lochM.color.setRGB(1 + 2.2 * q, 1 + 1.3 * q, 1 + 0.4 * q); };
+  g.userData.loch = loch; g.userData.klappe = klappe; g.userData.setze(offen); return g; };
+// Lehmofen (Küche im Tunnel): Lehmblock mit Feuerloch (glühende Glut, sanftes Pulsieren über userData.glut.emissiveIntensity – nie flackern),
+// Kochtopf mit Deckel oben (userData.topf), Rauchrohr aus Lehm nach hinten in die Wand (Länge rohr). Vorne = +z, ca. 2,2 m hoch.
+export const lehmofen = ({ lehm = "#b8744a", rohr = 3 } = {}) => { const g = new THREE.Group(), lm = mat(lehm, 0.95), dunkel = mat(new THREE.Color(lehm).multiplyScalar(0.7), 0.95);
+  an(g, rb(2.8, 1.7, 2.2, 0.35, lm), 0, 0.85, 0); an(g, rb(2.4, 0.2, 1.9, 0.08, dunkel), 0, 1.75, 0);
+  an(g, rb(1.2, 0.85, 0.3, 0.2, mat("#1a0c06", 0.9)), 0, 0.62, 1.0);
+  const glut = new THREE.MeshStandardMaterial({ color: "#ff7a2a", emissive: new THREE.Color("#ff5a10"), emissiveIntensity: 1.6, roughness: 0.8 });
+  const r = zufall(5); for (let i = 0; i < 9; i++) { const k = an(g, kugel(0.12 + r() * 0.08, glut, 8), -0.4 + r() * 0.8, 0.32 + r() * 0.12, 0.85 + r() * 0.2); k.scale.y = 0.6; }
+  g.userData.glut = glut;
+  const topf = new THREE.Group(); topf.position.set(0, 1.85, 0); g.add(topf); g.userData.topf = topf; const tm = mat("#2a2a30", 0.4, 0.6);
+  an(topf, zyl(0.62, 0.55, 0.85, tm, 24), 0, 0.43, 0); an(topf, zyl(0.66, 0.66, 0.06, tm, 24), 0, 0.88, 0); an(topf, kugel(0.1, tm, 10), 0, 0.98, 0);
+  for (const sx of [-1, 1]) an(topf, rb(0.2, 0.1, 0.1, 0.03, tm), sx * 0.72, 0.7, 0);
+  const ro = an(g, zyl(0.32, 0.36, rohr, lm, 14), 0, 1.25, -1.1 - rohr / 2 + 0.3); ro.rotation.x = Math.PI / 2;
+  return g; };
+// Öllampe für Wandnischen: Tonschale mit Flamme (leuchtet, ohne eigenes Licht). userData.flamme sanft wiegen (nie flackern).
+export const oellampe = ({ ton = "#c8804a" } = {}) => { const g = new THREE.Group();
+  const s = an(g, new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(ton, 0.8)), 0, 0.28, 0); s.scale.y = 0.7;
+  const fl = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 10), leucht(3.2, 1.9, 0.6)), 0, 0.44, 0); g.userData.flamme = fl;
+  an(g, kugel(0.13, leucht(2.6, 1.3, 0.35), 10), 0, 0.34, 0); return g; };
+// Geldkassette (Kasse am Tunneleingang): Metallkasten mit offenem Deckel, Geldscheine und Münzen innen. ≈ 1,2 × 0,5 × 0,8 m.
+export const geldkassette = ({ farbe = "#2a5ad8" } = {}) => { const g = new THREE.Group(), m = metall(farbe);
+  an(g, rb(1.2, 0.45, 0.8, 0.05, m), 0, 0.23, 0); an(g, bx(1.06, 0.04, 0.66, mat("#1a1a20", 0.8)), 0, 0.44, 0);
+  const d = an(g, rb(1.2, 0.08, 0.8, 0.04, m), 0, 0.5, -0.4); d.geometry.translate(0, 0, 0.4); d.position.z = -0.4; d.rotation.x = -1.9;
+  const schein = mat("#7ac87a", 0.8); for (let i = 0; i < 4; i++) { const s = an(g, bx(0.24, 0.05, 0.5, schein), -0.39 + i * 0.26, 0.47, 0); s.rotation.y = (i % 2 ? 0.08 : -0.06); }
+  const gold = mat("#f0c030", 0.3, 0.8); for (let i = 0; i < 5; i++) an(g, zyl(0.07, 0.07, 0.03, gold, 12), -0.4 + i * 0.2, 0.51, 0.25);
+  return g; };
+// Spitzhut aus Stroh (Nón lá, Vietnam): flacher Kegel Ø 1,6 m für den Blockfiguren-Kopf, an f.userData.kopfG hängen (lokal y ≈ 1,45).
+export const strohhut = ({ farbe = "#e8cf8a" } = {}) => { const g = new THREE.Group(); const k = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.62, 24, 1, true), new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.9, side: THREE.DoubleSide })), 0, 0.31, 0);
+  for (let i = 1; i < 4; i++) { const ri = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.95 * (1 - i * 0.24), 0.012, 6, 32), mat("#b89a58", 0.9)), 0, 0.62 * i * 0.24, 0); ri.rotation.x = Math.PI / 2; } return g; };
+// Schaufel (Graben): Holzstiel 2,4 m, Blatt unten. Spitze bei y = 0.
+export const schaufel = () => { const g = new THREE.Group(); an(g, zyl(0.06, 0.06, 2.2, mat("#a87a4a", 0.8), 8), 0, 1.4, 0); an(g, rb(0.5, 0.14, 0.14, 0.04, mat("#a87a4a", 0.8)), 0, 2.5, 0);
+  const b = an(g, rb(0.55, 0.7, 0.06, 0.08, metall("#8a9098")), 0, 0.35, 0); b.rotation.x = 0.15; return g; };
+Object.assign(ALLE, { falltuer, lehmofen, oellampe, geldkassette, strohhut, schaufel });

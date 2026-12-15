@@ -2668,6 +2668,59 @@
     "lufs": -15.8,
     "dauer_s": 75.23
    }
+  },
+  {
+   "id": "block-b16",
+   "datum": "2026-12-15",
+   "titel": "Unter meinem Bett beginnt ein Tunnel – 200 km lang",
+   "emoji": "🕳️",
+   "serie": "Blockstadt (eigenständig, Issue #45; freier Einstieg #52)",
+   "art": "blockstadt",
+   "thema": "Geschichte (#51): Tunnel von Cu Chi (Vietnamkrieg, über 200 km Gänge auf drei Etagen, Küchenrauch weit weg geleitet – wie Nebel; nur Bauweise/Tricks, keine Gewalt). Freier Einstieg ohne „In meiner Stadt“: Unter meinem Bett beginnt ein Tunnel, 200 km lang. Satz 2 Geständnis/offene Frage: Küche gefunden, Ofen noch warm. Eskalation: ich krieche in 2 Minuten zur Schule → Papa bleibt mit dem Bauch in der Luke stecken → Tickets 5 €, 1.000 Kinder = 5.000 € → Fernsehen: längster Kindertunnel der Welt. Opa wird blass: So haben sie im Vietnamkrieg gebaut, in Cu Chi. Twist: Mama kocht da unten jeden Abend – eigener Eingang hinter dem Kühlschrank, zehn Jahre Ruhe. Schluss: Seitdem kostet jede Fahrt zehn Euro – an Mama.",
+   "kulisse": "Kinderzimmer nachts (Falltür), Erdtunnel (Gang + Lehmküche mit Mamas Ruheecke), Querschnitt unter unserem Haus (3 Etagen), Querschnitt im Dschungel (Cu Chi), Vorstadt-Vorgarten mit getarnter Luke + Kinder-Menge, Klassenzimmer, Stube (Fernseher), Küche (Kühlschrank als Eingang)",
+   "elemente": [
+    "tunnel.js: ERDTUNNEL, SCHNITT_HAUS, SCHNITT_WALD (neu)",
+    "O.falltuer, O.lehmofen, O.oellampe, O.geldkassette, O.strohhut, O.schaufel (neu)",
+    "Figur steckt im Loch (Papa, ich in der Klasse)",
+    "Kriechen bäuchlings (liegen −1)",
+    "Rauch wandert durch den Kanal, Nebel am Ausgang",
+    "Kühlschrank mit gemaltem Tunnel-Durchgang",
+    "Opa wird blass (zweite Figur, hellere Haut)",
+    "Kinder-Menge auf der Fahrbahn, Zähler bis 5.000 €",
+    "Figurenstimmen Papa/Opa/Mama (#47)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (74,9 s, ≤ 85 s, keine A/B/C-Frage)",
+   "beschreibung": "Unter meinem Bett beginnt ein Tunnel – 200 Kilometer lang. Und darin ist eine Küche, der Ofen war noch warm … Opa wird blass: So haben sie im Vietnamkrieg gebaut, in Cu Chi. Wer kocht da unten jeden Abend? Was würdest du mit so einem Tunnel machen?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "vietnam",
+    "tunnel",
+    "blockstadt",
+    "storytime"
+   ],
+   "kommentar_frage": "Was würdest du mit so einem Tunnel machen?",
+   "en": {
+    "titel": "Under my bed there's a tunnel – 200 km long",
+    "beschreibung": "Under my bed there's a tunnel – two hundred kilometers long. And there's a kitchen down there, the stove was still warm … Grandpa turns pale: that's how they built them in the Vietnam War, in Cu Chi. Who's cooking down there every evening? What would you do with a tunnel like that?",
+    "hashtags": [
+     "#animation",
+     "#history"
+    ],
+    "tags": [
+     "animation",
+     "history",
+     "vietnam",
+     "tunnel",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What would you do with a tunnel like that?"
+   }
   }
  ]
 }

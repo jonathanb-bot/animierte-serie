@@ -1,0 +1,30 @@
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 19.3 s abgeschnitten
+    2 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 1 Versuch 1: F0 205 Hz, Spanne 16.9 HT, Wert 0.08
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.7 s abgeschnitten
+    2 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 1 Versuch 2: F0 176 Hz, Spanne 15.3 HT, Wert 5.91
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.4 s abgeschnitten
+    2 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 1 Versuch 3: F0 213 Hz, Spanne 16.9 HT, Wert 0.62
+Dauer 8.9 Abschnitte (F0, Spanne): [(205, 16.9)]
+Zeilen 12–13 eingesetzt: [[205, 16.9]], Länge 71.92 s
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.4 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 5)
+  Abschnitt 1 Versuch 1: F0 190 Hz, Spanne 21.7 HT, Wert 3.96
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.7 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 5)
+  Abschnitt 1 Versuch 2: F0 216 Hz, Spanne 18.9 HT, Wert 3.65
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.9 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 5)
+  Abschnitt 1 Versuch 3: F0 254 Hz, Spanne 14.8 HT, Wert 6.84
+  ACHTUNG Abschnitt 1: 216 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+Dauer 2.2 Abschnitte (F0, Spanne): [(216, 18.9)]
+Zeilen 10–10 eingesetzt: [[216, 18.9]], Länge 72.04 s
+final: Stimme 73.44 s, Video 74.92 s
