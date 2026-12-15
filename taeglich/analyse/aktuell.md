@@ -30,6 +30,7 @@ Ein Punkt ist ab 6 Posts je Variante belastbar, darunter gilt er als „Tendenz�
 8. Keine Random-Folgen, keine A/B/C-Frage, keine Fortsetzung, höchstens 2 Videos am Tag pro Plattform.
 
 ## Reihenfolge der nächsten Regeln
+0. **Jonathan 15.12.:** 16.12. Geschichte („Der Tunnel“), 17.12. „Was wäre, wenn du …“ in 3D (Vorgaben in `taeglich/analyse/vorgabe-2026-12-1*.md`); danach Abwechslung Regel · Geschichte · Was wäre wenn · freie Story.
 0. **Jonathan 14.12. abends (#52): nicht jede Folge mit „In meiner Stadt …“, auch spannende/random Storys; abwechseln.** Die Hook-Regeln oben (Zahl/Bild in Satz 1, Geständnis) gelten sinngemäß auch für freie Einstiege.
 0. **Jonathan 14.12.: ab 15.12. mehr geschichtliche Themen** – vor den Regeln unten zuerst eine Geschichts-Regel (Ideen und Grenzen oben in `taeglich/laeufe/blockstadt.md`, „GESCHICHTE ALS THEMA“). Test: in der nächsten Wochenanalyse gegen die Wunsch-Regeln vergleichen.
 9. Noch im Vorrat:
