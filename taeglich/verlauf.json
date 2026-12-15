@@ -2745,6 +2745,68 @@
     "lufs": -15.3,
     "dauer_s": 74.87
    }
+  },
+  {
+   "id": "cfp01",
+   "datum": "2026-12-15",
+   "art": "roblox-probe",
+   "emoji": "🏎️",
+   "serie": "Probe-Video zum Roblox-Spiel „Crash for Parts“ (Jonathan 14.12., block/werbung-cfp/AUFTRAG.md)",
+   "titel": "Ich wurde der beste Spieler der Welt – mit einem Jesko 🚗💥",
+   "beschreibung": "In meiner Stadt zerstören alle ihre Autos über eine riesige Rampe – je weiter du fliegst, desto mehr Geld bekommst du. Ich war nicht der Beste … bis zum Jesko Absolut. Spiel jetzt Crash for Parts auf Roblox – Link in meinem Profil!",
+   "hashtags": [
+    "#roblox",
+    "#crashforparts"
+   ],
+   "tags": [
+    "roblox",
+    "crash for parts",
+    "jesko",
+    "auto crash",
+    "animation",
+    "storytime"
+   ],
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl, unbearbeitet #41): Abschnitte 198–200 Hz, „Link in meinem Profil“ 188 Hz",
+   "fassung": "eine Fassung für alle Plattformen (55,4 s), kein Text im Bild außer Rangliste/Weitenanzeige und Schluss-Einblendung",
+   "endkontrolle": "15.12.: MP4 1080×1920, 30 fps, 55,3 s, 38 MB (kodieren.sh, entflackern); Kontaktbogen alle 0,5 s: alle 6 Szenen nach Vorgabe, ich (rote Kappe, blaues Shirt) in jeder Szene, nichts ineinander; korrigiert: ich fehlte in Szene 3, Crash-Blitz machte Bilder weiß, Kamera zu nah an der Jesko-Landung, Zeigegeste; erstes Bild hell (161); Spracherkennung de 0,99 alle 10 Zeilen erkannt; Abstand Stimme–Hintergrund 12 LU, −15,9 LUFS",
+   "en": {
+    "titel": "I became the best player in the world – with a Jesko 🚗💥",
+    "beschreibung": "In my town, everyone destroys their car off a giant ramp – the farther you fly, the more money you get. I wasn't the best … until the Jesko Absolut. Play Crash for Parts on Roblox now – link in bio!",
+    "hashtags": [
+     "#roblox",
+     "#crashforparts"
+    ],
+    "tags": [
+     "roblox",
+     "crash for parts",
+     "jesko",
+     "car crash",
+     "animation",
+     "storytime"
+    ],
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 193–211 Hz, Zeilen 2–3 225 Hz",
+    "endkontrolle": "15.12.: MP4 1080×1920, 30 fps, 56,7 s, 39 MB; Kontaktbogen ohne deutsche Reste (LEADERBOARD, DISTANCE, now on Roblox · Link in bio); Spracherkennung en 1,0 alle 10 Zeilen erkannt; 12 LU, −15,7 LUFS",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/cfp01-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-15T22:20:00",
+      "instagram": "2026-12-15T21:13:00",
+      "youtube": "2026-12-15T22:20:00"
+     },
+     "lufs": -15.7,
+     "dauer_s": 56.73
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/cfp01.mp4",
+    "geplant": {
+     "tiktok": "2026-12-15T15:53:00",
+     "instagram": "2026-12-15T14:20:00",
+     "youtube": "2026-12-15T14:22:00"
+    },
+    "lufs": -16.1,
+    "dauer_s": 55.3
+   }
   }
  ]
 }
