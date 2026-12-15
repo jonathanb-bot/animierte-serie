@@ -1,5 +1,7 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **KEIN HORROR MEHR – NUR NOCH BLOCKSTADT (DE + EN) UND QUERFORMAT 3D (Jonathan 15.12., Issue #54):** Horror-Videos werden komplett eingestellt (Dorf/„Grusel“, Horrorfiguren, Jumpscares, auch als Thema einer Blockstadt- oder Querformat-Folge). Es bleiben nur: die tägliche Blockstadt-Folge auf Deutsch und Englisch im jetzigen Stil (#45–#53) und das lange Querformat 3D. Die Horror-Bibliothek (`block/horror*.js`, `jumpscare.js`) bleibt nur im Code liegen, wird aber nicht mehr benutzt.
+
 > **NEUE HINTERGRUNDMUSIK (Jonathan 15.12.):** `block/musik/hintergrund.wav` ist jetzt ein sauberes, lizenzfreies Stück (keine Sprecher-Reste mehr), läuft automatisch über `tonbib` – für alle Folgen, auch Horror/Grusel. Nichts von Hand ändern.
 
 > **TEST 16.12. – REINE GESCHICHTS-FOLGE „DER TUNNEL“ (Jonathan 15.12.):** Morgen (16.12.) keine „In meiner Stadt“-Regel, sondern eine Folge, die

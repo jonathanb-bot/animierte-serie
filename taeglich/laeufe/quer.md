@@ -1,5 +1,7 @@
 # Lauf „Querformat lang“ im 3D-Stil (Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **KEIN HORROR MEHR – NUR NOCH BLOCKSTADT (DE + EN) UND QUERFORMAT 3D (Jonathan 15.12., Issue #54):** Horror-Videos werden komplett eingestellt (Dorf/„Grusel“, Horrorfiguren, Jumpscares, auch als Thema einer Blockstadt- oder Querformat-Folge). Es bleiben nur: die tägliche Blockstadt-Folge auf Deutsch und Englisch im jetzigen Stil (#45–#53) und das lange Querformat 3D. Die Horror-Bibliothek (`block/horror*.js`, `jumpscare.js`) bleibt nur im Code liegen, wird aber nicht mehr benutzt.
+
 > **3D-TECHNIK FERTIG (27.11.):** Die langen Querformat-Videos laufen komplett im 3D-Stil der Blockstadt (`quer/FORMAT-3D.md`).
 > Der alte Stil (`render.mjs`, `taeglich/episoden/quer-qNN.txt`, Workflow `quer-rendern.yml`) wird für neue Folgen **nicht mehr** benutzt.
 > **1 langes Video pro Woche, immer samstags** (Deutsch 17:00, Englisch 23:30, ±30 min). **Donnerstag:** Geschichte, Szenen, deutsche

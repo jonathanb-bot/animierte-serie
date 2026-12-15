@@ -1,5 +1,7 @@
 # Lauf „Wochenanalyse“ (samstags 10:37, neuer Chat) – Zahlen der Gewinner-Nische, Upload-Plan nachschärfen, Nachschnitt
 
+> **KEIN HORROR MEHR – NUR NOCH BLOCKSTADT (DE + EN) UND QUERFORMAT 3D (Jonathan 15.12., Issue #54):** Horror-Videos werden komplett eingestellt (Dorf/„Grusel“, Horrorfiguren, Jumpscares, auch als Thema einer Blockstadt- oder Querformat-Folge). Es bleiben nur: die tägliche Blockstadt-Folge auf Deutsch und Englisch im jetzigen Stil (#45–#53) und das lange Querformat 3D. Die Horror-Bibliothek (`block/horror*.js`, `jumpscare.js`) bleibt nur im Code liegen, wird aber nicht mehr benutzt.
+
 Jonathans Vorgabe 21.11.: Es wird nur noch nach den Analysedaten produziert. Dieser Lauf hält die Daten aktuell und schreibt die Vorgaben, nach denen der tägliche Lauf `taeglich/laeufe/nische.md` arbeitet. Grundlage und Vergleichswerte: `taeglich/analyse/2026-11-22-abschluss.md`. Arbeite selbstständig, ohne Rückfragen, auf Deutsch. Skill `serien-analytics` laden.
 
 1. **Repo vorbereiten** wie `nische.md` Schritt 1. Regeln lesen: zuerst `taeglich/MASTER.md` (Kennzahlen, Vergleichswerte und erlaubte Stellschrauben stehen in Abschnitt 10), dann offene Issues `dringlich`, `taeglich/FORMAT.md` → „Regeln aus Issue #38“, `taeglich/analyse/aktuell.md`, `taeglich/nische.json`.
