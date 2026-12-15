@@ -12,6 +12,8 @@
 
 > **MUSIK, FLACKERN, CRAZIER (Jonathan 29.11., Issue #48):** Hintergrundsound klingt näher am Original (automatisch: stereo, gleichmäßiger Pegel, passende Schleife, weniger Ducking – `block/tonbib.py` → `bett_vorbereiten`). Kodieren nur noch mit `block/kodieren.sh` (Filter gegen Flackern). Storys crazier: absurde Regel, Eskalation ich → Familie → Stadt → Welt, sichtbare Crazy-Bilder, große Zahlen, Twist. Details in Issue #48 und `taeglich/laeufe/blockstadt.md`.
 
+> **FESTER 3-TAGE-WECHSEL BLOCKSTADT (Jonathan 15.12.):** jeden Tag eine andere Art, jede alle drei Tage: Geschichte → Was wäre, wenn du … → In meiner Stadt … (ab 16.12. reihum; Tabelle und Rechenregel oben in `taeglich/laeufe/blockstadt.md`).
+
 > **NICHT IMMER „IN MEINER STADT“, RANDOM + SPANNEND ERLAUBT, MUSIK FLÜSSIGER, MEHR GESCHICHTE (Jonathan 14.12., Issues #51/#52):** Folgen müssen nicht mehr mit „In meiner Stadt …“ anfangen, spannende und random Storys sind wieder erlaubt (mit rotem Faden), geschichtliche Themen ausprobieren. Hintergrundmusik flüssiger (automatisch in `block/tonbib.py`), Stimme unverändert (#41). Auch Kriegsgeschichte/Taktiken (z. B. Vietnamkrieg) ohne Gewalt im Bild. Details oben in `taeglich/laeufe/blockstadt.md`.
 
 > **REALISTISCH, NUR „IN MEINER STADT …“ (Jonathan 26.11., Issue #46):** *(Teil „nur ‚In meiner Stadt …‘ / keine Random-Videos“ ersetzt durch #52; Realismus gilt weiter)* In Blockstadt-Videos muss alles realistisch aussehen (nichts steckt ineinander, z. B. keine Rakete in einem Objekt, nichts ragt durch Wände/Möbel). Keine Random-Videos wie die Grill-Rakete mehr, nur noch „In meiner Stadt …“-Folgen mit einer Regel.

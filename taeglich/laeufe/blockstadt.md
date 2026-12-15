@@ -1,5 +1,27 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **FESTER 3-TAGE-WECHSEL (Jonathan 15.12.): jeden Tag eine andere Art, jede Art alle drei Tage.** Reihenfolge ab 16.12., immer weiter so:
+> **Geschichte → Was wäre, wenn du … → In meiner Stadt … → Geschichte → …** Welche Art heute dran ist: Tage seit dem 16.12.2026 durch 3 teilen,
+> Rest 0 = Geschichte, 1 = Was wäre, wenn du …, 2 = In meiner Stadt … (z. B. `python3 -c "import datetime as d;print(['Geschichte','Was wäre wenn','In meiner Stadt'][(d.date.today()-d.date(2026,12,16)).days%3])"`).
+> Gilt vor allen älteren Abwechslungs-Hinweisen (#52 „freie Story“ geht in diesen drei Arten auf: random/spannend darf jede sein). In `verlauf.json` → `thema` die Art eintragen.
+>
+> | Datum | Art |
+> |---|---|
+> | 16.12. | Geschichte |
+> | 17.12. | Was wäre, wenn du … |
+> | 18.12. | In meiner Stadt … |
+> | 19.12. | Geschichte |
+> | 20.12. | Was wäre, wenn du … |
+> | 21.12. | In meiner Stadt … |
+> | 22.12. | Geschichte |
+> | 23.12. | Was wäre, wenn du … |
+> | 24.12. | In meiner Stadt … |
+> | … | weiter im selben Takt |
+>
+> - **Geschichte:** echte Ereignisse, geprüfte Fakten, keine Gewalt im Bild (#51; Beispiel 16.12. „Der Tunnel“, `vorgabe-2026-12-16-tunnel.md`).
+> - **Was wäre, wenn du …:** Frage an dich als Hook, dann Ich-Erzählung (Beispiel 17.12., `vorgabe-2026-12-17-was-waere-wenn.md`; weitere Ideen: Liste der 30 Shorts in `2026-11-22-abschluss.md` Abschnitt 12, ohne Grusel #54).
+> - **In meiner Stadt …:** verrückte Regel + Zahl in Satz 1 (aktuell.md, Liste der nächsten Regeln).
+
 > **17.12. – „WAS WÄRE, WENN DU …“ IN 3D (Jonathan 15.12.):** Am 17.12. eine „Was wäre, wenn du …“-Folge im Blockstadt-3D-Stil:
 > „Was wäre, wenn du eine Woche lang die Zeit anhalten könntest – aber nur für alle anderen?“ Verbindlich:
 > `taeglich/analyse/vorgabe-2026-12-17-was-waere-wenn.md`. Danach gehört „Was wäre, wenn du …“ fest in die Abwechslung (#52):
