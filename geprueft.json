@@ -2562,6 +2562,12 @@
    "bild_s": 55.3,
    "ton_s": 55.3,
    "lufs": -16.1
+  },
+  "taeglich/cfp01-en.mp4": {
+   "ok": true,
+   "bild_s": 56.73,
+   "ton_s": 56.73,
+   "lufs": -15.7
   }
  },
  "serien": {
@@ -3002,6 +3008,10 @@
   "cfp01": {
    "titel": "Ich wurde der beste Spieler der Welt – mit einem Jesko 🚗💥",
    "datei": "taeglich/cfp01.mp4"
+  },
+  "cfp01-en": {
+   "titel": "I became the best player in the world – with a Jesko 🚗💥",
+   "datei": "taeglich/cfp01-en.mp4"
   }
  },
  "taeglich_staffeln": {
