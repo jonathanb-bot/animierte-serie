@@ -2720,7 +2720,9 @@
      "blocky"
     ],
     "kommentar_frage": "What would you do with a tunnel like that?"
-   }
+   },
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 203–216 Hz nach Neuanfrage der Zeilen 10 und 12–13, Schlusszeile 222 Hz), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
+   "endkontrolle": "15.12.: fertiges MP4 (1080×1920, 30 fps, 74,9 s, 62 MB, kodieren.sh, entflackern 1 Stelle) komplett geprüft – Kontaktbogen alle 0,5 s (150 Bilder): nichts ineinander (Figuren im Loch stehen in der Lochmitte, Kriechen nur im freien Gang, Menge nur auf der Fahrbahn), Karten/Zähler/Untertitel synchron, Text im Bild deutsch. Vorher in Standbildern korrigiert: Z-Kampf Tunnelboden/Weltboden (grün), Luke unter dem Teppich, Taschenlampen-Blendung, Laternenmast/Baum vor der Kamera, Kühlschrank-Durchgang im Z-Kampf, Kriechen von vorn unlesbar → Seitenansicht im Querschnitt. Erstes Bild hell (28). Spracherkennung (de 1,0): alle 18 Zeilen erkannt, Abweichungen nur Zahlschreibweise und ‚Cu Chi‘ → ‚Gucci‘. Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −15,2 LUFS ohne Begrenzer, Bild = Ton."
   }
  ]
 }
