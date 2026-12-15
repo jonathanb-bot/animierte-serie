@@ -19,7 +19,8 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-BETT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "musik", "hintergrund.wav")   # fester Hintergrundsound (25.11.)
+BETT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "musik", "hintergrund.wav")   # fester Hintergrundsound (25.11.; seit 15.12. sauberes, lizenzfreies Stück, siehe musik/README.md)
+BETT_SAUBER = True   # 15.12.: neues Stück ohne herausgetrennten Sprecher → kein Löcher-Füllen (Pegelausgleich) mehr, nur Schleifenpunkt
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 AKKORDE = {"Am": [57, 60, 64], "F": [53, 57, 60], "C": [48, 55, 60, 64], "G": [55, 59, 62], "Dm": [50, 57, 62, 65], "E": [52, 56, 59],
@@ -45,12 +46,17 @@ def env(d, a=0.01, r=0.1):
     e[:ka] = np.linspace(0, 1, ka); e[-kr:] *= np.linspace(1, 0, kr); return e
 
 
-def bett_vorbereiten(x, sr=SR):
+def bett_vorbereiten(x, sr=SR, sauber=None):
     """Hintergrundsound für die Schleife vorbereiten (Jonathan 29.11., „Musik mehr wie das Original“), nur die Musik:
     Pegel geglättet (0,8 s, höchstens +9/−6 dB) gegen die Löcher vom Heraustrennen des Sprechers, Schleifenpunkt dort,
     wo das Ende dem Anfang am ähnlichsten ist. Gibt (stereo, Länge eines Durchlaufs, Überblendung) zurück.
     Wird auch von ton/mix.py benutzt."""
     x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]; SR_ = sr
+    if BETT_SAUBER if sauber is None else sauber:   # 15.12.: sauberes Stück – Dynamik bleibt, nur der beste Schleifenpunkt wird gesucht
+        mid = x.mean(1); ueb = int(1.5 * SR_); kopf = mid[:ueb]; such = mid[-int(12 * SR_):]
+        from scipy.signal import fftconvolve
+        kor = fftconvolve(such, kopf[::-1], "valid"); en = np.sqrt(fftconvolve(such ** 2, np.ones(ueb), "valid")) + 1e-9
+        schnitt = len(mid) - len(such) + int(np.argmax(kor / en)) + ueb; return x[:schnitt], schnitt, ueb
     # 14.12. (Jonathan: „Musik flüssiger“): Fenster 0,8 → 0,5 s – füllt die Löcher vom herausgetrennten Sprecher enger,
     # Pegelsprünge je 0,5 s 2,7 → 1,7 dB, je 1 s 1,1 → 0,9 dB (gemessen an musik/hintergrund.wav); die einzelnen Töne bleiben.
     mid = x.mean(1); k = int(0.5 * SR_); c = np.concatenate([[0.0], np.cumsum(mid ** 2)]); a = np.arange(len(mid)) - k // 2
@@ -139,7 +145,7 @@ class Ton:
         """stimmungen: eine Stimmung pro Zeile (Liste) → Abschnitte mit eigener Musik.
         Seit 25.11.: Bei normalen Folgen ersetzt der feste Hintergrundsound (bett) die erzeugte Musik, sobald
         musik/hintergrund.wav existiert. Horror (Stimmung „grusel“) oder EIGENE_MUSIK=1 behalten die erzeugte Musik."""
-        if os.path.exists(BETT) and not os.environ.get("EIGENE_MUSIK") and "grusel" not in stimmungen: return self.bett()
+        if os.path.exists(BETT): return self.bett()   # 15.12. (Jonathan): immer der feste Hintergrundsound, auch bei Horror – keine Ausnahme mehr
         assert len(stimmungen) == len(self.Z), f"{len(stimmungen)} Stimmungen für {len(self.Z)} Zeilen"
         abschnitte = []; i = 0
         while i < len(stimmungen):

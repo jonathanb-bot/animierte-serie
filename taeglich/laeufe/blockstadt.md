@@ -1,5 +1,7 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **NEUE HINTERGRUNDMUSIK (Jonathan 15.12.):** `block/musik/hintergrund.wav` ist jetzt ein sauberes, lizenzfreies Stück (keine Sprecher-Reste mehr), läuft automatisch über `tonbib` – für alle Folgen, auch Horror/Grusel. Nichts von Hand ändern.
+
 > **TEST 16.12. – REINE GESCHICHTS-FOLGE „DER TUNNEL“ (Jonathan 15.12.):** Morgen (16.12.) keine „In meiner Stadt“-Regel, sondern eine Folge, die
 > nur auf Geschichte aufbaut: Du als kleines Kind im Vietnamkrieg, Soldaten verfolgen dich, du versteckst dich im Busch, findest ein getarntes Loch,
 > kriechst in die Tunnel von Củ Chi, erklärst im Detail, wie sie gebaut sind, und entkommst durch einen Ausgang unter dem Fluss. **Verbindlich:

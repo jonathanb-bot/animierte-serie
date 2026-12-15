@@ -296,7 +296,7 @@ def bauen(drehbuch_pfad: str, ausgabe: str | None = None, video: str | None = No
         # Jonathan 25.11.: hinter jedes normale Video (nicht Horror) genau dieser Hintergrundsound statt der erzeugten Musik.
         # Abschalten (Horror): EIGENE_MUSIK=1 oder im Drehbuch-Kopf „@musik eigen“. Die Stimme bleibt unverändert (Issue #41).
         bett_pfad = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "block", "musik", "hintergrund.wav")
-        eigen = os.environ.get("EIGENE_MUSIK") or "@musik eigen" in open(drehbuch_pfad, encoding="utf-8").read()
+        eigen = False   # 15.12. (Jonathan): Horror-Ausnahme entfernt – überall derselbe saubere Hintergrundsound
         if os.path.exists(bett_pfad) and not eigen:
             import soundfile as _sf
             b_roh, b_sr = _sf.read(bett_pfad, dtype="float32", always_2d=True)
