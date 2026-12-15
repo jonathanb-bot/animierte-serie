@@ -158,7 +158,7 @@ sh(E[4] + 0.06, (t, q) => { const tz = wz("zwei", 4) - 0.15;
     kamera.fahrt(kl((t - Z[4]) / (tz - Z[4])), SH.pos(x + 0.4, -9.4, 9.5), SH.pos(x + 1.4, -9.5, 9.0), SH.pos(x + 1.6, -10.6, -3.4), SH.pos(x + 2.0, -10.6, -3.4), 50); karte("8:05", "8:05", "gelb"); tagLicht(); }
   else { klasse(); const auf = kl((t - tz) / 0.5); stellen(ich, LUKE_KL.clone().add(V(0, -2.2 + 0.75 * B.easeIO(auf), 0)), 0.5, { ges: "lachen", armL: 2.5, armR: 2.5, armLz: 0.25, armRz: -0.25 });
     stellen(lehrer, LEHRER_VORN, zu(LEHRER_VORN, LUKE_KL), { ges: "staunen", armL: 0.5, armR: 1.4, armRz: -0.2 });
-    karte("8:07 – 2 MIN STATT 20", "8:07 – 2 MIN, NOT 20", "gruen");
+    karte("8:07 – 2 MIN STATT 20", "2 MIN, NOT 20!", "gruen");
     kamera.fahrt(kl((t - tz) / (E[4] - tz)), loc(KL, -1.2, 3.4, 2.4), loc(KL, -1.4, 3.2, 1.6), loc(KL, -1.8, 1.6, -3.8), loc(KL, -1.8, 1.6, -3.8), 56); licht(0.7, "#fff4e0", 0.4, "#e0f0ff");
     Wt.grade.uniforms.uWisch.value = B.wisch(t, tz); } wisch(t, 4); });
 // 5 Papa will auch mal – er bleibt mit dem Bauch in der Luke stecken (Lochfläche verdeckt den Körper darunter), ich lache daneben

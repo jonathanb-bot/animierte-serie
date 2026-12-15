@@ -2719,7 +2719,19 @@
      "storytime",
      "blocky"
     ],
-    "kommentar_frage": "What would you do with a tunnel like that?"
+    "kommentar_frage": "What would you do with a tunnel like that?",
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 194–225 Hz (knapp außerhalb, Kontingent geschont), Papa Orus, Opa Gacrux, Mama Kore",
+    "endkontrolle": "15.12.: MP4 1080×1920 30 fps 77,1 s, 62 MB; Kontaktbogen 0,5 s (155 Bilder) ohne deutsche Reste (3 LEVELS, KIDS ONLY, STUCK!, $5 / RIDE, $, LONGEST KIDS' TUNNEL IN THE WORLD, VIETNAM WAR, SMOKE → FAR AWAY, LIKE FOG, MOM?!, SECRET ENTRANCE, 10 YEARS OF PEACE, MINE: $0); Karte „2 MIN, NOT 20!“ gekürzt (stieß an den Rand) und 4 s neu gerendert; nichts ineinander; entflackern 1 Stelle; ASR en 1,0, alle 18 Zeilen erkannt (Abweichungen nur Zahlschreibweise, ‚Cu Chi‘ → ‚Coochee‘); erstes Bild hell (27); Abstand Stimme–Hintergrund 12 LU, −14,3 LUFS ohne Begrenzer",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b16-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-16T03:59:00",
+      "instagram": "2026-12-15T18:31:00",
+      "youtube": "2026-12-15T20:46:00"
+     },
+     "lufs": -15.0,
+     "dauer_s": 77.0
+    }
    },
    "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 203–216 Hz nach Neuanfrage der Zeilen 10 und 12–13, Schlusszeile 222 Hz), Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (Issue #41)",
    "endkontrolle": "15.12.: fertiges MP4 (1080×1920, 30 fps, 74,9 s, 62 MB, kodieren.sh, entflackern 1 Stelle) komplett geprüft – Kontaktbogen alle 0,5 s (150 Bilder): nichts ineinander (Figuren im Loch stehen in der Lochmitte, Kriechen nur im freien Gang, Menge nur auf der Fahrbahn), Karten/Zähler/Untertitel synchron, Text im Bild deutsch. Vorher in Standbildern korrigiert: Z-Kampf Tunnelboden/Weltboden (grün), Luke unter dem Teppich, Taschenlampen-Blendung, Laternenmast/Baum vor der Kamera, Kühlschrank-Durchgang im Z-Kampf, Kriechen von vorn unlesbar → Seitenansicht im Querschnitt. Erstes Bild hell (28). Spracherkennung (de 1,0): alle 18 Zeilen erkannt, Abweichungen nur Zahlschreibweise und ‚Cu Chi‘ → ‚Gucci‘. Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −15,2 LUFS ohne Begrenzer, Bild = Ton.",
