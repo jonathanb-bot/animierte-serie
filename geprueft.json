@@ -2550,6 +2550,12 @@
    "bild_s": 74.87,
    "ton_s": 74.86,
    "lufs": -15.3
+  },
+  "taeglich/block-b16-en.mp4": {
+   "ok": true,
+   "bild_s": 77.0,
+   "ton_s": 76.99,
+   "lufs": -15.0
   }
  },
  "serien": {
@@ -2982,6 +2988,10 @@
   "block-b16": {
    "titel": "Unter meinem Bett beginnt ein Tunnel – 200 km lang",
    "datei": "taeglich/block-b16.mp4"
+  },
+  "block-b16-en": {
+   "titel": "Under my bed there's a tunnel – 200 km long",
+   "datei": "taeglich/block-b16-en.mp4"
   }
  },
  "taeglich_staffeln": {
