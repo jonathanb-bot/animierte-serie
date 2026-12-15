@@ -2556,6 +2556,12 @@
    "bild_s": 77.0,
    "ton_s": 76.99,
    "lufs": -15.0
+  },
+  "taeglich/cfp01.mp4": {
+   "ok": true,
+   "bild_s": 55.3,
+   "ton_s": 55.3,
+   "lufs": -16.1
   }
  },
  "serien": {
@@ -2992,6 +2998,10 @@
   "block-b16-en": {
    "titel": "Under my bed there's a tunnel – 200 km long",
    "datei": "taeglich/block-b16-en.mp4"
+  },
+  "cfp01": {
+   "titel": "Ich wurde der beste Spieler der Welt – mit einem Jesko 🚗💥",
+   "datei": "taeglich/cfp01.mp4"
   }
  },
  "taeglich_staffeln": {
