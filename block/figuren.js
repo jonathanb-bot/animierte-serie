@@ -69,7 +69,7 @@ export const FIGUREN = [];
 // o: haut, hemd, hose, haare, frisur ('kurz','zopf','dutt','strubbel','glatze'), helm, weste, muetze, brille, kapuze, schuhe, skala,
 //    jacke (offene Jacke über dem Hemd), brust (Zeichen/Emoji auf der Brust, brustFarbe), struktur (Stoff- und Haarstruktur, für neue Folgen),
 //    propeller (Propellermütze; true oder 4 Farben; drehen: f.userData.propeller.rotation.y = t * 12), sonnenbrille, muster { hemd, hose: streifen|karo|punkte },
-//    schuhLoch (Löcher vorne in den Schuhen, Zehen schauen raus; arme Figur), kragen (breiter Halskragen; true oder Farbe), krone (goldene Krone), zylinder (Zylinderhut; true oder Farbe, zylinderBand), goldkette, baby (großer Kopf; mit skala ≈ 0.45), bart (Vollbart; true = grau oder Farbe)
+//    schuhLoch (Löcher vorne in den Schuhen, Zehen schauen raus; arme Figur), kragen (breiter Halskragen; true oder Farbe), krone (goldene Krone), zylinder (Zylinderhut; true oder Farbe, zylinderBand), goldkette, baby (großer Kopf; mit skala ≈ 0.45), bart, kappe (Basecap, Farbe) (Vollbart; true = grau oder Farbe)
 export const figur = (o) => {
   const sk = o.skala ?? 1, haut = o.haut ?? "#e8b98a";
   const f = new THREE.Group(); const hautM = plastik(haut);
@@ -88,6 +88,8 @@ export const figur = (o) => {
     if (fr === "strubbel") for (const [dx, dz, rz] of [[-0.35, 0.25, -0.4], [0.3, 0.3, 0.3], [0, -0.2, 0.1], [0.4, -0.3, 0.5]]) { const s = rb(0.5, 0.38, 0.5, 0.15, hm); s.position.set(dx, 1.45, dz); s.rotation.z = rz; kopfG.add(s); } }
   if (o.helm) { const hm2 = plastik(o.helm); const k = new THREE.Mesh(new THREE.SphereGeometry(0.8, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), hm2); k.scale.set(1, 0.85, 1.05); k.position.y = 1.2; kopfG.add(k); const r = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.08, 24), hm2); r.position.set(0, 1.2, 0.08); kopfG.add(r); }
   if (o.muetze) { const mm = plastik(o.muetze); const k = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.68, 0.45, 20), mm); k.position.y = 1.42; kopfG.add(k); const s = rb(0.9, 0.08, 0.5, 0.04, plastik("#111")); s.position.set(0, 1.22, 0.62); kopfG.add(s); const b = rb(0.25, 0.25, 0.05, 0.05, new THREE.MeshStandardMaterial({ color: "#e8c040", metalness: 0.8, roughness: 0.3 })); b.position.set(0, 1.48, 0.72); kopfG.add(b); }
+  if (o.kappe) { const km = plastik(o.kappe); const d = new THREE.Mesh(new THREE.SphereGeometry(0.76, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), km); d.scale.set(1, 0.68, 1.02); d.position.y = 1.2; kopfG.add(d);   // Basecap (15.12., Crash for Parts)
+    const sch = rb(1.0, 0.07, 0.72, 0.04, km); sch.position.set(0, 1.2, 0.82); sch.rotation.x = 0.08; kopfG.add(sch); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), km); kn.position.y = 1.72; kopfG.add(kn); }
   if (o.propeller) { const farben = Array.isArray(o.propeller) ? o.propeller : ["#e83a3a", "#2a6ae8", "#f2c21a", "#2ab04a"]; const pm = new THREE.Group(); pm.position.y = 1.3; kopfG.add(pm);
     for (let i = 0; i < 4; i++) { const seg = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 10, i * Math.PI / 2, Math.PI / 2, 0, Math.PI / 2), plastik(farben[i % farben.length])); seg.scale.set(1, 0.8, 1.02); pm.add(seg); }
     const schirm = rb(1.05, 0.08, 0.75, 0.03, plastik(farben[1 % farben.length])); schirm.position.set(0, 0.03, 0.9); pm.add(schirm);

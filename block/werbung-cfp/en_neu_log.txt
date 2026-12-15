@@ -1,0 +1,14 @@
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.0 s abgeschnitten
+    2 Zeilen zugeordnet (7 Wörter erkannt, Skript 19)
+  Abschnitt 1 Versuch 1: F0 206 Hz, Spanne 0.0 HT, Wert 1.70
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    2 Zeilen zugeordnet (0 Wörter erkannt, Skript 19)
+  Abschnitt 1 Versuch 2: F0 206 Hz, Spanne 0.0 HT, Wert 1.70
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    2 Zeilen zugeordnet (19 Wörter erkannt, Skript 19)
+  Abschnitt 1 Versuch 3: F0 239 Hz, Spanne 17.7 HT, Wert 5.49
+Dauer 0.5 Abschnitte (F0, Spanne): [(206, 0.0)]
+Zeilen 2–3 eingesetzt: [[206, 0.0]], Länge 27.60 s

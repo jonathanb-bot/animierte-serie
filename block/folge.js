@@ -138,7 +138,7 @@ export function start(o = {}) {
     nach(t);
     Al.bildschirmeRendern();                   // Handy, Großbildschirm, Fernseher
     // Untertitel: ein Wort, gelb
-    const w = F.woerter.find(([a, b]) => t >= a - 0.02 && t < b + 0.05);
+    const w = o.untertitel === false ? null : F.woerter.find(([a, b]) => t >= a - 0.02 && t < b + 0.05);   // untertitel: false (15.12., Crash for Parts: kein Text im Bild)
     if (w) { cap.textContent = sauber(w[2]).toLowerCase(); const pop = ease((t - w[0]) / 0.08); cap.style.transform = `scale(${0.8 + 0.2 * pop}) rotate(${(Math.sin(w[0] * 13) * 2).toFixed(1)}deg)`; } else cap.textContent = "";
     // Zähler
     if (Z_.zaehler) { const z = Z_.zaehler; zl.style.display = "block"; zl.style.color = FARBE[z.farbe ?? "gruen"] ?? z.farbe; zl.textContent = (typeof z.wert === "number" ? euro(z.wert, z.vorzeichen ?? true) : z.wert) + (z.einheit ?? " €"); } else zl.style.display = "none";

@@ -1,0 +1,39 @@
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.4 s abgeschnitten
+    3 Zeilen zugeordnet (33 Wörter erkannt, Skript 34)
+  Abschnitt 1 Versuch 1: F0 200 Hz, Spanne 19.5 HT, Wert 0.27
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.0 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 29)
+  Abschnitt 2 Versuch 1: F0 144 Hz, Spanne 18.1 HT, Wert 9.07
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.2 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 29)
+  Abschnitt 2 Versuch 2: F0 187 Hz, Spanne 25.0 HT, Wert 4.26
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.5 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 29)
+  Abschnitt 2 Versuch 3: F0 163 Hz, Spanne 19.1 HT, Wert 6.82
+  ACHTUNG Abschnitt 2: 187 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.3 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 3 Versuch 1: F0 184 Hz, Spanne 26.0 HT, Wert 4.56
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.0 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 3 Versuch 2: F0 200 Hz, Spanne 23.9 HT, Wert 0.11
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.6 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 4 Versuch 1: F0 286 Hz, Spanne 16.8 HT, Wert 8.69
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.8 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 4 Versuch 2: F0 182 Hz, Spanne 7.2 HT, Wert 6.14
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.4 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 4 Versuch 3: F0 157 Hz, Spanne 6.6 HT, Wert 8.76
+  ACHTUNG Abschnitt 4: 182 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+Dauer 30.1 Abschnitte (F0, Spanne): [(200, 19.5), (187, 25.0), (200, 23.9), (182, 7.2)]

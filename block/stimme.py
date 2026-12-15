@@ -115,6 +115,7 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
             y = np.concatenate([g.audio for g in o]); fs = _f0s(y, A.SR); f0 = float(np.median(fs))
             st = 12 * np.log2(fs / f0); spanne = float(np.percentile(st, 95) - np.percentile(st, 5))
             ab = abs(12 * np.log2(f0 / ZIEL_HZ)); wert = ab + (0 if ab <= FENSTER_HT else 3) - 0.1 * min(spanne - MIN_SPANNE, 4)
+            if len(fs) < 20: wert = 99.0   # 15.12.: (fast) stummer Versuch (Gemini las die Stilanweisung, Rest abgeschnitten) – nie auswählen, die Ersatz-Tonhöhe 206 Hz täuscht sonst einen Treffer vor
             print(f"  Abschnitt {gi + 1} Versuch {v + 1}: F0 {f0:.0f} Hz, Spanne {spanne:.1f} HT, Wert {wert:.2f}", flush=True)
             kand.append((wert, f0, spanne, o))
             if ab <= FENSTER_HT and spanne >= MIN_SPANNE: break

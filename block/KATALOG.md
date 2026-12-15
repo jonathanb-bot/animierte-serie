@@ -297,3 +297,20 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **Kriechen:** `Fg.pose(f, {liegen: −1, lauf: 1, phase, armL/armR ≈ 2,6 ± 0,35})` – bäuchlings, Kopf nach lokal +z; am besten von der Seite (Querschnitt), von vorn ist es unlesbar.
 - **Kühlschrank als Geheimeingang:** `O.kuehlschrank` ohne Fächer, gemalter Tunnel (Plane 1,94 × 4,6) bei lokal z −0,62 (nicht −0,84: Z-Kampf mit der Innenwand), Licht warm und schwach.
 - **Z-Kampf mit dem Weltboden:** Alle Böden weit entfernter Kulissen müssen über y 0 liegen (Boden-Shader bei y 0 überall bis ±3000) – sonst schimmert er grün durch.
+
+## Crash for Parts (15.12., Probe-Video Roblox, `block/werbung-cfp/`)
+- **`O.crashauto({typ, farbe, groesse, saat})`**: zerlegbare Autos im Roblox-Look, `typ` = `smart` (Zweifarben, hohe Kabine), `impala` (lang, Chrom),
+  `charger` (Muscle-Car, Streifen, Hutze), `jesko` (weiß, flach, Motorabdeckung, zwei Heckflossen), `klein` (verbeult, rostig). Vorne +z.
+  `userData.teile` (Haube, Türen, Räder) + **`O.crashSetzen(auto, t, t0, {kraft, saat})`**: Teile fliegen fest-zufällig weg, landen flach und
+  rutschen aus, die Karosserie sackt ein (Auto muss beim Crash waagerecht auf dem Boden stehen). Vorschau `objekt-crashauto-<typ>`.
+- **`O.muenzregen({n})`**: Goldmünzen-Instanzen, `userData.setze(t, t0, {x, y, z, kraft})` spritzen und bleiben flach liegen.
+- **`O.schanze({laenge, hoehe, breite})`**: riesige Startrampe (wird steiler, Absprung ≈ 38°), `userData.bahn(u)` → Punkt + Steigung auf der Fahrbahn.
+- **`O.garage({breite, tiefe, hoehe, wand, dach, tor})`**: Werkstatt mit Rolltor (`userData.tor(0…1)`), Werkbank, Werkzeugwand, Reifenstapel,
+  `userData.licht`. Kamera darf hinein (Achtung: Auto und Reifenstapel freihalten). Nebel + Gegenlicht im Tor: Muster in `werbung-cfp/szene.js`.
+- **`O.turbo()`** (glänzender Turbolader, `userData.glanz`), **`O.schluessel()`** (Schraubenschlüssel für die Hand), **`O.berg({hoehe})`** (Low-Poly mit
+  Schneekappe), **`O.raumschiff()`** (Untertasse mit Lichterring).
+- Figuren-Option **`kappe`** (Basecap in Farbe, z. B. `kappe: "#e8282a"`).
+- Gerüst: **`B.start({untertitel: false})`** blendet die Ein-Wort-Untertitel aus (Videos ohne Text im Bild).
+- **Sonnige Außenkulisse weit weg** (z. B. Welt (9000, 0, 9000)) + `Wt.scene.fog` auf hellen Dunst stellen (`#b8d4f0`, Dichte 0,0007) – sonst
+  dunkler Nachtnebel und fremde Kulissen am Horizont.
+- `stimme.py`: (fast) stumme Gemini-Versuche werden nie mehr ausgewählt (vorher galt Stille als „206 Hz“-Treffer).

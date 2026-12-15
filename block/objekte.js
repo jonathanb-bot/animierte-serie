@@ -953,3 +953,125 @@ export const strohhut = ({ farbe = "#e8cf8a" } = {}) => { const g = new THREE.Gr
 export const schaufel = () => { const g = new THREE.Group(); an(g, zyl(0.06, 0.06, 2.2, mat("#a87a4a", 0.8), 8), 0, 1.4, 0); an(g, rb(0.5, 0.14, 0.14, 0.04, mat("#a87a4a", 0.8)), 0, 2.5, 0);
   const b = an(g, rb(0.55, 0.7, 0.06, 0.08, metall("#8a9098")), 0, 0.35, 0); b.rotation.x = 0.15; return g; };
 Object.assign(ALLE, { falltuer, lehmofen, oellampe, geldkassette, strohhut, schaufel });
+
+// ======================= Crash for Parts (15.12., Probe-Video Roblox „Crash for Parts“) =======================
+// Zerlegbare Autos im Roblox-Look (kantig, bunt). Maßstab wie sportwagen (Länge ≈ 4,4–5,4 × groesse 1,7). Vorne = +z, Boden y 0.
+// userData.teile = [{o, art: "haube"|"tuer"|"rad"|"spoiler"}] – einzeln wegfliegen lassen mit crashSetzen (fester Zufall, flackerfrei).
+// userData.koerper = Karosserie (bleibt), userData.flamme = Auspuff-Glühen (optional), userData.L = Länge lokal.
+const AUTO_TYP = {
+  smart:   { L: 2.8, W: 1.65, hb: 0.62, hc: 0.95, cab: [-1.2, 0.55], hood: 0.75, r: 0.36, farbe: "#f2c21a", zwei: "#1a1a20" },
+  impala:  { L: 5.6, W: 2.05, hb: 0.62, hc: 0.55, cab: [-1.5, 0.6], hood: 1.9, r: 0.4, farbe: "#2aa89a", chrom: true },
+  charger: { L: 5.1, W: 2.0, hb: 0.7, hc: 0.52, cab: [-1.35, 0.45], hood: 1.8, r: 0.44, farbe: "#e8641a", streifen: "#111114", hutze: true },
+  jesko:   { L: 4.7, W: 2.08, hb: 0.48, hc: 0.44, cab: [-0.9, 0.55], hood: 1.6, r: 0.42, farbe: "#f4f6f8", flossen: true, keil: true },
+  klein:   { L: 3.4, W: 1.7, hb: 0.62, hc: 0.68, cab: [-1.2, 0.5], hood: 1.0, r: 0.36, farbe: "#c8743a", beulen: true },
+};
+export const crashauto = ({ typ = "impala", farbe, groesse = 1.7, saat = 3 } = {}) => {
+  const T = AUTO_TYP[typ] ?? AUTO_TYP.impala, r = zufall(saat), F = farbe ?? T.farbe; const g = new THREE.Group(), koerper = new THREE.Group(); g.add(koerper);
+  const lack = new THREE.MeshPhysicalMaterial({ color: F, roughness: 0.25, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const dunkel = mat("#16161a", 0.5), glas = new THREE.MeshPhysicalMaterial({ color: "#1a2a3a", roughness: 0.05, clearcoat: 1, metalness: 0.2 }), chrom = metall("#dfe3e8");
+  const { L, W, hb, hc, r: R } = T, y0 = R * 0.75, yTop = y0 + hb, [c0, c1] = T.cab;
+  an(koerper, rb(W, hb, L, 0.14, lack), 0, y0 + hb / 2, 0);                                                     // Unterteil
+  an(koerper, bx(W * 0.98, 0.12, L * 0.98, dunkel), 0, y0 + 0.02, 0);                                          // Schweller
+  if (T.zwei) { an(koerper, bx(W * 1.01, 0.14, L * 0.6, mat(T.zwei, 0.4)), 0, yTop - 0.05, -0.1); }          // Smart: schwarze Tridion-Zelle
+  const cw = W * (T.keil ? 0.78 : 0.86), cl = c1 - c0, cz = (c0 + c1) / 2;
+  const kab = an(koerper, rb(cw, hc, cl, 0.12, T.zwei ? mat(T.zwei, 0.4) : lack), 0, yTop + hc / 2, cz);
+  for (const [z, ry] of [[c1 + 0.01, 0], [c0 - 0.01, Math.PI]]) { const s = an(koerper, bx(cw * 0.86, hc * 0.72, 0.05, glas), 0, yTop + hc * 0.52, z); s.rotation.y = ry; }
+  for (const sx of [-1, 1]) an(koerper, bx(0.05, hc * 0.62, cl * 0.82, glas), sx * (cw / 2 + 0.01), yTop + hc * 0.55, cz);
+  if (T.keil) { const n = an(koerper, rb(W * 0.95, 0.2, 1.3, 0.08, lack), 0, yTop - 0.06, L / 2 - 0.62); n.rotation.x = 0.12;          // flache Nase
+    const sp = an(koerper, bx(0.08, 0.06, 1.0, mat("#2a7ae8", 0.3)), 0, yTop + 0.02, L / 2 - 1.1); }                              // Akzentlinie
+  if (T.keil) { const mo = an(koerper, rb(W * 0.82, 0.34, L / 2 + c0 - 0.15, 0.1, lack), 0, yTop + 0.14, (c0 - L / 2) / 2 - 0.05); mo.rotation.x = -0.06;   // Motorabdeckung hinter dem Cockpit (kein Pick-up-Look)
+    for (const sx of [-1, 1]) an(koerper, bx(0.06, 0.1, 0.9, mat("#111114", 0.5)), sx * 0.3, yTop + 0.32, (c0 - L / 2) / 2); }
+  if (T.flossen) for (const sx of [-0.7, 0.7]) { const f = an(koerper, rb(0.08, 0.55, 1.2, 0.03, lack), sx, yTop + 0.25, -L / 2 + 0.6); f.rotation.x = -0.25; }   // Absolut: zwei Heckflossen
+  if (T.streifen) for (const sx of [-0.22, 0.22]) an(koerper, bx(0.22, 0.02, L * 0.98, mat(T.streifen, 0.4)), sx, yTop + 0.005, 0);
+  if (T.chrom) for (const z of [L / 2 + 0.02, -L / 2 - 0.02]) an(koerper, bx(W * 1.02, 0.18, 0.12, chrom), 0, y0 + 0.22, z);
+  for (const sx of [-1, 1]) { an(koerper, bx(0.45, 0.12, 0.05, leucht(2, 1.95, 1.7)), sx * W * 0.32, yTop - 0.18, L / 2 + 0.01); an(koerper, bx(0.5, 0.1, 0.05, leucht(2.4, 0.25, 0.15)), sx * W * 0.32, yTop - 0.18, -L / 2 - 0.01); }
+  if (T.beulen) for (let i = 0; i < 6; i++) { const b = an(koerper, rb(0.5 + r() * 0.4, 0.3, 0.5 + r() * 0.4, 0.12, mat("#9a5a2a", 0.85)), (r() < 0.5 ? -1 : 1) * (W / 2 - 0.08), y0 + 0.2 + r() * (hb - 0.3), (r() - 0.5) * L * 0.8); b.scale.x = 0.25; }
+  const teile = [];
+  const teil = (o, art) => { o.userData.basis = { p: o.position.clone(), r: o.rotation.clone() }; teile.push({ o, art }); return o; };
+  const hl = T.hood; const haube = new THREE.Group(); haube.position.set(0, yTop + 0.04, L / 2 - hl / 2 - 0.05); g.add(haube);
+  an(haube, rb(W * 0.94, 0.08, hl, 0.04, lack), 0, 0, 0); if (T.streifen) for (const sx of [-0.22, 0.22]) an(haube, bx(0.22, 0.02, hl * 0.98, mat(T.streifen, 0.4)), sx, 0.05, 0);
+  if (T.hutze) an(haube, rb(0.7, 0.18, 0.8, 0.06, mat("#111114", 0.4)), 0, 0.12, 0); teil(haube, "haube");
+  for (const sx of [-1, 1]) { const tuer = new THREE.Group(); tuer.position.set(sx * (W / 2 + 0.03), y0 + hb * 0.55, cz); g.add(tuer);
+    an(tuer, rb(0.08, hb * 0.9, cl * 0.9, 0.03, T.zwei ? mat(T.zwei, 0.4) : lack), 0, 0, 0); an(tuer, bx(0.1, 0.06, 0.3, chrom), sx * 0.02, hb * 0.2, cl * 0.25); teil(tuer, "tuer"); }
+  for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const rad = new THREE.Group(); rad.position.set(sx * (W / 2 - 0.1), R, sz * (L / 2 - R - 0.35)); g.add(rad);
+    const reifen = an(rad, zyl(R, R, 0.34, mat("#141418", 0.6), 20), 0, 0, 0); reifen.rotation.z = Math.PI / 2;
+    const felge = an(rad, zyl(R * 0.6, R * 0.6, 0.36, typ === "jesko" ? metall("#2a2c30") : chrom, 14), 0, 0, 0); felge.rotation.z = Math.PI / 2; teil(rad, "rad"); }
+  const auspuff = an(koerper, zyl(0.09, 0.09, 0.2, metall("#555"), 10), W * 0.3, y0 + 0.15, -L / 2 - 0.05); auspuff.rotation.x = Math.PI / 2;
+  g.userData = { teile, koerper, L: L * groesse, W: W * groesse, R: R * groesse, typ };
+  g.scale.setScalar(groesse); return g; };
+// Crash: Teile fliegen ab t0 weg (fester Zufall je Auto), landen flach auf dem Boden (lokal y 0), rutschen aus. Karosserie sackt ein und kippt leicht.
+// Aufruf pro Bild: crashSetzen(auto, t, t0, {kraft, saat}). Vor t0 sitzt alles an seinem Platz. Das Auto muss beim Crash waagerecht auf dem Boden stehen.
+export const crashSetzen = (auto, t, t0, { kraft = 1, saat = 7 } = {}) => { const r = zufall(saat), dt = t - t0, G = 7.5;
+  const kp = auto.userData.koerper; const e = dt > 0 ? 1 - Math.exp(-dt * 9) : 0;
+  kp.scale.set(1 + 0.04 * e, 1 - 0.16 * e, 1 - 0.08 * e); kp.position.y = -0.1 * e; kp.rotation.set(0.05 * e * (r() - 0.5) * 2, 0, 0.09 * e * (r() < 0.5 ? -1 : 1));
+  for (const { o, art } of auto.userData.teile) { const b = o.userData.basis; const vx = (r() - 0.5) * 6 * kraft, vy = (2.5 + r() * 4) * kraft, vz = (r() * 1.4 - 0.3) * 6 * kraft;
+    const sx = Math.sign(b.p.x) || (r() < 0.5 ? -1 : 1), wx = (r() - 0.5) * 14, wy = (r() - 0.5) * 8, wz = (r() - 0.5) * 14;
+    if (dt <= 0) { o.position.copy(b.p); o.rotation.copy(b.r); continue; }
+    const vxs = art === "tuer" || art === "rad" ? sx * Math.abs(vx) + sx * 2 : vx;
+    const yEnd = art === "rad" ? b.p.y : 0.06, h = b.p.y - yEnd, tl = (vy + Math.sqrt(vy * vy + 2 * G * Math.max(0, h))) / G;
+    const flug = Math.min(dt, tl), rest = Math.max(0, dt - tl), dmp = (1 - Math.exp(-rest * 2.5)) / 2.5;
+    o.position.set(b.p.x + vxs * (flug + dmp), dt < tl ? b.p.y + vy * dt - 0.5 * G * dt * dt : yEnd, b.p.z + vz * (flug + dmp));
+    const fx = art === "tuer" ? 0 : 0, fz = art === "tuer" ? sx * Math.PI / 2 : 0, fy = b.r.y + wy * tl;
+    if (dt < tl) o.rotation.set(b.r.x + wx * dt, b.r.y + wy * dt, b.r.z + wz * dt * (art === "rad" ? 0 : 1));
+    else { const k = Math.min(1, rest / 0.22), s = k * k * (3 - 2 * k); const ax = b.r.x + wx * tl, az = b.r.z + wz * tl * (art === "rad" ? 0 : 1);
+      const ziel = art === "rad" ? b.r.x + wx * tl + vz * dmp / 0.25 : fx; o.rotation.set(art === "rad" ? ziel : ax + (fx - ax) * s, fy, art === "rad" ? 0 : az + (fz - az) * s); } } };
+// Münzregen: n Goldmünzen (Instanzen) spritzen ab t0 aus einem Punkt und bleiben flach liegen. m.userData.setze(t, t0, {x, y, z, kraft, boden})
+export const muenzregen = ({ n = 60, saat = 11 } = {}) => { const r = zufall(saat); const D = Array.from({ length: n }, () => ({ a: r() * Math.PI * 2, v: 3 + r() * 9, up: 5 + r() * 9, w: 4 + r() * 10, dt: r() * 0.15 }));
+  const geo = new THREE.CylinderGeometry(0.32, 0.32, 0.07, 18); const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: "#ffc828", metalness: 0.9, roughness: 0.25, emissive: "#6a4a00", emissiveIntensity: 0.5 }), n);
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s1 = new THREE.Vector3(1, 1, 1), s0 = new THREE.Vector3(0, 0, 0), G = 9.8;
+  m.userData.setze = (t, t0, { x = 0, y = 1, z = 0, kraft = 1, boden = 0 } = {}) => { D.forEach((d, i) => { const dt = t - t0 - d.dt; if (dt < 0) { M.compose(p.set(x, y, z), q.identity(), s0); m.setMatrixAt(i, M); return; }
+      const vy = d.up * kraft, h = y - boden - 0.04, tl = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G, fl = Math.min(dt, tl), rest = Math.max(0, dt - tl), hor = d.v * kraft * (fl + (1 - Math.exp(-rest * 4)) / 4);
+      p.set(x + Math.cos(d.a) * hor, dt < tl ? y + vy * dt - 0.5 * G * dt * dt : boden + 0.04, z + Math.sin(d.a) * hor);
+      if (dt < tl) e.set(d.w * dt, d.a, d.w * 0.7 * dt); else e.set(0, d.a, 0); q.setFromEuler(e); M.compose(p, q, s1); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; };
+  m.frustumCulled = false; return m; };
+// Turbo-Teil (Turbolader, glänzend): Schnecken-Gehäuse + Ansaugrohr, ≈ 0,9 m, Mitte bei (0, 0, 0). userData.glanz = Material (emissiveIntensity).
+export const turbo = () => { const g = new THREE.Group(), ch = new THREE.MeshStandardMaterial({ color: "#e8ecf2", metalness: 1, roughness: 0.12, emissive: "#ffd070", emissiveIntensity: 0.25 });
+  const s = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.14, 14, 28), ch), 0, 0, 0); an(g, zyl(0.2, 0.2, 0.3, ch, 20), 0, 0, 0).rotation.x = Math.PI / 2;
+  const rohr = an(g, zyl(0.12, 0.12, 0.5, ch, 16), 0.42, 0.22, 0); rohr.rotation.z = Math.PI / 2; an(g, zyl(0.17, 0.17, 0.08, metall("#3a6ae8"), 16), 0, 0, 0.16).rotation.x = Math.PI / 2;
+  g.userData.glanz = ch; return g; };
+// Sprungschanze („riesige Startrampe“): Fahrbahn steigt entlang +z von (0, 0, 0) bis (0, hoehe, laenge), wird zum Ende steiler (Absprungwinkel ≈ 38°).
+// Stützen bis zum Boden, gelb-schwarze Kanten, Geländer. userData.bahn(u) → {p: Vector3 lokal, w: Steigungswinkel} für u 0…1 (Mitte der Fahrbahn, Oberfläche).
+export const schanze = ({ laenge = 46, hoehe = 18, breite = 9, saat = 5 } = {}) => { const g = new THREE.Group(), asph = mat("#3a3c42", 0.85), gelb = mat("#f2c21a", 0.5), schw = mat("#1a1a1e", 0.6), st = metall("#9aa0aa");
+  const Y = (z) => hoehe * Math.pow(z / laenge, 1.8), dY = (z) => hoehe * 1.8 * Math.pow(z / laenge, 0.8) / laenge; const N = 16;
+  for (let i = 0; i < N; i++) { const z0 = laenge * i / N, z1 = laenge * (i + 1) / N, zm = (z0 + z1) / 2, l = Math.hypot(z1 - z0, Y(z1) - Y(z0)) + 0.05, w = Math.atan2(Y(z1) - Y(z0), z1 - z0);
+    const seg = new THREE.Group(); seg.position.set(0, (Y(z0) + Y(z1)) / 2, zm); seg.rotation.x = -w; g.add(seg);
+    an(seg, bx(breite, 0.6, l, asph), 0, -0.3, 0); for (const sx of [-1, 1]) { an(seg, bx(0.4, 0.62, l, i % 2 ? gelb : schw), sx * (breite / 2 + 0.2), -0.29, 0); an(seg, bx(0.12, 1.1, l, st), sx * (breite / 2 + 0.35), 0.55, 0); }
+    an(seg, bx(0.25, 0.01, l * 0.5, mat("#f4f4f4", 0.6)), 0, 0.005, 0);
+    const hy = Y(zm) - 0.6; if (hy > 0.4) for (const sx of [-1, 1]) an(g, bx(0.6, hy, 0.6, st), sx * (breite / 2 - 0.5), hy / 2, zm); }
+  for (let i = 1; i < N; i += 2) { const z = laenge * i / N, hy = Y(z) - 0.6; if (hy > 1) { const q = an(g, bx(breite - 1, 0.3, 0.3, st), 0, hy * 0.5, z); } }
+  const fahne = (sx) => { const m = an(g, zyl(0.12, 0.12, 6, st, 8), sx * (breite / 2 + 1), hoehe + 3, laenge - 0.5); an(g, bx(0.05, 1.6, 2.4, mat(sx < 0 ? "#e83a3a" : "#2a6ae8", 0.6)), sx * (breite / 2 + 1), hoehe + 5.2, laenge + 0.7); };
+  fahne(-1); fahne(1);
+  g.userData.bahn = (u) => { const z = laenge * Math.min(1, Math.max(0, u)); return { p: new THREE.Vector3(0, Y(z), z), w: Math.atan(dY(z)) }; }; g.userData.laenge = laenge; g.userData.hoehe = hoehe;
+  return g; };
+// Garage/Werkstatt: Halle (breite × tiefe × hoehe), Front (+z) mit Rolltor (userData.tor(q): 0 zu … 1 offen), innen Werkbank, Werkzeugwand,
+// Reifenstapel, Licht (userData.licht = PointLight). Wände innen und außen sichtbar (Kamera darf hinein). Boden y 0.
+export const garage = ({ breite = 12, tiefe = 12, hoehe = 7, wand = "#e8d8b8", dach = "#5a6a7a", tor = "#c8ccd4", saat = 4 } = {}) => { const g = new THREE.Group(), wm = mat(wand, 0.85), d = 0.4;
+  an(g, bx(breite, 0.06, tiefe, mat("#9a9a9e", 0.9)), 0, 0.03, 0);
+  for (const sx of [-1, 1]) an(g, bx(d, hoehe, tiefe, wm), sx * (breite / 2 - d / 2), hoehe / 2, 0);
+  an(g, bx(breite, hoehe, d, wm), 0, hoehe / 2, -tiefe / 2 + d / 2); an(g, bx(breite + 0.6, 0.5, tiefe + 0.6, mat(dach, 0.7)), 0, hoehe + 0.25, 0);
+  const sturz = an(g, bx(breite, 1.2, d, wm), 0, hoehe - 0.6, tiefe / 2 - d / 2);
+  const th = hoehe - 1.2, tw = breite - 2 * d; const torG = new THREE.Group(); torG.position.set(0, hoehe - 1.2, tiefe / 2 - d / 2); g.add(torG);
+  const lam = tex(64, 512, (x, w, h) => { x.fillStyle = tor; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(0,0,0,0.18)"; for (let i = 0; i < 16; i++) x.fillRect(0, i * h / 16, w, 4); });
+  const torM = an(torG, bx(tw, th, 0.12, new THREE.MeshStandardMaterial({ map: lam, roughness: 0.5, metalness: 0.4 })), 0, -th / 2, 0);
+  g.userData.tor = (q) => { const k = 1 - Math.min(1, Math.max(0, q)); torM.visible = k > 0.01; torM.scale.y = Math.max(0.001, k); torM.position.y = -th * k / 2; };
+  const holz = mat("#a8743a", 0.7); const bank = new THREE.Group(); bank.position.set(-breite / 2 + 1.4, 0, -tiefe / 2 + 2.2); g.add(bank);
+  an(bank, bx(1.6, 0.18, 4.5, holz), 0, 2.4, 0); for (const z of [-2, 2]) for (const x of [-0.6, 0.6]) an(bank, bx(0.14, 2.4, 0.14, holz), x, 1.2, z);
+  const brett = an(g, bx(0.1, 2.8, 5, mat("#d8c8a0", 0.8)), -breite / 2 + d + 0.06, 4.2, -tiefe / 2 + 2.6);
+  const r = zufall(saat); for (let i = 0; i < 7; i++) { const w = an(g, bx(0.06, 0.9 + r() * 0.6, 0.18, metall(["#c8ccd4", "#e83a3a", "#2a6ae8"][i % 3])), -breite / 2 + d + 0.15, 4.2 + (r() - 0.5) * 1.2, -tiefe / 2 + 0.6 + i * 0.65); w.rotation.x = (r() - 0.5) * 0.5; }
+  for (let i = 0; i < 4; i++) { const rf = an(g, zyl(0.75, 0.75, 0.5, mat("#18181c", 0.7), 20), breite / 2 - 1.3, 0.25 + i * 0.5, -tiefe / 2 + 1.4); }
+  for (let i = 0; i < 3; i++) an(g, bx(2.4, 0.1, 0.2, leucht(2.6, 2.6, 2.4)), 0, hoehe - 0.08, -tiefe / 2 + 2 + i * (tiefe - 3) / 2);
+  const licht = new THREE.PointLight("#fff2d8", 0, 30, 1.6); licht.position.set(0, hoehe - 1, 0); g.add(licht); g.userData.licht = licht; g.userData.th = th;
+  g.userData.tor(0); return g; };
+// Schraubenschlüssel ≈ 0,9 m (passt in die Hand), Längsachse +y, Griffmitte bei (0, 0, 0)
+export const schluessel = ({ farbe = "#c8ccd4" } = {}) => { const g = new THREE.Group(), m = metall(farbe); an(g, bx(0.12, 0.8, 0.05, m), 0, 0, 0);
+  for (const [y, s] of [[0.48, 1], [-0.48, -1]]) { const k = an(g, new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.045, 8, 16, Math.PI * 1.5), m), 0, y, 0); k.rotation.z = s > 0 ? -Math.PI * 0.25 : Math.PI * 0.75; } return g; };
+// Berg (Low-Poly-Kegel mit Schneekappe), Unterkante y 0, Höhe hoehe. Fester Zufall.
+export const berg = ({ hoehe = 120, breite = 1.4, saat = 2 } = {}) => { const g = new THREE.Group(), r = zufall(saat);
+  const geo = new THREE.ConeGeometry(hoehe * breite * 0.5, hoehe, 9, 4); const pos = geo.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); if (y < hoehe / 2 - 1) { pos.setX(i, pos.getX(i) * (0.85 + r() * 0.3)); pos.setZ(i, pos.getZ(i) * (0.85 + r() * 0.3)); } }
+  geo.computeVertexNormals(); an(g, new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: "#6a8a5a", roughness: 0.95, flatShading: true })), 0, hoehe / 2, 0);
+  const kap = new THREE.ConeGeometry(hoehe * breite * 0.5 * 0.3, hoehe * 0.3, 9, 1); an(g, new THREE.Mesh(kap, new THREE.MeshStandardMaterial({ color: "#f4f8fc", roughness: 0.8, flatShading: true })), 0, hoehe * 0.86, 0); return g; };
+// Kleines Raumschiff (Untertasse mit Kuppel und Lichterring), Durchmesser ≈ 10 m. userData.lichter = Material.
+export const raumschiff = ({ farbe = "#b8c4d4", kuppel = "#7ae0ff" } = {}) => { const g = new THREE.Group(), m = metall(farbe);
+  const s = an(g, kugel(5, m, 28), 0, 0, 0); s.scale.set(1, 0.24, 1); an(g, kugel(2, new THREE.MeshPhysicalMaterial({ color: kuppel, roughness: 0.05, transmission: 0, clearcoat: 1, emissive: kuppel, emissiveIntensity: 0.35 }), 20), 0, 0.9, 0);
+  const lm = leucht(3, 2.4, 0.8); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; an(g, kugel(0.25, lm, 8), Math.cos(a) * 4.4, -0.2, Math.sin(a) * 4.4); } g.userData.lichter = lm; return g; };
+Object.assign(ALLE, { crashauto, turbo, schanze, garage, schluessel, berg, raumschiff });
