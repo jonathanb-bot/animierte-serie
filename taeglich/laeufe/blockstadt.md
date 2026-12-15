@@ -1,5 +1,11 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **TEST 16.12. – REINE GESCHICHTS-FOLGE „DER TUNNEL“ (Jonathan 15.12.):** Morgen (16.12.) keine „In meiner Stadt“-Regel, sondern eine Folge, die
+> nur auf Geschichte aufbaut: Du als kleines Kind im Vietnamkrieg, Soldaten verfolgen dich, du versteckst dich im Busch, findest ein getarntes Loch,
+> kriechst in die Tunnel von Củ Chi, erklärst im Detail, wie sie gebaut sind, und entkommst durch einen Ausgang unter dem Fluss. **Verbindlich:
+> `taeglich/analyse/vorgabe-2026-12-16-tunnel.md`** (geprüfte Fakten, Grenzen: keine Gewalt im Bild, Story-Gerüst, nötige Bibliotheks-Teile).
+> DE + EN wie immer. Danach wieder normal abwechseln (#52).
+
 > **NICHT IMMER „IN MEINER STADT“, AUCH RANDOM + SPANNEND, MUSIK FLÜSSIGER (Jonathan 14.12. abends, Issue #52) – geht allem Älteren vor:**
 > - Eine Folge **muss nicht mehr mit „In meiner Stadt …“ anfangen**. Erlaubt sind wieder **spannende und random Storys** (ersetzt den Teil
 >   „keine Random-Videos, nur noch ‚In meiner Stadt …‘“ aus #45/#46). Abwechseln: „In meiner Stadt …“-Regel, Geschichte (#51), freie spannende
