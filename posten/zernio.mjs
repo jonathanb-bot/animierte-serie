@@ -329,7 +329,9 @@ for (const post of plan.posts) {
     : (plan.instagram || {});
   const body = {
     content: post.text,
-    mediaItems: [{ type: "video", url: post.video }],
+    // Thumbnail (Jonathan 16.12.: lange Videos immer mit spannendem Thumbnail): Zernio nimmt es als `thumbnail` am Video-Eintrag
+    // (docs.zernio.com/platforms/youtube/posts: „A `thumbnail` on the media item sets the custom cover.“)
+    mediaItems: [{ type: "video", url: post.video, ...(post.thumbnail ? { thumbnail: post.thumbnail } : {}) }],
     platforms: [{ platform: post.platform, accountId: acc._id, ...(Object.keys(platformSpecificData).length ? { platformSpecificData } : {}) }],
     scheduledFor: post.zeit,
     timezone: "Europe/Berlin",
