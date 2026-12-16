@@ -2807,6 +2807,72 @@
     "lufs": -16.1,
     "dauer_s": 55.3
    }
+  },
+  {
+   "id": "block-b17",
+   "datum": "2026-12-16",
+   "titel": "Ich war 8 – und Soldaten jagten mich durch den Dschungel",
+   "emoji": "🕳️",
+   "serie": "Blockstadt (eigenständig, Issue #45; reine Geschichts-Folge #51/#52, 3-Tage-Wechsel 15.12.)",
+   "art": "blockstadt",
+   "thema": "Geschichte (Test): Tunnel von Củ Chi, Vietnamkrieg 1966 (Vorgabe taeglich/analyse/vorgabe-2026-12-16-tunnel.md). Ich (8) werde von Soldaten gesucht (nur Stiefel, Rufe, Taschenlampen, Hund – keine Gewalt), verstecke mich im Busch, finde eine getarnte Holzklappe, krieche hinein. Offene Frage: Wer hat das gebaut, wohin führt es? Geprüfte Fakten: eng, nur kriechen, bis 10 m tief, drei Etagen, Schlafräume, Brunnen, Krankenzimmer, Küche ohne Rauch (Kanäle, weit weg wie Morgennebel), Luftlöcher als Termitenhügel, über 200 km. Steigerung: Hund bellt, Licht. Eine Frau, die seit Wochen hier unten lebt, führt mich zum Ausgang unter dem Fluss → Saigon-Fluss. Twist: vor 60 Jahren – heute bin ich Opa, der Tunnel ist ein Museum und wurde für Touristen extra breiter gemacht.",
+   "kulisse": "Dschungel in der Dämmerung (Pfad, Versteck-Busch mit Holzklappe, Termitenhügel, Stelzenhütten, Hubschrauber in der Ferne), Querschnitt Củ Chi (3 Etagen, Küche mit Rauchkanal, Luftloch, gefluteter Gang, Wasserschacht in den Fluss), Saigon-Fluss nachts, derselbe Ort heute als Museum (Schild, Kordel, Touristen)",
+   "elemente": [
+    "dschungel.js: DSCHUNGEL (neu)",
+    "tunnel.js: SCHNITT_CUCHI mit Luftloch, Fluss, Wasserschacht (neu)",
+    "O.termitenhuegel, O.hubschrauber, O.stelzenhuette (neu)",
+    "Soldaten mit Taschenlampen-Kegeln (ohne Waffen/Abzeichen)",
+    "Licht durch die Ritzen der Klappe",
+    "Auftauchen: nur Kopf über Wasser, Wasserring",
+    "Luftblasen im Wasserschacht",
+    "Figurenstimmen Frau (Kore) und ich heute als Opa (Gacrux)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (78,3 s, ≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "Ich war acht, als mich Soldaten durch den Dschungel gejagt haben. Unter einem Busch fand ich eine Holzklappe – und darunter eine ganze Stadt unter der Erde: die Tunnel von Củ Chi. Wer hat sie gebaut, und wo führen sie hin? Hättest du dich getraut, da reinzukriechen?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "vietnam",
+    "tunnel",
+    "cuchi",
+    "blockstadt",
+    "storytime"
+   ],
+   "kommentar_frage": "Hättest du dich getraut, da reinzukriechen?",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte nach Neuanfrage 205/204/188/203/208/200/195/213/205/196 Hz – Zeilen 3–4 knapp unter dem Fenster, Kontingent geschont), Frau Kore, ich heute Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "en": {
+    "titel": "I was 8 – and soldiers chased me through the jungle",
+    "beschreibung": "I was eight when soldiers chased me through the jungle. Under a bush I found a wooden trapdoor – and below it a whole city underground: the Cu Chi tunnels. Who built them, and where do they lead? Would you have dared to crawl in?",
+    "hashtags": [
+     "#animation",
+     "#history"
+    ],
+    "tags": [
+     "animation",
+     "history",
+     "vietnam",
+     "tunnel",
+     "cuchi",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "Would you have dared to crawl in?"
+   },
+   "endkontrolle": "16.12.: fertiges MP4 (1080×1920, 30 fps, 78,3 s, 44 MB, kodieren.sh, entflackern 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (157 Bilder): nichts ineinander (ich springe durch eine Lücke im Busch-Ring, sitze neben der Klappe, nicht auf dem Rand; Figur im Loch in der Lochmitte; im Fluss nur Kopf über Wasser), Karten/Untertitel synchron, Text im Bild deutsch. Vorher in Standbildern korrigiert: Kamera im Busch (Klappe, Hund, 60 Jahre später), Klappe zu schmal für mich (1,7 → 2,6 m), Figur über dem Brunnenschacht schwebend, Arm der Frau vor dem Gesicht, Opa im Busch (Ring heute ausgeblendet). Im fertigen Video korrigiert und 10 s neu gerendert: Karte TERMITENHÜGEL stieß an den Rand (jetzt zweizeilig), heller Streifen unter dem Querschnitt bei der Rückfahrt. Erstes Bild hell (76). Spracherkennung (de 1,0): alle 20 Zeilen erkannt, einzige Abweichung Zahlschreibweise (‚sechzig‘ → ‚60‘). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −15,8 LUFS ohne Begrenzer, Bild = Ton.",
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b17.mp4",
+    "geplant": {
+     "tiktok": "2026-12-16T19:13:00",
+     "instagram": "2026-12-16T12:08:00",
+     "youtube": "2026-12-16T17:06:00"
+    },
+    "lufs": -15.8,
+    "dauer_s": 78.27
+   }
   }
  ]
 }

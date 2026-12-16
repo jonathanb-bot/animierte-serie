@@ -1,0 +1,43 @@
+{
+ "dauer": 2.19,
+ "zeilen": [
+  {
+   "text": "Das war vor sechzig Jahren.",
+   "start": 0.0,
+   "dauer": 2.07,
+   "woerter": [
+    [
+     0.0,
+     0.5,
+     "Das"
+    ],
+    [
+     0.5,
+     0.72,
+     "war"
+    ],
+    [
+     0.72,
+     0.92,
+     "vor"
+    ],
+    [
+     0.92,
+     1.42,
+     "sechzig"
+    ],
+    [
+     1.42,
+     1.88,
+     "Jahren."
+    ]
+   ]
+  }
+ ],
+ "abschnitte": [
+  [
+   196,
+   6.8
+  ]
+ ]
+}

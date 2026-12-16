@@ -1075,3 +1075,32 @@ export const raumschiff = ({ farbe = "#b8c4d4", kuppel = "#7ae0ff" } = {}) => { 
   const s = an(g, kugel(5, m, 28), 0, 0, 0); s.scale.set(1, 0.24, 1); an(g, kugel(2, new THREE.MeshPhysicalMaterial({ color: kuppel, roughness: 0.05, transmission: 0, clearcoat: 1, emissive: kuppel, emissiveIntensity: 0.35 }), 20), 0, 0.9, 0);
   const lm = leucht(3, 2.4, 0.8); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; an(g, kugel(0.25, lm, 8), Math.cos(a) * 4.4, -0.2, Math.sin(a) * 4.4); } g.userData.lichter = lm; return g; };
 Object.assign(ALLE, { crashauto, turbo, schanze, garage, schluessel, berg, raumschiff });
+
+// ======================= Dschungel / Cu Chi (16.12., Folge 17 „Der Tunnel“, Geschichte #51) =======================
+// Termitenhügel (getarntes Luftloch der Tunnel von Cu Chi): klumpiger Lehmkegel ≈ 3 m hoch, oben seitlich ein kleines dunkles Luftloch.
+// Unterkante y = 0, Loch zeigt nach +z (userData.loch = Lochmitte lokal).
+export const termitenhuegel = ({ farbe = "#a8744a", hoehe = 3 } = {}) => { const g = new THREE.Group(), r = zufall(13), m = mat(farbe, 0.97), dm = mat(new THREE.Color(farbe).multiplyScalar(0.82), 0.97);
+  const k = an(g, new THREE.Mesh(new THREE.ConeGeometry(1.5, hoehe, 14, 4), m), 0, hoehe / 2, 0); k.scale.set(1, 1, 0.9);
+  for (let i = 0; i < 9; i++) { const a = r() * Math.PI * 2, y = 0.3 + r() * hoehe * 0.6, rr = 1.5 * (1 - y / hoehe) * 0.85; const b = an(g, kugel(0.35 + r() * 0.3, i % 2 ? m : dm, 10), Math.cos(a) * rr, y, Math.sin(a) * rr * 0.9); b.scale.y = 1.3; }
+  for (let i = 0; i < 3; i++) { const s = an(g, new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.0 + r() * 0.6, 8), dm), (r() - 0.5) * 0.8, hoehe - 0.1 + r() * 0.2, (r() - 0.5) * 0.6); s.rotation.z = (r() - 0.5) * 0.4; }
+  const loch = an(g, new THREE.Mesh(new THREE.CircleGeometry(0.17, 16), new THREE.MeshBasicMaterial({ color: "#0a0503" })), 0, hoehe * 0.62, 0.62); loch.rotation.x = -0.35; g.userData.loch = loch.position.clone();
+  return g; };
+// Hubschrauber (Silhouette am Abendhimmel, keine Abzeichen): olivgrüner Rumpf mit Glaskanzel, Heckausleger, Kufen. userData.rotor (oben) und
+// userData.heck (Heckrotor) drehen. Länge ≈ 13 m, Unterkante (Kufen) y = 0, vorne = +z.
+export const hubschrauber = ({ farbe = "#4a5a3a" } = {}) => { const g = new THREE.Group(), m = mat(farbe, 0.6), d = mat("#2a2e26", 0.6), glas = mat("#8ab0c8", 0.15, 0.3);
+  const rumpf = an(g, kugel(1.5, m, 20), 0, 2.2, 1.0); rumpf.scale.set(1, 1, 1.75); const k = an(g, kugel(1.1, glas, 18), 0, 2.4, 2.9); k.scale.set(1.05, 0.95, 0.9);
+  const heck = an(g, zyl(0.22, 0.45, 7.2, m, 10), 0, 2.6, -4.4); heck.rotation.x = Math.PI / 2 - 0.05; an(g, rb(0.15, 1.6, 1.0, 0.06, m), 0, 3.3, -7.9);
+  for (const sx of [-1, 1]) { an(g, rb(0.14, 0.14, 4.6, 0.06, d), sx * 1.25, 0.1, 1.0); for (const z of [0, 2]) an(g, rb(0.1, 1.0, 0.1, 0.04, d), sx * 1.1, 0.6, z); }
+  an(g, zyl(0.18, 0.18, 0.7, d, 8), 0, 3.85, 1.0); const rotor = new THREE.Group(); rotor.position.set(0, 4.2, 1.0); g.add(rotor);
+  for (const a of [0, Math.PI / 2]) { const b = an(rotor, rb(13, 0.08, 0.4, 0.04, d)); b.rotation.y = a; } g.userData.rotor = rotor;
+  const hr = new THREE.Group(); hr.position.set(0.15, 3.4, -8.0); g.add(hr); an(hr, rb(0.06, 2.0, 0.22, 0.03, d)); g.userData.heck = hr;
+  return g; };
+// Stelzenhütte (Dorf am Dschungelrand): Bambus-Plattform auf Pfählen, Wände aus Flechtwerk, steiles Strohdach. Breite ≈ 7 m, vorne = +z.
+export const stelzenhuette = ({ breite = 7, tiefe = 5.5, saat = 3 } = {}) => { const g = new THREE.Group(), r = zufall(saat), holz = mat("#8a6a42", 0.85), wand = mat("#c8a46a", 0.95), stroh = mat("#b8944a", 0.95);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) an(g, zyl(0.16, 0.18, 1.8, holz, 8), sx * (breite / 2 - 0.3), 0.9, sz * (tiefe / 2 - 0.3));
+  an(g, rb(breite, 0.25, tiefe, 0.05, holz), 0, 1.85, 0); an(g, rb(breite - 0.4, 2.8, tiefe - 0.4, 0.05, wand), 0, 3.35, 0);
+  an(g, bx(1.4, 2.0, 0.1, mat("#3a2a1a", 0.9)), -0.8, 2.95, tiefe / 2 - 0.15); an(g, bx(1.2, 0.9, 0.1, mat("#2a1e12", 0.9)), 1.9, 3.6, tiefe / 2 - 0.15);
+  const dach = an(g, new THREE.Mesh(new THREE.ConeGeometry(Math.max(breite, tiefe) * 0.78, 3.4, 4, 1), stroh), 0, 6.4, 0); dach.rotation.y = Math.PI / 4; dach.scale.set(breite / Math.max(breite, tiefe), 1, tiefe / Math.max(breite, tiefe));
+  const l = an(g, new THREE.Group(), -0.8, 0, tiefe / 2 + 0.8); for (const sx of [-0.45, 0.45]) { const s = an(l, rb(0.1, 2.2, 0.1, 0.03, holz), sx, 1.0, 0); s.rotation.x = -0.4; } for (let i = 0; i < 4; i++) an(l, rb(0.9, 0.07, 0.08, 0.02, holz), 0, 0.3 + i * 0.45, 0.4 - i * 0.18);
+  return g; };
+Object.assign(ALLE, { termitenhuegel, hubschrauber, stelzenhuette });

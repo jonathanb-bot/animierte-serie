@@ -102,10 +102,14 @@ const HOHL = [
   [-60, 9, -31, -26.5],       // Etage 3: Gang
   [-22, -13, -31.5, -25],     // Vorratsraum
 ];
-const schnitt = (x0, z0, { oben = "haus", saat = 3 } = {}) => {
+// Zusatz für SCHNITT_CUCHI (16.12., Folge 17): Luftloch-Schacht unter einem Termitenhügel, Fluss links (Querschnitt mit Wasser),
+// Wasserschacht von Etage 3 hoch ins Flussbett (Ausgang unter Wasser), Etage 3 links geflutet.
+const LUFT_X = -30, FLUSS = [-60, -40, -5], WSCHACHT = [-53, -50.5];
+const HOHL_CUCHI = [[LUFT_X - 0.4, LUFT_X + 0.4, -7.5, 0.5], [FLUSS[0], FLUSS[1], FLUSS[2], 0.5], [WSCHACHT[0], WSCHACHT[1], -26.5, FLUSS[2] + 0.1]];
+const schnitt = (x0, z0, { oben = "haus", saat = 3, cuchi = false } = {}) => {
   const g = new THREE.Group(); g.position.set(x0, 0, z0); scene.add(g); const S = { g, ETAGE: [-12, -21.5, -31] }; const r = zufall(saat);
-  const D = 7, XA = -60, XB = 60, YU = -64, ST = 0.5;
-  const hohl = (x, y) => HOHL.some(([a, b, c, d]) => x > a && x < b && y > c && y < d);
+  const D = 7, XA = -60, XB = 60, YU = -64, ST = 0.5; const HH = cuchi ? HOHL.concat(HOHL_CUCHI) : HOHL;
+  const hohl = (x, y) => HH.some(([a, b, c, d]) => x > a && x < b && y > c && y < d);
   // Schnittfläche: Reihen à 0,5 m, Erdstücke zwischen den Hohlräumen zusammengefasst, Farbe nach Erdschicht (Vertex-Farben)
   const teile = [];
   for (let y = YU; y < 0; y += ST) { const yc = y + ST / 2; let start = null;
@@ -145,8 +149,19 @@ const schnitt = (x0, z0, { oben = "haus", saat = 3 } = {}) => {
   if (oben === "haus") { const h = O.haus({ wand: "#f4d0d8", dach: "#5a3a3a", tuer: "#2a5ad8", breite: 13, tiefe: 10, stock: 2, saat: 9 }); h.position.set(-6, 0.04, -14); g.add(h); S.haus = h;
     for (const [x, z, s] of [[8, -9, 0.8], [16, -16, 0.7], [-22, -10, 0.75], [30, -12, 0.85]]) { const b = O.baum({ art: "rund", groesse: s, saat: Math.round(x * 3 + 50) }); b.position.set(x, 0.04, z); g.add(b); }
     const zn = O.zaun({ laenge: 40 }); zn.position.set(0, 0.04, -2.2); zn.scale.setScalar(0.75); g.add(zn); }
-  else { for (let i = 0; i < 16; i++) { const p = O.palme({ hoehe: 8 + r() * 6, saat: i + 21 }); p.position.set(-44 + i * 6 + r() * 2, 0.04, -6 - r() * 22); g.add(p); }
-    for (let i = 0; i < 26; i++) { const b = O.baum({ art: "busch", groesse: 0.9 + r() * 0.6, krone: ["#3a8a3a", "#2a7a3a", "#4a9a3a"][i % 3], saat: i + 5 }); b.position.set(-50 + i * 4 + r() * 2, 0.04, -2.5 - r() * 6); if (Math.abs(b.position.x + 6.25) < 3.5) b.position.z -= 5; g.add(b); } }
+  else { for (let i = 0; i < 16; i++) { const p = O.palme({ hoehe: 8 + r() * 6, saat: i + 21 }); p.position.set(-44 + i * 6 + r() * 2, 0.04, -6 - r() * 22); if (cuchi && p.position.x < -36) continue; g.add(p); }
+    for (let i = 0; i < 26; i++) { const b = O.baum({ art: "busch", groesse: 0.9 + r() * 0.6, krone: ["#3a8a3a", "#2a7a3a", "#4a9a3a"][i % 3], saat: i + 5 }); b.position.set(-50 + i * 4 + r() * 2, 0.04, -2.5 - r() * 6); if (Math.abs(b.position.x + 6.25) < 3.5) b.position.z -= 5;
+      if (cuchi && (b.position.x < -38 || Math.abs(b.position.x - LUFT_X) < 3.2)) continue; g.add(b); } }
+  if (cuchi) { // Termitenhügel über dem Luftloch, Fluss (Wasser im Schnitt halbdurchsichtig, damit man mich darin sieht), Schilf am Ufer
+    const th = O.termitenhuegel(); th.position.set(LUFT_X, 0.0, -3.5); th.rotation.y = 0; g.add(th); S.termite = th;
+    const wm = new THREE.MeshStandardMaterial({ color: "#2a6aa8", roughness: 0.2, metalness: 0.05, transparent: true, opacity: 0.55, depthWrite: false, emissive: "#0a2a48", emissiveIntensity: 0.35 });
+    const wasser = (x0w, x1w, y0w, y1w) => { const m = bx(x1w - x0w, y1w - y0w, D - 0.1, wm); m.position.set((x0w + x1w) / 2, (y0w + y1w) / 2, -D / 2); m.renderOrder = 2; g.add(m); return m; };
+    S.wasser = [wasser(FLUSS[0], FLUSS[1], FLUSS[2], -0.4), wasser(WSCHACHT[0], WSCHACHT[1], -26.5, FLUSS[2]), wasser(-60, -44, -31, -28.4)];
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FLUSS[1] - FLUSS[0] + 40, 60).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#1e4a78", roughness: 0.15, metalness: 0.1, emissive: "#081c30", emissiveIntensity: 0.4 }));
+    fl.position.set((FLUSS[0] + FLUSS[1]) / 2 - 20, -0.38, -D - 30 + 0.05); g.add(fl);
+    const ufer = bx(2.2, 0.6, 60, mat("#5a4a2a", 0.95)); ufer.position.set(FLUSS[1] + 0.6, -0.15, -D - 30); g.add(ufer);
+    for (let i = 0; i < 14; i++) { const h = 1.6 + r() * 1.4; const s = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, h, 5), mat(i % 2 ? "#6a8a3a" : "#8a9a4a", 0.9)); s.position.set(FLUSS[1] - 0.4 + r() * 2.2, h / 2 - 0.3, -1.2 - r() * 5); s.rotation.z = (r() - 0.5) * 0.3; g.add(s); }
+    S.LUFT_X = LUFT_X; S.FLUSS = FLUSS; S.WSCHACHT = WSCHACHT; }
   const luke = O.falltuer({ breite: 2.5, tiefe: 2.8, offen: oben === "haus" ? 1 : 0, laub: oben !== "haus" }); luke.position.set(-6.25, 0.04, -3.5); g.add(luke); S.luke = luke;
   // Nebel am Rauchausgang (x 39,5): weiche Sprites, die über den Boden ziehen
   const nTex = canvasTex(128, 128, (x, w, h) => { const gr = x.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, "rgba(235,238,242,0.9)"); gr.addColorStop(0.5, "rgba(225,228,235,0.45)"); gr.addColorStop(1, "rgba(220,225,232,0)"); x.fillStyle = gr; x.fillRect(0, 0, w, h); });
@@ -159,3 +174,6 @@ const schnitt = (x0, z0, { oben = "haus", saat = 3 } = {}) => {
   S.pos = (x, y, z) => new THREE.Vector3(g.position.x + x, y, g.position.z + z); return S; };
 export const SCHNITT_HAUS = schnitt(2600, 3400, { oben: "haus", saat: 3 });
 export const SCHNITT_WALD = schnitt(-2600, 3400, { oben: "wald", saat: 7 });
+// Cu Chi 1966 (Folge 17): wie SCHNITT_WALD, dazu Luftloch mit Termitenhügel (x −30), Fluss links (x −60…−40, Grund y −5), Wasserschacht
+// (x −53…−50,5) von Etage 3 hoch ins Flussbett, Etage 3 links von x −44 geflutet (bis y −28,4). .termite, .wasser[], .LUFT_X, .FLUSS, .WSCHACHT.
+export const SCHNITT_CUCHI = schnitt(-2600, 4400, { oben: "wald", saat: 7, cuchi: true });
