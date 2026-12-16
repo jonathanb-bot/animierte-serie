@@ -20,6 +20,8 @@
 
 > **NUR NOCH 3D (Jonathan 26.11., Issue #45):** „Was wäre, wenn du …“/Nische (2D) eingestellt, Lauf 06:17 aus. Blockstadt ab jetzt **eigenständige Folgen**, jeden Tag eine neue verrückte Regel („In meiner Stadt bekommst du Geld fürs Schlafen …“), keine Fortsetzung, keine A/B/C-Frage. Englische Konten bekommen die englische Blockstadt-Folge. Details oben in `taeglich/laeufe/blockstadt.md`.
 
+> **GESCHICHTS-FOLGEN: DRAMATISCHERE MUSIK (Jonathan 16.12.):** Folgen mit Geschichts-Thema (Blockstadt + Querformat 3D, DE + EN) bekommen `block/musik/geschichte.wav` (lizenzfrei, vidIQ/Lyria, spannender, Trommeln/Streicher). Automatisch, sobald `zeilen.py` `THEMA = "geschichte"` setzt (`tonbib.bett_thema`); alle anderen Folgen behalten `hintergrund.wav`. Stimme unbearbeitet (#41).
+
 > **NEUER, SAUBERER HINTERGRUNDSOUND FÜR ALLES (Jonathan 15.12.):** `block/musik/hintergrund.wav` ist seit 15.12. ein sauberes, lizenzfreies Stück (vidIQ/Lyria, ähnlich dem alten Vorbild-Sound, ohne Sprecher-Reste; Herkunft in `block/musik/README.md`). Gilt für **alle** Videos inkl. Horror – keine eigene Horror-Musik, keine Ausnahme mehr (`EIGENE_MUSIK`/`@musik eigen` wirkungslos). Stimme bleibt unbearbeitet (#41).
 
 > **FESTER HINTERGRUNDSOUND (Jonathan 25.11.):** *(Datei und Horror-Ausnahme ersetzt am 15.12., siehe oben)* Hinter jedes normale Video (Blockstadt, Nische, Querformat, DE + EN) kommt genau der Sound aus Jonathans Vorbild (`block/musik/hintergrund.wav`, Musik ohne Sprecher, läuft in Schleife). Automatisch in `block/tonbib.py` (`T.musik` → `bett`) und `ton/mix.py`. **Nicht bei Horror** (Dorf/„grusel“): dort eigene Musik, abschalten mit `EIGENE_MUSIK=1` oder `@musik eigen`. Stimme bleibt unbearbeitet (#41).

@@ -6,6 +6,7 @@
 # über 200 km. Steigerung: Hund bellt, Licht fällt in den Eingang. Antwort: Eine Frau, die hier unten lebt (seit Wochen), führt mich zum Ausgang
 # unter dem Fluss. Auftauchen im Saigon-Fluss. Twist: Das war vor sechzig Jahren – heute bin ich Opa (Gacrux), der Tunnel ist ein Museum und
 # wurde für Touristen extra breiter gemacht. Figurenstimmen: Frau (Kore, Präfix mama:), ich heute (Opa, Gacrux).
+THEMA = "geschichte"   # Jonathan 16.12.: Geschichts-Folgen → dramatischere Musik (musik/geschichte.wav, tonbib.bett_thema)
 Z = [
     ("Ich war acht, als mich Soldaten durch den Dschungel gejagt haben.", "spannung"),                    # 0
     ("Stiefel, Rufe, Taschenlampen. Sie kommen immer näher.", "spannung"),                                 # 1

@@ -21,6 +21,18 @@ import soundfile as sf
 SR = 48000
 BETT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "musik", "hintergrund.wav")   # fester Hintergrundsound (25.11.; seit 15.12. sauberes, lizenzfreies Stück, siehe musik/README.md)
 BETT_SAUBER = True   # 15.12.: neues Stück ohne herausgetrennten Sprecher → kein Löcher-Füllen (Pegelausgleich) mehr, nur Schleifenpunkt
+# Jonathan 16.12.: Geschichts-Folgen bekommen ein eigenes, dramatischeres und spannenderes Stück (musik/geschichte.wav, siehe musik/README.md).
+# Gewählt wird es automatisch, wenn die Folge in zeilen.py THEMA = "geschichte" setzt (oder MUSIK=geschichte in der Umgebung); sonst hintergrund.wav.
+BETTEN = {"geschichte": os.path.join(os.path.dirname(BETT), "geschichte.wav")}
+def bett_thema():
+    t = os.environ.get("MUSIK")
+    if not t:
+        try:
+            import importlib.util; sp = importlib.util.spec_from_file_location("_zeilen_thema", os.path.join(os.getcwd(), "zeilen.py"))
+            m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); t = getattr(m, "THEMA", None)
+        except Exception: t = None
+    p = BETTEN.get((t or "").lower())
+    return p if p and os.path.exists(p) else BETT
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 AKKORDE = {"Am": [57, 60, 64], "F": [53, 57, 60], "C": [48, 55, 60, 64], "G": [55, 59, 62], "Dm": [50, 57, 62, 65], "E": [52, 56, 59],
@@ -122,7 +134,7 @@ class Ton:
         """Jonathan 25.11.: hinter jedes normale Video (nicht Horror) genau dieser Hintergrundsound.
         Datei musik/hintergrund.wav (Musik aus dem Vorbild-TikTok, Sprecher herausgetrennt), läuft in Schleife mit
         weichem Übergang über die ganze Folge. Die Stimme wird nicht verändert (Issue #41); gepegelt wird nur das Bett in mischen()."""
-        pfad = pfad or BETT; x, sr = sf.read(pfad, dtype="float64"); x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]
+        pfad = pfad or bett_thema(); print("   Hintergrundmusik:", os.path.basename(pfad)); x, sr = sf.read(pfad, dtype="float64"); x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]
         assert sr == SR, "hintergrund.wav muss 48 kHz haben"
         # Jonathan 29.11.: „Musik muss mehr ans Original kommen“. Drei Annäherungen (nur die Musik, nie die Stimme):
         # 1) Stereo bleibt erhalten (bisher Mono-Mischung, das Original ist stereo).

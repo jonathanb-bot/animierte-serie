@@ -18,7 +18,7 @@
 > | 24.12. | In meiner Stadt … |
 > | … | weiter im selben Takt |
 >
-> - **Geschichte:** echte Ereignisse, geprüfte Fakten, keine Gewalt im Bild (#51; Beispiel 16.12. „Der Tunnel“, `vorgabe-2026-12-16-tunnel.md`).
+> - **Geschichte:** in `zeilen.py` `THEMA = "geschichte"` setzen → automatisch die dramatischere, spannendere Musik `block/musik/geschichte.wav` (Jonathan 16.12., README dort). Echte Ereignisse, geprüfte Fakten, keine Gewalt im Bild (#51; Beispiel 16.12. „Der Tunnel“, `vorgabe-2026-12-16-tunnel.md`).
 > - **Was wäre, wenn du …:** Frage an dich als Hook, dann Ich-Erzählung (Beispiel 17.12., `vorgabe-2026-12-17-was-waere-wenn.md`; weitere Ideen: Liste der 30 Shorts in `2026-11-22-abschluss.md` Abschnitt 12, ohne Grusel #54).
 > - **In meiner Stadt …:** verrückte Regel + Zahl in Satz 1 (aktuell.md, Liste der nächsten Regeln).
 

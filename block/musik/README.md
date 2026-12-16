@@ -13,3 +13,19 @@ auch Horror – Jonathan 15.12.: „Hintergrundmusik ändern … ähnlich, aber 
 - Bearbeitung: nur die Ausblendung am Ende abgeschnitten (86,8 s). `tonbib.bett_vorbereiten` sucht den Schleifenpunkt; Pegelausgleich ist für
   dieses saubere Stück aus (`BETT_SAUBER = True`).
 - Der alte Sound (aus Jonathans Vorbild-TikTok, Sprecher herausgetrennt) wird nicht mehr benutzt.
+
+**`geschichte.wav`** – seit 16.12.2026 die Musik für **Geschichts-Folgen** (Jonathan 16.12.: „für solche geschichtlichen Themen die Musik ein bisschen
+dramatischer, ein bisschen spannender … eine perfekte heraussuchen“). Gilt für Blockstadt und Querformat 3D, DE + EN.
+
+- Wird automatisch genommen, wenn die Folge in `zeilen.py` `THEMA = "geschichte"` setzt (oder `MUSIK=geschichte`), siehe `tonbib.bett_thema`.
+  Alle anderen Folgen behalten `hintergrund.wav`. Stimme bleibt unbearbeitet (#41), Abstand Stimme–Musik wie immer 12 LU.
+- Herkunft: vidIQ (Lyria), **original und lizenzfrei**, Instrumental. musicId `486f4528-338d-4a69-835a-9cf09040f912`.
+- Prompt: „Dramatic, suspenseful cinematic documentary underscore for history storytime short videos: driving low string ostinato, deep
+  taiko-style drums and soft punchy toms, dark pulsing synth bass, a simple haunting piano motif on top, tense but adventurous and gripping
+  mood, steady driving rhythm at 100 BPM, constant energy from the first second to the end, clean modern mix …, leaving space in the midrange
+  for a narrator, seamless loop feel“.
+- Ausgewählt aus zwei Kandidaten (A: dieses, B: „epic tense trailer“ mit Staccato-Celli und Kriegstrommeln). A gewählt, weil es ohne Loch
+  durchläuft und sich zur Mitte hin steigert (−17 → −14 dB); B hat bei 57–75 s einen Einbruch auf −24 dB (Loch mitten in der Folge).
+  A hat nur 20 % seiner Energie im Stimmbereich 300–3500 Hz (B 33 %, hintergrund.wav 29 %) → Stimme bleibt am klarsten.
+  Test an b17 „Der Tunnel“: Spracherkennung unverändert, alle Zeilen erkannt.
+- Bearbeitung: nur Stille und einzelner Schlussschlag am Ende abgeschnitten (81,3 s); Schleife über `bett_vorbereiten`.
