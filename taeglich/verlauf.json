@@ -2860,7 +2860,19 @@
      "storytime",
      "blocky"
     ],
-    "kommentar_frage": "Would you have dared to crawl in?"
+    "kommentar_frage": "Would you have dared to crawl in?",
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 182–218 Hz (Zeilen 4–5 und 12–13 neu angefragt, einige knapp außerhalb, Kontingent geschont), Frau Kore, ich heute Opa Gacrux",
+    "endkontrolle": "16.12.: MP4 1080×1920 30 fps 84,6 s, 47 MB; Kontaktbogen 0,5 s (170 Bilder): Text im Bild englisch (CU CHI, HIDDEN, BOOTS ABOVE ME, WHO?/WHERE TO?, 10 M DEEP, 3 LEVELS, KITCHEN/SMOKE?, SMOKE → FAR AWAY, LIKE MORNING FOG, AIR HOLE, TERMITE MOUND, > 200 KM, CITY UNDERGROUND, WOOF!, LIGHT!, LIVES HERE – FOR WEEKS, WATER!, EXIT UNDER THE RIVER, HOLD YOUR BREATH, DIVE!, SAIGON RIVER, 60 YEARS LATER, TODAY: MUSEUM, MADE EXTRA WIDE); Rückfahrt (Abschnitt 11) wie DE korrigiert und neu gerendert; nichts ineinander; entflackern 2 Bilder; ASR en 1,0, alle 20 Zeilen erkannt; erstes Bild hell (76); Abstand Stimme–Hintergrund 12 LU, −16,4 LUFS ohne Begrenzer",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b17-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-17T03:12:00",
+      "instagram": "2026-12-16T19:30:00",
+      "youtube": "2026-12-16T20:59:00"
+     },
+     "lufs": -16.4,
+     "dauer_s": 84.57
+    }
    },
    "endkontrolle": "16.12.: fertiges MP4 (1080×1920, 30 fps, 78,3 s, 44 MB, kodieren.sh, entflackern 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (157 Bilder): nichts ineinander (ich springe durch eine Lücke im Busch-Ring, sitze neben der Klappe, nicht auf dem Rand; Figur im Loch in der Lochmitte; im Fluss nur Kopf über Wasser), Karten/Untertitel synchron, Text im Bild deutsch. Vorher in Standbildern korrigiert: Kamera im Busch (Klappe, Hund, 60 Jahre später), Klappe zu schmal für mich (1,7 → 2,6 m), Figur über dem Brunnenschacht schwebend, Arm der Frau vor dem Gesicht, Opa im Busch (Ring heute ausgeblendet). Im fertigen Video korrigiert und 10 s neu gerendert: Karte TERMITENHÜGEL stieß an den Rand (jetzt zweizeilig), heller Streifen unter dem Querschnitt bei der Rückfahrt. Erstes Bild hell (76). Spracherkennung (de 1,0): alle 20 Zeilen erkannt, einzige Abweichung Zahlschreibweise (‚sechzig‘ → ‚60‘). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −15,8 LUFS ohne Begrenzer, Bild = Ton.",
    "veroeffentlicht": {
