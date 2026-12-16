@@ -51,6 +51,15 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
    -f 'inputs[folge]=quer-qNN' -f 'inputs[sprache]=de'`. Dauer ca. 3–3,5 h (20 Rechner × 30 s). Nicht dauernd nachsehen.
    Fertig, wenn das Release `quer-qNN` die mp4 hat.
 10. **Ansehen:** 6 Bilder ziehen (Anfang, 4 Stichproben, Ende) und ansehen, Ton/Bild-Länge im `info.txt` des Release.
+10b. **Thumbnail (Pflicht, Jonathan 16.12.: „immer bei den langen Videos ein Thumbnail, interessant, spannend, passend“):**
+    Aus dem Kontaktbogen (7.) das spannendste Bild wählen: großes, klares Motiv (unmögliches Ding, große Menge, Gesicht mit Gefühl),
+    hell genug, nicht schon in den ersten Sekunden verraten, was die Pointe ist. Dann
+    `cd block && FOLGE=quer-qNN FORMAT=quer node thumbnail.cjs <Sekunde>` (3D-Bild ohne Untertitel/Karten → `quer-qNN/thumb_roh/`) und
+    `python3 thumbnail.py quer-qNN/thumb_roh/<Sekunde>.png quer-qNN/thumbnail.jpg "ZEILE 1" "ZEILE 2" [--links] [--pfeil x,y]`.
+    Text: höchstens 5 Wörter, Zahl/Uhrzeit oder das Unmögliche aus der Geschichte, nicht den Titel wiederholen, Neugier wecken
+    (z. B. „22:00 UHR“ / „NUR WIR“). Text auf die Seite, auf der das Motiv nicht ist (`--links`). Ansehen, ob der Text lesbar ist und nichts
+    Wichtiges verdeckt. Englisch eigenes `thumbnail_en.jpg` (englischer Text, `SPRACHE=en PLAN=en/plan_final.json`). Ohne Thumbnail
+    plant `quer/veroeffentlichen.py` nicht ein (es lädt es nach `youtube-upload/quer-thumbs/` und Zernio setzt es als YouTube-Cover).
 11. **Veröffentlichen:** `TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py qNN` (nächster Samstag 17:00 ±30 min),
     Workflow „Posts einplanen“ abwarten, Log auf ✓ prüfen. In `quer/folgen.json` `veroeffentlicht.de` mit Post-ID und Zeit eintragen.
 

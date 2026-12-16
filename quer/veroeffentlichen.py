@@ -99,6 +99,24 @@ def main(argv=None) -> int:
     if not erg.get("ok"):
         print(f"NICHT eingeplant: {erg.get('grund')}"); return 1
 
+    # Thumbnail (Jonathan 16.12.: „immer bei den langen Videos ein Thumbnail, interessant, spannend, passend“) – Pflicht.
+    # Gebaut mit block/thumbnail.cjs + block/thumbnail.py → block/quer-qNN/thumbnail.jpg (englisch thumbnail_en.jpg).
+    thumb = ROOT / "block" / f"quer-{a.folge}" / ("thumbnail_en.jpg" if a.en else "thumbnail.jpg")
+    if not thumb.exists():
+        print(f"NICHT eingeplant: Thumbnail fehlt ({thumb.relative_to(ROOT)}) – erst mit block/thumbnail.cjs + thumbnail.py bauen"); return 1
+    from PIL import Image
+    with Image.open(thumb) as im:
+        if im.size != (1280, 720) or thumb.stat().st_size >= 2_000_000:
+            print(f"NICHT eingeplant: Thumbnail muss 1280×720 und unter 2 MB sein ({im.size}, {thumb.stat().st_size // 1024} KB)"); return 1
+    thumb_url = f"https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/quer-thumbs/{rid}.jpg"
+    yu = V.klonen("youtube-upload", ["/quer-thumbs/"], "youtube-upload-thumbs")
+    (yu / "quer-thumbs").mkdir(exist_ok=True); import shutil; shutil.copy(thumb, yu / "quer-thumbs" / f"{rid}.jpg")
+    V.lauf("git", "add", "-A", cwd=yu)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=yu).returncode:
+        V.lauf("git", "commit", "-q", "-m", V.commit_text(f"Thumbnail {rid}"), cwd=yu)
+        if not a.probe:
+            V.pushen(yu, "youtube-upload"); V.warten_auf_raw(thumb_url, thumb.stat().st_size)
+
     repo_main = V.klonen("main", ["/posten/"], "main")
     plan_datei = repo_main / "posten" / "plan.json"
     plan = json.loads(plan_datei.read_text(encoding="utf-8"))
@@ -112,7 +130,7 @@ def main(argv=None) -> int:
         if de and zeit.isoformat() < de["zeit"]:
             zeit = dt.datetime.fromisoformat(de["zeit"]) + dt.timedelta(hours=6)
     post = {"id": pid, "platform": "youtube", "zeit": zeit.strftime("%Y-%m-%dT%H:%M:00"), "serie": serie, "video": url,
-            "titel": m["titel"][:100], "tags": m["tags"],
+            "titel": m["titel"][:100], "tags": m["tags"], "thumbnail": thumb_url,
             "text": m["beschreibung"] + ("\n\nChapters:\n" if a.en else "\n\nKapitel:\n") + "\n".join(kapitel(rid)) + ("\n\nSubscribe for the next story." if a.en else "\n\nAbonnier den Kanal für die nächste Geschichte.")}
     if a.en:
         post["konto"] = "zernio:3"
