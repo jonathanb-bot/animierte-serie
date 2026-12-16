@@ -18,7 +18,7 @@
 > | 24.12. | In meiner Stadt … |
 > | … | weiter im selben Takt |
 >
-> - **Geschichte:** in `zeilen.py` `THEMA = "geschichte"` setzen → automatisch die dramatischere, spannendere Musik `block/musik/geschichte.wav` (Jonathan 16.12., README dort). Echte Ereignisse, geprüfte Fakten, keine Gewalt im Bild (#51; Beispiel 16.12. „Der Tunnel“, `vorgabe-2026-12-16-tunnel.md`).
+> - **Geschichte:** in `zeilen.py` `THEMA = "geschichte"` setzen → automatisch (1) die dramatischere, spannendere Musik `block/musik/geschichte.wav` (Jonathan 16.12., README dort) und (2) ein **neutraler Erzähler** statt der Kinderstimme Puck: Gemini „Orus“ als ruhiger Doku-Sprecher (Jonathan 16.12., `block/stimme.py` → `geschichte()`; keine Akku-Tonlage-Auswahl, Papa spricht dann Charon). Dazu passend erzählt der Erzähler in der **Du-Form** (#31: „Du bist acht, als dich Soldaten …“), Familie (Opa/Mama) weiter mit eigener Stimme. Echte Ereignisse, geprüfte Fakten, keine Gewalt im Bild (#51; Beispiel 16.12. „Der Tunnel“, `vorgabe-2026-12-16-tunnel.md`).
 > - **Was wäre, wenn du …:** Frage an dich als Hook, dann Ich-Erzählung (Beispiel 17.12., `vorgabe-2026-12-17-was-waere-wenn.md`; weitere Ideen: Liste der 30 Shorts in `2026-11-22-abschluss.md` Abschnitt 12, ohne Grusel #54).
 > - **In meiner Stadt …:** verrückte Regel + Zahl in Satz 1 (aktuell.md, Liste der nächsten Regeln).
 

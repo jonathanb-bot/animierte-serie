@@ -29,6 +29,22 @@ if os.environ.get("SPRACHE") == "en":   # englische Fassung (Jonathan 24.11.: zw
     # 29.11.: englisch lag Puck meist bei 140–180 Hz statt der Akku-Tonlage 206 Hz → ausdrücklich hohe, helle Kinderstimme verlangen
     ANWEISUNG = ("a cheerful ten-year-old kid telling a TikTok storytime video: high, bright childlike voice, energetic and playful, audibly smiling, brisk with no long pauses, "
                  "strongly stressed key words, build suspense with a higher voice and pause briefly before punchlines")
+# GESCHICHTS-FOLGEN (Jonathan 16.12.: „für die geschichtlichen Sachen einen neutralen Erzähler“): statt der Kinderstimme Puck ein ruhiger,
+# neutraler Doku-Erzähler – Gemini „Orus“ (Hörprobe 16.12. gegen Charon und Sadaltager: gleich gut verständlich, ruhigste Melodie 9,7 HT,
+# und Jonathans bewährte Erzählerstimme). Automatisch, wenn zeilen.py THEMA = "geschichte" setzt (oder ERZAEHLER=geschichte).
+# Keine Auswahl nach der Akku-Tonlage (die gilt nur für Puck), ein Versuch pro Abschnitt. Papa spricht dann Charon (sonst gleiche Stimme wie der Erzähler).
+NEUTRAL = ("ein ruhiger, neutraler Dokumentar-Erzähler: klare, warme, sachliche Stimme, deutlich und gut verständlich, gleichmäßiges Tempo, "
+           "spannend durch Betonung statt durch Übertreibung, wie in einer hochwertigen Geschichts-Doku")
+NEUTRAL_EN = ("a calm, neutral documentary narrator: clear, warm, factual voice, very easy to understand, steady pace, "
+              "suspenseful through emphasis rather than exaggeration, like a high-quality history documentary")
+def geschichte():
+    t = os.environ.get("ERZAEHLER")
+    if not t:
+        try:
+            import importlib.util; spz = importlib.util.spec_from_file_location("_zeilen_thema", os.path.join(os.getcwd(), "zeilen.py"))
+            m = importlib.util.module_from_spec(spz); spz.loader.exec_module(m); t = getattr(m, "THEMA", None)
+        except Exception: t = None
+    return (t or "").lower() == "geschichte"
 # Jonathans Regel bleibt: nie flüstern oder hauchen. „Gleichbleibende Lautstärke“ fällt hier weg, weil sie den Vortrag
 # flach machte; die Lautstärke gleicht danach der Kompressor an.
 VOLL = ", immer mit voller, klarer Sprechstimme, niemals flüstern oder hauchen"
@@ -89,9 +105,12 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     G.MAX_PAUSE = 0.35
     # 28.11.: Englisch bekam bisher die deutsche Hülle („Sprich den folgenden deutschen Text …“) → Gemini sprach Zeilen teils deutsch.
     EN = os.environ.get("SPRACHE") == "en"
-    if EN: G.figur_setzen(ANWEISUNG, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
-    else: G.figur_setzen(ANWEISUNG); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
-    basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "3"))   # Jonathan 01.12.: höchstens 3 Versuche (Kontingent), bester wird genommen
+    GESCH = geschichte(); ERZ = "Orus" if GESCH else "Puck"; anw = (NEUTRAL_EN if EN else NEUTRAL) if GESCH else ANWEISUNG
+    if GESCH: print("  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)", flush=True)
+    if EN: G.figur_setzen(anw, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
+    else: G.figur_setzen(anw); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
+    basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "3"))
+    if GESCH: versuche = 2   # neutraler Erzähler: keine Tonhöhen-Auswahl, zweiter Versuch nur, wenn der erste (fast) stumm war   # Jonathan 01.12.: höchstens 3 Versuche (Kontingent), bester wird genommen
     ordner = Path(ordner); roh = zeilen; sp = [sprecher(z) for z in roh]; zeilen = [t for _, t in sp]
     # Abschnitte: höchstens `gruppe` Zeilen, ein neuer Abschnitt bei jedem Sprecherwechsel
     GR = [0]
@@ -102,13 +121,13 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     for gi in range(len(GR) - 1):
         teil = zeilen[GR[gi]:GR[gi + 1]]; kand = []; wer = sp[GR[gi]][0]
         if wer:   # Figurenstimme: eigene Anweisung, keine Auswahl nach Tonhöhe
-            name, de, en = FIGUREN[wer]; G.figur_setzen(en if EN else de, "en" if EN else "de")
+            name, de, en = FIGUREN[wer]; name = "Charon" if (GESCH and wer == "papa") else name; G.figur_setzen(en if EN else de, "en" if EN else "de")
             o = G.sprechen(teil, [0] * len(teil), stimme=name, anfragen=1)
             print(f"  Abschnitt {gi + 1}: {wer} ({name})", flush=True)
             info.append((wer, name)); out += o; anp += [1.0] * len(teil); G.STIL = basis; continue
         for v in range(versuche):
             G.STIL = basis.replace(MARKE, " " * (v + 11) + MARKE)
-            try: o = G.sprechen(teil, [0] * len(teil), stimme="Puck", anfragen=1)
+            try: o = G.sprechen(teil, [0] * len(teil), stimme=ERZ, anfragen=1)
             except G.KontingentErschoepft:
                 if kand: break
                 raise
@@ -118,9 +137,9 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
             if len(fs) < 20: wert = 99.0   # 15.12.: (fast) stummer Versuch (Gemini las die Stilanweisung, Rest abgeschnitten) – nie auswählen, die Ersatz-Tonhöhe 206 Hz täuscht sonst einen Treffer vor
             print(f"  Abschnitt {gi + 1} Versuch {v + 1}: F0 {f0:.0f} Hz, Spanne {spanne:.1f} HT, Wert {wert:.2f}", flush=True)
             kand.append((wert, f0, spanne, o))
-            if ab <= FENSTER_HT and spanne >= MIN_SPANNE: break
+            if (ab <= FENSTER_HT and spanne >= MIN_SPANNE) or (GESCH and wert < 99): break
         wert, f0, spanne, o = min(kand, key=lambda k: k[0]); info.append((round(f0), round(spanne, 1)))
-        if abs(12 * np.log2(f0 / ZIEL_HZ)) > FENSTER_HT:
+        if not GESCH and abs(12 * np.log2(f0 / ZIEL_HZ)) > FENSTER_HT:
             print(f"  ACHTUNG Abschnitt {gi + 1}: {f0:.0f} Hz liegt außerhalb der Akku-Tonlage {ZIEL_HZ:.0f} Hz ± {FENSTER_HT} HT – neu erzeugen (VERSUCHE erhöhen)", flush=True)
         out += o; anp += [ZIEL_HZ / f0] * len(teil)
 
