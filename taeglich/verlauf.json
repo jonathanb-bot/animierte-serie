@@ -2885,6 +2885,59 @@
     "lufs": -15.8,
     "dauer_s": 78.27
    }
+  },
+  {
+   "id": "block-b18",
+   "datum": "2026-12-17",
+   "titel": "Ich habe die Zeit angehalten – eine ganze Woche",
+   "emoji": "⏸️",
+   "serie": "Blockstadt (eigenständig, Issue #45; Art „Was wäre, wenn du …“, 3-Tage-Wechsel 15.12.)",
+   "art": "blockstadt",
+   "thema": "Was wäre wenn (3D-Test): „Was wäre, wenn du die Zeit eine Woche lang anhalten könntest?“ (Vorgabe taeglich/analyse/vorgabe-2026-12-17-was-waere-wenn.md). Satz 1 = Frage mit du (10 Wörter), Satz 2 = Geständnis mit Bild (ich schnipse, alles bleibt stehen). Eingefrorene Welt (Menge mitten im Sprung, Vögel und Wassertropfen in der Luft, Auto mitten auf der Straße), nur ich bewege mich. Eskalation mit Tag-Zähler: Eisdiele leer (100 Kugeln) → Papa mitten im Niesen bekommt eine Propellermütze → 30 Einsen für die Klasse → 10.000 Ballons über der Stadt. Offene Frage: Opas Teetasse ist leer. Wendung: in der erstarrten Menge dreht sich ein Kopf – Opa hält die Zeit seit 50 Jahren an (10 h am Tag fürs Nickerchen) und ist in Wahrheit erst 60: angehaltene Zeit macht nur uns älter. Ich schnipse zurück, die ganze Welt rätselt (Fernsehen). Twist: „Und was glaubst du, warum dein Papa schon graue Haare hat?“ (Papa hat die ganze Folge graue Haare, letztes Bild: Papa hebt die Hand zum Schnipsen).",
+   "kulisse": "Buntdorf-Dorfplatz am Tag (Brunnen, Menge, Eisstand, Vögel), Buntdorf-Hauptstraße (rotes Auto), Küche, Klassenzimmer, Ballon-Meer über dem Platz (Luftaufnahme), Omas/Opas Stube (Teetasse, Fernseher)",
+   "elemente": [
+    "O.ballonfeld (neu, 2.600 Ballons mit Schnur, erstarrt/steigend)",
+    "O.eistropfen (neu, erstarrte Wassertropfen am Brunnen)",
+    "STUBE.tee/STUBE.tasse (leere Tasse, neu ausblendbar)",
+    "Weltzeit wt(t): alles erstarrt zwischen zwei Schnipsern (Menge mitten im Sprung, Vögel, Auto, Tropfen)",
+    "Tag-Zähler TAG 1…7",
+    "Propellermütze (Figur wechselt beim Wort)",
+    "kopfzahl 80 → 60 über Opa",
+    "Fernseher mit Ballon-Nachricht",
+    "Figurenstimme Opa (Gacrux, 5 Zeilen)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (75,5 s, ≤ 85 s, keine A/B/C-Frage)",
+   "beschreibung": "Was wäre, wenn du die Zeit eine Woche lang anhalten könntest? Ich habe es ausprobiert: Eis gratis, 30 Einsen, 10.000 Ballons über der Stadt … bis sich in der erstarrten Menge ein Kopf zu mir dreht. Was würdest du mit einer Woche ohne Zeit machen?",
+   "hashtags": [
+    "#animation",
+    "#waswärewenn"
+   ],
+   "tags": [
+    "animation",
+    "was wäre wenn",
+    "zeit anhalten",
+    "blockstadt",
+    "storytime"
+   ],
+   "kommentar_frage": "Was würdest du mit einer Woche ohne Zeit machen?",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Abschnitte 205/200/205/195 Hz – letzter knapp unter dem Fenster, Kontingent geschont), Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "en": {
+    "titel": "I stopped time – for a whole week",
+    "beschreibung": "What if you could stop time for a whole week? I tried it: free ice cream, thirty A's, ten thousand balloons over the town … until a head in the frozen crowd turns toward me. What would you do with a week without time?",
+    "hashtags": [
+     "#animation",
+     "#whatif"
+    ],
+    "tags": [
+     "animation",
+     "what if",
+     "stop time",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What would you do with a week without time?",
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 204/211/193/200/216/222/184 Hz (einige außerhalb, Kontingent geschont), Opa Gacrux"
+   }
   }
  ]
 }

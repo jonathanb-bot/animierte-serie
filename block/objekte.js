@@ -1104,3 +1104,38 @@ export const stelzenhuette = ({ breite = 7, tiefe = 5.5, saat = 3 } = {}) => { c
   const l = an(g, new THREE.Group(), -0.8, 0, tiefe / 2 + 0.8); for (const sx of [-0.45, 0.45]) { const s = an(l, rb(0.1, 2.2, 0.1, 0.03, holz), sx, 1.0, 0); s.rotation.x = -0.4; } for (let i = 0; i < 4; i++) an(l, rb(0.9, 0.07, 0.08, 0.02, holz), 0, 0.3 + i * 0.45, 0.4 - i * 0.18);
   return g; };
 Object.assign(ALLE, { termitenhuegel, hubschrauber, stelzenhuette });
+
+// ---------- Zeit anhalten (17.12., Folge 18 „Zeit anhalten“) ----------
+// ballonfeld({n, breite, tiefe, y0, y1, saat}): n Luftballons (Instanzen, je Ballon + Knoten + Schnur) in einem Quader über dem Boden verteilt
+// (Mitte lokal 0, Breite x, Tiefe z, Höhe y0…y1). Wirkt aus der Luft wie „zehntausend Ballons über der Stadt“. Feste Lage (Zufall mit saat) →
+// flackerfrei. userData.setze(dt): dt = 0 → erstarrt (Zeit steht); dt > 0 → Ballons steigen weiter und wiegen sich (Zeit läuft wieder).
+export const ballonfeld = ({ n = 1500, breite = 120, tiefe = 120, y0 = 8, y1 = 60, saat = 11, groesse = 1 } = {}) => {
+  const g = new THREE.Group(), r = zufall(saat), FARBEN = ["#ff4a5a", "#ffd23a", "#4ab8ff", "#5ad85a", "#c85aff", "#ff8a3a", "#ff7ac8", "#ffffff"];
+  const bG = new THREE.SphereGeometry(0.9, 14, 10).scale(1, 1.22, 1), kG = new THREE.ConeGeometry(0.16, 0.3, 8), sG = new THREE.CylinderGeometry(0.025, 0.025, 3.2, 4);
+  const ball = new THREE.InstancedMesh(bG, new THREE.MeshPhysicalMaterial({ roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.15 }), n);
+  const knot = new THREE.InstancedMesh(kG, new THREE.MeshStandardMaterial({ roughness: 0.5 }), n), schnur = new THREE.InstancedMesh(sG, mat("#f4f4f4", 0.8), n);
+  [ball, knot, schnur].forEach(m => { m.frustumCulled = false; g.add(m); });
+  const D = [], c = new THREE.Color();
+  for (let i = 0; i < n; i++) { const d = { x: (r() - 0.5) * breite, y: y0 + r() * (y1 - y0), z: (r() - 0.5) * tiefe, s: (0.85 + r() * 0.35) * groesse, v: 1.2 + r() * 1.4, ph: r() * 6.28, kz: (r() - 0.5) * 0.3, kx: (r() - 0.5) * 0.3 };
+    D.push(d); c.set(FARBEN[i % FARBEN.length]); ball.setColorAt(i, c); knot.setColorAt(i, c); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), o = new THREE.Vector3();
+  g.userData.setze = (dt = 0) => { for (let i = 0; i < n; i++) { const d = D[i]; const wx = dt > 0 ? Math.sin(dt * 0.9 + d.ph) * 0.5 * Math.min(1, dt) : 0, wz = dt > 0 ? Math.cos(dt * 0.8 + d.ph) * 0.5 * Math.min(1, dt) : 0;
+      const y = d.y + dt * d.v; e.set(d.kx, 0, d.kz); q.setFromEuler(e); s.setScalar(d.s);
+      p.set(d.x + wx, y, d.z + wz); m4.compose(p, q, s); ball.setMatrixAt(i, m4);
+      o.set(0, -1.12, 0).applyQuaternion(q).multiplyScalar(d.s); p.set(d.x + wx + o.x, y + o.y, d.z + wz + o.z); m4.compose(p, q, s); knot.setMatrixAt(i, m4);
+      o.set(0, -2.9, 0).applyQuaternion(q).multiplyScalar(d.s); p.set(d.x + wx + o.x, y + o.y, d.z + wz + o.z); m4.compose(p, q, s); schnur.setMatrixAt(i, m4); }
+    [ball, knot, schnur].forEach(m => m.instanceMatrix.needsUpdate = true); };
+  g.userData.setze(0); return g; };
+// eistropfen({n, radius, hoehe, saat}): erstarrte Wassertropfen (Glas-Kugeln) im Bogen um einen Brunnenstrahl – „das Wasser steht in der Luft“.
+// Mitte lokal 0 = Strahl-Fuß; Tropfen fallen (bis y = boden) in n Bögen von der Strahlspitze (hoehe) nach außen bis radius. userData.setze(dt): dt > 0 → Tropfen
+// fallen weiter (Schleife), dt = 0 → erstarrt.
+export const eistropfen = ({ n = 140, radius = 4.2, hoehe = 6.4, boden = 0.6, saat = 4 } = {}) => {
+  const g = new THREE.Group(), r = zufall(saat);
+  const m = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 10, 8).scale(1, 1.35, 1), new THREE.MeshPhysicalMaterial({ color: "#d8f2ff", roughness: 0.04, transmission: 0.2, transparent: true, opacity: 0.85, clearcoat: 1 }), n);
+  m.frustumCulled = false; g.add(m); const D = []; for (let i = 0; i < n; i++) D.push({ a: (i / n) * Math.PI * 2 * 7 + r() * 0.3, u: r(), rr: radius * (0.8 + r() * 0.3), s: 0.7 + r() * 0.6 });
+  const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+  g.userData.setze = (dt = 0) => { for (let i = 0; i < n; i++) { const d = D[i], u = (d.u + dt * 0.9) % 1, rr = d.rr * u;
+      p.set(Math.cos(d.a) * rr, hoehe + 1.4 * Math.sin(u * Math.PI * 0.7) - (hoehe - boden) * u * u, Math.sin(d.a) * rr); s.setScalar(d.s); m4.compose(p, q, s); m.setMatrixAt(i, m4); }
+    m.instanceMatrix.needsUpdate = true; };
+  g.userData.setze(0); return g; };
+Object.assign(ALLE, { ballonfeld, eistropfen });

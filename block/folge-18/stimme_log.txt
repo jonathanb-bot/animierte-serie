@@ -1,0 +1,52 @@
+    Gemini (Puck): 3 Zeilen …
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    Stilanweisung mitgelesen – bis 19.8 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 33)
+  Abschnitt 1 Versuch 1: F0 229 Hz, Spanne 19.7 HT, Wert 4.53
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.7 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 33)
+  Abschnitt 1 Versuch 2: F0 165 Hz, Spanne 18.7 HT, Wert 6.68
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.5 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 33)
+  Abschnitt 1 Versuch 3: F0 205 Hz, Spanne 18.0 HT, Wert -0.03
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.6 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 34)
+  Abschnitt 2 Versuch 1: F0 200 Hz, Spanne 25.4 HT, Wert 0.11
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.5 s abgeschnitten
+    3 Zeilen zugeordnet (41 Wörter erkannt, Skript 39)
+  Abschnitt 3 Versuch 1: F0 176 Hz, Spanne 23.3 HT, Wert 5.34
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.5 s abgeschnitten
+    3 Zeilen zugeordnet (41 Wörter erkannt, Skript 39)
+  Abschnitt 3 Versuch 2: F0 205 Hz, Spanne 26.1 HT, Wert -0.33
+    Gemini (Gacrux): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 27)
+  Abschnitt 4: opa (Gacrux)
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.0 s abgeschnitten
+    1 Zeilen zugeordnet (6 Wörter erkannt, Skript 6)
+  Abschnitt 5: opa (Gacrux)
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.6 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 27)
+  Abschnitt 6 Versuch 1: F0 195 Hz, Spanne 18.7 HT, Wert 3.77
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.5 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 27)
+  Abschnitt 6 Versuch 2: F0 174 Hz, Spanne 18.6 HT, Wert 5.78
+    Gemini (Puck): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.7 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 27)
+  Abschnitt 6 Versuch 3: F0 176 Hz, Spanne 14.9 HT, Wert 5.95
+  ACHTUNG Abschnitt 6: 195 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.8 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 7: opa (Gacrux)
+Dauer 72.5 Abschnitte (F0, Spanne): [(205, 18.0), (200, 25.4), (205, 26.1), ('opa', 'Gacrux'), ('opa', 'Gacrux'), (195, 18.7), ('opa', 'Gacrux')]
+final: Stimme 73.99 s, Video 75.47 s

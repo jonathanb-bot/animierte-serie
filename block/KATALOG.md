@@ -317,3 +317,11 @@ Neu (04.12., Folge 10 „Rückwärts“):
 - **Sonnige Außenkulisse weit weg** (z. B. Welt (9000, 0, 9000)) + `Wt.scene.fog` auf hellen Dunst stellen (`#b8d4f0`, Dichte 0,0007) – sonst
   dunkler Nachtnebel und fremde Kulissen am Horizont.
 - `stimme.py`: (fast) stumme Gemini-Versuche werden nie mehr ausgewählt (vorher galt Stille als „206 Hz“-Treffer).
+
+## Zeit anhalten (17.12., Folge 18 „Zeit anhalten“, Art „Was wäre, wenn du …“)
+- **`O.ballonfeld({n, breite, tiefe, y0, y1, saat, groesse})`**: n Luftballons (Instanzen: Ballon + Knoten + Schnur, 8 Farben) fest verteilt in einem Quader (Mitte lokal 0). Aus der Luft wirkt n = 2.600 auf 170 × 240 m wie „zehntausend Ballons über der Stadt“. `userData.setze(dt)`: 0 = erstarrt, > 0 = steigen weiter und wiegen sich. Vorschau `objekt-ballonfeld`.
+- **`O.eistropfen({n, radius, hoehe, boden, saat})`**: Wassertropfen (Glas-Kügelchen) in Bögen um einen Brunnenstrahl, `userData.setze(dt)` (0 = stehen in der Luft). Am Dorfplatz-Brunnen als Kind von `BUNTDORF.brunnen` mit `{radius: 1.85, hoehe: 6.6, boden: 4.35}`.
+- **`STUBE.tee` / `STUBE.tasse`**: Tee in Opas Tasse auf dem Couchtisch einzeln ausblendbar (leere Tasse).
+- **Eingefrorene Welt** (Muster `wt(t)` in `folge-18/szene.js`): eine Weltzeit, die zwischen zwei Schnipsern steht – Menge mit `huepf` aus `wt(t)` bleibt mitten im Sprung stehen, Vögel (`O.vogel`, Flügel offen), Auto auf der Buntdorf-Hauptstraße, Tropfen, Ballons. Nur „ich“ benutze die echte Zeit.
+- **Sichtlinie freihalten:** `sicht(kamera, ziel, r)` + `oder(...)` in `folge-18/szene.js` als `Z_.menge.ohne` – blendet Leute aus, die waagerecht näher als r an der Strecke Kamera → Ziel stehen (die eingebaute Prüfung übersieht Leute knapp neben der Linie).
+- **Achtung Dorfplatz:** Die Häuser am Platzrand reichen bis z ±24,2 (Fassade) – Kameras auf dem Platz nie über |z| ≈ 23 (sonst steckt die Kamera im Haus).
