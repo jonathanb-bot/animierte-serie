@@ -11669,5 +11669,35 @@
   "konto": "storys4youytube",
   "http": 201,
   "am": "2026-12-17T07:17:41.195Z"
+ },
+ "taeglich-tiktok-en-b18": {
+  "ok": true,
+  "zeit": "2026-12-18T03:20:00",
+  "zernioId": "6b23925c2e99b8f52efa81f1",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4you_eng",
+  "http": 201,
+  "am": "2026-12-17T07:42:23.533Z"
+ },
+ "taeglich-insta-en-b18": {
+  "ok": true,
+  "zeit": "2026-12-17T19:24:00",
+  "zernioId": "6b239261c77d50c649c3a18f",
+  "yt": false,
+  "k": 2,
+  "konto": "sory4you_eng",
+  "http": 201,
+  "am": "2026-12-17T07:42:26.253Z"
+ },
+ "taeglich-yt-en-b18": {
+  "ok": true,
+  "zeit": "2026-12-17T20:09:00",
+  "zernioId": "6b239264738f456116f9b366",
+  "yt": false,
+  "k": 2,
+  "konto": "storys4you_eng",
+  "http": 201,
+  "am": "2026-12-17T07:42:28.755Z"
  }
 }
