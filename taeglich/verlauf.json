@@ -2936,7 +2936,18 @@
      "blocky"
     ],
     "kommentar_frage": "What would you do with a week without time?",
-    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 204/211/193/200/216/222/184 Hz (einige außerhalb, Kontingent geschont), Opa Gacrux"
+    "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 204/211/193/200/216/222/184 Hz (einige außerhalb, Kontingent geschont), Opa Gacrux",
+    "endkontrolle": "17.12.: MP4 1080×1920 30 fps 78,3 s, 73 MB; Kontaktbogen 0,5 s (157 Bilder): Text im Bild englisch (TIME: STOPPED, SNAP!, DAY 1–7, 100 SCOOPS, AAAH…CHOO, MATH/A, 30 A'S, 10,000 BALLOONS, EMPTY?!, YESTERDAY: FULL, GRANDPA?!, 50 YEARS, 10 HOURS A DAY, 80 → 60, ME: +1 WEEK, +20 YRS, TIME: ON, 10,000 BALLOONS OUT OF NOWHERE, WORLDWIDE); dieselben Korrekturen wie DE (Hook erstarrt, Ballon-Start, Karte statt abgeschnittener Zahl, kein DAY 6 in der letzten Opa-Zeile) – 333 alt gerenderte Bilder neu; nichts ineinander; entflackern 0 Stellen; ASR en 1,0, alle 17 Zeilen erkannt (nur Zahlschreibweise 80/60); erstes Bild hell (155); Abstand Stimme–Hintergrund 12 LU, −15,3 LUFS ohne Begrenzer",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b18-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-18T03:20:00",
+      "instagram": "2026-12-17T19:24:00",
+      "youtube": "2026-12-17T20:09:00"
+     },
+     "lufs": -15.4,
+     "dauer_s": 78.27
+    }
    },
    "endkontrolle": "17.12.: fertiges MP4 (1080×1920, 30 fps, 75,5 s, 71 MB, kodieren.sh, entflackern 1 → 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (151 Bilder). In Standbildern vorher korrigiert: Kamera im Haus am Platzrand (Häuser bis z ±24,2), Leute der Menge vor der Kamera (Sichtlinie jetzt freigehalten), Rücken statt Gesicht beim Schnipsen, Auto-Kamera im Haus, Klassen-Kamera hinter der Rückwand, TV angeschnitten. Im fertigen Video korrigiert und 520 Bilder neu gerendert: Hook-Welt lief noch (jetzt erstarrt wie angekündigt), Ballon-Einstellung begann mit Menge direkt vor der Kamera, „+1 WOCHE“ am Bildrand abgeschnitten (jetzt Karte oben), „TAG 6“ noch in Opas letzter Zeile. Nichts steckt ineinander (Menge nur auf freiem Pflaster, Eis in der Hand, Stapel auf dem Tisch). Text im Bild deutsch. Erstes Bild hell (155). Spracherkennung (de 1,0, small): alle 17 Zeilen erkannt; Opa-Zeilen 10–12 mit medium nachgeprüft – vollständig („Aber ich bin gar nicht 80 …“, „… nur uns älter“). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −16,6 LUFS ohne Begrenzer, Bild = Ton.",
    "veroeffentlicht": {
