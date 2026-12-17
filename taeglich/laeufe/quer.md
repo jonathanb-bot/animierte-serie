@@ -1,5 +1,7 @@
 # Lauf „Querformat lang“ im 3D-Stil (Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **VIEL MEHR AUFWAND, SPANNENDERE STORYS, WIRKUNG STATT LICHT (Jonathan 17.12., Issue #56):** vor Schritt 4 und 6 `quer/FORMAT-3D.md` → „Spannung und Wirkung“ lesen und abhaken: 3 Ideen + Beat-Sheet, hoher Einsatz, Gegenspieler, Cliffhanger je Kapitel; im Bild Handlung, Einzelbewegungen, Hintergrundfiguren mit eigenen Tätigkeiten statt Leucht-Effekten. Der A-Teil darf zwei Läufe dauern.
+
 > **KEIN HORROR MEHR – NUR NOCH BLOCKSTADT (DE + EN) UND QUERFORMAT 3D (Jonathan 15.12., Issue #54):** Horror-Videos werden komplett eingestellt (Dorf/„Grusel“, Horrorfiguren, Jumpscares, auch als Thema einer Blockstadt- oder Querformat-Folge). Es bleiben nur: die tägliche Blockstadt-Folge auf Deutsch und Englisch im jetzigen Stil (#45–#53) und das lange Querformat 3D. Die Horror-Bibliothek (`block/horror*.js`, `jumpscare.js`) bleibt nur im Code liegen, wird aber nicht mehr benutzt.
 
 > **3D-TECHNIK FERTIG (27.11.):** Die langen Querformat-Videos laufen komplett im 3D-Stil der Blockstadt (`quer/FORMAT-3D.md`).
@@ -22,7 +24,7 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
 
 ## A. Donnerstag: Geschichte, Szenen, Deutsch
 
-4. **Geschichte** (`block/quer-qNN/zeilen.py`): Ich-Erzählung mit dem Blockstadt-Jungen (Puck), **„In meiner Stadt …“ mit einer verrückten
+4. **Geschichte** (`block/quer-qNN/zeilen.py`, vorher 3 Ideen + Beat-Sheet `plan.md` nach #56): Ich-Erzählung mit dem Blockstadt-Jungen (Puck), **„In meiner Stadt …“ mit einer verrückten
    Regel** (Issue #45/#46), nur länger und mit mehr Wendungen. Regel noch nie benutzt (Liste in `taeglich/laeufe/blockstadt.md` →
    „Benutzte Regeln“ und `quer/folgen.json`), am besten in **Welten, die es schon gibt** (Blockstadt, Buntdorf, Vorstadt, Keller,
    Stube, Küche, Schule …, siehe `block/KATALOG.md`). Aufbau nach `quer/FORMAT.md`: Hook mit der Regel in Sekunde 1, Versprechen in 20 s,
@@ -42,7 +44,7 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
    Kamerafahrten mit `B.kamera.*`, Figuren mit `struktur: true`, Text im Bild immer `B.T({ de: "…", en: "…" })`. Im Querformat sieht man
    seitlich mehr: Kulissen links/rechts füllen, Figuren nicht am Rand abschneiden, Kamera eher etwas weiter weg. Realistisch (#46):
    nichts steckt ineinander, nichts ragt durch Wände/Möbel, alles steht auf dem Boden. Kein Wackeln, kein Flackern.
-7. **Standbilder:** `cd block && FOLGE=quer-qNN FORMAT=quer node mitten.cjs alle`, Kontaktbogen ansehen (16:9): nichts abgeschnitten,
+7. **Standbilder** (2 Bilder pro Einstellung, Bewegung sichtbar, kein reines Licht-Bild – #56): `cd block && FOLGE=quer-qNN FORMAT=quer node mitten.cjs alle`, Kontaktbogen ansehen (16:9): nichts abgeschnitten,
    Untertitel lesbar, erstes Bild stark und hell, nichts ineinander. Korrigieren, bis jede Einstellung sauber ist.
 8. **Ton DE:** optional `block/quer-qNN/tonspur.py` mit Geräuschen (Vorlage `block/folge-04/tonspur.py`), dann
    `python3 block/lang.py block/quer-qNN --ton` → `ton.m4a` (fester Hintergrundsound #44, Stimme 12 LU darüber, ohne Begrenzer).

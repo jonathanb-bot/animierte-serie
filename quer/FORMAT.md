@@ -13,7 +13,7 @@ Stimme Orus (`@vortrag lebendig`, `@klang studio`, nie flüstern), Stil „leuch
   1. *0–20 s Hook:* alltäglicher Moment mit „du/dein“, dann der Bruch und ein Versprechen (wie es ausgeht oder warum es einmalig ist). Hook-Text im Bild.
   2. *Kapitel nach Zeit:* jede Kapitelüberschrift nennt Uhrzeit oder Dauer, die erste Einstellung jedes Kapitels zeigt sie (Titelkarte oder Uhr im Bild).
   3. *Alle 60–90 s* eine neue Gefahr, Entdeckung oder Wendung, nie zwei ruhige Minuten am Stück.
-  4. *Pro Minute 1–2 Einblendungen* (`ein=`) mit echten Zahlen und Fakten, dazu je Kapitel 1 Wow-Bild (Panorama, großes Licht).
+  4. *Pro Minute 1–2 Einblendungen* (`ein=`) mit echten Zahlen und Fakten, dazu je Kapitel 1 Wow-Bild (großes Ereignis mit Figuren in Bewegung, kein reines Licht-Bild – #56).
   5. *Familie und Gefühl:* deine Mama, dein Opa, dein bester Freund kommen in Gedanken, am Telefon oder in Erinnerungen vor. Sinnesdetails statt Erklärungen. Figurenstimmen (Kore/Gacrux/Zephyr) sparsam, höchstens 6 Zeilen pro Video.
   6. *Ende:* Auflösung + Nachwirkung („Seitdem …“), letzter Satz stark. Kein Aufruf, keine Frage, keine Endkarte. Ums Abonnieren bittet nur die Beschreibung.
 - **Bild im Querformat:** Die Kamera zeigt automatisch einen breiteren Weltausschnitt (Zoom 0,6). Figuren stehen in der Mitte, die Ränder füllt die Kulisse. Für Totalen `zoom-raus`, für Gefühl `gesicht`. Anzeigen oben im Bild (z. B. `nachtbus`) mit `anzeige_y` tiefer setzen. Einblendungen und Untertitel sind im Verhältnis zur Bildhöhe gleich groß wie auf dem Handy, `ein_y` gilt in Hochkant-Koordinaten (sichtbar 0–1920).

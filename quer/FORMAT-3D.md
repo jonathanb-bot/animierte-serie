@@ -4,6 +4,46 @@ Jonathan: Die langen Querformat-Videos sollen ab jetzt aussehen wie die Blocksta
 Keller-Bild bzw. im Vorbild-TikTok), nur länger und mit längeren Geschichten. **Kompletter Umstieg**, der alte Stil (Drehbuch-Engine,
 `render.mjs`) wird für neue lange Folgen nicht mehr benutzt.
 
+## Spannung und Wirkung (Jonathan 17.12., Issue #56) – gilt ab q05, vor allen anderen Bild-Regeln
+
+Jonathan: „viel mehr Effort in die langen Querformat-Videos, viel spannendere Storys, nicht so viel auf die Belichtung setzen,
+sondern mehr auf die Wirkung, Hintergrund, Figuren, einzelne Bewegungen.“ Lieber eine Woche später veröffentlichen als schwächer.
+
+### Geschichte
+1. **Erst 3 Ideen, dann schreiben.** Je 3 Sätze: die Regel/Prämisse, was für dich und deine Familie auf dem Spiel steht, die
+   größte Wendung. Die spannendste nehmen, Begründung als `warum` in `quer/folgen.json`. Die vorgemerkte Idee im Plan ist nur ein Vorschlag.
+2. **Beat-Sheet vor dem Text** (`block/quer-qNN/plan.md`): Spannungskurve mit Zeitmarken. Pflicht:
+   - **Einsatz sofort hoch und persönlich:** Jemand aus deiner Familie verliert etwas Echtes (Wohnung, Job, Freiheit, Erinnerung), wenn du scheiterst.
+   - **Uhr läuft:** Frist oder Countdown, der im Bild und im Text immer wieder auftaucht.
+   - **Gegenspieler mit Gesicht** (Person mit eigenem Plan, nicht nur „die Regel“), der zwischendurch gewinnt.
+   - **3 große Wendungen**, mindestens eine deutet alles Bisherige um. **Tiefpunkt bei ca. 70 %**: alles scheint verloren.
+   - **Jede Kapitelgrenze endet mit einer offenen Frage/Gefahr** (Cliffhanger), nie mit einem ruhigen Satz.
+   - **Finale als Wettlauf mit Handlung im Bild** (rennen, klettern, verstecken, bauen), nicht nur Erzählung.
+3. **Ereignisse statt Zustände:** höchstens 2 beschreibende Sätze hintereinander („Unser Haus leuchtete.“), dann muss etwas *passieren*.
+   Dialoge und Figurenstimmen dürfen mehr werden (bis 12 Zeilen), wenn sie die Spannung tragen.
+
+### Bild: Wirkung statt Licht
+4. **Licht ist kein Motiv.** Keine Einstellung, die nur vom Leuchten, Glühen oder Hell/Dunkel lebt (leuchtende Fassade, Glühbirne
+   in Großaufnahme, dunkle Stadt-Totale, Lichtsäulen) – höchstens 1 solche Einstellung pro Kapitel. Beleuchtung natürlich und ruhig.
+5. **Jede Einstellung hat eine sichtbare Handlung.** Zu jedem Bild muss die Antwort auf „Was *tut* hier jemand?“ eine Tätigkeit sein
+   (läuft, greift, zeigt, stolpert, versteckt sich, wirft, umarmt …). „Man sieht die Stadt/den Raum“ reicht nicht.
+6. **Einzelne Bewegungen jeder Figur:** Figuren stehen nie starr. Arme, Kopf und Körper bewegen sich mit eigenen Zeiten
+   (`Fg.pose`: `armL/armR/armLz/armRz`, `kopfDreh/kopfNeig`, `neig`, `huepf`, `lauf/renn`, `sitz`), Gesicht (`ges`) wechselt passend zum Satz,
+   Figuren **reagieren** (Kopf dreht sich zum Geräusch, Zusammenzucken, Hände vors Gesicht, Jubeln). Gesten zum gesprochenen Wort timen (`wz`).
+7. **Hintergrundfiguren mit eigenen Tätigkeiten:** In jeder Außen- und Gruppenszene 3–8 Nebenfiguren, die etwas Eigenes tun
+   (Passant geht vorbei, jemand telefoniert, Kind rennt, Nachbar gießt Blumen, Hund läuft), jede mit versetzter Phase – nichts synchron.
+   Mengen: verschiedene Bewegungen (zeigen, springen, filmen, umdrehen), nicht alle gleich.
+8. **Lebendige, detailreiche Hintergründe:** Requisiten, die zur Geschichte passen, belebte Straßen (Autos fahren, Vögel, Wäsche
+   bewegt sich, Fernseher läuft). Räume sehen bewohnt aus.
+9. **Kamera folgt der Handlung:** mitlaufen, auf die Reaktion schwenken, Schuss/Gegenschuss bei Dialogen – nicht nur langsame
+   Fahrten über leere Kulissen.
+10. **Prüfen:** Kontaktbogen mit **2 Bildern pro Einstellung** (Anfang und Ende) – sie müssen sich sichtbar unterscheiden (Bewegung).
+    Jede Einstellung, die nur Licht/Kulisse zeigt oder in der alle starr stehen, wird neu gebaut. Zusätzlich die 1,5-s-Prüfung (#49).
+
+### Zeit
+- Der Donnerstag-Teil darf auf zwei Läufe verteilt werden (Do: Ideen, Beat-Sheet, Text, Stimme; Fr: Szenen in Ruhe). Die englische
+  Fassung folgt dann eine Woche später, `veroeffentlichen.py` schiebt automatisch auf den nächsten freien Samstag.
+
 ## Stand: Technik fertig (27.11.)
 
 Alle drei Bausteine sind gebaut und getestet (Testfolge `block/quer-test` = Folge 4 im Querformat, Workflow-Lauf auf GitHub):
