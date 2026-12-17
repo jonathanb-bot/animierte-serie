@@ -2937,6 +2937,17 @@
     ],
     "kommentar_frage": "What would you do with a week without time?",
     "stimme": "Puck (nur Auswahl, unbearbeitet #41): Abschnitte 204/211/193/200/216/222/184 Hz (einige außerhalb, Kontingent geschont), Opa Gacrux"
+   },
+   "endkontrolle": "17.12.: fertiges MP4 (1080×1920, 30 fps, 75,5 s, 71 MB, kodieren.sh, entflackern 1 → 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (151 Bilder). In Standbildern vorher korrigiert: Kamera im Haus am Platzrand (Häuser bis z ±24,2), Leute der Menge vor der Kamera (Sichtlinie jetzt freigehalten), Rücken statt Gesicht beim Schnipsen, Auto-Kamera im Haus, Klassen-Kamera hinter der Rückwand, TV angeschnitten. Im fertigen Video korrigiert und 520 Bilder neu gerendert: Hook-Welt lief noch (jetzt erstarrt wie angekündigt), Ballon-Einstellung begann mit Menge direkt vor der Kamera, „+1 WOCHE“ am Bildrand abgeschnitten (jetzt Karte oben), „TAG 6“ noch in Opas letzter Zeile. Nichts steckt ineinander (Menge nur auf freiem Pflaster, Eis in der Hand, Stapel auf dem Tisch). Text im Bild deutsch. Erstes Bild hell (155). Spracherkennung (de 1,0, small): alle 17 Zeilen erkannt; Opa-Zeilen 10–12 mit medium nachgeprüft – vollständig („Aber ich bin gar nicht 80 …“, „… nur uns älter“). Hintergrundsound da, Abstand Stimme–Hintergrund 12 LU, −16,6 LUFS ohne Begrenzer, Bild = Ton.",
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b18.mp4",
+    "geplant": {
+     "tiktok": "2026-12-17T19:14:00",
+     "instagram": "2026-12-17T12:04:00",
+     "youtube": "2026-12-17T17:17:00"
+    },
+    "lufs": -16.6,
+    "dauer_s": 75.4
    }
   }
  ]
