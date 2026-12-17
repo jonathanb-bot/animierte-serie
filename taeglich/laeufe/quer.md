@@ -30,8 +30,9 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
 
 3b. **Absprung-Analyse (Pflicht vor dem Beat-Sheet, #58):** Für alle bisherigen deutschen Querformat-Folgen die Zuschauerbindung holen:
    Ø Wiedergabedauer (s und %) und die Stellen, an denen die Kurve am stärksten fällt. Quellen der Reihe nach:
-   (1) Screenshots/Zahlen aus YouTube Studio → „Zuschauerbindung“, die Jonathan in den Chat oder nach `quer/analyse/` legt;
-   (2) vidIQ (`vidiq_channel_analytics`, nur wenn `storys4youytube` in vidIQ verbunden ist – Credits sparsam, erst `vidiq_balance`);
+   (1) Screenshots aus YouTube Studio → „Zuschauerbindung“, falls Jonathan welche geschickt hat (`quer/analyse/bilder/`);
+   (2) vidIQ `vidiq_channel_analytics` (seit 18.12. mit `storys4youytube` verbunden, Abruf genau wie in `quer/analyse/retention.md` →
+       „Datenquelle“; je Folge 5 Credits, erst `vidiq_balance`, nur Folgen ab ca. 1.000 Aufrufen, schon ausgewertete nicht neu holen);
    (3) sonst Zernio-Zahlen (`posten/analyse.json` auf `main`) und die eigene Struktur der alten Folgen (ruhige Stellen, Kapitelwechsel).
    Zu jeder Absprungstelle notieren, was dort im Video passiert (Zeile aus `plan_final.json`). Ergebnis in `quer/analyse/retention.md`
    (Tabelle je Folge + Muster). **Im Beat-Sheet liegt 5–15 s vor jeder typischen Absprungstelle (Sekunde und Prozent der Länge) eine

@@ -4,39 +4,46 @@ Wird vor jedem Beat-Sheet aktualisiert (`taeglich/laeufe/quer.md` Schritt 3b). Z
 verlassen, und kurz davor etwas Spannendes einbauen.
 
 ## Datenquelle
-YouTube Studio → Video → Analytics → „Zuschauerbindung“ (Screenshots von Jonathan, `quer/analyse/bilder/`). Zernio liefert für YouTube
-keine Wiedergabedauer, vidIQ ist nur mit dem alten Kanal `@sto.rys4you` verbunden. Kurve per Pixel abgelesen (± 2 Prozentpunkte).
+**vidIQ** (`vidiq_channel_analytics`, Kanal `storys4youytube` = `UCqPjm7dlgjcp234Gy4NYslg`, seit 18.12. verbunden):
+`report: audience_retention`, `filters: video==<ID>`, Metriken `audienceWatchRatio, relativeRetentionPerformance, startedWatching, stoppedWatching`
+→ 100 Punkte (1 % der Länge). 5 Credits pro Abruf, vorher `vidiq_balance` (10 Credits Reserve). Übersicht aller langen Videos:
+`dimensions: [video]`, `filters: creatorContentType==videoOnDemand`, Metriken `views, averageViewDuration, averageViewPercentage, subscribersGained`.
+Unter ca. 1.000 Aufrufen liefert YouTube keine Kurve (leer). Zuordnung Sekunde → Zeile über `block/quer-qNN/plan_final.json`.
+`relativeRetentionPerformance`: 0,5 = so gut wie gleich lange YouTube-Videos, darunter schlechter.
 
-## q03 DE „100 Wörter“ (8:21, Stand 18.12.2026, 19 Tage)
-- **Ø Wiedergabedauer 3:56 = 47,0 %**, nach 0:30 noch **76 %** (laut YouTube „typisches Nutzerverhalten“).
-- **Aufrufe:** ca. 22.170, davon **21.818 aus YouTube-Empfehlungen** (am 11.12. waren es erst 1.114) – das Format wird empfohlen.
+## Übersicht (YouTube, 20.11.–17.12.2026)
 
-| Zeit | Bindung | Was im Video passiert | Bedeutung |
+| Folge | Video-ID | Länge | Aufrufe | Ø Wiedergabe | Abos gewonnen |
+|---|---|---|---|---|---|
+| q03 „100 Wörter“ | `Qm7N0_U6aAE` | 8:21 | 10.150 (Studio: ca. 22.000 seit Erstellung, 21.818 aus Empfehlungen) | **3:55 = 47,0 %** | 29 |
+| q04 „22 Uhr Strom aus“ | `rbjpcBEhneM` | 8:05 | 186 | 3:20 = 41,3 % | 0 |
+
+q04 wurde kaum empfohlen (186 gegen 10.150) – noch ohne eigenes Thumbnail (Pflicht erst seit 16.12.), Kurve noch nicht verfügbar.
+
+## q03 – exakte Kurve (vidIQ 18.12.)
+Bindung: 0:25 → 82 %, 0:30 → 78 %, 1:00 → 69 %, 1:15 → 66 %, **1:20 → 59 %**, 1:50 → 50 %, 2:30 → 48 %, 4:10 → 42 %, 6:00 → 37 %, Ende 30 %.
+Relativ zu gleich langen Videos: 0,37–0,48 (unter Durchschnitt), **am schwächsten 1:40–2:00 (0,34)**, **am stärksten 5:30–5:40 (0,555, über Durchschnitt)**.
+
+| Abschnitt | Abbrüche | Was im Video passiert | Ursache |
 |---|---|---|---|
-| 0:00–0:30 | 100 → 76 % | Hook (Regel, „nur noch 3 Wörter“, Versprechen), ab 0:22 „Aber von vorn.“ | normaler Einstiegsverlust |
-| 0:30–1:15 | 76 → 66 % | ruhige Familien-Vorstellung (Papa „Kaffee“, Mama Hände, Bello, Mia) – keine Gefahr | **Setup zu ruhig** |
-| **1:15–1:21** | 66 → 60 % (steil) | kurz nach Kapitelwechsel „7:30 Uhr“ (1:08): Ben, Handy, Minecraft-Update | **Kapitelwechsel + weiter Setup = Absprung** |
-| 1:31–1:52 | 57 → 50 % | nach der Enthüllung „Drei“ (1:38) → Kapitel „8:00 Uhr“ (1:50) → Lehrer erklärt, woher die Regel kommt | **Erklär-/Vorgeschichte nach einem Höhepunkt = Absprung** |
-| 1:52–7:50 | 50 → 36 % | ab hier nur noch ca. 0,4 Punkte pro 10 s | wer 2 min bleibt, bleibt |
-| 3:42–3:45 | −2 | Oma erklärt Papas Geheimnis (Erzählung) | kleiner Erklär-Dip |
-| **5:33–5:40** | **+3 (Ausschlag nach oben)** | Mias Ball rollt auf die Straße, Bus kommt um die Ecke | **Action-Szene wird nochmal angesehen** |
-| 5:44 | −3 | nach dem Höhepunkt zurück | |
-| 7:56–8:21 | 36 → 29 % | Auflösung „Seitdem …“ nach Mitternacht | Ende nach der Auflösung zu lang |
+| 0:00–0:25 | 305/257/311/240/265 | Hook: Regel, „heute um 8 nur noch 3 Wörter“, Versprechen | normal, aber hoch |
+| 0:25–1:00 | 165/146/138/97 | „Aber von vorn“ → Papa „Kaffee“, Mama Hände, Bello, Mia | ruhiges Vorstellen ohne Gefahr |
+| **1:15–1:20** | **391 (größter Einzelabfall)** | Kapitel „7:30 Uhr“: Ben hat eine Regel … hält mir sein Handy hin, Minecraft-Update | **belanglose Alltagsszene direkt nach Kapitelwechsel** |
+| **1:40–1:50** | 182 + 143 | „Drei. Über meinem Kopf stand eine Drei.“ → Ben klopft → Kapitel „8:00 Uhr, Herr Krause“ | **Enthüllung war schon im Hook verraten** (keine neue Info) + Kapitelwechsel in eine Erklär-Szene |
+| 3:36–3:41 | 93 | Ich male Oma ein Bild (ruhig) | ruhige Strecke |
+| 5:36–5:41 | nur 47, Bindung steigt auf 43 % | Mias Ball rollt auf die Straße, Bus kommt | **Action hält und wird nochmal angesehen** |
+| 8:01–8:16 | 75/102/167 | „Seitdem …“ nach der Auflösung | Ende zu lang |
 
 ## Muster → Vorgaben für jedes Beat-Sheet
-1. **Kritische Zone 0:30–2:00** (hier gehen 26 Punkte verloren, danach fast nichts mehr): kein ruhiges „Aber von vorn“-Setup. Spätestens bei
-   0:30 die erste echte Gefahr/offene Frage, bei **ca. 1:05–1:10** und **ca. 1:35–1:45** je eine harte Steigerung (5–15 s vor den
-   gemessenen Abfällen bei 1:15 und 1:31–1:52).
-2. **Kapitelwechsel sind Absprungstellen:** die erste Zeile jedes Kapitels ist Handlung oder Gefahr, nie Zeitansage + Alltag.
-   Das Kapitel davor endet mit einer offenen Frage.
-3. **Nach einem Höhepunkt nie erklären:** Vorgeschichte/Regel-Herkunft nicht direkt nach einer Enthüllung, sondern in Action verpackt
-   oder erst nach Minute 3.
-4. **Action-Szenen wirken (Ausschlag nach oben bei 5:33):** die erste echte Action-Szene (Rennen, Gefahr mit Fahrzeug, Fallen) schon vor
-   Minute 2, danach etwa alle 90 s eine.
-5. **Like/Abo-Satz** (#58): bei ca. 0:35–0:50 **direkt nach einer offenen Frage**, höchstens 6 s, sofort zurück in die Spannung –
-   er liegt in der kritischen Zone, darf also nie in einer ruhigen Strecke stehen.
-6. **Ende:** nach der Auflösung höchstens 15 s „Seitdem …“, letzter Satz stark.
-7. **Ziel für q05:** Ø Wiedergabedauer über 50 %, bei 2:00 über 55 % (q03: ca. 50 %).
-
-## q04 DE „22 Uhr Strom aus“ (8:05)
-- Kurve fehlt noch (Screenshot aus YouTube Studio folgt).
+1. **Kritische Zone 0:25–2:00** (hier gehen ca. 30 Punkte verloren, danach nur noch ca. 0,4 pro 10 s). Spätestens bei 0:30 die erste echte
+   Gefahr; bei **ca. 1:05–1:10** und **ca. 1:30–1:40** je eine harte Steigerung (5–15 s vor den gemessenen Abfällen 1:15 und 1:40).
+2. **Den Höhepunkt des ersten Akts nicht im Hook verraten.** Der Hook stellt eine Frage, die erst später beantwortet wird
+   (q03 verriet „nur noch 3 Wörter“ → als es passierte, gingen die Leute). Jede Enthüllung muss neue Information bringen.
+3. **Kapitelwechsel sind Absprungstellen:** erste Zeile jedes Kapitels = Handlung/Gefahr, nie Zeitansage + Alltag; das Kapitel davor endet
+   mit offener Frage. Keine belanglosen Alltagsszenen (Handy zeigen, Update) in den ersten 2 Minuten.
+4. **Nach einer Enthüllung nie erklären** (Regel-Herkunft, Lehrer-Vortrag): Erklärungen in Handlung verpacken oder nach Minute 3.
+5. **Action-Szenen halten am besten** (q03 5:36 über Durchschnitt): die erste echte Action (Rennen, Fahrzeug, Fallen, Verfolgung) schon
+   **vor Minute 2**, danach etwa alle 90 s eine.
+6. **Like/Abo-Satz** (#58): bei ca. 0:35–0:50 direkt nach einer offenen Frage, höchstens 6 s, sofort zurück in die Spannung.
+7. **Ende:** nach der Auflösung höchstens 15 s.
+8. **Ziel q05:** Ø über 50 %, bei 1:20 über 65 %, bei 2:00 über 57 %, relative Bindung ≥ 0,5 in Minute 1–2.
