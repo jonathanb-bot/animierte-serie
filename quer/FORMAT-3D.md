@@ -4,6 +4,8 @@ Jonathan: Die langen Querformat-Videos sollen ab jetzt aussehen wie die Blocksta
 Keller-Bild bzw. im Vorbild-TikTok), nur länger und mit längeren Geschichten. **Kompletter Umstieg**, der alte Stil (Drehbuch-Engine,
 `render.mjs`) wird für neue lange Folgen nicht mehr benutzt.
 
+> **Nur noch Deutsch (Jonathan 17.12., Issue #57):** keine englischen Querformat-Videos mehr, Englisch nur als Shorts.
+
 ## Spannung und Wirkung (Jonathan 17.12., Issue #56) – gilt ab q05, vor allen anderen Bild-Regeln
 
 Jonathan: „viel mehr Effort in die langen Querformat-Videos, viel spannendere Storys, nicht so viel auf die Belichtung setzen,
@@ -41,8 +43,8 @@ sondern mehr auf die Wirkung, Hintergrund, Figuren, einzelne Bewegungen.“ Lieb
     Jede Einstellung, die nur Licht/Kulisse zeigt oder in der alle starr stehen, wird neu gebaut. Zusätzlich die 1,5-s-Prüfung (#49).
 
 ### Zeit
-- Der Donnerstag-Teil darf auf zwei Läufe verteilt werden (Do: Ideen, Beat-Sheet, Text, Stimme; Fr: Szenen in Ruhe). Die englische
-  Fassung folgt dann eine Woche später, `veroeffentlichen.py` schiebt automatisch auf den nächsten freien Samstag.
+- Zwei Läufe pro Folge (Do: Ideen, Beat-Sheet, Text, Stimme; Fr: Szenen in Ruhe, Rendern, Einplanen). Keine englische Fassung mehr (#57).
+  Reicht es nicht bis Samstag, schiebt `veroeffentlichen.py` automatisch auf den nächsten freien Samstag.
 
 ## Stand: Technik fertig (27.11.)
 

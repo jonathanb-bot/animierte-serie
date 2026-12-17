@@ -1,13 +1,15 @@
 # Lauf „Querformat lang“ im 3D-Stil (Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **QUERFORMAT NUR NOCH AUF DEUTSCH (Jonathan 17.12., Issue #57):** keine englischen langen Videos mehr (kein `zeilen_en.json`, keine englische Stimme, kein Release `-en`, kein `--en`). Englisch gibt es nur noch als Shorts (Blockstadt EN). Der frühere Freitag-Teil wird für die deutschen Szenen genutzt (#56).
+
 > **VIEL MEHR AUFWAND, SPANNENDERE STORYS, WIRKUNG STATT LICHT (Jonathan 17.12., Issue #56):** vor Schritt 4 und 6 `quer/FORMAT-3D.md` → „Spannung und Wirkung“ lesen und abhaken: 3 Ideen + Beat-Sheet, hoher Einsatz, Gegenspieler, Cliffhanger je Kapitel; im Bild Handlung, Einzelbewegungen, Hintergrundfiguren mit eigenen Tätigkeiten statt Leucht-Effekten. Der A-Teil darf zwei Läufe dauern.
 
 > **KEIN HORROR MEHR – NUR NOCH BLOCKSTADT (DE + EN) UND QUERFORMAT 3D (Jonathan 15.12., Issue #54):** Horror-Videos werden komplett eingestellt (Dorf/„Grusel“, Horrorfiguren, Jumpscares, auch als Thema einer Blockstadt- oder Querformat-Folge). Es bleiben nur: die tägliche Blockstadt-Folge auf Deutsch und Englisch im jetzigen Stil (#45–#53) und das lange Querformat 3D. Die Horror-Bibliothek (`block/horror*.js`, `jumpscare.js`) bleibt nur im Code liegen, wird aber nicht mehr benutzt.
 
 > **3D-TECHNIK FERTIG (27.11.):** Die langen Querformat-Videos laufen komplett im 3D-Stil der Blockstadt (`quer/FORMAT-3D.md`).
 > Der alte Stil (`render.mjs`, `taeglich/episoden/quer-qNN.txt`, Workflow `quer-rendern.yml`) wird für neue Folgen **nicht mehr** benutzt.
-> **1 langes Video pro Woche, immer samstags** (Deutsch 17:00, Englisch 23:30, ±30 min). **Donnerstag:** Geschichte, Szenen, deutsche
-> Stimme, deutsches Video. **Freitag:** englische Fassung. So verteilt sich das Gemini-Kontingent (je Sprache ca. 17 Anfragen).
+> **1 langes Video pro Woche, immer samstags, nur Deutsch** (17:00 ±30 min). **Donnerstag:** 3 Ideen, Beat-Sheet, Geschichte, Stimme.
+> **Freitag:** Szenen mit Bewegung und Hintergrundfiguren, Standbilder, Ton, Rendern, Thumbnail, Einplanen (#56, #57).
 
 Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantität (#30). Verbindlich: `quer/FORMAT-3D.md`,
 `quer/FORMAT.md` (Geschichte: Hook, Wendungen, Kapitel), `block/README.md` + `block/KATALOG.md` (Bibliothek, Regeln), Plan `quer/folgen.json`.
@@ -17,12 +19,12 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
 1. **Repo vorbereiten:** `cd /home/user/animierte-serie && git fetch origin taeglich main && git checkout -B taeglich origin/taeglich`,
    dann `pip install -q -r requirements.txt && npm ci --ignore-scripts --no-audit --no-fund && (cd block && npm ci --ignore-scripts --no-audit --no-fund)`.
 2. **Regeln lesen:** offene Issues mit Label `dringlich` (vor allem #37, #41, #42, #44, #45, #46), `quer/FORMAT-3D.md`.
-3. **Stand in `quer/folgen.json`** (erste Folge ohne `veroeffentlicht.en`):
-   - Folge hat noch kein `block/quer-qNN/szene.js` → **Donnerstag-Teil** (A).
-   - Deutsch fertig/eingeplant, Englisch fehlt → **Freitag-Teil** (B).
+3. **Stand in `quer/folgen.json`** (erste Folge ohne `veroeffentlicht.de`; `veroeffentlicht.en` gibt es nicht mehr, #57):
+   - Folge hat noch keine Stimme (`block/quer-qNN/plan_final.json`) → Schritte 4–5 (Donnerstag).
+   - Stimme da, Video fehlt → Schritte 6–11 (Freitag).
    - Angefangenes (Szene da, Stimme/Video fehlt) wird zuerst fertig gemacht, egal welcher Tag.
 
-## A. Donnerstag: Geschichte, Szenen, Deutsch
+## Ablauf (Do: Schritte 4–5, Fr: Schritte 6–11)
 
 4. **Geschichte** (`block/quer-qNN/zeilen.py`, vorher 3 Ideen + Beat-Sheet `plan.md` nach #56): Ich-Erzählung mit dem Blockstadt-Jungen (Puck), **„In meiner Stadt …“ mit einer verrückten
    Regel** (Issue #45/#46), nur länger und mit mehr Wendungen. Regel noch nie benutzt (Liste in `taeglich/laeufe/blockstadt.md` →
@@ -60,20 +62,12 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
     `python3 thumbnail.py quer-qNN/thumb_roh/<Sekunde>.png quer-qNN/thumbnail.jpg "ZEILE 1" "ZEILE 2" [--links] [--pfeil x,y]`.
     Text: höchstens 5 Wörter, Zahl/Uhrzeit oder das Unmögliche aus der Geschichte, nicht den Titel wiederholen, Neugier wecken
     (z. B. „22:00 UHR“ / „NUR WIR“). Text auf die Seite, auf der das Motiv nicht ist (`--links`). Ansehen, ob der Text lesbar ist und nichts
-    Wichtiges verdeckt. Englisch eigenes `thumbnail_en.jpg` (englischer Text, `SPRACHE=en PLAN=en/plan_final.json`). Ohne Thumbnail
+    Wichtiges verdeckt. Ohne Thumbnail
     plant `quer/veroeffentlichen.py` nicht ein (es lädt es nach `youtube-upload/quer-thumbs/` und Zernio setzt es als YouTube-Cover).
 11. **Veröffentlichen:** `TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py qNN` (nächster Samstag 17:00 ±30 min),
     Workflow „Posts einplanen“ abwarten, Log auf ✓ prüfen. In `quer/folgen.json` `veroeffentlicht.de` mit Post-ID und Zeit eintragen.
 
-## B. Freitag: Englisch
-
-12. `block/quer-qNN/zeilen_en.json` (natürliches amerikanisches Englisch, gleiche Zeilenzahl, „In my town …“), `en` in `quer/folgen.json`.
-13. `SPRACHE=en python3 block/lang.py block/quer-qNN`, prüfen wie in 5, dann `SPRACHE=en python3 block/lang.py block/quer-qNN --ton`.
-14. Standbilder englisch: `FOLGE=quer-qNN FORMAT=quer SPRACHE=en PLAN=en/plan_final.json node mitten.cjs alle` (alle Schrift englisch).
-15. Committen, pushen, Workflow mit `inputs[sprache]=en` starten (Release `quer-qNN-en`), ansehen wie in 10.
-16. `… python quer/veroeffentlichen.py qNN --en` (Samstag 23:30 ±30 min, 3. Zernio-Konto), `veroeffentlicht.en` eintragen.
-
-## Abschluss (beide Tage)
+## Abschluss (jeder Lauf)
 
 17. **Sichern:** committen und pushen, in Issue #37 den Stand ergänzen (Fußzeile „Generated by Claude Code“).
 18. **Bescheid geben:** PushNotification, eine Zeile: Titel, Termin, Länge (bzw. was noch fehlt).
