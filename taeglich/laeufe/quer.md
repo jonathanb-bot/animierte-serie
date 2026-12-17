@@ -1,5 +1,7 @@
 # Lauf „Querformat lang“ im 3D-Stil (Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **ABSPRUNG-ANALYSE, LIKE/ABO FRÜH, NÄCHSTE FOLGE MITTWOCH (Jonathan 17.12., Issue #58):** vor dem Beat-Sheet Schritt 3b (wann verlassen die Leute im Schnitt das Video → kurz davor etwas Spannendes). Früh im Video (nach dem Hook, ca. 25–45 s) ein Satz: Liken und Abonnieren unterstützt mich sehr und kostet euch nichts. q05 erscheint am **Mittwoch 23.12.** (`--tag 2026-12-23`).
+
 > **QUERFORMAT NUR NOCH AUF DEUTSCH (Jonathan 17.12., Issue #57):** keine englischen langen Videos mehr (kein `zeilen_en.json`, keine englische Stimme, kein Release `-en`, kein `--en`). Englisch gibt es nur noch als Shorts (Blockstadt EN). Der frühere Freitag-Teil wird für die deutschen Szenen genutzt (#56).
 
 > **VIEL MEHR AUFWAND, SPANNENDERE STORYS, WIRKUNG STATT LICHT (Jonathan 17.12., Issue #56):** vor Schritt 4 und 6 `quer/FORMAT-3D.md` → „Spannung und Wirkung“ lesen und abhaken: 3 Ideen + Beat-Sheet, hoher Einsatz, Gegenspieler, Cliffhanger je Kapitel; im Bild Handlung, Einzelbewegungen, Hintergrundfiguren mit eigenen Tätigkeiten statt Leucht-Effekten. Der A-Teil darf zwei Läufe dauern.
@@ -24,14 +26,26 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
    - Stimme da, Video fehlt → Schritte 6–11 (Freitag).
    - Angefangenes (Szene da, Stimme/Video fehlt) wird zuerst fertig gemacht, egal welcher Tag.
 
-## Ablauf (Do: Schritte 4–5, Fr: Schritte 6–11)
+## Ablauf (Do: Schritte 3b–5, Fr: Schritte 6–11)
+
+3b. **Absprung-Analyse (Pflicht vor dem Beat-Sheet, #58):** Für alle bisherigen deutschen Querformat-Folgen die Zuschauerbindung holen:
+   Ø Wiedergabedauer (s und %) und die Stellen, an denen die Kurve am stärksten fällt. Quellen der Reihe nach:
+   (1) Screenshots/Zahlen aus YouTube Studio → „Zuschauerbindung“, die Jonathan in den Chat oder nach `quer/analyse/` legt;
+   (2) vidIQ (`vidiq_channel_analytics`, nur wenn `storys4youytube` in vidIQ verbunden ist – Credits sparsam, erst `vidiq_balance`);
+   (3) sonst Zernio-Zahlen (`posten/analyse.json` auf `main`) und die eigene Struktur der alten Folgen (ruhige Stellen, Kapitelwechsel).
+   Zu jeder Absprungstelle notieren, was dort im Video passiert (Zeile aus `plan_final.json`). Ergebnis in `quer/analyse/retention.md`
+   (Tabelle je Folge + Muster). **Im Beat-Sheet liegt 5–15 s vor jeder typischen Absprungstelle (Sekunde und Prozent der Länge) eine
+   Steigerung:** Wendung, Gefahr, Enthüllung oder offene Frage. Die ersten 30 s sind immer eine solche Stelle.
 
 4. **Geschichte** (`block/quer-qNN/zeilen.py`, vorher 3 Ideen + Beat-Sheet `plan.md` nach #56): Ich-Erzählung mit dem Blockstadt-Jungen (Puck), **„In meiner Stadt …“ mit einer verrückten
    Regel** (Issue #45/#46), nur länger und mit mehr Wendungen. Regel noch nie benutzt (Liste in `taeglich/laeufe/blockstadt.md` →
    „Benutzte Regeln“ und `quer/folgen.json`), am besten in **Welten, die es schon gibt** (Blockstadt, Buntdorf, Vorstadt, Keller,
    Stube, Küche, Schule …, siehe `block/KATALOG.md`). Aufbau nach `quer/FORMAT.md`: Hook mit der Regel in Sekunde 1, Versprechen in 20 s,
    alle 60–90 s eine Wendung, 6–8 Kapitel nach Zeit, Familie („mein Papa“, „meine Oma“), kurze Sätze, kein Aufruf am Ende.
-   1350–1750 Wörter, ca. 130–170 Zeilen. Format:
+   1350–1750 Wörter, ca. 130–170 Zeilen. **Like/Abo-Satz (#58):** relativ am Anfang, direkt nach Hook und Versprechen (ca. 25–45 s,
+   vor dem ersten Kapitel), von Puck gesprochen, kurz und ehrlich, z. B. „Und wenn dir die Geschichte gefällt: Ein Like und ein Abo
+   unterstützen mich wirklich sehr – und kosten dich nichts.“ Danach sofort zurück in die Spannung (offene Frage). Am Ende kein Aufruf.
+   Format:
    ```python
    Z = [("In meiner Stadt …", "spannung"), …]        # (Text, Stimmung für tonbib.musik)
    EXTRA = {12: 0.3, …}                               # Spannungspausen (höchstens 0,45 s)
@@ -64,7 +78,8 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
     (z. B. „22:00 UHR“ / „NUR WIR“). Text auf die Seite, auf der das Motiv nicht ist (`--links`). Ansehen, ob der Text lesbar ist und nichts
     Wichtiges verdeckt. Ohne Thumbnail
     plant `quer/veroeffentlichen.py` nicht ein (es lädt es nach `youtube-upload/quer-thumbs/` und Zernio setzt es als YouTube-Cover).
-11. **Veröffentlichen:** `TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py qNN` (nächster Samstag 17:00 ±30 min),
+11. **Veröffentlichen:** `TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py qNN [--tag JJJJ-MM-TT]` (Standard nächster
+    Samstag 17:00 ±30 min; steht in `quer/folgen.json` bei der Folge `termin`, dann `--tag <termin>` – q05: Mittwoch 2026-12-23),
     Workflow „Posts einplanen“ abwarten, Log auf ✓ prüfen. In `quer/folgen.json` `veroeffentlicht.de` mit Post-ID und Zeit eintragen.
 
 ## Abschluss (jeder Lauf)

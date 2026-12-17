@@ -24,6 +24,12 @@ sondern mehr auf die Wirkung, Hintergrund, Figuren, einzelne Bewegungen.“ Lieb
 3. **Ereignisse statt Zustände:** höchstens 2 beschreibende Sätze hintereinander („Unser Haus leuchtete.“), dann muss etwas *passieren*.
    Dialoge und Figurenstimmen dürfen mehr werden (bis 12 Zeilen), wenn sie die Spannung tragen.
 
+### Absprung-Analyse und Like/Abo (Jonathan 17.12., Issue #58)
+- **Vor dem Beat-Sheet:** auswerten, wann die Leute die bisherigen Folgen im Schnitt verlassen (Ø Wiedergabedauer, stärkste Abfälle der
+  Bindungskurve, was dort passiert) → `quer/analyse/retention.md`. Kurz **vor** jeder typischen Absprungstelle passiert etwas Spannendes.
+- **Like/Abo-Satz relativ am Anfang** (nach Hook und Versprechen, ca. 25–45 s): Liken und Abonnieren unterstützt mich sehr und kostet euch
+  nichts. Ersetzt für das Querformat „Ums Abonnieren bittet nur die Beschreibung“. Am Ende weiterhin kein Aufruf.
+
 ### Bild: Wirkung statt Licht
 4. **Licht ist kein Motiv.** Keine Einstellung, die nur vom Leuchten, Glühen oder Hell/Dunkel lebt (leuchtende Fassade, Glühbirne
    in Großaufnahme, dunkle Stadt-Totale, Lichtsäulen) – höchstens 1 solche Einstellung pro Kapitel. Beleuchtung natürlich und ruhig.

@@ -74,6 +74,7 @@ def main(argv=None) -> int:
     ap.add_argument("folge", help="z. B. q01")
     ap.add_argument("--en", action="store_true", help="englische Fassung (YouTube englisch, 3. Zernio-Konto)")
     ap.add_argument("--probe", action="store_true", help="alles prüfen, nichts pushen")
+    ap.add_argument("--tag", help="fester Tag JJJJ-MM-TT statt nächster freier Samstag (z. B. Mittwoch 2026-12-23, Jonathan 17.12.)")
     a = ap.parse_args(argv)
 
     meta_all = json.loads((ROOT / "quer" / "folgen.json").read_text(encoding="utf-8"))
@@ -124,7 +125,14 @@ def main(argv=None) -> int:
     if any(p["id"] == pid for p in plan["posts"]):
         print(f"{pid} steht schon im Plan."); return 0
     serie = "quer-en" if a.en else "quer"
-    zeit = V.streuen(naechster_termin(plan["posts"], sprache, serie))
+    if a.tag:
+        h, mi = UHR[sprache]
+        basis = dt.datetime.combine(dt.date.fromisoformat(a.tag), dt.time(h, mi))
+        if basis < dt.datetime.now(V.BERLIN).replace(tzinfo=None) + dt.timedelta(hours=2):
+            print(f"NICHT eingeplant: Tag {a.tag} liegt zu nah oder in der Vergangenheit"); return 1
+    else:
+        basis = naechster_termin(plan["posts"], sprache, serie)
+    zeit = V.streuen(basis)
     if a.en:  # nie vor dem deutschen Gegenstück
         de = next((p for p in plan["posts"] if p["id"] == f"quer-yt-{a.folge}"), None)
         if de and zeit.isoformat() < de["zeit"]:
