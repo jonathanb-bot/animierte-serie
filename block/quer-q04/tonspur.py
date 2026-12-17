@@ -4,7 +4,7 @@ import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
 from tonbib import Ton
 from zeilen import stimmungen
 EN = os.environ.get("SPRACHE") == "en"
-W = {}
+W = {"17:zieht": "pulls", "51:foto": "picture", "75:schlüssel": "key", "77:aufgeschlossen": "unlocked", "86:gezogen": "pulled", "91:zange": "cutters"}
 w = lambda x, i: W.get(f"{i}:{x}", W.get(x, x)) if EN else x
 T = Ton()
 T.musik(stimmungen)

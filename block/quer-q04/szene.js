@@ -11,7 +11,7 @@ await B.laden(); const { Z, E, DAUER } = B.F;
 const PL = B.F.plan.zeilen;
 const EN_ = B.SPRACHE === "en";
 // Englische Fassung (?sprache=en): deutsche Stichwörter → englische Wörter derselben Zeile (beim Freitag-Teil ergänzen)
-const EN = {};
+const EN = { "0:aus": "out", "3:zwanzigtausend": "twenty", "9:zehn": "ten", "14:glück": "lucky", "17:zieht": "pulls", "33:vierzehn": "fourteen", "39:dreihundert": "three", "40:kühlschrank": "fridge", "41:mehrfachstecker": "strips", "49:gelächelt": "smiled", "51:foto": "picture", "54:aufrufe": "views", "57:glück": "lucky", "69:zwanzigtausend": "twenty", "74:stehen": "stopped", "75:schlüssel": "key", "77:aufgeschlossen": "unlocked", "79:kabel": "cable", "81:striche": "marks", "84:dunkel": "dark", "86:uhr": "clock", "86:zehn": "ten", "86:gezogen": "pulled", "89:oben": "upstairs", "91:zange": "cutters", "94:treppe": "stairs", "97:opa": "grandpa", "97:wand": "wall", "101:ausgegangen": "went", "106:geschickt": "sent", "109:zehn": "ten", "109:hundert": "hundred", "109:drittes": "third", "111:daneben": "next", "117:aber": "but", "117:fahrrad": "bikes", "119:dann": "then" };
 const wz = (w, i) => B.F.wz(EN_ ? (EN[i + ":" + w] ?? EN[w] ?? w) : w, i);
 const M = (i, a) => lerp(Z[i], E[i], a);          // Zeitpunkt innerhalb einer Zeile (a 0…1)
 
@@ -202,7 +202,7 @@ const LS = kasten(2600, 1400, 18, 12, 8, "#c8d2dc", "#3a4048", 14, "#e8f0ff");
   const pd = box(9.2, 0.15, 2.4, std({ color: "#2a3038", roughness: 0.3 })); pd.position.set(0, 2.18, -1.2); g.add(pd);
   for (let i = 0; i < 14; i++) { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.1, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(...[[0.3, 2.4, 0.5], [2.6, 1.8, 0.2], [0.3, 1.2, 2.6]][i % 3]) })); k.position.set(-4 + i * 0.36, 2.3, -1.9 + (i % 2) * 0.3); g.add(k); }
   for (const sx of [-3, 3]) { const sch = Al.leinwand(2.6, 1.6, { px: 512, leuchtet: true }); sch.position.set(sx, 3.35, -2.1); sch.rotation.x = -0.25; g.add(sch);
-    Al.schreibe(sch, [sx < 0 ? "STADTNETZ" : "LAST 100 %"], { bg: "#0a2a3a", fg: "#4ef0c0", font: "700 90px 'DejaVu Sans Mono', monospace" }); }
+    Al.schreibe(sch, [sx < 0 ? B.T({ de: "STADTNETZ", en: "CITY GRID" }) : B.T({ de: "LAST 100 %", en: "LOAD 100 %" })], { bg: "#0a2a3a", fg: "#4ef0c0", font: "700 90px 'DejaVu Sans Mono', monospace" }); }
   // Hebel: Sockel + Arm (dreht um x), roter Griff
   const sockel = box(1.4, 1.0, 1.2, std({ color: "#3a3f46", roughness: 0.4, metalness: 0.5 })); sockel.position.set(0, 2.7, -0.7); g.add(sockel);
   LS.hebel = new THREE.Group(); LS.hebel.position.set(0, 3.1, -0.7); g.add(LS.hebel);
@@ -219,7 +219,9 @@ const tafelZeichnen = (an, unser = 1, gruen = 0) => { const k = Math.round(an * 
   LS.tafel.userData.zeichne((x, w, h) => { x.fillStyle = "#06121e"; x.fillRect(0, 0, w, h); x.strokeStyle = "#1a3a5a"; x.lineWidth = 3; for (let i = 1; i < 16; i++) { x.beginPath(); x.moveTo(i * w / 16, 0); x.lineTo(i * w / 16, h); x.stroke(); } for (let j = 1; j < 7; j++) { x.beginPath(); x.moveTo(0, j * h / 7); x.lineTo(w, j * h / 7); x.stroke(); }
     const r = zuf(13); for (let i = 0; i < 900; i++) { const px = 40 + r() * (w - 80), py = 40 + r() * (h - 80), o = r(); if (o < an) { x.fillStyle = gruen ? "#5af07a" : "#ffd04a"; x.fillRect(px, py, 9, 9); } else { x.fillStyle = "#1a2632"; x.fillRect(px, py, 7, 7); } }
     if (unser) { x.fillStyle = "#ffb030"; x.shadowColor = "#ffb030"; x.shadowBlur = 40; x.beginPath(); x.arc(w * 0.52, h * 0.46, 22, 0, 7); x.fill(); x.shadowBlur = 0; } }); };
-const uhrZeigen = (txt, rot = false) => Al.schreibe(LS.uhr, [txt], { bg: "#0a0a0c", fg: rot ? "#ff3a2a" : "#4ef07a", font: "700 300px 'DejaVu Sans Mono', monospace" });
+// Uhren im Bild: englisch im 12-Stunden-Format (21:59 → 9:59)
+const u12 = (txt) => EN_ ? txt.replace(/^(\d\d):(\d\d)$/, (_, h, m) => `${(+h % 12) || 12}:${m}`) : txt;
+const uhrZeigen = (txt, rot = false) => Al.schreibe(LS.uhr, [u12(txt)], { bg: "#0a0a0c", fg: rot ? "#ff3a2a" : "#4ef07a", font: "700 300px 'DejaVu Sans Mono', monospace" });
 const hebel = (a) => { LS.hebel.rotation.x = lerp(-0.75, 0.75, a); };   // a 0 = oben (Strom an), 1 = unten (aus)
 const hebelGriff = () => { LS.hebel.updateMatrixWorld(true); return LS.hebel.localToWorld(V(0, 2.6, 0)); };
 
@@ -340,7 +342,7 @@ const tvBild = Al.leinwand(4.1, 2.3, { px: 1024, leuchtet: true, hell: 1.2 }); t
 tvBild.userData.zeichne((x, w, h) => LOGO.minecraft(x, w, h), "mc");
 // Wanduhr in der Stube
 const wanduhr = Al.leinwand(1.6, 0.6, { px: 512, leuchtet: true, hell: 1.3 }); wanduhr.position.copy(loc(ST, -0.2, 5.6, -5.83)); Wt.scene.add(wanduhr); wanduhr.visible = false;
-const wanduhrZ = (txt) => { wanduhr.visible = true; Al.schreibe(wanduhr, [txt], { bg: "#111", fg: "#ff3a2a", font: "700 260px 'DejaVu Sans Mono', monospace" }); };
+const wanduhrZ = (txt) => { wanduhr.visible = true; Al.schreibe(wanduhr, [u12(txt)], { bg: "#111", fg: "#ff3a2a", font: "700 260px 'DejaVu Sans Mono', monospace" }); };
 // Babybett und Baby (Rückblick), Gesetz-Plakat im Leitstand, Eis, goldenes Fahrrad, Fahrräder vor dem Kellerfenster, Laptop, Kühlschrank auf Rollen
 const babybett = O.babybett(); zm.add(babybett); babybett.visible = false;
 const baby = Fg.figur({ haut: "#f0c8a0", hemd: "#f8e8a0", hose: "#f8e8a0", haare: "#5a3418", frisur: "glatze", baby: true, skala: 0.45, ...S });
@@ -565,7 +567,7 @@ sh(E[53] + 0.4, (t, q) => { nacht(); hausLeuchtet(1); kamera.fahrt(q, DOOR(0, 26
 // 54 Nach einer Stunde achtzig Millionen Aufrufe (Bens Handy)
 sh(E[54] + 0.1, (t, q) => { stube(); sofaSitz(ben, -0.9, "staunen", { armR: 1.3, armRz: -0.3 }); sofaSitz(ich, 0.6, "staunen", { kopfDreh: -0.5 }); handyHand(ben, true, 0.1, 0.2);
   seite((x, w, h) => { x.fillStyle = "#02040a"; x.fillRect(0, 0, w, h); const gr = x.createRadialGradient(w / 2, h * 0.38, 0, w / 2, h * 0.38, 60); gr.addColorStop(0, "#ffe6a0"); gr.addColorStop(1, "rgba(255,160,40,0)"); x.fillStyle = gr; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#fff"; x.font = "900 46px sans-serif"; x.textAlign = "center"; x.fillText("❤ 12 Mio", w / 2, h * 0.78); x.fillText("👁 80 Mio", w / 2, h * 0.88); }, "viral");
+    x.fillStyle = "#fff"; x.font = "900 46px sans-serif"; x.textAlign = "center"; x.fillText(EN_ ? "❤ 12M" : "❤ 12 Mio", w / 2, h * 0.78); x.fillText(EN_ ? "👁 80M" : "👁 80 Mio", w / 2, h * 0.88); }, "viral");
   Z_.zaehler = { wert: Math.round(B.zaehlen(t, Z[54] + 0.3, wz("aufrufe", 54), 0, 80000000)), farbe: "gelb", vorzeichen: false, einheit: B.T({ de: " Aufrufe", en: " views" }) };
   nah(q, ben, 4.6, 0.6, 0.0, 46); RAUM_L(); wisch(t, 54); });
 // 55 Reporter aus Amerika, Japan, Brasilien vor unserer Tür, Hubschrauber
@@ -800,7 +802,7 @@ sh(E[120] + 0.1, (t, q) => { satZeichnen(1, ease((t - Z[120] - 1.0) / 2.5)); kam
 sh(E[121] + 0.4, (t, q) => { nacht("an"); hausLeuchtet(1); kamera.fahrt(q, DOOR(-10, 16, -40), DOOR(-8, 18, -36), DOOR(0, 22, 0), DOOR(0, 24, 0), 50); GOLD_L(); Z_.vignette = 0.5; wisch(t, 121); });
 // 122 Opa geht jetzt jeden Abend um zehn ins Bett – zum ersten Mal seit acht Jahren
 const opaBett = (ges = "schlaf") => { opa.visible = true; opa.position.copy(ZI(-2.2, 2.35, -0.6)); opa.rotation.set(0, RZ + Math.PI, 0); Fg.pose(opa, { liegen: 1, ges }); Rq.ZIMMER.decke.visible = true; };
-sh(E[122] + 0.1, (t, q) => { STROM_AN(); Rq.ZIMMER.lichterkette.visible = true; Rq.ZIMMER.schirm.material = Rq.ZIMMER.schirmAn; Rq.ZIMMER.licht.intensity = 10; Rq.ZIMMER.licht.color.set("#ffb060"); Wt.hemi.intensity = 0.35; Rq.weckerZeichnen("22:00", true);
+sh(E[122] + 0.1, (t, q) => { STROM_AN(); Rq.ZIMMER.lichterkette.visible = true; Rq.ZIMMER.schirm.material = Rq.ZIMMER.schirmAn; Rq.ZIMMER.licht.intensity = 10; Rq.ZIMMER.licht.color.set("#ffb060"); Wt.hemi.intensity = 0.35; Rq.weckerZeichnen(u12("22:00"), true);
   opaBett(t < Z[122] + 1.2 ? "muede" : "schlaf"); kamera.fahrt(q, ZI(0.8, 4.6, 0.6), ZI(0.5, 4.3, 1.2), ZI(-2.2, 2.6, 3.2), ZI(-2.2, 2.5, 3.4), 48); licht(0.5, "#ffc890", 0.4, "#8aa0ff"); wisch(t, 122); });
 // 123 Unten im Keller steht immer noch sein altes Fahrrad
 sh(E[123] + 0.1, (t, q) => { keller(0.25); KE.auf(0); KE.an(1.5); kamera.fahrt(q, KEL(-4.6, 4.0, 5.2), KEL(-3.6, 3.6, 4.4), KEL(1.2, 1.8, 0.6), KEL(1.2, 2.0, 0.6), 48); licht(0.35, "#ffc070", 0.3, "#8aa0ff"); wisch(t, 123); });
@@ -809,7 +811,7 @@ sh(E[124] + 0.1, (t, q) => { keller(0.55); KE.auf(0); KE.an(1.5); kellerIch(t, 0
 // 125 Nicht für den Strom – den haben wir jetzt genug
 sh(E[125] + 0.3, (t, q) => { keller(0.75); KE.auf(0); KE.an(1.5); kellerIch(t, 0.7, "froh", ichPyj); kamera.fahrt(q, KEL(2.6, 5.6, 3.2), KEL(2.6, 6.0, 2.6), KE.birne.getWorldPosition(V(0, 0, 0)).add(V(0, -0.6, 0)), KE.birne.getWorldPosition(V(0, 0, 0)), 40); GOLD_L(); wisch(t, 125); });
 // 126 Sondern damit es bei Opa nie dunkel wird (Opas Lampe leuchtet, er schläft, Kamera fährt zum Fenster hinaus auf die leuchtende Stadt)
-sh(DAUER + 1, (t, q) => { STROM_AN(); Rq.ZIMMER.lichterkette.visible = true; Rq.ZIMMER.schirm.material = Rq.ZIMMER.schirmAn; Rq.ZIMMER.licht.intensity = 12; Rq.ZIMMER.licht.color.set("#ffb060"); Wt.hemi.intensity = 0.35; Rq.weckerZeichnen("22:00", true);
+sh(DAUER + 1, (t, q) => { STROM_AN(); Rq.ZIMMER.lichterkette.visible = true; Rq.ZIMMER.schirm.material = Rq.ZIMMER.schirmAn; Rq.ZIMMER.licht.intensity = 12; Rq.ZIMMER.licht.color.set("#ffb060"); Wt.hemi.intensity = 0.35; Rq.weckerZeichnen(u12("22:00"), true);
   opaBett("schlaf"); kamera.fahrt(q, ZI(0.8, 4.4, 1.4), ZI(1.8, 6.0, -2.4), ZI(-2.2, 2.6, 3.4), ZI(-2.2, 2.4, 2.0), 50); licht(0.5, "#ffc890", 0.4, "#8aa0ff"); wisch(t, 126); });
 
 B.start({ eigeneAutos: true,
