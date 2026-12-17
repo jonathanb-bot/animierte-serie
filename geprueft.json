@@ -2580,6 +2580,12 @@
    "bild_s": 84.57,
    "ton_s": 84.56,
    "lufs": -16.4
+  },
+  "taeglich/block-b18.mp4": {
+   "ok": true,
+   "bild_s": 75.4,
+   "ton_s": 75.39,
+   "lufs": -16.6
   }
  },
  "serien": {
@@ -3032,6 +3038,10 @@
   "block-b17-en": {
    "titel": "I was 8 – and soldiers chased me through the jungle",
    "datei": "taeglich/block-b17-en.mp4"
+  },
+  "block-b18": {
+   "titel": "Ich habe die Zeit angehalten – eine ganze Woche",
+   "datei": "taeglich/block-b18.mp4"
   }
  },
  "taeglich_staffeln": {
