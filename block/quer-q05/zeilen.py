@@ -134,3 +134,4 @@ KAPITEL = [(0, 'Freitag, 18:00 – noch 48 Stunden'),
            (70, 'Samstag, 23:00 – noch 19 Stunden'),
            (83, 'Sonntag, 6:00 – noch 12 Stunden'),
            (91, 'Sonntag, 17:55 – noch 5 Minuten')]
+zeilen = [z for z, _ in Z]; stimmungen = [s for _, s in Z]

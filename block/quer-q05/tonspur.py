@@ -1,0 +1,75 @@
+# Ton q05 „Lachen = 1 €“: Musik nach Stimmung je Zeile (fester Hintergrundsound, Issue #44), Geräusche, Stimme 12 LU darüber (unbearbeitet, Issue #41)
+import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
+from tonbib import Ton
+from zeilen import stimmungen
+T = Ton()
+T.musik(stimmungen)
+Z = T.Z
+def sicher(f):
+    try: f()
+    except Exception as e: print("Geräusch übersprungen:", e)
+def wz(w, i, d=0.0): return T.wz(w, i) + d
+# Hook: Lachen, Eis fällt, Uhr springt an, Bagger
+T.jubel(Z[0] + 1.6, 1.6)
+sicher(lambda: T.fx(wz("Weinen", 1), T.zisch(0.3), 0.04))
+sicher(lambda: T.uhr(wz("achtundvierzig", 2), 3.0))
+T.fx(Z[3] + 0.3, T.brumm(3.0, 45), 0.06)
+T.uhr(Z[5], 3.0, 0.05)
+T.jubel(Z[7] + 1.0, 3.0)
+# Freitag 18:00: Bagger rollt, Limousine, Nägel, Uhr tickt
+T.fx(Z[8] + 0.2, T.brumm(4.0, 42), 0.08); sicher(lambda: T.fx(wz("hält", 8), T.zisch(0.6), 0.05))
+T.fx(Z[9] + 0.3, T.klick(0.8), 0.06); T.schritte(Z[9] + 0.8, 3.0)
+for k in range(4): sicher(lambda k=k: T.fx(wz("nagelt", 10) + k * 0.35, T.klick(1.0), 0.12))
+sicher(lambda: T.uhr(wz("rückwärts", 10), 2.5))
+sicher(lambda: T.fx(wz("rote", 14), T.piep(500, 0.25), 0.05))
+T.jubel(Z[15] + 0.6, 2.2)
+T.fx(Z[16] + 0.4, T.brumm(2.6, 48), 0.06)
+# Freitag 19:00: Lacher, Plus-Töne, Geld fliegt weg
+T.jubel(Z[18] + 0.2, 2.4)
+for k in range(3): sicher(lambda k=k: T.fx(wz("plus", 18) + k * 1.1, T.piep(1600, 0.1), 0.05))
+T.jubel(Z[19] + 0.2, 1.8)
+T.fx(Z[20] + 0.3, T.brumm(1.6, 55), 0.05)
+sicher(lambda: T.glitzer(wz("weggeflogen", 22) - 0.4, 2.6))
+sicher(lambda: T.fx(wz("weggeflogen", 22) - 0.4, T.sweep(1400, 300, 1.4), 0.03))
+# Samstag 7:00: Einkaufswagen rast, keine Bremsen, Gemüsestand, Brunnen, Lachen
+T.fx(Z[24] + 0.2, T.rausch(6.0, 300, 1600), 0.03); T.fx(Z[25], T.rausch(5.6, 300, 1800), 0.035)
+T.schritte(Z[26], 2.8, 0.22, 0.1)
+sicher(lambda: T.fx(wz("Gemüsestand", 28), T.boom(0.6), 0.1)); sicher(lambda: T.fx(wz("Brunnen", 28), T.boom(0.9), 0.14)); sicher(lambda: T.fx(wz("Brunnen", 28) + 0.1, T.rausch(1.4, 800, 6000), 0.05))
+T.jubel(Z[30] + 0.2, 3.6); T.jubel(Z[31] + 0.2, 2.0)
+sicher(lambda: T.glitzer(wz("plus", 31), 1.4))
+# Samstag 10:00: Laden, Ballons, Hund, Schlange, Clowns, Sturz
+T.fx(Z[34] + 0.4, T.glocke(84, 0.8), 0.05); T.jubel(Z[35] + 1.8, 1.6); T.jubel(Z[36] + 1.4, 2.4)
+T.jubel(Z[38] + 2.6, 1.4); T.jubel(Z[40] + 0.6, 2.0)
+T.jubel(Z[41] + 1.0, 2.0); T.schritte(Z[42] + 0.4, 4.0, 0.16, 0.06)
+for k in range(6): T.fx(Z[43] + 0.3 + k * 0.28, T.boom(0.35), 0.06)
+T.jubel(Z[43] + 1.0, 4.0)
+T.uhr(Z[48], 3.0, 0.06)
+# Samstag 20:00: Show, Jonglieren, Kanone, Zwiebeln, Weinen
+T.jubel(Z[49] + 0.2, 3.6); T.jubel(Z[51] + 0.2, 4.0); T.jubel(Z[52] + 0.2, 4.4)
+for k in range(3): sicher(lambda k=k: T.fx(wz(["Drei", "Zwei", "Eins"][k], 55), T.piep(880, 0.18), 0.05))
+sicher(lambda: T.fx(wz("Bumm", 56), T.boom(2.2), 0.3)); sicher(lambda: T.fx(wz("Bumm", 56) + 0.05, T.rausch(2.2, 200, 3000), 0.06))
+T.fx(Z[59] + 0.6, T.rausch(0.5, 800, 3000), 0.03); T.fx(Z[59] + 2.0, T.rausch(0.5, 800, 3000), 0.03)
+for k in range(5): sicher(lambda k=k: T.fx(wz("Minus", 62) + k * 0.9, T.piep(300, 0.22), 0.05))
+T.fx(Z[65] + 0.8, T.klick(0.8), 0.05); sicher(lambda: T.fx(wz("eingestiegen", 65), T.klick(1.0), 0.07))
+T.uhr(Z[68] + 0.4, 3.6, 0.06)
+# Nacht: Kiste geht auf, Rückblende Aula (600 Kinder lachen)
+sicher(lambda: T.fx(wz("aufgemacht", 69) - 0.2, T.knurren(0.6, 0.6), 0.05))
+T.jubel(Z[75] + 0.2, 3.0)
+sicher(lambda: T.fx(wz("Kissen", 74) + 0.2, T.brumm(0.8, 70), 0.05))
+# Sonntag: Schere, Pumpe, Bagger quietscht, Menge, Livestream
+for k in range(4): T.fx(Z[83] + 1.2 + k * 0.5, T.zisch(0.25), 0.05)
+for k in range(5): T.fx(Z[84] + 0.4 + k * 0.7, T.zisch(0.35), 0.05)
+sicher(lambda: T.fx(wz("quietscht", 86), T.sweep(2400, 1800, 0.7), 0.04)); T.fx(Z[86] + 0.6, T.brumm(4.0, 42), 0.08)
+T.jubel(Z[87] + 0.4, 4.0)
+# Finale: Schaufel, Rennen, Pups, Stille, Lachen, Zahlen, Konfetti
+T.fx(Z[91] + 0.2, T.brumm(3.0, 40), 0.08); T.fx(Z[91] + 0.4, T.sweep(300, 500, 2.4), 0.03)
+T.schritte(Z[92], 4.0, 0.2, 0.1); T.schritte(Z[93], 5.0, 0.2, 0.08); T.uhr(Z[94], 3.6, 0.07)
+def pups(t0):
+    T.fx(t0, T.brumm(1.7, 38), 0.2); T.fx(t0, T.sweep(190, 60, 1.7), 0.1); T.fx(t0 + 0.05, T.rausch(1.5, 60, 420), 0.08)
+sicher(lambda: pups(wz("gepupst", 99) - 1.4))
+sicher(lambda: T.voegel(wz("Rathaus", 99), 2.4))
+T.jubel(Z[101] + 0.5, 2.0); T.jubel(Z[102] + 0.2, 4.0); T.jubel(Z[103] + 0.2, 5.0); T.jubel(Z[104] + 0.2, 5.0)
+for k in range(3): sicher(lambda k=k: T.glitzer(wz(["zehntausend", "hunderttausend", "Million"][k], 104) - 0.3, 1.2))
+sicher(lambda: T.fx(wz("Schulden", 105), T.glocke(84, 1.6), 0.06)); T.jubel(Z[105] + 2.0, 3.0)
+T.jubel(Z[108] + 1.0, 4.0)
+T.mischen()
