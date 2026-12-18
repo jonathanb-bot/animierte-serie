@@ -758,7 +758,7 @@ sh(E[103] + 0.1, (t, q) => { finale(t, { modus: "lachen", zuschauer: Math.round(
 // 104 Über Opas Kopf explodieren die Zahlen: +10.000, +100.000, +1.000.000
 sh(E[104] + 0.1, (t, q) => { finale(t, { modus: "lachen", grauGes: "lachen" }); riese(BUE(-1.8, 0.1, 1.2).sub(DG.position), 0.4, 1); stell(opa, BUE(-1.8, 0.55, 1.2), Math.PI / 2 + Math.PI, { sitz: 1, ges: "lachen", armL: 2.6, armR: 2.6 });
   const w = t < wz("hunderttausend", 104) ? 10000 : t < wz("Million", 104) - 0.2 ? 100000 : 1000000; kz(opa, "+" + B.euro(w, false) + " €", "#4ef07a", 1.3 + 0.3 * Math.log10(w / 10000));
-  zaehler(Math.round(B.zaehlen(t, Z[104], E[104], -293600, 1000000 - 293600))); nahK(q, opa, 7.2, 1.6, 1.4, 48); wisch(t, 104); });
+  zaehler(Math.round(B.zaehlen(t, Z[104], E[104], -293600, 1000000 - 293600))); { const k = Fg.kopfPos(opa); { const k = Fg.kopfPos(opa); kamera.fahrt(q, k.clone().add(V(-2.6, 0.6, 4.8)), k.clone().add(V(-2.4, 0.7, 4.4)), k.clone().add(V(0, 1.3, 0)), k.clone().add(V(0, 1.5, 0)), 52); } } wisch(t, 104); });
 // 105 17:59:58 – Schulden weg, Miete bezahlt: Uhr bleibt stehen, Familie springt, Konfetti (echtes!)
 sh(E[105] + 0.1, (t, q) => { baeckereiTag(t, { uhrSek: 2, ohne: [0, 1, 2, 3, 4] }); baggerSetzen(4.5, BZ, -Math.PI / 2, lerp(1, 0.1, ease((t - wz("Schulden", 105)) / 2))); Rq.konfettiSetzen(t, t > wz("Schulden", 105)); Rq.konfettiW.position.copy(VOR(4, 0, 0));
   Z_.zaehler = { wert: t > wz("Schulden", 105) ? B.T({ de: "+10.000 € MIETE ✓", en: "+€10,000 RENT ✓" }) : "17:59:58", farbe: t > wz("Schulden", 105) ? "gruen" : "gelb", einheit: "" };
@@ -778,6 +778,9 @@ sh(DAUER + 1, (t, q) => { tag(); TAG_L(); Wt.U.uAbend.value = 1; Wt.hemi.color.s
   kamera.fahrt(q, PLATZ(18, 5.0, 2), PLATZ(15, 12, -2), kp.clone().add(V(0, 2.6, 0)), kp.clone().add(V(0, 2, 0)), 48); wisch(t, 108); });
 
 
+// Nur fürs Thumbnail (nach dem Videoende, wird nicht gerendert): ich auf der Bühne neben dem Riesenfurzkissen, dahinter 10.000 Menschen
+sh(DAUER + 6, (t, q) => { tag(); TAG_L(); Wt.U.uAbend.value = 0.7; Wt.hemi.color.set("#ffd8c0"); BUEHNE.visible = true; MASSE.setzen(t, { modus: "jubel", blick: { x: 56, z: 0 } }); riese(BUE(-1.6, 0.1, -5.0).sub(DG.position), 0.9, 0); RIESE.scale.setScalar(1.1);
+  const kp = BUE(3.0, 6.2, 3.4); stell(ich, BUE(-2.8, 0, -1.4), richt(BUE(-2.8, 0, -1.4), kp) - 0.3, { ges: "staunen", armL: 1.4, armLz: 0.4, armR: 0.5 }); kamera.fahrt(0, kp, kp, BUE(-12, 0.6, -1.4), BUE(-12, 0.6, -1.4), 50); });
 B.start({ eigeneAutos: true, nach: (t) => { masseFrei(t); if (LETZT) LETZT(); FILL.intensity = FILL_S; if (FILL_S) FILL.position.copy(Wt.cam.position).add(V(0, 1.2, 0)); },
   grund: (t) => { LETZT = null; FILL_S = 0; Wt.autosSetzen(t, 1e9, new Set(), () => true); BAGGER.visible = false; UHR.visible = UHR_K.visible = false; limo.visible = false; BUCH.visible = false; WAGEN.visible = false; GSTAND.visible = false;
     GFLUG.forEach(g => g.visible = false); SAHNE.forEach(s => s.visible = false); HUND.visible = false; nase.visible = false; BROTE.forEach(b => b.visible = false); GRIM.forEach(g => g.visible = false);

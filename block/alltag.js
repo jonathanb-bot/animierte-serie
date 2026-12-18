@@ -392,7 +392,9 @@ export const KRANKENHAUS = (() => { const R = raum("krankenhaus", -600, -1800, 1
 // Pro Bild aufrufen: kopfzahl(figurOderPosition, "12.000", { farbe, groesse }). Immer zur Kamera gedreht, wird pro Bild zurückgesetzt.
 const KZ_TEX = new Map(); const KZ = []; let kzN = 0;
 const kzTex = (text, farbe) => { const k = text + farbe; if (KZ_TEX.has(k)) return KZ_TEX.get(k); const c = document.createElement("canvas"); c.width = 512; c.height = 160; const x = c.getContext("2d");
-  x.font = "900 120px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 22; x.strokeStyle = "#0a0a0a"; x.strokeText(text, 256, 86); x.fillStyle = farbe; x.fillText(text, 256, 86);
+  // 18.12. (q05): lange Texte („−293.600 €“, „+1.000.000 €“) wurden links/rechts abgeschnitten → Schrift nur dann verkleinern, wenn sie nicht passt (kurze Texte bleiben pixelgleich)
+  let fs = 120; x.font = `900 ${fs}px 'Inter Display', Inter, sans-serif`; while (fs > 40 && x.measureText(text).width > 512 - 44) { fs -= 4; x.font = `900 ${fs}px 'Inter Display', Inter, sans-serif`; }
+  x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 22 * fs / 120; x.strokeStyle = "#0a0a0a"; x.strokeText(text, 256, 86); x.fillStyle = farbe; x.fillText(text, 256, 86);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; KZ_TEX.set(k, t); return t; };
 export const kopfzahl = (wer, text, { farbe = "#4ef07a", groesse = 1, hoehe = 2.3 } = {}) => {
   let s2 = KZ[kzN]; if (!s2) { s2 = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false })); s2.renderOrder = 5; scene.add(s2); KZ.push(s2); } kzN++;
