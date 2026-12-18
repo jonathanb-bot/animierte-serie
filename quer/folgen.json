@@ -235,7 +235,15 @@
     "familie",
     "furzkissen",
     "deutsch"
-   ]
+   ],
+   "laenge_s": 544,
+   "thumbnail": {
+    "text": [
+     "10.000 LEUTE",
+     "1 FURZKISSEN"
+    ],
+    "motiv": "ich auf der Bühne neben dem Riesenfurzkissen, dahinter die Menge (eigene Thumbnail-Einstellung nach Videoende in szene.js, t = Dauer + 3)"
+   }
   },
   {
    "id": "q06",
