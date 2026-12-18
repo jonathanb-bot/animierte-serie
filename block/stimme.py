@@ -88,6 +88,9 @@ FIGUREN = {
              "a mother around forty: warm, natural female voice, lively, like a real mom in everyday life, not reading aloud"),
     "papa": ("Orus", "ein Vater um die 40: tiefe, warme, volle Männerstimme, natürlich wie ein echter Papa im Alltag, nicht vorgelesen",
              "a father around forty: deep, warm, full male voice, natural like a real dad in everyday life, not reading aloud"),
+    # q05 (18.12.): Gegenspieler Herr Grau, reicher alter Vermieter – kühl und knapp, aber natürlich (keine Effekte, #41)
+    "grau": ("Algenib", "ein reicher, strenger alter Mann um die 70: tiefe, kühle, knappe Stimme, ruhig und bestimmt, natürlich, nicht vorgelesen, nicht übertrieben böse",
+             "a rich, stern old man around seventy: deep, cool, clipped voice, calm and firm, natural, not reading aloud, not cartoonishly evil"),
 }
 
 
