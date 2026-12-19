@@ -535,7 +535,60 @@
    },
    "erkenntnis": "YouTube de bleibt stärkstes Konto (2.357, b09 Rollentausch Kind/Eltern 8.864). Wunsch-Regeln mit Geld/Vorteil fürs Kind tragen (v02, b09, b10). Instagram de fällt (859, neue Folgen ~600, Abbruch 31–34 % bei langem Doppelsatz-Einstieg). Lücke 08.–11.12. ohne Folge, b12 EN fehlt.",
    "vidiq_credits_danach": 154
+  },
+  {
+   "datum": "2026-12-19T09:42",
+   "quelle": "Wochenanalyse (Zernio 516 Posts; vidIQ storys4youytube verbunden, 4 Abrufe, 79 → 59 Credits)",
+   "tiktok": {
+    "follower": 81,
+    "median_letzte_20": 664,
+    "median_neu": 657,
+    "neu_woche": "b13 657, b14 729, b15 718, cfp01 232, b16 237, b17 235, b18 751",
+    "schwelle": "zweite Welle nur ab 10 s ≥ ~25 %"
+   },
+   "instagram": {
+    "follower": 40,
+    "aufrufe_30_tage": 39541,
+    "reichweite_30_tage": 22942,
+    "median_letzte_20": 728,
+    "median_neu": 729,
+    "neu_woche": "b14 1.809, b15 1.470, b13 729, b16 685, b17 164, b18 158, cfp01 170"
+   },
+   "youtube": {
+    "kanal": "storys4youytube",
+    "abonnenten": 150,
+    "aufrufe_30_tage": 66272,
+    "minuten_30_tage": 83471,
+    "abos_30_tage": "+169/-31",
+    "median_letzte_20": 2291,
+    "median_neu": 1845,
+    "neu_woche": "b13 3.568, b14 3.390, b15 1.845, cfp01/b16/b17/b18 ~1.390",
+    "quer_q03": 15070,
+    "quer_q04": 3138
+   },
+   "tiktok_eng": {
+    "follower": 5,
+    "median_letzte_20": 686,
+    "median_neu": 696,
+    "trend": "seit 15.12. fünf Folgen bei 238–250"
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 9735,
+    "median_letzte_20": 197,
+    "median_neu": 197,
+    "ausreisser": "b14 1.622"
+   },
+   "youtube_eng": {
+    "follower": 60,
+    "aufrufe_30_tage": 19575,
+    "minuten_30_tage": 10876,
+    "median_letzte_20": 1049,
+    "median_neu": 1119
+   },
+   "erkenntnis": "Reichweite entscheidet sich in der ersten Testrunde: TikTok zweite Welle nur ab 10 s ≥ ~25 %, YouTube Tag 2 nur ab ~55–60 % Ø Wiedergabe. Neue Arten (cfp01, b16, b17 Geschichte) verlieren zwischen 3 und 6 s 20–27 Punkte (Satz 2 nur Stimmung) und bleiben bei ~240 (TikTok) / ~1.390 (YT de). b18 Was wäre wenn schafft die Welle (751). Rollentausch/Wunsch-Regeln weiter am stärksten (b14 IG de 1.809). YouTube de wächst stark durch Querformat q03 (15.070, +169 Abos/30 Tage). 18.12. ohne Folge.",
+   "vidiq_credits_danach": 59
   }
  ],
- "letzte_analyse": "taeglich/analyse/2026-12-12-woche.md"
+ "letzte_analyse": "taeglich/analyse/2026-12-19-woche.md"
 }
