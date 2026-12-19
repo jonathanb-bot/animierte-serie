@@ -3015,7 +3015,18 @@
      "blocky"
     ],
     "kommentar_frage": "What would you have done first that night?",
-    "stimme": "Erzähler Orus (neutral, Geschichte), Papa Charon, Opa Gacrux – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Orus (neutral, Geschichte), Papa Charon, Opa Gacrux – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b19-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-20T03:31:00",
+      "instagram": "2026-12-19T18:55:00",
+      "youtube": "2026-12-19T20:24:00"
+     },
+     "lufs": -16.4,
+     "dauer_s": 81.43
+    },
+    "endkontrolle": "19.12.: MP4 1080×1920 30 fps 81,5 s, 59 MB; Kontaktbogen 0,5 s (163 Bilder): Text im Bild englisch (1989 · BERLIN, 96 MILES, 28 YEARS, NOV 9 · 6:57 PM, PRESS CONFERENCE · LIVE, TRAVEL ALLOWED, STARTING WHEN?, “IMMEDIATELY, WITHOUT DELAY.”, IMMEDIATELY?!, THOUSANDS, NO ORDERS, 10:00/11:00/11:30 PM, OPEN THE GATE!, OPEN!, BORDER CROSSING, DAYS LATER, CLINK!, 100 DM, TRAVEL RULES / VALID FROM NOV 10, 1989, 4:00 AM, TOMORROW!, 1 WORD TOO EARLY); dieselben Korrekturen wie DE; nichts ineinander; entflackern 0 Stellen; ASR en 0,99, alle 18 Zeilen erkannt; erstes Bild hell (67); Abstand Stimme–Hintergrund 12 LU, −16,4 LUFS ohne Begrenzer"
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b19.mp4",
