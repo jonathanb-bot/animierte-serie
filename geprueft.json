@@ -2598,6 +2598,12 @@
    "bild_s": 81.83,
    "ton_s": 81.81,
    "lufs": -17.4
+  },
+  "taeglich/block-b19-en.mp4": {
+   "ok": true,
+   "bild_s": 81.43,
+   "ton_s": 81.43,
+   "lufs": -16.4
   }
  },
  "serien": {
@@ -3062,6 +3068,10 @@
   "block-b19": {
    "titel": "Ein falsches Wort öffnete die Berliner Mauer",
    "datei": "taeglich/block-b19.mp4"
+  },
+  "block-b19-en": {
+   "titel": "One wrong word opened the Berlin Wall",
+   "datei": "taeglich/block-b19-en.mp4"
   }
  },
  "taeglich_staffeln": {
