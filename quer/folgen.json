@@ -1,259 +1,268 @@
 {
- "_info": "Querformat-Serie (Jonathan 17.11., Issue #37). Pro Folge: id, titel/beschreibung/tags (deutsch) und en{titel,beschreibung,tags}. Reihenfolge = Produktionsreihenfolge, Vorlage-Muster aus quer/vorlagen.md. Ab q03 im 3D-Stil (quer/FORMAT-3D.md, 27.11.): Ich-Erzählung „In meiner Stadt …“ mit einer verrückten Regel, Ordner block/quer-qNN/, Felder welt/regel; Vorschläge vor dem Lauf gegen „Benutzte Regeln“ (taeglich/laeufe/blockstadt.md) prüfen. Alte 2D-Ideen unter arbeitstitel_2d.",
- "folgen": [
-  {
-   "id": "q01",
-   "arbeitstitel": "Du wachst auf und bist der LETZTE Mensch in deiner Stadt",
-   "muster": "Du-Prämisse letzter Mensch (Strich Erklärt 138-fach, Team Laki 134 Tsd.)",
-   "kapitel": "Minute 0 · Stunde 1 · Stunde 6 · Tag 2 · Tag 5 · Tag 9 · Tag 14",
-   "titel": "Du wachst auf und bist der LETZTE Mensch in deiner Stadt (14 Tage allein)",
-   "beschreibung": "Dein Wecker klingelt nicht. Der Kaffee deiner Mama ist noch warm, aber sie ist weg. Wie alle. 14 Tage allein in einer Stadt für eine Million Menschen: kein Strom, kein Netz, kein Mensch. Bis im Radio etwas klopft.",
-   "tags": [
-    "was wäre wenn",
-    "letzter mensch",
-    "animation",
-    "geschichte",
-    "überleben",
-    "du allein",
-    "story",
-    "deutsch"
-   ],
-   "en": {
-    "titel": "You Wake Up and You're the LAST Person in Your City (14 Days Alone)",
-    "beschreibung": "Your alarm doesn't go off. Your mom's coffee is still warm, but she's gone. Like everyone. 14 days alone in a city built for a million people: no power, no signal, no people. Until something knocks on the radio.",
-    "tags": [
-     "what if",
-     "last person on earth",
-     "animation",
-     "story",
-     "survival",
-     "alone",
-     "storytime"
-    ]
-   },
-   "veroeffentlicht": {
-    "de": {
-     "post": "quer-yt-q01",
-     "zernio_id": "6afcfac8043b55c66f22622c",
-     "zeit": "2026-11-18T17:26",
-     "laenge_s": 486.8,
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q01/quer-q01.mp4"
+  "_info": "Querformat-Serie (Jonathan 17.11., Issue #37). Pro Folge: id, titel/beschreibung/tags (deutsch) und en{titel,beschreibung,tags}. Reihenfolge = Produktionsreihenfolge, Vorlage-Muster aus quer/vorlagen.md. Ab q03 im 3D-Stil (quer/FORMAT-3D.md, 27.11.): Ich-Erzählung „In meiner Stadt …“ mit einer verrückten Regel, Ordner block/quer-qNN/, Felder welt/regel; Vorschläge vor dem Lauf gegen „Benutzte Regeln“ (taeglich/laeufe/blockstadt.md) prüfen. Alte 2D-Ideen unter arbeitstitel_2d.",
+  "folgen": [
+    {
+      "id": "q01",
+      "arbeitstitel": "Du wachst auf und bist der LETZTE Mensch in deiner Stadt",
+      "muster": "Du-Prämisse letzter Mensch (Strich Erklärt 138-fach, Team Laki 134 Tsd.)",
+      "kapitel": "Minute 0 · Stunde 1 · Stunde 6 · Tag 2 · Tag 5 · Tag 9 · Tag 14",
+      "titel": "Du wachst auf und bist der LETZTE Mensch in deiner Stadt (14 Tage allein)",
+      "beschreibung": "Dein Wecker klingelt nicht. Der Kaffee deiner Mama ist noch warm, aber sie ist weg. Wie alle. 14 Tage allein in einer Stadt für eine Million Menschen: kein Strom, kein Netz, kein Mensch. Bis im Radio etwas klopft.",
+      "tags": [
+        "was wäre wenn",
+        "letzter mensch",
+        "animation",
+        "geschichte",
+        "überleben",
+        "du allein",
+        "story",
+        "deutsch"
+      ],
+      "en": {
+        "titel": "You Wake Up and You're the LAST Person in Your City (14 Days Alone)",
+        "beschreibung": "Your alarm doesn't go off. Your mom's coffee is still warm, but she's gone. Like everyone. 14 days alone in a city built for a million people: no power, no signal, no people. Until something knocks on the radio.",
+        "tags": [
+          "what if",
+          "last person on earth",
+          "animation",
+          "story",
+          "survival",
+          "alone",
+          "storytime"
+        ]
+      },
+      "veroeffentlicht": {
+        "de": {
+          "post": "quer-yt-q01",
+          "zernio_id": "6afcfac8043b55c66f22622c",
+          "zeit": "2026-11-18T17:26",
+          "laenge_s": 486.8,
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q01/quer-q01.mp4"
+        },
+        "en": {
+          "post": "quer-yt-q01-en",
+          "zernio_id": "6afd0e666d9625c4a0fc72a2",
+          "zeit": "2026-11-18T23:02",
+          "laenge_s": 484.3,
+          "konto": "zernio:3",
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q01-en/quer-q01-en.mp4"
+        }
+      }
     },
-    "en": {
-     "post": "quer-yt-q01-en",
-     "zernio_id": "6afd0e666d9625c4a0fc72a2",
-     "zeit": "2026-11-18T23:02",
-     "laenge_s": 484.3,
-     "konto": "zernio:3",
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q01-en/quer-q01-en.mp4"
-    }
-   }
-  },
-  {
-   "id": "q02",
-   "arbeitstitel": "72 Stunden im Hochhaus eingeschlossen (Stunde für Stunde)",
-   "muster": "Ich/Du-Überleben + Zeitgerüst (Infographics „Trapped Underwater“)",
-   "kapitel": "Minute 0 · Stunde 1 · Stunde 6 · Stunde 20 · Stunde 33 · Stunde 48 · Stunde 64 · Stunde 71 · Stunde 72",
-   "titel": "Du bist 72 STUNDEN im Hochhaus eingeschlossen (Stunde für Stunde)",
-   "beschreibung": "Sonntagnachmittag, Rommé bei deinem Opa im 16. Stock. Dann bebt die Erde. Die Treppe ist weg, kein Strom, kein Wasser, kein Netz – und Opas Tabletten werden knapp. 72 Stunden, Stunde für Stunde: wie du überlebst, wen du nebenan findest und warum am Ende alles an einem einzigen Geräusch hängt.",
-   "tags": [
-    "was wäre wenn",
-    "erdbeben",
-    "hochhaus",
-    "eingeschlossen",
-    "überleben",
-    "animation",
-    "geschichte",
-    "72 stunden",
-    "deutsch"
-   ],
-   "en": {
-    "titel": "You're Trapped in a High-Rise for 72 HOURS (Hour by Hour)",
-    "beschreibung": "Sunday afternoon, playing rummy at your grandpa's place on the 16th floor. Then the earthquake hits. The stairs are gone. No power, no water, no signal, and Grandpa's pills are running out. 72 hours, hour by hour: how you survive, who you find next door, and why in the end everything depends on a single sound.",
-    "tags": [
-     "what if",
-     "earthquake",
-     "trapped",
-     "high-rise",
-     "survival",
-     "animation",
-     "story",
-     "72 hours",
-     "storytime"
-    ]
-   },
-   "veroeffentlicht": {
-    "de": {
-     "post": "quer-yt-q02",
-     "zernio_id": "6b03f24d24eb69490e48503e",
-     "zeit": "2026-11-23T16:52",
-     "laenge_s": 635.8,
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q02/quer-q02.mp4"
+    {
+      "id": "q02",
+      "arbeitstitel": "72 Stunden im Hochhaus eingeschlossen (Stunde für Stunde)",
+      "muster": "Ich/Du-Überleben + Zeitgerüst (Infographics „Trapped Underwater“)",
+      "kapitel": "Minute 0 · Stunde 1 · Stunde 6 · Stunde 20 · Stunde 33 · Stunde 48 · Stunde 64 · Stunde 71 · Stunde 72",
+      "titel": "Du bist 72 STUNDEN im Hochhaus eingeschlossen (Stunde für Stunde)",
+      "beschreibung": "Sonntagnachmittag, Rommé bei deinem Opa im 16. Stock. Dann bebt die Erde. Die Treppe ist weg, kein Strom, kein Wasser, kein Netz – und Opas Tabletten werden knapp. 72 Stunden, Stunde für Stunde: wie du überlebst, wen du nebenan findest und warum am Ende alles an einem einzigen Geräusch hängt.",
+      "tags": [
+        "was wäre wenn",
+        "erdbeben",
+        "hochhaus",
+        "eingeschlossen",
+        "überleben",
+        "animation",
+        "geschichte",
+        "72 stunden",
+        "deutsch"
+      ],
+      "en": {
+        "titel": "You're Trapped in a High-Rise for 72 HOURS (Hour by Hour)",
+        "beschreibung": "Sunday afternoon, playing rummy at your grandpa's place on the 16th floor. Then the earthquake hits. The stairs are gone. No power, no water, no signal, and Grandpa's pills are running out. 72 hours, hour by hour: how you survive, who you find next door, and why in the end everything depends on a single sound.",
+        "tags": [
+          "what if",
+          "earthquake",
+          "trapped",
+          "high-rise",
+          "survival",
+          "animation",
+          "story",
+          "72 hours",
+          "storytime"
+        ]
+      },
+      "veroeffentlicht": {
+        "de": {
+          "post": "quer-yt-q02",
+          "zernio_id": "6b03f24d24eb69490e48503e",
+          "zeit": "2026-11-23T16:52",
+          "laenge_s": 635.8,
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q02/quer-q02.mp4"
+        },
+        "en": {
+          "post": "quer-yt-q02-en",
+          "zernio_id": "6b040416ded452b7a549bca8",
+          "zeit": "2026-11-23T23:09",
+          "laenge_s": 671.1,
+          "konto": "zernio:3",
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q02-en/quer-q02-en.mp4"
+        }
+      }
     },
-    "en": {
-     "post": "quer-yt-q02-en",
-     "zernio_id": "6b040416ded452b7a549bca8",
-     "zeit": "2026-11-23T23:09",
-     "laenge_s": 671.1,
-     "konto": "zernio:3",
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q02-en/quer-q02-en.mp4"
-    }
-   }
-  },
-  {
-   "id": "q03",
-   "arbeitstitel": "In meiner Stadt darf jeder nur 100 Wörter am Tag sagen",
-   "muster": "Regel + Zähler + Herz-Ende (Papa spart seine letzten Wörter für mich)",
-   "arbeitstitel_2d": "Du wachst nachts allein im Wald auf – würdest du bis zum Morgen überleben?",
-   "muster_2d": "Du wachst … auf – würdest du überleben? (Leicht Erklärt 151-fach)",
-   "welt": "Buntdorf (Dorfplatz, Bushaltestelle, Schule, Kiosk), Blockstadt-Platz (Rückblick), Kinderzimmer, Küche, Klasse, Omas Stube, Mensa, Nachrichtenstudio, Mias Zimmer",
-   "regel": "100 Wörter pro Tag, danach ist man stumm bis Mitternacht (Zähler über dem Kopf)",
-   "stil": "3d",
-   "titel": "In meiner Stadt darf jeder nur 100 WÖRTER am Tag sagen (um 8 Uhr hatte ich nur noch 3)",
-   "beschreibung": "In meiner Stadt schwebt über jedem Kopf eine Zahl: 100 Wörter pro Tag. Jedes Wort zählt, sogar geschriebene. Bei null bist du stumm bis Mitternacht. Und ich habe mich schon an der Bushaltestelle verplappert: drei Wörter für den ganzen Tag. Ein mündlicher Test, ein Wörtermarkt auf dem Schulhof, ein Bus, der um die Ecke kommt – und ein Geheimnis, das mir meine Oma über meinen Papa verrät. Wofür würdest du deine letzten drei Wörter aufheben?\n\nNeue Folge jeden Samstag – abonnieren, damit du keine verpasst!",
-   "tags": [
-    "in meiner stadt",
-    "100 wörter",
-    "animation",
-    "geschichte",
-    "story",
-    "blockstadt",
-    "minecraft",
-    "familie",
-    "papa",
-    "deutsch"
-   ],
-   "laenge_s": 502,
-   "veroeffentlicht": {
-    "de": {
-     "post": "quer-yt-q03",
-     "zernio_id": "6b0a41920222a4a0570a0d8f",
-     "zeit": "2026-11-28T16:42",
-     "laenge_s": 501.2,
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q03/quer-q03.mp4"
+    {
+      "id": "q03",
+      "arbeitstitel": "In meiner Stadt darf jeder nur 100 Wörter am Tag sagen",
+      "muster": "Regel + Zähler + Herz-Ende (Papa spart seine letzten Wörter für mich)",
+      "arbeitstitel_2d": "Du wachst nachts allein im Wald auf – würdest du bis zum Morgen überleben?",
+      "muster_2d": "Du wachst … auf – würdest du überleben? (Leicht Erklärt 151-fach)",
+      "welt": "Buntdorf (Dorfplatz, Bushaltestelle, Schule, Kiosk), Blockstadt-Platz (Rückblick), Kinderzimmer, Küche, Klasse, Omas Stube, Mensa, Nachrichtenstudio, Mias Zimmer",
+      "regel": "100 Wörter pro Tag, danach ist man stumm bis Mitternacht (Zähler über dem Kopf)",
+      "stil": "3d",
+      "titel": "In meiner Stadt darf jeder nur 100 WÖRTER am Tag sagen (um 8 Uhr hatte ich nur noch 3)",
+      "beschreibung": "In meiner Stadt schwebt über jedem Kopf eine Zahl: 100 Wörter pro Tag. Jedes Wort zählt, sogar geschriebene. Bei null bist du stumm bis Mitternacht. Und ich habe mich schon an der Bushaltestelle verplappert: drei Wörter für den ganzen Tag. Ein mündlicher Test, ein Wörtermarkt auf dem Schulhof, ein Bus, der um die Ecke kommt – und ein Geheimnis, das mir meine Oma über meinen Papa verrät. Wofür würdest du deine letzten drei Wörter aufheben?\n\nNeue Folge jeden Samstag – abonnieren, damit du keine verpasst!",
+      "tags": [
+        "in meiner stadt",
+        "100 wörter",
+        "animation",
+        "geschichte",
+        "story",
+        "blockstadt",
+        "minecraft",
+        "familie",
+        "papa",
+        "deutsch"
+      ],
+      "laenge_s": 502,
+      "veroeffentlicht": {
+        "de": {
+          "post": "quer-yt-q03",
+          "zernio_id": "6b0a41920222a4a0570a0d8f",
+          "zeit": "2026-11-28T16:42",
+          "laenge_s": 501.2,
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q03/quer-q03.mp4"
+        },
+        "en": {
+          "post": "quer-yt-q03-en",
+          "zernio_id": "6b1355392df82c1102f3365f",
+          "zeit": "2026-12-05T23:53",
+          "laenge_s": 518.9,
+          "konto": "zernio:3",
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q03-en/quer-q03-en.mp4"
+        }
+      },
+      "en": {
+        "titel": "In My Town, Everyone Can Only Say 100 WORDS a Day (by 8 AM I Had Just 3 Left)",
+        "beschreibung": "In my town, there's a number floating above every head: 100 words a day. Every word counts, even written ones. At zero, you go silent until midnight. And I blew it at the bus stop: three words left for the whole day. An oral test, a word market in the schoolyard, a bus coming around the corner, and a secret my grandma tells me about my dad. This is the story of the three most important words I ever had.\n\nNew story every Saturday.",
+        "tags": [
+          "in my town",
+          "100 words",
+          "animation",
+          "story",
+          "storytime",
+          "minecraft",
+          "family",
+          "dad",
+          "emotional",
+          "blocktown"
+        ]
+      }
     },
-    "en": {
-     "post": "quer-yt-q03-en",
-     "zernio_id": "6b1355392df82c1102f3365f",
-     "zeit": "2026-12-05T23:53",
-     "laenge_s": 518.9,
-     "konto": "zernio:3",
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q03-en/quer-q03-en.mp4"
+    {
+      "id": "q04",
+      "arbeitstitel": "In meiner Stadt geht jede Nacht um 22 Uhr der Strom aus – nur bei uns nicht",
+      "muster": "Regel + Geheimnis im Keller + Eskalation (Ben → Nachbarn → 20.000 → Welt) + Herz-Twist (Opa tritt seit 2.920 Nächten)",
+      "arbeitstitel_2d": "Was wäre, wenn du deinen Opa mit 17 treffen könntest?",
+      "muster_2d": "Was wäre, wenn du … + Familie",
+      "welt": "Nachtstadt mit Stromausfall-Welle und Kraftwerk, unser Hochhaus am Platz, Stube, Küche, Kinderzimmer; neu: Keller mit Fahrrad-Dynamo, Kraftwerks-Leitstand mit rotem Hebel, Bad, Treppenhaus, große Menge mit Fahrrädern",
+      "regel": "Um 22 Uhr geht überall der Strom aus (Papa zieht im Kraftwerk den Hebel), nur unser Haus leuchtet",
+      "stil": "3d",
+      "titel": "In meiner Stadt geht um 22 Uhr ÜBERALL der Strom aus – nur bei uns nicht (Geheimnis im Keller)",
+      "beschreibung": "In meiner Stadt geht jede Nacht um Punkt zehn Uhr überall der Strom aus. In jedem Haus, in jeder Straße. Nur in unserem Haus bleibt das Licht an – und keiner weiß, warum. Erst kommt mein bester Freund Ben zum Handyladen, dann die Nachbarn, dann dreihundert Leute, dann zwanzigtausend. Ein Satellitenfoto geht um die Welt, sogar die NASA ruft an. Und dann will der Bürgermeister uns den Strom abstellen. Für immer. Dabei kommt das Licht gar nicht vom Kraftwerk. Es kommt aus unserem Keller, in den Opa jeden Abend um zwei vor zehn verschwindet.\n\nWelche Regel soll meine Stadt als Nächstes haben?",
+      "tags": [
+        "in meiner stadt",
+        "stromausfall",
+        "animation",
+        "geschichte",
+        "story",
+        "blockstadt",
+        "opa",
+        "familie",
+        "keller",
+        "deutsch"
+      ],
+      "laenge_s": 487,
+      "veroeffentlicht": {
+        "de": {
+          "post": "quer-yt-q04",
+          "zernio_id": "6b1c80613b56393cf7cc277f",
+          "zeit": "2026-12-12T17:16",
+          "laenge_s": 485.5,
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q04/quer-q04.mp4"
+        }
+      },
+      "en": {
+        "titel": "In My Town, the Power Goes Out EVERYWHERE at 10 PM – Except at Our House (Secret in the Basement)",
+        "beschreibung": "In my town, every night at exactly 10 PM, the power goes out everywhere. Every house, every street. Only our building keeps its lights on, and nobody knows why. First my best friend Ben shows up to charge his phone, then the neighbors, then three hundred people, then twenty thousand. A satellite photo goes viral, even NASA calls. And then the mayor wants to cut off our power. Forever. But the light doesn't come from the power plant. It comes from our basement, where Grandpa disappears every night at two minutes to ten.\n\nNew story every Saturday.",
+        "tags": [
+          "in my town",
+          "power outage",
+          "animation",
+          "story",
+          "storytime",
+          "blocktown",
+          "grandpa",
+          "family",
+          "basement",
+          "emotional"
+        ]
+      },
+      "en_entfallen": "Jonathan 17.12. (#57): keine englischen Querformat-Videos mehr. Release quer-q04-en gerendert, nicht gepostet."
+    },
+    {
+      "id": "q05",
+      "arbeitstitel": "In meiner Stadt bekommst du für jeden Menschen, den du zum Lachen bringst, einen Euro",
+      "muster": "Regel + Countdown 48 h + Gegenspieler (Herr Grau) gewinnt zweimal + Herz-Twist Opa/Grau + Finale-Wettlauf (Beat-Sheet block/quer-q05/plan.md)",
+      "arbeitstitel_2d": "Du wachst 1000 Jahre in der Zukunft auf",
+      "muster_2d": "Was wäre, wenn du … (Vergessene Welten 11-fach, 20.000 Jahre)",
+      "welt": "Buntdorf (Bäckerei mit Wohnung, Hauptstraße, Dorfplatz mit Brunnen, Bühne, Menge, Videowand), Aula (Rückblende), Küche, Kinderzimmer; neu: Bagger, Einkaufswagen, Riesenfurzkissen, Clowns",
+      "regel": "Wer jemanden zum Lachen bringt, bekommt 1 €; wer jemanden zum Weinen bringt, zahlt 100 €",
+      "stil": "3d",
+      "termin": "2026-12-23",
+      "termin_grund": "Jonathan 17.12. (#58): nächstes Video Mittwoch 23.12., 17:00 ±30 min",
+      "warum": "Von 3 Ideen (Lachen-Euro, Haus gehört dem, der zuletzt drin schläft, Erinnerungen verkaufen) die verrückteste und am besten zeigbare: Geld-Zähler, Gegenspieler mit Gesicht, Torten-Wagen/Zwiebel-Konfetti/Riesenfurzkissen, Herz-Twist mit Opa, alles in fertigen Welten (#56)",
+      "titel": "In meiner Stadt bekommst du 1 € für jedes LACHEN – aber jede Träne kostet 100 € (48 Stunden)",
+      "beschreibung": "In meiner Stadt bekommst du für jeden Menschen, den du zum Lachen bringst, einen Euro. Bringst du aber einen zum Weinen, kostet dich das hundert. Und meine Familie hatte genau 48 Stunden, um zehntausend Euro zusammenzulachen – sonst reißt Herr Grau unsere Bäckerei ab, mit unserer Wohnung oben drauf. Das Problem: Bei uns lacht keiner. Am wenigsten mein Opa. Der hat seit sechzig Jahren nicht gelacht, und keiner weiß, warum.\n\nEin Einkaufswagen voller Torten, eine Bäckerei mit fliegenden Broten, zwanzig Clowns, eine Konfetti-Kanone – und ein Furzkissen, so groß wie ein Auto.\n\nWelche Regel soll meine Stadt als Nächstes haben?",
+      "tags": [
+        "in meiner stadt",
+        "lachen",
+        "geld",
+        "animation",
+        "geschichte",
+        "story",
+        "blockstadt",
+        "opa",
+        "familie",
+        "furzkissen",
+        "deutsch"
+      ],
+      "laenge_s": 543,
+      "thumbnail": {
+        "text": [
+          "10.000 LEUTE",
+          "1 FURZKISSEN"
+        ],
+        "motiv": "ich auf der Bühne neben dem Riesenfurzkissen, dahinter die Menge (eigene Thumbnail-Einstellung nach Videoende in szene.js, t = Dauer + 3)"
+      },
+      "veroeffentlicht": {
+        "de": {
+          "post": "quer-yt-q05",
+          "zernio_id": "6b25c9dd18579f1e08e3ef16",
+          "zeit": "2026-12-23T16:34",
+          "laenge_s": 542.8,
+          "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q05/quer-q05.mp4"
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "arbeitstitel": "In meiner Stadt zeigt jedes Handy, wie viele Abende du noch mit deinen Eltern hast",
+      "muster": "Herz-Geschichte (block/vergleiche/2026-11-24-erstes-wort.md), Zähler",
+      "arbeitstitel_2d": "Dein Handy zeigt, wie viele Abende du noch mit deinen Eltern hast (Minute für Minute)",
+      "muster_2d": "Lebenszeit, stärkster TikTok-Start (video-001) + Zeitgerüst",
+      "welt": "Stube, Küche, Vorstadt",
+      "regel": "Handy zählt die gemeinsamen Abende",
+      "stil": "3d"
     }
-   },
-   "en": {
-    "titel": "In My Town, Everyone Can Only Say 100 WORDS a Day (by 8 AM I Had Just 3 Left)",
-    "beschreibung": "In my town, there's a number floating above every head: 100 words a day. Every word counts, even written ones. At zero, you go silent until midnight. And I blew it at the bus stop: three words left for the whole day. An oral test, a word market in the schoolyard, a bus coming around the corner, and a secret my grandma tells me about my dad. This is the story of the three most important words I ever had.\n\nNew story every Saturday.",
-    "tags": [
-     "in my town",
-     "100 words",
-     "animation",
-     "story",
-     "storytime",
-     "minecraft",
-     "family",
-     "dad",
-     "emotional",
-     "blocktown"
-    ]
-   }
-  },
-  {
-   "id": "q04",
-   "arbeitstitel": "In meiner Stadt geht jede Nacht um 22 Uhr der Strom aus – nur bei uns nicht",
-   "muster": "Regel + Geheimnis im Keller + Eskalation (Ben → Nachbarn → 20.000 → Welt) + Herz-Twist (Opa tritt seit 2.920 Nächten)",
-   "arbeitstitel_2d": "Was wäre, wenn du deinen Opa mit 17 treffen könntest?",
-   "muster_2d": "Was wäre, wenn du … + Familie",
-   "welt": "Nachtstadt mit Stromausfall-Welle und Kraftwerk, unser Hochhaus am Platz, Stube, Küche, Kinderzimmer; neu: Keller mit Fahrrad-Dynamo, Kraftwerks-Leitstand mit rotem Hebel, Bad, Treppenhaus, große Menge mit Fahrrädern",
-   "regel": "Um 22 Uhr geht überall der Strom aus (Papa zieht im Kraftwerk den Hebel), nur unser Haus leuchtet",
-   "stil": "3d",
-   "titel": "In meiner Stadt geht um 22 Uhr ÜBERALL der Strom aus – nur bei uns nicht (Geheimnis im Keller)",
-   "beschreibung": "In meiner Stadt geht jede Nacht um Punkt zehn Uhr überall der Strom aus. In jedem Haus, in jeder Straße. Nur in unserem Haus bleibt das Licht an – und keiner weiß, warum. Erst kommt mein bester Freund Ben zum Handyladen, dann die Nachbarn, dann dreihundert Leute, dann zwanzigtausend. Ein Satellitenfoto geht um die Welt, sogar die NASA ruft an. Und dann will der Bürgermeister uns den Strom abstellen. Für immer. Dabei kommt das Licht gar nicht vom Kraftwerk. Es kommt aus unserem Keller, in den Opa jeden Abend um zwei vor zehn verschwindet.\n\nWelche Regel soll meine Stadt als Nächstes haben?",
-   "tags": [
-    "in meiner stadt",
-    "stromausfall",
-    "animation",
-    "geschichte",
-    "story",
-    "blockstadt",
-    "opa",
-    "familie",
-    "keller",
-    "deutsch"
-   ],
-   "laenge_s": 487,
-   "veroeffentlicht": {
-    "de": {
-     "post": "quer-yt-q04",
-     "zernio_id": "6b1c80613b56393cf7cc277f",
-     "zeit": "2026-12-12T17:16",
-     "laenge_s": 485.5,
-     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q04/quer-q04.mp4"
-    }
-   },
-   "en": {
-    "titel": "In My Town, the Power Goes Out EVERYWHERE at 10 PM – Except at Our House (Secret in the Basement)",
-    "beschreibung": "In my town, every night at exactly 10 PM, the power goes out everywhere. Every house, every street. Only our building keeps its lights on, and nobody knows why. First my best friend Ben shows up to charge his phone, then the neighbors, then three hundred people, then twenty thousand. A satellite photo goes viral, even NASA calls. And then the mayor wants to cut off our power. Forever. But the light doesn't come from the power plant. It comes from our basement, where Grandpa disappears every night at two minutes to ten.\n\nNew story every Saturday.",
-    "tags": [
-     "in my town",
-     "power outage",
-     "animation",
-     "story",
-     "storytime",
-     "blocktown",
-     "grandpa",
-     "family",
-     "basement",
-     "emotional"
-    ]
-   },
-   "en_entfallen": "Jonathan 17.12. (#57): keine englischen Querformat-Videos mehr. Release quer-q04-en gerendert, nicht gepostet."
-  },
-  {
-   "id": "q05",
-   "arbeitstitel": "In meiner Stadt bekommst du für jeden Menschen, den du zum Lachen bringst, einen Euro",
-   "muster": "Regel + Countdown 48 h + Gegenspieler (Herr Grau) gewinnt zweimal + Herz-Twist Opa/Grau + Finale-Wettlauf (Beat-Sheet block/quer-q05/plan.md)",
-   "arbeitstitel_2d": "Du wachst 1000 Jahre in der Zukunft auf",
-   "muster_2d": "Was wäre, wenn du … (Vergessene Welten 11-fach, 20.000 Jahre)",
-   "welt": "Buntdorf (Bäckerei mit Wohnung, Hauptstraße, Dorfplatz mit Brunnen, Bühne, Menge, Videowand), Aula (Rückblende), Küche, Kinderzimmer; neu: Bagger, Einkaufswagen, Riesenfurzkissen, Clowns",
-   "regel": "Wer jemanden zum Lachen bringt, bekommt 1 €; wer jemanden zum Weinen bringt, zahlt 100 €",
-   "stil": "3d",
-   "termin": "2026-12-23",
-   "termin_grund": "Jonathan 17.12. (#58): nächstes Video Mittwoch 23.12., 17:00 ±30 min",
-   "warum": "Von 3 Ideen (Lachen-Euro, Haus gehört dem, der zuletzt drin schläft, Erinnerungen verkaufen) die verrückteste und am besten zeigbare: Geld-Zähler, Gegenspieler mit Gesicht, Torten-Wagen/Zwiebel-Konfetti/Riesenfurzkissen, Herz-Twist mit Opa, alles in fertigen Welten (#56)",
-   "titel": "In meiner Stadt bekommst du 1 € für jedes LACHEN – aber jede Träne kostet 100 € (48 Stunden)",
-   "beschreibung": "In meiner Stadt bekommst du für jeden Menschen, den du zum Lachen bringst, einen Euro. Bringst du aber einen zum Weinen, kostet dich das hundert. Und meine Familie hatte genau 48 Stunden, um zehntausend Euro zusammenzulachen – sonst reißt Herr Grau unsere Bäckerei ab, mit unserer Wohnung oben drauf. Das Problem: Bei uns lacht keiner. Am wenigsten mein Opa. Der hat seit sechzig Jahren nicht gelacht, und keiner weiß, warum.\n\nEin Einkaufswagen voller Torten, eine Bäckerei mit fliegenden Broten, zwanzig Clowns, eine Konfetti-Kanone – und ein Furzkissen, so groß wie ein Auto.\n\nWelche Regel soll meine Stadt als Nächstes haben?",
-   "tags": [
-    "in meiner stadt",
-    "lachen",
-    "geld",
-    "animation",
-    "geschichte",
-    "story",
-    "blockstadt",
-    "opa",
-    "familie",
-    "furzkissen",
-    "deutsch"
-   ],
-   "laenge_s": 544,
-   "thumbnail": {
-    "text": [
-     "10.000 LEUTE",
-     "1 FURZKISSEN"
-    ],
-    "motiv": "ich auf der Bühne neben dem Riesenfurzkissen, dahinter die Menge (eigene Thumbnail-Einstellung nach Videoende in szene.js, t = Dauer + 3)"
-   }
-  },
-  {
-   "id": "q06",
-   "arbeitstitel": "In meiner Stadt zeigt jedes Handy, wie viele Abende du noch mit deinen Eltern hast",
-   "muster": "Herz-Geschichte (block/vergleiche/2026-11-24-erstes-wort.md), Zähler",
-   "arbeitstitel_2d": "Dein Handy zeigt, wie viele Abende du noch mit deinen Eltern hast (Minute für Minute)",
-   "muster_2d": "Lebenszeit, stärkster TikTok-Start (video-001) + Zeitgerüst",
-   "welt": "Stube, Küche, Vorstadt",
-   "regel": "Handy zählt die gemeinsamen Abende",
-   "stil": "3d"
-  }
- ]
+  ]
 }
