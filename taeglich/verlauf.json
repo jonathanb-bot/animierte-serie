@@ -2960,6 +2960,74 @@
     "lufs": -16.6,
     "dauer_s": 75.4
    }
+  },
+  {
+   "id": "block-b19",
+   "datum": "2026-12-19",
+   "titel": "Ein falsches Wort öffnete die Berliner Mauer",
+   "emoji": "🧱",
+   "serie": "Blockstadt (eigenständig, Issue #45; Art Geschichte, 3-Tage-Wechsel 15.12.)",
+   "art": "blockstadt",
+   "thema": "Geschichte: Mauerfall 9. November 1989, Berlin. Neutraler Erzähler Orus in der Du-Form (Jonathan 16.12.), Musik geschichte.wav. Du (10) im Osten, Opa direkt gegenüber im Westen, blinkt jeden Abend mit der Taschenlampe. Geprüfte Fakten: Mauer seit 13.08.1961 (28 Jahre), ca. 155 km; Pressekonferenz live im Fernsehen kurz vor 19 Uhr, neue Reiseregel vom Zettel, „Ab wann?“ → „sofort, unverzüglich“; Tausende am Grenzübergang Bornholmer Straße, „Tor auf!“, Soldaten ohne Befehl, gegen 23:30 Tor geöffnet; Mauerspechte; 100 D-Mark Begrüßungsgeld. Twist: Die Regel sollte erst am nächsten Morgen (10.11., 4 Uhr) gelten – ein Wort zu früh.",
+   "kulisse": "Berliner Mauer (Ost-Balkon, Todesstreifen mit Wachturm und Lampen, bunte Westseite, West-Balkon von Opa), Wohnzimmer mit Fernseher (Pressekonferenz), Grenzübergang Bornholmer Straße bei Nacht (Schranke, Baracke, Flutlichter, Menge), Opas Haustür, Mauer mit Loch am Tag",
+   "elemente": [
+    "berlin.js: MAUER (neu: Mauer mit Graffiti/Rohr, Todesstreifen, Wachturm, Hinterlandmauer, Grenzübergang, Ost-/Westhäuser, Balkone, Loch für Mauerspechte)",
+    "O.trabi (neu)",
+    "O.hammer (neu)",
+    "Pressekonferenz als Fernsehbild (4 Varianten)",
+    "Zettel mit Reiseregel (GILT AB 10.11.1989, 4:00)",
+    "100-Mark-Schein + Zähler 0 → 100 DM",
+    "Taschenlampen-Blinken mit Lichtkegel",
+    "Grenzsoldaten ohne Waffen",
+    "Figurenstimmen Papa (Charon) und Opa (Gacrux)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (81,9 s, ≤ 85 s, keine A/B/C-Frage)",
+   "beschreibung": "1989: Du bist zehn, und zwischen dir und deinem Opa steht die Berliner Mauer. Dann liest ein Mann im Fernsehen einen Zettel vor – und sagt ein Wort zu früh. Was hättest du in dieser Nacht als Erstes gemacht?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "mauerfall",
+    "berliner mauer",
+    "1989",
+    "blockstadt",
+    "storytime"
+   ],
+   "kommentar_frage": "Was hättest du in dieser Nacht als Erstes gemacht?",
+   "stimme": "Erzähler Orus (neutral, Geschichte, Jonathan 16.12.; ein Versuch pro Abschnitt), Papa Charon, Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "en": {
+    "titel": "One wrong word opened the Berlin Wall",
+    "beschreibung": "1989: You're ten, and the Berlin Wall stands between you and your grandpa. Then a man on TV reads from a piece of paper – and says one word too early. What would you have done first that night?",
+    "hashtags": [
+     "#animation",
+     "#history"
+    ],
+    "tags": [
+     "animation",
+     "history",
+     "berlin wall",
+     "1989",
+     "cold war",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What would you have done first that night?",
+    "stimme": "Erzähler Orus (neutral, Geschichte), Papa Charon, Opa Gacrux – Gemini, unbearbeitet (#41)"
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b19.mp4",
+    "geplant": {
+     "tiktok": "2026-12-19T19:14:00",
+     "instagram": "2026-12-19T11:51:00",
+     "youtube": "2026-12-19T17:14:00"
+    },
+    "lufs": -17.4,
+    "dauer_s": 81.83
+   },
+   "endkontrolle": "19.12.: fertiges MP4 (1080×1920, 30 fps, 81,9 s, 58 MB, kodieren.sh, entflackern 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (164 Bilder). In Standbildern (alle 1,5 s) vorher korrigiert: Hook ohne mich im Bild (jetzt Nahaufnahme auf dem Balkon, dann Schwenk über die Mauer zu Opa), Rücken von Papa verdeckte den Fernseher, Papas Gesicht von meinem Kopf verdeckt (jetzt Kamera vor Papa), Laterne vor Opas Tür (Bibliothek: dort keine Laterne mehr), Opa-Nahaufnahme hinter meinen Armen, Kamera im Westhaus am Schluss, Zettel unter den Untertiteln. Nichts steckt ineinander (Menge nur auf der Straße, Soldaten hinter der Schranke ohne Waffen, Hämmer in der Hand). Text im Bild deutsch. Erstes Bild hell (67). Spracherkennung über die Mischung (de, small): alle 18 Zeilen erkannt, einzige Abweichung Zahlschreibweise (155/28); Schluss-Zeilen separat nachgeprüft (vollständig). Erzähler Orus, Papa Charon, Opa Gacrux richtig. Hintergrundmusik geschichte.wav, Abstand Stimme–Hintergrund 12 LU, −17,4 LUFS ohne Begrenzer, Bild = Ton (81,83/81,81 s)."
   }
  ]
 }

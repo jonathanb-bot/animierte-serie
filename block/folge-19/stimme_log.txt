@@ -1,0 +1,40 @@
+  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)
+    Gemini (Orus): 3 Zeilen …
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    Stilanweisung mitgelesen – bis 20.2 s abgeschnitten
+    3 Zeilen zugeordnet (39 Wörter erkannt, Skript 39)
+  Abschnitt 1 Versuch 1: F0 123 Hz, Spanne 9.8 HT, Wert 12.64
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.7 s abgeschnitten
+    3 Zeilen zugeordnet (29 Wörter erkannt, Skript 29)
+  Abschnitt 2 Versuch 1: F0 107 Hz, Spanne 9.1 HT, Wert 15.07
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.9 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 3 Versuch 1: F0 139 Hz, Spanne 9.7 HT, Wert 10.53
+    Gemini (Charon): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 17.3 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 5)
+  Abschnitt 4: papa (Charon)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.9 s abgeschnitten
+    3 Zeilen zugeordnet (35 Wörter erkannt, Skript 34)
+  Abschnitt 5 Versuch 1: F0 118 Hz, Spanne 12.0 HT, Wert 13.20
+    Gemini (Orus): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.0 s abgeschnitten
+    2 Zeilen zugeordnet (24 Wörter erkannt, Skript 24)
+  Abschnitt 6 Versuch 1: F0 119 Hz, Spanne 26.2 HT, Wert 12.17
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.4 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 7: opa (Gacrux)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.9 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 35)
+  Abschnitt 8 Versuch 1: F0 137 Hz, Spanne 11.4 HT, Wert 10.65
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.0 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 10)
+  Abschnitt 9 Versuch 1: F0 131 Hz, Spanne 12.2 HT, Wert 11.30
+Dauer 78.2 Abschnitte (F0, Spanne): [(123, 9.8), (107, 9.1), (139, 9.7), ('papa', 'Charon'), (118, 12.0), (119, 26.2), ('opa', 'Gacrux'), (137, 11.4), (131, 12.2)]
+final: Stimme 80.43 s, Video 81.91 s

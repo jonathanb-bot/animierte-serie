@@ -1139,3 +1139,23 @@ export const eistropfen = ({ n = 140, radius = 4.2, hoehe = 6.4, boden = 0.6, sa
     m.instanceMatrix.needsUpdate = true; };
   g.userData.setze(0); return g; };
 Object.assign(ALLE, { ballonfeld, eistropfen });
+
+// ---------- Trabant (19.12., Folge 19 „Mauerfall“): kleiner kastiger DDR-Wagen, zweifarbig (helles Dach), runde Scheinwerfer, schmale Räder.
+// Länge ca. 8,5 (≈ 3,5 m), vorne = +z. trabi({ farbe, dach, groesse })
+export const trabi = ({ farbe = "#a8c8d8", dach = "#f4f0e6", groesse = 1.7 } = {}) => { const g = new THREE.Group(), lack = new THREE.MeshPhysicalMaterial({ color: farbe, roughness: 0.45, clearcoat: 0.4 });
+  const dm = new THREE.MeshPhysicalMaterial({ color: dach, roughness: 0.5, clearcoat: 0.3 }), glas = new THREE.MeshPhysicalMaterial({ color: "#1e2a36", roughness: 0.05, clearcoat: 1, metalness: 0.2 });
+  an(g, rb(1.9, 0.62, 4.9, 0.16, lack), 0, 0.68, 0);                                   // Wanne
+  an(g, rb(1.84, 0.2, 1.3, 0.08, lack), 0, 1.02, 1.7).rotation.x = 0.06;                // Haube vorn
+  an(g, rb(1.8, 0.18, 0.9, 0.08, lack), 0, 1.0, -1.95);                                 // Kofferraum
+  const kab = an(g, rb(1.76, 0.62, 2.4, 0.12, glas), 0, 1.3, -0.25);                     // Kabine (Glas)
+  an(g, rb(1.8, 0.12, 2.3, 0.06, dm), 0, 1.64, -0.3);                                   // helles Dach
+  for (const sx of [-1, 1]) { an(g, bx(0.06, 0.6, 0.08, lack), sx * 0.88, 1.3, 0.55); an(g, bx(0.06, 0.6, 0.08, lack), sx * 0.88, 1.3, -1.35); an(g, bx(0.06, 0.6, 0.08, lack), sx * 0.88, 1.3, -0.4); }
+  an(g, bx(1.7, 0.08, 0.1, metall("#c8ccd4")), 0, 0.42, 2.47); an(g, bx(1.7, 0.08, 0.1, metall("#c8ccd4")), 0, 0.42, -2.47);   // Stoßstangen
+  for (const sx of [-0.62, 0.62]) { const s = an(g, zyl(0.17, 0.17, 0.06, leucht(2, 1.95, 1.7), 16), sx, 0.82, 2.46); s.rotation.x = Math.PI / 2; an(g, bx(0.3, 0.14, 0.05, leucht(2.2, 0.3, 0.2)), sx, 0.82, -2.46); }
+  an(g, bx(0.9, 0.18, 0.04, mat("#2a2a2e", 0.6)), 0, 0.66, 2.46);                       // Kühlergrill
+  for (const [x, z] of [[-0.86, 1.55], [0.86, 1.55], [-0.86, -1.55], [0.86, -1.55]]) { const rd = an(g, zyl(0.34, 0.34, 0.24, mat("#141418", 0.6), 18), x, 0.34, z); rd.rotation.z = Math.PI / 2; const fg = an(g, zyl(0.2, 0.2, 0.26, mat("#e8e4da", 0.5), 12), x, 0.34, z); fg.rotation.z = Math.PI / 2; }
+  g.scale.setScalar(groesse); return g; };
+
+// ---------- Hammer (19.12., Folge 19 „Mauerfall“: Mauerspechte). Stiel entlang +y (Griff unten bei y 0), Kopf oben quer (x). Länge ca. 1,4.
+export const hammer = ({ stiel = "#b07a46", kopf = "#5a5e66" } = {}) => { const g = new THREE.Group();
+  an(g, zyl(0.07, 0.08, 1.35, mat(stiel, 0.6), 10), 0, 0.68, 0); const k = an(g, rb(0.62, 0.24, 0.24, 0.05, metall(kopf)), 0, 1.38, 0); g.userData.kopf = k; return g; };

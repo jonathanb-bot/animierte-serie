@@ -1,0 +1,38 @@
+  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (43 Wörter erkannt, Skript 42)
+  Abschnitt 1 Versuch 1: F0 117 Hz, Spanne 9.0 HT, Wert 13.62
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.6 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 34)
+  Abschnitt 2 Versuch 1: F0 128 Hz, Spanne 28.5 HT, Wert 10.84
+    Gemini (Orus): 1 Zeilen …
+    1 Zeilen zugeordnet (61 Wörter erkannt, Skript 11)
+  Abschnitt 3 Versuch 1: F0 132 Hz, Spanne 8.2 HT, Wert 11.63
+    Gemini (Charon): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 17.9 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 5)
+  Abschnitt 4: papa (Charon)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.4 s abgeschnitten
+    3 Zeilen zugeordnet (43 Wörter erkannt, Skript 42)
+  Abschnitt 5 Versuch 1: F0 113 Hz, Spanne 8.2 HT, Wert 14.20
+    Gemini (Orus): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 19.6 s abgeschnitten
+    2 Zeilen zugeordnet (25 Wörter erkannt, Skript 25)
+  Abschnitt 6 Versuch 1: F0 112 Hz, Spanne 6.2 HT, Wert 14.65
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.3 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 10)
+  Abschnitt 7: opa (Gacrux)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.5 s abgeschnitten
+    3 Zeilen zugeordnet (40 Wörter erkannt, Skript 40)
+  Abschnitt 8 Versuch 1: F0 148 Hz, Spanne 10.8 HT, Wert 9.33
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.9 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 10)
+  Abschnitt 9 Versuch 1: F0 123 Hz, Spanne 8.3 HT, Wert 12.79
+Dauer 77.8 Abschnitte (F0, Spanne): [(117, 9.0), (128, 28.5), (132, 8.2), ('papa', 'Charon'), (113, 8.2), (112, 6.2), ('opa', 'Gacrux'), (148, 10.8), (123, 8.3)]
+final: Stimme 80.02 s, Video 81.50 s
