@@ -284,11 +284,12 @@
    ],
    "thumbnail": {
     "text": [
-     "SCHLÄFT SEIT",
-     "GESTERN"
+     "WACH NICHT",
+     "AUF, OPA!"
     ],
-    "motiv": "Opa im Weihnachtsmann-Kostüm schläft auf dem Dachboden zwischen den Geschenken, ich halte seine Ohren (eigene Einstellung nach Videoende in szene.js, t = Dauer + 3)"
-   }
+    "motiv": "Opa im Weihnachtsmann-Kostüm schläft auf dem Dachboden zwischen den Geschenken, ich stehe erschrocken dahinter (eigene Einstellung nach Videoende in szene.js, t = Dauer + 6)"
+   },
+   "laenge_s": 481
   }
  ]
 }

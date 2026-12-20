@@ -338,7 +338,7 @@ sh(E[0] + 0.1, (t, q) => { nachtAussen(t, { flocken: VOR(14, 0, 0) });
   kamera.fahrt(q, VOR(26, 4.5, -18), VOR(24, 12, -14), VOR(6, 3.5, -2), VOR(2, 6, 0), 50); });
 // 1 Fremde Frau im Bett meiner Mama: Schlafzimmer, Krall schläft mit Maske, Kamera fährt heran
 sh(E[1] + 0.3, (t, q) => { innen(SZ, 16, "#ffd8b0", 9); maske(true); const [k, d] = BETT_SZ(-1); schlaeft(krall, k, d, t); ZZ(k.clone().add(V(0.4, 1.4, 0)), t);
-  kamera.fahrt(q, SZ.pos(4.8, 5.6, 4.6), SZ.pos(2.8, 4.8, 1.6), SZ.pos(-1.0, 2.4, -2.4), SZ.pos(-1.2, 2.4, -3.2), 46); });
+  kamera.fahrt(q, SZ.pos(3.6, 5.4, -1.0), SZ.pos(2.4, 5.0, -2.2), SZ.pos(-1.3, 2.8, -3.4), SZ.pos(-1.3, 2.9, -4.0), 44); });
 // 2 Geschenke unterm Baum (Stube) – dann Papa mit dem Handy, Opa geht nicht ran
 sh(E[2] + 0.1, (t, q) => { const tc = wz("Und", 2) - 0.1; if (t < tc) { stube(20); kamera.fahrt(q, STP(0.6, 2.6, 1.8), STP(1.4, 2.3, 1.0), STP(4.4, 1.4, -3.0), STP(4.4, 1.8, -3.2), 44); return; }
   nachtAussen(t); cut(t, tc); familie(t, { ges: "traurig", koffer: true }); stell(papa, FAM.papa, -Math.PI / 2 + 0.7, { ges: "traurig", armR: 2.7, armRz: 0.4, kopfNeig: 0.15 }); telHand(papa); telText(["OPA", "", B.T({ de: "keine Antwort", en: "no answer" })]);
@@ -377,7 +377,7 @@ sh(E[11] + 0.1, (t, q) => { stube(20); BELLO.visible = true; BELLO.position.copy
   const tz = wz("Vorhang", 11) - 0.6; vorhang(ease((t - tz) / 0.8)); geh(bruno, STP(-2.0, 0, -4.4), STP(-5.4, 0, -3.6), t, Z[11], tz, { ges: "ernst", armR: t > tz ? 2.2 : 0.4, armRz: 0.3 });
   kamera.fahrt(q, STP(2.6, 4.0, 3.8), STP(2.0, 3.8, 3.2), STP(-4.8, 2.4, -2.2), STP(-5.0, 2.6, -2.4), 46); });
 // 12 Das war Frau Krall, die Schlafkönigin: 312 Häuser (lila Zahl über ihrem Kopf)
-sh(E[12] + 0.1, (t, q) => { nachtAussen(t); krallTuer(t, { ges: "froh", armL: 2.0, armLz: 0.4, kopfNeig: -0.15 }); familie(t, { ges: "staunen" }); if (t > wz("dreihundertzwölf", 12) - 0.2) kz(krall, B.T({ de: "312 HÄUSER", en: "312 HOUSES" }), "#d89aff", 1.15);
+sh(E[12] + 0.1, (t, q) => { nachtAussen(t); krallTuer(t, { ges: "froh", armL: 1.1, armLz: 0.5, kopfNeig: -0.15 }); familie(t, { ges: "staunen" }); if (t > wz("dreihundertzwölf", 12) - 0.2) kz(krall, B.T({ de: "312 HÄUSER", en: "312 HOUSES" }), "#d89aff", 1.15);
   kamera.fahrt(q, VOR(5.2, 2.6, 6.0), VOR(4.8, 2.8, 5.4), VOR(0.6, 4.8, 0.1), VOR(0.6, 5.2, 0.1), 42); });
 // 13 Mama: „Da drin liegen die Geschenke für die Kinder!“
 sh(E[13] + 0.1, (t, q) => { nachtAussen(t); krallTuer(t); familie(t, { ges: "traurig" }); stell(mama, FAM.mama, -Math.PI / 2 - 0.2, { ges: "weinen", armL: 1.8 + 0.2 * lauf(t, 0, 5), armR: 1.8 + 0.2 * lauf(t, 1, 5), armLz: 0.4, armRz: -0.4 });
@@ -413,7 +413,7 @@ sh(E[19] + 0.1, (t, q) => { nachtAussen(t); const f = KZ_F(); LEITER.visible = t
 sh(E[20] + 0.1, (t, q) => { zimmerNacht(); Rq.ZIMMER.licht.intensity = 5; const tc = wz("Und", 20); const [k, d] = BETT_KZ(); schlaeft(SCHL[0], k, d, t); Rq.ZIMMER.decke.visible = true;
   if (t < tc) stell(ich, ZI(1.2, 0, lerp(-5, -3.2, ease((t - Z[20]) / 1.5))), ZROT, { ges: "ernst", armL: 0.8, armR: 0.8, neig: 0.2, lauf: 0.5, phase: t * 4 });
   else stell(ich, ZI(1.2, 0, -3.2), ZROT - 0.6, { ges: "angst", armL: 2.0, armR: 2.0, armLz: 0.4, armRz: -0.4 });
-  ZZ(k.clone().add(V(0, 1.4, 0)), t); kamera.fahrt(q, ZI(3.8, 5.4, -4.8), ZI(3.4, 5.0, -4.2), ZI(-1.2, 2.4, 1.6), ZI(-1.6, 2.4, 2.4), 50); });
+  ZZ(k.clone().add(V(0, 1.4, 0)), t); kamera.fahrt(q, ZI(4.6, 6.0, -1.6), ZI(4.2, 5.8, -1.2), ZI(-1.2, 2.4, 1.6), ZI(-1.6, 2.4, 2.4), 50); });
 // 21 Er schnarcht – mit meinem Kuscheltier im Arm (nah)
 sh(E[21] + 0.1, (t, q) => { zimmerNacht(); Rq.ZIMMER.licht.intensity = 5; const [k, d] = BETT_KZ(); schlaeft(SCHL[0], k, d, t); SCHL[0].updateMatrixWorld(true); BAER.visible = true; BAER.position.copy(SCHL[0].localToWorld(V(0.2, 3.0, 0.9))); BAER.rotation.set(0.3, ZROT, 0);
   ZZ(k.clone().add(V(0, 1.4, 0)), t); kamera.fahrt(q, ZI(1.4, 4.6, 1.0), ZI(1.2, 4.4, 1.4), ZI(-2.0, 2.6, 3.0), ZI(-2.0, 2.6, 3.2), 42); });
@@ -423,9 +423,9 @@ sh(E[22] + 0.1, (t, q) => { const g1 = wz("Bett", 22) - 0.3, g2 = wz("Sofa", 22)
   if (k === 1) { cut(t, g1); innen(SZ, 9, "#ffc8a0", 7); const [kp, d] = BETT_SZ(1); schlaeft(SCHL[1], kp, d, t); ZZ(kp.clone().add(V(0, 1.4, 0)), t); kamera.fahrt(q, SZ.pos(4.6, 5.2, 3.6), SZ.pos(4.0, 5.0, 3.0), SZ.pos(1.2, 2.2, -2.8), SZ.pos(1.2, 2.2, -3.0), 46); return; }
   if (k === 2) { cut(t, g2); stube(10); sofaSchlaf(SCHL[2], 0, t); sofaSchlaf(SCHL[3], 1, t, 2); ZZ(STP(-1.3, 5.0, -3.4), t); ZZ(STP(1.3, 5.0, -3.4), t, 1.7);
     kamera.fahrt(q, STP(0, 4.4, 3.4), STP(0, 4.2, 2.8), STP(0, 2.6, -3.4), STP(0, 2.6, -3.4), 48); return; }
-  cut(t, g3); innen(BAD, 14, "#eaf4ff", 9); stell(SCHL[7], BAD.pos(-1.4, 0.4, -2.9), Math.PI / 2, { sitz: 1, ges: "schlaf", neig: -0.4, kopfNeig: 0.3, atmen: 1, phase: t, armL: 1.4, armR: 1.4, armLz: 0.4, armRz: -0.4 }); zipfel(SCHL[7], true);
+  cut(t, g3); innen(BAD, 7, "#eaf4ff", 5); stell(SCHL[7], BAD.pos(-1.4, -0.3, -2.9), Math.PI / 2, { sitz: 1, ges: "schlaf", neig: -0.4, kopfNeig: 0.3, atmen: 1, phase: t, armL: 1.4, armR: 1.4, armLz: 0.4, armRz: -0.4 }); zipfel(SCHL[7], true);
   FLASCHE.visible = true; FLASCHE.position.copy(Fg.handPos(SCHL[7], true)).lerp(Fg.handPos(SCHL[7], false), 0.5); FLASCHE.rotation.y = Math.PI / 2; ZZ(Fg.kopfPos(SCHL[7]).add(V(0, 1, 0)), t);
-  kamera.fahrt(q, BAD.pos(2.6, 4.2, 3.0), BAD.pos(2.2, 4.0, 2.4), BAD.pos(-1, 2.4, -2.9), BAD.pos(-1, 2.4, -2.9), 46); });
+  kamera.fahrt(q, BAD.pos(2.4, 4.0, 2.6), BAD.pos(2.0, 3.8, 2.0), BAD.pos(-1.2, 2.6, -2.9), BAD.pos(-1.2, 2.6, -2.9), 40); });
 // 23 Acht Schläfer – ich zähle an den Fingern (Zahl über dem Kopf)
 sh(E[23] + 0.1, (t, q) => { innen(FL, 12, "#ffd8b0", 9); const n = Math.min(8, 1 + Math.floor((t - Z[23]) * 3)); stell(ich, FL.pos(-0.6, 0, 0.5), Math.PI, { ges: "staunen", armR: 1.8, armL: 1.8, armLz: 0.3, armRz: -0.3, kopfDreh: 0.2 * lauf(t, 0, 3) });
   kz(ich, String(n), "#d89aff", 1.1); kamera.fahrt(q, FL.pos(0.4, 4.0, -4.4), FL.pos(0.2, 3.9, -3.8), FL.pos(-0.6, 3.6, 0.5), FL.pos(-0.6, 3.6, 0.5), 42); });
@@ -438,6 +438,7 @@ sh(E[25] + 0.1, (t, q) => { stube(18); maske(false); stell(krall, STP(1.6, 0, 0.
   if (t > wz("vierzig", 25)) kz(krall, "40", "#d89aff", 1.2); kamera.fahrt(q, STP(-1.0, 4.2, 5.0), STP(-0.6, 4.1, 4.6), STP(1.4, 3.8, 0.6), STP(1.4, 3.8, 0.6), 40); });
 // 26 Alle vierzig: Kamerafahrt über die Straße – Ben, Yilmaz, Frau Sommer (Namen über den Häusern)
 const HAUS_BEN = HAEUSER.filter(h => h.x < 0 && h.z > HZ + 10).sort((a, b) => a.z - b.z)[0], HAUS_YIL = HAEUSER.filter(h => h.x > 0).sort((a, b) => Math.abs(a.z - HZ) - Math.abs(b.z - HZ))[0], HAUS_SOM = HAEUSER.filter(h => h.x < 0 && h.z < HZ - 10).sort((a, b) => b.z - a.z)[0];
+const VW = (x, y, zw) => V(VG.position.x + x, y, zw);
 const hausP = (h, y = 14) => V(VG.position.x + h.x, y, VG.position.z + h.z);
 sh(E[26] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ) }); if (t > wz("Ben", 26) - 0.2) kz(hausP(HAUS_BEN, HAUS_BEN.H + 7), "BEN", "#ffd23a", 1.2); if (t > wz("Yilmaz", 26) - 0.2) kz(hausP(HAUS_YIL, HAUS_YIL.H + 7), "YILMAZ", "#ffd23a", 1.2);
   if (t > wz("Sommer", 26) - 0.2) kz(hausP(HAUS_SOM, HAUS_SOM.H + 7), "FRAU SOMMER", "#ffd23a", 1.2);
@@ -542,10 +543,10 @@ sh(E[45] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); const g1 = wz("B
   if (k === 0) { const a = ease((t - Z[45]) / 2.2); AUTO.visible = true; AUTO.scale.setScalar(1.3); AUTO.position.copy(VP(3, 0.06, lerp(HZ - 40, HZ - 6, a))); AUTO.rotation.y = 0; const ta = Z[45] + 2.2;
     yil.forEach((f, i) => { if (t > ta) geh(f, VP(5.2, 0.06, HZ - 6 + i * 1.6 - 2), hausP(HAUS_YIL, 0.3).add(V(-HAUS_YIL.ti / 2 - 3, 0, i * 1.4 - 1.4)), t, ta, ta + 3, { ges: "ernst" }); else f.visible = false; });
     kamera.fahrt(q, VP(0.5, 6.0, HZ + 22), VP(0.5, 6.0, HZ + 18), VP(3, 2.4, HZ - 8), VP(6, 2.6, HZ - 4), 48); return; }
-  if (k === 1) { cut(t, g1); const hb = hausP(HAUS_BEN, 0); [ben, NB[0], NB[1]].forEach((f, i) => geh(f, VP(-3, 0.06, hb.z + 10 + i * 1.6), V(hb.x + HAUS_BEN.ti / 2 + 3, 0.3, hb.z + i * 1.4), t, g1, g1 + 2.6, { ges: "ernst", armR: i === 0 ? 1.0 : 0.4 }, i === 0));
-    kamera.fahrt(q, VP(4, 3.4, hb.z - 6), VP(4, 3.4, hb.z - 4), VP(-6, 2.4, hb.z + 4), VP(-6, 2.6, hb.z + 2), 48); return; }
-  cut(t, g2); const hs = hausP(HAUS_SOM, 0); AUTO.visible = true; AUTO.scale.setScalar(1.3); AUTO.position.copy(VP(3, 0.06, hs.z + 4)); AUTO.rotation.y = Math.PI; const tt = V(hs.x + HAUS_SOM.ti / 2 + 4, 0.3, hs.z);
-  geh(sommer, VP(5.4, 0.06, hs.z + 3), tt, t, g2 + 0.4, E[45], { ges: "ernst", armR: 1.2 }); kamera.fahrt(q, VP(8.4, 3.0, hs.z - 4), VP(8.2, 3.0, hs.z - 3), VP(4, 3.2, hs.z + 2), VP(2, 3.2, hs.z + 1), 42); });
+  if (k === 1) { cut(t, g1); const hb = hausP(HAUS_BEN, 0); [ben, NB[0], NB[1]].forEach((f, i) => geh(f, VW(-3, 0.06, hb.z + 10 + i * 1.6), V(hb.x + HAUS_BEN.ti / 2 + 3, 0.3, hb.z + i * 1.4), t, g1, g1 + 2.6, { ges: "ernst", armR: i === 0 ? 1.0 : 0.4 }, i === 0));
+    kamera.fahrt(q, VW(5, 4.4, hb.z - 9), VW(5, 4.4, hb.z - 7), VW(-6, 2.4, hb.z + 4), VW(-6, 2.6, hb.z + 2), 48); return; }
+  cut(t, g2); const hs = hausP(HAUS_SOM, 0); AUTO.visible = true; AUTO.scale.setScalar(1.3); AUTO.position.copy(VW(3, 0.06, hs.z + 4)); AUTO.rotation.y = Math.PI; const tt = V(hs.x + HAUS_SOM.ti / 2 + 4, 0.3, hs.z);
+  geh(sommer, VW(5.4, 0.06, hs.z + 3), tt, t, g2 + 0.4, E[45], { ges: "ernst", armR: 1.2 }); kamera.fahrt(q, VW(10.5, 4.0, hs.z - 6), VW(10.2, 4.0, hs.z - 5), VW(4, 3.2, hs.z + 2), VW(2, 3.2, hs.z + 1), 42); });
 // 46 Um elf: 40 Familien im Schnee vor ihren Häusern, keiner kommt rein (Menge auf der Straße, Koffer)
 sh(E[46] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, HZ - 10) }); dmenge(t, { strasse: true, modus: "stehen", blick: { x: VP(-23, 0, 0).x, z: VP(0, 0, HZ).z } }); uhr("23:00");
   kamera.fahrt(q, VP(14, 12, HZ + 40), VP(12, 14, HZ + 22), VP(-2, 2, HZ - 6), VP(-4, 2, HZ - 20), 54); });
@@ -555,9 +556,9 @@ sh(E[47] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: hausP(HAUS
   cut(t, tc); kamera.fahrt(q, front.clone().add(V(-4, 4.4, 1.8)), front.clone().add(V(-3.4, 4.5, 1.4)), front.clone().add(V(0, 4.6, 0)), front.clone().add(V(0, 4.6, 0)), 40); });
 // 48 Da hatte ich eine Idee (ich in der Menge, Gesicht)
 sh(E[48] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); dmenge(t, { strasse: true, modus: "stehen", ohne: (p) => p.x > VOR(0, 0, 0).x - 1 && Math.abs(p.z - VOR(0, 0, 0).z) < 14 && p.x < VP(-4, 0, 0).x }); familie(t, { ges: "traurig", koffer: true });
-  stell(ich, VOR(5.6, 0.3, 0.6), Math.PI / 2 + 0.2, { ges: t > wz("Idee", 48) ? "idee" : "ernst", armR: t > wz("Idee", 48) ? 2.8 : 0.3, armRz: -0.1, huepf: t > wz("Idee", 48) ? 0.15 : 0 }); nahK(q, ich, 5.2, 0.8, -0.3, 42); });
+  stell(ich, VOR(11.5, 0.3, 0.8), Math.PI / 2 + 0.2, { ges: t > wz("Idee", 48) ? "idee" : "ernst", armR: t > wz("Idee", 48) ? 2.8 : 0.3, armRz: -0.1, huepf: t > wz("Idee", 48) ? 0.15 : 0 }); nahK(q, ich, 5.2, 0.8, -0.3, 42); });
 // 49 Was holt jeden aus dem Bett? Ein Wecker. (ich halte einen Wecker hoch)
-sh(E[49] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); familie(t, { ges: "staunen", koffer: true }); const tw = wz("Wecker", 49) - 0.3; stell(ich, VOR(5.6, 0.3, 0.6), Math.PI / 2 + 0.2, { ges: t > tw ? "lachen" : "reden", armR: t > tw ? 2.9 : 0.6, armRz: -0.1 });
+sh(E[49] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); familie(t, { ges: "staunen", koffer: true }); const tw = wz("Wecker", 49) - 0.3; stell(ich, VOR(11.5, 0.3, 0.8), Math.PI / 2 + 0.2, { ges: t > tw ? "lachen" : "reden", armR: t > tw ? 2.9 : 0.6, armRz: -0.1 });
   if (t > tw) weckerHand(WK[0], ich, true, 0.15, t); nahK(q, ich, 6.0, -0.6, 0.2, 42); });
 // 50 Alle Wecker der Stadt: Leute bringen Wecker, der Berg wächst (Küchen, Kinderzimmer, Uhrenladen)
 sh(E[50] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); const mitte = VP(2, 0.06, HZ - 8); const n = Math.round(B.zaehlen(t, Z[50], E[50], 5, 60)); WBERG.setzen(mitte, n);
@@ -671,7 +672,7 @@ sh(E[72] + 0.1, (t, q) => { innen(DB, 12, "#ffd8c0", 9); const a = ease((t - Z[7
   liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t }); kamera.fahrt(q, DB.pos(-4.6, 3.4, 5), DB.pos(-4.2, 3.2, 4.4), DB.pos(2.6, 2.2, 2.6), DB.pos(1.2, 1.6, 0.6), 48); });
 // 73 Mein Opa im Weihnachtsmann-Kostüm, rote Ohrenschützer, zwischen hundert Geschenken (Enthüllung nah)
 sh(E[73] + 0.1, (t, q) => { innen(DB, 13, "#ffd8c0", 10); liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t, armR: 0.4 }); ZZ(Fg.kopfPos(opa).add(V(0, 1.2, 0)), t);
-  opa.updateMatrixWorld(true); const k = Fg.kopfPos(opa); kamera.fahrt(q, k.clone().add(V(2.4, 3.2, -0.8)), k.clone().add(V(4.6, 4.4, 1.4)), k, k.clone().add(V(1.6, -0.6, 0.6)), 42); });
+  opa.updateMatrixWorld(true); const k = Fg.kopfPos(opa); kamera.fahrt(q, k.clone().add(V(1.6, 3.0, -1.6)), k.clone().add(V(1.4, 4.0, -3.4)), k, k.clone().add(V(0.6, -0.6, -1.2)), 44); });
 // 74 Er hat gestern die Geschenke versteckt, sich kurz hingelegt … Pssst (ich lache, halte Handy mit „Pssst“)
 sh(E[74] + 0.1, (t, q) => { innen(DB, 13, "#ffd8c0", 10); liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t, armL: 2.0, armLz: 0.4 }); ZZ(Fg.kopfPos(opa).add(V(0, 1.2, 0)), t);
   stell(ich, DB.pos(1.0, 0, 1.4), -2.4, { ges: t > wz("Pssst", 74) - 0.3 ? "lachen" : "froh", armR: 2.2, armRz: -0.2, kopfNeig: 0.15 }); if (t > wz("Pssst", 74) - 0.4) kz(ich, "PSSST!", "#ffffff", 0.9);
@@ -691,8 +692,7 @@ sh(E[77] + 0.1, (t, q) => { const tc = wz("gehört", 77) - 0.2; if (t < tc) { in
 sh(E[78] + 0.1, (t, q) => { innen(DB, 13, "#ffd8c0", 10); liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t }); stell(ich, DB.pos(1.4, 0, 2.2), -2.6, { ges: "ernst", armR: t > wz("wecken", 78) ? 2.4 : 0.4, armL: t > wz("schlafen", 78) ? 2.4 : 0.4, armLz: 0.3, armRz: -0.3 }); uhr(B.T({ de: "NOCH 30 MINUTEN", en: "30 MINUTES LEFT" }), "rot");
   kamera.fahrt(q, DB.pos(-3.6, 3.6, 4.6), DB.pos(-3.2, 3.4, 4.0), DB.pos(1.2, 2.6, 2.0), DB.pos(1.2, 2.6, 2.0), 46); });
 // 79 Ich winke Papa (aus der Dachluke); unten im Flur schaut Bruno nach oben
-sh(E[79] + 0.3, (t, q) => { const tc = wz("Und", 79) - 0.1; if (t < tc) { morgenAussen(t, { flocken: DACH_I() }); const p = VP(-23 - 2.6, DACH_Y - 2.6, HZ + 2.6); stell(ich, p, Math.PI / 2 + 0.3, { ges: "reden", armR: 2.8 + 0.3 * lauf(t, 0, 8), armRz: -0.3 });
-    autoFam(t, { papa: "staunen" }); kamera.fahrt(q, VP(-3.4, 4.6, HZ + 0.6), VP(-3.6, 5.0, HZ + 1.0), p.clone().add(V(0, 2.6, 0)), p.clone().add(V(0, 2.6, 0)), 40); return; }
+sh(E[79] + 0.3, (t, q) => { const tc = wz("Und", 79) - 0.1; if (t < tc) { morgenAussen(t, { flocken: DACH_I() }); const p = DACH_I().add(V(-1.2, 0, 0)); autoFam(t, { papa: "staunen" }); ich.userData.klein = 1; stell(ich, p, Math.PI / 2 + 0.6, { ges: "reden", armR: 2.8 + 0.3 * lauf(t, 0, 8), armRz: -0.3 }); kamera.fahrt(q, p.clone().add(V(8.0, 1.2, 6.8)), p.clone().add(V(7.4, 1.4, 6.2)), p.clone().add(V(0, 2.8, 0)), p.clone().add(V(0, 2.8, 0)), 46); return; }
   cut(t, tc); innen(FL, 12, "#ffe8d8", 9); stell(bruno, FL.pos(-2.2, 0, 1), Math.PI / 2 + 0.4, { ges: "staunen", kopfNeig: -0.6, armR: 1.4 }); DECKEL.visible = true; DECKEL.position.copy(Fg.handPos(bruno, true)).add(V(0, 0.5, 0.3)); DECKEL.rotation.set(Math.PI / 2, 0, 0);
   kamera.fahrt(q, FL.pos(2.2, 1.8, 8.4), FL.pos(2.0, 1.8, 8.0), FL.pos(-2.2, 5.4, 1), FL.pos(-2.2, 5.6, 1), 44); });
 // ===== 7:55 =====
@@ -708,7 +708,7 @@ sh(E[80] + 0.1, (t, q) => { innen(SZ, 14, "#ffe8d8", 9); uhr("7:55", "rot"); con
 sh(E[81] + 0.1, (t, q) => { innen(SZ, 14, "#ffe8d8", 9); maske(false); stell(krall, SZ.pos(-3.4, 0, -0.2), 0.5, { ges: "schreien", armR: t > wz("Weckt", 81) ? 2.8 : 1.4, armRz: -0.2, armL: 1.0 }); stell(bruno, SZ.pos(-5.4, 0, 3.6), 2.6, { ges: "angst", armR: 1.2 });
   kamera.fahrt(q, SZ.pos(2.6, 4.6, 5.2), SZ.pos(2.4, 4.6, 4.8), SZ.pos(-3.2, 4.0, -0.4), SZ.pos(-3.2, 4.0, -0.4), 40); });
 // 82 Sie rennt die Treppe hoch, im Bademantel, mit Trompete; Bruno mit Topfdeckel hinterher
-sh(E[82] + 0.1, (t, q) => { innen(FL, 14, "#ffe8d8", 9); maske(false); geh(krall, FL.pos(-2.6, 0, 1.6), FL.pos(0.4, 0, -4.6), t, Z[82], Z[82] + 2.2, { ges: "schreien", armR: 2.0 }, true);
+sh(E[82] + 0.1, (t, q) => { innen(FL, 14, "#ffe8d8", 9); maske(false); geh(krall, FL.pos(-2.6, 0, 3.6), FL.pos(0.4, 0, -1.6), t, Z[82], Z[82] + 2.2, { ges: "schreien", armR: 2.0 }, true);
   TROMPETE.visible = true; TROMPETE.position.copy(Fg.handPos(krall, true)).add(V(0, 0.3, 0)); TROMPETE.rotation.set(0, krall.rotation.y, 0); geh(bruno, FL.pos(-2.6, 0, 4.6), FL.pos(-1.4, 0, -3.6), t, wz("Bruno", 82) - 0.4, E[82], { ges: "angst", armR: 2.0 }, true);
   DECKEL.visible = true; DECKEL.position.copy(Fg.handPos(bruno, true)).add(V(0, 0.5, 0.3)); DECKEL.rotation.set(Math.PI / 2, 0, 0); leiterHoch(0);
   kamera.fahrt(q, FL.pos(-2.0, 4.6, -8.7), FL.pos(-1.8, 4.4, -8.5), FL.pos(-1.0, 3.0, 1.0), FL.pos(0.2, 3.0, -3.0), 52); });
@@ -716,7 +716,7 @@ sh(E[82] + 0.1, (t, q) => { innen(FL, 14, "#ffe8d8", 9); maske(false); geh(krall
 sh(E[83] + 0.1, (t, q) => { innen(FL, 14, "#ffe8d8", 9); maske(false); const th = wz("ziehe", 83), ts = wz("springt", 83); const h = ease((t - th) / 1.4) * 0.6; leiterHoch(h); const l = KLAPPE_FL.userData.leiter; KLAPPE_FL.updateMatrixWorld(true);
   const sprosse = KLAPPE_FL.localToWorld(V(0, l.position.y + 0.5, l.position.z)); const sp = Math.min(1, Math.max(0, (t - ts) / 0.4));
   if (sp <= 0) stell(krall, FL.pos(0.4, 0, -6.0), Math.PI, { ges: "schreien", armL: 2.4, armR: 1.4 }); else stell(krall, V(sprosse.x, Math.max(0, sprosse.y - 5.0), sprosse.z + 0.4), Math.PI, { ges: "schreien", armL: 3.0, armR: 3.0, armLz: 0.1, armRz: -0.1, lauf: 1, phase: t * 12 });
-  stell(bruno, FL.pos(2.4, 0, -2.8), Math.PI + 0.5, { ges: "angst", armR: 2.0, kopfNeig: -0.4 }); DECKEL.visible = true; DECKEL.position.copy(Fg.handPos(bruno, true)).add(V(0, 0.5, 0.3)); DECKEL.rotation.set(Math.PI / 2, 0, 0);
+  stell(bruno, FL.pos(2.6, 0, -5.0), Math.PI + 0.6, { ges: "angst", armR: 2.0, kopfNeig: -0.4 }); DECKEL.visible = true; DECKEL.position.copy(Fg.handPos(bruno, true)).add(V(0, 0.5, 0.3)); DECKEL.rotation.set(Math.PI / 2, 0, 0);
   kamera.fahrt(q, FL.pos(-2.8, 2.4, 2.0), FL.pos(-2.6, 2.4, 1.6), FL.pos(0.8, 4.0, -6.4), FL.pos(0.8, 3.8, -6.4), 50); });
 // 84 Sie bläst die Trompete – vom Dach rutscht der ganze Schnee
 sh(E[84] + 0.1, (t, q) => { const tc = wz("So", 84) - 0.1; if (t < tc) { innen(FL, 14, "#ffe8d8", 9); maske(false); leiterHoch(0.6); KLAPPE_FL.updateMatrixWorld(true); const unten = KLAPPE_FL.localToWorld(V(0, 5.2 * 0.6 + 0.5, 0));
@@ -754,7 +754,7 @@ sh(E[91] + 0.1, (t, q) => { const g1 = wz("schaut", 91) - 0.2, g2 = wz("klettert
   if (k === 1) { cut(t, g1); innen(FL, 14, "#ffe8d8", 9); maske(false); stell(krall, FL.pos(-0.4, 0, -2.2), Math.PI, { ges: "schreien", armL: 1.6 }); stell(pruefer, FL.pos(1.8, 0, -1.0), richt(FL.pos(1.8, 0, -1.0), FL.pos(-0.4, 0, -2.2)), { ges: "ernst", armL: 1.4, kopfNeig: 0.1 }); brett(pruefer); TROMPETE.visible = true; TROMPETE.position.copy(Fg.handPos(krall, true)).add(V(0, 0.3, 0)); TROMPETE.rotation.set(0, Math.PI, 0);
     kamera.fahrt(q, FL.pos(-2.6, 4.4, -8.4), FL.pos(-2.4, 4.4, -8.0), FL.pos(0.6, 3.4, -1.6), FL.pos(0.6, 3.4, -1.6), 46); return; }
   cut(t, g2); innen(DB, 13, "#ffe8d8", 10); liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t }); const a = ease((t - g2) / 1.4);
-  stell(pruefer, DB.pos(lerp(3.6, 1.4, a), lerp(3.6, 0, a), lerp(3.2, 1.6, a)), -2.5, { ges: "ernst", armL: 1.4, kopfNeig: 0.35 }); brett(pruefer); stell(ich, DB.pos(-3.4, 0, 1.6), 2.4, { ges: "angst", armL: 2.0, armR: 2.0, armLz: 0.4, armRz: -0.4 });
+  stell(pruefer, DB.pos(lerp(3.6, 1.4, a), lerp(3.6, 0, a), lerp(3.2, 1.6, a)), -2.5, { ges: "ernst", armL: 1.4, kopfNeig: 0.35 }); brett(pruefer); stell(ich, DB.pos(-2.6, 0, -2.4), 1.0, { ges: "angst", armL: 2.0, armR: 2.0, armLz: 0.4, armRz: -0.4 });
   kamera.fahrt(q, DB.pos(-4.6, 3.4, 5.2), DB.pos(-4.2, 3.2, 4.6), DB.pos(0.6, 1.8, 0.6), DB.pos(0.4, 1.6, 0.4), 50); });
 // 92 Er stempelt: Letzter Schläfer: Fritz. Das Haus gehört uns. (Klemmbrett groß)
 sh(E[92] + 0.1, (t, q) => { innen(DB, 13, "#ffe8d8", 10); const ts = wz("gestempelt", 92); brettZeichnen(t > ts + 0.2); stell(pruefer, DB.pos(1.4, 0, 1.6), -2.5, { ges: t > ts ? "froh" : "ernst", armL: 1.6, armR: t > ts - 0.3 && t < ts + 0.3 ? 2.4 : 1.6 });
@@ -783,10 +783,9 @@ sh(E[96] + 0.1, (t, q) => { stube(20); maske(true); schlaeft(krall, STP(-1.9, 2.
 sh(DAUER + 1, (t, q) => { stube(20); maske(true); schlaeft(krall, STP(-1.9, 2.05, -3.5), V(-1, 0, 0), t); ZZ(Fg.kopfPos(krall).add(V(0, 1, 0)), t); const tw = wz("wach", 97);
   stell(opa, STP(-3.8, 0, -0.6), t > tw ? 0.5 : 2.6, { ges: t > tw ? "staunen" : "froh", armL: 0.4, armR: t > tw ? 2.6 : 0.6, armRz: -0.2 }); kamera.fahrt(q, STP(1.4, 4.4, 4.6), STP(1.0, 4.4, 4.2), STP(-3.2, 3.4, -1.4), STP(-3.6, 3.6, -0.8), 42); });
 // Nur fürs Thumbnail (nach dem Videoende): Opa als Weihnachtsmann schläft auf dem Dachboden, Krall mit Trompete in der Luke
-sh(DAUER + 6, (t, q) => { innen(DB, 16, "#ffe8d8", 12); liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t }); opa.updateMatrixWorld(true); const k = Fg.kopfPos(opa);
-  ZZ(k.clone().add(V(0.4, 1.4, 0)), 1.0); stell(ich, k.clone().add(V(1.4, -0.6, 2.2)).setY(0), Math.PI - 0.5, { ges: "angst", neig: 0.4, armL: 2.4, armR: 2.4, armLz: 0.6, armRz: -0.6 });
-  kamera.fahrt(0, k.clone().add(V(3.6, 2.6, 4.0)), k.clone().add(V(3.6, 2.6, 4.0)), k.clone().add(V(0.6, 0.4, 0.8)), k.clone().add(V(0.6, 0.4, 0.8)), 46); });
-
+sh(DAUER + 6, (t, q) => { innen(DB, 18, "#ffe8d8", 12); liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf" }); opa.updateMatrixWorld(true); const k = Fg.kopfPos(opa);
+  stell(ich, DB.pos(-1.2, 0, 4.6), Math.PI, { ges: "staunen", armL: 2.2, armR: 2.2, armLz: 0.5, armRz: -0.5, neig: 0.25 }); ZZ(k.clone().add(V(-0.8, 1.6, -0.6)), 1.0);
+  kamera.fahrt(0, DB.pos(0.2, 6.2, -3.4), DB.pos(0.2, 6.2, -3.4), DB.pos(-1.0, 2.0, 2.0), DB.pos(-1.0, 2.0, 2.0), 50); });
 ALLE.forEach(f => { f.userData.s0 = f.scale.x; f.userData.klein = 1; });
 B.start({ eigeneAutos: true, nach: (t) => { ALLE.forEach(f => f.scale.setScalar(f.userData.s0 * (f.userData.klein ?? 1))); mengeFrei(t); if (LETZT) LETZT(); FILL.intensity = FILL_S; if (FILL_S) FILL.position.copy(Wt.cam.position).add(V(0, 1.2, 0)); },
   grund: (t) => { LETZT = null; FILL_S = 0; RL.intensity = 0; Wt.autosSetzen(t, 1e9, new Set(), () => true); Wt.U.uAbend.value = 0; Wt.U.uGewitter.value = 0;
