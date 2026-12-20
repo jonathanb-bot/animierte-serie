@@ -218,6 +218,19 @@ if (args.includes("--abgleich")) {
 }
 
 // --status: bei Zernio nachfragen, was aus den fälligen Posts geworden ist
+// Thumbnail nachträglich setzen (Jonathan 20.12.: q05 lief ohne Cover). --thumbnail quer-yt-q05[,…]
+// Zernio: POST /posts/{id}/update-metadata { platform, thumbnailUrl } (docs.zernio.com/posts/update-post-metadata)
+if (args.includes("--thumbnail")) {
+  const ids = args[args.indexOf("--thumbnail") + 1].split(",").map(s => s.trim());
+  for (const id of ids) {
+    const post = plan.posts.find(p => p.id === id), st = status[id];
+    if (!post?.thumbnail || !st?.zernioId) { console.log(`${id}: kein Thumbnail im Plan oder keine Zernio-ID`); continue; }
+    const r = await api("POST", `/posts/${st.zernioId}/update-metadata`, { platform: post.platform, thumbnailUrl: post.thumbnail }, keyVon(post, st));
+    console.log(`${id}: HTTP ${r.status} ${JSON.stringify(r.json).slice(0, 1500)}`);
+    if (r.ok) { st.thumbnailGesetzt = new Date().toISOString(); speichern(); }
+  }
+  process.exit(0);
+}
 if (args.includes("--status")) {
   const jetzt = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Berlin" }));
   const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");

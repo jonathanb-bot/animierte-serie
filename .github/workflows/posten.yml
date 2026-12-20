@@ -28,6 +28,10 @@ on:
         description: "Analytics aller veröffentlichten Posts holen -> posten/analyse.json (true/false)"
         required: false
         default: "false"
+      thumbnail:
+        description: "Thumbnail nachträglich setzen für diese Posts, z.B. quer-yt-q05 (leer = nein)"
+        required: false
+        default: ""
       kommentare:
         description: "Kommentartexte aller Posts holen -> posten/kommentare.json/.txt (true/false)"
         required: false
@@ -68,6 +72,8 @@ jobs:
             node posten/zernio.mjs --abgleich | tee posten/letzter-abgleich.txt
           elif [ "${{ github.event.inputs.abgleich }}" = "echt" ]; then
             node posten/zernio.mjs --abgleich --echt | tee posten/letzter-abgleich.txt && node posten/zernio.mjs | tee posten/letzter-lauf.txt
+          elif [ -n "${{ github.event.inputs.thumbnail }}" ]; then
+            node posten/zernio.mjs --thumbnail "${{ github.event.inputs.thumbnail }}" | tee posten/letzter-status.txt
           elif [ "${{ github.event.inputs.status }}" = "true" ]; then
             node posten/zernio.mjs --status | tee posten/letzter-status.txt
           elif [ -n "${{ github.event.inputs.nur }}" ]; then
