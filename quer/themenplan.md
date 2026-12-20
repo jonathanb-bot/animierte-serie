@@ -5,7 +5,14 @@ Jonathan lässt die Thumbnails vorab mit ChatGPT erstellen und schickt sie; jede
 und #58 (Absprung-Analyse, Like/Abo bei 25–45 s). Thumbnail-Datei: `block/quer-qNN/thumbnail.jpg` (1280×720); Jonathans Originale liegen dauerhaft in `quer/thumbnails/qNN.jpg` (dort ins Folgenverzeichnis kopieren).
 Das Thumbnail-Motiv muss im Video als echte Einstellung vorkommen (gleiche Figuren, Kleidung, Requisiten wie im Bild).
 
-Eingegangen: q07 (ich arm mit Flicken, nachts | ich mit goldener Amtskette vor Rathaus, Feuerwerk, roter Teppich), q08 (Opa winzig auf meiner Hand, weint | Papa riesig wie ein Haus über bunten Häusern, Nacht).
+Eingegangen: q07 (ich arm mit Flicken, nachts | ich mit goldener Amtskette vor Rathaus, Feuerwerk, roter Teppich), q08 (Opa winzig auf meiner Hand, weint | Papa riesig wie ein Haus über bunten Häusern, Nacht),
+q09 (Opa grimmig mit leerem Geldbeutel, Nacht | Mama jubelt in einem Berg goldener Herz-Münzen), q10 (ich gehe, „-1 €“ am Fuß |
+gewundene Straße auf einen Hügel zu Omas Fachwerkhaus, Nacht), q11 (ganze Familie jubelt vor Bungalow | Hochhaus bis in die Wolken,
+Opa oben am Fenster, Familie von hinten), q12 (ich mit Handy 3 %, Schweißtropfen | Burg mit Bannern, drei Ritter zeigen lachend),
+q13 (ich grau unter grauen Leuten, die auf mich zeigen | Familie in Regenbogen-Streifen), q14 (ich gelangweilt am Schultisch |
+ich winzig auf aufgeschlagenem Geometriebuch), q15 (Opa weinend am Boden | Opa fliegt über den Wolken, Bart flattert),
+q16 (ich jubelnd | Lehrer mit meiner Frisur, Brille, rote Krawatte, am Pult), q17 (Bruder malt mit Wachsmalstift einen Drachen |
+grüner Block-Drache fliegt über die Bäckerei-Straße), q18 (ich weinend, WLAN durchgestrichen | ich jubelnd, grünes Unendlich-Zeichen).
 
 | Folge | Thema | Thumbnail (links | rechts) |
 |---|---|---|---|
