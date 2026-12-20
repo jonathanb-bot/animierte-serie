@@ -3093,7 +3093,18 @@
      "blocky"
     ],
     "kommentar_frage": "What would you do first if you were the grown-up for a day?",
-    "stimme": "Puck (Akku-Tonlage, nur Auswahl), Mama Kore, Papa Orus – Gemini, unbearbeitet (#41)"
+    "stimme": "Puck (Akku-Tonlage, nur Auswahl), Mama Kore, Papa Orus – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b20-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-21T03:51:00",
+      "instagram": "2026-12-20T19:14:00",
+      "youtube": "2026-12-20T20:41:00"
+     },
+     "lufs": -16.5,
+     "dauer_s": 77.6
+    },
+    "endkontrolle": "20.12.: MP4 1080×1920 30 fps 77,6 s, 67 MB; Kontaktbogen 0,5 s (155 Bilder): Text im Bild englisch (PARENTS = KIDS, CONTRACT / 24-HOUR SWAP, SIGNED!, 7:00 AM … 12:00 AM, GRADE: F, 3 × BROCCOLI, FRIES!, 50 PIZZAS, WHOLE TOWN, WORLDWIDE, 2 BILLION PARENTS IN SCHOOL, −$1,950 / RENT/POWER/PIZZAS, BOSS calling, UNTIL MIDNIGHT!, GAMING!, 365 DAYS, RENEWS AUTOMATICALLY / FOR 1 YEAR); deutscher Rest „PAPA“ unter der Unterschrift gefunden → „DAD“, Vertrags-Einstellungen neu gerendert; Euro → Dollar im Zähler; dieselben Korrekturen wie DE (Tischhöhe 2,3 m); nichts ineinander; entflackern behoben; ASR en: alle 18 Zeilen erkannt (Abschnitt Zeilen 2–3 neu angefragt, weil „Backpack“ als „pack pack“ erkannt wurde); Abstand Stimme–Hintergrund 12 LU, −16,5 LUFS ohne Begrenzer, Bild = Ton (77,60/77,61 s)"
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b20.mp4",

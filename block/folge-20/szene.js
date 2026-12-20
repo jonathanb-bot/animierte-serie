@@ -165,7 +165,7 @@ sh(E[0] + 0.1, (t, q) => { platz(t, { ohne: OHNE_H }); const tk = wz("kinder", 0
 const KAM_V = DP(37.2, 3.6, 22.0);
 sh(E[1] + 0.06, (t, q) => { platz(t, { ohne: OHNE_H }); const tu = wz("unterschrieben", 1), tv = wz("vierundzwanzig", 1);
   stellen(ich, H_ICH, zu(H_ICH, KAM_V), { ges: t > tu ? "lachen" : "froh", ...HALTEN_B });
-  VERTRAG.userData.setze({ ...VTXT(), unterschrift: t > tu - 0.2 ? "PAPA" : "" }); blattHoch(VERTRAG, ich, KAM_V, 0.25);
+  VERTRAG.userData.setze({ ...VTXT(), unterschrift: t > tu - 0.2 ? B.T({ de: "PAPA", en: "DAD" }) : "" }); blattHoch(VERTRAG, ich, KAM_V, 0.25);
   stellen(papaR, H_PAPA, zu(H_PAPA, KAM_V) + 0.2, { ges: t > tu - 0.3 ? "lachen" : "froh", armR: t > tu - 0.6 ? 1.3 : 0.35, armRz: -0.2, armL: 0.35 });
   if (t > tu - 0.2) plusT(B.T({ de: "UNTERSCHRIEBEN!", en: "SIGNED!" }), "", tu - 0.2, "gruen");
   if (t > tv - 0.3) karte("24:00:00", "24:00:00", "gelb");
@@ -271,12 +271,12 @@ sh(E[15] + 0.06, (t, q) => { stube(5, "#d8d8ff"); const te = wz("endlich", 15);
 // 16 Papa (ohne Ranzen, Controller weg) hält den Vertrag hoch: „Hast du eigentlich das Kleingedruckte gelesen?“
 const P16 = loc(R_S, 1.8, 0, 2.0), I16 = loc(R_S, 3.8, 0, 4.6), KAM16 = loc(R_S, 6.0, 3.9, 0.6);
 sh(E[16] + 0.06, (t, q) => { stube(5, "#d8d8ff");
-  stellen(papa, P16, zu(P16, KAM16) - 0.2, { ges: redet(t, "lachen"), ...HALTEN_B }); VERTRAG.userData.setze({ ...VTXT(), unterschrift: "PAPA" }); blattHoch(VERTRAG, papa, KAM16, 0.3);
+  stellen(papa, P16, zu(P16, KAM16) - 0.2, { ges: redet(t, "lachen"), ...HALTEN_B }); VERTRAG.userData.setze({ ...VTXT(), unterschrift: B.T({ de: "PAPA", en: "DAD" }) }); blattHoch(VERTRAG, papa, KAM16, 0.3);
   stellen(ich, I16, zu(I16, P16), { ges: "staunen", armL: 0.35, armR: 0.35 });
   const k = kopfZiel(papa, -0.2).lerp(VERTRAG.position, 0.4); kamera.fahrt(q, KAM16.clone().add(V(0.3, 0.3, -0.3)), KAM16.clone().add(V(0, 0.2, 0)), k, k, 58); innen(0.5, "#e0e0ff"); Z_.vignette = 0.5; wisch(t, 16); });
 // 17 Kleingedrucktes groß (Lupe): „Verlängert sich automatisch – um 1 Jahr“ → letztes Bild: Eltern jubeln mit Controllern, ich im Anzug mit Rechnungen
 sh(DAUER + 1, (t, q) => { const tj = wz("jahr", 17), tl = wz("ganzes", 17) - 0.2;
-  if (t < tl) { stube(5, "#d8d8ff"); stellen(papa, P16, zu(P16, KAM16) - 0.2, { ges: "lachen", ...HALTEN_B }); VERTRAG.userData.setze({ ...VTXT(), unterschrift: "PAPA", lupe: true }); blattHoch(VERTRAG, papa, KAM16, 0.3);
+  if (t < tl) { stube(5, "#d8d8ff"); stellen(papa, P16, zu(P16, KAM16) - 0.2, { ges: "lachen", ...HALTEN_B }); VERTRAG.userData.setze({ ...VTXT(), unterschrift: B.T({ de: "PAPA", en: "DAD" }), lupe: true }); blattHoch(VERTRAG, papa, KAM16, 0.3);
     stellen(ich, I16, zu(I16, P16), { ges: "angst", armL: 0.35, armR: 0.35 });
     const v = VERTRAG.position.clone(); kamera.fahrt(kl((t - Z[17]) / (tl - Z[17])), v.clone().lerp(KAM16, 0.7), v.clone().lerp(KAM16, 0.62), v, v, 46); innen(0.5, "#e0e0ff"); }
   else { stube(5, "#d8d8ff"); elternZocken(t, "lachen", { papa: { armR: 2.4, armRz: -0.2 }, mama: { armL: 2.4, armLz: 0.2 } }); karte("365 TAGE", "365 DAYS", "rot");
