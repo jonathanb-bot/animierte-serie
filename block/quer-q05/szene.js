@@ -781,6 +781,14 @@ sh(DAUER + 1, (t, q) => { tag(); TAG_L(); Wt.U.uAbend.value = 1; Wt.hemi.color.s
 // Nur fürs Thumbnail (nach dem Videoende, wird nicht gerendert): ich auf der Bühne neben dem Riesenfurzkissen, dahinter 10.000 Menschen
 sh(DAUER + 6, (t, q) => { tag(); TAG_L(); Wt.U.uAbend.value = 0.7; Wt.hemi.color.set("#ffd8c0"); BUEHNE.visible = true; MASSE.setzen(t, { modus: "jubel", blick: { x: 56, z: 0 } }); riese(BUE(-1.6, 0.1, -5.0).sub(DG.position), 0.9, 0); RIESE.scale.setScalar(1.1);
   const kp = BUE(3.0, 6.2, 3.4); stell(ich, BUE(-2.8, 0, -1.4), richt(BUE(-2.8, 0, -1.4), kp) - 0.3, { ges: "staunen", armL: 1.4, armLz: 0.4, armR: 0.5 }); kamera.fahrt(0, kp, kp, BUE(-12, 0.6, -1.4), BUE(-12, 0.6, -1.4), 50); });
+let ZIEL_T = null;
+// Thumbnail im Vergleichs-Stil (Jonathan 20.12.): je eine große Figur pro Bildhälfte, window.GRUEN = Freisteller auf Grün
+const gruen = (...fs) => { if (window.OHNE) { fs.forEach(f => f.visible = false); const c = Wt.cam.position, z = ZIEL_T; kamera.fahrt(0, c.clone().add(V(9, 1.5, 0)), c.clone().add(V(9, 1.5, 0)), z, z, 50); return; } if (!window.GRUEN) return; Wt.scene.children.forEach(c => { if (!c.isLight && !fs.includes(c)) c.visible = false; }); Wt.scene.background = new THREE.Color("#00ff00"); Wt.scene.fog = null; };
+sh(DAUER + 10, (t, q) => { STRASSE_L(t); const p = VOR(6, 0.3, 0); stell(ich, p, Math.PI / 2, { ges: "lachen", armL: 2.7, armR: 2.7, armLz: 0.5, armRz: -0.5, kopfNeig: -0.15 });
+  kamera.fahrt(0, p.clone().add(V(3.6, 3.0, 0)), p.clone().add(V(3.6, 3.0, 0)), p.clone().add(V(0, 2.75, 0)), p.clone().add(V(0, 2.75, 0)), 50); ZIEL_T = p.clone().add(V(-6, 3.5, 0)); gruen(ich); });
+sh(DAUER + 12, (t, q) => { if (window.GRUEN) STRASSE_L(t); else { NACHT_L(); Wt.hemi.intensity = 0.9; } const p = VOR(6, 0.3, 0); stell(opa, p, Math.PI / 2, { ges: "weinen", armR: 3.15, armRz: -0.55, armL: 0.25, kopfNeig: 0.12 });
+  kamera.fahrt(0, p.clone().add(V(4.4, 4.6, 0)), p.clone().add(V(4.4, 4.6, 0)), p.clone().add(V(0, 4.35, 0)), p.clone().add(V(0, 4.35, 0)), 50); ZIEL_T = p.clone().add(V(-6, 4.5, 0)); gruen(opa); });
+sh(DAUER + 14, () => {});
 B.start({ eigeneAutos: true, nach: (t) => { masseFrei(t); if (LETZT) LETZT(); FILL.intensity = FILL_S; if (FILL_S) FILL.position.copy(Wt.cam.position).add(V(0, 1.2, 0)); },
   grund: (t) => { LETZT = null; FILL_S = 0; Wt.autosSetzen(t, 1e9, new Set(), () => true); BAGGER.visible = false; UHR.visible = UHR_K.visible = false; limo.visible = false; BUCH.visible = false; WAGEN.visible = false; GSTAND.visible = false;
     GFLUG.forEach(g => g.visible = false); SAHNE.forEach(s => s.visible = false); HUND.visible = false; nase.visible = false; BROTE.forEach(b => b.visible = false); GRIM.forEach(g => g.visible = false);
