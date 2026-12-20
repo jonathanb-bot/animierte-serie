@@ -2604,6 +2604,12 @@
    "bild_s": 81.43,
    "ton_s": 81.43,
    "lufs": -16.4
+  },
+  "taeglich/block-b20.mp4": {
+   "ok": true,
+   "bild_s": 74.73,
+   "ton_s": 74.73,
+   "lufs": -15.7
   }
  },
  "serien": {
@@ -3072,6 +3078,10 @@
   "block-b19-en": {
    "titel": "One wrong word opened the Berlin Wall",
    "datei": "taeglich/block-b19-en.mp4"
+  },
+  "block-b20": {
+   "titel": "Meine Eltern waren einen Tag lang meine Kinder",
+   "datei": "taeglich/block-b20.mp4"
   }
  },
  "taeglich_staffeln": {
