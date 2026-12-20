@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1100" viewBox="0 0 700 1100">
+ <defs>
+  <radialGradient id="kopf" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#f4f1ee"/><stop offset="1" stop-color="#d9d3cf"/></radialGradient>
+  <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7b53c"/><stop offset="1" stop-color="#d98a14"/></linearGradient>
+  <linearGradient id="haar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5230"/><stop offset="1" stop-color="#4e2a14"/></linearGradient>
+ </defs>
+ <g stroke="#221a1e" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Beine (dünne Striche) -->
+  <path d="M318 720 L300 990" stroke-width="13" fill="none"/>
+  <path d="M378 720 L400 990" stroke-width="13" fill="none"/>
+  <!-- Schuhe -->
+  <path d="M300 990 q-48 -2 -58 18 q4 14 58 10z" fill="#f2f2f2" stroke-width="8"/>
+  <path d="M400 990 q48 -2 58 18 q-4 14 -58 10z" fill="#f2f2f2" stroke-width="8"/>
+  <!-- linker Arm hängt locker, Hand -->
+  <path d="M262 520 Q200 610 212 700" stroke-width="12" fill="none"/>
+  <circle cx="212" cy="708" r="17" fill="#ffffff" stroke-width="8"/>
+  <!-- Hoodie -->
+  <path d="M262 495 Q348 460 434 495 L448 735 Q348 760 248 735 Z" fill="url(#hood)" stroke-width="9"/>
+  <path d="M300 640 h96 q10 0 10 10 v38 q-58 12 -116 0 v-38 q0 -10 10 -10z" fill="#c97c10" stroke-width="7"/>
+  <path d="M318 500 L314 560 M378 500 L382 560" stroke="#f6f0e0" stroke-width="6" fill="none"/>
+  <circle cx="314" cy="566" r="6" fill="#f6f0e0" stroke-width="3"/><circle cx="382" cy="566" r="6" fill="#f6f0e0" stroke-width="3"/>
+  <!-- rechter Arm winkt -->
+  <path d="M434 515 Q560 470 600 380" stroke-width="12" fill="none"/>
+  <g transform="translate(604 362) rotate(10)"><ellipse cx="0" cy="0" rx="22" ry="26" fill="#ffffff" stroke-width="8"/>
+   <path d="M-14 -20 q-4 -22 6 -24 M-2 -24 q0 -24 10 -24 M10 -22 q6 -20 14 -16" stroke-width="7" fill="none"/></g>
+  <!-- Kopf -->
+  <circle cx="350" cy="300" r="182" fill="url(#kopf)" stroke-width="10"/>
+  <!-- Haartolle -->
+  <path d="M172 285 Q160 140 290 95 Q270 30 340 12 Q345 60 385 62 Q420 0 500 20 Q460 60 480 95 Q560 140 530 285 Q505 200 440 190 Q410 225 360 200 Q320 235 270 205 Q215 215 172 285 Z" fill="url(#haar)" stroke-width="10"/>
+  <path d="M240 150 Q290 110 345 112 M395 100 Q445 100 480 130 M330 60 Q350 40 370 38" stroke="#a8693d" stroke-width="7" fill="none"/>
+ </g>
+ <!-- Gesicht: verschmitzt, halb geschlossene Lider -->
+ <g stroke="#221a1e" stroke-linecap="round">
+  <path d="M262 250 Q292 232 322 244" stroke-width="10" fill="none"/>
+  <path d="M378 238 Q410 226 440 246" stroke-width="10" fill="none"/>
+  <ellipse cx="292" cy="300" rx="20" ry="27" fill="#ffffff" stroke-width="7"/>
+  <ellipse cx="408" cy="300" rx="20" ry="27" fill="#ffffff" stroke-width="7"/>
+  <circle cx="298" cy="307" r="10" fill="#221a1e" stroke="none"/><circle cx="414" cy="307" r="10" fill="#221a1e" stroke="none"/>
+  <circle cx="302" cy="303" r="3.5" fill="#fff" stroke="none"/><circle cx="418" cy="303" r="3.5" fill="#fff" stroke="none"/>
+  <path d="M270 292 Q292 280 314 292" stroke-width="8" fill="#f4f1ee"/>
+  <path d="M386 292 Q408 280 430 292" stroke-width="8" fill="#f4f1ee"/>
+  <path d="M310 380 Q350 405 400 372" stroke-width="9" fill="none"/>
+  <path d="M396 368 q10 -2 14 8" stroke-width="7" fill="none"/>
+ </g>
+ <ellipse cx="262" cy="355" rx="22" ry="11" fill="#f2a0a0" opacity=".5"/><ellipse cx="440" cy="355" rx="22" ry="11" fill="#f2a0a0" opacity=".5"/>
+</svg>
