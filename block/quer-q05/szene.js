@@ -788,7 +788,15 @@ sh(DAUER + 10, (t, q) => { STRASSE_L(t); const p = VOR(6, 0.3, 0); stell(ich, p,
   kamera.fahrt(0, p.clone().add(V(3.6, 3.0, 0)), p.clone().add(V(3.6, 3.0, 0)), p.clone().add(V(0, 2.75, 0)), p.clone().add(V(0, 2.75, 0)), 50); ZIEL_T = p.clone().add(V(-6, 3.5, 0)); gruen(ich); });
 sh(DAUER + 12, (t, q) => { if (window.GRUEN) STRASSE_L(t); else { NACHT_L(); Wt.hemi.intensity = 0.9; } const p = VOR(6, 0.3, 0); stell(opa, p, Math.PI / 2, { ges: "weinen", armR: 3.15, armRz: -0.55, armL: 0.25, kopfNeig: 0.12 });
   kamera.fahrt(0, p.clone().add(V(4.4, 4.6, 0)), p.clone().add(V(4.4, 4.6, 0)), p.clone().add(V(0, 4.35, 0)), p.clone().add(V(0, 4.35, 0)), 50); ZIEL_T = p.clone().add(V(-6, 4.5, 0)); gruen(opa); });
-sh(DAUER + 14, () => {});
+// Stil-Test (Jonathan 20.12.): ganze Figur auf der Straße; window.TOON = Comic-Look (Toon-Stufen + Umriss), window.LEER = ohne Figur
+const toonAn = (f) => { if (f.userData.toon) return; f.userData.toon = true; const stufen = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 255, 255, 255, 255]), 2, 1); stufen.needsUpdate = true; stufen.minFilter = stufen.magFilter = THREE.NearestFilter;
+  const huellen = []; f.traverse(m => { if (!m.isMesh || !m.material) return; const alt = m.material; const neu = new THREE.MeshToonMaterial({ color: alt.color ? alt.color.clone() : new THREE.Color(1, 1, 1), map: alt.map || null, gradientMap: stufen, transparent: alt.transparent, alphaTest: alt.alphaTest || 0 }); m.material = neu;
+    if (!alt.transparent) huellen.push(m); });
+  huellen.forEach(m => { const h = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ color: "#14101a", side: THREE.BackSide })); h.scale.setScalar(1.09); m.add(h); }); };
+sh(DAUER + 14, (t, q) => { STRASSE_L(t); const p = VOR(6, 0.3, 0); stell(ich, p, Math.PI / 2 + 0.35, { ges: "froh", armR: 2.5, armRz: -0.4, armL: 0.3, kopfNeig: -0.05 }); if (window.TOON) toonAn(ich); if (window.LEER) ich.visible = false;
+  kamera.fahrt(0, p.clone().add(V(7.0, 2.4, -1.0)), p.clone().add(V(7.0, 2.4, -1.0)), p.clone().add(V(0, 2.2, -0.3)), p.clone().add(V(0, 2.2, -0.3)), 45); });
+sh(DAUER + 16, () => {});
+
 B.start({ eigeneAutos: true, nach: (t) => { masseFrei(t); if (LETZT) LETZT(); FILL.intensity = FILL_S; if (FILL_S) FILL.position.copy(Wt.cam.position).add(V(0, 1.2, 0)); },
   grund: (t) => { LETZT = null; FILL_S = 0; Wt.autosSetzen(t, 1e9, new Set(), () => true); BAGGER.visible = false; UHR.visible = UHR_K.visible = false; limo.visible = false; BUCH.visible = false; WAGEN.visible = false; GSTAND.visible = false;
     GFLUG.forEach(g => g.visible = false); SAHNE.forEach(s => s.visible = false); HUND.visible = false; nase.visible = false; BROTE.forEach(b => b.visible = false); GRIM.forEach(g => g.visible = false);
