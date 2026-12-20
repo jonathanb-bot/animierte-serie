@@ -1,0 +1,11 @@
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 22.6 s abgeschnitten
+    2 Zeilen zugeordnet (24 Wörter erkannt, Skript 22)
+  Abschnitt 1 Versuch 1: F0 180 Hz, Spanne 22.3 HT, Wert 4.96
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 21.4 s abgeschnitten
+    2 Zeilen zugeordnet (25 Wörter erkannt, Skript 22)
+  Abschnitt 1 Versuch 2: F0 211 Hz, Spanne 22.7 HT, Wert -0.02
+Dauer 8.6 Abschnitte (F0, Spanne): [(211, 22.7)]
+eingesetzt, Länge 74.5
+final: Stimme 76.20 s, Video 77.68 s

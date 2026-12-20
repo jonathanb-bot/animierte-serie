@@ -1,0 +1,41 @@
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.2 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 10)
+  Abschnitt 1 Versuch 1: F0 211 Hz, Spanne 27.1 HT, Wert -0.02
+Dauer 4.6 Abschnitte (F0, Spanne): [(211, 27.1)]
+eingesetzt, Länge 71.4
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.5 s abgeschnitten
+    2 Zeilen zugeordnet (21 Wörter erkannt, Skript 22)
+  Abschnitt 1 Versuch 1: F0 196 Hz, Spanne 18.0 HT, Wert 3.74
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 19.6 s abgeschnitten
+    2 Zeilen zugeordnet (21 Wörter erkannt, Skript 22)
+  Abschnitt 1 Versuch 2: F0 158 Hz, Spanne 25.9 HT, Wert 7.15
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 19.0 s abgeschnitten
+    2 Zeilen zugeordnet (21 Wörter erkannt, Skript 22)
+  Abschnitt 1 Versuch 3: F0 218 Hz, Spanne 23.3 HT, Wert 3.56
+    Gemini (Puck): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.3 s abgeschnitten
+    2 Zeilen zugeordnet (21 Wörter erkannt, Skript 22)
+  Abschnitt 1 Versuch 4: F0 170 Hz, Spanne 26.5 HT, Wert 5.90
+  ACHTUNG Abschnitt 1: 218 Hz liegt außerhalb der Akku-Tonlage 206 Hz ± 0.75 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.2 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 1: F0 208 Hz, Spanne 12.2 HT, Wert 0.63
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.5 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 2: F0 188 Hz, Spanne 24.6 HT, Wert 4.16
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.2 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 3: F0 176 Hz, Spanne 16.4 HT, Wert 5.80
+    Gemini (Puck): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.7 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 11)
+  Abschnitt 2 Versuch 4: F0 213 Hz, Spanne 17.5 HT, Wert 0.56
+Dauer 13.4 Abschnitte (F0, Spanne): [(218, 23.3), (213, 17.5)]
+eingesetzt, Länge 71.61

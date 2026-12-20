@@ -118,6 +118,22 @@ export const figur = (o) => {
     for (const sx of [-1, 1]) { const v = rb(0.62, 2.04, 0.5, 0.1, jm); v.position.set(sx * 0.73, 2.95, 0.29); koerper.add(v); const kr = rb(0.5, 0.5, 0.12, 0.05, jm); kr.position.set(sx * 0.42, 3.72, 0.55); kr.rotation.z = sx * 0.5; koerper.add(kr); } }
   if (o.brust) { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); x.fillStyle = o.brustFarbe ?? "#ffd23a"; x.font = "900 96px 'Inter Display', Inter, 'Noto Color Emoji', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(o.brust, 64, 70);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const b = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.75), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.7 })); b.position.set(0, 3.1, o.weste || o.jacke ? 0.56 : 0.51); koerper.add(b); }
+  // Krawatte (20.12., Folge 20 „Eltern-Tausch“): Knoten unter dem Kinn, Blatt mit Spitze vorn auf der Brust. o.krawatte = Farbe (true = rot).
+  if (o.krawatte) { const vorn = o.weste || o.jacke ? 0.57 : 0.52, km = plastik(o.krawatte === true ? "#c82a2a" : o.krawatte); if (S) strukturieren(km);
+    const kn = rb(0.34, 0.28, 0.14, 0.06, km); kn.position.set(0, 3.76, vorn + 0.03); koerper.add(kn);
+    const bl = rb(0.36, 1.25, 0.08, 0.04, km); bl.position.set(0, 3.0, vorn + 0.02); koerper.add(bl);
+    const sp = rb(0.26, 0.26, 0.08, 0.03, km); sp.position.set(0, 2.38, vorn + 0.02); sp.rotation.z = Math.PI / 4; koerper.add(sp);
+    const st = rb(0.37, 0.07, 0.085, 0.02, plastik("#f4f0e0")); for (const y of [3.3, 2.75]) { const q = st.clone(); q.position.set(0, y, vorn + 0.025); koerper.add(q); } }
+  // Schulranzen (20.12.): Kasten auf dem Rücken mit Klappe, Leuchtstreifen und zwei Trägern vorn. o.ranzen = Farbe (true = blau).
+  if (o.ranzen) { const rf = o.ranzen === true ? "#2a8ae8" : o.ranzen, rm = plastik(rf), hinten = o.jacke ? -0.55 : -0.5; if (S) strukturieren(rm);
+    const k = rb(1.7, 1.75, 0.8, 0.18, rm); k.position.set(0, 2.95, hinten - 0.4); koerper.add(k);
+    const kl = rb(1.74, 0.85, 0.86, 0.16, plastik(new THREE.Color(rf).multiplyScalar(0.75).getStyle())); kl.position.set(0, 3.45, hinten - 0.4); koerper.add(kl);
+    const ls = new THREE.MeshStandardMaterial({ color: "#f0f0e0", emissive: "#d8d8c0", emissiveIntensity: 0.5, roughness: 0.3 });
+    const s1 = rb(1.4, 0.16, 0.05, 0.03, ls); s1.position.set(0, 2.5, hinten - 0.82); koerper.add(s1);
+    const sl = rb(0.3, 0.3, 0.05, 0.05, plastik("#ffd23a")); sl.position.set(0, 3.05, hinten - 0.85); koerper.add(sl);
+    const vorn = o.weste || o.jacke ? 0.56 : 0.51, tm = plastik(new THREE.Color(rf).multiplyScalar(0.6).getStyle());
+    for (const sx of [-1, 1]) { const t = rb(0.24, 1.95, 0.06, 0.03, tm); t.position.set(sx * 0.62, 2.95, vorn + 0.01); koerper.add(t);
+      const ob = rb(0.24, 0.1, 1.1, 0.03, tm); ob.position.set(sx * 0.62, 3.93, (vorn + hinten) / 2 - 0.02); koerper.add(ob); } }
   if (o.schal) { const s = rb(2.0, 0.4, 1.1, 0.15, S ? strukturieren(stoff(o.schal)) : stoff(o.schal)); s.position.y = 3.85; koerper.add(s); }
   const glied = (x, y, m, hand) => { const p = new THREE.Group(); p.position.set(x, y, 0); const b = rb(0.96, hand ? 1.5 : 1.6, 0.96, 0.12, m); b.position.y = hand ? -0.7 : -0.75; p.add(b);
     if (hand) { const hd = rb(0.96, 0.5, 0.96, 0.12, hautM); hd.position.y = -1.7; p.add(hd); } else { const s = rb(1.0, 0.42, 1.12, 0.12, plastik(o.schuhe ?? "#2a2a2e")); s.position.set(0, -1.75, 0.06); p.add(s);

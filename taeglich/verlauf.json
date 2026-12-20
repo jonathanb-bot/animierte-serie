@@ -3039,6 +3039,73 @@
     "dauer_s": 81.83
    },
    "endkontrolle": "19.12.: fertiges MP4 (1080×1920, 30 fps, 81,9 s, 58 MB, kodieren.sh, entflackern 0 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (164 Bilder). In Standbildern (alle 1,5 s) vorher korrigiert: Hook ohne mich im Bild (jetzt Nahaufnahme auf dem Balkon, dann Schwenk über die Mauer zu Opa), Rücken von Papa verdeckte den Fernseher, Papas Gesicht von meinem Kopf verdeckt (jetzt Kamera vor Papa), Laterne vor Opas Tür (Bibliothek: dort keine Laterne mehr), Opa-Nahaufnahme hinter meinen Armen, Kamera im Westhaus am Schluss, Zettel unter den Untertiteln. Nichts steckt ineinander (Menge nur auf der Straße, Soldaten hinter der Schranke ohne Waffen, Hämmer in der Hand). Text im Bild deutsch. Erstes Bild hell (67). Spracherkennung über die Mischung (de, small): alle 18 Zeilen erkannt, einzige Abweichung Zahlschreibweise (155/28); Schluss-Zeilen separat nachgeprüft (vollständig). Erzähler Orus, Papa Charon, Opa Gacrux richtig. Hintergrundmusik geschichte.wav, Abstand Stimme–Hintergrund 12 LU, −17,4 LUFS ohne Begrenzer, Bild = Ton (81,83/81,81 s)."
+  },
+  {
+   "id": "block-b20",
+   "datum": "2026-12-20",
+   "titel": "Meine Eltern waren einen Tag lang meine Kinder",
+   "emoji": "🔄",
+   "serie": "Blockstadt (eigenständig, Issue #45; Art „Was wäre, wenn du …“, 3-Tage-Wechsel #55)",
+   "art": "blockstadt",
+   "thema": "Was wäre wenn: „Was wäre, wenn deine Eltern einen Tag lang deine Kinder wären?“ (Rollentausch Kind ↔ Erwachsene, aktuell.md Punkt 5, belastbar). Satz 1 = Frage mit du (11 Wörter, Zahl „einen Tag“), Satz 2 = Geständnis mit Bild („Ich habe es gestern ausprobiert. Papa hat sofort unterschrieben.“ – Vertrag, Zähler 24:00:00). Eskalation mit Uhrzeit: 7 Uhr Papa mit Ranzen zur Schule → 8 Uhr Papa an der Tafel (7 · 8 = 65, Note 6) → Mama vor drei Tellern Brokkoli („Ich will Pommes!“) → 12 Uhr 50 Pizzen mit Papas Karte für die ganze Straße → die ganze Stadt tauscht (Kinder im Anzug, Eltern mit Ranzen) → Fernsehen: 2 Mrd. Eltern weltweit in der Schule. Offene Frage: Papa grinst die ganze Zeit. Wendung: 17 Uhr Rechnungen (−1.950 €), Papas Chef ruft an (bis Mitternacht), ich koche/putze, die Eltern zocken („Nur noch fünf Minuten!“), 23 Uhr ich am Ende. Mitternacht vorbei … Twist: Kleingedrucktes – der Vertrag verlängert sich automatisch um ein Jahr (365 Tage).",
+   "kulisse": "Buntdorf-Dorfplatz am Tag (Brunnen, Menge, Pizzatürme, Lieferando-Roller), Küche (Tisch, Brokkoli, Rechnungsstapel), Klassenzimmer (Tafel), Wohnzimmer mit Sofa, Konsole und Fernseher (Weltnachrichten, Fortnite), Stadtplatz aus der Luft",
+   "elemente": [
+    "Figuren-Option krawatte (neu, Knoten + Blatt + Spitze)",
+    "Figuren-Option ranzen (neu, Schulranzen mit Klappe, Leuchtstreifen, Trägern)",
+    "O.vertrag (neu, mit Unterschrift und Lupe fürs Kleingedruckte)",
+    "O.pizzakarton / O.pizzastapel (neu)",
+    "Handy mit Lieferando-Bestellung und Anruf-Bildschirm (CHEF)",
+    "Uhrzeit-Zeitraffer 07:00 … 00:00",
+    "Zähler 0 → 50 Pizzen und −1.950 €",
+    "Fernseher mit Weltnachricht",
+    "Besen schräg in der Hand",
+    "Figurenstimmen Mama (Kore) und Papa (Orus)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (74,8 s, ≤ 85 s, keine A/B/C-Frage)",
+   "beschreibung": "Was wäre, wenn deine Eltern einen Tag lang deine Kinder wären? Ich habe es ausprobiert: Papa an der Tafel, Mama vor drei Tellern Brokkoli, 50 Pizzen mit Papas Karte … bis ich das Kleingedruckte gelesen habe. Was würdest du als Erstes machen, wenn du einen Tag der Erwachsene wärst?",
+   "hashtags": [
+    "#animation",
+    "#waswärewenn"
+   ],
+   "tags": [
+    "animation",
+    "was wäre wenn",
+    "eltern",
+    "rollentausch",
+    "blockstadt",
+    "storytime"
+   ],
+   "kommentar_frage": "Was würdest du als Erstes machen, wenn du einen Tag der Erwachsene wärst?",
+   "stimme": "Puck (Akku-Tonlage, nur Auswahl; Hook-Abschnitt und Abschnitt 6 neu angefragt), Mama Kore, Papa Orus – Gemini, unbearbeitet (Issue #41)",
+   "en": {
+    "titel": "My parents were my kids for a whole day",
+    "beschreibung": "What if your parents were your kids for one whole day? I tried it: Dad at the board, Mom stuck with three plates of broccoli, 50 pizzas on Dad's card … until I read the fine print. What would you do first if you were the grown-up for a day?",
+    "hashtags": [
+     "#animation",
+     "#whatif"
+    ],
+    "tags": [
+     "animation",
+     "what if",
+     "parents",
+     "role swap",
+     "storytime",
+     "blocky"
+    ],
+    "kommentar_frage": "What would you do first if you were the grown-up for a day?",
+    "stimme": "Puck (Akku-Tonlage, nur Auswahl), Mama Kore, Papa Orus – Gemini, unbearbeitet (#41)"
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b20.mp4",
+    "geplant": {
+     "tiktok": "2026-12-20T18:53:00",
+     "instagram": "2026-12-20T12:11:00",
+     "youtube": "2026-12-20T17:21:00"
+    },
+    "lufs": -15.7,
+    "dauer_s": 74.73
+   },
+   "endkontrolle": "20.12.: fertiges MP4 (1080×1920, 30 fps, 74,7 s, 63 MB, kodieren.sh, entflackern 3 Stellen behoben) komplett geprüft – Kontaktbogen alle 0,5 s (149 Bilder). In Standbildern vorher korrigiert: Hook/Vertrag zu eng (auf den hellen Dorfplatz verlegt), Kamera außerhalb der Stube (Mitternacht), Kamera im Haus (Stadt-Totale), ich hinter Rechnungsstapel verdeckt, Besen ragte vors Gesicht (jetzt schräg, endet in der Hand), Schluss ohne mich (neu: ich vorn, Eltern jubeln dahinter). Realismus #46: Küchentisch-Platte liegt bei 2,3 m (Seitenansicht gemessen) – Teller und Rechnungen schwebten bei 2,85 m, korrigiert und Küchen-Einstellungen neu gerendert; Papa auf dem Sofa ohne Ranzen, Menge nur auf freiem Pflaster. Text im Bild deutsch. Erstes Bild hell (131). Spracherkennung über die Mischung (de, small): alle 18 Zeilen erkannt, Abweichungen nur Zahlschreibweise und Zeile 10 („Rechner“ im Gesamtlauf, im 5-s-Ausschnitt der Mischung korrekt „Doch um fünf kommen die Rechnung …“, reine Stimme ebenso). Puck/Mama Kore/Papa Orus richtig, Hook-Abschnitt neu angefragt (176 → ~218 Hz, nur Auswahl). Hintergrundmusik hintergrund.wav, Abstand Stimme–Hintergrund 12 LU, −15,7 LUFS ohne Begrenzer, Bild = Ton (74,73/74,73 s)."
   }
  ]
 }

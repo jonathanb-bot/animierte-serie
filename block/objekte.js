@@ -1159,3 +1159,42 @@ export const trabi = ({ farbe = "#a8c8d8", dach = "#f4f0e6", groesse = 1.7 } = {
 // ---------- Hammer (19.12., Folge 19 „Mauerfall“: Mauerspechte). Stiel entlang +y (Griff unten bei y 0), Kopf oben quer (x). Länge ca. 1,4.
 export const hammer = ({ stiel = "#b07a46", kopf = "#5a5e66" } = {}) => { const g = new THREE.Group();
   an(g, zyl(0.07, 0.08, 1.35, mat(stiel, 0.6), 10), 0, 0.68, 0); const k = an(g, rb(0.62, 0.24, 0.24, 0.05, metall(kopf)), 0, 1.38, 0); g.userData.kopf = k; return g; };
+
+// ---------- Eltern-Tausch (20.12., Folge 20) ----------
+// Vertrag: Blatt 1,1 × 1,5 m mit Überschrift, Schreiblinien, Unterschrift(en) und Kleingedrucktem unten. Beidseitig sichtbar, Vorderseite +z.
+// userData.setze({titel, text, unterschrift, klein, lupe}) zeichnet neu: lupe = true vergrößert das Kleingedruckte in einem roten Kasten (lesbar im Video).
+// Texte vorher mit B.T(...) auflösen. Halten wie die Klassenarbeit (Mitte der Hände, lookAt Kamera).
+export const vertrag = (o = {}) => { const c = document.createElement("canvas"); c.width = 560; c.height = 760;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const g = new THREE.Group(); an(g, new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide })));
+  const F = (px) => `900 ${px}px 'Inter Display', Inter, sans-serif`;
+  const pass = (x, s, px, max) => { x.font = F(px); while (x.measureText(s).width > max && px > 12) { px -= 2; x.font = F(px); } return px; };
+  g.userData.setze = (p = {}) => { const q = { titel: "VERTRAG", text: "24 STUNDEN TAUSCH", unterschrift: "", klein: "", lupe: false, ...o, ...p };
+    const x = c.getContext("2d"), w = c.width, h = c.height; x.fillStyle = "#fbfaf2"; x.fillRect(0, 0, w, h);
+    x.strokeStyle = "#c8a85a"; x.lineWidth = 10; x.strokeRect(16, 16, w - 32, h - 32);
+    x.fillStyle = "#1e2a5a"; x.textAlign = "center"; x.textBaseline = "middle"; pass(x, q.titel, 84, w - 80); x.fillText(q.titel, w / 2, 90);
+    x.fillStyle = "#c82a2a"; pass(x, q.text, 52, w - 80); x.fillText(q.text, w / 2, 175);
+    x.strokeStyle = "#9aa6bf"; x.lineWidth = 6; x.lineCap = "round"; for (let j = 0; j < 6; j++) { x.beginPath(); x.moveTo(50, 245 + j * 34); x.lineTo(w - 50 - ((j * 61) % 110), 245 + j * 34); x.stroke(); }
+    x.strokeStyle = "#1e2a5a"; x.lineWidth = 4; x.beginPath(); x.moveTo(60, 530); x.lineTo(w - 60, 530); x.stroke();
+    if (q.unterschrift) { x.strokeStyle = "#1a3ac8"; x.lineWidth = 6; x.beginPath(); const s0 = 90; x.moveTo(s0, 515);
+      for (let i = 0; i < 26; i++) x.lineTo(s0 + i * 15, 515 - 22 * Math.sin(i * 1.3) - (i % 5 === 0 ? 26 : 0)); x.stroke();
+      x.fillStyle = "#1e2a5a"; pass(x, q.unterschrift, 28, w - 120); x.fillText(q.unterschrift, w / 2, 560); }
+    if (q.klein) { x.fillStyle = "#5a6070"; x.font = F(15); x.fillText(q.klein, w / 2, 640); x.fillText("§ 1  § 2  § 3  § 4  § 5  § 6  § 7", w / 2, 662); }
+    if (q.lupe && q.klein) { x.fillStyle = "rgba(255,255,255,0.96)"; x.strokeStyle = "#e02a2a"; x.lineWidth = 10; x.beginPath(); x.roundRect(34, 300, w - 68, 300, 24); x.fill(); x.stroke();
+      x.fillStyle = "#e02a2a"; const teile = q.klein.split(" | "); teile.forEach((s, i) => { pass(x, s, 66, w - 110); x.fillText(s, w / 2, 450 + (i - (teile.length - 1) / 2) * 86); }); }
+    t.needsUpdate = true; };
+  g.userData.setze(); return g; };
+// Pizzakarton (≈ 1,3 × 0,2 × 1,3 m, Blockfiguren-Maßstab), Deckel mit rotem Kreis-Logo und Schrift; pizzastapel({n}) = Turm aus n Kartons,
+// jeder leicht verdreht (Unterkante y = 0). Logo-Text vorher mit B.T(...) auflösen.
+const PIZZA_TEX = {};
+export const pizzakarton = ({ text = "PIZZA" } = {}) => { const g = new THREE.Group();
+  const top = PIZZA_TEX[text] ??= tex(256, 256, (x, w, h) => { x.fillStyle = "#e8d2a8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#c8a878"; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16);
+    x.fillStyle = "#d8322a"; x.beginPath(); x.arc(w / 2, h * 0.44, w * 0.27, 0, 7); x.fill(); x.fillStyle = "#ffd23a"; x.beginPath(); x.arc(w / 2, h * 0.44, w * 0.2, 0, 7); x.fill();
+    x.fillStyle = "#d8322a"; for (const [a, r] of [[0.3, 0.1], [2.2, 0.12], [4.1, 0.09], [5.4, 0.05]]) { x.beginPath(); x.arc(w / 2 + Math.cos(a) * r * w, h * 0.44 + Math.sin(a) * r * w, w * 0.035, 0, 7); x.fill(); }
+    x.fillStyle = "#a8221a"; x.font = "900 40px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, w / 2, h * 0.84); });
+  const km = mat("#dcc49a", 0.85), tm = new THREE.MeshStandardMaterial({ map: top, roughness: 0.85 });
+  const k = an(g, rb(1.3, 0.2, 1.3, 0.03, km), 0, 0.1, 0); const d = an(g, new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.26).rotateX(-Math.PI / 2), tm), 0, 0.202, 0);
+  return g; };
+export const pizzastapel = ({ n = 10, text = "PIZZA", saat = 5 } = {}) => { const g = new THREE.Group(), r = zufall(saat);
+  for (let i = 0; i < n; i++) { const p = pizzakarton({ text }); p.position.set((r() - 0.5) * 0.08, i * 0.205, (r() - 0.5) * 0.08); p.rotation.y = (r() - 0.5) * 0.25; g.add(p); } return g; };
+Object.assign(ALLE, { vertrag, pizzakarton, pizzastapel });
