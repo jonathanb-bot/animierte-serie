@@ -2,7 +2,10 @@
 
 Jonathan lässt die Thumbnails vorab mit ChatGPT erstellen und schickt sie; jede Folge wird dann passend zu ihrem Thumbnail gebaut
 (Bild-Idee = Pflicht-Einstellung im Video). Vor dem Beat-Sheet gelten weiter #56 (3 Ideen prüfen, Einsatz, Gegenspieler, Cliffhanger)
-und #58 (Absprung-Analyse, Like/Abo bei 25–45 s). Thumbnail-Datei: `block/quer-qNN/thumbnail.jpg` (1280×720).
+und #58 (Absprung-Analyse, Like/Abo bei 25–45 s). Thumbnail-Datei: `block/quer-qNN/thumbnail.jpg` (1280×720); Jonathans Originale liegen dauerhaft in `quer/thumbnails/qNN.jpg` (dort ins Folgenverzeichnis kopieren).
+Das Thumbnail-Motiv muss im Video als echte Einstellung vorkommen (gleiche Figuren, Kleidung, Requisiten wie im Bild).
+
+Eingegangen: q07 (ich arm mit Flicken, nachts | ich mit goldener Amtskette vor Rathaus, Feuerwerk, roter Teppich), q08 (Opa winzig auf meiner Hand, weint | Papa riesig wie ein Haus über bunten Häusern, Nacht).
 
 | Folge | Thema | Thumbnail (links | rechts) |
 |---|---|---|---|
