@@ -289,7 +289,16 @@
     ],
     "motiv": "Opa im Weihnachtsmann-Kostüm schläft auf dem Dachboden zwischen den Geschenken, ich stehe erschrocken dahinter (eigene Einstellung nach Videoende in szene.js, t = Dauer + 6)"
    },
-   "laenge_s": 481
+   "laenge_s": 480.3,
+   "veroeffentlicht": {
+    "de": {
+     "post": "quer-yt-q06",
+     "zernio_id": "6b2802b82b6cd736d1630074",
+     "zeit": "2026-12-23T17:12",
+     "laenge_s": 480.3,
+     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q06/quer-q06.mp4"
+    }
+   }
   }
  ]
 }
