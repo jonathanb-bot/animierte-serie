@@ -14114,5 +14114,15 @@
    "plattform": "published",
    "url": "https://www.youtube.com/watch?v=rxTnyRPljnc"
   }
+ },
+ "quer-yt-q06": {
+  "ok": true,
+  "zeit": "2026-12-23T17:12:00",
+  "zernioId": "6b2802b82b6cd736d1630074",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4youytube",
+  "http": 201,
+  "am": "2026-12-20T16:30:50.474Z"
  }
 }
