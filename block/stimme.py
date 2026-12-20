@@ -91,6 +91,9 @@ FIGUREN = {
     # q05 (18.12.): Gegenspieler Herr Grau, reicher alter Vermieter – kühl und knapp, aber natürlich (keine Effekte, #41)
     "grau": ("Algenib", "ein reicher, strenger alter Mann um die 70: tiefe, kühle, knappe Stimme, ruhig und bestimmt, natürlich, nicht vorgelesen, nicht übertrieben böse",
              "a rich, stern old man around seventy: deep, cool, clipped voice, calm and firm, natural, not reading aloud, not cartoonishly evil"),
+    # q06 (20.12.): Gegenspielerin Frau Krall, reiche „Schlafkönigin“ – kühl, gelangweilt-vornehm, natürlich (keine Effekte, #41)
+    "krall": ("Pulcherrima", "eine reiche, elegante Frau um die 55: kühle, selbstsichere, etwas gelangweilt-vornehme Stimme, ruhig, natürlich, nicht vorgelesen, nicht übertrieben böse",
+              "a rich, elegant woman around fifty-five: cool, self-assured, slightly bored and posh voice, calm, natural, not reading aloud, not cartoonishly evil"),
 }
 
 

@@ -256,13 +256,39 @@
   },
   {
    "id": "q06",
-   "arbeitstitel": "In meiner Stadt zeigt jedes Handy, wie viele Abende du noch mit deinen Eltern hast",
-   "muster": "Herz-Geschichte (block/vergleiche/2026-11-24-erstes-wort.md), Zähler",
+   "arbeitstitel": "In meiner Stadt gehört jedes Haus dem, der zuletzt darin geschlafen hat (Weihnachten)",
+   "muster": "Regel + Uhr bis 8:00 + Gegenspielerin (Frau Krall, Schlafkolonne) gewinnt zweimal + Umdeutung (Opa schläft seit gestern auf dem Dachboden) + Finale-Wettlauf (Beat-Sheet block/quer-q06/plan.md)",
    "arbeitstitel_2d": "Dein Handy zeigt, wie viele Abende du noch mit deinen Eltern hast (Minute für Minute)",
    "muster_2d": "Lebenszeit, stärkster TikTok-Start (video-001) + Zeitgerüst",
-   "welt": "Stube, Küche, Vorstadt",
-   "regel": "Handy zählt die gemeinsamen Abende",
-   "stil": "3d"
+   "welt": "Vorstadt im Schnee (Heiligabend), Stube mit Tannenbaum, Kinderzimmer; neu: Schlafzimmer, Flur mit Treppe und Dachbodenleiter, Bad, Dachboden, Schlafbus, Holzschlitten, Schneemann, 400 Wecker auf den Dächern",
+   "regel": "Ein Haus gehört dem, der zuletzt darin geschlafen hat (wer als Letzter darin aufwacht)",
+   "stil": "3d",
+   "termin": "2026-12-23",
+   "termin_grund": "Jonathan 20.12.: q05 schon heute, für Mittwoch 23.12. ein neues Querformat (Weihnachten, einen Tag vor Heiligabend)",
+   "warum": "Von 3 Ideen (Haus gehört dem, der zuletzt drin schläft; Handy zählt die Abende mit den Eltern; lautester Weihnachtswunsch wird wahr) die mit dem höchsten persönlichen Einsatz (Zuhause + alle Geschenke an Heiligabend), einer Gegenspielerin mit eigenem Plan, fester Uhr (8:00) und einer Umdeutung, die alles umdreht (Opa schläft seit gestern auf dem Dachboden) – passt zum Termin einen Tag vor Heiligabend (#56)",
+   "titel": "In meiner Stadt gehört dein Haus dem, der zuletzt drin schläft – an Heiligabend lag eine Fremde drin",
+   "beschreibung": "In meiner Stadt gehört jedes Haus dem, der zuletzt darin geschlafen hat. Und an Heiligabend lag eine fremde Frau im Bett meiner Mama – mit all unseren Geschenken unterm Baum. Frau Krall, die Schlafkönigin, besitzt schon 312 Häuser. Um acht Uhr morgens kommt der Schlafprüfer, und wer dann als Letzter in unserem Haus aufgewacht ist, dem gehört es für immer. Und mein Opa? Der ist seit gestern verschwunden.\n\nEine Schlittenjagd hinter einem Schlafbus, eine Straße voller Fremder in unseren Betten, 400 Wecker auf den Dächern – und ein Weihnachtsmann, mit dem keiner gerechnet hat.\n\nFrohe Weihnachten! Welche Regel soll meine Stadt als Nächstes haben?",
+   "tags": [
+    "in meiner stadt",
+    "weihnachten",
+    "heiligabend",
+    "schlafen",
+    "animation",
+    "geschichte",
+    "story",
+    "blockstadt",
+    "opa",
+    "familie",
+    "weihnachtsmann",
+    "deutsch"
+   ],
+   "thumbnail": {
+    "text": [
+     "SCHLÄFT SEIT",
+     "GESTERN"
+    ],
+    "motiv": "Opa im Weihnachtsmann-Kostüm schläft auf dem Dachboden zwischen den Geschenken, ich halte seine Ohren (eigene Einstellung nach Videoende in szene.js, t = Dauer + 3)"
+   }
   }
  ]
 }
