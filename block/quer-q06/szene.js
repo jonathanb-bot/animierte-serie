@@ -535,7 +535,7 @@ sh(E[43] + 0.4, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, Z_WEHE + 10) }); 
   const z = TEL.position.clone(); const r = V(Math.sin(papa.rotation.y), 0.35, Math.cos(papa.rotation.y)).normalize(); kamera.fahrt(q, z.clone().addScaledVector(r, 2.2), z.clone().addScaledVector(r, 1.7), z, z, 38); });
 // ===== 22:00 =====
 // 44 Papa ruft die Nachbarn an, einen nach dem anderen (läuft vor dem Haus auf und ab), Zahl der Anrufe
-sh(E[44] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); const a = (t - Z[44]) * 0.35; stell(papa, VOR(6 + Math.sin(a) * 2.5, 0.3, -2 + Math.cos(a * 1.3) * 3), Math.cos(a) > 0 ? 0.4 : Math.PI - 0.4, { ges: "reden", lauf: 1, phase: t * 5, armR: 2.7, armRz: 0.4 }); telHand(papa); telText([["YILMAZ", "BEN", "SOMMER", "PFEIFFER", "MÜLLER"][Math.floor((t - Z[44]) / 1.2) % 5], "", B.T({ de: "Anruf …", en: "Calling …" })]);
+sh(E[44] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); const a = (t - Z[44]) * 0.35; stell(papa, VOR(6 + Math.sin(a) * 2.5, 0.3, -2 + Math.cos(a * 1.3) * 3), Math.cos(a) > 0 ? 0.4 : Math.PI - 0.4, { ges: "reden", lauf: 1, phase: t * 5, armR: 2.7, armRz: 0.4 }); telHand(papa); telText([["YILMAZ", "BEN", "SOMMER", "PFEIFFER", "MÜLLER"][Math.floor(Math.max(0, t - Z[44]) / 1.2) % 5], "", B.T({ de: "Anruf …", en: "Calling …" })]);
   stell(mama, VOR(4, 0.12, 2), -Math.PI / 2, { ges: "ernst", armL: 0.4 }); stell(ich, VOR(3.4, 0.12, -0.6), -Math.PI / 2 + 0.6, { ges: "ernst", armL: 0.4 }); uhr(B.T({ de: "22:00 – NOCH 10 STUNDEN", en: "10 PM – 10 HOURS LEFT" }));
   kamera.fahrt(q, VOR(14, 4.2, 6), VOR(13, 4.4, 4), VOR(5, 3.0, -1), VOR(5, 3.0, -1), 48); });
 // 45 Familie Yilmaz (Auto), Ben und Eltern, Frau Sommer im Taxi mit Lockenwicklern
