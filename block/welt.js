@@ -271,3 +271,6 @@ export const kegel = (farbe = "#ffe8c0", staerke = 0.35, laenge = 30, radius = 6
 export const suchkegel = [0, 1, 2, 3].map(i => kegel("#cfe0ff", 0.16, 900, 40));
 
 export { THREE, RoundedBoxGeometry, mergeGeometries };
+
+// Figurenstil (Jonathan 20.12.): zwei = 2D-Pappfiguren (figuren2d.js) statt Blockfiguren; pro Folge mit Fg.zweiD() oder ?figuren=2d
+export const FIGURSTIL = { zwei: new URLSearchParams(location.search).get("figuren") === "2d" };

@@ -6,6 +6,17 @@ Keller-Bild bzw. im Vorbild-TikTok), nur länger und mit längeren Geschichten. 
 
 > **Nur noch Deutsch (Jonathan 17.12., Issue #57):** keine englischen Querformat-Videos mehr, Englisch nur als Shorts.
 
+## Figuren: 2D in der 3D-Welt (Jonathan 20.12., Issue #59) – gilt ab q07 und für alle neuen Blockstadt-Folgen
+
+- **Stil:** gezeichnete Pappfiguren im Rundkopf-Stil (großer runder, weich schattierter Kopf, dünne Strich-Arme und -Beine, Kleidung mit Verlauf, dicke dunkle Kontur), die sich immer zur Kamera drehen. Welt, Kulissen, Kamera und Licht bleiben 3D.
+- **Einschalten:** ganz oben in `szene.js` (vor dem Anlegen jeder Figur) `B.Fg.zweiD();`. Danach liefern `Fg.figur(o)` und die Menge (`Z_.menge`) automatisch 2D-Figuren; `Fg.pose`, `Fg.handPos`, `Fg.kopfPos`, `liegen`, `sitz`, `lauf`, `renn` funktionieren wie gewohnt.
+- **Familie (immer gleich):** `const { ich, opa, mama, papa, bruder, oma } = await import("../bibliothek-2d/figuren.js");` – ich: offener oranger Hoodie über schwarzem Shirt, Kopfhörer, rote High-Tops, Stachelhaare; Opa: Glatze, Brille, weißer Bart, braune Weste; Mama: Zopf, pinkes Punkte-Oberteil; Papa: weißes Hemd, Karohose; Bruder: rot-weiß gestreift; Oma: grauer Dutt, lila.
+- **Stadtrollen:** `import { ROLLEN } from "../bibliothek-2d/rollen.js"; Fg.figur({ ...ROLLEN.polizist })` – Polizist(in), Bäcker, Ärztin, Lehrer, Bauarbeiter, Bürgermeister, Reicher, Clown, Ritter, König, Nachbar(in), Kind, Mädchen, Baby, Oma2, Hausmeister. Neue Rollen dort ergänzen.
+- **Gesichter (`ges`):** froh, lachen, reden, reden2, cool, grinsen, zwinkern, stolz, begeistert, verliebt, idee, staunen, geschockt, angst, panik, schwitzen, peinlich, verwirrt, nachdenken, ernst, wuetend, schreien, schadenfroh, traurig, weinen, kneifen, ekel, muede, schlaf, schwindelig, ko, gierig. Blinzeln läuft automatisch, Blick mit `blickX/blickY`, Mund beim Sprechen mit `mund: "reden"`/`"o"`.
+- **Hände/Symbole:** `handL/handR`: offen, faust, zeigen, peace, daumen, tasche; `symbol`: "!!", "?", schweiss, wut, zzz, herzen, sterne, idee, noten.
+- **Prüfen:** Übersichtsblätter `node block/bibliothek-2d/blatt.cjs gesichter ich|opa|…`, `… figuren`, `… rollen`; Testszene `FOLGE=bibliothek-2d FORMAT=quer node block/mitten.cjs 2,6,10,14,18`. Weiterhin: nichts steckt ineinander (#46/#49) – Pappfiguren haben keine Tiefe, also besonders auf Möbel/Tische vor der Figur achten.
+- **Thumbnails** zeigen dieselben 2D-Figuren (ChatGPT-Prompt mit den Figurenbeschreibungen oben, Vorlage `block/bibliothek-2d/blatt_figuren.png` anhängen).
+
 ## Spannung und Wirkung (Jonathan 17.12., Issue #56) – gilt ab q05, vor allen anderen Bild-Regeln
 
 Jonathan: „viel mehr Effort in die langen Querformat-Videos, viel spannendere Storys, nicht so viel auf die Belichtung setzen,

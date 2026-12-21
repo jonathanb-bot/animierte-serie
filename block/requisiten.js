@@ -1,5 +1,7 @@
 // Requisiten und Sets: Polizei, Notlampen, Gasse, Omas Laden + Lager, Schlafzimmer, Menge, Platz-Deko, Konfetti.
-import { THREE, RoundedBoxGeometry, mergeGeometries, scene, kegel, gebaeude, LOTS, PLATZ } from "./welt.js";
+import { THREE, RoundedBoxGeometry, mergeGeometries, scene, kegel, gebaeude, LOTS, PLATZ, FIGURSTIL, cam as KAMERA } from "./welt.js";
+import * as WELT from "./welt.js";
+import * as F2 from "./figuren2d.js";
 import { rnd } from "./wesen.js";
 import * as O from "./objekte.js";
 const mat = (c, r = 0.7, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
@@ -153,6 +155,12 @@ export const mengeSetzen = (t, o = {}) => { const { sichtbar = true, armeHoch = 
   // Rückrufe mit nur einem Parameter bekommen den Index (sonst wäre die Position NaN und die Menge unsichtbar, q03 29.11.)
   const ah = armeHoch.length === 1 ? (p, i) => armeHoch(i) : armeHoch, hf = huepf.length === 1 ? (p, i) => huepf(i) : huepf;
   const imWeg = (p) => versteckt ? versteckt.has(MENGE.indexOf(p)) : mengeImWeg(p, kam, ziel, frei, dx, dz); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), nul = new THREE.Matrix4().makeScale(0, 0, 0);
+  if (FIGURSTIL.zwei) {   // 2D-Menge (Jonathan 20.12.): Pappfiguren aus dem Atlas statt Blockleuten
+    const daten = MENGE.map((p, i) => { p.weg = imWeg(p); for (const k in mengeW) mengeW[k].setMatrixAt(i, nul); if (!sichtbar || i >= nurBis || p.weg) return null;
+      return { hoch: ah(p, i) > 0.5, y: hf(p, i) || 0 }; });
+    for (const k in mengeW) mengeW[k].instanceMatrix.needsUpdate = true;
+    F2.menge2d(scene, MENGE, daten, { cam: KAMERA, groesse, dx, dz, welt: WELT, t, sichtbar }); return; }
+  F2.menge2dAus();
   MENGE.forEach((p, i) => { p.weg = imWeg(p); if (!sichtbar || i >= nurBis || p.weg) { for (const k in mengeW) mengeW[k].setMatrixAt(i, nul); return; }
     const hoch = ah(p, i) > 0.5, y = hf(p, i) || 0; q.setFromEuler(new THREE.Euler(0, p.ry + Math.sin(t * 0.7 + p.ph) * 0.15, 0)); v.set(p.x + dx, y, p.z + dz); s.setScalar(0.9 * p.s * groesse); m.compose(v, q, s);
     mengeW.b.setMatrixAt(i, m); mengeW.haar.setMatrixAt(i, m); mengeW.g.setMatrixAt(i, m);

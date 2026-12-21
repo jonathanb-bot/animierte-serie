@@ -1,5 +1,7 @@
 # Lauf „Querformat lang“ im 3D-Stil (Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **2D-FIGUREN IN DER 3D-WELT FÜR ALLE NEUEN FOLGEN (Jonathan 20.12., Issue #59):** Ab jetzt keine Blockfiguren mehr in neuen Folgen (Blockstadt DE + EN und Querformat 3D), sondern die gezeichneten Rundkopf-Figuren aus `block/figuren2d.js` in der gewohnten 3D-Welt: ganz oben in `szene.js` `B.Fg.zweiD();`, Familie aus `block/bibliothek-2d/figuren.js` (ich, Opa, Mama, Papa, Bruder, Oma), Stadtrollen aus `block/bibliothek-2d/rollen.js`, ~33 Gesichtsausdrücke (`ges`), Handgesten, Comic-Symbole, 2D-Menge automatisch. Übersicht/Prüfung: `node block/bibliothek-2d/blatt.cjs gesichter|figuren|rollen`. Thumbnails müssen dieselben 2D-Figuren zeigen. Fertige/eingeplante Videos (bis q06) bleiben, wie sie sind.
+
 > **ABSPRUNG-ANALYSE, LIKE/ABO FRÜH, NÄCHSTE FOLGE MITTWOCH (Jonathan 17.12., Issue #58):** vor dem Beat-Sheet Schritt 3b (wann verlassen die Leute im Schnitt das Video → kurz davor etwas Spannendes). Früh im Video (nach dem Hook, ca. 25–45 s) ein Satz: Liken und Abonnieren unterstützt mich sehr und kostet euch nichts. q05 erscheint am **Mittwoch 23.12.** (`--tag 2026-12-23`).
 
 > **QUERFORMAT NUR NOCH AUF DEUTSCH (Jonathan 17.12., Issue #57):** keine englischen langen Videos mehr (kein `zeilen_en.json`, keine englische Stimme, kein Release `-en`, kein `--en`). Englisch gibt es nur noch als Shorts (Blockstadt EN). Der frühere Freitag-Teil wird für die deutschen Szenen genutzt (#56).

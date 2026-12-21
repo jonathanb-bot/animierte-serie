@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#e9e4dc}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.min.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as F2 from "../figuren2d.js";
+import { ROLLEN } from "./rollen.js";
+const art = new URLSearchParams(location.search).get("art") || "gesichter";
+const c = document.getElementById("c"), x = c.getContext("2d");
+const NP = { phase: 0, lauf: 0, renn: 0, sitz: 0, liegen: 0, kopfNeig: 0, kopfDreh: 0, armL: 0, armR: 0, armLz: 0, armRz: 0, huepf: 0, atmen: 0, neig: 0, kipp: 0, seite: 0, hinten: false, blinzeln: false };
+const FIG = {
+  ich: { hemd: "#26222a", jacke: "#f6a52a", brust: "◆", kopfhoerer: true, kurzeHose: true, hose: "#2a3858", schuhe: "#e8343a", schuhTyp: "hightop", haare: "#5a3418", frisur: "stachel", haut: "#f0c8a0", skala: 0.78 },
+  opa: { hemd: "#f2eee4", weste: "#8a5a3a", hose: "#6a6a72", haare: "#e8e6e2", frisur: "glatze", bart: true, brille: true, haut: "#f0c8a8", skala: 1.02, schuhe: "#3a2a20" },
+  mama: { hemd: "#e85a9a", muster: { hemd: "punkte" }, hose: "#2a3a6a", haare: "#8a3a1a", frisur: "zopf", haut: "#e8b890", skala: 1.0, schuhe: "#f0f0f0" },
+  papa: { hemd: "#f6f4ee", kragen: true, hose: "#6a6a78", muster: { hose: "karo" }, haare: "#2a1a10", frisur: "kurz", haut: "#d89a6a", skala: 1.1, schuhe: "#2a2a30" },
+  bruder: { hemd: "#e83a3a", muster: { hemd: "streifen" }, kurzeHose: true, hose: "#2a3858", haare: "#6a3a18", frisur: "strubbel", haut: "#f0c8a0", skala: 0.62, schuhe: "#2a8ae8" },
+  oma: { hemd: "#f2eee4", jacke: "#8a5ab8", hose: "#4a4a5a", kleid: "#8a5ab8", haare: "#d8d8dc", frisur: "dutt", brille: true, haut: "#f0d0b8", skala: 0.95, schuhe: "#5a3a2a" },
+};
+await document.fonts.load('900 78px "Inter Display"');
+const schrift = (t, cx, cy, g = 34) => { x.setTransform(1, 0, 0, 1, 0, 0); x.font = `900 ${g}px 'Inter Display'`; x.textAlign = "center"; x.fillStyle = "#1d161b"; x.fillText(t, cx, cy); };
+if (art === "gesichter") {   // alle Ausdrücke am Kopf von „ich“
+  const n = F2.AUSDRUECKE.length, sp = 8, zw = 300, zh = 330; c.width = sp * zw; c.height = Math.ceil(n / sp) * zh; x.fillStyle = "#e9e4dc"; x.fillRect(0, 0, c.width, c.height);
+  const s = F2.spec(FIG[new URLSearchParams(location.search).get("figur") || "ich"]);
+  F2.AUSDRUECKE.forEach((g, i) => { const cx = (i % sp) * zw + zw / 2, cy = Math.floor(i / sp) * zh; const sc = 0.62; const G = F2.layout(s, { ...NP, ges: g });
+    x.save(); x.beginPath(); x.rect(cx - zw / 2, cy, zw, zh - 50); x.clip(); x.setTransform(sc, 0, 0, sc, cx - G.kopf[0] * sc, cy + 175 - G.kopf[1] * sc); F2.zeichneFigur(x, s, { ...NP, ges: g }, 0.3); x.restore(); schrift(g, cx, cy + zh - 14); });
+} else if (art === "rollen") {
+  const namen = Object.keys(ROLLEN), sp = 9, zw = 420, zh = 900; c.width = sp * zw; c.height = Math.ceil(namen.length / sp) * zh; x.fillStyle = "#e9e4dc"; x.fillRect(0, 0, c.width, c.height);
+  const ges = ["ernst", "froh", "froh", "nachdenken", "grinsen", "stolz", "schadenfroh", "lachen", "ernst", "stolz", "froh", "froh", "lachen", "begeistert", "froh", "froh", "wuetend", "zwinkern"];
+  namen.forEach((n, i) => { const s = F2.spec(ROLLEN[n]), sc = 0.66; x.setTransform(sc, 0, 0, sc, (i % sp) * zw + zw / 2, Math.floor(i / sp) * zh + zh - 70); F2.zeichneFigur(x, s, { ...NP, ges: ges[i % ges.length], seite: 0.1 }, 0.3); schrift(n.toUpperCase(), (i % sp) * zw + zw / 2, Math.floor(i / sp) * zh + zh - 20, 34); });
+} else {   // alle Figuren in ganzer Größe, je 3 Posen
+  const namen = Object.keys(FIG), zw = 620, zh = 1150; c.width = namen.length * zw; c.height = zh; x.fillStyle = "#e9e4dc"; x.fillRect(0, 0, c.width, c.height);
+  const posen = { ich: { ges: "cool", armR: 2.6, armRz: -0.2, handR: "peace", handL: "tasche" }, opa: { ges: "grinsen", armR: 1.3, handR: "daumen" }, mama: { ges: "froh", armL: 2.5, handL: "offen" }, papa: { ges: "zwinkern", armR: 1.5, handR: "zeigen" }, bruder: { ges: "lachen", armL: 2.9, armR: 2.9, handL: "offen", handR: "offen" }, oma: { ges: "froh", armL: 0.6 } };
+  namen.forEach((n, i) => { const s = F2.spec(FIG[n]), sc = 0.95 * Math.min(1, 0.78 / 0.78); x.setTransform(sc, 0, 0, sc, i * zw + zw / 2, zh - 90); F2.zeichneFigur(x, s, { ...NP, ...posen[n], seite: 0.15 }, 0.3); schrift(n.toUpperCase(), i * zw + zw / 2, zh - 26, 44); });
+}
+window.fertig = true;
+</script></body></html>

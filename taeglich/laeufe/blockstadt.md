@@ -1,5 +1,7 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **2D-FIGUREN IN DER 3D-WELT FÜR ALLE NEUEN FOLGEN (Jonathan 20.12., Issue #59):** Ab jetzt keine Blockfiguren mehr in neuen Folgen (Blockstadt DE + EN und Querformat 3D), sondern die gezeichneten Rundkopf-Figuren aus `block/figuren2d.js` in der gewohnten 3D-Welt: ganz oben in `szene.js` `B.Fg.zweiD();`, Familie aus `block/bibliothek-2d/figuren.js` (ich, Opa, Mama, Papa, Bruder, Oma), Stadtrollen aus `block/bibliothek-2d/rollen.js`, ~33 Gesichtsausdrücke (`ges`), Handgesten, Comic-Symbole, 2D-Menge automatisch. Übersicht/Prüfung: `node block/bibliothek-2d/blatt.cjs gesichter|figuren|rollen`. Thumbnails müssen dieselben 2D-Figuren zeigen. Fertige/eingeplante Videos (bis q06) bleiben, wie sie sind.
+
 > **FESTER 3-TAGE-WECHSEL (Jonathan 15.12.): jeden Tag eine andere Art, jede Art alle drei Tage.** Reihenfolge ab 16.12., immer weiter so:
 > **Geschichte → Was wäre, wenn du … → In meiner Stadt … → Geschichte → …** Welche Art heute dran ist: Tage seit dem 16.12.2026 durch 3 teilen,
 > Rest 0 = Geschichte, 1 = Was wäre, wenn du …, 2 = In meiner Stadt … (z. B. `python3 -c "import datetime as d;print(['Geschichte','Was wäre wenn','In meiner Stadt'][(d.date.today()-d.date(2026,12,16)).days%3])"`).

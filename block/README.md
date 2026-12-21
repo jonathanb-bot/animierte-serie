@@ -79,3 +79,7 @@ Marken und Spiele dürfen genannt und gezeigt werden, Logos möglichst detailget
 - Handy und Videowand zeigen im Querformat die Bildmitte (nicht gestaucht); `kamera.insHandy` füllt die Höhe, nicht die ganze Breite.
 - `render.cjs` und `mitten.cjs` starten den Webserver selbst (`server.cjs`); läuft schon einer auf 8767, wird der benutzt.
 - Lange Folgen: `block/quer-qNN/`, Stimme/Ton mit `lang.py`, Rendern mit dem Workflow „Querformat 3D rendern“, Ablauf `taeglich/laeufe/quer.md`.
+
+## 2D-Figuren in der 3D-Welt (Jonathan 20.12., Issue #59)
+
+Ab jetzt für alle neuen Folgen: `B.Fg.zweiD()` oben in `szene.js`, Bibliothek in `block/figuren2d.js` (Zeichnung, Gesichter, Posen, 2D-Menge), Familie `block/bibliothek-2d/figuren.js`, Rollen `block/bibliothek-2d/rollen.js`, Übersichtsblätter `node block/bibliothek-2d/blatt.cjs`. Details: `quer/FORMAT-3D.md` → „Figuren: 2D in der 3D-Welt“.

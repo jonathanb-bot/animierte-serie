@@ -1,5 +1,10 @@
 // Blockfiguren (eigener Stil, an Baustein-Spielfiguren angelehnt) mit Hauttönen, Kleidung und Zubehör.
-import { THREE, RoundedBoxGeometry, scene } from "./welt.js";
+import { THREE, RoundedBoxGeometry, scene, FIGURSTIL } from "./welt.js";
+import * as F2 from "./figuren2d.js";
+export { F2 };
+// 2D-Figuren (Jonathan 20.12.): ab jetzt für alle neuen Folgen – in szene.js vor dem Anlegen der Figuren B.Fg.zweiD() aufrufen
+export const zweiD = (an = true) => { FIGURSTIL.zwei = an; };
+export const istZweiD = () => FIGURSTIL.zwei;
 
 const plastik = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
 const stoff = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 });
@@ -70,7 +75,7 @@ export const FIGUREN = [];
 //    jacke (offene Jacke über dem Hemd), brust (Zeichen/Emoji auf der Brust, brustFarbe), struktur (Stoff- und Haarstruktur, für neue Folgen),
 //    propeller (Propellermütze; true oder 4 Farben; drehen: f.userData.propeller.rotation.y = t * 12), sonnenbrille, muster { hemd, hose: streifen|karo|punkte },
 //    schuhLoch (Löcher vorne in den Schuhen, Zehen schauen raus; arme Figur), kragen (breiter Halskragen; true oder Farbe), krone (goldene Krone), zylinder (Zylinderhut; true oder Farbe, zylinderBand), goldkette, baby (großer Kopf; mit skala ≈ 0.45), bart, kappe (Basecap, Farbe) (Vollbart; true = grau oder Farbe)
-export const figur = (o) => {
+export const figur = (o) => { if (FIGURSTIL.zwei || o.zwei) { const f = F2.figur2d(o); scene.add(f); FIGUREN.push(f); return f; }
   const sk = o.skala ?? 1, haut = o.haut ?? "#e8b98a";
   const f = new THREE.Group(); const hautM = plastik(haut);
   const koerper = new THREE.Group(); f.add(koerper);
@@ -146,7 +151,7 @@ export const figur = (o) => {
   if (o.baby) { kopfG.scale.setScalar(1.55); kopfG.position.y = 3.85; }   // Baby: großer Kopf (Vergleich 24.11.)
   f.scale.setScalar(0.9 * sk); scene.add(f); FIGUREN.push(f); return f; };
 
-export const pose = (f, o = {}) => {
+export const pose = (f, o = {}) => { if (f.userData.zwei) return F2.pose2d(f, o);
   const { phase = 0, lauf = 0, renn = 0, sitz = 0, liegen = 0, kopfNeig = 0, kopfDreh = 0, armL = 0, armR = 0, armLz = 0, armRz = 0, ges = "froh", huepf = 0, atmen = 0, neig = 0 } = o;
   const u = f.userData, s = Math.sin(phase), c = Math.cos(phase * 2), L = Math.max(lauf, renn), amp = lauf * 0.7 + renn * 1.05;
   u.beinL.rotation.x = -s * amp - sitz * Math.PI / 2; u.beinR.rotation.x = s * amp - sitz * Math.PI / 2;
@@ -157,5 +162,9 @@ export const pose = (f, o = {}) => {
   u.kopfG.rotation.set(kopfNeig - 0.12 * renn, kopfDreh - s * 0.07 * L, 0);
   f.rotation.order = "YXZ"; f.rotation.x = liegen ? -Math.PI / 2 * liegen : 0;
   const tex = gesicht(ges, u.haut, u.rund); if (u.gm.map !== tex) { u.gm.map = tex; u.gm.needsUpdate = true; } };
-export const handPos = (f, rechts = true, y = -1.9, z = 0.2) => { f.updateMatrixWorld(true); const p = new THREE.Vector3(0, y, z); (rechts ? f.userData.armR : f.userData.armL).localToWorld(p); return p; };
-export const kopfPos = (f, y = 0.62) => { f.updateMatrixWorld(true); const p = new THREE.Vector3(0, y, 0); f.userData.kopfG.localToWorld(p); return p; };
+export const handPos = (f, rechts = true, y = -1.9, z = 0.2) => { if (f.userData.zwei) return F2.handPos2d(f, rechts, KAM.cam); f.updateMatrixWorld(true); const p = new THREE.Vector3(0, y, z); (rechts ? f.userData.armR : f.userData.armL).localToWorld(p); return p; };
+export const kopfPos = (f, y = 0.62) => { if (f.userData.zwei) return F2.kopfPos2d(f, KAM.cam); f.updateMatrixWorld(true); const p = new THREE.Vector3(0, y, 0); f.userData.kopfG.localToWorld(p); return p; };
+
+// Kamera für handPos/kopfPos der 2D-Figuren (folge.js setzt sie), Zeichnen aller 2D-Figuren pro Bild
+export const KAM = { cam: null };
+export const zeichne2d = (cam, t, welt) => { KAM.cam = cam; F2.alle(FIGUREN, cam, t, welt); };
