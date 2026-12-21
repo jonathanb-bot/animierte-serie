@@ -7,7 +7,7 @@ Aufruf:  TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py q
   `block-quer-rendern.yml`, vorher „Querformat rendern (lange Videos)“), wird vorher
   heruntergeladen und geprüft (Ton = Bild, Lautheit, 1920×1080 oder 2560×1440, 7–14 min, erstes Bild nicht schwarz).
 - Termin: nächster freier Samstag (quer/FORMAT-3D.md, Jonathan 24.11.: 1 langes Video pro Woche, immer samstags;
-  vorher Mo/Mi/Fr). Deutsch 17:00, Englisch 23:30 (US-Nachmittag), jeweils ±30 min gestreut (Issue #26).
+  vorher Mo/Mi/Fr). Deutsch Mo–Fr 16:00, Sa/So 11:00 (Jonathan 21.12., Echtzeit-Daten), Englisch 23:30 (US-Nachmittag), jeweils ±30 min gestreut (Issue #26).
 - Serie `quer` / `quer-en`: getrennt von der Analyse der Kurzvideos (Jonathan 17.11.: „extern von Analyse“).
 - Metadaten aus `quer/folgen.json` (titel, beschreibung, tags; englisch unter `en`).
 """
@@ -31,6 +31,11 @@ from kapitel import kapitel  # noqa: E402
 REPO = "jonathanb-bot/animierte-serie"
 TAGE = (5,)  # Samstag (seit dem 3D-Umstieg, quer/FORMAT-3D.md; vorher Mo/Mi/Fr)
 UHR = {"de": (17, 0), "en": (23, 30)}
+# Jonathan 21.12. (YT-Studio-Echtzeit 48 h): Zuschauer aktiv ca. 7–20 Uhr, Werktag vormittags schwach (Schule), Wochenende den ganzen Tag stark,
+# nach 21 Uhr fast nichts. Deutsch deshalb Mo–Fr 16:00 (vor dem Abend-Hoch 17–19 Uhr), Sa/So 11:00 (ganzer Tag aktiv).
+def uhr(sprache: str, tag: dt.date) -> tuple:
+    if sprache != "de": return UHR[sprache]
+    return (11, 0) if tag.weekday() >= 5 else (16, 0)
 
 
 def release_url(rid: str) -> str:
@@ -60,10 +65,9 @@ def pruefen(datei: Path) -> dict:
 def naechster_termin(posts: list, sprache: str, serie: str) -> dt.datetime:
     jetzt = dt.datetime.now(V.BERLIN).replace(tzinfo=None)
     belegt = {p["zeit"][:10] for p in posts if p.get("serie") == serie}
-    h, m = UHR[sprache]
     tag = jetzt.date()
     while True:
-        z = dt.datetime.combine(tag, dt.time(h, m))
+        h, m = uhr(sprache, tag); z = dt.datetime.combine(tag, dt.time(h, m))
         if tag.weekday() in TAGE and z > jetzt + dt.timedelta(hours=2) and tag.isoformat() not in belegt:
             return z
         tag += dt.timedelta(days=1)
@@ -126,7 +130,7 @@ def main(argv=None) -> int:
         print(f"{pid} steht schon im Plan."); return 0
     serie = "quer-en" if a.en else "quer"
     if a.tag:
-        h, mi = UHR[sprache]
+        h, mi = uhr(sprache, dt.date.fromisoformat(a.tag))
         basis = dt.datetime.combine(dt.date.fromisoformat(a.tag), dt.time(h, mi))
         if basis < dt.datetime.now(V.BERLIN).replace(tzinfo=None) + dt.timedelta(hours=2):
             print(f"NICHT eingeplant: Tag {a.tag} liegt zu nah oder in der Vergangenheit"); return 1

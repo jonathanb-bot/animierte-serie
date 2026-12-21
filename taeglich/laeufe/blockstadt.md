@@ -167,7 +167,7 @@ Arbeite selbstständig, ohne Rückfragen, auf Deutsch. Qualität vor Quantität 
   - YouTube: höchstens 89 s. `zusammen_yt.py` lässt Nebensätze weg und läuft höchstens 6 % schneller.
 - **Uhrzeiten (Berlin, das Skript streut ±30 min):**
   - Instagram 12:00
-  - YouTube 17:30
+  - YouTube **Mo–Fr 13:30, Sa/So 11:00** (Jonathan 21.12., YT-Studio-Echtzeit: Zuschauer aktiv ca. 7–20 Uhr, werktags vormittags schwach wegen Schule, Wochenende ganztags stark, nach 21 Uhr fast nichts → früh am Tag posten, damit der Short viele aktive Stunden bekommt; ist die Folge später fertig: sofort, nie nach 19:00)
   - TikTok 19:00
 
 ## Erzählmittel aus dem Vorbild-Video (Jonathan 23.11.: „die Elemente auch bei uns verwenden“)
@@ -266,6 +266,7 @@ Fehlt für die Geschichte ein Element: es in der Bibliothek bauen (Regeln im Ski
 6. **Ordner `block/folge-NN/`:**
    - `zeilen.py` mit Zeilen und Stimmungen.
    - Stimme: kleines `stimme.py` in der Folge, das `from stimme import erzeugen, zusammen` (Ordner `..`) nutzt: `erzeugen(zeilen, '.')`, dann `zusammen('.', extra={…})` und `zusammen('.', extra={…}, yt=True, ohne=[{…}])`. Nicht mehr `folge-01/stimme4.py` kopieren.
+   - **2D-Figuren (#59, Hochkant genauso wie Querformat):** `szene.js` beginnt nach den Imports mit `B.Fg.zweiD();` und holt die Familie mit `const { ich, opa, mama, papa, bruder, oma } = await import("../bibliothek-2d/figuren.js");` (nach `await B.laden()`), Nebenfiguren mit `Fg.figur({ ...ROLLEN.xyz })` aus `../bibliothek-2d/rollen.js`. Ältere Folgen (bis folge-20) sind Blockfiguren – beim Abschauen von dort keine eigenen Familien-`Fg.figur(...)` übernehmen. Testszene hochkant: `FOLGE=bibliothek-2d node block/mitten.cjs 2,6,10,14,18`.
    - `szene.js`: nur Ereignisse und Einstellungen. Alles Wiederkehrende kommt aus `../folge.js`, Kulissen, Objekte und Figuren aus der Bibliothek (`KATALOG.md`).
    - Neue Kulissen oder Objekte kommen **in die Bibliothek** (`requisiten.js` usw.), nicht in die Folge, und werden in `KATALOG.md` eingetragen.
 7. **Standbilder:**
@@ -286,7 +287,7 @@ Fehlt für die Geschichte ein Element: es in der Bibliothek bauen (Regeln im Ski
     - Dann:
       ```
       TAEGLICH_TRAILER=<Attribution> python taeglich/veroeffentlichen.py block-bNN --max-dauer 120 --plattformen tiktok,instagram --insta-zeit <heute>T12:00 --zeit <heute>T19:00
-      TAEGLICH_TRAILER=<Attribution> python taeglich/veroeffentlichen.py block-bNNk --plattformen youtube --zeit <heute>T19:00 --yt-zeit <heute>T17:30 --yt-konto storys4youytube
+      TAEGLICH_TRAILER=<Attribution> python taeglich/veroeffentlichen.py block-bNNk --plattformen youtube --zeit <heute>T19:00 --yt-zeit <heute>T13:30 (Sa/So T11:00) --yt-konto storys4youytube
       ```
       **Neuer YouTube-Kanal ab 25.11. (Jonathan 24.11.):** Die neuen Folgen gehen auf den neuen Kanal. Er heißt `storys4youytube` (2. Zernio-Konto, verbunden am 24.11.). Fehlt er in `posten/konten.txt`, YouTube nicht planen, sondern Jonathan Bescheid geben.
       ```
@@ -310,3 +311,7 @@ Dann bekommen die englischen Konten täglich 2 Posts: das Nischen-Video (wie bis
   `python taeglich/veroeffentlichen.py block-bNN --englisch --max-dauer 120 --plattformen tiktok,instagram --insta-zeit <heute>T19:00 --zeit <morgen>T03:30`
   und `… block-bNNk --englisch --plattformen youtube --zeit <morgen>T03:30 --yt-zeit <heute>T20:30`.
   Uhrzeiten (Berlin, ±30 min): Instagram 19:00, YouTube 20:30, TikTok 03:30 (US-Abend). So liegen sie über 2 h neben dem Nischen-Video (22:00/23:30/01:00).
+
+## Aus der Wochenanalyse (Absprung-Analyse, jeden Samstag ergänzt – Jonathan 21.12.)
+
+_Hier trägt der Samstagslauf die konkreten Änderungen ein (Sekunde, Zeile, Zahl → was die nächsten Folgen anders machen). Die neuesten Punkte gelten vor älteren._
