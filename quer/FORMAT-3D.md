@@ -15,6 +15,7 @@ Keller-Bild bzw. im Vorbild-TikTok), nur länger und mit längeren Geschichten. 
 - **Gesichter (`ges`):** froh, lachen, reden, reden2, cool, grinsen, zwinkern, stolz, begeistert, verliebt, idee, staunen, geschockt, angst, panik, schwitzen, peinlich, verwirrt, nachdenken, ernst, wuetend, schreien, schadenfroh, traurig, weinen, kneifen, ekel, muede, schlaf, schwindelig, ko, gierig. Blinzeln läuft automatisch, Blick mit `blickX/blickY`, Mund beim Sprechen mit `mund: "reden"`/`"o"`.
 - **Hände/Symbole:** `handL/handR`: offen, faust, zeigen, peace, daumen, tasche; `symbol`: "!!", "?", schweiss, wut, zzz, herzen, sterne, idee, noten.
 - **Prüfen:** Übersichtsblätter `node block/bibliothek-2d/blatt.cjs gesichter ich|opa|…`, `… figuren`, `… rollen`; Testszene `FOLGE=bibliothek-2d FORMAT=quer node block/mitten.cjs 2,6,10,14,18`. Weiterhin: nichts steckt ineinander (#46/#49) – Pappfiguren haben keine Tiefe, also besonders auf Möbel/Tische vor der Figur achten.
+- **Stimme:** Erzähler „ich“ = Gemini „Zubenelgenubi“ (Jonathan 20.12., Issue #60), automatisch in `block/stimme.py`.
 - **Thumbnails** zeigen dieselben 2D-Figuren (ChatGPT-Prompt mit den Figurenbeschreibungen oben, Vorlage `block/bibliothek-2d/blatt_figuren.png` anhängen).
 
 ## Spannung und Wirkung (Jonathan 17.12., Issue #56) – gilt ab q05, vor allen anderen Bild-Regeln

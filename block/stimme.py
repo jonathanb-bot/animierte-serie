@@ -29,6 +29,18 @@ if os.environ.get("SPRACHE") == "en":   # englische Fassung (Jonathan 24.11.: zw
     # 29.11.: englisch lag Puck meist bei 140–180 Hz statt der Akku-Tonlage 206 Hz → ausdrücklich hohe, helle Kinderstimme verlangen
     ANWEISUNG = ("a cheerful ten-year-old kid telling a TikTok storytime video: high, bright childlike voice, energetic and playful, audibly smiling, brisk with no long pauses, "
                  "strongly stressed key words, build suspense with a higher voice and pause briefly before punchlines")
+# NEUE ERZÄHLERSTIMME FÜR DIE 2D-FIGUREN (Jonathan 20.12.: „bitte eine passende Stimme heraussuchen und anwenden“, Issue #59/#60):
+# „ich“ ist jetzt der coole Junge mit Kopfhörern → Gemini „Zubenelgenubi“ (Google: „casual“). Hörprobe 20.12. gegen Puck, Fenrir, Sadachbia,
+# Achird, Umbriel, Laomedeia: lässigster Klang, schnell (≈ 175 Wörter/min), lebendige Melodie (16–25 HT), DE + EN fehlerfrei erkannt,
+# Tonlage stabil 123–140 Hz. Gilt für alle neuen Folgen (Blockstadt DE + EN, Querformat). Alte Folgen neu sprechen nur mit ERZAEHLER=puck.
+# Auswahl wie bei Puck nur durch neue Anfragen (nie pitchen, #41): Zielfenster COOL_HZ ± COOL_HT.
+COOL = ("ein cooler, selbstbewusster, witziger Junge von etwa vierzehn Jahren, der seine eigene verrückte Geschichte für ein YouTube-Animationsvideo erzählt: "
+        "lässig und locker, verschmitzt, mit trockenem Humor und echter Spannung, lebendig und schnell, wie ein beliebter Storytime-YouTuber, natürlich und nicht vorgelesen")
+COOL_EN = ("a cool, confident, funny boy around fourteen telling his own crazy story for a YouTube animation: laid-back and relaxed, cheeky, "
+           "dry humor with real suspense, lively and fast, like a popular storytime YouTuber, natural, not reading aloud")
+COOL_STIMME, COOL_HZ, COOL_HT, COOL_SPANNE = "Zubenelgenubi", 130.0, 1.5, 14.0
+def puck():   # alte Kinderstimme nur noch auf ausdrücklichen Wunsch (alte Folgen nachsprechen)
+    return os.environ.get("ERZAEHLER", "").lower() == "puck"
 # GESCHICHTS-FOLGEN (Jonathan 16.12.: „für die geschichtlichen Sachen einen neutralen Erzähler“): statt der Kinderstimme Puck ein ruhiger,
 # neutraler Doku-Erzähler – Gemini „Orus“ (Hörprobe 16.12. gegen Charon und Sadaltager: gleich gut verständlich, ruhigste Melodie 9,7 HT,
 # und Jonathans bewährte Erzählerstimme). Automatisch, wenn zeilen.py THEMA = "geschichte" setzt (oder ERZAEHLER=geschichte).
@@ -78,7 +90,7 @@ def _ruhe_kuerzen(y, sr, max_s=0.1):
     return y[a:b], a / sr
 
 
-# Figurenstimmen (Jonathan 29.11.): „verschiedene Stimmen für Opa, Mama und einem selber“. Du selbst = Erzähler Puck.
+# Figurenstimmen (Jonathan 29.11.): „verschiedene Stimmen für Opa, Mama und einem selber“. Du selbst = Erzähler (seit 20.12. Zubenelgenubi, früher Puck).
 # Im Text eine Zeile mit „opa: …“, „mama: …“ oder „papa: …“ beginnen (nur die wörtliche Rede, ohne „sagt Opa“) –
 # diese Zeile spricht dann die Figurenstimme, ebenfalls unbearbeitet (Issue #41). Stimmen nach den Hörproben vom 7.11.
 FIGUREN = {
@@ -111,7 +123,11 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     G.MAX_PAUSE = 0.35
     # 28.11.: Englisch bekam bisher die deutsche Hülle („Sprich den folgenden deutschen Text …“) → Gemini sprach Zeilen teils deutsch.
     EN = os.environ.get("SPRACHE") == "en"
-    GESCH = geschichte(); ERZ = "Orus" if GESCH else "Puck"; anw = (NEUTRAL_EN if EN else NEUTRAL) if GESCH else ANWEISUNG
+    GESCH = geschichte(); PUCK = puck()
+    ERZ = "Orus" if GESCH else ("Puck" if PUCK else COOL_STIMME)
+    anw = (NEUTRAL_EN if EN else NEUTRAL) if GESCH else (ANWEISUNG if PUCK else (COOL_EN if EN else COOL))
+    Z_HZ, F_HT, M_SP = (ZIEL_HZ, FENSTER_HT, MIN_SPANNE) if PUCK else (COOL_HZ, COOL_HT, COOL_SPANNE)
+    if not GESCH: print(f"  Erzähler {ERZ} (Ziel {Z_HZ:.0f} Hz ± {F_HT} HT)", flush=True)
     if GESCH: print("  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)", flush=True)
     if EN: G.figur_setzen(anw, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
     else: G.figur_setzen(anw); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
@@ -139,15 +155,15 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
                 raise
             y = np.concatenate([g.audio for g in o]); fs = _f0s(y, A.SR); f0 = float(np.median(fs))
             st = 12 * np.log2(fs / f0); spanne = float(np.percentile(st, 95) - np.percentile(st, 5))
-            ab = abs(12 * np.log2(f0 / ZIEL_HZ)); wert = ab + (0 if ab <= FENSTER_HT else 3) - 0.1 * min(spanne - MIN_SPANNE, 4)
+            ab = abs(12 * np.log2(f0 / Z_HZ)); wert = ab + (0 if ab <= F_HT else 3) - 0.1 * min(spanne - M_SP, 4)
             if len(fs) < 20: wert = 99.0   # 15.12.: (fast) stummer Versuch (Gemini las die Stilanweisung, Rest abgeschnitten) – nie auswählen, die Ersatz-Tonhöhe 206 Hz täuscht sonst einen Treffer vor
             print(f"  Abschnitt {gi + 1} Versuch {v + 1}: F0 {f0:.0f} Hz, Spanne {spanne:.1f} HT, Wert {wert:.2f}", flush=True)
             kand.append((wert, f0, spanne, o))
-            if (ab <= FENSTER_HT and spanne >= MIN_SPANNE) or (GESCH and wert < 99): break
+            if (ab <= F_HT and spanne >= M_SP) or (GESCH and wert < 99): break
         wert, f0, spanne, o = min(kand, key=lambda k: k[0]); info.append((round(f0), round(spanne, 1)))
-        if not GESCH and abs(12 * np.log2(f0 / ZIEL_HZ)) > FENSTER_HT:
-            print(f"  ACHTUNG Abschnitt {gi + 1}: {f0:.0f} Hz liegt außerhalb der Akku-Tonlage {ZIEL_HZ:.0f} Hz ± {FENSTER_HT} HT – neu erzeugen (VERSUCHE erhöhen)", flush=True)
-        out += o; anp += [ZIEL_HZ / f0] * len(teil)
+        if not GESCH and abs(12 * np.log2(f0 / Z_HZ)) > F_HT:
+            print(f"  ACHTUNG Abschnitt {gi + 1}: {f0:.0f} Hz liegt außerhalb der Tonlage {Z_HZ:.0f} Hz ± {F_HT} HT – neu erzeugen (VERSUCHE erhöhen)", flush=True)
+        out += o; anp += [Z_HZ / f0] * len(teil)
 
     def angleich(y, r):
         return y   # Jonathan 24.11. abends: Stimme auf natürlicher Höhe lassen, keine Tonhöhen-Änderung mehr

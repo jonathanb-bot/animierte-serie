@@ -1,5 +1,7 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **NEUE ERZÄHLERSTIMME ZUBENELGENUBI (Jonathan 20.12., Issue #60):** In allen neuen Folgen (Blockstadt DE + EN, Querformat) spricht der Erzähler („ich“, cooler Junge) Gemini „Zubenelgenubi“ (lässig, verschmitzt, schnell, Ziel 130 Hz ± 1,5 HT, nur Auswahl, nie bearbeiten #41) statt Puck – automatisch in `block/stimme.py`. Ersetzt #47 für neue Folgen; alte Blockfiguren-Folgen behalten Puck (`ERZAEHLER=puck`). Geschichts-Folgen weiter Orus, Figurenstimmen unverändert.
+
 > **2D-FIGUREN IN DER 3D-WELT FÜR ALLE NEUEN FOLGEN (Jonathan 20.12., Issue #59):** Ab jetzt keine Blockfiguren mehr in neuen Folgen (Blockstadt DE + EN und Querformat 3D), sondern die gezeichneten Rundkopf-Figuren aus `block/figuren2d.js` in der gewohnten 3D-Welt: ganz oben in `szene.js` `B.Fg.zweiD();`, Familie aus `block/bibliothek-2d/figuren.js` (ich, Opa, Mama, Papa, Bruder, Oma), Stadtrollen aus `block/bibliothek-2d/rollen.js`, ~33 Gesichtsausdrücke (`ges`), Handgesten, Comic-Symbole, 2D-Menge automatisch. Übersicht/Prüfung: `node block/bibliothek-2d/blatt.cjs gesichter|figuren|rollen`. Thumbnails müssen dieselben 2D-Figuren zeigen. Fertige/eingeplante Videos (bis q06) bleiben, wie sie sind.
 
 > **FESTER 3-TAGE-WECHSEL (Jonathan 15.12.): jeden Tag eine andere Art, jede Art alle drei Tage.** Reihenfolge ab 16.12., immer weiter so:

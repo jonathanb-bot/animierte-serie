@@ -3,6 +3,8 @@
 # nur ausgeschnitten und aneinandergelegt, gleiche Spitze wie die alte Spur (ein fester Faktor).
 import sys, json, os, shutil; sys.path.insert(0, "..")
 import numpy as np, soundfile as sf
+import os
+if os.path.exists("szene.js") and "zweiD" not in open("szene.js").read(): os.environ.setdefault("ERZAEHLER", "puck")   # alte Blockfiguren-Folge: Puck behalten (seit 20.12. Zubenelgenubi)
 from stimme import erzeugen
 import tempfile; from pathlib import Path; from ton import gemini as G; G.CACHE = Path(tempfile.mkdtemp())
 EN = os.environ.get("SPRACHE") == "en"; O = "en/" if EN else ""

@@ -1,6 +1,6 @@
 """Stimme und Ton für lange Querformat-Folgen im 3D-Stil (quer/FORMAT-3D.md, Jonathan 24./25.11.).
 
-Erzähler: Ich-Erzählung mit Gemini „Puck“ wie in der Blockstadt, Stimme unbearbeitet (Issue #41).
+Erzähler: Ich-Erzählung, seit 20.12. Gemini „Zubenelgenubi“ (vorher Puck, ERZAEHLER=puck für alte Folgen), Stimme unbearbeitet (Issue #41).
 Damit ein 10-min-Video (~150 Zeilen) ins Tageskontingent passt: 9 Zeilen pro Anfrage und 1 Versuch
 (≈ 17 Anfragen pro Sprache statt 50–100 bei Dreiergruppen). Gemini-Antworten liegen im Cache (ton/gemini.py),
 ein abgebrochener Lauf (Kontingent) macht im selben Container ohne neue Anfragen weiter.
