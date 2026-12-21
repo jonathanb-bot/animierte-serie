@@ -14,6 +14,8 @@ ich winzig auf aufgeschlagenem Geometriebuch), q15 (Opa weinend am Boden | Opa f
 q16 (ich jubelnd | Lehrer mit meiner Frisur, Brille, rote Krawatte, am Pult), q17 (Bruder malt mit Wachsmalstift einen Drachen |
 grüner Block-Drache fliegt über die Bäckerei-Straße), q18 (ich weinend, WLAN durchgestrichen | ich jubelnd, grünes Unendlich-Zeichen).
 
+**Zuerst (Test Wissenschaft, Jonathan 21.12.): w01 „Zeitreise – 7 Tage, um eine Zeitmaschine zu bauen“, erscheint So 27.12.2026 (`python quer/veroeffentlichen.py w01 --tag 2026-12-27`), Storyline `block/quer-w01/plan.md`.**
+
 | Folge | Thema | Thumbnail (links | rechts) |
 |---|---|---|---|
 | q07 | In meiner Stadt wird an Silvester um Mitternacht jedes Leben neu ausgelost – ich wurde Bürgermeister | „ARMES KIND“ | „BÜRGERMEISTER“ |
