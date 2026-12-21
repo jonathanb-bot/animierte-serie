@@ -18,7 +18,54 @@ export const scene = new THREE.Scene();
 export const cam = new THREE.PerspectiveCamera(55, W / H, 0.1, 3000);
 export const composer = new EffectComposer(renderer); composer.setPixelRatio(window.devicePixelRatio || 1);
 composer.addPass(new RenderPass(scene, cam));
-export const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.55, 0.5, 0.92); composer.addPass(bloom);
+for (const rt of [composer.renderTarget1, composer.renderTarget2]) rt.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);   // für den Comic-Look (Figuren-Maske)
+// COMIC-LOOK (Jonathan 21.12.: „Personen sollen mehr herausstechen, Hintergrund realistischer, aber mit Comic-Merkmalen, jedes Element richtig
+// farbkräftig“): Tusche-Linien an allen Kanten der 3D-Welt (aus Tiefe + Flächenrichtung einer zweiten Ansicht ohne Figuren, Ebene 0),
+// kräftigere Sättigung und Kontrast. 2D-Figuren liegen auf Ebene 1, bekommen keine Welt-Linien (eigene Kontur + Sticker-Rand).
+// Nur mit FIGURSTIL.comic (Fg.comic()), alte Folgen bleiben pixelgleich.
+cam.layers.enable(1);
+const PR = () => renderer.getPixelRatio();
+const normalRT = new THREE.WebGLRenderTarget(W, H, { depthTexture: new THREE.DepthTexture(W, H, THREE.UnsignedIntType) });
+const normalMat = new THREE.MeshNormalMaterial();
+export const comic = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, tNormal: { value: normalRT.texture }, tWelt: { value: normalRT.depthTexture }, tTiefe: { value: null }, uPx: { value: new THREE.Vector2(1 / W, 1 / H) },
+    uNear: { value: 0.1 }, uFar: { value: 3000 }, uAn: { value: 0 }, uSat: { value: 1.38 }, uKon: { value: 1.12 }, uLinie: { value: 2.0 }, uDebug: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse, tNormal, tWelt, tTiefe; uniform vec2 uPx; uniform float uNear, uFar, uAn, uSat, uKon, uLinie, uDebug; varying vec2 vUv;
+    float lin(float z){ float n = z * 2. - 1.; return (2. * uNear * uFar) / (uFar + uNear - n * (uFar - uNear)); }
+    float wl(vec2 o){ return lin(texture2D(tWelt, vUv + o).x); }
+    vec3 nn(vec2 o){ return texture2D(tNormal, vUv + o).xyz * 2. - 1.; }
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); if (uAn < 0.5) { gl_FragColor = c; return; }
+      float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)); c.rgb = max(mix(vec3(l), c.rgb, uSat), 0.); c.rgb = c.rgb * uKon * (1. + 0.08 * (1. - smoothstep(0., 0.6, l)));
+      vec2 px = uPx * uLinie; float d0 = wl(vec2(0.)), dm = lin(texture2D(tTiefe, vUv).x);
+      float fig = step(dm, d0 * 0.992 - 0.02);                      // Pixel gehört zu einer Figur (näher als die Welt dahinter)
+      float iz0 = 1. / d0, lap = 0., en = 0.; vec3 n0 = nn(vec2(0.));
+      vec2 o[4]; o[0] = vec2(px.x, 0.); o[1] = vec2(-px.x, 0.); o[2] = vec2(0., px.y); o[3] = vec2(0., -px.y);
+      for (int i = 0; i < 4; i++) { lap += 1. / wl(o[i]) - iz0; en = max(en, 1. - dot(n0, nn(o[i]))); }
+      float ed = smoothstep(0.012, 0.04, abs(lap) / iz0), enn = smoothstep(0.18, 0.42, en);
+      // Farbkanten der Welt (Fenster, Türen, Markisen sind Texturen): Sobel auf der Helligkeit, nur außerhalb der Figuren
+      float g[9]; int k = 0; for (int yy = -1; yy <= 1; yy++) for (int xx = -1; xx <= 1; xx++) { vec3 q = texture2D(tDiffuse, vUv + vec2(float(xx), float(yy)) * px * 1.3).rgb; g[k++] = log(dot(q, vec3(0.2126, 0.7152, 0.0722)) + 0.05); }
+      float gx = g[2] + 2. * g[5] + g[8] - g[0] - 2. * g[3] - g[6], gy = g[6] + 2. * g[7] + g[8] - g[0] - 2. * g[1] - g[2];
+      float ec = smoothstep(0.55, 1.2, length(vec2(gx, gy)));
+      float weit = 1. - smoothstep(60., 260., d0), himmel = step(uFar * 0.9, d0);
+      float linie = max(max(ed, enn * weit), ec * 0.75 * weit) * (1. - fig) * (1. - himmel * (1. - ed));
+      if (uDebug > 0.5) { gl_FragColor = vec4(fig, ed, ec, 1.); return; }
+      c.rgb = mix(c.rgb, vec3(0.035, 0.03, 0.045), clamp(linie, 0., 1.) * 0.88);
+      gl_FragColor = c; }` });
+const comicRender = comic.render.bind(comic);
+// Echte Schatten im Comic-Look (realistischerer Hintergrund): einmalig alle undurchsichtigen Welt-Objekte werfen/empfangen Schatten,
+// Hauptlicht mit weicher Schattenkarte um den Bildmittelpunkt. Pappfiguren (Ebene 1) werfen keine (sie haben den Bodenschatten).
+let schattenBereit = false;
+export const schattenAn = () => { if (schattenBereit) return; schattenBereit = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.04; Object.assign(key.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 260 }); key.shadow.camera.updateProjectionMatrix();
+  scene.traverse(o => { if (!o.isMesh || o.layers.mask === 2 || (o.material && (o.material.transparent || o.material.isShaderMaterial || o.material.isMeshBasicMaterial))) return; o.castShadow = true; o.receiveShadow = true; }); };
+comic.render = (r, wb, rb, dt, mask) => { if (FIGURSTIL.comic) { comic.uniforms.uAn.value = 1;
+    const w = Math.round(W * PR()), h = Math.round(H * PR()); if (normalRT.width !== w || normalRT.height !== h) normalRT.setSize(w, h); comic.uniforms.uPx.value.set(1 / w, 1 / h);
+    comic.uniforms.uNear.value = cam.near; comic.uniforms.uFar.value = cam.far; comic.uniforms.tTiefe.value = rb.depthTexture;
+    const om = scene.overrideMaterial, bg = scene.background, maske = cam.layers.mask; scene.overrideMaterial = normalMat; cam.layers.set(0);
+    r.setRenderTarget(normalRT); r.setClearColor(0x8080ff, 1); r.clear(); r.render(scene, cam); scene.overrideMaterial = om; scene.background = bg; cam.layers.mask = maske; r.setClearColor(0x000000, 0); }
+  else comic.uniforms.uAn.value = 0; comicRender(r, wb, rb, dt, mask); };
+export const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.55, 0.5, 0.92); composer.addPass(bloom); composer.addPass(comic);
 // Farbabstufung + Vignette + leichte Körnung
 export const grade = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uVig: { value: 0.35 }, uWarm: { value: 0 }, uT: { value: 0 }, uFlash: { value: 0 }, uWisch: { value: 0 } },
@@ -273,4 +320,4 @@ export const suchkegel = [0, 1, 2, 3].map(i => kegel("#cfe0ff", 0.16, 900, 40));
 export { THREE, RoundedBoxGeometry, mergeGeometries };
 
 // Figurenstil (Jonathan 20.12.): zwei = 2D-Pappfiguren (figuren2d.js) statt Blockfiguren; pro Folge mit Fg.zweiD() oder ?figuren=2d
-export const FIGURSTIL = { zwei: new URLSearchParams(location.search).get("figuren") === "2d" };
+export const FIGURSTIL = { zwei: new URLSearchParams(location.search).get("figuren") === "2d", comic: new URLSearchParams(location.search).get("comic") === "1" };

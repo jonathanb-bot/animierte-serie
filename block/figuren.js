@@ -5,6 +5,8 @@ export { F2 };
 // 2D-Figuren (Jonathan 20.12.): ab jetzt für alle neuen Folgen – in szene.js vor dem Anlegen der Figuren B.Fg.zweiD() aufrufen
 export const zweiD = (an = true) => { FIGURSTIL.zwei = an; };
 export const istZweiD = () => FIGURSTIL.zwei;
+// Comic-Look (Jonathan 21.12.): Tusche-Linien in der 3D-Welt, kräftige Farben, Sticker-Rand um die 2D-Figuren – vor dem Anlegen der Figuren aufrufen
+export const comic = (an = true) => { FIGURSTIL.comic = an; };
 
 const plastik = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
 const stoff = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 });

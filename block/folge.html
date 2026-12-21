@@ -27,7 +27,8 @@ const folge = new URLSearchParams(location.search).get("folge");
 const plan = new URLSearchParams(location.search).get("plan") || "plan_final.json";
 const sprache = new URLSearchParams(location.search).get("sprache");
 const format = new URLSearchParams(location.search).get("format");   // "quer" = lange Videos 16:9
+const comicP = new URLSearchParams(location.search).get("comic");   // Comic-Look erzwingen/abschalten (Test 21.12.)
 if (format === "quer") document.body.classList.add("quer");
-history.replaceState(null, "", `${folge}/?plan=${plan}${sprache ? "&sprache=" + sprache : ""}${format ? "&format=" + format : ""}`);   // Sprache behalten (englische Fassung, 26.11.)
+history.replaceState(null, "", `${folge}/?plan=${plan}${sprache ? "&sprache=" + sprache : ""}${format ? "&format=" + format : ""}${comicP ? "&comic=" + comicP : ""}`);   // Sprache behalten (englische Fassung, 26.11.)
 await import(`/${folge}/szene.js`);
 </script></body></html>

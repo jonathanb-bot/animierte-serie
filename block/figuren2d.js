@@ -12,7 +12,7 @@
 // Zusätzliche Pose-Optionen: handL/handR ("offen" | "faust" | "zeigen" | "peace" | "daumen" | "tasche"), symbol ("!!" | "?" | "schweiss" |
 //   "wut" | "zzz" | "herzen" | "sterne" | "idee" | "noten"), blickX/blickY (−1…1, Pupillen), mund ("reden" | "o" | …, überschreibt ges),
 //   seite (−1…1 erzwingt die Drehung), blinzeln: false.
-import { THREE } from "./welt.js";
+import { THREE, FIGURSTIL } from "./welt.js";
 
 export const U = 5.6 / 1000;                                    // Designeinheit → lokale Figureneinheit (Blockfigur = 5,6 hoch)
 const BOX = { x0: -560, x1: 560, y0: -1300, y1: 80 }, BW = BOX.x1 - BOX.x0, BH = BOX.y1 - BOX.y0;
@@ -315,7 +315,7 @@ export const figur2d = (o = {}) => { const s = spec(o); s.seed = (SEED++ * 0.737
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.minFilter = THREE.LinearMipmapLinearFilter;
   const geo = new THREE.PlaneGeometry(BW * U, BH * U); geo.translate((BW / 2 + BOX.x0) * U, (BH / 2 - BOX.y1) * U, 0);   // Füße (0/0 im Design) = Ursprung
   const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.03, side: THREE.DoubleSide, toneMapped: true });
-  const mesh = new THREE.Mesh(geo, mat); mesh.rotation.order = "YXZ"; mesh.renderOrder = 2;
+  const mesh = new THREE.Mesh(geo, mat); mesh.rotation.order = "YXZ"; mesh.renderOrder = 2; mesh.layers.set(1);   // Ebene 1: keine Comic-Weltlinien über der Figur
   const f = new THREE.Group(); f.add(mesh);
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: schattenTex(), transparent: true, depthWrite: false, opacity: 0.85 })); blob.position.y = 0.03; f.add(blob);
   f.userData = { zwei: true, s, p: { ...NULLPOSE }, mesh, c, x: c.getContext("2d"), tex, mat, blob, schluessel: "", skala: s.sk, kopfG: new THREE.Object3D(), armL: new THREE.Object3D(), armR: new THREE.Object3D(), koerper: new THREE.Object3D() };
@@ -354,14 +354,21 @@ const lichtFarbe = (welt) => { if (LICHT.wert) return LICHT.wert; const h = welt
   const c = new THREE.Color(1, 1, 1).lerp(h.color, 0.18).lerp(k.color, 0.1).multiplyScalar(st); const abend = welt.U?.uAbend?.value ?? 0; if (abend) c.lerp(new THREE.Color(1.0, 0.86, 0.72).multiplyScalar(st), 0.35 * abend); return c; };
 
 // Pro Bild (folge.js, nach Kamera und allen Einstellungen): alle sichtbaren 2D-Figuren zeichnen und ausrichten
+// Sticker-Rand (Comic-Look, Jonathan 21.12.: Figuren stechen heraus): weißer Rand + weicher Schatten um die ganze Figur
+const sticker = (sc) => { const r = Math.max(2, 8 * sc), d = (dx, dy) => `drop-shadow(${dx.toFixed(1)}px ${dy.toFixed(1)}px 0 #ffffff)`;
+  return [d(r, 0), d(-r, 0), d(0, r), d(0, -r), `drop-shadow(0 ${(r * 0.9).toFixed(1)}px ${(r * 1.8).toFixed(1)}px rgba(10,8,20,0.5))`].join(" "); };
 export const alle = (figuren, cam, t, welt) => { const lf = lichtFarbe(welt);
   for (const f of figuren) { const u = f.userData; if (!u.zwei || !f.visible) continue; ausrichten(f, cam); u.mat.color.copy(lf);
     const p = u.p, blinkPhase = ((t + u.s.seed) % (3.1 + u.s.seed % 1.7)) < 0.12;
     const key = JSON.stringify(p) + (blinkPhase ? "b" : "") + (needsT(u.s, p) ? Math.round(t * 30) : "");
     if (key !== u.schluessel) { u.schluessel = key; const x = u.x, c = u.c, sc = c.width / BW; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
       x.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc);
-      if (p.liegeWinkel) { x.translate(0, -520); x.rotate(p.liegeWinkel); x.translate(0, 520); }
-      zeichneFigur(x, u.s, p, t); u.tex.needsUpdate = true; }
+      if (FIGURSTIL.comic) { const o = u.off ?? (u.off = Object.assign(document.createElement("canvas"), { width: c.width, height: c.height })), ox = o.getContext("2d");
+        ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, o.width, o.height); ox.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc);
+        if (p.liegeWinkel) { ox.translate(0, -520); ox.rotate(p.liegeWinkel); ox.translate(0, 520); }
+        zeichneFigur(ox, u.s, p, t); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = sticker(sc); x.drawImage(o, 0, 0); x.filter = "none"; }
+      else { if (p.liegeWinkel) { x.translate(0, -520); x.rotate(p.liegeWinkel); x.translate(0, 520); } zeichneFigur(x, u.s, p, t); }
+      u.tex.needsUpdate = true; }
     u.blob.visible = !p.liegen; } };
 const needsT = (s, p) => s.propeller || p.symbol || ["schwindelig", "ko", "weinen", "verliebt", "schlaf", "angst", "panik", "schwitzen", "peinlich", "geschockt", "verwirrt", "idee"].includes(p.ges);
 
@@ -375,7 +382,10 @@ const mengeVarianten = () => { const R = (i, a) => a[i % a.length];
     haut: R(i * 7, ["#f0d4b8", "#e0b890", "#c89060", "#8a5a3a", "#f4dcc8"]), brille: i % 6 === 1, kappe: i % 7 === 2 ? R(i, ["#e8343a", "#2a6ae8"]) : null, bart: i % 9 === 4 ? "#6a4a30" : null, muster: i % 4 === 0 ? { hemd: R(i, ["streifen", "punkte", "karo"]) } : null, kapuze: i % 5 === 1 })); };
 const mengeAufbauen = () => { const c = document.createElement("canvas"); c.width = MC * ZW; c.height = MR * ZH; const x = c.getContext("2d"); const vs = mengeVarianten(); const sc = ZW / BW;
   const posen = [{ ges: "froh", armL: 0, armR: 0 }, { ges: "lachen", armL: 2.9, armR: 2.9, armLz: 0.3, armRz: 0.3, handL: "offen", handR: "offen" }, { ges: "staunen", armL: 0.2, armR: 2.4, handR: "offen" }];
-  vs.forEach((s, v) => posen.forEach((po, pi) => { const z = v * MP + pi, cx = (z % MC) * ZW, cy = Math.floor(z / MC) * ZH; x.setTransform(sc, 0, 0, sc, cx - BOX.x0 * sc, cy - BOX.y0 * sc); zeichneFigur(x, s, { ...NULLPOSE, ...po, seite: ((v * 37) % 7 - 3) / 6, hinten: false }, 0); }));
+  const zelle = Object.assign(document.createElement("canvas"), { width: ZW, height: ZH }), zx = zelle.getContext("2d");
+  vs.forEach((s, v) => posen.forEach((po, pi) => { const z = v * MP + pi, cx = (z % MC) * ZW, cy = Math.floor(z / MC) * ZH;
+    zx.setTransform(1, 0, 0, 1, 0, 0); zx.clearRect(0, 0, ZW, ZH); zx.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc); zeichneFigur(zx, s, { ...NULLPOSE, ...po, seite: ((v * 37) % 7 - 3) / 6, hinten: false }, 0);
+    x.setTransform(1, 0, 0, 1, 0, 0); if (FIGURSTIL.comic) x.filter = sticker(sc * 1.6); x.drawImage(zelle, cx, cy); x.filter = "none"; }));
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide });
   mat.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float zelle;").replace("#include <uv_vertex>",
@@ -383,7 +393,7 @@ const mengeAufbauen = () => { const c = document.createElement("canvas"); c.widt
   const geo = new THREE.PlaneGeometry(BW * U, BH * U); geo.translate((BW / 2 + BOX.x0) * U, (BH / 2 - BOX.y1) * U, 0);
   return { tex, mat, geo, im: null }; };
 export const menge2d = (scene, MENGE, daten, o) => { if (!MENGE2) MENGE2 = mengeAufbauen(); const M = MENGE2;
-  if (!M.im) { M.im = new THREE.InstancedMesh(M.geo, M.mat, MENGE.length); M.im.frustumCulled = false; M.zelle = new THREE.InstancedBufferAttribute(new Float32Array(MENGE.length), 1); M.geo.setAttribute("zelle", M.zelle); scene.add(M.im); }
+  if (!M.im) { M.im = new THREE.InstancedMesh(M.geo, M.mat, MENGE.length); M.im.frustumCulled = false; M.im.layers.set(1); M.zelle = new THREE.InstancedBufferAttribute(new Float32Array(MENGE.length), 1); M.geo.setAttribute("zelle", M.zelle); scene.add(M.im); }
   const { cam, groesse = 1, dx = 0, dz = 0, welt, t = 0, sichtbar = true } = o; M.im.visible = sichtbar; if (!sichtbar) return; M.mat.color.copy(lichtFarbe(welt));
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), nul = new THREE.Matrix4().makeScale(0, 0, 0), e = new THREE.Euler(0, 0, 0, "YXZ");
   MENGE.forEach((p, i) => { const d = daten[i]; if (!d) { M.im.setMatrixAt(i, nul); return; }
