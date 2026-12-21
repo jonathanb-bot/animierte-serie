@@ -5,6 +5,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+// Markisen (Jonathan 21.12.: „unten diese Rollläden/Sonnenschutz wegmachen“) – gesammelt, in neuen Folgen (2D-Figuren) automatisch ausgeblendet
+export const MARKISEN = [];
 
 const mat = (c, r = 0.7, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 const plastik = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3 });
@@ -73,8 +75,8 @@ export const laden = ({ name = "BÄCKEREI", wand = "#f4b8c8", markise = ["#fffff
   const fm = new THREE.MeshPhysicalMaterial({ color: "#9ad0f0", roughness: 0.05, metalness: 0.1, clearcoat: 1, emissive: "#3a5a7a", emissiveIntensity: 0.25 });
   an(g, bx(breite * 0.55, 4.2, 0.1, fm), -breite * 0.15, 2.6, 0.02); an(g, bx(2.4, 4.8, 0.1, mat("#6a4a32", 0.6)), breite * 0.32, 2.4, 0.02);
   an(g, bx(breite * 0.55 + 0.3, 0.25, 0.3, mat("#ffffff", 0.5)), -breite * 0.15, 0.55, 0.1);
-  const mk = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite, 2.4), new THREE.MeshStandardMaterial({ map: streifenTex(markise[0], markise[1], 12), side: THREE.DoubleSide, roughness: 0.8 })), 0, 5.9, 1.1); mk.rotation.x = -0.6;
-  for (let i = 0; i < 12; i++) { const z = an(g, new THREE.Mesh(new THREE.CircleGeometry(breite / 24, 12, 0, Math.PI), mat(i % 2 ? markise[1] : markise[0], 0.8)), -breite / 2 + (i + 0.5) * breite / 12, 4.95, 2.08); z.rotation.z = Math.PI; z.material.side = THREE.DoubleSide; }
+  const mk = an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite, 2.4), new THREE.MeshStandardMaterial({ map: streifenTex(markise[0], markise[1], 12), side: THREE.DoubleSide, roughness: 0.8 })), 0, 5.9, 1.1); mk.rotation.x = -0.6; MARKISEN.push(mk);
+  for (let i = 0; i < 12; i++) { const z = an(g, new THREE.Mesh(new THREE.CircleGeometry(breite / 24, 12, 0, Math.PI), mat(i % 2 ? markise[1] : markise[0], 0.8)), -breite / 2 + (i + 0.5) * breite / 12, 4.95, 2.08); z.rotation.z = Math.PI; z.material.side = THREE.DoubleSide;  MARKISEN.push(z); }
   const st = tex(1024, 192, (x, w, h) => { x.fillStyle = "#2a2a3a"; x.fillRect(0, 0, w, h); x.fillStyle = "#fff6d0"; x.font = "900 120px 'Inter Display', Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(name, w / 2, h / 2 + 6); });
   an(g, new THREE.Mesh(new THREE.PlaneGeometry(breite * 0.7, breite * 0.13), new THREE.MeshBasicMaterial({ map: st, color: new THREE.Color(1.3, 1.3, 1.3) })), 0, 7.6, 0.05); return g; };
 // Bushaltestelle mit Dach und Sitz
@@ -442,8 +444,8 @@ export const reihenhaus = ({ wand = "#9ad8c8", stock = 3, breite = 12, tiefe = 1
   an(g, bx(breite, 0.6, 0.3, mat("#d8d2c4", 0.8)), 0, 0.3, tiefe / 2 + 0.1);
   if (laden) { const tx = breite * 0.37; an(g, bx(2.2, 3.8, 0.3, mat(tuer, 0.6)), tx, 1.9, tiefe / 2 + 0.05);
     const ms = new THREE.Mesh(new THREE.PlaneGeometry(breite * 0.96, 2.4), new THREE.MeshStandardMaterial({ map: streifenTex(markise[0], markise[1], 10), roughness: 0.8, side: THREE.DoubleSide }));
-    ms.position.set(0, 4.0, tiefe / 2 + 1.0); ms.rotation.x = -Math.PI / 2 + 0.55; g.add(ms);
-    const sb = new THREE.Mesh(new THREE.PlaneGeometry(breite * 0.96, 0.45), new THREE.MeshStandardMaterial({ map: streifenTex(markise[0], markise[1], 10), roughness: 0.8, side: THREE.DoubleSide })); sb.position.set(0, 2.78, tiefe / 2 + 2.05); g.add(sb); }
+    ms.position.set(0, 4.0, tiefe / 2 + 1.0); ms.rotation.x = -Math.PI / 2 + 0.55; g.add(ms); MARKISEN.push(ms);
+    const sb = new THREE.Mesh(new THREE.PlaneGeometry(breite * 0.96, 0.45), new THREE.MeshStandardMaterial({ map: streifenTex(markise[0], markise[1], 10), roughness: 0.8, side: THREE.DoubleSide })); sb.position.set(0, 2.78, tiefe / 2 + 2.05); g.add(sb); MARKISEN.push(sb); }
   else { an(g, bx(2.2, 3.8, 0.3, mat(tuer, 0.6)), 0, 1.9, tiefe / 2 + 0.05); an(g, kugel(0.14, metall("#e8c040"), 8), 0.7, 1.9, tiefe / 2 + 0.25);
     an(g, bx(3.2, 0.2, 1.4, weiss), 0, 4.0, tiefe / 2 + 0.7); an(g, bx(3.0, 0.3, 1.6, mat("#d8d2c4")), 0, 0.15, tiefe / 2 + 0.8); }
   if (stock >= 3 && zufall(saat + 3)() < 0.5) { const bk = an(g, bx(breite * 0.45, 0.25, 1.4, weiss), 0, 2 * 4.4 + 0.3, tiefe / 2 + 0.7); for (let i = 0; i < 7; i++) an(g, bx(0.12, 1.1, 0.12, weiss), -breite * 0.21 + i * breite * 0.07, 2 * 4.4 + 0.95, tiefe / 2 + 1.35); an(g, bx(breite * 0.45, 0.15, 0.15, weiss), 0, 2 * 4.4 + 1.5, tiefe / 2 + 1.35); }

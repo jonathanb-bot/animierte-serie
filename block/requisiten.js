@@ -151,12 +151,25 @@ export const mengeW = { k: mk(geoK, plastik("#ffffff")), ko: mk(geoKoben, plasti
 MENGE.forEach((p, i) => { const c = new THREE.Color(hemdT[i % hemdT.length]); mengeW.k.setColorAt(i, c); mengeW.ko.setColorAt(i, c); const h = new THREE.Color(hautT[Math.floor(rnd() * hautT.length)]); mengeW.h.setColorAt(i, h); mengeW.ho.setColorAt(i, h);
   mengeW.b.setColorAt(i, new THREE.Color(["#2a3a5a", "#3a3a3a", "#5a4a3a", "#1a1a22"][i % 4])); mengeW.haar.setColorAt(i, new THREE.Color(["#2a1a10", "#5a3a1a", "#1a1a1a", "#c8a050", "#8a8a8a"][Math.floor(rnd() * 5)])); });
 export const mengeImWeg = (p, kam, ziel, frei = [], dx = 0, dz = 0) => { if (!kam) return false; const c = new THREE.Vector3(p.x + dx, 2.3, p.z + dz); for (const f of frei) if (Math.hypot(f.x - c.x, f.z - c.z) < 2.6) return true; if (Math.hypot(ziel.x - c.x, ziel.z - c.z) < 2.6) return true; if (c.distanceTo(kam) < 3.6) return true; const d = ziel.clone().sub(kam); const L = d.length(); d.normalize(); const v = c.clone().sub(kam); const s = v.dot(d); return s > 0 && s < L - 1.5 && v.sub(d.multiplyScalar(s)).length() < 1.9; };
+// Automatische Kollisionsprüfung der Menge (Jonathan 21.12.: „dass die Personen nicht in dem Brunnen stehen, dass alles passt“):
+// Strahlen von oben auf jeden Standplatz (Mitte + 4 Punkte am Rand); trifft einer ein Objekt höher als 0,6 über dem Boden, bleibt der Platz leer.
+// Böden, Gehwege, Platzpflaster (flach) zählen nicht. Ergebnis je Verschiebung/Größe zwischengespeichert (Welt ist fest).
+const BELEGT = new Map(), STRAHL = new THREE.Raycaster();
+export const mengeBelegt = (dx, dz, groesse) => { const key = `${dx.toFixed(1)}:${dz.toFixed(1)}:${groesse}`; if (BELEGT.has(key)) return BELEGT.get(key);
+  scene.updateMatrixWorld(true); STRAHL.layers.set(0); const ziele = []; scene.traverse(o => { if (o.isMesh && o.visible && !o.isInstancedMesh && !(o.material?.transparent) && o.layers.mask === 1) ziele.push(o); });
+  const unten = new THREE.Vector3(0, -1, 0), boden = (x, z) => { STRAHL.set(new THREE.Vector3(x, 40, z), unten); STRAHL.far = 60; const h = STRAHL.intersectObjects(ziele, false); return h; };
+  const erg = MENGE.map(p => { const r = 0.55 * p.s * groesse, cx = p.x + dx, cz = p.z + dz; let tief = Infinity; const hoehen = [];
+    for (const [ox, oz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) { const h = boden(cx + ox, cz + oz); if (!h.length) continue; hoehen.push(h[0].point.y); tief = Math.min(tief, h[h.length - 1].point.y); }
+    if (!hoehen.length) return false; const grund = Math.min(...hoehen.filter(y => y < 0.45), 0.3); return hoehen.some(y => y > grund + 0.6 && y < 12 * groesse + 1); });
+  BELEGT.set(key, erg); return erg; };
 export const mengeSetzen = (t, o = {}) => { const { sichtbar = true, armeHoch = () => 0, huepf = () => 0, licht = 0.5, nurBis = MENGE.length, dx = 0, dz = 0, kam = null, ziel = null, frei = [], versteckt = null, groesse = 1 } = o;   // groesse (1.12., Folge 7): Körpergröße der ganzen Menge (z. B. 0.3 = geschrumpft), Füße bleiben am Boden
   // Rückrufe mit nur einem Parameter bekommen den Index (sonst wäre die Position NaN und die Menge unsichtbar, q03 29.11.)
   const ah = armeHoch.length === 1 ? (p, i) => armeHoch(i) : armeHoch, hf = huepf.length === 1 ? (p, i) => huepf(i) : huepf;
   const imWeg = (p) => versteckt ? versteckt.has(MENGE.indexOf(p)) : mengeImWeg(p, kam, ziel, frei, dx, dz); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), nul = new THREE.Matrix4().makeScale(0, 0, 0);
+  if (FIGURSTIL.zwei) { const belegt = mengeBelegt(dx, dz, groesse);   // niemand steht in Brunnen, Bank, Baum, Laterne … (Jonathan 21.12.)
+    MENGE.forEach((p, i) => { if (belegt[i]) p.weg = true; }); }
   if (FIGURSTIL.zwei) {   // 2D-Menge (Jonathan 20.12.): Pappfiguren aus dem Atlas statt Blockleuten
-    const daten = MENGE.map((p, i) => { p.weg = imWeg(p); for (const k in mengeW) mengeW[k].setMatrixAt(i, nul); if (!sichtbar || i >= nurBis || p.weg) return null;
+    const belegt2 = mengeBelegt(dx, dz, groesse); const daten = MENGE.map((p, i) => { p.weg = imWeg(p) || belegt2[i]; for (const k in mengeW) mengeW[k].setMatrixAt(i, nul); if (!sichtbar || i >= nurBis || p.weg) return null;
       return { hoch: ah(p, i) > 0.5, y: hf(p, i) || 0 }; });
     for (const k in mengeW) mengeW[k].instanceMatrix.needsUpdate = true;
     F2.menge2d(scene, MENGE, daten, { cam: KAMERA, groesse, dx, dz, welt: WELT, t, sichtbar }); return; }

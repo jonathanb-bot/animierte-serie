@@ -11,6 +11,7 @@ import * as Fg from "./figuren.js";
 import * as Ws from "./wesen.js";
 import * as Rq from "./requisiten.js";
 import * as Al from "./alltag.js";
+import { MARKISEN } from "./objekte.js";
 export { Wt, Fg, Ws, Rq, Al };
 const { THREE, cam, composer, U } = Wt;
 export { THREE };
@@ -152,6 +153,7 @@ export function start(o = {}) {
       [...wahl.children].forEach((c, i) => { const q = ease((t - an[i]) / 0.25); c.style.opacity = q; c.style.transform = `translateX(${(1 - q) * -80}px) scale(${0.85 + 0.15 * q})`; });
       Wt.grade.uniforms.uVig.value = 0.6;
     } else { fr.style.display = "none"; wahl.style.display = "none"; }
+    for (const m of MARKISEN) m.visible = !Wt.FIGURSTIL.zwei;   // neue Folgen ohne Markisen (Jonathan 21.12.)
     if (Wt.FIGURSTIL.comic) Wt.schattenAn();   // Comic-Look: echte Schatten (vor dem ersten Rendern, Jonathan 21.12.)
     Fg.zeichne2d(cam, t, Wt);                  // 2D-Pappfiguren zur Kamera drehen und zeichnen (Jonathan 20.12.)
     Wt.himmel.position.copy(cam.position);   // Himmelskugel folgt der Kamera (weit entfernte Kulissen wie BUNTDORF haben sonst schwarzen Himmel)
