@@ -2628,6 +2628,12 @@
    "bild_s": 84.57,
    "ton_s": 84.56,
    "lufs": -17.1
+  },
+  "taeglich/block-b22-en.mp4": {
+   "ok": true,
+   "bild_s": 71.47,
+   "ton_s": 71.47,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -3112,6 +3118,10 @@
   "block-b21-en": {
    "titel": "Four soldiers lifted a 30-ton tank",
    "datei": "taeglich/block-b21-en.mp4"
+  },
+  "block-b22-en": {
+   "titel": "This mailbox pushes every problem to tomorrow",
+   "datei": "taeglich/block-b22-en.mp4"
   }
  },
  "taeglich_staffeln": {
