@@ -1,3 +1,10 @@
   Erzähler Zubenelgenubi (Ziel 130 Hz ± 1.5 HT)
     Gemini (Zubenelgenubi): 3 Zeilen …
     Stilanweisung mitgelesen – bis 22.5 s abgeschnitten
+    3 Zeilen zugeordnet (30 Wörter erkannt, Skript 30)
+  Abschnitt 1 Versuch 1: F0 150 Hz, Spanne 30.8 HT, Wert 5.02
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.1 s abgeschnitten
+    3 Zeilen zugeordnet (30 Wörter erkannt, Skript 30)
+  Abschnitt 1 Versuch 2: F0 138 Hz, Spanne 31.1 HT, Wert 0.63
+    Gemini (Zubenelgenubi): 1 Zeilen …
