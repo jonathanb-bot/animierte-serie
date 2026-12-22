@@ -95,10 +95,12 @@ jobs:
           test "$(ls block/$F/frames | wc -l)" -eq $(( BIS - VON )) || { echo "Bilder fehlen"; exit 1; }
           python3 block/entflackern.py "block/$F/frames"
           mkdir -p stueck
-          ffmpeg -y -v error -framerate 30 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tmedian=radius=1 \
+          ffmpeg -y -v error -framerate 30 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tpad=start=1:stop=1:start_mode=clone:stop_mode=clone,tmedian=radius=1 \
             -c:v libx264 -preset slow -crf 17 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -r 30 -g 60 \
             "stueck/$(printf %03d ${{ matrix.i }}).mp4"
           ffprobe -v error -show_entries stream=width,height,nb_frames -of compact "stueck/$(printf %03d ${{ matrix.i }}).mp4"
+          # tmedian verschluckt sonst das erste und letzte Bild jedes Stücks → Bild lief dem Ton davon (gefunden 22.12., bis zu 1 s am Ende)
+          test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "stueck/$(printf %03d ${{ matrix.i }}).mp4")" -eq $(( BIS - VON )) || { echo "Stück hat falsche Bildzahl"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: stueck-${{ matrix.i }}
