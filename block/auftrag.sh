@@ -7,5 +7,6 @@ git add block/$F && (git diff --cached --quiet || git commit -qm "Vorproduktion 
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01GwfrtptQvRjaZN5RTsun4S")
-git pull -q --rebase origin taeglich && git push -q origin taeglich
+git pull -q --rebase --autostash origin taeglich
+git push -q origin taeglich
 gh api -X POST repos/jonathanb-bot/animierte-serie/actions/workflows/block-quer-rendern.yml/dispatches -f ref=main -f "inputs[folge]=$F" -f "inputs[sprache]=$S" -f "inputs[format]=hoch" -f "inputs[stueck]=10" && echo "Render gestartet: $F $S"

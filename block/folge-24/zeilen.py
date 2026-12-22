@@ -1,11 +1,11 @@
 # ENTWURF „Der kommt nie wieder“ – Art Geschichte: Berlin 1948, der Pilot mit der Schokolade (Bauplan block/bauplan.md). Noch nicht gesprochen.
 # VOR DER NUTZUNG: (1) Fakten noch einmal prüfen, (2) auf YouTube suchen, ob das Thema überlaufen ist, (3) Abstand zu b19 (auch Berlin mit Opa) halten.
-# Überliefert: Kaugummi und Papier zum Riechen, Flügelwackeln, drei Taschentücher, Brief eines Mädchens mit weißen Hühnern, Schokolade per Post, Besuch 1972 (Einladung).
+# Überliefert: Kaugummi und Papier zum Riechen, Flügelwackeln, drei Taschentücher, Brief eines Mädchens mit weißen Hühnern, Schokolade per Post, Besuch Anfang der 1970er (Quellen nennen kein sicheres Jahr → „viele Jahre später“). Geprüft 22.12.: Wikipedia, army.mil, af.mil, Deseret News, Air & Space Forces.
 # Erfunden: Mama, dass eine Person alles erlebt, die Hühnersuppe, das Verstecken – in der Beschreibung dazusagen. „Hälfte der Stadt“ = West-Sektoren.
 THEMA = "geschichte"
 Z = [
-    ("1948. Zwei Streifen Kaugummi für dreißig Kinder. Und du stehst ganz hinten.", "spannung"),   # 0
-    ("Ein amerikanischer Pilot schiebt sie euch durch den Flughafenzaun in Berlin.", "geheimnis"),   # 1
+    ("Berlin, 1948. Unter deinem Bett sitzen drei weiße Hühner. Schuld ist ein Pilot.", "staunen"),   # 0
+    ("Der Amerikaner schiebt dreißig Kindern zwei Streifen Kaugummi durch den Flughafenzaun. Du stehst ganz hinten.", "geheimnis"),   # 1
     ("Alle Straßen in deine Hälfte der Stadt sind gesperrt. Essen kommt nur per Flugzeug.", "spannung"),   # 2
     ("Trotzdem streitet keiner. Für dich bleibt nur das Papier. Zum Riechen.", "traurig"),   # 3
     ("Deshalb verspricht der Pilot: Morgen werfe ich Schokolade ab. Ich wackle mit den Flügeln.", "staunen"),   # 4
@@ -17,10 +17,10 @@ Z = [
     ("Bald werfen ganze Mannschaften Schokolade ab. Nur nie bei dir.", "traurig"),   # 10
     ("mama: Am Sonntag gibt es Hühnersuppe.", "spannung"),   # 11
     ("Du hast Hunger. Aber ohne die Hühner findet er dich nie.", "spannung"),   # 12
-    ("Also versteckst du sie unter deinem Bett. Freitag. Samstag. Kein Flugzeug.", "stille"),   # 13
+    ("Also ab unters Bett mit ihnen! Du wartest. Freitag. Samstag. Kein Flugzeug.", "stille"),   # 13
     ("Da klingelt der Briefträger. Der Pilot hat deine Hühner nie gefunden.", "geheimnis"),   # 14
     ("Deshalb schickt er dir die Schokolade mit der Post.", "triumph"),   # 15
-    ("Vierundzwanzig Jahre später klingelt es noch einmal. Dein Gast: der Pilot.", "staunen"),   # 16
+    ("Viele Jahre später klingelt es noch einmal. Vor deiner Tür steht der Pilot.", "staunen"),   # 16
     ("Und Mama hat gesagt, der kommt nie wieder.", "froh"),   # 17
 ]
 zeilen = [z for z, _ in Z]; stimmungen = [s for _, s in Z]
@@ -37,3 +37,4 @@ HANDLUNG = {
     "preis": 13,
     "ernte": 17,
 }
+EXTRA = {0: 0.2, 2: 0.15, 3: 0.3, 4: 0.15, 5: 0.3, 6: 0.35, 7: 0.2, 8: 0.2, 10: 0.25, 11: 0.3, 12: 0.3, 13: 0.45, 14: 0.2, 15: 0.35, 16: 0.3}
