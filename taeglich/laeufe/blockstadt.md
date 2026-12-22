@@ -1,11 +1,13 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **MUSIK UND ERZÄHLER NACH ART DES VIDEOS (Auftrag Jonathan 22.12.: „die Musik sowie Erzähler sollen jedes Mal zur Art des Videos anders gewählt werden“):** In `zeilen.py` immer `ART` setzen, den Rest machen `block/stimme.py` (`PROFILE`) und `block/tonbib.py` (`BETTEN`) automatisch: `"lustig"` = Zubenelgenubi + `hintergrund.wav` · `"geschichte"` = Orus + `geschichte.wav` · `"ernst"` = Charon + `ernst.wav` · `"herz"` = Achird · `"weltall"` = Sadaltager. Für herz und weltall fehlt noch ein eigenes Musikstück (25 vidIQ-Credits je Stück, **vorher Jonathan fragen**, neue Credits ab 1.1.). Ersetzt „immer Zubenelgenubi“ (#60) und „ein Hintergrundsound für alles“ (15.12.). Stimme weiter nie bearbeiten (#41).
+
 > **VORPRODUKTION (Auftrag Jonathan 22.12. abends: „weitere Folgen vorproduzieren“) – ZUERST LESEN:** Diese Folgen sind reserviert und werden in einem eigenen Chat gebaut: **b22 = 23.12. `block/folge-22` (Briefkasten MORGEN), b23 = 24.12. `block/folge-23` (Zehn Kilo), b24 = 25.12. `block/folge-24` (Der kommt nie wieder).**
 > - Tageslauf an einem dieser Tage: `git fetch`, dann `posten/plan.json` auf `main` prüfen. Ist `taeglich-insta-bNN` für heute eingeplant → **sofort aufhören, nichts bauen**.
 > - Noch nicht eingeplant, aber der letzte Commit mit „Vorproduktion“ auf `taeglich` ist jünger als 3 Stunden → ebenfalls aufhören, die Folge ist in Arbeit.
 > - Nur wenn beides nicht zutrifft: die Folge aus dem reservierten Ordner fertig machen (Stimme und Szene nicht neu erfinden) und einplanen.
 > - Stand 22.12. 23:55: b22, b23 und b24 rendern auf GitHub (Releases `folge-22`, `folge-22-en`, `folge-23`, … je fertiges MP4). Texte stehen in `verlauf.json`. Fehlt nur: Endkontrolle, nach `ausgabe/taeglich-block-bNN[-en].mp4` legen, `veroeffentlichen.py`.
-> - Ab dem 26.12. (Art: Was wäre, wenn du …) wieder normal, nächste freie Nummer b25.
+> - **b25 = 26.12. `block/folge-25` (Atomkrieg, ART ernst) ist ebenfalls reserviert.** Ab dem 27.12. (Art: In meiner Stadt …) wieder normal, nächste freie Nummer b26.
 
 > **NEUER LOOK + HANDLUNGSREGELN AB 23.12. (Auftrag Jonathan 22.12.: recherchieren und umsetzen, besonders Kulisse, Personen, Handlung):** Bericht `reports/Blockstadt Videos sichtbar verbessern.md`, Musterszene `block/look-demo/szene.js`, Bausteine `block/KATALOG.md` → „Neuer Look“.
 > - **Einschalten:** ganz oben in `szene.js` `B.neuerLook();` statt `B.Fg.zweiD();`. Automatisch dabei: Dunst und Tiefe, feste Sonne mit echten Schatten, Laub an Bäumen/Hecken, Figuren atmen, blinzeln, holen aus und federn nach, Lichtkante, Text im sicheren Feld. `B.sonne(azimut, hoehe)` pro Ort setzen (Licht 45–60° seitlich zur Kamera), auf Wiesen `B.gras(...)`.

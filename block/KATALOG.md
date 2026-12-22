@@ -360,7 +360,7 @@ Schalter `B.neuerLook()` ganz oben in `szene.js` (vor `B.laden()`); ohne ihn ble
 - **`drehbuch_pruefen.py <ordner>`**: prüft Text und Texttafeln gegen die Handlungsregeln.
 
 ## Welten (22.12., Auftrag Jonathan „alles erweitern auf Häuser, Großstädte, Wildnis, andere Planeten“) – `welten.js`
-Vorlage mit allen Welten: `test-atomkrieg/szene.js`. Nur für Folgen mit `B.neuerLook()`. Jede Welt pro Einstellung einzeln einblenden (Muster `zeige(…)` am Dateiende der Vorlage), sonst wird es langsam. Bei Weltraum/Planeten `Wt.himmel.visible = false`.
+Vorlage mit allen Welten: `folge-25/szene.js`. Nur für Folgen mit `B.neuerLook()`. Jede Welt pro Einstellung einzeln einblenden (Muster `zeige(…)` am Dateiende der Vorlage), sonst wird es langsam. Bei Weltraum/Planeten `Wt.himmel.visible = false`.
 - **`grossstadt()`**: Allee mit Wolkenkratzern (5 Fassaden, Rücksprünge, Antennen), Läden, Zebrastreifen, Bäume, Autos, Bus, Skyline ringsum. `.nacht(true)` macht Licht in den Fenstern, `.pos(x, y, z)`; Gehweg bei x ±11,8.
 - **`wildnis()`**: Tal mit Felsbergen, See, 1.500 Tannen, Blumen, Gras. `.winter(0…1)`, `.flocken(t, mitte, stärke)`, `.hoehe(x, z)` für die Bodenhöhe.
 - **`planet("mars" | "venus" | "eis")`**: eigene Landschaft und eigener Himmel; Venus mit Lava, Eis mit Ringplanet am Himmel (noch nicht in einer Folge geprüft). In der Einstellung `.an()`. Dazu `rover()`, `kuppel()`, `helm()` (Glashelm, `.userData.folge(figur)`).
@@ -370,3 +370,6 @@ Vorlage mit allen Welten: `test-atomkrieg/szene.js`. Nur für Folgen mit `B.neue
 - **`bausteine.js`**: Helfer, unser Haus, Zimmer-Baukasten. **`bogen.py`**: Kontaktbogen einer Folge in unter einer Minute, meldet fehlende Gesichtsausdrücke. **`auftrag.sh`**: Folge auf GitHub rendern lassen (ersetzt Stunden lokales Rendern).
 - **Neue Gesichter**: `genervt`, `skeptisch`, `frech`, `geheimnis`, `nachdenklich`, `nervoes`, `anstrengung`, `liebevoll`.
 - **Achtung**: Eigene Gelände-Netze brauchen einen eigenen `geometry.type`, sonst zerteilt `look.js` sie noch einmal und der Speicher läuft voll.
+- **`ebene()`** (Wüste) und **`explosion(welt, x, z)`**: `.feuerball(t, radius, hitze, höhe)`, `.welle(t, front)` (Druckwelle als Staubwalze, biegt die Tannen), `.aufstieg(t, 0…1,4)` (Feuerball steigt, Staubsäule, Pilz). Nur sachlich, ohne Menschen im Bild.
+- **`flicken.sh`**: ersetzt eine fehlerhafte Stelle im fertigen Video, ohne alles neu zu rendern.
+- **Kamera**: keine schnellen Flüge mit Figur nah im Bild (der Filter gegen Flackern verschmiert dann das Gesicht) – lieber schneiden.

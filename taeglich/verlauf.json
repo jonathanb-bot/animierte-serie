@@ -3341,6 +3341,56 @@
     "kommentar_frage": "Would you have hidden the chickens?",
     "stimme": "Erzähler Orus (neutral, Geschichte), Mama Kore – Gemini, unbearbeitet (#41)"
    }
+  },
+  {
+   "id": "block-b25",
+   "datum": "2026-12-26",
+   "titel": "Was wäre, wenn heute ein Atomkrieg beginnt?",
+   "emoji": "🌍",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "thema": "Was wäre, wenn du … (ernst, Auftrag Jonathan 22.12.): Warnung, Flugzeit 30 min, Schutzraum, Explosion im Detail (Licht ohne Ton, Feuerball 600 m nach 2 s beim Trinity-Test, Ausfall, Druckwelle, Knall, Pilz), 24 h drinnen, Ruß, Schnee im Sommer, −90 % Ernte (Modellrechnung Xia u. a. 2022), Mars/Venus keine Rettung, Fehlalarm 1983 (Petrow). Keine Verletzten, kein Grusel. Quellen: OSTI, ready.gov, UCS/NTI, Nature Food 2022, APS News.",
+   "kulisse": "Großstadt, Wohnung, Weltraum, Wüste, Tal (Sommer/Winter), Keller, Feld, Mars, Venus, Kontrollraum 1983",
+   "elemente": [
+    "neuer Look",
+    "welten.js (neu)",
+    "ART ernst: Musik ernst.wav + Erzähler Charon",
+    "Explosion mit Druckwelle und gebogenen Bäumen"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "Was wäre, wenn heute ein Atomkrieg beginnt? Vom ersten Alarm über die Explosion bis zum Schnee im Sommer, und warum das 1983 fast passiert wäre. Die 90 Prozent weniger Ernte stammen aus einer Modellrechnung für einen großen Krieg. Hättest du dem Computer geglaubt? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#wissen",
+    "#waswärewenn"
+   ],
+   "tags": [
+    "was wäre wenn",
+    "wissen",
+    "atomkrieg",
+    "geschichte",
+    "1983",
+    "animation"
+   ],
+   "kommentar_frage": "Hättest du dem Computer geglaubt?",
+   "stimme": "Erzähler Charon (ernst, neue Auswahl nach Videoart), Mama Kore – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "What if a nuclear war started today?",
+    "beschreibung": "What if a nuclear war started today? From the first alarm to the explosion to snow in summer, and why it almost happened in 1983. The 90 percent less harvest comes from a model of a large-scale war. Would you have believed the computer? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#whatif",
+     "#science"
+    ],
+    "tags": [
+     "what if",
+     "science",
+     "nuclear war",
+     "history",
+     "1983",
+     "animation"
+    ],
+    "kommentar_frage": "Would you have believed the computer?",
+    "stimme": "Erzähler Charon (ernst, neue Auswahl nach Videoart), Mama Kore – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }

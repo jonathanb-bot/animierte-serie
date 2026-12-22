@@ -1,4 +1,4 @@
-// WELTEN (22.12., Auftrag Jonathan: „alles erweitern auf Häuser, Großstädte, Wildnis, andere Planeten“). Vorlage: test-atomkrieg/szene.js. Größen passend zu den 2D-Figuren (Erwachsene ≈ 5).
+// WELTEN (22.12., Auftrag Jonathan: „alles erweitern auf Häuser, Großstädte, Wildnis, andere Planeten“). Vorlage: folge-25/szene.js. Größen passend zu den 2D-Figuren (Erwachsene ≈ 5).
 //   grossstadt()  Allee entlang z (Fahrbahn x −8…8, Gehweg bis ±15), Wolkenkratzer mit Rücksprüngen, Skyline ringsum. .nacht(an), .pos
 //   wildnis()     Tal mit Bergen, See, Tannenwald, Blumen. .winter(0…1) = Schnee auf allem, .flocken(t, mitte, 0…1), .pos, .hoehe(x, z)
 //   planet("mars" | "venus" | "eis")  eigene Landschaft mit eigenem Himmel. .pos, .hoehe(x, z), .an(true) in der Einstellung
