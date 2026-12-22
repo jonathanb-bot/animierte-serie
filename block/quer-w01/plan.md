@@ -87,6 +87,8 @@ Echte Wissenschaft, aber als Geschichte mit Einsatz (#56): jede Erklärung ist e
 ## Bild-Ideen (2D-Figuren + Comic-Look, neue Bauten nötig)
 Opas Garage-Labor (Werkbank, alte Röhrengeräte, Tafel mit Formeln), Flugzeug mit zwei Uhren, GPS-Satellit über der Erde (Weltall-Kulisse), Navi-Gag mit See, ISS, schwarzes Loch mit Lichtring (Wirkung, nicht nur Leuchten), Wurmloch-Trichter (Gitter), Casimir-Spiegel, leere Hawking-Party, KI-NOVA (Gesicht auf dem Handy, groß auf Bildschirm), Zeitstrahl 2030–2087, Papierkorb-Countdown, Sternenhimmel über dem Dorf. Menge vor dem Haus (Kevins Livestream, Kap. 4).
 
-## Thumbnail (für ChatGPT)
+## Thumbnail – FERTIG (Jonathan 22.12.): `quer/thumbnails/w01.jpg`
+Beide Motive müssen im Video vorkommen: (1) Garage mit der rauchenden Karton-Zeitmaschine (runde Luke mit lila Wirbel, zwei Spulen mit Glühbirnen, Satellitenschüssel, Zeigeranzeige, drei Knöpfe rot/gelb/grün, Klebeband, rote und blaue Kabel), ich weine und halte mir den Kopf; (2) ich als Astronaut (weißer Anzug, rote Streifen, runder Glashelm, Kopfhörer) vor der Erde, daneben eine große goldene Uhr.
+Ursprüngliche Beschreibung:
 Links „ZURÜCK: 0 %“ (rot) – ich verzweifelt neben einer selbstgebauten, rauchenden Zeitmaschine aus Kartons und Kabeln.
 Rechts „VORWÄRTS: ✓“ (grün) – ich als Astronaut im All vor der Erde, große Uhr, deren Zeiger langsamer läuft; Pfeil auf die Uhr.
