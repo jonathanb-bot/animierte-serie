@@ -19,8 +19,8 @@ const luftBauen = () => { A = ziel(); F = ziel();
       float lin(float z){ float f = 3000.; return uN * f / (f - z * (f - uN)); } float wl(vec2 o){ return lin(texture2D(tW, vUv + o).x); }
       void main(){ vec4 c = texture2D(tDiffuse, vUv); float zw = texture2D(tW, vUv).x, zf = texture2D(tF, vUv).x, d0 = lin(zw); float fig = step(zf, zw) * step(zf, .99999);
         if (fig < .5 && zw < .99999) { float iz = 1. / d0, ao = 0., pr = clamp(1.7 / d0, .004, .10); vec2 asp = vec2(1., uPx.y / uPx.x);
-          for (int i = 0; i < 12; i++) { float a = float(i) * .2618 + .2, r = pr * (.25 + .6 * fract(float(i) * .618 + .2)); vec2 q = vec2(cos(a), sin(a)) * asp * r; float e = ((1. / wl(q) + 1. / wl(-q)) * .5 - iz) / iz * d0; ao += smoothstep(.04, .7, e) * (1. - smoothstep(.8, 1.7, e)); } /* weiter entfernte Dinge (Stuhlbeine vor dem Boden) zählen nicht */
-          c.rgb *= mix(vec3(1.), vec3(.34, .38, .54), clamp(ao / 12. * 1.5, 0., 1.) * uAO);
+          for (int i = 0; i < 28; i++) { float a = float(i) * .1122 + .2, r = pr * (.25 + .6 * fract(float(i) * .618 + .2)); vec2 q = vec2(cos(a), sin(a)) * asp * r; float e = ((1. / wl(q) + 1. / wl(-q)) * .5 - iz) / iz * d0; ao += smoothstep(.04, .7, e) * (1. - smoothstep(.8, 1.7, e)); } /* weiter entfernte Dinge (Stuhlbeine vor dem Boden) zählen nicht */
+          c.rgb *= mix(vec3(1.), vec3(.34, .38, .54), clamp(ao / 28. * 1.5, 0., 1.) * uAO);
           c.rgb += uNacht * vec3(.006, .011, .032) * (1. - smoothstep(0., .12, dot(c.rgb, vec3(.33))));     // Nacht ist blau, nicht schwarz
           c.rgb = mix(c.rgb, uFog, (1. - exp(-max(d0 - uS, 0.) * .0042)) * .66 * uD); }
         gl_FragColor = c; }` });

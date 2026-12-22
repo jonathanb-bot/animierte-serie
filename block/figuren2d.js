@@ -130,7 +130,7 @@ export const spec = (o = {}) => { const sk = o.skala ?? 1, kind = o.kind ?? sk <
 // ---------- Geometrie einer Pose (für Zeichnen, handPos, kopfPos) ----------
 export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = Math.max(p.lauf, p.renn), amp = p.lauf * 0.7 + p.renn * 1.1;
   const sn = Math.sin(p.phase), cs = Math.cos(p.phase * 2), seite = p.seite;
-  const bob = -(0.5 - 0.5 * cs) * (28 * p.lauf + 52 * p.renn) - Math.sin(p.atmen * 2.2) * 4 - p.huepf / U - p.sitz * 20;
+  const bob = -(0.5 - 0.5 * cs) * (28 * p.lauf + 52 * p.renn) - Math.sin(p.atmen * 2.2) * 4 - p.huepf / U - (p.sitz > 1.5 ? 0 : p.sitz * 20);
   const hip = P.hy + bob, bein = -P.hy, neu = FIGURSTIL.neu;
   // Oberkörper-Neigung in der Bildebene
   const kipp = -(p.neig * 0.35 + 0.05 * p.renn) * (seite >= 0 ? 1 : -1) + p.kipp;
@@ -156,6 +156,7 @@ export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = M
   // Beine
   const beine = {}; for (const [name, dir, ph] of [["R", p.hinten ? 1 : -1, 1], ["L", p.hinten ? -1 : 1, -1]]) {
     const hp = [dir * P.bwh * 0.42, hip]; let f, c;
+    if (p.sitz > 1.5) { f = [dir * P.bwh * 0.86 + seite * bein * 0.72, hip + 58]; c = [dir * P.bwh * 0.7 + seite * bein * 0.4, hip + 4]; beine[name] = { h: hp, c, f }; continue; }   // auf dem Boden/Schlitten sitzen, Beine nach vorn (Ursprung = Sitzfläche, siehe sitzTief)
     if (p.sitz > 0.5) { const kn = [dir * P.bwh * 0.62 + seite * 40, hip + 34]; f = [kn[0] + seite * 6, kn[1] + bein * 0.6]; c = kn; beine[name] = { h: hp, c, f, knie: kn }; continue; }
     const lift = Math.max(0, ph * sn) * (60 * p.lauf + 110 * p.renn), stride = seite * sn * ph * bein * 0.42 * Math.min(1, amp);
     f = [dir * (P.bwh * 0.5 + 6) + stride + dir * 4 * L, -lift]; c = [(hp[0] + f[0]) / 2 + (lift ? seite * lift * 0.7 + dir * lift * 0.25 : dir * 6), (hp[1] + f[1]) / 2];
@@ -208,10 +209,12 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (a.art === "tasche") { bogen(x, [a.h[0] - 18 * a.dir, a.h[1] - 4], [a.h[0], a.h[1] - 16], [a.h[0] + 18 * a.dir, a.h[1] + 2], 9); return; }
     const ang = Math.atan2(a.h[1] - a.c[1], a.h[0] - a.c[0]) - Math.PI / 2; hand(x, a.h[0], a.h[1], a.finger ? ang + (Math.PI - ((ang + 4 * Math.PI) % (2 * Math.PI))) * a.finger : ang, a.art, s.kind ? 1 : 1.12); };
   for (const n of ["R", "L"]) if (!G.arme[n].vorn) armZug(n);
+  if (s.an?.decke) { const o = sy + 96, u = 40, b = bwh + 78, df = s.an.decke; pfad(x, `M${-b} ${o + 10} Q0 ${o - 26} ${b} ${o + 10} L${b + 16} ${u - 30} Q${b + 10} ${u + 14} ${b - 30} ${u + 14} L${-b + 30} ${u + 14} Q${-b - 10} ${u + 14} ${-b - 16} ${u - 30} Z`, verlauf(x, df, -b, o, b, u, 0.16, 0.76), INK, 10);   // Bettdecke (22.12.)
+    pfad(x, `M${-b - 4} ${o + 8} Q0 ${o - 30} ${b + 4} ${o + 8} L${b + 6} ${o + 62} Q0 ${o + 26} ${-b - 6} ${o + 62} Z`, mix(df, "#ffffff", 0.72), INK, 8); for (const q of [0.36, 0.66]) bogen(x, [-b + 30, o + (u - o) * q + 20], [0, o + (u - o) * q - 6], [b - 30, o + (u - o) * q + 20], 5, dunkel(df, 0.7)); }
   // 4) Kopf
   const [kx, ky] = G.kopf, kr = P.kr; x.save(); x.translate(kx, ky); x.rotate(G.kipp * 0.5 + p.kopfNeig * 0.45 * (seite >= 0 ? 1 : -1)); x.translate(-kx, -ky);
   const H = (d) => { x.save(); x.translate(kx, ky); x.scale(k, k); x.translate(-350, -300); d(); x.restore(); };   // Designraum der Frisur
-  const fh = s.haare ?? "#5a3418", fr = s.frisur, hx = seite * kr * 0.08;
+  const fh = s.haare ?? "#5a3418", fr = (s.pudel || s.an?.zipfel) && ["strubbel", "stachel", "locken"].includes(s.frisur) ? "kurz" : s.frisur, hx = seite * kr * 0.08;
   if (s.schal) { x.save(); pfad(x, `M${-P.bw} ${ky + kr - 30} Q0 ${ky + kr + 40} ${P.bw} ${ky + kr - 30} L${P.bw + 6} ${ky + kr + 10} Q0 ${ky + kr + 80} ${-P.bw - 6} ${ky + kr + 10} Z`, s.schal, INK, 8); x.restore(); }
   if (HINTEN[fr] && s.haare && !hinten) H(() => { x.save(); x.translate(hx / k, 0); pfad(x, HINTEN[fr], verlauf(x, fh, 300, 100, 600, 500, 0.15, 0.7), INK, 10); x.restore(); });
   const kg = x.createRadialGradient(kx - kr * 0.3, ky - kr * 0.36, kr * 0.1, kx, ky, kr * 1.05); kg.addColorStop(0, "#ffffff"); kg.addColorStop(0.66, s.kopf); kg.addColorStop(1, dunkel(s.kopf, 0.84));
@@ -233,6 +236,8 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
       if (fr === "zopf") { pfad(x, "M500 176 q14 -10 26 0 q-4 18 -26 14 z", s.haarband ?? "#ff6aa0", INK, 6); } }
     else if (fr !== "glatze") pfad(x, HAAR[fr] ?? HAAR.kurz, verlauf(x, fh, 200, 20, 520, 300, 0.1, 0.7), INK, 10);
     x.restore(); });
+  if (s.schlafmaske && s.an && !hinten) { const my = s.an.maske ? 2 : -104; x.save(); x.translate(kx + seite * kr * 0.2, ky); x.scale(k, k); linie(x, [-172, my - 6, 172, my - 6], 20, INK); linie(x, [-172, my - 6, 172, my - 6], 10, dunkel(s.schlafmaske, 0.8));
+    x.beginPath(); x.roundRect(-118, my - 40, 236, 76, 36); x.fillStyle = s.schlafmaske; x.fill(); x.strokeStyle = INK; x.lineWidth = 9; x.stroke(); for (const d of [-1, 1]) bogen(x, [d * 58 - 24, my - 6], [d * 58, my + 18], [d * 58 + 24, my - 6], 7, "#ffffff"); x.restore(); }
   // Brille, Hüte
   if (!hinten) { const ex = seite * kr * 0.28; x.save(); x.translate(kx + ex, ky); x.scale(k, k);
     if (s.brille) { for (const d of [-1, 1]) kreis(x, d * 58, 2, 36, "rgba(220,240,255,0.18)", 7); bogen(x, [-22, -2], [0, -12], [22, -2], 6); linie(x, [-94, -4, -160, -16], 6); linie(x, [94, -4, 160, -16], 6); }
@@ -249,6 +254,12 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.stahlhelm) { const hf = s.stahlhelm; pfad(x, "M164 242 Q160 58 350 52 Q540 58 536 242 Q350 206 164 242 Z", verlauf(x, hf, 200, 50, 500, 240, 0.25, 0.85), INK, 10); pfad(x, "M150 236 Q350 196 550 236 L552 258 Q350 222 148 258 Z", dunkel(hf, 0.8), INK, 8);   // US-Stahlhelm 1944 (22.12.)
       for (let k = 0; k < 9; k++) linie(x, [196 + k * 38, 120 + Math.abs(k - 4) * 14, 214 + k * 34, 200], 3); }
     if (s.ritterhelm) { pfad(x, "M168 330 Q150 110 350 96 Q550 110 532 330 L500 330 Q500 236 350 232 Q200 236 200 330 Z", verlauf(x, "#b8bcc8", 200, 90, 500, 330, 0.35, 0.7), INK, 10); linie(x, [250, 170, 450, 170], 8); pfad(x, "M330 96 Q350 20 420 10 Q380 60 372 98 Z", "#e8343a", INK, 8); }
+    if (s.pudel) { const mf = s.pudel; kreis(x, 350, 42, 40, mix(mf, "#ffffff", 0.7), 9); pfad(x, "M178 214 Q180 66 350 60 Q520 66 522 214 Z", verlauf(x, mf, 200, 60, 500, 214, 0.2, 0.75), INK, 10); for (let i = 0; i < 5; i++) linie(x, [230 + i * 60, 96 + Math.abs(i - 2) * 16, 222 + i * 64, 176], 5, dunkel(mf, 0.7));   // Wintermütze mit Bommel (22.12.)
+      pfad(x, "M166 192 Q350 158 534 192 Q546 220 532 246 Q350 208 168 246 Q154 220 166 192 Z", mix(mf, "#ffffff", 0.45), INK, 9); }
+    if (s.wickler && !hinten) for (const [cx, cy, r, f] of [[236, 128, -0.5, 0], [312, 92, -0.15, 1], [392, 92, 0.15, 2], [466, 128, 0.5, 3]]) { x.save(); x.translate(cx, cy); x.rotate(r); const wf = s.wickler[f % s.wickler.length]; x.beginPath(); x.roundRect(-38, -21, 76, 42, 14); x.fillStyle = wf; x.fill(); x.strokeStyle = INK; x.lineWidth = 8; x.stroke(); for (const o of [-16, 0, 16]) linie(x, [o, -14, o, 14], 4, dunkel(wf, 0.7)); x.restore(); }
+    if (s.an?.zipfel) { const zf = s.zipfelFarbe ?? "#f4f4f4"; pfad(x, "M180 214 Q200 40 380 60 Q540 84 628 236 Q540 170 476 176 Q506 210 520 214 Z", verlauf(x, zf, 200, 60, 560, 220, 0.2, 0.86), INK, 10); pfad(x, "M168 200 Q350 170 532 200 L532 246 Q350 214 168 246 Z", mix(zf, "#ffffff", 0.6), INK, 9); kreis(x, 630, 246, 32, "#ffffff", 9); }
+    if (s.ohrenschuetzer) for (const d of [-1, 1]) ellipse(x, 350 + d * 186, 312, 34, 50, s.ohrenschuetzer, 9);
+    if (s.an?.stoepsel && !hinten) for (const d of [-1, 1]) ellipse(x, 350 + d * 184, 306, 22, 15, "#ffd23a", 7);
     if (s.nikolaus) { pfad(x, "M180 214 Q200 40 380 60 Q520 80 600 200 Q520 150 470 170 Q500 210 520 214 Z", "#e2283a", INK, 10); pfad(x, "M168 200 Q350 170 532 200 L532 246 Q350 214 168 246 Z", "#ffffff", INK, 9); kreis(x, 606, 206, 34, "#ffffff", 9); }
     x.restore(); });
   x.restore();
@@ -375,7 +386,7 @@ export const pose2d = (f, o = {}) => { const u = f.userData; if (!FIGURSTIL.neu)
   u.stauch = Bw.stauchen(p.wechsel, p.schock) + 0.006 * p.atem; u.p = p; };
 
 // Ausrichten zur Kamera: Pappfigur dreht sich um die Hochachse zur Kamera und neigt sich leicht nach oben; Blickseite aus der Drehung der Figur
-const V1 = new THREE.Vector3();
+const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), LA = new THREE.Vector3(), LC = new THREE.Vector3(), LN = new THREE.Vector3(), LO = new THREE.Vector3(), LR = new THREE.Vector3(), LM = new THREE.Matrix4(), LQ = new THREE.Quaternion();
 export const ausrichten = (f, cam) => { const u = f.userData, m = u.mesh; f.updateMatrixWorld(true); const wp = f.getWorldPosition(V1);
   const dx = cam.position.x - wp.x, dz = cam.position.z - wp.z, dist = Math.hypot(dx, dz) || 1e-4, yaw = Math.atan2(dx, dz);
   const fy = f.rotation.y, fwdX = Math.sin(fy), fwdZ = Math.cos(fy), tx = dx / dist, tz = dz / dist;
@@ -385,10 +396,17 @@ export const ausrichten = (f, cam) => { const u = f.userData, m = u.mesh; f.upda
     if (u.schlag) { const so = LEBEN.sonne; u.schlag.visible = !!so && !p.liegen; if (so) { const wy = Math.atan2(so.x, so.z) - fy; u.schlag.rotation.y = wy; u.schlag.scale.set(1, 1, Math.min(1.5, so.lang)); } } }
   const sk = f.scale.y || 1, dy = cam.position.y - (wp.y + 2.6 * sk), pitch = Math.atan2(dy, dist);
   m.rotation.set(0, 0, 0); m.rotation.y = yaw - fy; m.rotation.x = -Math.max(-0.5, Math.min(0.7, pitch)) * 0.55; m.position.set(0, 0, 0);
+  if (FIGURSTIL.neu && p.liegen > 0.5) {   // neuer Look: liegt wirklich in der Achse des Betts, Bildebene zur Kamera, auch von oben richtig (22.12.)
+    const ky = -(u.s.kind ? PROP.kind : PROP.erw).ky, A = LA.set(-fwdX, 0, -fwdZ), C = LC.copy(wp).addScaledVector(A, ky * U * sk), n = LN.subVectors(cam.position, C).normalize(); C.y += sk * (0.2 + 0.5 * (1 - Math.max(0, n.y))); n.subVectors(cam.position, C).normalize();
+    const o = LO.copy(A).addScaledVector(n, -A.dot(n)), len = o.length(); if (len > 1e-3) o.normalize(); else o.set(0, 1, 0); const r = LR.crossVectors(o, n), sy = Math.max(0.5, len), vor = FIGURSTIL.vor === 0 ? 0 : 1.1, dc = cam.position.distanceTo(C), kl = Math.max(0.5, (dc - vor) / dc);
+    m.quaternion.setFromRotationMatrix(LM.makeBasis(r, o, n)); m.quaternion.premultiply(LQ.copy(f.getWorldQuaternion(LQ)).invert()); m.scale.set(kl, kl * sy, 1);
+    C.addScaledVector(n, dc * (1 - kl)).addScaledVector(o, -ky * U * sk * kl * sy); m.position.copy(f.worldToLocal(C)); p.liegeWinkel = 0; p.hinten = false; p.seite = p.liegeSeite ?? 0; if (u.schlag) u.schlag.visible = false; m.updateMatrixWorld(true); return; }
   if (p.liegen > 0.5) {   // liegend: Kopf zeigt (wie bei den Blockfiguren) nach lokal −z
     const hs = -(fwdX * tz - fwdZ * tx); p.liegeWinkel = hs >= 0 ? Math.PI / 2 : -Math.PI / 2; m.rotation.x = -Math.max(0, Math.min(0.9, pitch)) * 0.8;
     m.position.set(0, (0.55 - 520 * U * Math.cos(m.rotation.x)) , -2.8); }
   else p.liegeWinkel = 0;
+  if (FIGURSTIL.neu && FIGURSTIL.vor) { const w = V2.set(wp.x, wp.y + 2.4 * sk, wp.z), dc = cam.position.distanceTo(w), v = Math.min(FIGURSTIL.vor, dc * 0.15), kl = (dc - v) / dc;   // Pappfigur ein Stück zur Kamera, gleich groß im Bild: steckt nicht in Wänden (22.12.)
+    m.scale.multiplyScalar(kl); w.copy(wp).lerp(cam.position, 1 - kl); m.position.copy(f.worldToLocal(w)); }
   m.updateMatrixWorld(true);
   if (FIGURSTIL.neu) for (const k of ["zR", "zL"]) if (p[k]?.isVector3) { const v = m.worldToLocal(p[k].clone()); p[k] = [v.x / U, -v.y / U]; } };
 
@@ -398,8 +416,9 @@ const designZuWelt = (f, px, py) => { const m = f.userData.mesh, p = f.userData.
   return m.localToWorld(new THREE.Vector3(x * U, -y * U, 0.03)); };
 export const handPos2d = (f, rechts = true, cam) => { if (cam) ausrichten(f, cam); const G = layout(f.userData.s, f.userData.p), a = G.arme[rechts ? "R" : "L"]; return designZuWelt(f, a.h[0], a.h[1]); };
 export const kopfPos2d = (f, cam) => { if (cam) ausrichten(f, cam);
-  if (FIGURSTIL.neu && !f.userData.p.liegeWinkel) { const u = f.userData, m = u.mesh, sx = m.scale.x, sy = m.scale.y, rx = m.rotation.x; m.scale.set(1, 1, 1); m.rotation.x = 0; m.updateMatrixWorld(true); const P = u.s.kind ? PROP.kind : PROP.erw;   // ruhiger Punkt für die Kamera: ohne Nicken, Atmen, Federn (sonst wackelt das Bild)
-    const v = designZuWelt(f, 0, P.ky - u.p.huepf / U - (u.p.sitz > 0.5 ? 20 : 0)); m.scale.set(sx, sy, 1); m.rotation.x = rx; m.updateMatrixWorld(true); return v; } const G = layout(f.userData.s, f.userData.p); return designZuWelt(f, G.kopf[0], G.kopf[1]); };
+  if (FIGURSTIL.neu && f.userData.p.liegen > 0.5) { f.updateMatrixWorld(true); return f.localToWorld(new THREE.Vector3(0, 0.6, (f.userData.s.kind ? PROP.kind : PROP.erw).ky * U)); }   // liegend: fester Punkt, unabhängig von der Kamera
+  if (FIGURSTIL.neu && !f.userData.p.liegeWinkel) { const u = f.userData, m = u.mesh, sx = m.scale.x, sy = m.scale.y, rx = m.rotation.x, po = m.position.clone(); m.scale.set(1, 1, 1); m.position.set(0, 0, 0); m.rotation.x = 0; m.updateMatrixWorld(true); const P = u.s.kind ? PROP.kind : PROP.erw;   // ruhiger Punkt für die Kamera: ohne Nicken, Atmen, Federn (sonst wackelt das Bild)
+    const v = designZuWelt(f, 0, P.ky - u.p.huepf / U - (u.p.sitz > 0.5 ? 20 : 0)); m.scale.set(sx, sy, 1); m.position.copy(po); m.rotation.x = rx; m.updateMatrixWorld(true); return v; } const G = layout(f.userData.s, f.userData.p); return designZuWelt(f, G.kopf[0], G.kopf[1]); };
 
 // Licht: Pappfiguren sind ungeschattet (flacher Zeichenstil); Helligkeit/Farbe folgt grob dem Szenenlicht (Tag/Abend/Nacht)
 export const LICHT = { wert: null };
@@ -413,7 +432,7 @@ const sticker = (sc) => { const r = Math.max(2, 8 * sc), d = (dx, dy) => `drop-s
 export const alle = (figuren, cam, t, welt) => { const lf = lichtFarbe(welt);
   for (const f of figuren) { const u = f.userData; if (!u.zwei || !f.visible) continue; ausrichten(f, cam); u.mat.color.copy(lf); if (FIGURSTIL.neu) { u.kante = LEBEN.kante; u.blob.scale.setScalar(0.72); }
     const p = u.p, blinkPhase = ((t + u.s.seed) % (3.1 + u.s.seed % 1.7)) < 0.12;
-    const key = (FIGURSTIL.neu ? (u.kante ?? "") : "") + JSON.stringify(p, FIGURSTIL.neu ? (k, v) => (typeof v === "number" ? Math.round(v * 500) / 500 : k === "wechsel" ? undefined : v) : undefined) + (blinkPhase ? "b" : "") + (needsT(u.s, p) ? Math.round(t * 30) : "");
+    const key = (FIGURSTIL.neu ? (u.kante ?? "") : "") + (u.s.an ? JSON.stringify(u.s.an) : "") + JSON.stringify(p, FIGURSTIL.neu ? (k, v) => (typeof v === "number" ? Math.round(v * 500) / 500 : k === "wechsel" ? undefined : v) : undefined) + (blinkPhase ? "b" : "") + (needsT(u.s, p) ? Math.round(t * 30) : "");
     if (key !== u.schluessel) { u.schluessel = key; const x = u.x, c = u.c, sc = c.width / BW; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
       x.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc);
       if (FIGURSTIL.comic) { const o = u.off ?? (u.off = Object.assign(document.createElement("canvas"), { width: c.width, height: c.height })), ox = o.getContext("2d");
@@ -458,4 +477,18 @@ export const menge2d = (scene, MENGE, daten, o) => { if (!MENGE2) MENGE2 = menge
     e.set(-Math.max(-0.4, Math.min(0.7, pitch)) * 0.5, yaw, Math.sin(t * 1.3 + p.ph) * 0.03); q.setFromEuler(e); v.set(px, d.y, pz); s.setScalar(0.9 * p.s * groesse); m.compose(v, q, s); M.im.setMatrixAt(i, m);
     const variante = i % MV, pose = d.hoch ? 1 : (Math.sin(t * 0.4 + p.ph * 3) > 0.92 ? 2 : 0); M.zelle.setX(i, variante * MP + pose); });
   M.im.instanceMatrix.needsUpdate = true; M.zelle.needsUpdate = true; };
+// Eigene Menge einer Folge (z. B. 400 Nachbarn im Schlafanzug): specs = Figuren-Optionen, posen = Posen ({ wecker: true } malt einen Wecker in die rechte Hand); jede Pose auch von hinten.
+//   const M = mengeEigen(scene, n, specs, posen); M.setzen([{ x, y, z, s, v (Figur), p (Pose), hinten, kipp } | null, …], cam, welt)
+export const mengeEigen = (scene, n, optionen, posen, zw = 300) => { const vs = optionen.map(o => spec(o)), zh = Math.round(zw * BH / BW), PZ = posen.length * 2, SP = 16, RE = Math.ceil(vs.length * PZ / SP), sc = zw / BW;
+  const c = Object.assign(document.createElement("canvas"), { width: SP * zw, height: RE * zh }), x = c.getContext("2d"), ze = Object.assign(document.createElement("canvas"), { width: zw, height: zh }), zx = ze.getContext("2d");
+  vs.forEach((s, v) => posen.forEach((po, pi) => [false, true].forEach((hinten, h) => { const i = v * PZ + pi * 2 + h, p = { ...NULLPOSE, ...po, seite: ((v * 37) % 7 - 3) / 6, hinten }; zx.setTransform(1, 0, 0, 1, 0, 0); zx.clearRect(0, 0, zw, zh); zx.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc); zeichneFigur(zx, s, p, 0);
+    if (po.wecker) { const [hx, hy] = layout(s, p).arme.R.h; for (const d of [-1, 1]) kreis(zx, hx + d * 34, hy - 74, 22, "#ffd23a", 8); kreis(zx, hx, hy - 34, 54, "#e8242e", 10); kreis(zx, hx, hy - 34, 36, "#fffaf0", 6); linie(zx, [hx, hy - 34, hx, hy - 58], 7); linie(zx, [hx, hy - 34, hx + 16, hy - 28], 7); }
+    x.drawImage(ze, (i % SP) * zw, Math.floor(i / SP) * zh); })));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide });
+  mat.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float zelle;").replace("#include <uv_vertex>", `#include <uv_vertex>\n vMapUv = (vMapUv + vec2(mod(zelle, ${SP}.0), ${RE - 1}.0 - floor(zelle / ${SP}.0))) / vec2(${SP}.0, ${RE}.0);`); }; mat.customProgramCacheKey = () => "mengeEigen" + RE;
+  const geo = new THREE.PlaneGeometry(BW * U, BH * U); geo.translate((BW / 2 + BOX.x0) * U, (BH / 2 - BOX.y1) * U, 0); const zelle = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); geo.setAttribute("zelle", zelle);
+  const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; im.layers.set(1); im.visible = false; scene.add(im); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), e = new THREE.Euler(0, 0, 0, "YXZ");
+  return { im, setzen: (liste, cam, welt) => { im.visible = true; mat.color.copy(lichtFarbe(welt)); const l = liste.filter(Boolean).sort((a, b) => cam.position.distanceToSquared(v.set(b.x, b.y, b.z)) - cam.position.distanceToSquared(s.set(a.x, a.y, a.z)));   // hinten zuerst, damit die Ränder sauber überblenden
+    l.forEach((d, i) => { const dx = cam.position.x - d.x, dz = cam.position.z - d.z, pitch = Math.atan2(cam.position.y - d.y - 2.5, Math.hypot(dx, dz)); e.set(-Math.max(-0.4, Math.min(0.7, pitch)) * 0.5, Math.atan2(dx, dz), d.kipp ?? 0); m.compose(v.set(d.x, d.y, d.z), q.setFromEuler(e), s.setScalar(0.9 * d.s)); im.setMatrixAt(i, m); zelle.setX(i, (d.v % vs.length) * PZ + d.p * 2 + (d.hinten ? 1 : 0)); });
+    im.count = l.length; im.instanceMatrix.needsUpdate = true; zelle.needsUpdate = true; } }; };
 export const menge2dAus = () => { if (MENGE2?.im) MENGE2.im.visible = false; };
