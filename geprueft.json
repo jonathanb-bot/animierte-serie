@@ -2640,6 +2640,12 @@
    "bild_s": 66.03,
    "ton_s": 66.03,
    "lufs": -15.9
+  },
+  "taeglich/block-b22.mp4": {
+   "ok": true,
+   "bild_s": 65.6,
+   "ton_s": 65.66,
+   "lufs": -15.7
   }
  },
  "serien": {
@@ -3132,6 +3138,10 @@
   "block-b23": {
    "titel": "In meiner Stadt wiegt jedes Versprechen 10 Kilo",
    "datei": "taeglich/block-b23.mp4"
+  },
+  "block-b22": {
+   "titel": "Dieser Briefkasten verschiebt jedes Problem auf morgen",
+   "datei": "taeglich/block-b22.mp4"
   }
  },
  "taeglich_staffeln": {
