@@ -23,6 +23,8 @@ const luftBauen = () => { A = ziel(); F = ziel();
           c.rgb *= mix(vec3(1.), vec3(.34, .38, .54), clamp(ao / 28. * 1.5, 0., 1.) * uAO);
           c.rgb += uNacht * vec3(.006, .011, .032) * (1. - smoothstep(0., .12, dot(c.rgb, vec3(.33))));     // Nacht ist blau, nicht schwarz
           c.rgb = mix(c.rgb, uFog, (1. - exp(-max(d0 - uS, 0.) * .0042)) * .66 * uD); }
+        c.rgb *= 1. - .2 * uNacht;     // Nacht etwas dunkler (Schnee)
+        float hl = max(c.r, max(c.g, c.b)); if (hl > .5) c.rgb *= (.5 + .42 * (1. - exp(-(hl - .5) / .42))) / hl;     // Lichter weich begrenzen: nichts blendet (Jonathan 22.12.)
         gl_FragColor = c; }` });
   PASS.uniforms.tW.value = A.depthTexture; PASS.uniforms.tF.value = F.depthTexture; composer.insertPass(PASS, composer.passes.indexOf(Wt.grade));
   const malen = PASS.render.bind(PASS), nachtF = new THREE.Color(0.05, 0.075, 0.2), tagF = new THREE.Color(0.42, 0.60, 0.82), abendF = new THREE.Color(0.62, 0.36, 0.34);
@@ -90,5 +92,6 @@ const teilen = (geo) => { const g = geo.index ? geo.toNonIndexed() : geo, P = g.
 const grosseFlaechen = () => { const fertig = new Map(); scene.traverse(o => { const g = o.geometry; if (!o.isMesh || o.isInstancedMesh || !g || !["PlaneGeometry", "BoxGeometry"].includes(g.type) || Array.isArray(o.material)) return; g.computeBoundingSphere(); if (g.boundingSphere.radius < 90) return;
   if (!fertig.has(g)) fertig.set(g, teilen(g)); o.geometry = fertig.get(g); }); return fertig.size; };
 
-export const starten = () => { grosseFlaechen(); luftBauen(); const b = belauben(); grasBauen(); const nur = []; scene.traverse(o => { if (o.userData.nurBild) nur.push(o); });
+export const starten = () => { Wt.bloom.strength = 0.1; Wt.bloom.radius = 0.2; Wt.bloom.threshold = 1.2; renderer.toneMappingExposure = 0.88;   // ruhiges Licht: kaum Leuchten, etwas dunkler (Jonathan 22.12.: „nicht so grell, verschwimmt nicht“)
+  grosseFlaechen(); luftBauen(); const b = belauben(); grasBauen(); const nur = []; scene.traverse(o => { if (o.userData.nurBild) nur.push(o); });
   const rr = renderer.render.bind(renderer); renderer.render = (s, c) => { const weg = s === scene && s.overrideMaterial ? nur.filter(o => o.visible) : []; weg.forEach(o => (o.visible = false)); rr(s, c); weg.forEach(o => (o.visible = true)); }; return b; };
