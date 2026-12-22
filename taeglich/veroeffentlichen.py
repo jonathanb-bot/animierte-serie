@@ -145,7 +145,7 @@ def klonen(branch: str, pfade: list[str], name: str) -> Path:
 
 
 def ablegen(vid: str, datei: Path, ergebnis: dict, eintrag: dict, probe: bool) -> None:
-    yu = klonen("youtube-upload", ["/geprueft.json", "/pruefen.py", "/README.md", "/taeglich/"], "youtube-upload")
+    yu = klonen("youtube-upload", ["/geprueft.json", "/pruefen.py", "/README.md"], "youtube-upload")   # ohne /taeglich/: sonst lädt git alle alten Videos (22.12.)
     (yu / "taeglich").mkdir(exist_ok=True)
     shutil.copy(datei, yu / "taeglich" / f"{vid}.mp4")
     g = json.loads((yu / "geprueft.json").read_text(encoding="utf-8"))
@@ -158,7 +158,7 @@ def ablegen(vid: str, datei: Path, ergebnis: dict, eintrag: dict, probe: bool) -
         pp = pp.replace('+ sorted((ROOT / "24-stock-kurz").glob("*.mp4")):',
                         '+ sorted((ROOT / "24-stock-kurz").glob("*.mp4")) + sorted((ROOT / "taeglich").glob("*.mp4")):')
         (yu / "pruefen.py").write_text(pp, encoding="utf-8")
-    lauf("git", "add", "-A", cwd=yu)
+    lauf("git", "add", "--sparse", f"taeglich/{vid}.mp4", "geprueft.json", "pruefen.py", cwd=yu)
     # liegt das Video schon unverändert dort (z. B. TikTok und Instagram/YouTube getrennt eingeplant, 8.11.), nichts committen
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=yu).returncode == 0:
         print(f"youtube-upload/taeglich/{vid}.mp4 liegt schon unverändert da")
