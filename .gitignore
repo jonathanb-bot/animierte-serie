@@ -19,3 +19,6 @@ block/*/frames_en_flacker/
 block/*/bilder/
 hoerprobe/
 block/*/thumb_roh/
+block/*/frames[0-9]*/
+block/*/frames_seg.json
+block/*/frames_t/
