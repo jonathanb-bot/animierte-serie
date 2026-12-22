@@ -18,11 +18,12 @@ Struktur rettet keine schwache Idee: Hits und Flops derselben Kanäle sind gleic
 | 10–20 | Es klappt, du hast den Vorteil. **Saat:** ein Hinweis, als Witz oder Pech getarnt | „Also noch mehr …“ |
 | 20–32 | Neue Art von Folge: Familie oder Stadt macht mit, der Gegner hält dagegen | „Aber …“ |
 | **32–40** | **Es kippt**, und zwar durch deine eigene Tat. Was verloren geht, wird gesagt | „Wenn nicht bis …“ |
-| 40–54 | Zeit läuft. Zwei Auswege, beide kosten etwas | Stille |
+| 40–54 | Zeit läuft. **Ein Versuch scheitert sichtbar**, dann zwei Auswege, beide kosten etwas | Stille |
 | **54–58** | **Du entscheidest**, man sieht deine Hand | „Also …“ |
 | 58–66 | Es klappt, aber etwas ist weg (**Preis**) | „Nur eins …“ |
 | 66–75 | **Ernte:** Die Saat kommt zurück, das erste Bild bekommt einen neuen Sinn. Danach nichts mehr | Ende |
 
+- **Neue Erzählerstimme:** Zubenelgenubi sprach in der Hörprobe schneller (etwa 175 Wörter pro Minute). 175 Wörter könnten damit nur etwa 66 s ergeben. Nach der ersten Folge messen, zuerst Bilder und Pausen länger halten, dann bis 190 Wörter auffüllen und `0.413` in `drehbuch_pruefen.py` anpassen. Die Stimme nie bearbeiten (#41).
 - **Steigerung heißt: andere Art, nicht größere Zahl.** Ich habe den Vorteil → andere machen es nach → jemand leidet darunter → es trifft mich → ich muss etwas aufgeben.
 - **„Ich → Familie → Stadt → Welt“ (#48)** gilt weiter, aber jeder Schritt muss danach etwas für dich ändern. „Die ganze Welt redet darüber“ ohne Folge streichen.
 - **Zeitdruck** hängt an einer Folge („sonst kommt kein Krankenwagen durch“), nicht an einem Countdown.
