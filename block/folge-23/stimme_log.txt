@@ -1,0 +1,39 @@
+  Erzähler Zubenelgenubi (Ziel 130 Hz ± 1.5 HT)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 26.3 s abgeschnitten
+    3 Zeilen zugeordnet (37 Wörter erkannt, Skript 37)
+  Abschnitt 1 Versuch 1: F0 139 Hz, Spanne 27.7 HT, Wert 0.78
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 20.4 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 6)
+  Abschnitt 2: opa (Gacrux)
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.7 s abgeschnitten
+    1 Zeilen zugeordnet (13 Wörter erkannt, Skript 14)
+  Abschnitt 3 Versuch 1: F0 125 Hz, Spanne 17.8 HT, Wert 0.30
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 17.6 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 4: papa (Orus)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.0 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 36)
+  Abschnitt 5 Versuch 1: F0 133 Hz, Spanne 32.7 HT, Wert 0.04
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (24 Wörter erkannt, Skript 24)
+  Abschnitt 6 Versuch 1: F0 136 Hz, Spanne 27.1 HT, Wert 0.33
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.9 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 36)
+  Abschnitt 7 Versuch 1: F0 119 Hz, Spanne 14.4 HT, Wert 1.43
+    Gemini (Kore): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 17.9 s abgeschnitten
+    1 Zeilen zugeordnet (9 Wörter erkannt, Skript 9)
+  Abschnitt 8: mama (Kore)
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.7 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 9 Versuch 1: F0 133 Hz, Spanne 19.7 HT, Wert 0.04
+Dauer 60.8 Abschnitte (F0, Spanne): [(139, 27.7), ('opa', 'Gacrux'), (125, 17.8), ('papa', 'Orus'), (133, 32.7), (136, 27.1), (119, 14.4), ('mama', 'Kore'), (133, 19.7)]
+final: Stimme 64.57 s, Video 66.05 s

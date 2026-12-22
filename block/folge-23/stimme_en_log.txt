@@ -1,0 +1,38 @@
+  Erzähler Zubenelgenubi (Ziel 130 Hz ± 1.5 HT)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (41 Wörter erkannt, Skript 41)
+  Abschnitt 1 Versuch 1: F0 138 Hz, Spanne 16.2 HT, Wert 0.80
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.1 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 2: opa (Gacrux)
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.8 s abgeschnitten
+    1 Zeilen zugeordnet (17 Wörter erkannt, Skript 17)
+  Abschnitt 3 Versuch 1: F0 128 Hz, Spanne 19.5 HT, Wert -0.13
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.2 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 4: papa (Orus)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 35)
+  Abschnitt 5 Versuch 1: F0 120 Hz, Spanne 24.0 HT, Wert 0.94
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.6 s abgeschnitten
+    3 Zeilen zugeordnet (25 Wörter erkannt, Skript 26)
+  Abschnitt 6 Versuch 1: F0 120 Hz, Spanne 32.7 HT, Wert 0.94
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.4 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 35)
+  Abschnitt 7 Versuch 1: F0 143 Hz, Spanne 28.7 HT, Wert 4.23
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    3 Zeilen zugeordnet (101 Wörter erkannt, Skript 35)
+  Abschnitt 7 Versuch 2: F0 117 Hz, Spanne 15.3 HT, Wert 4.73
+  ACHTUNG Abschnitt 7: 143 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Kore): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 17.2 s abgeschnitten
+    1 Zeilen zugeordnet (12 Wörter erkannt, Skript 12)
+  Abschnitt 8: mama (Kore)
+    Gemini (Zubenelgenubi): 1 Zeilen …
