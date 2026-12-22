@@ -8,6 +8,8 @@
 > - **Pflicht vor der Stimme und noch einmal nach der Szene:** `python3 block/drehbuch_pruefen.py block/folge-NN` – jedes FEHLT beheben, die Fragen am Ende beantworten.
 > - **Geschichte:** vorher auf YouTube suchen, ob das Thema schon überlaufen ist (Geisterarmee: 18 fast gleiche Shorts). Mit einem seltsamen Gegenstand und einem Einsatz für dich anfangen, nicht mit Datum + Fakten.
 > - **Hautfarbe:** natürliche Hauttöne, automatisch mit `B.neuerLook()` (Jonathan 22.12.: „entscheid du“). Nichts extra angeben. Thumbnails genauso.
+> - **Endkontrolle:** `python3 block/blitzer.py <fertiges Video>` (10 s) findet einzelne Bilder, die aufblitzen. Jeden Fund ansehen, harte Schnitte und gewollte Blitze sind in Ordnung.
+> - **Neu für alle Figuren (22.12.):** `pudel` (Wintermütze), `ohrenschuetzer`, `wickler`, `schlafmaske`, Zipfelmütze/Bettdecke über `f.userData.s.an`, `liegen: 1` liegt richtig im Bett, `sitz: 2` sitzt auf dem Boden, `Fg.F2.mengeEigen` (eigene Menge). Vorlage: `block/quer-q06n/szene.js`.
 > - **Ehrlich bleiben:** Kein Bildschritt erhöht nachweislich die Aufrufe. In `verlauf.json` → `elemente` „neuer Look“ eintragen, damit die Wochenanalyse 3/6/10-s-Werte vergleichen kann.
 
 > **HANDLUNG NACH BAUPLAN AB 23.12. (Auftrag Jonathan 22.12.: „wie die Handlung aufgebaut sein soll, was da fehlt“):** Vor jedem Drehbuch `block/bauplan.md` lesen (Bericht dazu: `reports/Blockstadt Handlung richtig aufbauen.md`).

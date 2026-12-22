@@ -75,7 +75,7 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
    starten: `gh api -X POST repos/jonathanb-bot/animierte-serie/actions/workflows/block-quer-rendern.yml/dispatches -f ref=main
    -f 'inputs[folge]=quer-qNN' -f 'inputs[sprache]=de'`. Dauer ca. 3–3,5 h (20 Rechner × 30 s). Nicht dauernd nachsehen.
    Fertig, wenn das Release `quer-qNN` die mp4 hat.
-10. **Ansehen:** 6 Bilder ziehen (Anfang, 4 Stichproben, Ende) und ansehen, Ton/Bild-Länge im `info.txt` des Release.
+10. **Ansehen:** erst `python3 block/blitzer.py <Video>` (findet aufblitzende Einzelbilder), dann 6 Bilder ziehen (Anfang, 4 Stichproben, Ende) und ansehen, Ton/Bild-Länge im `info.txt` des Release.
 10b. **Thumbnail (Pflicht, Jonathan 16.12.: „immer bei den langen Videos ein Thumbnail, interessant, spannend, passend“):**
     Aus dem Kontaktbogen (7.) das spannendste Bild wählen: großes, klares Motiv (unmögliches Ding, große Menge, Gesicht mit Gefühl),
     hell genug, nicht schon in den ersten Sekunden verraten, was die Pointe ist. Dann
