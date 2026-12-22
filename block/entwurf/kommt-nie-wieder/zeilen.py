@@ -1,0 +1,39 @@
+# ENTWURF „Der kommt nie wieder“ – Art Geschichte: Berlin 1948, der Pilot mit der Schokolade (Bauplan block/bauplan.md). Noch nicht gesprochen.
+# VOR DER NUTZUNG: (1) Fakten noch einmal prüfen, (2) auf YouTube suchen, ob das Thema überlaufen ist, (3) Abstand zu b19 (auch Berlin mit Opa) halten.
+# Überliefert: Kaugummi und Papier zum Riechen, Flügelwackeln, drei Taschentücher, Brief eines Mädchens mit weißen Hühnern, Schokolade per Post, Besuch 1972 (Einladung).
+# Erfunden: du, Opa, die Hühnersuppe, das Verstecken – in der Beschreibung dazusagen. „Hälfte der Stadt“ = West-Sektoren.
+THEMA = "geschichte"
+Z = [
+    ("1948. Zwei Streifen Kaugummi für dreißig Kinder. Und du stehst ganz hinten.", "spannung"),   # 0
+    ("Ein amerikanischer Pilot schiebt sie euch durch den Flughafenzaun in Berlin.", "geheimnis"),   # 1
+    ("Alle Straßen in deine Hälfte der Stadt sind gesperrt. Essen kommt nur per Flugzeug.", "spannung"),   # 2
+    ("Trotzdem streitet keiner. Für dich bleibt nur das Papier. Zum Riechen.", "traurig"),   # 3
+    ("Deshalb verspricht der Pilot: Morgen werfe ich Schokolade ab. Ich wackle mit den Flügeln.", "staunen"),   # 4
+    ("opa: Der kommt nie wieder.", "traurig"),   # 5
+    ("Am nächsten Tag landet Flugzeug nach Flugzeug. Keins wackelt.", "spannung"),   # 6
+    ("Doch dann: links, rechts, links. Drei Taschentücher segeln vom Himmel!", "triumph"),   # 7
+    ("Du rennst los. Aber die Großen sind schneller.", "action"),   # 8
+    ("Also schreibst du ihm: Wirf bei meinen weißen Hühnern ab.", "aufbau"),   # 9
+    ("Bald werfen ganze Mannschaften Schokolade ab. Nur nie bei dir.", "traurig"),   # 10
+    ("opa: Am Sonntag gibt es Hühnersuppe.", "spannung"),   # 11
+    ("Du hast Hunger. Aber ohne die Hühner findet er dich nie.", "spannung"),   # 12
+    ("Also versteckst du sie unter deinem Bett. Freitag. Samstag. Kein Flugzeug.", "stille"),   # 13
+    ("Da klingelt der Briefträger. Der Pilot hat deine Hühner nie gefunden.", "geheimnis"),   # 14
+    ("Deshalb schickt er dir die Schokolade mit der Post.", "triumph"),   # 15
+    ("Vierundzwanzig Jahre später klingelt es noch einmal. Vor dir steht der Pilot.", "staunen"),   # 16
+    ("Und Opa hat gesagt, der kommt nie wieder.", "froh"),   # 17
+]
+zeilen = [z for z, _ in Z]; stimmungen = [s for _, s in Z]
+# Bauteile: Zeilennummern, geprüft von block/drehbuch_pruefen.py
+HANDLUNG = {
+    "satz": 'Weil du einmal Schokolade willst, schreibst du dem Piloten von deinen Hühnern, dadurch hängt alles an ihnen, also musst du hungern oder sie verstecken',
+    "wunsch": 'einmal Schokolade aus dem Flugzeug bekommen',
+    "gegner": 'Opa, der dem Piloten nicht glaubt und die Hühner essen will',
+    "einsatz": 3,
+    "saat": 5,
+    "versuch": 8,
+    "kippt": 10,
+    "entscheidung": 13,
+    "preis": 13,
+    "ernte": 17,
+}
