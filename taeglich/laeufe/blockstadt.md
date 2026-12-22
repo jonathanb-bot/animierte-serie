@@ -4,6 +4,7 @@
 > - Tageslauf an einem dieser Tage: `git fetch`, dann `posten/plan.json` auf `main` prüfen. Ist `taeglich-insta-bNN` für heute eingeplant → **sofort aufhören, nichts bauen**.
 > - Noch nicht eingeplant, aber der letzte Commit mit „Vorproduktion“ auf `taeglich` ist jünger als 3 Stunden → ebenfalls aufhören, die Folge ist in Arbeit.
 > - Nur wenn beides nicht zutrifft: die Folge aus dem reservierten Ordner fertig machen (Stimme und Szene nicht neu erfinden) und einplanen.
+> - Stand 22.12. 23:55: b22, b23 und b24 rendern auf GitHub (Releases `folge-22`, `folge-22-en`, `folge-23`, … je fertiges MP4). Texte stehen in `verlauf.json`. Fehlt nur: Endkontrolle, nach `ausgabe/taeglich-block-bNN[-en].mp4` legen, `veroeffentlichen.py`.
 > - Ab dem 26.12. (Art: Was wäre, wenn du …) wieder normal, nächste freie Nummer b25.
 
 > **NEUER LOOK + HANDLUNGSREGELN AB 23.12. (Auftrag Jonathan 22.12.: recherchieren und umsetzen, besonders Kulisse, Personen, Handlung):** Bericht `reports/Blockstadt Videos sichtbar verbessern.md`, Musterszene `block/look-demo/szene.js`, Bausteine `block/KATALOG.md` → „Neuer Look“.

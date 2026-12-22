@@ -3195,6 +3195,152 @@
     "dauer_s": 86.0
    },
    "endkontrolle": "22.12.: fertiges MP4 (1080×1920, 30 fps, 86,1 s, 45 MB, kodieren.sh, entflackern 6 + 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (172 Bilder). Vorher in Standbildern korrigiert: Kamera in Hecken (Hook, Ducken, Lager), Kamera im Panzer (Gummi-Szene, Taschenlampe), Einzelpanzer in Weltkoordinaten statt lokal, Fernglas-Kamera im Hügel, Boote ohne Soldaten, Figuren von hinten (Maler, Funker, Pumpe), Laternenmast mitten im Bild, Gummipanzer-Reihen überlappten (#46: jetzt 17 statt 13 Abstand), Pyramiden der WUESTE hinter dem Rhein (höhere Hügel). Im fertigen Video gefunden und neu gerendert: Pumpe/Soldat nicht im Bild, Schallringe von der Kante (helle Streifen), Opas Panzer startete am Boden in den Nachbarn (jetzt über allen Köpfen, Länge quer). Nichts steckt ineinander, Text im Bild deutsch, erstes Bild hell (Tag). Spracherkennung über die Mischung: 20/20 Zeilen ≥ 0,79 (Orus/Gacrux richtig), Ton/Bild synchron (86,0 / 85,99 s), Hintergrundmusik geschichte.wav, Abstand 12 LU. EN: 84,6 s, Kontaktbogen 169 Bilder, Texte englisch (93 LB, 12 MILES, TOP SECRET), Spracherkennung 20/20 ≥ 0,80."
+  },
+  {
+   "id": "block-b22",
+   "datum": "2026-12-23",
+   "titel": "Dieser Briefkasten verschiebt jedes Problem auf morgen",
+   "emoji": "📮",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look + Bauplan)",
+   "art": "blockstadt",
+   "thema": "Was wäre, wenn du …: Was in den Kasten MORGEN fällt, kommt am nächsten Tag doppelt zurück. Papa, die Stadt und der Bundeskanzler werfen alles hinein, nachts versperren 20.000 Pakete die Straße; du schraubst ihn ab und gibst jedem sein Paket zurück. Saat/Ernte: das hineingerutschte Eis kommt doppelt.",
+   "kulisse": "Vorgarten/Straße (Tag, Abend, Nacht, Morgen), Klassenzimmer, Kinderzimmer, Schlafzimmer, Haustüren",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "Briefkasten MORGEN",
+    "Paketberg (Instanzen, festes Raster)",
+    "bausteine.js"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "Was wäre, wenn du jedes Problem einfach auf morgen verschieben könntest? Mathearbeit, Zahnarzt, Papas Steuer: alles weg. Bis es um Mitternacht klingelt. Was würdest du zuerst einwerfen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#animation",
+    "#storytime"
+   ],
+   "tags": [
+    "animation",
+    "storytime",
+    "was wäre wenn",
+    "briefkasten",
+    "lustig"
+   ],
+   "kommentar_frage": "Was würdest du zuerst einwerfen?",
+   "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "This mailbox pushes every problem to tomorrow",
+    "beschreibung": "What if you could push every problem to tomorrow? Math test, dentist, Dad's taxes: all gone. Until the doorbell rings at midnight. What would you throw in first? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#animation",
+     "#storytime"
+    ],
+    "tags": [
+     "animation",
+     "storytime",
+     "what if",
+     "mailbox",
+     "funny"
+    ],
+    "kommentar_frage": "What would you throw in first?",
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (#41)"
+   }
+  },
+  {
+   "id": "block-b23",
+   "datum": "2026-12-24",
+   "titel": "In meiner Stadt wiegt jedes Versprechen 10 Kilo",
+   "emoji": "🪨",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look + Bauplan)",
+   "art": "blockstadt",
+   "thema": "In meiner Stadt …: Jedes offene Versprechen ist ein 10-Kilo-Stein. Mit 20 Versprechen komme ich nicht mehr nach Hause zu Mamas Geburtstag; statt alle zu löschen, sage ich jedem ehrlich ab. Saat/Ernte: Mamas Stein in der Handtasche – „Ich bin immer für dich da“.",
+   "kulisse": "Buntdorf-Platz, Fluss mit einstürzender Brücke, Ruderboot, Rathaus, Haustüren, Garten mit Torte",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "fluss.js (neu): Brücke, Boot, Steine, Handwagen, Rathaus",
+    "Stein zerbröselt"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "In meiner Stadt wiegt jedes offene Versprechen zehn Kilo. Und ich habe heute schon zwanzig gegeben. Um sechs muss ich bei Mamas Geburtstag sein, aber die Brücke ist weg. Welches Versprechen trägst du mit dir herum? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#animation",
+    "#storytime"
+   ],
+   "tags": [
+    "animation",
+    "storytime",
+    "in meiner stadt",
+    "versprechen",
+    "familie"
+   ],
+   "kommentar_frage": "Welches Versprechen trägst du mit dir herum?",
+   "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "In my town, every promise weighs 20 pounds",
+    "beschreibung": "In my town, every open promise weighs twenty pounds. And I've already made twenty today. I have to be at Mom's birthday by six, but the bridge is gone. Which promise are you carrying around? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#animation",
+     "#storytime"
+    ],
+    "tags": [
+     "animation",
+     "storytime",
+     "in my town",
+     "promise",
+     "family"
+    ],
+    "kommentar_frage": "Which promise are you carrying around?",
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (#41)"
+   }
+  },
+  {
+   "id": "block-b24",
+   "datum": "2026-12-25",
+   "titel": "Der Pilot, der Schokolade vom Himmel warf",
+   "emoji": "🍫",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look + Bauplan)",
+   "art": "blockstadt",
+   "thema": "Geschichte: Berliner Luftbrücke 1948, Gail Halvorsen. Belegt: 30 Kinder am Zaun in Tempelhof, zwei Streifen Kaugummi, Papier zum Riechen, Flügelwackeln, drei Taschentuch-Fallschirme, Brief des Mädchens Mercedes mit den weißen Hühnern, Schokolade per Post, Wiedersehen Anfang der 1970er. Erfunden: Mama, Hühnersuppe, Versteck unter dem Bett, dass eine Person alles erlebt. Quellen: Wikipedia, army.mil, af.mil, Deseret News, Air & Space Forces Magazine.",
+   "kulisse": "Tempelhof mit Zaun und C-54, Berliner Hinterhof mit Hühnern, Kammer 1948, Karte",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "luftbruecke.js (neu): c54, huhn, fallschirm, TEMPELHOF, HOF, KAMMER",
+    "Musik geschichte.wav"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "Berlin, 1948: Unter deinem Bett sitzen drei weiße Hühner, und schuld ist ein Pilot. Nach der wahren Geschichte von Gail Halvorsen, der Schokolade an Taschentüchern abwarf. Das Mädchen mit den weißen Hühnern gab es wirklich, die Hühnersuppe und das Versteck haben wir dazuerfunden. Hättest du die Hühner versteckt? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "berlin",
+    "luftbrücke",
+    "1948",
+    "schokolade"
+   ],
+   "kommentar_frage": "Hättest du die Hühner versteckt?",
+   "stimme": "Erzähler Orus (neutral, Geschichte), Mama Kore – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "The pilot who dropped chocolate from the sky",
+    "beschreibung": "Berlin, 1948: Three white chickens are hiding under your bed, and a pilot is to blame. Based on the true story of Gail Halvorsen, who dropped chocolate on handkerchief parachutes. The girl with the white chickens was real; we made up the soup and the hiding place. Would you have hidden the chickens? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#animation",
+     "#history"
+    ],
+    "tags": [
+     "animation",
+     "history",
+     "berlin airlift",
+     "candy bomber",
+     "1948"
+    ],
+    "kommentar_frage": "Would you have hidden the chickens?",
+    "stimme": "Erzähler Orus (neutral, Geschichte), Mama Kore – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }
