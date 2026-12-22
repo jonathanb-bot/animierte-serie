@@ -2634,6 +2634,12 @@
    "bild_s": 71.47,
    "ton_s": 71.47,
    "lufs": -15.1
+  },
+  "taeglich/block-b23.mp4": {
+   "ok": true,
+   "bild_s": 66.03,
+   "ton_s": 66.03,
+   "lufs": -15.9
   }
  },
  "serien": {
@@ -3122,6 +3128,10 @@
   "block-b22-en": {
    "titel": "This mailbox pushes every problem to tomorrow",
    "datei": "taeglich/block-b22-en.mp4"
+  },
+  "block-b23": {
+   "titel": "In meiner Stadt wiegt jedes Versprechen 10 Kilo",
+   "datei": "taeglich/block-b23.mp4"
   }
  },
  "taeglich_staffeln": {
