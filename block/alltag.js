@@ -238,7 +238,13 @@ export const VORSTADT = (() => {
   const hs = O.haltestelle({ farbe: "#2a8ae8" }); hs.position.set(9.4, 0.3, 10); hs.rotation.y = -Math.PI / 2; g.add(hs); V.haltestelle = hs;
   const sch = O.schild({ text: "BUS", farbe: "#2ab04a", form: "eckig" }); sch.position.set(9.0, 0.3, 4); sch.rotation.y = -Math.PI / 2; g.add(sch);
   V.nacht = (an) => { for (const [m, ein] of V.glas) { m.emissiveIntensity = an && ein ? 1.6 : 0; m.color.set(an && ein ? "#ffe0a0" : "#8ac4e8"); } for (const m of V.koepfe) m.color.setRGB(an ? 3 : 0.9, an ? 2.4 : 0.88, an ? 1.4 : 0.8); };
-  V.nacht(false); V.pos = (x, y, z) => new THREE.Vector3(g.position.x + x, y, g.position.z + z); return V; })();
+  // Richtiges Größenverhältnis (Jonathan 22.12.): gezeichnete Erwachsene sind ~5 hoch, die Haustür war nur 3,4. V.gross(k) vergrößert Häuser, Abstände, Bäume, Zäune, Laternen passend.
+  // Einmal ganz oben in szene.js aufrufen, bevor Positionen abgeleitet werden; danach Hausmaße nur noch messen (Box3), nicht fest eintragen.
+  V.gross = (k = 1.55) => { if (V.k) return; V.k = k; for (const c of g.children) { if (c.isMesh && c.geometry.parameters && (c.geometry.parameters.height === 600 || c.geometry.parameters.depth === 600)) continue; const sx = Math.sign(c.position.x) || 1, haus = !!c.userData?.fenster; c.position.z *= k;
+      if (haus) { const t = c.children[0].geometry.parameters.depth; c.scale.setScalar(k); c.position.x = sx * (20.5 + t * k / 2); }
+      else if (c.isMesh) { c.scale.set(k, 1, 1.25); c.position.x = sx * 14.9; }   // Gehweg zum Haus
+      else { const kl = c.userData?.baum ? 1.35 : 1.3; c.scale.multiplyScalar(kl); if (Math.abs(c.position.x) > 13.5) c.position.x = sx * Math.min(Math.abs(c.position.x), 16.4); } } g.updateMatrixWorld(true); };
+  V.k = 0; V.nacht(false); V.pos = (x, y, z) => new THREE.Vector3(g.position.x + x, y, g.position.z + z); return V; })();
 
 // ---------- Aula (Vergleich 24.11.): Halle mit Bühne, Banner, 600 Sitzen in Reihen und sitzenden Kindern ----------
 // AULA.kinder(anteil 0…1) setzt, wie viele Plätze besetzt sind (fester Zufall, 0 = leere Halle). AULA.banner ist eine Leinwand (schreibe).

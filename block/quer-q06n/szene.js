@@ -11,7 +11,7 @@ B.neuerLook();   // Fassung im neuen Look (Jonathan 22.12.: „ist das der neue 
 await B.laden(); const { Z, E, DAUER } = B.F;
 const wz = (w, i) => B.F.wz(w, i);
 const M = (i, a) => lerp(Z[i], E[i], a);
-const VS = Al.VORSTADT, VP = VS.pos, VG = VS.g;
+const VS = Al.VORSTADT, VP = VS.pos, VG = VS.g; VS.gross(1.55); const GK = VS.k;   // Häuser passend zu den Figuren (Jonathan 22.12.: Größenverhältnis)
 
 // ---------- Hilfen ----------
 const S = { struktur: true, kurzeHose: false };
@@ -36,18 +36,18 @@ const kz = (wer, text, farbe = "#4ef07a", groesse = 1) => Al.kopfzahl(wer, text,
 const uhr = (txt, farbe = "gelb") => { Z_.zaehler = { wert: txt, farbe, einheit: "" }; };
 
 // ---------- Figuren ----------
-const ich = Fg.figur({ haut: "#f0c8a0", hemd: "#e83a3a", jacke: "#2a6ad8", hose: "#2a3a5a", haare: "#5a3418", frisur: "strubbel", pudel: "#f2c21a", schal: "#f2c21a", skala: 0.78, schuhe: "#3a2a1a", ...S });
-const papa = Fg.figur({ haut: "#d89a6a", hemd: "#c83a3a", jacke: "#3a5a3a", hose: "#3a3a44", haare: "#3a2414", frisur: "kurz", pudel: "#c83a3a", schal: "#f4f4f4", skala: 1.1, ...S, muster: { hemd: "karo" } });
-const mama = Fg.figur({ haut: "#e8b890", hemd: "#e85a7a", jacke: "#8a3a5a", hose: "#3a3a5a", haare: "#7a3a1a", frisur: "zopf", schal: "#f4e8d8", skala: 1.0, ...S });
-const opa = Fg.figur({ haut: "#f0c8a8", hemd: "#d8262e", jacke: "#d8262e", hose: "#d8262e", haare: "#f4f4f4", frisur: "glatze", bart: "#f8f8f8", nikolaus: true, ohrenschuetzer: "#ff5a4a", skala: 1.02, schuhe: "#1a1a1a", ...S });
-const krall = Fg.figur({ haut: "#f2d4c0", hemd: "#f4b8d8", jacke: "#f4b8d8", hose: "#f4b8d8", haare: "#e8d8b0", frisur: "dutt", schlafmaske: "#ff5aa8", wickler: ["#5ab0f0", "#f2c21a", "#5ad08a", "#ff8ac8"], skala: 1.02, schuhe: "#f8f8f8", ...S, muster: { jacke: "punkte" } });
+const ich = Fg.figur({ haut: "#f0c8a0", hemd: "#e83a3a", jacke: "#2a6ad8", hose: "#2a3a5a", haare: "#5a3418", frisur: "strubbel", pudel: "#f2c21a", schal: "#f2c21a", skala: 0.74, schuhe: "#3a2a1a", ...S });
+const papa = Fg.figur({ haut: "#d89a6a", hemd: "#c83a3a", jacke: "#3a5a3a", hose: "#3a3a44", haare: "#3a2414", frisur: "kurz", pudel: "#c83a3a", schal: "#f4f4f4", skala: 1.0, ...S, muster: { hemd: "karo" } });
+const mama = Fg.figur({ haut: "#e8b890", hemd: "#e85a7a", jacke: "#8a3a5a", hose: "#3a3a5a", haare: "#7a3a1a", frisur: "zopf", schal: "#f4e8d8", skala: 0.95, ...S });
+const opa = Fg.figur({ haut: "#f0c8a8", hemd: "#d8262e", jacke: "#d8262e", hose: "#d8262e", haare: "#f4f4f4", frisur: "glatze", bart: "#f8f8f8", nikolaus: true, ohrenschuetzer: "#ff5a4a", skala: 0.95, schuhe: "#1a1a1a", ...S });
+const krall = Fg.figur({ haut: "#f2d4c0", hemd: "#f4b8d8", jacke: "#f4b8d8", hose: "#f4b8d8", haare: "#e8d8b0", frisur: "dutt", schlafmaske: "#ff5aa8", wickler: ["#5ab0f0", "#f2c21a", "#5ad08a", "#ff8ac8"], skala: 0.95, schuhe: "#f8f8f8", ...S, muster: { jacke: "punkte" } });
 const maske = (auf) => { krall.userData.s.an.maske = !!auf; };   // auf = über den Augen, sonst auf der Stirn
 krall.userData.s.an = {};
-const bruno = Fg.figur({ haut: "#c88a5a", hemd: "#f4f4f4", jacke: "#16161c", hose: "#16161c", haare: "#1a1a1a", frisur: "glatze", krawatte: "#16161c", skala: 1.34, schuhe: "#0a0a0a", ...S });
-const ben = Fg.figur({ haut: "#8a5a3a", hemd: "#3ab88a", jacke: "#e8603a", hose: "#2a3a5a", haare: "#1a1a1a", frisur: "kurz", pudel: "#3ab88a", skala: 0.78, ...S });
-const sommer = Fg.figur({ haut: "#f2d0b0", hemd: "#c85a8a", jacke: "#8a4ac8", hose: "#4a3a4a", haare: "#d0d0d0", frisur: "dutt", wickler: ["#5ab0f0", "#ff8ac8", "#f2c21a"], brille: true, skala: 0.92, ...S });
-const pfeiffer = Fg.figur({ haut: "#f0c8a8", hemd: "#f4f0e8", jacke: "#6a4a2a", hose: "#3a3a3a", haare: "#a8a8a8", frisur: "glatze", brille: true, bart: "#a8a8a8", skala: 0.98, ...S, weste: "#8a6a3a" });
-const pruefer = Fg.figur({ haut: "#e0b090", hemd: "#f4f4f4", jacke: "#4a5a7a", hose: "#2a2a3a", haare: "#5a4a3a", frisur: "kurz", zylinder: "#2a2a3a", zylinderBand: "#c83a3a", brille: true, skala: 1.04, krawatte: "#c83a3a", ...S });
+const bruno = Fg.figur({ haut: "#c88a5a", hemd: "#f4f4f4", jacke: "#16161c", hose: "#16161c", haare: "#1a1a1a", frisur: "glatze", krawatte: "#16161c", skala: 1.16, schuhe: "#0a0a0a", ...S });
+const ben = Fg.figur({ haut: "#8a5a3a", hemd: "#3ab88a", jacke: "#e8603a", hose: "#2a3a5a", haare: "#1a1a1a", frisur: "kurz", pudel: "#3ab88a", skala: 0.74, ...S });
+const sommer = Fg.figur({ haut: "#f2d0b0", hemd: "#c85a8a", jacke: "#8a4ac8", hose: "#4a3a4a", haare: "#d0d0d0", frisur: "dutt", wickler: ["#5ab0f0", "#ff8ac8", "#f2c21a"], brille: true, skala: 0.9, ...S });
+const pfeiffer = Fg.figur({ haut: "#f0c8a8", hemd: "#f4f0e8", jacke: "#6a4a2a", hose: "#3a3a3a", haare: "#a8a8a8", frisur: "glatze", brille: true, bart: "#a8a8a8", skala: 0.94, ...S, weste: "#8a6a3a" });
+const pruefer = Fg.figur({ haut: "#e0b090", hemd: "#f4f4f4", jacke: "#4a5a7a", hose: "#2a2a3a", haare: "#5a4a3a", frisur: "kurz", zylinder: "#2a2a3a", zylinderBand: "#c83a3a", brille: true, skala: 0.97, krawatte: "#c83a3a", ...S });
 const yil = [Fg.figur({ haut: "#c88a5a", hemd: "#3a6ac8", jacke: "#2a2a3a", hose: "#2a2a3a", haare: "#1a1a1a", frisur: "kurz", bart: "#1a1a1a", skala: 1.06, ...S }),
   Fg.figur({ haut: "#c88a5a", hemd: "#e8c040", jacke: "#c83a3a", hose: "#3a3a52", haare: "#2a1a10", frisur: "zopf", skala: 0.98, ...S }),
   Fg.figur({ haut: "#c88a5a", hemd: "#8a4ac8", jacke: "#4ab05a", hose: "#2a3a5a", haare: "#1a1a1a", frisur: "strubbel", skala: 0.64, pudel: "#e83a3a", ...S })];
@@ -83,23 +83,21 @@ const FLOCKEN = (() => { const N = 2600, r = zuf(5); const pos = new Float32Arra
   return p; })();
 
 // ---------- Unser Haus: linke Straßenseite, Haus am nächsten an z = 0 ----------
-const HAUS = (() => { const k = VG.children.filter(c => c.isGroup && Math.abs(c.position.x + 23) < 0.5 && c.userData && c.userData.fenster).sort((a, b) => Math.abs(a.position.z) - Math.abs(b.position.z))[0];
-  const bb = new THREE.Box3().setFromObject(k.children[0]); const breite = bb.max.z - bb.min.z, tiefe = bb.max.x - bb.min.x, H = bb.max.y; return { g: k, z: k.position.z, breite, tiefe, H, front: -23 + tiefe / 2 }; })();
+const HAUS = (() => { const k = VG.children.filter(c => c.isGroup && c.position.x < 0 && c.userData && c.userData.fenster).sort((a, b) => Math.abs(a.position.z) - Math.abs(b.position.z))[0];
+  const bb = new THREE.Box3().setFromObject(k.children[0]); const breite = bb.max.z - bb.min.z, tiefe = bb.max.x - bb.min.x, H = bb.max.y; return { g: k, z: k.position.z, breite, tiefe, H, x: k.position.x, front: k.position.x + tiefe / 2 }; })();
 const HZ = HAUS.z;
 const VOR = (x, y, z) => VP(HAUS.front + x, y, HZ + z);   // vor unserer Haustür: x > 0 Richtung Straße, z entlang der Straße
 // Kamin oben drauf (eigener, falls das Haus keinen hat) und Weihnachtskranz an der Tür
-const KAMIN_P = VP(-23 - HAUS.tiefe * 0.15, 0, HZ - HAUS.breite * 0.25);
+const KAMIN_P = VP(HAUS.x - HAUS.tiefe * 0.15, 0, HZ - HAUS.breite * 0.25);
 { const ziegel = std({ color: "#a8443a", roughness: 0.8 }); const hatK = HAUS.g.children.some(c => c.isMesh && c.geometry.parameters && c.geometry.parameters.width === 1.2 && c.geometry.parameters.height === 2.6);
-  if (!hatK) { const k = box(1.2, 2.6, 1.2, ziegel); k.position.set(HAUS.breite * 0.25, HAUS.H + HAUS.breite * 0.25, -HAUS.tiefe * 0.15); HAUS.g.add(k); }
-  const kr = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.2, 10, 24), phys("#2a7a3a", 0.8, 0)); kr.position.set(0, 2.6, HAUS.tiefe / 2 + 0.2); HAUS.g.add(kr);
-  const sl = kug(0.16, phys("#e81a2a", 0.3, 0.8)); sl.position.set(0, 2.1, HAUS.tiefe / 2 + 0.36); HAUS.g.add(sl); }
+  if (!hatK) { const k = box(1.2, 2.6, 1.2, ziegel); k.position.set(HAUS.breite * 0.25 / GK, (HAUS.H + HAUS.breite * 0.25) / GK, -HAUS.tiefe * 0.15 / GK); HAUS.g.add(k); } }
 const DACH_Y = HAUS.H + HAUS.breite * 0.36;        // First
 const FENSTER_KZ = VOR(0.25, 6.6, HAUS.breite / 3); // Kinderzimmerfenster oben (Front, rechts von der Tür von der Straße aus)
 // Tannenbaum im Wohnzimmerfenster (von draußen sichtbar) → im Haus steht er in STUBE
 
 // ---------- Requisiten ----------
 const holzM = std({ color: "#a8743a", roughness: 0.7 });
-const LEITER = O.leiter({ hoehe: 7.4, schief: 0.05 }); Wt.scene.add(LEITER); LEITER.visible = false;
+const LEITER = O.leiter({ hoehe: 9.8, schief: 0.05 }); Wt.scene.add(LEITER); LEITER.visible = false;
 // Holzschlitten (Kufen, Sitzbretter, Zugseil)
 const SCHLITTEN = (() => { const g = new THREE.Group(); const kuf = std({ color: "#c83a2a", roughness: 0.5 });
   for (const sx of [-0.8, 0.8]) { const k = box(0.16, 0.16, 4.2, kuf); k.position.set(sx, 0.1, 0); g.add(k); const v = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.08, 8, 16, Math.PI / 2), kuf); v.rotation.y = Math.PI / 2; v.position.set(sx, 0.6, 2.1); g.add(v);
@@ -125,7 +123,7 @@ const AUTO = O.trabi({ farbe: "#5a8ac8", groesse: 1.7 }); Wt.scene.add(AUTO); AU
 const SCHILD_T = []; VG.children.filter(c => c.isGroup && c.userData && c.userData.fenster && Math.abs(c.position.z) < 80 && c !== HAUS.g).forEach(h => { const l = Al.leinwand(1.6, 0.8, { px: 256 }); l.position.set(0, 4.4, 0); h.add(l);
   l.position.set(0, 4.5, (h.position.x < 0 ? 1 : 1) * 0); SCHILD_T.push([h, l]); });
 // Schild direkt an die Tür (Tür liegt im Haus-lokalen z = tiefe/2)
-SCHILD_T.forEach(([h, l]) => { const bb = new THREE.Box3().setFromObject(h.children[0]); const td = (h.position.x < 0 ? bb.max.x - bb.min.x : bb.max.x - bb.min.x) / 2; l.position.set(0, 4.6, td + 0.12);
+SCHILD_T.forEach(([h, l]) => { const bb = new THREE.Box3().setFromObject(h.children[0]); const td = (h.position.x < 0 ? bb.max.x - bb.min.x : bb.max.x - bb.min.x) / 2; l.position.set(0, 2.75, td / GK + 0.2); l.scale.setScalar(0.92);
   Al.schreibe(l, ["BITTE NICHT", "STÖREN"], { bg: "#8a4ac8", fg: "#ffffff", font: "900 64px 'Inter Display', sans-serif" }); l.visible = false; });
 const schilder = (an) => SCHILD_T.forEach(([, l]) => l.visible = an);
 // Wecker (rot, zwei Glocken, Hammer) – einzeln für Großaufnahmen, als Instanzen in Händen
@@ -177,8 +175,8 @@ const raumBau = (x, z, Bb, T, Hh, wand, boden) => { const g = new THREE.Group();
   const de = box(Bb, 0.2, T, std({ color: "#f4f2ee", roughness: 0.9 })); de.position.y = Hh + 0.1; g.add(de); const wm = std({ color: wand, roughness: 0.9 }), lm = std({ color: "#ffffff", roughness: 0.6 });
   for (const [w, xx, zz, ry] of [[Bb, 0, -T / 2, 0], [T, -Bb / 2, 0, Math.PI / 2], [T, Bb / 2, 0, Math.PI / 2], [Bb, 0, T / 2, 0]]) { const m = box(w, Hh, 0.3, wm); m.position.set(xx, Hh / 2, zz); m.rotation.y = ry; g.add(m); const l = box(w, 0.3, 0.4, lm); l.position.set(xx, 0.15, zz); l.rotation.y = ry; g.add(l); }
   return { g, pos: (a, b, c) => V(x + a, b, z + c), H: Hh }; };
-const tuer = (R, xx, zz, ry, farbe = "#f4f0e8") => { const t = new THREE.Group(); const b = box(2.2, 4.6, 0.2, std({ color: farbe, roughness: 0.6 })); b.position.y = 2.3; t.add(b); const k = kug(0.12, std({ color: "#c8a040", metalness: 0.7, roughness: 0.3 })); k.position.set(0.8, 2.2, 0.16); t.add(k);
-  const r = box(2.5, 4.8, 0.12, std({ color: "#d8d0c0" })); r.position.set(0, 2.4, -0.05); t.add(r); t.position.set(xx, 0, zz); t.rotation.y = ry; R.g.add(t); return t; };
+const tuer = (R, xx, zz, ry, farbe = "#f4f0e8") => { const t = new THREE.Group(); const b = box(2.7, 5.6, 0.2, std({ color: farbe, roughness: 0.6 })); b.position.y = 2.8; t.add(b); const k = kug(0.12, std({ color: "#c8a040", metalness: 0.7, roughness: 0.3 })); k.position.set(1.0, 2.7, 0.16); t.add(k);
+  const r = box(3.0, 5.8, 0.12, std({ color: "#d8d0c0" })); r.position.set(0, 2.9, -0.05); t.add(r); t.position.set(xx, 0, zz); t.rotation.y = ry; R.g.add(t); return t; };
 const fensterNacht = (R, xx, y, zz, ry, w = 3, h = 2.6) => { const f = new THREE.Group(); const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.16, 0.22, 0.42) })); f.add(gl);
   const rm = std({ color: "#f4f4f4", roughness: 0.5 }); for (const [ww, hh, xx2, yy] of [[w + 0.3, 0.2, 0, h / 2], [w + 0.3, 0.2, 0, -h / 2], [0.2, h, -w / 2, 0], [0.2, h, w / 2, 0], [0.12, h, 0, 0]]) { const r = box(ww, hh, 0.2, rm); r.position.set(xx2, yy, 0.05); f.add(r); }
   const sb = box(w + 0.4, 0.15, 0.5, std({ color: "#f4f6fa" })); sb.position.set(0, -h / 2 + 0.05, 0.25); f.add(sb); f.position.set(xx, y, zz); f.rotation.y = ry; R.g.add(f); return f; };
@@ -250,10 +248,13 @@ const mengeFrei = (t) => { if (!DMENGE.visible) return; const k = shotIdx(t); if
 
 // ---------- Unsere Haustür (eigene, schwenkbar), Zaun vor unserem Haus weg ----------
 HAUS.g.children.forEach(c => { if (c.isMesh && c.geometry.parameters && c.geometry.parameters.width === 1.6 && c.geometry.parameters.height === 3.4) c.visible = false; });
-VG.children.forEach(c => { if (c.isGroup && Math.abs(c.position.x + 11.2) < 0.3 && Math.abs(c.position.z - HZ) < 4) c.visible = false; });
+VG.children.forEach(c => { if (c.isGroup && Math.abs(c.position.x + 10.6) < 0.1 && Math.abs(c.position.z - HZ) < 9) c.position.z = HZ - 8.5; if (c.isGroup && c.userData?.baum && c.position.x < 0 && c.position.z > HZ && c.position.z < HZ + 24) c.position.z = HZ + 25; });
+VG.children.forEach(c => { if (c.isGroup && Math.abs(c.position.x + 11.2) < 0.3 && Math.abs(c.position.z - HZ) < 7) c.visible = false; });
 const TUER = (() => { const g = new THREE.Group(); const b = box(1.6, 3.4, 0.2, std({ color: "#c83a3a", roughness: 0.6 })); b.position.set(0.8, 1.7, 0); g.add(b); const k = kug(0.12, std({ color: "#e8c040", metalness: 0.7, roughness: 0.3 })); k.position.set(1.35, 1.7, 0.15); g.add(k);
-  g.position.copy(VOR(0.06, 0.04, 0.8)); g.rotation.y = Math.PI / 2; Wt.scene.add(g); return g; })();
-const tuerAuf = (a) => { TUER.rotation.y = Math.PI / 2 - a * 1.6; };
+  const kr = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.14, 10, 24), phys("#2a7a3a", 0.8, 0)); kr.position.set(0.8, 2.6, 0.2); g.add(kr); const sl = kug(0.12, phys("#e81a2a", 0.3, 0.8)); sl.position.set(0.8, 2.2, 0.34); g.add(sl);   // Kranz hängt an der Tür
+  const flur = box(1.55, 3.36, 0.06, new THREE.MeshBasicMaterial({ color: "#6a4630" })); flur.scale.setScalar(GK); flur.position.copy(VOR(0.0, 1.7 * GK, 0)); flur.rotation.y = Math.PI / 2; Wt.scene.add(flur);   // offener Eingang statt Wand
+  g.scale.setScalar(GK); g.position.copy(VOR(0.06, 0.04, 0.8 * GK)); g.rotation.y = Math.PI / 2; Wt.scene.add(g); return g; })();
+const tuerAuf = (a) => { TUER.rotation.y = Math.PI / 2 - a * 2.7; };
 // Telefon in Papas Hand mit Bildschirm (Text)
 const TEL = (() => { const g = new THREE.Group(); const k = box(0.5, 0.95, 0.08, phys("#1a1a1e", 0.3, 0.6)); g.add(k); const s = Al.leinwand(0.44, 0.86, { px: 256, leuchtet: true, hell: 1.2 }); s.position.z = 0.045; g.add(s); g.userData.s = s; g.visible = false; Wt.scene.add(g); return g; })();
 const telText = (zeilen, bg = "#1a2a4a") => Al.schreibe(TEL.userData.s, zeilen, { bg, fg: "#ffffff", font: "800 44px 'Inter Display', sans-serif" });
@@ -267,7 +268,7 @@ const KOFFER = [O.koffer({ farbe: "#c83a3a" }), O.koffer({ farbe: "#3a6ac8" }), 
 const ZELT = (() => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(4, 5, 4, 1, true), std({ color: "#e8803a", roughness: 0.8, side: THREE.DoubleSide })); c.rotation.y = Math.PI / 4; c.position.y = 2.5; g.add(c);
   const bo = box(6, 0.1, 6, std({ color: "#5aa83a" })); g.add(bo); g.position.set(-2400, 0, 2400); Wt.scene.add(g); g.visible = false; return g; })();
 const DSCHNEE = (() => { const m = box(HAUS.tiefe + 1.0, 0.45, HAUS.breite * 0.62, std({ color: "#f4f6fa", roughness: 0.95 })); m.visible = false; Wt.scene.add(m); return m; })();
-const GARAGE = O.garage({ breite: 8, tiefe: 10, hoehe: 5.5 }); GARAGE.position.copy(VP(-21, 0.04, HZ + HAUS.breite / 2 + 6)); GARAGE.rotation.y = Math.PI / 2; VG.parent.add(GARAGE);
+const GARAGE = O.garage({ breite: 10, tiefe: 12, hoehe: 7 }); GARAGE.position.copy(VP(-26, 0.04, HZ + HAUS.breite / 2 + 7)); GARAGE.rotation.y = Math.PI / 2; VG.parent.add(GARAGE);
 
 // ---------- Stimmungen / Orte ----------
 const nachtAussen = (t, o = {}) => { Wt.U.uTag.value = 0; Wt.U.uWolken.value = 0.3; VS.nacht(true); Wt.hemi.intensity = 1.0; Wt.hemi.color.set("#a8bcff"); Wt.hemi.groundColor.set("#dfe6f4");
@@ -382,18 +383,18 @@ sh(E[17] + 0.1, (t, q) => { nachtAussen(t); familie(t, { ges: "traurig", koffer:
   kamera.fahrt(q, VOR(17, 4.8, -9), VOR(16.4, 4.8, -8.2), VOR(9.6, 3.8, -1.4), VOR(9.8, 3.8, -1.2), 44); });
 // ===== 19:30 =====
 // 18 Papa hält die Leiter, ich klettere zum Kinderzimmerfenster
-const KZ_F = () => VOR(0.25, 0, -HAUS.breite / 3);
+const KZ_F = () => VOR(0.25, 0, -HAUS.breite / 3), KZ_Y = 7.6;
 sh(E[18] + 0.1, (t, q) => { nachtAussen(t); const f = KZ_F(); LEITER.visible = true; LEITER.position.copy(f).add(V(1.6, 0.04, 0)); LEITER.rotation.set(0, Math.PI / 2, 0); LEITER.rotation.order = "YXZ"; LEITER.rotation.x = -0.2;
-  const k = Math.min(1, Math.max(0, (t - Z[18] - 1) / (E[18] - Z[18] - 1))); stell(ich, f.clone().add(V(1.6 - 0.2 - k * 1.1, 0.4 + k * 4.4, 0)), -Math.PI / 2, { armL: 2.8 + 0.3 * Math.sin(t * 6), armR: 2.8 - 0.3 * Math.sin(t * 6), ges: "ernst", lauf: 0.6, phase: t * 6 });
+  const k = Math.min(1, Math.max(0, (t - Z[18] - 1) / (E[18] - Z[18] - 1))); stell(ich, f.clone().add(V(1.6 - 0.2 - k * 0.9, 0.4 + k * (KZ_Y - 0.4), 0)), -Math.PI / 2, { armL: 2.8 + 0.3 * Math.sin(t * 6), armR: 2.8 - 0.3 * Math.sin(t * 6), ges: "ernst", lauf: 0.6, phase: t * 6 });
   stell(papa, f.clone().add(V(3.4, 0.12, 0.2)), -Math.PI / 2, { ges: "ernst", armL: 1.5, armR: 1.5, armLz: 0.2, armRz: -0.2 });
-  kamera.fahrt(q, f.clone().add(V(9, 3.2, 7)), f.clone().add(V(8, 4.6, 6)), f.clone().add(V(1.4, 3.6, 0)), f.clone().add(V(1.2, 5.0, 0)), 46); });
+  kamera.fahrt(q, f.clone().add(V(11.5, 4.2, 8)), f.clone().add(V(11, 6.0, 7.4)), f.clone().add(V(1.4, 4.2, 0)), f.clone().add(V(1.2, 6.8, 0)), 50); });
 // 19 Das Fenster klemmt, springt auf – Schnee vom Sims fällt auf Papas Mütze
 const SBROCK = [0, 1, 2, 3, 4, 5].map(() => { const k = kug(0.25, std({ color: "#f8fafc", roughness: 0.95 }), 10); k.visible = false; Wt.scene.add(k); return k; });
 sh(E[19] + 0.1, (t, q) => { nachtAussen(t); const f = KZ_F(); LEITER.visible = true; LEITER.position.copy(f).add(V(1.6, 0.04, 0)); LEITER.rotation.set(-0.2, Math.PI / 2, 0, "YXZ");
-  const auf = t > wz("springt", 19); stell(ich, f.clone().add(V(0.5, 4.8, 0)), -Math.PI / 2, { armL: 2.4 + (auf ? 0 : 0.15 * Math.sin(t * 16)), armR: 2.4 - (auf ? 0 : 0.15 * Math.sin(t * 16)), ges: auf ? "staunen" : "angst", neig: 0.15 });
+  const auf = t > wz("springt", 19); stell(ich, f.clone().add(V(0.6, KZ_Y, 0)), -Math.PI / 2, { armL: 2.4 + (auf ? 0 : 0.15 * Math.sin(t * 16)), armR: 2.4 - (auf ? 0 : 0.15 * Math.sin(t * 16)), ges: auf ? "staunen" : "angst", neig: 0.15 });
   stell(papa, f.clone().add(V(3.4, 0.12, 0.2)), -Math.PI / 2, { ges: t > wz("Papas", 19) ? "staunen" : "ernst", armL: 1.5, armR: 1.5, kopfNeig: -0.4 });
-  const t0 = wz("Schnee", 19); SBROCK.forEach((k, i) => { const a = t - t0; if (a < 0) { k.visible = false; return; } k.visible = true; k.position.copy(f).add(V(0.8 + (i % 3) * 0.3 + a * 0.8, Math.max(papa.position.y + 5.4, 6.2 - 4.9 * a * a), -0.4 + i * 0.16)); });
-  kamera.fahrt(q, f.clone().add(V(10, 4.2, 7)), f.clone().add(V(9.4, 4.4, 6.4)), f.clone().add(V(1.5, 4.4, 0)), f.clone().add(V(2.0, 4.0, 0)), 46); });
+  const t0 = wz("Schnee", 19); SBROCK.forEach((k, i) => { const a = t - t0; if (a < 0) { k.visible = false; return; } k.visible = true; k.position.copy(f).add(V(0.8 + (i % 3) * 0.3 + a * 0.8, Math.max(papa.position.y + 5.4, KZ_Y + 1.4 - 4.9 * a * a), -0.4 + i * 0.16)); });
+  kamera.fahrt(q, f.clone().add(V(11.5, 5.6, 7.6)), f.clone().add(V(11, 5.6, 7)), f.clone().add(V(1.5, 6.8, 0)), f.clone().add(V(2.0, 6.2, 0)), 50); });
 // 20 Ich rutsche rein, Zimmer dunkel, in meinem Bett ein fremder Mann im gestreiften Schlafanzug
 sh(E[20] + 0.1, (t, q) => { zimmerNacht(); Rq.ZIMMER.licht.intensity = 5; const tc = wz("Und", 20); const [k, d] = BETT_KZ(); schlaeft(SCHL[0], k, d, t); Rq.ZIMMER.decke.visible = true;
   if (t < tc) stell(ich, ZI(1.2, 0, lerp(-5, -3.2, ease((t - Z[20]) / 1.5))), ZROT, { ges: "ernst", armL: 0.8, armR: 0.8, neig: 0.2, lauf: 0.5, phase: t * 4 });
@@ -447,14 +448,15 @@ const rauchBus = (t, t0) => { BUS.updateMatrixWorld(true); const p = BUS.localTo
 // ===== 20:00 Verfolgung =====
 // Strecke: Straße entlang -z, Bus vorn, Schlitten dahinter; bei Z_GARTEN der Sprung über den Zaun (rechte Seite), Schneewehe am Ende
 const Z_GARTEN = HZ - 62, Z_WEHE = HZ - 128;
+VG.children.forEach(c => { if (c.isGroup && !c.userData?.fenster && c.position.x > 8 && c.position.x < 19 && Math.abs(c.position.z - Z_GARTEN + 3) < 15 && Math.abs(c.position.x - 11.2) > 0.2) c.visible = false; });   // Schlittenbahn frei: kein Briefkasten, Baum, Laterne im Weg
 const busZ = (t) => { const t0 = wz("fährt", 30); const u = Math.max(0, t - t0); return HZ - 3 - Math.min(4 * u * u, 8 * u + 0) - Math.max(0, u - 2) * 4; };
 const schl = (p, ry, t, mitPapa = true, ges = "schreien", pp = {}) => { SCHLITTEN.visible = true; SCHLITTEN.position.copy(p); SCHLITTEN.rotation.set(0, ry, 0); SCHLITTEN.updateMatrixWorld(true);
   stell(ich, SCHLITTEN.localToWorld(V(0, 0.95, 0.9)), ry, { sitz: 2, ges, armL: 1.4, armR: 1.4, armLz: 0.3, armRz: -0.3 }); if (mitPapa) stell(papa, SCHLITTEN.localToWorld(V(0, 0.95, -0.9)), ry, { sitz: 2, ges, armL: 1.6, armR: 1.6, armLz: 0.5, armRz: -0.5, neig: 0.15, ...pp }); };
 // 31 Ich renne in die Garage und reiße Opas Holzschlitten von der Wand
-sh(E[31] + 0.1, (t, q) => { nachtAussen(t, { flocken: GARAGE.position }); const g = GARAGE.position; const tw = wz("reiße", 31); const p0 = VOR(8, 0.12, 2), p1 = V(g.x + 7.2, 0.1, g.z + 1.2);
+sh(E[31] + 0.1, (t, q) => { nachtAussen(t, { flocken: GARAGE.position }); const g = GARAGE.position; const tw = wz("reiße", 31); const p0 = VOR(8, 0.12, 2), p1 = V(g.x + 8.8, 0.1, g.z + 1.4);
   geh(ich, p0, p1, t, Z[31], tw - 0.2, { ges: "ernst", armL: 1.0 }, true); if (t > tw - 0.2) stell(ich, p1, -Math.PI / 2 - 0.3, { ges: "schreien", armL: 2.4, armR: 2.4, neig: -0.1 });
-  SCHLITTEN.visible = true; const a = ease((t - tw) / 0.7); SCHLITTEN.position.set(g.x + 5.4 + a * 0.6, lerp(2.1, 0.1, a), g.z - 1.2); SCHLITTEN.rotation.set(lerp(-1.35, 0, a), Math.PI / 2, 0, "YXZ");
-  kamera.fahrt(q, V(g.x + 16, 4.0, g.z + 7), V(g.x + 14.5, 3.8, g.z + 6), V(g.x + 5, 2.4, g.z), V(g.x + 6, 2.0, g.z), 46); });
+  SCHLITTEN.visible = true; const a = ease((t - tw) / 0.7); SCHLITTEN.position.set(g.x + 6.9 + a * 0.7, lerp(2.3, 0.1, a), g.z - 1.6); SCHLITTEN.rotation.set(lerp(-1.35, 0, a), Math.PI / 2, 0, "YXZ");
+  kamera.fahrt(q, V(g.x + 20, 4.6, g.z - 7), V(g.x + 18.5, 4.4, g.z - 6), V(g.x + 7, 2.8, g.z), V(g.x + 7.5, 2.4, g.z), 46); });
 // 32 Papa springt hinter mich, wir sausen hinter dem Bus her (von vorn, Bus im Hintergrund)
 sh(E[32] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ - 30) }); const u = (t - Z[32]) / (E[32] - Z[32]); const z = HZ - 8 - u * 34; schl(VP(-1, 0.1, z), Math.PI, t, t > wz("springt", 32) + 0.3, "lachen");
   if (t < wz("springt", 32) + 0.3) stell(papa, VP(-1, 0.06, z + 2.6), Math.PI, { renn: 1, phase: t * 9, ges: "schreien", armL: 2.4 }); busSetzen(VP(3, 0.06, z - 22 - u * 6), Math.PI); rauchBus(t, Z[32]);
@@ -502,12 +504,12 @@ sh(E[39] + 0.3, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, Z_WEHE + 10) }); 
 sh(E[40] + 0.1, (t, q) => { const g1 = wz("Kellerfenster", 40) - 0.3, g2 = wz("Katzenklappen", 40) - 0.2, g3 = wz("Kamine", 40) - 0.2; const k = teil(t, [g1, g2, g3]); nachtAussen(t, { flocken: hausP(HAUS_YIL, 0) });
   const h = k === 3 ? HAUS_SOM : k === 2 ? HAUS_BEN : HAUS_YIL; const hp = hausP(h, 0); const sx = h.x < 0 ? 1 : -1; const front = V(hp.x + sx * h.ti / 2, 0, hp.z);
   if (k === 0) { for (let i = 0; i < 4; i++) geh(SCHL[i], VP(3 + i * 1.6, 0.06, HZ - 10 - i * 4), VP(sx > 0 ? -12 : 12, 0.04, HZ - 20 - i * 10), t, Z[40], g1, { ges: "froh", neig: 0.25, armL: 0.6 }, true); kamera.fahrt(q, VP(0, 9, HZ + 10), VP(0, 10, HZ + 4), VP(0, 1, HZ - 14), VP(0, 1, HZ - 22), 54); return; }
-  if (k === 1) { cut(t, g1); const p = front.clone().add(V(sx * 0.6, 0.04, 2.5)); Wt.FIGURSTIL.vor = 0; stell(SCHL[1], p.clone().add(V(sx * lerp(4.4, 2.0, ease((t - g1) / 1.4)), 0.3, 0)), sx > 0 ? Math.PI / 2 : -Math.PI / 2, { liegen: 1, ges: "angst", armL: 2.8, armR: 2.8, lauf: 0.6, phase: t * 8 }); zipfel(SCHL[1], true);
+  if (k === 1) { cut(t, g1); const p = front.clone().add(V(sx * 0.6, 0.04, 5.2)); Wt.FIGURSTIL.vor = 0; stell(SCHL[1], p.clone().add(V(sx * lerp(4.8, 2.9, ease((t - g1) / 1.4)), 0.35, 0)), sx > 0 ? Math.PI / 2 : -Math.PI / 2, { liegen: 1, ges: "angst", armL: 2.8, armR: 2.8, lauf: 0.6, phase: t * 8 }); zipfel(SCHL[1], true);
     kamera.fahrt(q, p.clone().add(V(sx * 6, 2.4, 3.5)), p.clone().add(V(sx * 5.5, 2.2, 3)), p.clone().add(V(0, 0.8, 0)), p.clone().add(V(0, 0.8, 0)), 44); return; }
-  if (k === 2) { cut(t, g2); const p = front.clone().add(V(sx * 0.3, 0.04, -2.6)); Wt.FIGURSTIL.vor = 0; stell(SCHL[5], p.clone().add(V(sx * lerp(4.2, 1.8, ease((t - g2) / 1.2)), 0.2, 0)), sx > 0 ? Math.PI / 2 : -Math.PI / 2, { liegen: 1, ges: "froh", armL: 2.8, armR: 2.8, lauf: 0.6, phase: t * 9 }); zipfel(SCHL[5], true);
+  if (k === 2) { cut(t, g2); const p = front.clone().add(V(sx * 0.3, 0.04, -5.2)); Wt.FIGURSTIL.vor = 0; stell(SCHL[5], p.clone().add(V(sx * lerp(4.8, 2.9, ease((t - g2) / 1.2)), 0.35, 0)), sx > 0 ? Math.PI / 2 : -Math.PI / 2, { liegen: 1, ges: "froh", armL: 2.8, armR: 2.8, lauf: 0.6, phase: t * 9 }); zipfel(SCHL[5], true);
     const klappe = box(0.1, 0.8, 0.9, std({ color: "#5a3a2a" })); kamera.fahrt(q, p.clone().add(V(sx * 5, 1.8, -3)), p.clone().add(V(sx * 4.6, 1.6, -2.6)), p.clone().add(V(0, 0.6, 0)), p.clone().add(V(0, 0.6, 0)), 44); return; }
-  cut(t, g3); const kp = V(hp.x - sx * h.ti * 0.15, h.H + h.br * 0.25 + 1.3, hp.z - h.br * 0.25); const ab = ease((t - g3) / 1.6); stell(SCHL[4], kp.clone().add(V(0, 1.0 - 4 * ab, 0)), 0, { ges: "froh", armL: 3.0, armR: 3.0, armLz: 0.1, armRz: -0.1 }); zipfel(SCHL[4], true);
-  kamera.fahrt(q, kp.clone().add(V(sx * 8, 3, 9)), kp.clone().add(V(sx * 7, 2.6, 8)), kp.clone().add(V(0, 3.8, 0)), kp.clone().add(V(0, 0.8, 0)), 50); });
+  cut(t, g3); const kp = V(hp.x - sx * h.ti * 0.15, h.H + h.br * 0.25 + 1.9, hp.z - h.br * 0.25); const ab = ease((t - g3) / 1.6); stell(SCHL[4], kp.clone().add(V(0, 1.0 - 4 * ab, 0)), 0, { ges: "froh", armL: 3.0, armR: 3.0, armLz: 0.1, armRz: -0.1 }); zipfel(SCHL[4], true);
+  kamera.fahrt(q, kp.clone().add(V(sx * 8, 3, 9)), kp.clone().add(V(sx * 7, 2.6, 8)), kp.clone().add(V(0, 4.4, 0)), kp.clone().add(V(0, 1.2, 0)), 52); });
 // 41 In allen vierzig Häusern lag ein Fremder im Bett: Straße von oben, Schilder an jeder Tür
 sh(E[41] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, HZ) }); uhr(B.T({ de: "40 / 40 HÄUSER BESETZT", en: "40 / 40 HOUSES TAKEN" }), "rot");
   kamera.fahrt(q, VP(0, 40, HZ + 60), VP(0, 34, HZ + 30), VP(0, 0, HZ - 10), VP(0, 0, HZ - 30), 56); });
@@ -533,12 +535,12 @@ sh(E[45] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); const g1 = wz("B
   cut(t, g2); const hs = hausP(HAUS_SOM, 0); AUTO.visible = true; AUTO.scale.setScalar(1.3); AUTO.position.copy(VW(3, 0.06, hs.z + 4)); AUTO.rotation.y = Math.PI; const tt = V(hs.x + HAUS_SOM.ti / 2 + 4, 0.3, hs.z);
   geh(sommer, VW(5.4, 0.06, hs.z + 3), tt, t, g2 + 0.4, E[45], { ges: "ernst", armR: 1.2 }); kamera.fahrt(q, VW(10.5, 4.0, hs.z - 6), VW(10.2, 4.0, hs.z - 5), VW(4, 3.2, hs.z + 2), VW(2, 3.2, hs.z + 1), 42); });
 // 46 Um elf: 40 Familien im Schnee vor ihren Häusern, keiner kommt rein (Menge auf der Straße, Koffer)
-sh(E[46] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, HZ - 10) }); dmenge(t, { strasse: true, modus: "stehen", blick: { x: VP(-23, 0, 0).x, z: VP(0, 0, HZ).z } }); uhr("23:00");
+sh(E[46] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, HZ - 10) }); dmenge(t, { strasse: true, modus: "stehen", blick: { x: VP(HAUS.x, 0, 0).x, z: VP(0, 0, HZ).z } }); uhr("23:00");
   kamera.fahrt(q, VP(14, 12, HZ + 40), VP(12, 14, HZ + 22), VP(-2, 2, HZ - 6), VP(-4, 2, HZ - 20), 54); });
 // 47 Hinter jedem Fenster schnarcht ein Fremder; vor jeder Tür ein Schild „Bitte nicht stören“
 sh(E[47] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: hausP(HAUS_YIL, 0) }); const tc = wz("Und", 47) - 0.1; const hp = hausP(HAUS_YIL, 0); const front = V(hp.x - HAUS_YIL.ti / 2, 0, hp.z);
-  if (t < tc) { [0, 1, 2].forEach(i => ZZ(front.clone().add(V(-0.4, 2.6 + (i % 2) * 4.2, (i - 1) * HAUS_YIL.br / 3)), t, i)); kamera.fahrt(q, front.clone().add(V(-7.0, 4.6, 1.6)), front.clone().add(V(-6.6, 4.8, 0.6)), front.clone().add(V(0, 4.8, 0)), front.clone().add(V(0, 4.8, 0)), 62); return; }
-  cut(t, tc); kamera.fahrt(q, front.clone().add(V(-4, 4.4, 1.8)), front.clone().add(V(-3.4, 4.5, 1.4)), front.clone().add(V(0, 4.6, 0)), front.clone().add(V(0, 4.6, 0)), 40); });
+  if (t < tc) { [0, 1, 2].forEach(i => ZZ(front.clone().add(V(-0.4, 2.6 * GK + (i % 2) * 4.2 * GK, (i - 1) * HAUS_YIL.br / 3)), t, i)); kamera.fahrt(q, front.clone().add(V(-9.6, 5.4, 1.6)), front.clone().add(V(-9.0, 5.6, 0.6)), front.clone().add(V(0, 6.6, 0)), front.clone().add(V(0, 6.6, 0)), 68); return; }
+  cut(t, tc); kamera.fahrt(q, front.clone().add(V(-7.0, 4.6, 2.6)), front.clone().add(V(-6.0, 4.6, 2.0)), front.clone().add(V(0, 3.9, 0)), front.clone().add(V(0, 3.9, 0)), 40); });
 // 48 Da hatte ich eine Idee (ich in der Menge, Gesicht)
 sh(E[48] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); dmenge(t, { strasse: true, modus: "stehen", ohne: (p) => p.x > VOR(0, 0, 0).x - 1 && Math.abs(p.z - VOR(0, 0, 0).z) < 14 && p.x < VP(-4, 0, 0).x }); familie(t, { ges: "traurig", koffer: true });
   stell(ich, VOR(11.5, 0.3, 0.8), Math.PI / 2 + 0.2, { ges: t > wz("Idee", 48) ? "idee" : "ernst", armR: t > wz("Idee", 48) ? 2.8 : 0.3, armRz: -0.1, huepf: t > wz("Idee", 48) ? 0.15 : 0 }); nahK(q, ich, 5.2, 0.8, -0.3, 42); });
@@ -567,10 +569,11 @@ sh(E[53] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, H
     dmenge(t, { strasse: true, modus: "stehen" }); kamera.fahrt(q, VP(8, 5, HZ + 30), VP(8, 7, HZ + 18), VP(-14, 5, HZ + 10), VP(-14, 6, HZ), 52); return; }
   cut(t, tc); uhr("3:30"); dmenge(t, { dach: true, modus: "stehen", wecker: true }); kamera.fahrt(q, VP(0, 24, HZ + 50), VP(0, 28, HZ + 34), VP(-10, 10, HZ), VP(-10, 10, HZ - 10), 56); });
 // 54 Jeder mit einem Wecker, jeder an einem Kamin, alle auf vier Uhr (Nachbarn nah auf dem Dach)
-sh(E[54] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: hausP(HAUS_YIL, 0) }); dmenge(t, { dach: true, modus: "hoch", wecker: true }); const hp = hausP(HAUS_YIL, 0); const y = HAUS_YIL.H + HAUS_YIL.br * 0.36;
+const DACHFREI = (p) => { const hp = hausP(HAUS_YIL, 0); return Math.hypot(p.x - hp.x - 13, p.z - hp.z - 7.5) < 9 || (p.haus && p.haus.h === HAUS_YIL.h && p.x > hp.x + 1.5); };   // niemand direkt vor der Kamera
+sh(E[54] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: hausP(HAUS_YIL, 0) }); dmenge(t, { dach: true, modus: "hoch", wecker: true, ohne: DACHFREI }); const hp = hausP(HAUS_YIL, 0); const y = HAUS_YIL.H + HAUS_YIL.br * 0.36;
   kamera.fahrt(q, V(hp.x + 15, y + 4.5, hp.z + 9), V(hp.x + 13.5, y + 4.8, hp.z + 6), V(hp.x - 2, y + 2.6, hp.z), V(hp.x - 2, y + 2.8, hp.z), 48); });
 // 55 Ich auf unserem Dach, unter mir schläft Krall, noch 30 Sekunden
-const DACH_I = () => VP(-23 + 1.6, DACH_Y - 0.05, HZ);
+const DACH_I = () => VP(HAUS.x + 1.6, DACH_Y - 0.05, HZ);
 sh(E[55] + 0.1, (t, q) => { const tc = wz("Unter", 55) - 0.1, tc2 = wz("Noch", 55) - 0.1; const k = teil(t, [tc, tc2]);
   if (k === 1) { cut(t, tc); innen(SZ, 7, "#ffc8a0", 6); maske(true); schlaeft(krall, ...BETT_SZ(-1), t); ZZ(Fg.kopfPos(krall).add(V(0.4, 1, 0)), t); kamera.fahrt(q, SZ.pos(-1.2, 6.3, 1.4), SZ.pos(-1.2, 6.2, 0.8), SZ.pos(-1.2, 2.8, -3.8), SZ.pos(-1.2, 2.8, -3.8), 50); return; }
   nachtAussen(t, { schilder: true, flocken: DACH_I() }); dmenge(t, { dach: true, modus: "hoch", wecker: true, ohne: (p) => Math.abs(p.z - HZ - VG.position.z) < 2 && p.x < VP(-12, 0, 0).x });
@@ -578,7 +581,7 @@ sh(E[55] + 0.1, (t, q) => { const tc = wz("Unter", 55) - 0.1, tc2 = wz("Noch", 5
   nahK(q, ich, 6.0, k === 2 ? -1.6 : 1.2, -0.2, 44); });
 // ===== 4:00 =====
 // 56 Vier Uhr: 400 Wecker klingeln gleichzeitig (Dächer, Wecker zittern)
-sh(E[56] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, HZ) }); leitern(true); dmenge(t, { dach: true, modus: "hoch", wecker: true, klingeln: true }); uhr("4:00", "rot"); const tc = wz("Die", 56) - 0.1;
+sh(E[56] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: VP(0, 0, HZ) }); leitern(true); dmenge(t, { dach: true, modus: "hoch", wecker: true, klingeln: true, ohne: t < wz("Die", 56) - 0.1 ? DACHFREI : null }); uhr("4:00", "rot"); const tc = wz("Die", 56) - 0.1;
   if (t < tc) { const hp = hausP(HAUS_YIL, 0); const y = HAUS_YIL.H + HAUS_YIL.br * 0.36; kamera.fahrt(q, V(hp.x + 11, y + 4.0, hp.z + 6), V(hp.x + 10.4, y + 4.0, hp.z + 5.4), V(hp.x - 1, y + 3.4, hp.z), V(hp.x - 1, y + 3.4, hp.z), 44); return; }
   cut(t, tc); kamera.fahrt(q, VP(0, 30, HZ + 40), VP(0, 36, HZ + 30), VP(-6, 6, HZ - 10), VP(-6, 6, HZ - 14), 58); });
 // Wecker der Menge zittern: Instanz-Matrix leicht drehen → über modus "hoch" und Sinus; zusätzlich Schüttel-Unruhe im Bild durch Figuren (kein Kamera-Wackeln)
@@ -592,8 +595,8 @@ sh(E[57] + 0.1, (t, q) => { const tc = M(57, 0.5); if (t < tc) { zimmerNacht(); 
 const UNTERHOSE = Fg.figur({ haut: "#f2d0b0", hemd: "#f2d0b0", hose: "#3a8ae8", haare: "#5a3a1a", frisur: "kurz", skala: 1.06, schuhe: "#f2d0b0", ...S, muster: { hose: "punkte" } }); ALLE.push(UNTERHOSE); UNTERHOSE.userData.s.an = {};
 sh(E[58] + 0.1, (t, q) => { nachtAussen(t, { schilder: true, flocken: hausP(HAUS_YIL, 0) }); dmenge(t, { dach: true, modus: "jubel", wecker: true }); const g1 = wz("Zwei", 58) - 0.2, g2 = wz("Oma", 58) - 0.4; const k = teil(t, [g1, g2]);
   const hp = hausP(HAUS_YIL, 0), fr = V(hp.x - HAUS_YIL.ti / 2, 0, hp.z);
-  if (k === 0) { const a = Math.max(0, t - Z[58] - 0.6); const p = fr.clone().add(V(-0.6 - a * 3.2, Math.max(0.05, 6.4 + 3 * a - 6 * a * a), HAUS_YIL.br / 3)); stell(UNTERHOSE, p, -Math.PI / 2, { ges: "schreien", armL: 2.9, armR: 2.9, armLz: 0.6, armRz: -0.6, renn: p.y < 0.1 ? 1 : 0, phase: t * 9 });
-    if (p.y < 0.1) SCHNEEW(t, Z[58] + 0.6 + 1.47, p.clone().add(V(0, 0.4, 0))); kamera.fahrt(q, fr.clone().add(V(-7.6, 3.6, -5.5)), fr.clone().add(V(-7.8, 3.6, -5.5)), fr.clone().add(V(-1, 6.0, HAUS_YIL.br / 3)), fr.clone().add(V(-3.4, 3.2, HAUS_YIL.br / 3)), 64); return; }
+  if (k === 0) { const a = Math.max(0, t - Z[58] - 0.6); const p = fr.clone().add(V(-0.6 - a * 3.2, Math.max(0.05, 8.2 + 3 * a - 6.6 * a * a), HAUS_YIL.br / 3)); stell(UNTERHOSE, p, -Math.PI / 2, { ges: "schreien", armL: 2.9, armR: 2.9, armLz: 0.6, armRz: -0.6, renn: p.y < 0.1 ? 1 : 0, phase: t * 9 });
+    if (p.y < 0.1) SCHNEEW(t, Z[58] + 0.6 + 1.36, p.clone().add(V(0, 0.4, 0))); kamera.fahrt(q, fr.clone().add(V(-7.6, 3.6, -5.5)), fr.clone().add(V(-7.8, 3.6, -5.5)), fr.clone().add(V(-1, 6.0, HAUS_YIL.br / 3)), fr.clone().add(V(-3.4, 3.2, HAUS_YIL.br / 3)), 64); return; }
   if (k === 1) { cut(t, g1); const a = Math.min(1, (t - g1) / 1.0); const m = VP(-2, 0.06, HZ - 30); stell(SCHL[1], m.clone().add(V(0, 0, lerp(-6, -0.9, a))), 0, { renn: a < 1 ? 1 : 0, phase: t * 9, ges: a < 1 ? "schreien" : "staunen", kipp: a >= 1 ? 0.35 : 0 }); stell(SCHL[2], m.clone().add(V(0, 0, lerp(6, 0.9, a))), Math.PI, { renn: a < 1 ? 1 : 0, phase: t * 9 + 1, ges: a < 1 ? "schreien" : "schwindelig", kipp: a >= 1 ? -0.35 : 0 });
     zipfel(SCHL[1], true); zipfel(SCHL[2], true); kamera.fahrt(q, m.clone().add(V(9.6, 3.2, 0)), m.clone().add(V(9.0, 3.2, 0)), m.clone().add(V(0, 2.7, 0)), m.clone().add(V(0, 2.7, 0)), 44); return; }
   cut(t, g2); const z = HZ - 10 - (t - g2) * 7; stell(SCHL[7], VP(-1, 0.06, z), Math.PI, { renn: 1, phase: t * 9, ges: "schreien", armR: 2.2, armL: 1.0 }); zipfel(SCHL[7], true); FLASCHE.visible = true; FLASCHE.position.copy(Fg.handPos(SCHL[7], true)).add(V(0, 0.3, 0));
@@ -610,12 +613,12 @@ sh(E[60] + 0.1, (t, q) => { const g1 = wz("Ben", 60) - 0.2, g2 = wz("Frau", 60) 
   kamera.fahrt(q, FL.pos(-1.6, 4.6, 0.4), FL.pos(-1.5, 4.4, 0.8), FL.pos(1.0, 0.8, 4.4), FL.pos(1.0, 0.8, 4.6), 50); });
 // 61 39 Häuser zurück, 39 von 40 (Zähler, Häkchen über den Häusern)
 sh(E[61] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ) }); const n = Math.round(B.zaehlen(t, Z[61], M(61, 0.6), 1, 39)); uhr(B.T({ de: n + " / 40 HÄUSER ZURÜCK", en: n + " / 40 HOUSES BACK" }), "gruen");
-  HAEUSER.filter(h => h.h !== HAUS.g && Math.abs(h.z - HZ) < 70).forEach((h, i) => { if (i < n) kz(hausP(h, h.H + h.br * 0.36 + 3), "✓", "#4ef07a", 1.3); }); kz(hausP({ x: -23, z: HZ, H: HAUS.H, br: HAUS.breite }, HAUS.H + HAUS.breite * 0.36 + 3), "✗", ROT, 1.4);
+  HAEUSER.filter(h => h.h !== HAUS.g && Math.abs(h.z - HZ) < 70).forEach((h, i) => { if (i < n) kz(hausP(h, h.H + h.br * 0.36 + 3), "✓", "#4ef07a", 1.3); }); kz(hausP({ x: HAUS.x, z: HZ, H: HAUS.H, br: HAUS.breite }, HAUS.H + HAUS.breite * 0.36 + 3), "✗", ROT, 1.4);
   kamera.fahrt(q, VP(30, 44, HZ + 40), VP(26, 40, HZ + 20), VP(-4, 0, HZ - 6), VP(-6, 0, HZ - 6), 56); });
 const ROT = "#ff4a4a";
 // 62 Nur unser Haus nicht (Schild an unserer Tür, Familie davor)
 sh(E[62] + 0.4, (t, q) => { nachtAussen(t); familie(t, { ges: "traurig", koffer: false }); SCHILD_UNS.visible = true; kamera.fahrt(q, VOR(21, 6.4, -7), VOR(20, 6.0, -6.2), VOR(0.3, 4, 0), VOR(0.3, 4.2, 0), 44); });
-const SCHILD_UNS = (() => { const l = Al.leinwand(1.6, 0.8, { px: 256 }); l.position.copy(VOR(0.14, 4.6, 0)); l.rotation.y = Math.PI / 2; Wt.scene.add(l); Al.schreibe(l, ["BITTE NICHT", "STÖREN"], { bg: "#8a4ac8", fg: "#ffffff", font: "900 64px 'Inter Display', sans-serif" }); l.visible = false; return l; })();
+const SCHILD_UNS = (() => { const l = Al.leinwand(1.6, 0.8, { px: 256 }); l.scale.setScalar(GK * 0.9); l.position.copy(VOR(0.36, 1.35 * GK, 0)); l.rotation.y = Math.PI / 2; Wt.scene.add(l); Al.schreibe(l, ["BITTE NICHT", "STÖREN"], { bg: "#8a4ac8", fg: "#ffffff", font: "900 64px 'Inter Display', sans-serif" }); l.visible = false; return l; })();
 // 63 Krall schläft einfach weiter – Ohrstöpsel, zwei in jedem Ohr (nah)
 sh(E[63] + 0.1, (t, q) => { innen(SZ, 10, "#ffc8a0", 8); maske(true); STOEPSEL.visible = t > wz("Ohrstöpsel", 63) - 0.4; schlaeft(krall, ...BETT_SZ(-1), t); ZZ(Fg.kopfPos(krall).add(V(0.4, 1, 0)), t);
   krall.updateMatrixWorld(true); const k = Fg.kopfPos(krall); kamera.fahrt(q, k.clone().add(V(2.6, 2.0, 1.6)), k.clone().add(V(2.0, 1.6, 1.2)), k, k, 40); });
@@ -629,8 +632,8 @@ sh(E[65] + 0.1, (t, q) => { innen(FL, 12, "#ffd8b0", 9); stell(bruno, FL.pos(-0.
 sh(E[66] + 0.1, (t, q) => { const tc = wz("zum", 66) - 0.2; if (t < tc) { innen(FL, 12, "#ffd8b0", 9); const h = ease((t - wz("hochgehoben", 66) + 0.4) / 0.6); stell(bruno, FL.pos(-1.4, 0, 1), Math.PI / 2, { ges: "ernst", armL: 2.6 * h + 0.3, armR: 2.6 * h + 0.3 });
     stell(papa, FL.pos(lerp(1.6, 0.6, h), 0.7 * h, -0.2 + 0.4 * h), -Math.PI / 2, { ges: h > 0 ? "schreien" : "ernst", lauf: h > 0 ? 1 : 0.6, phase: t * (h > 0 ? 14 : 5), armL: h > 0 ? 2.2 : 0.6, armR: h > 0 ? 2.2 : 0.6 });
     kamera.fahrt(q, FL.pos(1.2, 4.6, -7.6), FL.pos(1.0, 4.4, -7.0), FL.pos(-0.4, 4.0, 0.6), FL.pos(-0.4, 4.6, 0.6), 56); return; }
-  cut(t, tc); nachtAussen(t); const f = VOR(0.25, 0, -HAUS.breite / 3); const a = ease((t - tc) / 1.2); stell(papa, f.clone().add(V(lerp(0.8, 2.6, a), lerp(4.8, 0.04, a), 0)), Math.PI / 2, { ges: a > 0.95 ? "traurig" : "schreien", armL: 2.6, armR: 2.6 });
-  kamera.fahrt(q, f.clone().add(V(10, 3.4, 5)), f.clone().add(V(9.4, 3.4, 4.6)), f.clone().add(V(2.0, lerp(7.2, 3.0, a), 0)), f.clone().add(V(2.4, lerp(7.2, 3.0, a), 0)), 50); });
+  cut(t, tc); nachtAussen(t); const f = VOR(0.25, 0, -HAUS.breite / 3); const a = ease((t - tc) / 1.2); stell(papa, f.clone().add(V(lerp(0.8, 2.6, a), lerp(KZ_Y, 0.04, a), 0)), Math.PI / 2, { ges: a > 0.95 ? "traurig" : "schreien", armL: 2.6, armR: 2.6 });
+  kamera.fahrt(q, f.clone().add(V(10, 3.4, 5)), f.clone().add(V(9.4, 3.4, 4.6)), f.clone().add(V(2.0, lerp(9.4, 3.0, a), 0)), f.clone().add(V(2.4, lerp(9.4, 3.0, a), 0)), 50); });
 // 67 Um sechs: Familie im Auto vor dem Haus, Heizung, Schnee
 const autoFam = (t, o = {}) => { Wt.FIGURSTIL.vor = 0; AUTO.visible = true; AUTO.scale.setScalar(3.6); AUTO.position.copy(VP(-2.6, 0.06, HZ + 4)); AUTO.rotation.y = 0; AUTO.updateMatrixWorld(true);
   const sitzP = (x, z) => { const p = AUTO.localToWorld(V(x, 0, z)); p.y = 1.9; return p; }; for (const f of [papa, mama, ich]) f.userData.klein = 0.78;
@@ -646,12 +649,12 @@ sh(E[69] + 0.3, (t, q) => { nachtAussen(t, { schnee: 0.8, flocken: VP(-2.6, 0, H
 // ===== 7:30 =====
 // 70 Halb acht: ich noch einmal auf dem Dach am Kamin, Morgenrot
 const KAMIN_O = () => { const p = KAMIN_P.clone(); p.y = HAUS.H + HAUS.breite * 0.25 + 1.3; return p; };
-sh(E[70] + 0.1, (t, q) => { morgenAussen(t, { flocken: DACH_I() }); DSCHNEE.visible = true; DSCHNEE.position.copy(VP(-23, HAUS.H + HAUS.breite * 0.2, HZ + HAUS.breite * 0.2)); DSCHNEE.rotation.set(0.6, 0, 0);
+sh(E[70] + 0.1, (t, q) => { morgenAussen(t, { flocken: DACH_I() }); DSCHNEE.visible = true; DSCHNEE.position.copy(VP(HAUS.x, HAUS.H + HAUS.breite * 0.2, HZ + HAUS.breite * 0.2)); DSCHNEE.rotation.set(0.6, 0, 0);
   const p = DACH_I().add(V(-1.4, 0, 0)); stell(ich, p, Math.PI / 2 + 0.3, { ges: t > wz("höre", 70) ? "staunen" : "traurig", kopfNeig: t > wz("höre", 70) ? 0.3 : 0, kopfDreh: t > wz("höre", 70) ? 0.4 : 0, armL: 0.4 }); uhr("7:30");
   kamera.fahrt(q, p.clone().add(V(7.5, 2.2, 6.5)), p.clone().add(V(6.5, 2.2, 5.6)), p.clone().add(V(0, 2.8, 0)), p.clone().add(V(0, 2.8, 0)), 44); });
 // 71 Ein Schnarchen, ganz tief, aus dem Dach (Ohr ans Dach, Zzz aus der Dachluke)
 sh(E[71] + 0.1, (t, q) => { morgenAussen(t, { flocken: DACH_I() }); const p = DACH_I().add(V(-1.4, -1.0, -2.4)); stell(ich, p, Math.PI / 2 + 1.2, { ges: "staunen", neig: 0.5, kopfNeig: 0.4, armL: 1.2, armR: 1.2 });
-  ZZ(VP(-23 - 2.6, DACH_Y - 1.4, HZ + 1.6), t); ZZ(VP(-23 - 2.0, DACH_Y - 1.2, HZ + 2.2), t, 2.1); nahK(q, ich, 6.6, 1.6, 0.5, 44); });
+  ZZ(VP(HAUS.x - 2.6, DACH_Y - 1.4, HZ + 1.6), t); ZZ(VP(HAUS.x - 2.0, DACH_Y - 1.2, HZ + 2.2), t, 2.1); nahK(q, ich, 6.6, 1.6, 0.5, 44); });
 // 72 Ich klettere durch die Dachluke auf den Dachboden – und da liegt er
 sh(E[72] + 0.1, (t, q) => { innen(DB, 12, "#ffd8c0", 9); const a = ease((t - Z[72]) / 1.6); stell(ich, DB.pos(lerp(3.6, 2.6, a), lerp(4.0, 0, a), lerp(3.2, 2.6, a)), Math.PI + 0.4, { ges: t > wz("liegt", 72) ? "staunen" : "ernst", armL: lerp(2.8, 0.5, a), armR: lerp(2.8, 0.5, a) });
   liegt(opa, ...MATRATZE_DB(), t, { ges: "schlaf", atmen: 1, phase: t }); kamera.fahrt(q, DB.pos(-4.6, 3.4, 5), DB.pos(-4.2, 3.2, 4.4), DB.pos(2.6, 2.2, 2.6), DB.pos(1.2, 1.6, 0.6), 48); });
@@ -707,7 +710,7 @@ sh(E[83] + 0.1, (t, q) => { innen(FL, 14, "#ffe8d8", 9); maske(false); const th 
 sh(E[84] + 0.1, (t, q) => { const tc = wz("So", 84) - 0.1; if (t < tc) { innen(FL, 14, "#ffe8d8", 9); maske(false); leiterHoch(0.6); KLAPPE_FL.updateMatrixWorld(true); const unten = KLAPPE_FL.localToWorld(V(0, 5.2 * 0.6 + 0.5, 0));
     stell(krall, V(unten.x, Math.max(0.2, unten.y - 5.0), unten.z + 0.4), Math.PI, { ges: "reden", armL: 3.0, armR: 2.4 }); TROMPETE.visible = true; TROMPETE.position.copy(Fg.kopfPos(krall)).add(V(0, -0.1, -0.9)); TROMPETE.rotation.set(-0.5, Math.PI, 0);
     kamera.fahrt(q, FL.pos(-1.8, 4.0, -2.0), FL.pos(-1.6, 4.0, -2.4), FL.pos(1.2, 4.0, -6.0), FL.pos(1.2, 4.0, -6.0), 44); return; }
-  cut(t, tc); morgenAussen(t); const a = Math.max(0, t - tc - 0.3); DSCHNEE.visible = true; DSCHNEE.rotation.set(0.6, 0, 0); DSCHNEE.position.copy(VP(-23 + Math.min(16, 2.5 * a * a + a), Math.max(0.4, HAUS.H + HAUS.breite * 0.2 - 2.6 * a * a), HZ + HAUS.breite * 0.2));
+  cut(t, tc); morgenAussen(t); const a = Math.max(0, t - tc - 0.3); DSCHNEE.visible = true; DSCHNEE.rotation.set(0.6, 0, 0); DSCHNEE.position.copy(VP(HAUS.x + Math.min(16, 2.5 * a * a + a), Math.max(0.4, HAUS.H + HAUS.breite * 0.2 - 2.6 * a * a), HZ + HAUS.breite * 0.2));
   if (DSCHNEE.position.y < 1) SCHNEEW(t, tc + 0.3 + Math.sqrt((HAUS.H + HAUS.breite * 0.2 - 1) / 2.6), DSCHNEE.position.clone().add(V(0, 1, 0)));
   autoFam(t, { papa: "staunen", mama: "staunen" }); kamera.fahrt(q, VOR(22, 5, -12), VOR(21, 5.4, -11), VOR(0, 7, 3), VOR(2, 4, 3), 54); });
 // 85 Opa zuckt, dreht sich um, der Bart wackelt
@@ -748,7 +751,7 @@ sh(E[92] + 0.1, (t, q) => { innen(DB, 13, "#ffe8d8", 10); const ts = wz("gestemp
   kamera.fahrt(q, z.clone().addScaledVector(r, 3.4), z.clone().addScaledVector(r, 2.7), z.clone().add(V(0, -0.35, 0)), z.clone().add(V(0, -0.3, 0)), 46); });
 // 93 Die ganze Straße jubelt – Krall steht allein im Schnee
 sh(E[93] + 0.1, (t, q) => { morgenAussen(t); const tc = wz("Und", 93) - 0.1; if (t < tc) { dmenge(t, { strasse: true, modus: "jubel", blick: { x: VOR(0, 0, 0).x, z: VOR(0, 0, 0).z } }); [[papa, 4, -1.4], [mama, 4.4, 1.0], [ich, 5.6, 0]].forEach(([f, x, z], i) => stell(f, VOR(x, 0.12, z), Math.PI / 2, { ges: "lachen", armL: 2.8, armR: 2.8, huepf: 0.4 * Math.max(0, Math.sin(t * 8 + i)) }));
-    Rq.konfettiSetzen(t, true); Rq.konfettiW.position.copy(VOR(6, 0, 0)); kamera.fahrt(q, VOR(-0.6, 6, -8), VOR(-0.4, 6.6, -6), VOR(8, 2.6, 0), VOR(8, 2.6, 0), 56); return; }
+    Rq.konfettiSetzen(t, true); Rq.konfettiW.position.copy(VOR(6, 0, 0)); kamera.fahrt(q, VOR(1.4, 6, -8), VOR(1.4, 6.6, -6), VOR(8, 2.6, 0), VOR(8, 2.6, 0), 56); return; }
   cut(t, tc); stell(krall, VOR(11, 0.3, 6), Math.PI, { ges: "traurig", kopfNeig: 0.3, armL: 0.2, armR: 0.2 }); maske(false); TROMPETE.visible = true; TROMPETE.position.copy(Fg.handPos(krall, true)).add(V(0, -0.1, 0)); TROMPETE.rotation.set(Math.PI / 2, 0, 0);
   kamera.fahrt(q, VOR(11, 3.6, -2), VOR(11, 4.6, -6), VOR(11, 2.6, 6), VOR(11, 2.6, 6), 44); });
 // 94 Mama hält ihr einen Teller Plätzchen hin und holt sie rein
