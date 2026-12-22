@@ -3242,7 +3242,27 @@
      "funny"
     ],
     "kommentar_frage": "What would you throw in first?",
-    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b22-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-24T03:53:00",
+      "instagram": "2026-12-23T18:52:00",
+      "youtube": "2026-12-23T20:08:00"
+     },
+     "lufs": -15.1,
+     "dauer_s": 71.47
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b22.mp4",
+    "geplant": {
+     "tiktok": "2026-12-23T19:10:00",
+     "instagram": "2026-12-23T11:53:00",
+     "youtube": "2026-12-23T13:20:00"
+    },
+    "lufs": -15.7,
+    "dauer_s": 65.6
    }
   },
   {
@@ -3291,6 +3311,16 @@
     ],
     "kommentar_frage": "Which promise are you carrying around?",
     "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (#41)"
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b23.mp4",
+    "geplant": {
+     "tiktok": "2026-12-24T18:35:00",
+     "instagram": "2026-12-24T12:04:00",
+     "youtube": "2026-12-24T13:55:00"
+    },
+    "lufs": -15.9,
+    "dauer_s": 66.03
    }
   },
   {
