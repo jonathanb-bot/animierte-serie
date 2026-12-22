@@ -80,5 +80,15 @@ const grasBauen = () => { if (!GRAS.length) return; const bl = [], idx = [], vc 
       im.receiveShadow = true; im.userData.ohneSchatten = true; im.userData.nurBild = true; gruppe.add(im); } } };
 
 // ---------- Vollbild-Tafel vor der Kamera (Karte, Fernglas …): bleibt ohne Dunst ----------
-export const starten = () => { luftBauen(); const b = belauben(); grasBauen(); const nur = []; scene.traverse(o => { if (o.userData.nurBild) nur.push(o); });
+// Riesige Flächen (Wiese 6000, Straße/Schnee 600) in kleine Dreiecke teilen: an der Kamera abgeschnittene Riesendreiecke bekommen sonst ungenaue Tiefen,
+// dann blitzt die Wiese oder der Schnee für einzelne Bilder durch die Straße (gefunden 22.12. an q06, Bild 4731/4736).
+const teilen = (geo) => { const g = geo.index ? geo.toNonIndexed() : geo, P = g.attributes.position, namen = Object.keys(g.attributes), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(); let lang = 0;
+  for (let i = 0; i < P.count; i += 3) { A.fromBufferAttribute(P, i); B.fromBufferAttribute(P, i + 1); C.fromBufferAttribute(P, i + 2); lang = Math.max(lang, A.distanceTo(B), B.distanceTo(C), C.distanceTo(A)); }
+  const n = Math.min(72, Math.ceil(lang / 14)), aus = Object.fromEntries(namen.map(k => [k, []])), punkt = (i, u, v) => { const w = n - u - v; for (const k of namen) { const a = g.attributes[k], z = a.itemSize; for (let c = 0; c < z; c++) aus[k].push((a.array[i * z + c] * w + a.array[(i + 1) * z + c] * u + a.array[(i + 2) * z + c] * v) / n); } };
+  for (let i = 0; i < P.count; i += 3) for (let u = 0; u < n; u++) for (let v = 0; v < n - u; v++) { punkt(i, u, v); punkt(i, u + 1, v); punkt(i, u, v + 1); if (v < n - u - 1) { punkt(i, u + 1, v); punkt(i, u + 1, v + 1); punkt(i, u, v + 1); } }
+  const r = new THREE.BufferGeometry(); for (const k of namen) r.setAttribute(k, new THREE.Float32BufferAttribute(aus[k], g.attributes[k].itemSize)); return r; };
+const grosseFlaechen = () => { const fertig = new Map(); scene.traverse(o => { const g = o.geometry; if (!o.isMesh || o.isInstancedMesh || !g || !["PlaneGeometry", "BoxGeometry"].includes(g.type) || Array.isArray(o.material)) return; g.computeBoundingSphere(); if (g.boundingSphere.radius < 90) return;
+  if (!fertig.has(g)) fertig.set(g, teilen(g)); o.geometry = fertig.get(g); }); return fertig.size; };
+
+export const starten = () => { grosseFlaechen(); luftBauen(); const b = belauben(); grasBauen(); const nur = []; scene.traverse(o => { if (o.userData.nurBild) nur.push(o); });
   const rr = renderer.render.bind(renderer); renderer.render = (s, c) => { const weg = s === scene && s.overrideMaterial ? nur.filter(o => o.visible) : []; weg.forEach(o => (o.visible = false)); rr(s, c); weg.forEach(o => (o.visible = true)); }; return b; };
