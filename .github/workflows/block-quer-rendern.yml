@@ -23,6 +23,10 @@ on:
         description: "Sekunden pro Stück"
         required: false
         default: "30"
+      format:
+        description: "quer (1920×1080) oder hoch (1080×1920, tägliche Blockstadt-Folge)"
+        required: false
+        default: "quer"
 
 permissions:
   contents: write
@@ -84,19 +88,19 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           (cd block && npm ci --ignore-scripts --no-audit --no-fund)
           npx playwright install --with-deps chromium
-      - name: Stück rendern (1920×1080, 30 fps)
+      - name: Stück rendern (1080p, 30 fps)
         run: |
           set -eo pipefail
           S=$(( ${{ github.event.inputs.stueck }} * 30 )); VON=$(( ${{ matrix.i }} * S )); BIS=$(( VON + S )); N=${{ needs.plan.outputs.bilder }}
           [ $BIS -gt $N ] && BIS=$N
           echo "Bilder $VON bis $BIS"
-          FOLGE=$F FORMAT=quer SKALA=1.5 FPS=30 VON=$VON BIS=$BIS ORDNER=frames PLAN=${EN}plan_final.json SPRACHE=${{ github.event.inputs.sprache }} \
+          FOLGE=$F FORMAT=${{ github.event.inputs.format }} SKALA=1.5 FPS=30 VON=$VON BIS=$BIS ORDNER=frames PLAN=${EN}plan_final.json SPRACHE=${{ github.event.inputs.sprache }} \
             node block/render.cjs 2>&1 | sed "/^\[seite\]/d"
           test "$(ls block/$F/frames | wc -l)" -eq $(( BIS - VON )) || { echo "Bilder fehlen"; exit 1; }
           python3 block/entflackern.py "block/$F/frames"
           mkdir -p stueck
           ffmpeg -y -v error -framerate 30 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tpad=start=1:stop=1:start_mode=clone:stop_mode=clone,tmedian=radius=1 \
-            -c:v libx264 -preset slow -crf 17 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -r 30 -g 60 \
+            -c:v libx264 -preset slow -crf ${{ github.event.inputs.format == 'hoch' && '18 -maxrate 8M -bufsize 16M' || '17 -maxrate 12M -bufsize 24M' }} -pix_fmt yuv420p -r 30 -g 60 \
             "stueck/$(printf %03d ${{ matrix.i }}).mp4"
           ffprobe -v error -show_entries stream=width,height,nb_frames -of compact "stueck/$(printf %03d ${{ matrix.i }}).mp4"
           # tmedian verschluckt sonst das erste und letzte Bild jedes Stücks → Bild lief dem Ton davon (gefunden 22.12., bis zu 1 s am Ende)
@@ -127,12 +131,12 @@ jobs:
           ffmpeg -y -v error -f concat -safe 0 -i liste.txt -i "block/$F/${EN}ton.m4a" -map 0:v -map 1:a -c copy -shortest -movflags +faststart "$NAME.mp4"
           ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,nb_frames,duration -show_entries format=duration,size -of compact "$NAME.mp4" | tee info.txt
           # Erstes Bild nie schwarz (Jonathans Vorgabe 6.11.)
-          ffmpeg -v error -y -i "$NAME.mp4" -frames:v 1 -vf scale=64:36 -f rawvideo -pix_fmt gray erstes.raw
+          ffmpeg -v error -y -i "$NAME.mp4" -frames:v 1 -vf scale=64:64 -f rawvideo -pix_fmt gray erstes.raw
           python3 -c "d=open('erstes.raw','rb').read(); h=sum(d)/len(d); print('Helligkeit erstes Bild', round(h,1)); exit(1 if h < 12 else 0)"
       - name: Als Release ablegen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$NAME" >/dev/null 2>&1 || gh release create "$NAME" --title "$NAME (Querformat 3D)" --notes "Langes Querformat-Video im 3D-Stil, gerendert aus block/$F (${{ github.event.inputs.sprache }}), quer/FORMAT-3D.md." --target main
+          gh release view "$NAME" >/dev/null 2>&1 || gh release create "$NAME" --title "$NAME (${{ github.event.inputs.format }})" --notes "3D-Video, gerendert aus block/$F (${{ github.event.inputs.sprache }}), quer/FORMAT-3D.md." --target main
           gh release upload "$NAME" "$NAME.mp4" info.txt --clobber
           echo "https://github.com/${{ github.repository }}/releases/download/$NAME/$NAME.mp4"
