@@ -7,7 +7,7 @@
 > - **Handlung:** Du löst mindestens 3 Szenen selbst aus (nicht nur sehen/hören). Zeilen hängen mit „also/deshalb“ oder „aber/doch“ zusammen, nicht mit „und dann“. Eine Gefahr mit Zeitdruck läuft von etwa Sekunde 25 bis 60. Eine Person pro Folge lacht dich aus, verbietet es oder wettet dagegen und bekommt am Ende die Quittung. Erklärung nie länger als 5 s am Stück. Höchstens 8 Texttafeln. Eine Pause von 0,6–1 s ohne Musik vor der größten Enthüllung. 70–80 s, 160–180 Wörter.
 > - **Pflicht vor der Stimme und noch einmal nach der Szene:** `python3 block/drehbuch_pruefen.py block/folge-NN` – jedes FEHLT beheben, die Fragen am Ende beantworten.
 > - **Geschichte:** vorher auf YouTube suchen, ob das Thema schon überlaufen ist (Geisterarmee: 18 fast gleiche Shorts). Mit einem seltsamen Gegenstand und einem Einsatz für dich anfangen, nicht mit Datum + Fakten.
-> - **Hautfarbe:** Köpfe bleiben weiß, bis Jonathan entscheidet (`B.neuerLook({ haut: 0.15 })` = natürliche Hauttöne).
+> - **Hautfarbe:** natürliche Hauttöne, automatisch mit `B.neuerLook()` (Jonathan 22.12.: „entscheid du“). Nichts extra angeben. Thumbnails genauso.
 > - **Ehrlich bleiben:** Kein Bildschritt erhöht nachweislich die Aufrufe. In `verlauf.json` → `elemente` „neuer Look“ eintragen, damit die Wochenanalyse 3/6/10-s-Werte vergleichen kann.
 
 > **HANDLUNG NACH BAUPLAN AB 23.12. (Auftrag Jonathan 22.12.: „wie die Handlung aufgebaut sein soll, was da fehlt“):** Vor jedem Drehbuch `block/bauplan.md` lesen (Bericht dazu: `reports/Blockstadt Handlung richtig aufbauen.md`).

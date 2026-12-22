@@ -15,8 +15,8 @@ import { MARKISEN } from "./objekte.js";
 import * as Lk from "./look.js";
 import * as Bw from "./bewegung.js";
 export { Wt, Fg, Ws, Rq, Al, Lk };
-// NEUER LOOK (22.12.): ganz oben in szene.js statt B.Fg.zweiD(). haut: Weißanteil der Haut (0,74 = weiße Köpfe wie bisher, 0,35 = heller Hautton, 0,15 = kräftiger)
-export const neuerLook = ({ haut } = {}) => { Wt.FIGURSTIL.zwei = true; Wt.FIGURSTIL.neu = true; Wt.FIGURSTIL.hautMix = haut; };
+// NEUER LOOK (22.12.): ganz oben in szene.js statt B.Fg.zweiD(). haut: Weißanteil der Haut (Standard 0,15 = natürliche Hauttöne, Jonathan 22.12.; 0,35 = heller, 0,74 = fast weiß wie früher)
+export const neuerLook = ({ haut = 0.15 } = {}) => { Wt.FIGURSTIL.zwei = true; Wt.FIGURSTIL.neu = true; Wt.FIGURSTIL.hautMix = haut; };
 export const sonne = Lk.sonne, gras = Lk.gras;
 // Vollbild-Tafel vor der Kamera (Landkarte, Fernglas-Maske): const K = B.tafel(900, durchsichtig); K.userData.zeichne(…); in der Einstellung nach der Kamera: B.vorKamera(K)
 export const tafel = (px = 900, durchsichtig = false) => { const m = Al.leinwand(9, 16, { leuchtet: true, hell: 1, px }); m.material.transparent = durchsichtig; if (durchsichtig) m.material.alphaTest = 0.05; m.renderOrder = 999; m.layers.set(1); m.visible = false; Wt.scene.add(m); return m; };
