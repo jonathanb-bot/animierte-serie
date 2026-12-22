@@ -1,5 +1,11 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **VORPRODUKTION (Auftrag Jonathan 22.12. abends: „weitere Folgen vorproduzieren“) – ZUERST LESEN:** Diese Folgen sind reserviert und werden in einem eigenen Chat gebaut: **b22 = 23.12. `block/folge-22` (Briefkasten MORGEN), b23 = 24.12. `block/folge-23` (Zehn Kilo), b24 = 25.12. `block/folge-24` (Der kommt nie wieder).**
+> - Tageslauf an einem dieser Tage: `git fetch`, dann `posten/plan.json` auf `main` prüfen. Ist `taeglich-insta-bNN` für heute eingeplant → **sofort aufhören, nichts bauen**.
+> - Noch nicht eingeplant, aber der letzte Commit mit „Vorproduktion“ auf `taeglich` ist jünger als 3 Stunden → ebenfalls aufhören, die Folge ist in Arbeit.
+> - Nur wenn beides nicht zutrifft: die Folge aus dem reservierten Ordner fertig machen (Stimme und Szene nicht neu erfinden) und einplanen.
+> - Ab dem 26.12. (Art: Was wäre, wenn du …) wieder normal, nächste freie Nummer b25.
+
 > **NEUER LOOK + HANDLUNGSREGELN AB 23.12. (Auftrag Jonathan 22.12.: recherchieren und umsetzen, besonders Kulisse, Personen, Handlung):** Bericht `reports/Blockstadt Videos sichtbar verbessern.md`, Musterszene `block/look-demo/szene.js`, Bausteine `block/KATALOG.md` → „Neuer Look“.
 > - **Einschalten:** ganz oben in `szene.js` `B.neuerLook();` statt `B.Fg.zweiD();`. Automatisch dabei: Dunst und Tiefe, feste Sonne mit echten Schatten, Laub an Bäumen/Hecken, Figuren atmen, blinzeln, holen aus und federn nach, Lichtkante, Text im sicheren Feld. `B.sonne(azimut, hoehe)` pro Ort setzen (Licht 45–60° seitlich zur Kamera), auf Wiesen `B.gras(...)`.
 > - **Hände müssen berühren, was der Text sagt:** `zielR`/`zielL` = `"mund"`, `"kinn"`, `"stirn"`, `"wange"`, `"huefte"`, `"brust"` oder ein Weltpunkt (Vector3). Wer spricht, bekommt `spricht: true` (Mund folgt der Stimme) und behält seinen Ausdruck `ges`; nicht mehr `redet(t, …)`.
