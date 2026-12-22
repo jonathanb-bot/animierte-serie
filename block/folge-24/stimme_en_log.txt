@@ -1,0 +1,35 @@
+  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.2 s abgeschnitten
+    3 Zeilen zugeordnet (49 Wörter erkannt, Skript 49)
+  Abschnitt 1 Versuch 1: F0 113 Hz, Spanne 10.5 HT, Wert 5.71
+    Gemini (Orus): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 22.0 s abgeschnitten
+    2 Zeilen zugeordnet (25 Wörter erkannt, Skript 25)
+  Abschnitt 2 Versuch 1: F0 124 Hz, Spanne 7.2 HT, Wert 1.56
+    Gemini (Kore): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.1 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 3: mama (Kore)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.1 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 4 Versuch 1: F0 142 Hz, Spanne 26.6 HT, Wert 1.08
+    Gemini (Orus): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 20.4 s abgeschnitten
+    2 Zeilen zugeordnet (21 Wörter erkannt, Skript 21)
+  Abschnitt 5 Versuch 1: F0 134 Hz, Spanne 10.6 HT, Wert 0.85
+    Gemini (Kore): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.3 s abgeschnitten
+    1 Zeilen zugeordnet (6 Wörter erkannt, Skript 6)
+  Abschnitt 6: mama (Kore)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.3 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 7 Versuch 1: F0 121 Hz, Spanne 9.0 HT, Wert 1.71
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.6 s abgeschnitten
+    3 Zeilen zugeordnet (30 Wörter erkannt, Skript 30)
+  Abschnitt 8 Versuch 1: F0 125 Hz, Spanne 20.7 HT, Wert 0.28
+Dauer 70.8 Abschnitte (F0, Spanne): [(113, 10.5), (124, 7.2), ('mama', 'Kore'), (142, 26.6), (134, 10.6), ('mama', 'Kore'), (121, 9.0), (125, 20.7)]
+final: Stimme 75.04 s, Video 76.52 s
