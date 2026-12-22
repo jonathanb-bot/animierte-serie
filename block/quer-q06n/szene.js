@@ -32,7 +32,7 @@ const geh = (f, p0, p1, t, t0, t1, pose = {}, renn = false) => { const a = Math.
 const nahK = (q, f, abst, seite = 0, h = 0, fov = 42) => { f.updateMatrixWorld(true); const k = Fg.kopfPos(f); kamera.fahrt(q, f.localToWorld(V(seite, 3.4 + h, abst)), f.localToWorld(V(seite * 0.85, 3.4 + h, abst - 0.6)), V(k.x, k.y - 0.15, k.z), V(k.x, k.y - 0.1, k.z), fov); };
 let LETZT = null; const LZ = (fn) => { LETZT = fn; };
 const FILL = new THREE.PointLight("#fff0e0", 0, 24, 1.2); Wt.scene.add(FILL); let FILL_S = 0;
-const kz = (wer, text, farbe = "#4ef07a", groesse = 1) => Al.kopfzahl(wer, text, { farbe, groesse });
+const kz = (wer, text, farbe = "#4ef07a", groesse = 1) => { const sp = Al.kopfzahl(wer.isVector3 ? wer : Fg.kopfPos(wer).add(V(0, 1.4, 0)), text, { farbe, groesse }); sp.material.depthTest = !!wer.isVector3 && text === "Zzz"; return sp; };
 const uhr = (txt, farbe = "gelb") => { Z_.zaehler = { wert: txt, farbe, einheit: "" }; };
 
 // ---------- Figuren ----------
@@ -414,20 +414,20 @@ sh(E[22] + 0.1, (t, q) => { const g1 = wz("Bett", 22) - 0.3, g2 = wz("Sofa", 22)
   kamera.fahrt(q, BAD.pos(2.4, 4.0, 2.6), BAD.pos(2.0, 3.8, 2.0), BAD.pos(-1.2, 2.6, -2.9), BAD.pos(-1.2, 2.6, -2.9), 40); });
 // 23 Acht Schläfer – ich zähle an den Fingern (Zahl über dem Kopf)
 sh(E[23] + 0.1, (t, q) => { innen(FL, 12, "#ffd8b0", 9); const n = Math.min(8, 1 + Math.floor((t - Z[23]) * 3)); stell(ich, FL.pos(-0.6, 0, 0.5), Math.PI, { ges: "staunen", armR: 1.8, armL: 1.8, armLz: 0.3, armRz: -0.3, kopfDreh: 0.2 * lauf(t, 0, 3) });
-  kz(ich, String(n), "#d89aff", 1.1); kamera.fahrt(q, FL.pos(0.4, 4.0, -4.4), FL.pos(0.2, 3.9, -3.8), FL.pos(-0.6, 2.7, 0.5), FL.pos(-0.6, 2.7, 0.5), 42); });
+  kz(ich, String(n), "#d89aff", 1.1); kamera.fahrt(q, FL.pos(0.4, 4.0, -4.4), FL.pos(0.2, 3.9, -3.8), FL.pos(-0.6, 3.1, 0.5), FL.pos(-0.6, 3.1, 0.5), 44); });
 // 24 Dann höre ich sie unten am Telefon: ich am Geländer, Blick über die Treppe nach unten
 sh(E[24] + 0.2, (t, q) => { innen(FL, 11, "#ffd8b0", 9); stell(ich, FL.pos(0.6, 0, 4.6), 0.3, { ges: "angst", neig: 0.35, kopfNeig: 0.35, armL: 0.9, armR: 0.9 });
   kamera.fahrt(q, FL.pos(-2.4, 4.4, 1.2), FL.pos(-2.2, 4.2, 1.6), FL.pos(1.4, 0.8, 7.0), FL.pos(1.6, 0.2, 7.4), 48); });
 // 25 Krall unten am Telefon (Stube): „… heute Nacht schlafen wir in allen vierzig Häusern.“
 sh(E[25] + 0.1, (t, q) => { stube(18); maske(false); stell(krall, STP(1.6, 0, 0.6), -0.4 + 0.2 * lauf(t, 0, 0.6), { ges: t > wz("vierzig", 25) - 0.3 ? "froh" : "reden", armR: 2.6, armRz: 0.35, armL: t > wz("vierzig", 25) ? 1.4 : 0.4 }); TEL.visible = true; TEL.position.copy(Fg.kopfPos(krall)).add(V(0.55, -0.1, 0.25)); TEL.rotation.set(0, -0.4, 0.3); telText([""], "#111");
   stell(bruno, STP(-2.5, 0, -0.4), 0.5, { ges: "ernst", armL: 2.9, armR: 2.9 }); KISSEN.visible = true; KISSEN.position.copy(Fg.kopfPos(bruno)).add(V(0, 1.45, 0));
-  if (t > wz("vierzig", 25)) kz(krall, "40", "#d89aff", 1.2); kamera.fahrt(q, STP(-1.0, 4.2, 5.0), STP(-0.6, 4.1, 4.6), STP(1.4, 3.8, 0.6), STP(1.4, 3.8, 0.6), 40); });
+  if (t > wz("vierzig", 25)) kz(krall, "40", "#d89aff", 1.2); kamera.fahrt(q, STP(-1.0, 4.2, 5.0), STP(-0.6, 4.1, 4.6), STP(1.4, 4.4, 0.6), STP(1.4, 4.4, 0.6), 44); });
 // 26 Alle vierzig: Kamerafahrt über die Straße – Ben, Yilmaz, Frau Sommer (Namen über den Häusern)
 const HAUS_BEN = HAEUSER.filter(h => h.x < 0 && h.z > HZ + 10).sort((a, b) => a.z - b.z)[0], HAUS_YIL = HAEUSER.filter(h => h.x > 0).sort((a, b) => Math.abs(a.z - HZ) - Math.abs(b.z - HZ))[0], HAUS_SOM = HAEUSER.filter(h => h.x < 0 && h.z < HZ - 10).sort((a, b) => b.z - a.z)[0];
 const VW = (x, y, zw) => V(VG.position.x + x, y, zw);
 const hausP = (h, y = 14) => V(VG.position.x + h.x, y, VG.position.z + h.z);
-sh(E[26] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ) }); if (t > wz("Ben", 26) - 0.2) kz(hausP(HAUS_BEN, HAUS_BEN.H + 7), "BEN", "#ffd23a", 1.2); if (t > wz("Yilmaz", 26) - 0.2) kz(hausP(HAUS_YIL, HAUS_YIL.H + 7), "YILMAZ", "#ffd23a", 1.2);
-  if (t > wz("Sommer", 26) - 0.2) kz(hausP(HAUS_SOM, HAUS_SOM.H + 7), "FRAU SOMMER", "#ffd23a", 1.2);
+sh(E[26] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ) }); if (t > wz("Ben", 26) - 0.2) uhr("BEN"); if (t > wz("Yilmaz", 26) - 0.2) uhr("YILMAZ");
+  if (t > wz("Sommer", 26) - 0.2) uhr("FRAU SOMMER");
   kamera.fahrt(q, VP(2, 16, HZ + 46), VP(2, 18, HZ - 34), VP(-10, 5, HZ + 18), VP(-10, 5, HZ - 50), 58); });
 // 27 Die Treppe knarrt unter meinem Fuß (nah auf Fuß und Gesicht)
 sh(E[27] + 0.3, (t, q) => { innen(FL, 11, "#ffd8b0", 9); const tk = wz("knarrt", 27); stell(ich, FL.pos(1.8, -0.55, 6.2), 0, { ges: t > tk ? "angst" : "ernst", lauf: t < tk ? 0.4 : 0, phase: 1.2, armL: t > tk ? 2.0 : 0.6, armR: t > tk ? 2.0 : 0.6, armLz: 0.3, armRz: -0.3 });
@@ -448,7 +448,8 @@ const rauchBus = (t, t0) => { BUS.updateMatrixWorld(true); const p = BUS.localTo
 // ===== 20:00 Verfolgung =====
 // Strecke: Straße entlang -z, Bus vorn, Schlitten dahinter; bei Z_GARTEN der Sprung über den Zaun (rechte Seite), Schneewehe am Ende
 const Z_GARTEN = HZ - 62, Z_WEHE = HZ - 128;
-VG.children.forEach(c => { if (c.isGroup && !c.userData?.fenster && c.position.x > 8 && c.position.x < 19 && Math.abs(c.position.z - Z_GARTEN + 3) < 15 && Math.abs(c.position.x - 11.2) > 0.2) c.visible = false; });   // Schlittenbahn frei: kein Briefkasten, Baum, Laterne im Weg
+VG.children.forEach(c => { if (c.isGroup && !c.userData?.fenster && c.position.x > 8 && c.position.x < 19 && Math.abs(c.position.z - Z_GARTEN + 3) < 15 && Math.abs(c.position.x - 11.2) > 0.2) c.visible = false;
+  if (c.isGroup && !c.userData?.fenster && c.position.x > 8 && c.position.x < 19 && c.position.z > Z_WEHE + 6 && c.position.z < Z_WEHE + 46) c.visible = false; });   // Schlittenbahn frei: kein Briefkasten, Baum, Laterne im Weg
 const busZ = (t) => { const t0 = wz("fährt", 30); const u = Math.max(0, t - t0); return HZ - 3 - Math.min(4 * u * u, 8 * u + 0) - Math.max(0, u - 2) * 4; };
 const schl = (p, ry, t, mitPapa = true, ges = "schreien", pp = {}) => { SCHLITTEN.visible = true; SCHLITTEN.position.copy(p); SCHLITTEN.rotation.set(0, ry, 0); SCHLITTEN.updateMatrixWorld(true);
   stell(ich, SCHLITTEN.localToWorld(V(0, 0.95, 0.9)), ry, { sitz: 2, ges, armL: 1.4, armR: 1.4, armLz: 0.3, armRz: -0.3 }); if (mitPapa) stell(papa, SCHLITTEN.localToWorld(V(0, 0.95, -0.9)), ry, { sitz: 2, ges, armL: 1.6, armR: 1.6, armLz: 0.5, armRz: -0.5, neig: 0.15, ...pp }); };
@@ -607,13 +608,13 @@ sh(E[59] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ) }); dmenge(t,
   kamera.fahrt(q, VP(0, 9, HZ + 40), VP(0, 10, HZ + 30), VP(0, 2, HZ + 14), VP(0, 2, HZ + 8), 54); });
 // 60 Bei den Yilmaz wieder ihr Haus, bei Ben wieder seins, Frau Sommer schläft schon auf der Treppe
 sh(E[60] + 0.1, (t, q) => { const g1 = wz("Ben", 60) - 0.2, g2 = wz("Frau", 60) - 0.2; const k = teil(t, [g1, g2]);
-  if (k < 2) { nachtAussen(t, { flocken: VP(0, 0, HZ) }); const h = k === 0 ? HAUS_YIL : HAUS_BEN; if (k) cut(t, g1); kz(hausP(h, h.H + 7), "✓", "#4ef07a", 1.6); kz(hausP(h, h.H + 3.8), k === 0 ? "YILMAZ" : "BEN", "#ffffff", 0.9); const hp = hausP(h, 0); const sx = h.x < 0 ? 1 : -1;
-    kamera.fahrt(q, hp.clone().add(V(sx * 12, 11, 17)), hp.clone().add(V(sx * 11.5, 11.4, 15.5)), hp.clone().add(V(0, 7.6, 0)), hp.clone().add(V(0, 8.0, 0)), 66); return; }
+  if (k < 2) { nachtAussen(t, { flocken: VP(0, 0, HZ) }); const h = k === 0 ? HAUS_YIL : HAUS_BEN; if (k) cut(t, g1); kz(hausP(h, h.H + 14), "✓", "#4ef07a", 5); kz(hausP(h, h.H + 9.8), k === 0 ? "YILMAZ" : "BEN", "#ffffff", 3); const hp = hausP(h, 0); const sx = h.x < 0 ? 1 : -1;
+    kamera.fahrt(q, hp.clone().add(V(sx * 12, 11, 17)), hp.clone().add(V(sx * 11.5, 11.4, 15.5)), hp.clone().add(V(0, 10.5, 0)), hp.clone().add(V(0, 11.0, 0)), 74); return; }
   cut(t, g2); innen(FL, 12, "#ffd8b0", 9); stell(sommer, FL.pos(1.2, 0.1, 1.6), Math.PI, { liegen: 0.7, ges: "schlaf", atmen: 1, phase: t, armL: 2.6, armR: 0.4 }); ZZ(Fg.kopfPos(sommer).add(V(0, 1, 0)), t);
   kamera.fahrt(q, FL.pos(-1.6, 4.6, 0.4), FL.pos(-1.5, 4.4, 0.8), FL.pos(1.0, 0.8, 4.4), FL.pos(1.0, 0.8, 4.6), 50); });
 // 61 39 Häuser zurück, 39 von 40 (Zähler, Häkchen über den Häusern)
 sh(E[61] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, HZ) }); const n = Math.round(B.zaehlen(t, Z[61], M(61, 0.6), 1, 39)); uhr(B.T({ de: n + " / 40 HÄUSER ZURÜCK", en: n + " / 40 HOUSES BACK" }), "gruen");
-  HAEUSER.filter(h => h.h !== HAUS.g && Math.abs(h.z - HZ) < 70).forEach((h, i) => { if (i < n) kz(hausP(h, h.H + h.br * 0.36 + 3), "✓", "#4ef07a", 1.3); }); kz(hausP({ x: HAUS.x, z: HZ, H: HAUS.H, br: HAUS.breite }, HAUS.H + HAUS.breite * 0.36 + 3), "✗", ROT, 1.4);
+  HAEUSER.filter(h => h.h !== HAUS.g && Math.abs(h.z - HZ) < 70).forEach((h, i) => { if (i < n) kz(hausP(h, h.H + 1), "✓", "#4ef07a", 4); }); kz(hausP({ x: HAUS.x, z: HZ, H: HAUS.H, br: HAUS.breite }, HAUS.H + 1), "✗", ROT, 4.5);
   kamera.fahrt(q, VP(30, 44, HZ + 40), VP(26, 40, HZ + 20), VP(-4, 0, HZ - 6), VP(-6, 0, HZ - 6), 56); });
 const ROT = "#ff4a4a";
 // 62 Nur unser Haus nicht (Schild an unserer Tür, Familie davor)
