@@ -2622,6 +2622,12 @@
    "bild_s": 86.0,
    "ton_s": 85.99,
    "lufs": -17.3
+  },
+  "taeglich/block-b21-en.mp4": {
+   "ok": true,
+   "bild_s": 84.57,
+   "ton_s": 84.56,
+   "lufs": -17.1
   }
  },
  "serien": {
@@ -3102,6 +3108,10 @@
   "block-b21": {
    "titel": "Vier Soldaten hoben einen 30-Tonnen-Panzer hoch",
    "datei": "taeglich/block-b21.mp4"
+  },
+  "block-b21-en": {
+   "titel": "Four soldiers lifted a 30-ton tank",
+   "datei": "taeglich/block-b21-en.mp4"
   }
  },
  "taeglich_staffeln": {
