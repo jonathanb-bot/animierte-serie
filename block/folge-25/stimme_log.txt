@@ -1,0 +1,38 @@
+  Art „ernst“: Erzähler Charon
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.4 s abgeschnitten
+    3 Zeilen zugeordnet (26 Wörter erkannt, Skript 27)
+  Abschnitt 1 Versuch 1: F0 114 Hz, Spanne 12.8 HT, Wert 5.35
+    Stilanweisung mitgelesen – bis 17.8 s abgeschnitten
+    1 Zeilen zugeordnet (6 Wörter erkannt, Skript 6)
+  Abschnitt 2: mama (Kore)
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.3 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 28)
+  Abschnitt 3 Versuch 1: F0 91 Hz, Spanne 35.2 HT, Wert 8.69
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.5 s abgeschnitten
+    3 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 4 Versuch 1: F0 95 Hz, Spanne 34.3 HT, Wert 7.99
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.3 s abgeschnitten
+    3 Zeilen zugeordnet (33 Wörter erkannt, Skript 33)
+  Abschnitt 5 Versuch 1: F0 99 Hz, Spanne 32.4 HT, Wert 7.25
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.3 s abgeschnitten
+    3 Zeilen zugeordnet (28 Wörter erkannt, Skript 29)
+  Abschnitt 6 Versuch 1: F0 96 Hz, Spanne 11.8 HT, Wert 8.51
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.9 s abgeschnitten
+    3 Zeilen zugeordnet (22 Wörter erkannt, Skript 22)
+  Abschnitt 7 Versuch 1: F0 90 Hz, Spanne 18.1 HT, Wert 8.89
+    Gemini (Charon): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.2 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 35)
+  Abschnitt 8 Versuch 1: F0 110 Hz, Spanne 33.1 HT, Wert 5.56
+    Gemini (Charon): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 18.5 s abgeschnitten
+    2 Zeilen zugeordnet (17 Wörter erkannt, Skript 17)
+  Abschnitt 9 Versuch 1: F0 110 Hz, Spanne 11.4 HT, Wert 6.21
+Dauer 85.4 Abschnitte (F0, Spanne): [(114, 12.8), ('mama', 'Kore'), (91, 35.2), (95, 34.3), (99, 32.4), (96, 11.8), (90, 18.1), (110, 33.1), (110, 11.4)]
+final: Stimme 89.65 s, Video 91.13 s

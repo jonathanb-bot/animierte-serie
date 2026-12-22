@@ -29,3 +29,9 @@ dramatischer, ein bisschen spannender … eine perfekte heraussuchen“). Gilt f
   A hat nur 20 % seiner Energie im Stimmbereich 300–3500 Hz (B 33 %, hintergrund.wav 29 %) → Stimme bleibt am klarsten.
   Test an b17 „Der Tunnel“: Spracherkennung unverändert, alle Zeilen erkannt.
 - Bearbeitung: nur Stille und einzelner Schlussschlag am Ende abgeschnitten (81,3 s); Schleife über `bett_vorbereiten`.
+
+**`ernst.wav`** – seit 22.12.2026 für **ernste Videos** (`ART = "ernst"`), Jonathan 22.12.: „die Musik sowie Erzähler sollen jedes Mal zur Art des Videos anders gewählt werden“.
+- Herkunft: vidIQ (Lyria), original und lizenzfrei, Instrumental, 25 Credits (von Jonathan freigegeben). musicId `53204c7d-a970-43a9-93cf-0b9f5c935d58`.
+- Prompt: „Dark, serious cinematic documentary underscore about a global catastrophe: deep sustained low strings and sub bass drone, slow heavy distant drum hits, a ticking pulse like a clock, sparse lonely piano notes, tense rising brass swells in the middle, then a quiet hopeful string melody near the end. Steady 80 BPM …“
+- Bearbeitung: Ende abgeschnitten (98,5 s), leiser Anfang langsam angehoben (nur Musik). 22 % der Energie im Stimmbereich.
+- Noch kein eigenes Stück: `herz` (nimmt hintergrund.wav), `weltall` (nimmt ernst.wav). Neue Stücke kosten je 25 Credits, vorher fragen.

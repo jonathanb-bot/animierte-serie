@@ -23,13 +23,15 @@ BETT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "musik", "hinter
 BETT_SAUBER = True   # 15.12.: neues Stück ohne herausgetrennten Sprecher → kein Löcher-Füllen (Pegelausgleich) mehr, nur Schleifenpunkt
 # Jonathan 16.12.: Geschichts-Folgen bekommen ein eigenes, dramatischeres und spannenderes Stück (musik/geschichte.wav, siehe musik/README.md).
 # Gewählt wird es automatisch, wenn die Folge in zeilen.py THEMA = "geschichte" setzt (oder MUSIK=geschichte in der Umgebung); sonst hintergrund.wav.
-BETTEN = {"geschichte": os.path.join(os.path.dirname(BETT), "geschichte.wav")}
+# Jonathan 22.12.: „Musik und Erzähler jedes Mal passend zur Art des Videos wählen“ → ART in zeilen.py ("lustig" | "geschichte" | "ernst" | "herz" | "weltall").
+# herz und weltall haben noch kein eigenes Stück (ab Januar, 25 vidIQ-Credits je Stück, vorher fragen) und nehmen solange das genannte Ersatzstück.
+BETTEN = {k: os.path.join(os.path.dirname(BETT), v) for k, v in {"geschichte": "geschichte.wav", "ernst": "ernst.wav", "herz": "hintergrund.wav", "weltall": "ernst.wav", "lustig": "hintergrund.wav"}.items()}
 def bett_thema():
     t = os.environ.get("MUSIK")
     if not t:
         try:
             import importlib.util; sp = importlib.util.spec_from_file_location("_zeilen_thema", os.path.join(os.getcwd(), "zeilen.py"))
-            m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); t = getattr(m, "THEMA", None)
+            m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); t = getattr(m, "ART", None) or getattr(m, "THEMA", None)
         except Exception: t = None
     p = BETTEN.get((t or "").lower())
     return p if p and os.path.exists(p) else BETT

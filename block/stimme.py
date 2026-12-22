@@ -49,12 +49,31 @@ NEUTRAL = ("ein ruhiger, neutraler Dokumentar-Erzähler: klare, warme, sachliche
            "spannend durch Betonung statt durch Übertreibung, wie in einer hochwertigen Geschichts-Doku")
 NEUTRAL_EN = ("a calm, neutral documentary narrator: clear, warm, factual voice, very easy to understand, steady pace, "
               "suspenseful through emphasis rather than exaggeration, like a high-quality history documentary")
+# ERZÄHLER NACH ART DES VIDEOS (Jonathan 22.12.: „die Musik sowie Erzähler sollen jedes Mal zur Art des Videos anders gewählt werden“).
+# In zeilen.py ART = "lustig" (Standard, Zubenelgenubi) | "geschichte" (Orus) | "ernst" | "herz" | "weltall". Hörproben 22.12. gemessen (F0, Melodie, Tempo):
+# ernst: Charon 105 Hz, 21 HT, 155 W/min (Algenib 92 Hz/143, Alnilam 106 Hz, aber flach 9 HT) · weltall: Sadaltager 139 Hz, 28 HT · herz: Achird 112 Hz, 9 HT, weich.
+PROFILE = {
+    "ernst": ("Charon", "ein ernster, ruhiger Erzähler einer großen Kino-Dokumentation über eine Katastrophe: tiefe, volle Stimme, langsam steigende Spannung, zügig ohne lange Pausen, nie reißerisch, am Ende hoffnungsvoll",
+              "a serious, calm narrator of a big cinematic documentary about a catastrophe: deep, full voice, slowly rising tension, brisk without long pauses, never sensational, hopeful at the end"),
+    "herz": ("Achird", "ein warmherziger Erzähler, der eine Geschichte über Familie erzählt: weich, nah, lächelnd, natürlich und nicht vorgelesen",
+             "a warm-hearted narrator telling a story about family: soft, close, smiling, natural and not reading aloud"),
+    "weltall": ("Sadaltager", "ein begeisterter, kluger Wissenschafts-Erzähler: staunend, klar, neugierig, mit Freude am Entdecken, natürlich",
+                "an enthusiastic, clever science narrator: full of wonder, clear, curious, enjoying discovery, natural"),
+}
+def art():
+    a = os.environ.get("ERZAEHLER") or ""
+    if not a:
+        try:
+            import importlib.util; spz = importlib.util.spec_from_file_location("_zeilen_art", os.path.join(os.getcwd(), "zeilen.py"))
+            m = importlib.util.module_from_spec(spz); spz.loader.exec_module(m); a = getattr(m, "ART", None) or getattr(m, "THEMA", None) or ""
+        except Exception: a = ""
+    return a.lower()
 def geschichte():
     t = os.environ.get("ERZAEHLER")
     if not t:
         try:
             import importlib.util; spz = importlib.util.spec_from_file_location("_zeilen_thema", os.path.join(os.getcwd(), "zeilen.py"))
-            m = importlib.util.module_from_spec(spz); spz.loader.exec_module(m); t = getattr(m, "THEMA", None)
+            m = importlib.util.module_from_spec(spz); spz.loader.exec_module(m); t = getattr(m, "ART", None) or getattr(m, "THEMA", None)
         except Exception: t = None
     return (t or "").lower() == "geschichte"
 # Jonathans Regel bleibt: nie flüstern oder hauchen. „Gleichbleibende Lautstärke“ fällt hier weg, weil sie den Vortrag
@@ -123,12 +142,13 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     G.MAX_PAUSE = 0.35
     # 28.11.: Englisch bekam bisher die deutsche Hülle („Sprich den folgenden deutschen Text …“) → Gemini sprach Zeilen teils deutsch.
     EN = os.environ.get("SPRACHE") == "en"
-    GESCH = geschichte(); PUCK = puck()
+    PROF = PROFILE.get(art()); GESCH = geschichte() or bool(PROF); PUCK = puck()   # GESCH = fester Erzähler ohne Auswahl nach Tonhöhe
     ERZ = "Orus" if GESCH else ("Puck" if PUCK else COOL_STIMME)
     anw = (NEUTRAL_EN if EN else NEUTRAL) if GESCH else (ANWEISUNG if PUCK else (COOL_EN if EN else COOL))
     Z_HZ, F_HT, M_SP = (ZIEL_HZ, FENSTER_HT, MIN_SPANNE) if PUCK else (COOL_HZ, COOL_HT, COOL_SPANNE)
+    if PROF: ERZ, anw = PROF[0], PROF[2] if EN else PROF[1]; print(f"  Art „{art()}“: Erzähler {ERZ}", flush=True)
     if not GESCH: print(f"  Erzähler {ERZ} (Ziel {Z_HZ:.0f} Hz ± {F_HT} HT)", flush=True)
-    if GESCH: print("  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)", flush=True)
+    if GESCH and not PROF: print("  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)", flush=True)
     if EN: G.figur_setzen(anw, "en"); G.STIL = G.STIL.replace(G.NORMAL_EN, VOLL_EN); MARKE = "Speak only the text"
     else: G.figur_setzen(anw); G.STIL = G.STIL.replace(G.NORMAL, VOLL); MARKE = "Nur den Text sprechen"
     basis = G.STIL; versuche = versuche or int(os.environ.get("VERSUCHE", "3"))
@@ -143,7 +163,7 @@ def erzeugen(zeilen, ordner=".", gruppe=3, versuche=None, normieren=True):
     for gi in range(len(GR) - 1):
         teil = zeilen[GR[gi]:GR[gi + 1]]; kand = []; wer = sp[GR[gi]][0]
         if wer:   # Figurenstimme: eigene Anweisung, keine Auswahl nach Tonhöhe
-            name, de, en = FIGUREN[wer]; name = "Charon" if (GESCH and wer == "papa") else name; G.figur_setzen(en if EN else de, "en" if EN else "de")
+            name, de, en = FIGUREN[wer]; name = "Charon" if (GESCH and wer == "papa" and ERZ != "Charon") else name; G.figur_setzen(en if EN else de, "en" if EN else "de")
             o = G.sprechen(teil, [0] * len(teil), stimme=name, anfragen=1)
             print(f"  Abschnitt {gi + 1}: {wer} ({name})", flush=True)
             info.append((wer, name)); out += o; anp += [1.0] * len(teil); G.STIL = basis; continue
