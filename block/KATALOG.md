@@ -358,3 +358,15 @@ Schalter `B.neuerLook()` ganz oben in `szene.js` (vor `B.laden()`); ohne ihn ble
 - **`B.tafel(px, durchsichtig)` + `B.vorKamera(tafel)`**: Landkarte oder Fernglas-Maske über dem ganzen Bild, ohne Dunst.
 - **Achtung InstancedMesh**: Farbe entweder im Material oder per `setColorAt`, nie beides (wird multipliziert → fast schwarz, Fehler der Normandie-Hecke).
 - **`drehbuch_pruefen.py <ordner>`**: prüft Text und Texttafeln gegen die Handlungsregeln.
+
+## Welten (22.12., Auftrag Jonathan „alles erweitern auf Häuser, Großstädte, Wildnis, andere Planeten“) – `welten.js`
+Vorlage mit allen Welten: `test-atomkrieg/szene.js`. Nur für Folgen mit `B.neuerLook()`. Jede Welt pro Einstellung einzeln einblenden (Muster `zeige(…)` am Dateiende der Vorlage), sonst wird es langsam. Bei Weltraum/Planeten `Wt.himmel.visible = false`.
+- **`grossstadt()`**: Allee mit Wolkenkratzern (5 Fassaden, Rücksprünge, Antennen), Läden, Zebrastreifen, Bäume, Autos, Bus, Skyline ringsum. `.nacht(true)` macht Licht in den Fenstern, `.pos(x, y, z)`; Gehweg bei x ±11,8.
+- **`wildnis()`**: Tal mit Felsbergen, See, 1.500 Tannen, Blumen, Gras. `.winter(0…1)`, `.flocken(t, mitte, stärke)`, `.hoehe(x, z)` für die Bodenhöhe.
+- **`planet("mars" | "venus" | "eis")`**: eigene Landschaft und eigener Himmel; Venus mit Lava, Eis mit Ringplanet am Himmel (noch nicht in einer Folge geprüft). In der Einstellung `.an()`. Dazu `rover()`, `kuppel()`, `helm()` (Glashelm, `.userData.folge(figur)`).
+- **`weltraum()`**: Erde mit erkennbaren Kontinenten, Wolken, Lufthülle; `.dreh(länge, neigung)`, `.russ(0…1)`, `.raketen(0…1)`, `.licht(stärke)`; Mars, Venus, Ringplanet, Mond, Sonne, Sterne.
+- **`HAEUSER`**: `villa`, `blockhuette`, `bauernhaus` (mit Scheune und Silo), `plattenbau`, `iglu` – Türen passend zu den Figuren (plattenbau und iglu noch nicht in einer Folge geprüft).
+- **`wolkenpilz(höhe)`**: stilisierte Riesenwolke am Horizont, `.userData.wachsen(0…1, t)`.
+- **`bausteine.js`**: Helfer, unser Haus, Zimmer-Baukasten. **`bogen.py`**: Kontaktbogen einer Folge in unter einer Minute, meldet fehlende Gesichtsausdrücke. **`auftrag.sh`**: Folge auf GitHub rendern lassen (ersetzt Stunden lokales Rendern).
+- **Neue Gesichter**: `genervt`, `skeptisch`, `frech`, `geheimnis`, `nachdenklich`, `nervoes`, `anstrengung`, `liebevoll`.
+- **Achtung**: Eigene Gelände-Netze brauchen einen eigenen `geometry.type`, sonst zerteilt `look.js` sie noch einmal und der Speicher läuft voll.

@@ -70,7 +70,17 @@ export const GES = {
   schwindelig: { augen: "spirale", brauen: [10, -0.4, 10, -0.4], mund: "wellig", extra: ["sterne"] },
   ko: { augen: "x", brauen: [6, -0.3, 6, -0.3], mund: "zunge", extra: ["sterne"] },
   gierig: { augen: "stern", brauen: [10, 0.3, 10, 0.3], mund: "grinsen", extra: ["glanz"] },
+  // 22.12. (b22–b24): fehlten bisher, die Figur lächelte dann einfach
+  genervt: { augen: "halb", blickX: 0.6, blickY: -0.5, brauen: [2, 0.15, -8, 0.3], mund: "flach_seite" },
+  skeptisch: { augen: ["halb", "offen"], brauen: [-8, 0.35, 20, -0.25], mund: "flach_seite" },
+  frech: { augen: "halb", brauen: [16, -0.4, -4, 0.35], mund: "smirk", wangen: 0.8 },
+  geheimnis: { augen: "offen", blickX: 0.6, brauen: [18, -0.3, 6, 0.1], mund: "smirk", wangen: 0.5 },
+  nachdenklich: { augen: "offen", blickX: -0.5, blickY: -0.6, brauen: [12, -0.4, 4, 0.1], mund: "flach_seite" },
+  nervoes: { augen: "offen", pupille: 0.8, brauen: [14, -0.7, 14, -0.7], mund: "wellig", extra: ["schweiss"] },
+  anstrengung: { augen: "kneif", brauen: [-4, 0.5, -4, 0.5], mund: "zaehne", wangen: 1.4, extra: ["schweiss"] },
+  liebevoll: { augen: "zu_froh", brauen: [14, -0.6, 14, -0.6], mund: "laecheln", wangen: 1.4 },
 };
+const GES_FEHLT = new Set(), gesPruefen = (g) => { if (g && !GES[g] && !GES_FEHLT.has(g)) { GES_FEHLT.add(g); console.log("fehler: Gesichtsausdruck gibt es nicht: " + g); } };
 export const AUSDRUECKE = Object.keys(GES);
 
 // ---------- Frisuren (SVG-Pfade im Designraum des Kopfes: Mitte 350/300, Radius 182) ----------
@@ -269,7 +279,7 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
   for (const e of sym) symbol(x, e, kx, ky, kr, t); };
 
 // ---------- Gesicht ----------
-const gesicht = (x, kx, ky, k, kr, s, p, t) => { const g = { ...(GES[p.ges] ?? GES.froh) }; if (p.mund) g.mund = GES[p.mund]?.mund ?? p.mund;
+const gesicht = (x, kx, ky, k, kr, s, p, t) => { gesPruefen(p.ges); const g = { ...(GES[p.ges] ?? GES.froh) }; if (p.mund) g.mund = GES[p.mund]?.mund ?? p.mund;
   const seite = p.seite, fx = seite * kr * 0.28; x.save(); x.translate(kx + fx, ky); x.scale(k, k); x.lineCap = x.lineJoin = "round";
   const bx = (p.blickX ?? g.blickX ?? 0) + seite * 0.5, byy = p.blickY ?? g.blickY ?? 0, pup = g.pupille ?? 1;
   const neu = FIGURSTIL.neu, lidZu = neu && p.blinzeln !== false ? p.lid ?? 0 : 0, hebt = (p.nick ?? 0) * 8 - lidZu * 4;

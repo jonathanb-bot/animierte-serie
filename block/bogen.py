@@ -10,7 +10,7 @@ N = min(4, len(T)); ps = []
 for k in range(N): ps.append(subprocess.Popen(["node", "mitten.cjs", ",".join(map(str, T[k::N]))], env={**os.environ, "FOLGE": f, "BILDER": f"bilder_{k}"}, stdout=subprocess.PIPE, text=True))
 for p in ps:
     o = p.communicate()[0]
-    if "fehler" in o: print(o[:1500])
+    [print(z[:400]) for z in dict.fromkeys(o.splitlines()) if "fehler" in z or "Fehler" in z]
 os.makedirs(f"{f}/bilder", exist_ok=True); [os.remove(x) for x in glob.glob(f"{f}/bilder/*.jpg")]
 B = []
 for k in range(N):
