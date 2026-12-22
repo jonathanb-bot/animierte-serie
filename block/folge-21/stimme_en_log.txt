@@ -1,0 +1,35 @@
+  Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.7 s abgeschnitten
+    3 Zeilen zugeordnet (40 Wörter erkannt, Skript 40)
+  Abschnitt 1 Versuch 1: F0 119 Hz, Spanne 9.6 HT, Wert 5.04
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.9 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 6)
+  Abschnitt 2: opa (Gacrux)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.0 s abgeschnitten
+    3 Zeilen zugeordnet (25 Wörter erkannt, Skript 25)
+  Abschnitt 3 Versuch 1: F0 125 Hz, Spanne 7.0 HT, Wert 1.38
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.6 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 4 Versuch 1: F0 143 Hz, Spanne 9.9 HT, Wert 5.04
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 33)
+  Abschnitt 5 Versuch 1: F0 113 Hz, Spanne 29.5 HT, Wert 5.08
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.1 s abgeschnitten
+    3 Zeilen zugeordnet (39 Wörter erkannt, Skript 40)
+  Abschnitt 6 Versuch 1: F0 122 Hz, Spanne 8.1 HT, Wert 1.67
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.6 s abgeschnitten
+    3 Zeilen zugeordnet (30 Wörter erkannt, Skript 30)
+  Abschnitt 7 Versuch 1: F0 131 Hz, Spanne 10.3 HT, Wert 0.52
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.5 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 8: opa (Gacrux)
+Dauer 80.6 Abschnitte (F0, Spanne): [(119, 9.6), ('opa', 'Gacrux'), (125, 7.0), (143, 9.9), (113, 29.5), (122, 8.1), (131, 10.3), ('opa', 'Gacrux')]
+final: Stimme 83.16 s, Video 84.64 s

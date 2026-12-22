@@ -3117,6 +3117,84 @@
     "dauer_s": 74.73
    },
    "endkontrolle": "20.12.: fertiges MP4 (1080×1920, 30 fps, 74,7 s, 63 MB, kodieren.sh, entflackern 3 Stellen behoben) komplett geprüft – Kontaktbogen alle 0,5 s (149 Bilder). In Standbildern vorher korrigiert: Hook/Vertrag zu eng (auf den hellen Dorfplatz verlegt), Kamera außerhalb der Stube (Mitternacht), Kamera im Haus (Stadt-Totale), ich hinter Rechnungsstapel verdeckt, Besen ragte vors Gesicht (jetzt schräg, endet in der Hand), Schluss ohne mich (neu: ich vorn, Eltern jubeln dahinter). Realismus #46: Küchentisch-Platte liegt bei 2,3 m (Seitenansicht gemessen) – Teller und Rechnungen schwebten bei 2,85 m, korrigiert und Küchen-Einstellungen neu gerendert; Papa auf dem Sofa ohne Ranzen, Menge nur auf freiem Pflaster. Text im Bild deutsch. Erstes Bild hell (131). Spracherkennung über die Mischung (de, small): alle 18 Zeilen erkannt, Abweichungen nur Zahlschreibweise und Zeile 10 („Rechner“ im Gesamtlauf, im 5-s-Ausschnitt der Mischung korrekt „Doch um fünf kommen die Rechnung …“, reine Stimme ebenso). Puck/Mama Kore/Papa Orus richtig, Hook-Abschnitt neu angefragt (176 → ~218 Hz, nur Auswahl). Hintergrundmusik hintergrund.wav, Abstand Stimme–Hintergrund 12 LU, −15,7 LUFS ohne Begrenzer, Bild = Ton (74,73/74,73 s)."
+  },
+  {
+   "id": "block-b21",
+   "datum": "2026-12-22",
+   "titel": "Vier Soldaten hoben einen 30-Tonnen-Panzer hoch",
+   "emoji": "🎈",
+   "serie": "Blockstadt (eigenständig, Issue #45; Art Geschichte, 3-Tage-Wechsel #55; 2D-Figuren #59)",
+   "art": "blockstadt",
+   "thema": "Geschichte: die „Geisterarmee“ (23rd Headquarters Special Troops, US-Armee) 1944/45 – Täuschung statt Kampf, keine Gewalt im Bild. Neutraler Erzähler Orus in der Du-Form, Opa Gacrux, Musik geschichte.wav. Hook: 1944, Frankreich, du (10) siehst vier Soldaten einen Panzer hochheben („Wir Amerikaner sind eben sehr stark“ – echte Anekdote, Wachposten Arthur Shilstone). Opa glaubt es nicht → nachts 50 Panzer, Motorenlärm aus dem Wald → nur Lautsprecher (≈ 24 km hörbar) → Panzer aus Gummi, ≈ 42 kg → 1.100 Soldaten, viele Künstler; Gummi, Lärm, falsche Funksprüche → Wachposten: „Kein Wort“ → Feind beobachtet die Wiese → März 1945 Operation Viersen: ≈ 600 Attrappen am Rhein, echte 9. Armee setzt woanders fast ohne Widerstand über → rund 40 Jahre geheim (erst 1985 öffentlich). Twist/Callback: Opa erzählt seitdem jedem, er habe einen Panzer ganz allein hochgehoben. Quellen: Smithsonian, History.com, National WWII Museum, ghostarmy.org.",
+   "kulisse": "Normandie-Wiese mit Bocage-Hecken am Tag und bei Nacht (50 Gummipanzer, Lager mit Zelten, Lautsprecher-Laster, Funkgerät, Pumpe, Laternen), Bauernhof mit Steinhaus (Opa), Blick durchs Fernglas, Rheinufer im Morgenrot mit Attrappen, Landkarte, Sturmboote, Akte „STRENG GEHEIM“",
+   "elemente": [
+    "geisterarmee.js (neu): panzer({gummi}) mit wackel/luft, lautsprecherLaster mit Schallringen, pumpe, zelt, funkgeraet, heuballen, schlauchboot",
+    "NORMANDIE (neu): Wiese mit Bocage-Hecken, Bauernhof, 50 Attrappen, Lager",
+    "RHEIN (neu): Fluss, Attrappen am Ufer, Pontons, Sturmboote",
+    "2D-Rollen soldat44 (neue Figuren-Option stahlhelm), bauer44, junge44",
+    "Panzer über den Köpfen tragen (4 Träger)",
+    "Fernglas-Maske, Landkarte mit wachsenden Pfeilen, Akte mit Stempel als Vollbild-Tafeln",
+    "Taschenlampe mit Lichtkegel, Lagerlaternen",
+    "Zähler 0 → 50 Panzer, 30.000 → 42 kg, 0 → 600 Attrappen",
+    "Figurenstimme Opa (Gacrux)"
+   ],
+   "fassung": "eine Fassung für alle Plattformen (86,1 s, ≤ 89 s, keine A/B/C-Frage)",
+   "beschreibung": "1944, Frankreich: Du bist zehn und siehst, wie vier Soldaten einen Panzer über ihre Köpfe heben. Opa glaubt dir kein Wort – bis ihr nachts zurückschleicht. Die wahre Geschichte der Geisterarmee. Welche Täuschung aus der Geschichte kennst du?",
+   "hashtags": [
+    "#animation",
+    "#geschichte"
+   ],
+   "tags": [
+    "animation",
+    "geschichte",
+    "geisterarmee",
+    "ghost army",
+    "zweiter weltkrieg",
+    "1944",
+    "storytime"
+   ],
+   "kommentar_frage": "Welche Täuschung aus der Geschichte kennst du?",
+   "stimme": "Erzähler Orus (neutral, Geschichte, ein Versuch pro Abschnitt), Opa Gacrux – Gemini, unbearbeitet (Issue #41)",
+   "en": {
+    "titel": "Four soldiers lifted a 30-ton tank",
+    "beschreibung": "1944, France: You're ten, and you watch four soldiers lift a tank over their heads. Grandpa doesn't believe a word – until you sneak back that night. The true story of the Ghost Army. Which trick from history do you know?",
+    "hashtags": [
+     "#animation",
+     "#history"
+    ],
+    "tags": [
+     "animation",
+     "history",
+     "ghost army",
+     "ww2",
+     "1944",
+     "storytime",
+     "inflatable tank"
+    ],
+    "kommentar_frage": "Which trick from history do you know?",
+    "stimme": "Erzähler Orus (neutral, Geschichte), Opa Gacrux – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b21-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-23T03:17:00",
+      "instagram": "2026-12-22T19:02:00",
+      "youtube": "2026-12-22T20:00:00"
+     },
+     "lufs": -17.1,
+     "dauer_s": 84.57
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b21.mp4",
+    "geplant": {
+     "tiktok": "2026-12-22T18:40:00",
+     "instagram": "2026-12-22T12:19:00",
+     "youtube": "2026-12-22T13:59:00"
+    },
+    "lufs": -17.3,
+    "dauer_s": 86.0
+   },
+   "endkontrolle": "22.12.: fertiges MP4 (1080×1920, 30 fps, 86,1 s, 45 MB, kodieren.sh, entflackern 6 + 2 Stellen) komplett geprüft – Kontaktbogen alle 0,5 s (172 Bilder). Vorher in Standbildern korrigiert: Kamera in Hecken (Hook, Ducken, Lager), Kamera im Panzer (Gummi-Szene, Taschenlampe), Einzelpanzer in Weltkoordinaten statt lokal, Fernglas-Kamera im Hügel, Boote ohne Soldaten, Figuren von hinten (Maler, Funker, Pumpe), Laternenmast mitten im Bild, Gummipanzer-Reihen überlappten (#46: jetzt 17 statt 13 Abstand), Pyramiden der WUESTE hinter dem Rhein (höhere Hügel). Im fertigen Video gefunden und neu gerendert: Pumpe/Soldat nicht im Bild, Schallringe von der Kante (helle Streifen), Opas Panzer startete am Boden in den Nachbarn (jetzt über allen Köpfen, Länge quer). Nichts steckt ineinander, Text im Bild deutsch, erstes Bild hell (Tag). Spracherkennung über die Mischung: 20/20 Zeilen ≥ 0,79 (Orus/Gacrux richtig), Ton/Bild synchron (86,0 / 85,99 s), Hintergrundmusik geschichte.wav, Abstand 12 LU. EN: 84,6 s, Kontaktbogen 169 Bilder, Texte englisch (93 LB, 12 MILES, TOP SECRET), Spracherkennung 20/20 ≥ 0,80."
   }
  ]
 }

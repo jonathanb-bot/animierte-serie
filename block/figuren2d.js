@@ -8,7 +8,7 @@
 // Zusätzliche Figuren-Optionen (o): kind (Kinder-Proportionen, sonst ab skala < 0.85), kurzeHose, kleid, schuhTyp ("hightop"),
 //   kopfhoerer, jacke/weste (offen über dem Hemd), kapuze, krawatte, kragen, goldkette, brust ("◆" oder Text), schal, ranzen,
 //   frisur: stachel | strubbel | kurz | zopf | dutt | lang | locken | glatze, bart, schnurrbart, brille, sonnenbrille,
-//   kappe, muetze (Polizei), zylinder, krone, helm, propeller, nikolaus, muster { hemd, hose: streifen | karo | punkte }.
+//   kappe, muetze (Polizei), zylinder, krone, helm, stahlhelm (Soldat 1944), propeller, nikolaus, muster { hemd, hose: streifen | karo | punkte }.
 // Zusätzliche Pose-Optionen: handL/handR ("offen" | "faust" | "zeigen" | "peace" | "daumen" | "tasche"), symbol ("!!" | "?" | "schweiss" |
 //   "wut" | "zzz" | "herzen" | "sterne" | "idee" | "noten"), blickX/blickY (−1…1, Pupillen), mund ("reden" | "o" | …, überschreibt ges),
 //   seite (−1…1 erzwingt die Drehung), blinzeln: false.
@@ -225,6 +225,8 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.helm) { const hf = s.helm; pfad(x, "M180 210 Q186 70 350 64 Q514 70 520 210 Z", verlauf(x, hf, 200, 60, 500, 210, 0.3, 0.8), INK, 10); pfad(x, "M150 206 Q350 186 550 206 L550 228 Q350 214 150 228 Z", dunkel(hf, 0.85), INK, 8); linie(x, [350, 70, 350, 200], 8); }
     if (s.propeller) { pfad(x, "M180 220 Q186 90 350 84 Q514 90 520 220 Q350 196 180 220 Z", "#2a6ae8", INK, 10); pfad(x, "M180 220 Q186 90 350 84 L350 206 Q260 208 180 220 Z", "#e83a3a", INK, 8); linie(x, [350, 84, 350, 40], 8); const w = Math.sin((t || 0) * 12); pfad(x, `M${350 - 90 * w} 36 Q350 20 ${350 + 90 * w} 36 Q350 52 ${350 - 90 * w} 36 Z`, "#ffd23a", INK, 6); }
     if (s.kochmuetze) { pfad(x, "M226 214 L236 120 Q180 100 200 50 Q240 10 290 40 Q330 -10 390 30 Q450 0 490 50 Q520 100 464 120 L474 214 Z", "#ffffff", INK, 10); linie(x, [240, 170, 460, 170], 6, "#d8d8d8"); }
+    if (s.stahlhelm) { const hf = s.stahlhelm; pfad(x, "M164 242 Q160 58 350 52 Q540 58 536 242 Q350 206 164 242 Z", verlauf(x, hf, 200, 50, 500, 240, 0.25, 0.85), INK, 10); pfad(x, "M150 236 Q350 196 550 236 L552 258 Q350 222 148 258 Z", dunkel(hf, 0.8), INK, 8);   // US-Stahlhelm 1944 (22.12.)
+      for (let k = 0; k < 9; k++) linie(x, [196 + k * 38, 120 + Math.abs(k - 4) * 14, 214 + k * 34, 200], 3); }
     if (s.ritterhelm) { pfad(x, "M168 330 Q150 110 350 96 Q550 110 532 330 L500 330 Q500 236 350 232 Q200 236 200 330 Z", verlauf(x, "#b8bcc8", 200, 90, 500, 330, 0.35, 0.7), INK, 10); linie(x, [250, 170, 450, 170], 8); pfad(x, "M330 96 Q350 20 420 10 Q380 60 372 98 Z", "#e8343a", INK, 8); }
     if (s.nikolaus) { pfad(x, "M180 214 Q200 40 380 60 Q520 80 600 200 Q520 150 470 170 Q500 210 520 214 Z", "#e2283a", INK, 10); pfad(x, "M168 200 Q350 170 532 200 L532 246 Q350 214 168 246 Z", "#ffffff", INK, 9); kreis(x, 606, 206, 34, "#ffffff", 9); }
     x.restore(); });

@@ -18,5 +18,9 @@ export const ROLLEN = {
   maedchen: { hemd: "#ff8ac8", kleid: "#ff8ac8", haare: "#3a2210", frisur: "zopf", haarband: "#ffd23a", schuhe: "#ffffff", skala: 0.7 },
   baby: { hemd: "#a8d8ff", kurzeHose: true, hose: "#ffffff", haare: "#e8c060", frisur: "kurz", schuhe: "#ffffff", skala: 0.45 },
   oma2: { hemd: "#f2eee4", kleid: "#3a8a6a", haare: "#e8e8ec", frisur: "locken", brille: true, schal: "#e8343a", schuhe: "#5a3a2a", skala: 0.95 },
+  // Geschichte (22.12., Folge 21 „Geisterarmee“): US-Soldat 1944 (olivgrüne Uniform, Helm), Bauer 1944, Junge 1944 (Schiebermütze, Hosenträger-Look)
+  soldat44: { hemd: "#6e6c4a", hose: "#5a5a3e", stahlhelm: "#565a3a", haare: "#4a3420", frisur: "kurz", schuhe: "#4a3424", skala: 1.05 },
+  bauer44: { hemd: "#d8d0b8", weste: "#5a4a3a", hose: "#4a4a42", haare: "#8a8a86", frisur: "glatze", schnurrbart: true, schuhe: "#3a2a20", skala: 1.02 },
+  junge44: { hemd: "#ece6d4", weste: "#6a4a34", kurzeHose: true, hose: "#5a5248", haare: "#5a3418", frisur: "strubbel", schuhe: "#4a3424", skala: 0.74 },
   hausmeister: { hemd: "#5a7a4a", hose: "#5a7a4a", kappe: "#3a3a3a", haare: "#6a6a6a", frisur: "glatze", bart: "#8a8a8a", schuhe: "#3a2a20", skala: 1.05 },
 };
