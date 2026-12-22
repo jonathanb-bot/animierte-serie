@@ -14115,16 +14115,6 @@
    "url": "https://www.youtube.com/watch?v=rxTnyRPljnc"
   }
  },
- "quer-yt-q06": {
-  "ok": true,
-  "zeit": "2026-12-23T17:12:00",
-  "zernioId": "6b2802b82b6cd736d1630074",
-  "yt": true,
-  "k": 1,
-  "konto": "storys4youytube",
-  "http": 201,
-  "am": "2026-12-20T16:30:50.474Z"
- },
  "taeglich-tiktok-b21": {
   "ok": true,
   "zeit": "2026-12-22T18:40:00",
@@ -14184,5 +14174,16 @@
   "konto": "storys4you_eng",
   "http": 201,
   "am": "2026-12-22T07:39:01.712Z"
+ },
+ "quer-yt-q06": {
+  "ok": true,
+  "zeit": "2026-12-23T17:12:00",
+  "fassung": 2,
+  "zernioId": "6b2abafb1730414974a8fd78",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4youytube",
+  "http": 201,
+  "am": "2026-12-22T18:01:32.141Z"
  }
 }
