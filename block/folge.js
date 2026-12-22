@@ -12,7 +12,15 @@ import * as Ws from "./wesen.js";
 import * as Rq from "./requisiten.js";
 import * as Al from "./alltag.js";
 import { MARKISEN } from "./objekte.js";
-export { Wt, Fg, Ws, Rq, Al };
+import * as Lk from "./look.js";
+import * as Bw from "./bewegung.js";
+export { Wt, Fg, Ws, Rq, Al, Lk };
+// NEUER LOOK (22.12.): ganz oben in szene.js statt B.Fg.zweiD(). haut: Weißanteil der Haut (0,74 = weiße Köpfe wie bisher, 0,35 = heller Hautton, 0,15 = kräftiger)
+export const neuerLook = ({ haut } = {}) => { Wt.FIGURSTIL.zwei = true; Wt.FIGURSTIL.neu = true; Wt.FIGURSTIL.hautMix = haut; };
+export const sonne = Lk.sonne, gras = Lk.gras;
+// Vollbild-Tafel vor der Kamera (Landkarte, Fernglas-Maske): const K = B.tafel(900, durchsichtig); K.userData.zeichne(…); in der Einstellung nach der Kamera: B.vorKamera(K)
+export const tafel = (px = 900, durchsichtig = false) => { const m = Al.leinwand(9, 16, { leuchtet: true, hell: 1, px }); m.material.transparent = durchsichtig; if (durchsichtig) m.material.alphaTest = 0.05; m.renderOrder = 999; m.layers.set(1); m.visible = false; Wt.scene.add(m); return m; };
+export const vorKamera = (m, abst = 3.5) => { const h = 2 * abst * Math.tan(cam.fov * Math.PI / 360); m.visible = true; m.position.copy(cam.position).add(new THREE.Vector3(0, 0, -abst).applyQuaternion(cam.quaternion)); m.quaternion.copy(cam.quaternion); m.scale.set(h * cam.aspect / 9, h / 16, 1); };
 const { THREE, cam, composer, U } = Wt;
 export { THREE };
 
@@ -102,9 +110,13 @@ export function start(o = {}) {
   const GRENZEN = S.map(s => s[0]); const VERSTECK = new Map();
   const cap = document.getElementById("cap"), fr = document.getElementById("frage"), wahl = document.getElementById("wahl");
   const zl = document.createElement("div"), pl = document.createElement("div"); for (const [el, top, gr] of QUER ? [[zl, 34, 72], [pl, 126, 52]] : [[zl, 150, 86], [pl, 262, 60]]) { el.style.cssText = `position:absolute;left:0;right:0;top:${top}px;text-align:center;font:900 ${gr}px "Inter Display","Inter",sans-serif;-webkit-text-stroke:12px #0a0a0a;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.35);display:none;transform-origin:center`; document.getElementById("wrap").appendChild(el); }
+  if (Wt.FIGURSTIL.neu && !QUER) { zl.style.top = "196px"; pl.style.top = "300px"; zl.style.left = pl.style.left = "110px"; zl.style.right = pl.style.right = "110px"; zl.style.lineHeight = "0.98"; }
   const FARBE = { gruen: "#4ef07a", rot: "#ff4a4a", gelb: "#ffe53a" };
   if (frage) { fr.textContent = frage.text ?? "Was soll ich tun?"; wahl.innerHTML = frage.karten.map(([b, e, txt]) => `<div class="karte"><b>${b}</b><span class="e">${e}</span>${txt}</div>`).join(""); }
-  window.renderAt = (t, probe = false) => {
+  const NEU = Wt.FIGURSTIL.neu; if (NEU) { Lk.starten(); document.body.classList.add("neu"); const w = F.woerter; Fg.F2.LEBEN.spur = Bw.mundSpur(w, SPRACHE === "en"); Fg.F2.LEBEN.betont = Bw.betonungen(w); }
+  // Text passt immer ins sichere Feld (rechts liegen die Knöpfe von TikTok/Shorts): Schrift schrumpft, bis die Breite reicht
+  const messen = document.createElement("canvas").getContext("2d"); const passend = (el, text, gr, max) => { messen.font = `900 ${gr}px "Inter Display", Inter, sans-serif`; const lang = Math.max(...text.split(/\s+/).map(q => messen.measureText(q).width)); el.style.fontSize = Math.floor(Math.min(gr, gr * max / lang)) + "px"; };
+  const grundzustand = (t) => {
     // neutraler Grundzustand
     U.uT.value = t; U.uWolken.value = 0; U.uAus.value = 1e6; U.uAn.value = 1e6; U.uTag.value = 0; U.uGold.value = 0;
     Wt.grade.uniforms.uT.value = t; Wt.grade.uniforms.uFlash.value = 0; Wt.grade.uniforms.uWisch.value = 0; U.uGewitter.value = 0; U.uAbend.value = 0; Wt.grade.uniforms.uWarm.value = 0;
@@ -116,6 +128,15 @@ export function start(o = {}) {
     Z_.menge = null; Z_.vignette = 0.35; Z_.zaehler = null; Z_.plus = null; Z_.mengeZahl = null; Z_.fovQuer = FOV_QUER; cam.fov = 55;
     Fg.KAM.cam = cam;
     grund(t);                                  // Folge: Uniforms, Autos, Polizei, Notlampen, Menge …
+  };
+  // Neuer Look: dieselbe Einstellung kurz vor und nach t abfragen (nur Posen) → Figuren holen aus, schwingen über und beruhigen sich (bewegung.js)
+  const vorproben = (t, k, von, bis) => { const L = Fg.F2.LEBEN; Fg.FIGUREN.forEach(f => { if (f.userData.zwei) f.userData.proben = []; }); const lage = [];
+    const eine = (i) => { const u = Math.min(bis - 1e-3, Math.max(von + 1e-3, t + (Bw.VOR - i) * Bw.DT)); L.probe = i; grundzustand(u); S[k][1](u, Math.min(1, Math.max(0, (u - von) / (bis - von)))); lage[i] = { c: cam.position.clone(), z: ZIEL.clone(), p: Fg.FIGUREN.map(f => (f.visible ? f.position.clone() : null)) }; };
+    const leeren = (i, j) => { const a = lage[i], b = lage[j], schnitt = a.c.distanceTo(b.c) > 2.5 && a.z.distanceTo(b.z) > 0.6 || a.c.distanceTo(b.c) > 6; Fg.FIGUREN.forEach((f, n) => { const u = f.userData; if (!u.zwei) return; if (schnitt || !a.p[n] || !b.p[n] || a.p[n].distanceTo(b.p[n]) > 1.2) u.proben[i] = undefined; }); return schnitt; };
+    eine(Bw.VOR); for (let i = Bw.VOR + 1; i < Bw.N; i++) { eine(i); if (leeren(i, i - 1)) break; } for (let i = Bw.VOR - 1; i >= 0; i--) { eine(i); if (leeren(i, i + 1)) break; } L.probe = -1; };
+  window.renderAt = (t, probe = false) => {
+    if (NEU) { Fg.F2.LEBEN.t = t; if (!probe) { let k = GRENZEN.findIndex(b => t < b); if (k < 0) k = S.length - 1; vorproben(t, k, k ? GRENZEN[k - 1] : 0, GRENZEN[k]); } }
+    grundzustand(t);
     const tag = U.uTag.value > 0.5;
     if (!o.eigeneAutos) Wt.autosSetzen(t);
     Wt.lampenAktualisieren(t);
@@ -141,9 +162,10 @@ export function start(o = {}) {
     Al.bildschirmeRendern();                   // Handy, Großbildschirm, Fernseher
     // Untertitel: ein Wort, gelb
     const w = o.untertitel === false ? null : F.woerter.find(([a, b]) => t >= a - 0.02 && t < b + 0.05);   // untertitel: false (15.12., Crash for Parts: kein Text im Bild)
-    if (w) { cap.textContent = sauber(w[2]).toLowerCase(); const pop = ease((t - w[0]) / 0.08); cap.style.transform = `scale(${0.8 + 0.2 * pop}) rotate(${(Math.sin(w[0] * 13) * 2).toFixed(1)}deg)`; } else cap.textContent = "";
+    if (w) { cap.textContent = sauber(w[2]).toLowerCase(); if (NEU) passend(cap, cap.textContent, QUER ? 64 : 78, QUER ? 1000 : 520); const pop = ease((t - w[0]) / 0.08); cap.style.transform = `scale(${0.8 + 0.2 * pop}) rotate(${(Math.sin(w[0] * 13) * 2).toFixed(1)}deg)`; } else cap.textContent = "";
     // Zähler
     if (Z_.zaehler) { const z = Z_.zaehler; zl.style.display = "block"; zl.style.color = FARBE[z.farbe ?? "gruen"] ?? z.farbe; zl.textContent = (typeof z.wert === "number" ? euro(z.wert, z.vorzeichen ?? true) : z.wert) + (z.einheit ?? " €"); } else zl.style.display = "none";
+    if (NEU && Z_.zaehler) passend(zl, zl.textContent, QUER ? 72 : 78, QUER ? 1000 : 460);
     if (Z_.plus && t >= Z_.plus.t0 && t < Z_.plus.t0 + 1.2) { const q = (t - Z_.plus.t0) / 1.2; pl.style.display = "block"; pl.style.color = FARBE[Z_.plus.farbe ?? "gruen"]; pl.textContent = Z_.plus.text; pl.style.opacity = Math.min(1, (1 - q) * 3); pl.style.transform = `translateY(${-q * 60}px) scale(${0.7 + 0.3 * ease(q * 5)})`; } else pl.style.display = "none";
     // Mitmach-Frage
     Wt.grade.uniforms.uVig.value = Z_.vignette;
@@ -155,8 +177,11 @@ export function start(o = {}) {
     } else { fr.style.display = "none"; wahl.style.display = "none"; }
     for (const m of MARKISEN) m.visible = !Wt.FIGURSTIL.zwei;   // neue Folgen ohne Markisen (Jonathan 21.12.)
     if (Wt.FIGURSTIL.comic) Wt.schattenAn();   // Comic-Look: echte Schatten (vor dem ersten Rendern, Jonathan 21.12.)
+    if (NEU) { const L = Fg.F2.LEBEN, tagQ = U.uTag.value; Lk.LOOK.innen = Al.RAUMLICHT.intensity > 0; Wt.schattenAn(); Lk.lichtSetzen(ZIEL);
+      L.sonne = Lk.LOOK.innen ? null : Lk.sonnenRichtung(); L.kante = tagQ > 0.6 ? "rgba(255,250,235,0.55)" : U.uAbend.value > 0.5 ? "rgba(255,214,170,0.7)" : "rgba(176,196,255,0.72)"; }
     Fg.zeichne2d(cam, t, Wt);                  // 2D-Pappfiguren zur Kamera drehen und zeichnen (Jonathan 20.12.)
     Wt.himmel.position.copy(cam.position);   // Himmelskugel folgt der Kamera (weit entfernte Kulissen wie BUNTDORF haben sonst schwarzen Himmel)
+    if (NEU && !Lk.LOOK.innen) { Wt.hemi.intensity *= 1.75; Wt.key.intensity *= 1.45; }
     composer.render();
     return true;
   };

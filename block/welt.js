@@ -58,7 +58,7 @@ const comicRender = comic.render.bind(comic);
 let schattenBereit = false;
 export const schattenAn = () => { if (schattenBereit) return; schattenBereit = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.04; Object.assign(key.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 260 }); key.shadow.camera.updateProjectionMatrix();
-  scene.traverse(o => { if (!o.isMesh || o.layers.mask === 2 || (o.material && (o.material.transparent || o.material.isShaderMaterial || o.material.isMeshBasicMaterial))) return; o.castShadow = true; o.receiveShadow = true; }); };
+  scene.traverse(o => { if (o.userData.ohneSchatten) return; if (!o.isMesh || o.layers.mask === 2 || (o.material && (o.material.transparent || o.material.isShaderMaterial || o.material.isMeshBasicMaterial))) return; o.castShadow = true; o.receiveShadow = true; }); };
 comic.render = (r, wb, rb, dt, mask) => { if (FIGURSTIL.comic) { comic.uniforms.uAn.value = 1;
     const w = Math.round(W * PR()), h = Math.round(H * PR()); if (normalRT.width !== w || normalRT.height !== h) normalRT.setSize(w, h); comic.uniforms.uPx.value.set(1 / w, 1 / h);
     comic.uniforms.uNear.value = cam.near; comic.uniforms.uFar.value = cam.far; comic.uniforms.tTiefe.value = rb.depthTexture;
@@ -320,4 +320,5 @@ export const suchkegel = [0, 1, 2, 3].map(i => kegel("#cfe0ff", 0.16, 900, 40));
 export { THREE, RoundedBoxGeometry, mergeGeometries };
 
 // Figurenstil (Jonathan 20.12.): zwei = 2D-Pappfiguren (figuren2d.js) statt Blockfiguren; pro Folge mit Fg.zweiD() oder ?figuren=2d
-export const FIGURSTIL = { zwei: new URLSearchParams(location.search).get("figuren") === "2d", comic: new URLSearchParams(location.search).get("comic") === "1" };
+export const FIGURSTIL = { zwei: new URLSearchParams(location.search).get("figuren") === "2d", comic: new URLSearchParams(location.search).get("comic") === "1",
+  neu: false, hautMix: undefined };   // neu = neuer Look (22.12., B.neuerLook()); hautMix = Weißanteil der Haut (Standard 0,74)

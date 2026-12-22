@@ -7,6 +7,7 @@ export const zweiD = (an = true) => { FIGURSTIL.zwei = an; };
 export const istZweiD = () => FIGURSTIL.zwei;
 // Comic-Look (Jonathan 21.12.): Tusche-Linien in der 3D-Welt, kräftige Farben, Sticker-Rand um die 2D-Figuren – vor dem Anlegen der Figuren aufrufen
 export const comic = (an = true) => { FIGURSTIL.comic = an; };
+// NEUER LOOK (22.12., Recherche-Bericht reports/Blockstadt Videos sichtbar verbessern.md): in Folgen über B.neuerLook() einschalten
 
 const plastik = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
 const stoff = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 });

@@ -31,6 +31,7 @@ export const baum = ({ art = "rund", groesse = 1, krone = "#5ab84a", stamm = "#7
   else if (art === "kegel") { an(g, zyl(0.3, 0.4, 2.4, mat(stamm)), 0, 1.2, 0); const k = an(g, kugel(1.8, km), 0, 5.8, 0); k.scale.set(1, 2.2, 1); }
   else { an(g, zyl(0.38, 0.55, 4.2, mat(stamm)), 0, 2.1, 0);
     for (const [x, y, z, s] of [[0, 6.4, 0, 2.6], [-1.6, 5.4, 0.6, 1.9], [1.7, 5.6, -0.4, 2.0], [0.3, 5.2, 1.6, 1.8], [-0.4, 5.6, -1.6, 1.8], [0.6, 7.6, 0.3, 1.7]]) an(g, kugel(s * (0.9 + r() * 0.2), r() > 0.4 ? km : dunkel, 20), x, y, z); }
+  g.userData.baum = true;   // neuer Look: look.js setzt Blätter auf die Kugeln
   g.scale.setScalar(groesse); return g; };
 export const blumenkuebel = ({ farbe = "#d8704a", blueten = ["#ff5a7a", "#ffd23a", "#ffffff"] } = {}) => {
   const g = new THREE.Group(); an(g, rb(2.4, 1.2, 1.2, 0.12, mat(farbe, 0.7)), 0, 0.6, 0); an(g, bx(2.2, 0.1, 1.0, mat("#5a3a22")), 0, 1.18, 0);

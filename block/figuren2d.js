@@ -12,7 +12,13 @@
 // Zusätzliche Pose-Optionen: handL/handR ("offen" | "faust" | "zeigen" | "peace" | "daumen" | "tasche"), symbol ("!!" | "?" | "schweiss" |
 //   "wut" | "zzz" | "herzen" | "sterne" | "idee" | "noten"), blickX/blickY (−1…1, Pupillen), mund ("reden" | "o" | …, überschreibt ges),
 //   seite (−1…1 erzwingt die Drehung), blinzeln: false.
+// NEUER LOOK (22.12., Schalter FIGURSTIL.neu, in Folgen B.neuerLook()): zusätzlich
+//   zielR / zielL: Hand geht genau dorthin – "mund" | "kinn" | "stirn" | "wange" | "huefte" | "brust" oder THREE.Vector3 (Weltpunkt, z. B. Panzerwand);
+//     Hände am Kopf werden VOR dem Gesicht gezeichnet. Finger auf den Mund: { zielR: "mund", handR: "zeigen" }.
+//   spricht: true → Mund folgt den Wortzeiten der Stimme, Augen/Brauen behalten den Ausdruck `ges`; dazu Nicken auf betonten Wörtern.
+//   Automatisch: Posen federn (ausholen, überschwingen), Atmen, Gewicht verlagern, Lider, Blicksprünge, Hals, Lichtkante, Schatten in Sonnenrichtung.
 import { THREE, FIGURSTIL } from "./welt.js";
+import * as Bw from "./bewegung.js";
 
 export const U = 5.6 / 1000;                                    // Designeinheit → lokale Figureneinheit (Blockfigur = 5,6 hoch)
 const BOX = { x0: -560, x1: 560, y0: -1300, y1: 80 }, BW = BOX.x1 - BOX.x0, BH = BOX.y1 - BOX.y0;
@@ -105,8 +111,9 @@ const muster = (x, art, farbe, box) => { if (!art) return; const [x0, y0, x1, y1
   x.restore(); };
 
 // ---------- Hände ----------
+let HANDFARBE = "#ffffff";   // neuer Look mit Hautton: Hände in Hautfarbe
 const hand = (x, hx, hy, ang, art, k = 1) => { x.save(); x.translate(hx, hy); x.rotate(ang); x.scale(k, k); x.lineCap = x.lineJoin = "round";
-  const weiss = "#ffffff", finger = (pts) => { x.beginPath(); x.moveTo(pts[0], pts[1]); x.lineTo(pts[2], pts[3]); x.strokeStyle = INK; x.lineWidth = 26; x.stroke(); x.strokeStyle = weiss; x.lineWidth = 13; x.stroke(); };
+  const weiss = HANDFARBE, finger = (pts) => { x.beginPath(); x.moveTo(pts[0], pts[1]); x.lineTo(pts[2], pts[3]); x.strokeStyle = INK; x.lineWidth = 26; x.stroke(); x.strokeStyle = weiss; x.lineWidth = 13; x.stroke(); };
   if (art === "peace") { finger([-9, 6, -20, 74]); finger([9, 6, 24, 70]); ellipse(x, 0, -4, 24, 23, weiss, 7); bogen(x, [-14, 2], [0, 10], [14, 2], 5); }
   else if (art === "zeigen") { finger([4, 4, 6, 76]); ellipse(x, 0, -4, 24, 22, weiss, 7); bogen(x, [-14, -14], [-2, -4], [-14, 6], 5); }
   else if (art === "daumen") { x.rotate(-ang); finger([-6, -14, -8, -58]); ellipse(x, 0, 0, 28, 24, weiss, 7); for (const yy of [-6, 4, 14]) bogen(x, [6, yy], [20, yy + 3], [26, yy], 4); }
@@ -118,13 +125,13 @@ const hand = (x, hx, hy, ang, art, k = 1) => { x.save(); x.translate(hx, hy); x.
 // ---------- Aufbau aus Optionen ----------
 export const spec = (o = {}) => { const sk = o.skala ?? 1, kind = o.kind ?? sk < 0.85; return { ...o, kind, sk,
   kurzeHose: o.kurzeHose ?? kind, hemd: o.hemd ?? "#4a7ae8", hose: o.hose ?? "#2a3858", schuhe: o.schuhe ?? "#2a2a30", frisur: o.frisur ?? "kurz",
-  kopf: mix(o.haut ?? "#f0d4b8", "#ffffff", 0.74) }; };
+  kopf: mix(o.haut ?? "#f0d4b8", "#ffffff", FIGURSTIL.hautMix ?? 0.74) }; };
 
 // ---------- Geometrie einer Pose (für Zeichnen, handPos, kopfPos) ----------
 export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = Math.max(p.lauf, p.renn), amp = p.lauf * 0.7 + p.renn * 1.1;
   const sn = Math.sin(p.phase), cs = Math.cos(p.phase * 2), seite = p.seite;
   const bob = -(0.5 - 0.5 * cs) * (28 * p.lauf + 52 * p.renn) - Math.sin(p.atmen * 2.2) * 4 - p.huepf / U - p.sitz * 20;
-  const hip = P.hy + bob, bein = -P.hy;
+  const hip = P.hy + bob, bein = -P.hy, neu = FIGURSTIL.neu;
   // Oberkörper-Neigung in der Bildebene
   const kipp = -(p.neig * 0.35 + 0.05 * p.renn) * (seite >= 0 ? 1 : -1) + p.kipp;
   const rot = (px, py) => { const dx = px, dy = py - hip; return [dx * Math.cos(kipp) - dy * Math.sin(kipp), hip + dx * Math.sin(kipp) + dy * Math.cos(kipp)]; };
@@ -136,8 +143,16 @@ export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = M
     const sh = rot(dir * (P.bw - 8), P.sy + 22 + bob); const shoulder = [sh[0], sh[1]];
     const art = name === "R" ? p.handR : p.handL;
     let h; if (art === "tasche") h = rot(dir * (P.bwh - 6), hip - 28); else { const a = th + kipp * dir; h = [shoulder[0] + dir * P.arm * Math.sin(a), shoulder[1] + P.arm * Math.cos(a)]; }
+    let ce = null; if (neu && art !== "tasche") {   // Ellbogen + Zielpunkt (Mund, Kinn, Weltpunkt …)
+      const g = name === "R" ? p.gR ?? 0 : p.gL ?? 0, z = name === "R" ? p.zR : p.zL;
+      if (z && g > 0.001) { const kp = rot(0, P.ky + bob), kk = P.kr / 182; const ZP = { mund: [8 + seite * 52, 158], kinn: [dir * 34 + seite * 40, 178], stirn: [dir * 30, -70], wange: [dir * 168, 96], huefte: null, brust: null };
+        const zp = Array.isArray(z) ? z : z === "huefte" ? rot(dir * (P.bwh + 14), hip - 34) : z === "brust" ? rot(dir * 26, P.sy + 110 + bob) : [kp[0] + ZP[z][0] * kk, kp[1] + ZP[z][1] * kk];
+        const bg = dir * 340 * Math.max(0, g * (1 - g)); h = [h[0] + (zp[0] - h[0]) * g + bg, h[1] + (zp[1] - h[1]) * g];   // Hand fliegt im Bogen außen herum
+        const I = Bw.ik(shoulder[0], shoulder[1], h[0], h[1], P.arm * 1.12, z === "huefte" || (Array.isArray(z) && h[0] * dir > shoulder[0] * dir + 60) ? -dir : dir); h = I.h; const c = [2 * I.e[0] - (shoulder[0] + h[0]) / 2, 2 * I.e[1] - (shoulder[1] + h[1]) / 2];
+        ce = [c, g]; } }
     const mid = [(shoulder[0] + h[0]) / 2, (shoulder[1] + h[1]) / 2], bx = 30 * (1 - 0.3 * Math.sin(th)), by = 24 * Math.sin(th);
-    arme[name] = { s: shoulder, h, c: [mid[0] + dir * bx, mid[1] + by], th, dir, art }; }
+    arme[name] = { s: shoulder, h, c: ce ? [mid[0] + dir * bx + (ce[0][0] - mid[0] - dir * bx) * ce[1], mid[1] + by + (ce[0][1] - mid[1] - by) * ce[1]] : [mid[0] + dir * bx, mid[1] + by], th, dir, art,
+      vorn: neu && ce && ce[1] > 0.5 && ["mund", "kinn", "stirn", "wange"].includes(name === "R" ? p.zR : p.zL), finger: ce && (name === "R" ? p.zR : p.zL) === "mund" ? Bw.glatt((ce[1] - 0.25) / 0.6) : 0 }; }
   // Beine
   const beine = {}; for (const [name, dir, ph] of [["R", p.hinten ? 1 : -1, 1], ["L", p.hinten ? -1 : 1, -1]]) {
     const hp = [dir * P.bwh * 0.42, hip]; let f, c;
@@ -145,7 +160,7 @@ export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = M
     const lift = Math.max(0, ph * sn) * (60 * p.lauf + 110 * p.renn), stride = seite * sn * ph * bein * 0.42 * Math.min(1, amp);
     f = [dir * (P.bwh * 0.5 + 6) + stride + dir * 4 * L, -lift]; c = [(hp[0] + f[0]) / 2 + (lift ? seite * lift * 0.7 + dir * lift * 0.25 : dir * 6), (hp[1] + f[1]) / 2];
     beine[name] = { h: hp, c, f }; }
-  const kopf = rot(0, P.ky + bob); return { P, hip, bob, kipp, arme, beine, kopf, rot }; };
+  const kopf = rot(0, P.ky + bob + (neu ? (p.nick ?? 0) * 13 + (p.atem ?? 0) * 2.5 : 0)); return { P, hip, bob, kipp, arme, beine, kopf, rot }; };
 
 // ---------- Figur zeichnen ----------
 export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.P, k = P.kr / 182, lw = P.lw, seite = p.seite, hinten = p.hinten;
@@ -160,6 +175,8 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.muster?.hose) { x.save(); x.beginPath(); x.moveTo(b.h[0], b.h[1]); x.quadraticCurveTo(b.c[0], b.c[1], b.f[0], b.f[1] - 6); x.strokeStyle = mix(s.hose, "#ffffff", 0.45); x.lineWidth = 40; x.setLineDash([5, 22]); x.stroke();
       if (s.muster.hose === "karo") { x.strokeStyle = dunkel(s.hose, 0.6); x.lineWidth = 6; x.setLineDash([]); for (const o of [-11, 11]) { x.beginPath(); x.moveTo(b.h[0] + o, b.h[1]); x.quadraticCurveTo(b.c[0] + o, b.c[1], b.f[0] + o, b.f[1] - 14); x.stroke(); } } x.restore(); } } }
   for (const n of ["R", "L"]) schuh(G.beine[n], n === "R" ? (hinten ? 1 : -1) : (hinten ? -1 : 1));
+  if (FIGURSTIL.neu) { HANDFARBE = FIGURSTIL.hautMix === undefined ? "#ffffff" : s.kopf;   // Hals: Kopf schwebt nicht mehr
+    const [nx, ny] = G.kopf, un = G.rot(0, P.sy + G.bob + 16), bz = 24 * k; x.beginPath(); x.moveTo(nx, ny + P.kr - 14); x.lineTo(un[0], un[1]); x.strokeStyle = INK; x.lineWidth = bz * 2 + 16; x.stroke(); x.strokeStyle = dunkel(s.kopf, 0.86); x.lineWidth = bz * 2; x.stroke(); }
   // 2) Oberkörper (gekippt um die Hüfte)
   x.save(); x.translate(0, G.hip); x.rotate(G.kipp); x.translate(0, -G.hip);
   const sy = P.sy + G.bob, unten = G.hip + 12, bw = P.bw, bwh = P.bwh;
@@ -182,12 +199,15 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     for (const [o, f] of [["jacke", s.jacke], ["weste", s.weste]]) if (f) { const lg = o === "weste" ? unten - 6 : unten + 6, innen = o === "weste" ? bw * 0.42 : bw * 0.36;
       for (const d of [-1, 1]) pfad(x, `M${d * (bw + 4)} ${sy + 8} Q${d * (bw - 14)} ${sy - 2} ${d * innen} ${sy - 4} L${d * (innen - 4)} ${lg} Q${d * (bwh + 4)} ${lg + 8} ${d * (bwh + 14)} ${lg - 4} Z`, verlauf(x, f, d * bw, sy, d * innen, lg, 0.2, 0.78), INK, 9);
       if (o === "jacke") { linie(x, [-bw - 4, lg - 34, -innen + 2, lg - 34], 6); linie(x, [bw + 4, lg - 34, innen - 2, lg - 34], 6); } }
+  } else if (FIGURSTIL.neu && (s.jacke || s.weste)) { const f = s.jacke || s.weste, lg = s.jacke ? unten + 6 : unten - 6;   // Jacke/Weste auch von hinten
+    pfad(x, `M${-bw - 4} ${sy + 8} Q0 ${sy - 24} ${bw + 4} ${sy + 8} L${bwh + 14} ${lg - 4} Q0 ${lg + 20} ${-bwh - 14} ${lg - 4} Z`, verlauf(x, f, -bw, sy, bw, lg, 0.14, 0.76), INK, 9); linie(x, [0, sy + 30, 0, lg - 14], 4, dunkel(f, 0.6)); if (s.jacke) linie(x, [-bwh - 4, lg - 34, bwh + 4, lg - 34], 6);
   } else if (s.kapuze || s.jacke) pfad(x, `M${-bw * 0.7} ${sy - 4} Q0 ${sy + 40} ${bw * 0.7} ${sy - 4} Q0 ${sy - 30} ${-bw * 0.7} ${sy - 4} Z`, s.jacke || s.hemd, INK, 7);
   x.restore();
   // 3) Arme + Hände (Punkte sind schon gekippt)
-  for (const n of ["R", "L"]) { const a = G.arme[n]; x.beginPath(); x.moveTo(a.s[0], a.s[1]); x.quadraticCurveTo(a.c[0], a.c[1], a.h[0], a.h[1]); x.strokeStyle = INK; x.lineWidth = lw; x.stroke();
-    if (a.art === "tasche") { bogen(x, [a.h[0] - 18 * a.dir, a.h[1] - 4], [a.h[0], a.h[1] - 16], [a.h[0] + 18 * a.dir, a.h[1] + 2], 9); continue; }
-    const ang = Math.atan2(a.h[1] - a.c[1], a.h[0] - a.c[0]) - Math.PI / 2; hand(x, a.h[0], a.h[1], ang, a.art, s.kind ? 1 : 1.12); }
+  const armZug = (n) => { const a = G.arme[n]; x.beginPath(); x.moveTo(a.s[0], a.s[1]); x.quadraticCurveTo(a.c[0], a.c[1], a.h[0], a.h[1]); x.strokeStyle = INK; x.lineWidth = lw; x.stroke();
+    if (a.art === "tasche") { bogen(x, [a.h[0] - 18 * a.dir, a.h[1] - 4], [a.h[0], a.h[1] - 16], [a.h[0] + 18 * a.dir, a.h[1] + 2], 9); return; }
+    const ang = Math.atan2(a.h[1] - a.c[1], a.h[0] - a.c[0]) - Math.PI / 2; hand(x, a.h[0], a.h[1], a.finger ? ang + (Math.PI - ((ang + 4 * Math.PI) % (2 * Math.PI))) * a.finger : ang, a.art, s.kind ? 1 : 1.12); };
+  for (const n of ["R", "L"]) if (!G.arme[n].vorn) armZug(n);
   // 4) Kopf
   const [kx, ky] = G.kopf, kr = P.kr; x.save(); x.translate(kx, ky); x.rotate(G.kipp * 0.5 + p.kopfNeig * 0.45 * (seite >= 0 ? 1 : -1)); x.translate(-kx, -ky);
   const H = (d) => { x.save(); x.translate(kx, ky); x.scale(k, k); x.translate(-350, -300); d(); x.restore(); };   // Designraum der Frisur
@@ -197,7 +217,8 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
   const kg = x.createRadialGradient(kx - kr * 0.3, ky - kr * 0.36, kr * 0.1, kx, ky, kr * 1.05); kg.addColorStop(0, "#ffffff"); kg.addColorStop(0.66, s.kopf); kg.addColorStop(1, dunkel(s.kopf, 0.84));
   kreis(x, kx, ky, kr, kg, 10);
   if (hinten) {   // Hinterkopf: Haare decken den Kopf ab
-    if (s.haare && fr !== "glatze") { x.save(); x.beginPath(); x.arc(kx, ky, kr - 5, 0, 7); x.clip(); x.fillStyle = verlauf(x, fh, kx - kr, ky - kr, kx + kr, ky + kr, 0.1, 0.75); x.fillRect(kx - kr, ky - kr, 2 * kr, kr * 1.45); x.restore(); kreis(x, kx, ky, kr, null, 10); }
+    if (s.haare && fr !== "glatze") { x.save(); x.beginPath(); x.arc(kx, ky, kr - 5, 0, 7); x.clip(); x.fillStyle = verlauf(x, fh, kx - kr, ky - kr, kx + kr, ky + kr, 0.1, 0.75); if (FIGURSTIL.neu) { x.beginPath(); x.moveTo(kx - kr, ky - kr); x.lineTo(kx + kr, ky - kr); x.lineTo(kx + kr, ky + kr * 0.45); x.quadraticCurveTo(kx + kr * 0.55, ky + kr * 0.98, kx, ky + kr * 0.8); x.quadraticCurveTo(kx - kr * 0.55, ky + kr * 0.98, kx - kr, ky + kr * 0.45); x.closePath(); x.fill(); }
+      else x.fillRect(kx - kr, ky - kr, 2 * kr, kr * 1.45); x.restore(); kreis(x, kx, ky, kr, null, 10); }
     if (HINTEN[fr] && s.haare) H(() => pfad(x, HINTEN[fr], verlauf(x, fh, 300, 100, 600, 500, 0.15, 0.7), INK, 10));
   }
   if (s.bart && !hinten) H(() => { const bf = s.bart === true ? "#d6d2cc" : s.bart; pfad(x, "M176 320 Q170 420 230 462 Q290 500 350 498 Q410 500 470 462 Q530 420 524 320 Q500 392 440 390 Q400 420 350 416 Q300 420 260 390 Q200 392 176 320 Z", verlauf(x, bf, 200, 320, 500, 500, 0.3, 0.82), INK, 9);
@@ -231,6 +252,7 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.nikolaus) { pfad(x, "M180 214 Q200 40 380 60 Q520 80 600 200 Q520 150 470 170 Q500 210 520 214 Z", "#e2283a", INK, 10); pfad(x, "M168 200 Q350 170 532 200 L532 246 Q350 214 168 246 Z", "#ffffff", INK, 9); kreis(x, 606, 206, 34, "#ffffff", 9); }
     x.restore(); });
   x.restore();
+  for (const n of ["R", "L"]) if (G.arme[n].vorn && !hinten) armZug(n);   // Hand vor dem Gesicht (Finger am Mund, Hand am Kinn)
   // 5) Symbole am Kopf
   const sym = [...(GES[p.ges]?.extra ?? []).filter(e => !["glanz", "traenen", "ringe"].includes(e)), ...(p.symbol ? [].concat(p.symbol) : [])];
   for (const e of sym) symbol(x, e, kx, ky, kr, t); };
@@ -239,13 +261,14 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
 const gesicht = (x, kx, ky, k, kr, s, p, t) => { const g = { ...(GES[p.ges] ?? GES.froh) }; if (p.mund) g.mund = GES[p.mund]?.mund ?? p.mund;
   const seite = p.seite, fx = seite * kr * 0.28; x.save(); x.translate(kx + fx, ky); x.scale(k, k); x.lineCap = x.lineJoin = "round";
   const bx = (p.blickX ?? g.blickX ?? 0) + seite * 0.5, byy = p.blickY ?? g.blickY ?? 0, pup = g.pupille ?? 1;
-  const blink = p.blinzeln !== false && ((t + (s.seed ?? 0)) % (3.1 + (s.seed ?? 0) % 1.7)) < 0.12;
+  const neu = FIGURSTIL.neu, lidZu = neu && p.blinzeln !== false ? p.lid ?? 0 : 0, hebt = (p.nick ?? 0) * 8 - lidZu * 4;
+  const blink = !neu && p.blinzeln !== false && ((t + (s.seed ?? 0)) % (3.1 + (s.seed ?? 0) % 1.7)) < 0.12;
   const augen = Array.isArray(g.augen) ? g.augen : [g.augen, g.augen];
   // Wangen
   if (g.wangen) { x.fillStyle = `rgba(242,130,130,${0.32 * g.wangen})`; for (const d of [-1, 1]) { x.beginPath(); x.ellipse(d * 92, 54, 24, 12, 0, 0, 7); x.fill(); } }
   if (g.extra?.includes("ringe")) { x.strokeStyle = "rgba(110,80,130,0.5)"; x.lineWidth = 6; for (const d of [-1, 1]) { x.beginPath(); x.arc(d * 58, 26, 22, 0.2 * Math.PI, 0.8 * Math.PI); x.stroke(); } }
   for (let i = 0; i < 2; i++) { const d = i ? 1 : -1, ex = d * 58, ey = 0, schmal = 1 - Math.abs(seite) * (d * seite < 0 ? 0.22 : 0); let art = augen[i];
-    if (blink && ["offen", "halb", "weit", "traurig"].includes(art)) art = "blinzeln";
+    if ((blink || lidZu > 0.75) && ["offen", "halb", "weit", "traurig"].includes(art)) art = "blinzeln";
     x.save(); x.translate(ex, ey); x.scale(schmal, 1);
     const weiss = (rx, ry) => ellipse(x, 0, 0, rx, ry, "#ffffff", 7);
     const pupille = (r) => { const ox = bx * 9 + 5, oy = byy * 9 + 5; kreis(x, ox, oy, r * pup, INK, 0); kreis(x, ox + 4, oy - 4, 3.6, "#ffffff", 0); };
@@ -263,9 +286,11 @@ const gesicht = (x, kx, ky, k, kr, s, p, t) => { const g = { ...(GES[p.ges] ?? G
     else if (art === "x") { linie(x, [-16, -16, 16, 16], 8); linie(x, [16, -16, -16, 16], 8); }
     else if (art === "stern") stern(x, 0, 0, 28, "#ffd23a", 5);
     else if (art === "spirale") { x.beginPath(); for (let a = 0; a < 14; a += 0.2) { const r = a * 1.9; x.lineTo(Math.cos(a + t * 6) * r, Math.sin(a + t * 6) * r); } x.strokeStyle = INK; x.lineWidth = 5; x.stroke(); }
+    if (lidZu > 0.02 && ["offen", "halb", "weit", "traurig"].includes(art)) { const [rx, ry] = art === "weit" ? [27, 33] : art === "offen" ? [21, 28] : [21, 26], uy = -ry + 2 * ry * lidZu;   // Lid fährt über das Auge
+      x.save(); x.beginPath(); x.ellipse(0, 0, rx + 1, ry + 1, 0, 0, 7); x.clip(); x.fillStyle = dunkel(s.kopf, 0.8); x.fillRect(-40, -44, 80, uy + 44); linie(x, [-40, uy, 40, uy], 7); x.restore(); ellipse(x, 0, 0, rx, ry, null, 7); }
     x.restore();
     // Augenbraue
-    const [hb, nb] = i ? [g.brauen[2], g.brauen[3]] : [g.brauen[0], g.brauen[1]], by = -54 - hb;
+    const [hb, nb] = i ? [g.brauen[2], g.brauen[3]] : [g.brauen[0], g.brauen[1]], by = -54 - hb - hebt;
     const innen = [ex - d * 30, by + nb * 14], aussen = [ex + d * 32, by - nb * 14]; bogen(x, innen, [ex, Math.min(innen[1], aussen[1]) - 10], aussen, 10);
   }
   if (g.extra?.includes("traenen")) for (const d of [-1, 1]) { x.fillStyle = "#5ab8f0"; x.strokeStyle = INK; x.lineWidth = 4; const w = Math.sin(t * 8 + d) * 3; x.beginPath(); x.moveTo(d * 58 - 10, 14); x.quadraticCurveTo(d * 64 + w, 80, d * 58 + 10, 150); x.lineTo(d * 58 + 26, 150); x.quadraticCurveTo(d * 74 + w, 80, d * 58 + 10, 14); x.closePath(); x.fill(); x.stroke(); }
@@ -273,7 +298,12 @@ const gesicht = (x, kx, ky, k, kr, s, p, t) => { const g = { ...(GES[p.ges] ?? G
   if (s.nase) ellipse(x, 0, 36, 24, 22, s.nase === true ? "#ff2a3a" : s.nase, 6);
   // Mund
   const m = g.mund, my = 84; x.save(); x.translate(seite * 6, 0);
-  if (m === "laecheln") bogen(x, [-42, my - 10], [0, my + 26], [44, my - 14], 9);
+  const mf = neu && (p.spricht || p.ges === "reden") ? p.mundform : null;
+  if (mf) { const e = ({ lachen: 9, froh: 7, grinsen: 9, begeistert: 9, stolz: 6, zwinkern: 7, cool: 5, reden: 5, idee: 7, schadenfroh: 7, traurig: -8, weinen: -9, angst: -6, panik: -6, schwitzen: -5, wuetend: -5, schreien: -5 })[p.ges] ?? 0, bb = mf.w / 2, hh = mf.h;
+    if (hh < 6) bogen(x, [-bb, my + 2 - e], [0, my + 6 + e], [bb, my + 2 - e], 9);
+    else { const d = `M${-bb} ${my + 2 - e} Q0 ${my - 5 - Math.max(0, -e)} ${bb} ${my + 2 - e} Q${bb * 0.95} ${my + hh} 0 ${my + hh + 2} Q${-bb * 0.95} ${my + hh} ${-bb} ${my + 2 - e} Z`; pfad(x, d, "#3a1218", null, 0); x.save(); x.clip(new Path2D(d));
+      if (mf.u && hh > 18) ellipse(x, 0, my + hh + 1, bb * 0.62, hh * 0.36, "#ef6a7a", 0); if (mf.z) { x.fillStyle = "#ffffff"; x.fillRect(-bb, my - 10, bb * 2, 10 + Math.min(9, hh * 0.45)); } x.restore(); pfad(x, d, null, INK, 7); } }
+  else if (m === "laecheln") bogen(x, [-42, my - 10], [0, my + 26], [44, my - 14], 9);
   else if (m === "smirk") { bogen(x, [-48, my - 6], [0, my + 18], [54, my - 24], 9); pfad(x, `M-20 ${my + 4} Q10 ${my + 14} 40 ${my - 12} Q10 ${my + 2} -20 ${my + 4} Z`, "#ffffff", INK, 5); bogen(x, [50, my - 26], [58, my - 26], [60, my - 16], 6); }
   else if (m === "grinsen") { pfad(x, `M-52 ${my - 14} Q0 ${my + 52} 52 ${my - 14} Z`, INK, INK, 6); pfad(x, `M-44 ${my - 10} L44 ${my - 10} L38 ${my + 6} L-38 ${my + 6} Z`, "#ffffff", null, 0); }
   else if (m === "lachen") { pfad(x, `M-56 ${my - 18} Q0 ${my + 80} 56 ${my - 18} Z`, INK, INK, 6); x.save(); x.clip(new Path2D(`M-56 ${my - 18} Q0 ${my + 80} 56 ${my - 18} Z`)); ellipse(x, 0, my + 36, 30, 20, "#ef6a7a", 0); x.fillStyle = "#fff"; x.fillRect(-50, my - 20, 100, 14); x.restore(); }
@@ -322,11 +352,27 @@ export const figur2d = (o = {}) => { const s = spec(o); s.seed = (SEED++ * 0.737
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: schattenTex(), transparent: true, depthWrite: false, opacity: 0.85 })); blob.position.y = 0.03; f.add(blob);
   f.userData = { zwei: true, s, p: { ...NULLPOSE }, mesh, c, x: c.getContext("2d"), tex, mat, blob, schluessel: "", skala: s.sk, kopfG: new THREE.Object3D(), armL: new THREE.Object3D(), armR: new THREE.Object3D(), koerper: new THREE.Object3D() };
   f.add(f.userData.kopfG, f.userData.armL, f.userData.armR, f.userData.koerper);
+  if (FIGURSTIL.neu) { const sg = geo.clone().rotateX(-Math.PI / 2), sm = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: tex, color: 0x05070f, transparent: true, opacity: 0.34, depthWrite: false, alphaTest: 0.03, side: THREE.DoubleSide, toneMapped: false }));   // Schlagschatten: dieselbe Zeichnung liegt am Boden
+    sm.layers.set(1); sm.renderOrder = 1; sm.position.y = 0.05; f.add(sm); f.userData.schlag = sm; f.userData.proben = []; }
   f.scale.setScalar(0.9 * s.sk); return f; };
 let SCHATTEN = null;
 const schattenTex = () => { if (SCHATTEN) return SCHATTEN; const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(0,0,0,0.6)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return SCHATTEN = new THREE.CanvasTexture(c); };
 
-export const pose2d = (f, o = {}) => { f.userData.p = { ...NULLPOSE, ...o }; };
+// Zeit, Wortzeiten und Schattenrichtung setzt folge.js (neuer Look)
+export const LEBEN = { t: 0, probe: -1, spur: null, betont: [], sonne: null };
+export const pose2d = (f, o = {}) => { const u = f.userData; if (!FIGURSTIL.neu) { u.p = { ...NULLPOSE, ...o }; return; }
+  let p = { ...NULLPOSE, ...o, zR: o.zielR ?? null, zL: o.zielL ?? null, gR: o.zielR ? 1 : 0, gL: o.zielL ? 1 : 0 };
+  if (LEBEN.probe >= 0) { u.proben[LEBEN.probe] = p; u.p = p; return; }
+  const t = LEBEN.t, sd = u.s.seed;
+  if (u.proben.length) { const pr = u.proben; for (let i = 0; i < Bw.N; i++) if (!pr[i]) pr[i] = null; pr[Bw.VOR] = p; for (let i = Bw.VOR + 1; i < Bw.N; i++) pr[i] ??= pr[i - 1]; for (let i = Bw.VOR - 1; i >= 0; i--) pr[i] ??= pr[i + 1];
+    const g = Bw.glaetten(p, pr); g.zR ??= pr.find(q => q.zR)?.zR ?? null; g.zL ??= pr.find(q => q.zL)?.zL ?? null; p = g; }
+  // Leben im Stand: Atmen, Gewicht verlagern, Lider, Blicksprünge
+  const angst = ["angst", "panik", "geschockt", "schwitzen"].includes(p.ges), schlaeft = p.liegen > 0.5 || p.ges === "schlaf"; p.atmen = (angst ? 1.4 : 0.7) * t + sd * 2; p.atem = Math.sin(2 * Math.PI * (angst ? 0.5 : 0.25) * t + sd * 5);
+  if (!schlaeft) { p.kipp += 0.016 * Math.sin(2 * Math.PI * 0.11 * t + sd * 4) + 0.009 * Math.sin(2 * Math.PI * 0.19 * t + sd * 9); p.kopfNeig += 0.05 * Math.sin(2 * Math.PI * 0.13 * t + sd * 7); }
+  p.lid = Math.max(Bw.lid(t, sd, angst ? 5.5 : 3.2), p.wechsel === null || p.wechsel === undefined ? 0 : Bw.lidAt(p.wechsel + 0.085));
+  if (p.blickX === null && !angst && !Array.isArray(GES[p.ges]?.augen) && GES[p.ges]?.blickX === undefined) p.blickX = Bw.blickSprung(t, sd);
+  if (p.spricht || p.ges === "reden") { p.mundform = LEBEN.spur ? Bw.mundBei(LEBEN.spur, t) : null; p.nick = Bw.nicken(LEBEN.betont, t); if (p.mundform === null && p.ges === "reden") p.ges = "froh"; }
+  u.stauch = Bw.stauchen(p.wechsel, p.schock) + 0.006 * p.atem; u.p = p; };
 
 // Ausrichten zur Kamera: Pappfigur dreht sich um die Hochachse zur Kamera und neigt sich leicht nach oben; Blickseite aus der Drehung der Figur
 const V1 = new THREE.Vector3();
@@ -335,20 +381,25 @@ export const ausrichten = (f, cam) => { const u = f.userData, m = u.mesh; f.upda
   const fy = f.rotation.y, fwdX = Math.sin(fy), fwdZ = Math.cos(fy), tx = dx / dist, tz = dz / dist;
   const vorn = fwdX * tx + fwdZ * tz, rechts = fwdX * tz - fwdZ * tx;   // Bild-rechts = (tz, −tx)
   const p = u.p; p.hinten = vorn < -0.35; p.seite = p.seite ?? Math.max(-1, Math.min(1, (p.hinten ? -1 : 1) * rechts * 1.25 + p.kopfDreh * 0.8));
+  if (FIGURSTIL.neu) { const q = u.stauch ?? 0; m.scale.set(1 / (1 + q), 1 + q, 1);
+    if (u.schlag) { const so = LEBEN.sonne; u.schlag.visible = !!so && !p.liegen; if (so) { const wy = Math.atan2(so.x, so.z) - fy; u.schlag.rotation.y = wy; u.schlag.scale.set(1, 1, Math.min(1.5, so.lang)); } } }
   const sk = f.scale.y || 1, dy = cam.position.y - (wp.y + 2.6 * sk), pitch = Math.atan2(dy, dist);
   m.rotation.set(0, 0, 0); m.rotation.y = yaw - fy; m.rotation.x = -Math.max(-0.5, Math.min(0.7, pitch)) * 0.55; m.position.set(0, 0, 0);
   if (p.liegen > 0.5) {   // liegend: Kopf zeigt (wie bei den Blockfiguren) nach lokal −z
     const hs = -(fwdX * tz - fwdZ * tx); p.liegeWinkel = hs >= 0 ? Math.PI / 2 : -Math.PI / 2; m.rotation.x = -Math.max(0, Math.min(0.9, pitch)) * 0.8;
     m.position.set(0, (0.55 - 520 * U * Math.cos(m.rotation.x)) , -2.8); }
   else p.liegeWinkel = 0;
-  m.updateMatrixWorld(true); };
+  m.updateMatrixWorld(true);
+  if (FIGURSTIL.neu) for (const k of ["zR", "zL"]) if (p[k]?.isVector3) { const v = m.worldToLocal(p[k].clone()); p[k] = [v.x / U, -v.y / U]; } };
 
 // Punkt der Zeichnung (Design) → Welt
 const designZuWelt = (f, px, py) => { const m = f.userData.mesh, p = f.userData.p; let x = px, y = py;
   if (p.liegeWinkel) { const a = p.liegeWinkel, cx = 0, cy = -520; const dx = x - cx, dy = y - cy; x = cx + dx * Math.cos(a) - dy * Math.sin(a); y = cy + dx * Math.sin(a) + dy * Math.cos(a); }
   return m.localToWorld(new THREE.Vector3(x * U, -y * U, 0.03)); };
 export const handPos2d = (f, rechts = true, cam) => { if (cam) ausrichten(f, cam); const G = layout(f.userData.s, f.userData.p), a = G.arme[rechts ? "R" : "L"]; return designZuWelt(f, a.h[0], a.h[1]); };
-export const kopfPos2d = (f, cam) => { if (cam) ausrichten(f, cam); const G = layout(f.userData.s, f.userData.p); return designZuWelt(f, G.kopf[0], G.kopf[1]); };
+export const kopfPos2d = (f, cam) => { if (cam) ausrichten(f, cam);
+  if (FIGURSTIL.neu && !f.userData.p.liegeWinkel) { const u = f.userData, m = u.mesh, sx = m.scale.x, sy = m.scale.y, rx = m.rotation.x; m.scale.set(1, 1, 1); m.rotation.x = 0; m.updateMatrixWorld(true); const P = u.s.kind ? PROP.kind : PROP.erw;   // ruhiger Punkt für die Kamera: ohne Nicken, Atmen, Federn (sonst wackelt das Bild)
+    const v = designZuWelt(f, 0, P.ky - u.p.huepf / U - (u.p.sitz > 0.5 ? 20 : 0)); m.scale.set(sx, sy, 1); m.rotation.x = rx; m.updateMatrixWorld(true); return v; } const G = layout(f.userData.s, f.userData.p); return designZuWelt(f, G.kopf[0], G.kopf[1]); };
 
 // Licht: Pappfiguren sind ungeschattet (flacher Zeichenstil); Helligkeit/Farbe folgt grob dem Szenenlicht (Tag/Abend/Nacht)
 export const LICHT = { wert: null };
@@ -360,15 +411,19 @@ const lichtFarbe = (welt) => { if (LICHT.wert) return LICHT.wert; const h = welt
 const sticker = (sc) => { const r = Math.max(2, 8 * sc), d = (dx, dy) => `drop-shadow(${dx.toFixed(1)}px ${dy.toFixed(1)}px 0 #ffffff)`;
   return [d(r, 0), d(-r, 0), d(0, r), d(0, -r), `drop-shadow(0 ${(r * 0.9).toFixed(1)}px ${(r * 1.8).toFixed(1)}px rgba(10,8,20,0.5))`].join(" "); };
 export const alle = (figuren, cam, t, welt) => { const lf = lichtFarbe(welt);
-  for (const f of figuren) { const u = f.userData; if (!u.zwei || !f.visible) continue; ausrichten(f, cam); u.mat.color.copy(lf);
+  for (const f of figuren) { const u = f.userData; if (!u.zwei || !f.visible) continue; ausrichten(f, cam); u.mat.color.copy(lf); if (FIGURSTIL.neu) { u.kante = LEBEN.kante; u.blob.scale.setScalar(0.72); }
     const p = u.p, blinkPhase = ((t + u.s.seed) % (3.1 + u.s.seed % 1.7)) < 0.12;
-    const key = JSON.stringify(p) + (blinkPhase ? "b" : "") + (needsT(u.s, p) ? Math.round(t * 30) : "");
+    const key = (FIGURSTIL.neu ? (u.kante ?? "") : "") + JSON.stringify(p, FIGURSTIL.neu ? (k, v) => (typeof v === "number" ? Math.round(v * 500) / 500 : k === "wechsel" ? undefined : v) : undefined) + (blinkPhase ? "b" : "") + (needsT(u.s, p) ? Math.round(t * 30) : "");
     if (key !== u.schluessel) { u.schluessel = key; const x = u.x, c = u.c, sc = c.width / BW; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
       x.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc);
       if (FIGURSTIL.comic) { const o = u.off ?? (u.off = Object.assign(document.createElement("canvas"), { width: c.width, height: c.height })), ox = o.getContext("2d");
         ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, o.width, o.height); ox.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc);
         if (p.liegeWinkel) { ox.translate(0, -520); ox.rotate(p.liegeWinkel); ox.translate(0, 520); }
         zeichneFigur(ox, u.s, p, t); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = sticker(sc); x.drawImage(o, 0, 0); x.filter = "none"; }
+      else if (FIGURSTIL.neu && u.kante) { const mk = () => Object.assign(document.createElement("canvas"), { width: c.width, height: c.height }), o = u.off ?? (u.off = mk()), ox = o.getContext("2d"), e = u.off2 ?? (u.off2 = mk()), ex = e.getContext("2d");
+        ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, o.width, o.height); ox.setTransform(sc, 0, 0, sc, -BOX.x0 * sc, -BOX.y0 * sc); if (p.liegeWinkel) { ox.translate(0, -520); ox.rotate(p.liegeWinkel); ox.translate(0, 520); } zeichneFigur(ox, u.s, p, t);
+        ex.globalCompositeOperation = "copy"; ex.drawImage(o, 0, 0); ex.globalCompositeOperation = "source-in"; ex.fillStyle = u.kante; ex.fillRect(0, 0, e.width, e.height);
+        x.setTransform(1, 0, 0, 1, 0, 0); const rr = 5.5 * sc; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; x.drawImage(e, Math.cos(a) * rr, Math.sin(a) * rr); } x.drawImage(o, 0, 0); }
       else { if (p.liegeWinkel) { x.translate(0, -520); x.rotate(p.liegeWinkel); x.translate(0, 520); } zeichneFigur(x, u.s, p, t); }
       u.tex.needsUpdate = true; }
     u.blob.visible = !p.liegen; } };

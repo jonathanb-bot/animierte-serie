@@ -15,6 +15,7 @@
 //              (x −60…60, z 40…80), Gegenufer (−z) mit Pappeln. RHEIN.BOOTE: 6 Sturmboote weiter flussab (x 300…340) für „ganz woanders“.
 import { THREE, RoundedBoxGeometry, scene } from "./welt.js";
 import * as O from "./objekte.js";
+import { gras } from "./look.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 const mat = (c, r = 0.8, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 const bx = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
@@ -124,10 +125,11 @@ export const schlauchboot = ({ farbe = "#4a5236" } = {}) => { const g = new THRE
 
 // ---------- Hecken (Bocage): dichte Buschwälle aus Kugeln, als InstancedMesh ----------
 const heckenWall = (g, punkte, saat, farbe = "#3e7a34") => { const r = zufall(saat), geoK = new THREE.IcosahedronGeometry(1, 2);
-  const n = punkte.length * 3, m1 = new THREE.InstancedMesh(geoK, mat(farbe, 0.9), n); const c = new THREE.Color(), M = new THREE.Matrix4(); let i = 0;
+  const n = punkte.length * 3, m1 = new THREE.InstancedMesh(geoK, mat("#ffffff", 0.9), n);   // Weiß: Farbe steckt schon in setColorAt (sonst doppelt multipliziert = fast schwarz)
+  const c = new THREE.Color(), M = new THREE.Matrix4(); let i = 0;
   for (const [x, z] of punkte) for (let k = 0; k < 3; k++) { const s = 1.6 + r() * 1.3; M.compose(new THREE.Vector3(x + (r() - 0.5) * 1.6, 1.0 + k * 1.5 + r() * 0.6, z + (r() - 0.5) * 1.6), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.9, s));
     m1.setMatrixAt(i, M); c.set(farbe).multiplyScalar(0.75 + r() * 0.45); m1.setColorAt(i, c); i++; }
-  m1.castShadow = true; m1.receiveShadow = true; g.add(m1); return m1; };
+  m1.userData.laub = true; m1.castShadow = true; m1.receiveShadow = true; g.add(m1); return m1; };
 const linie = (x0, z0, x1, z1, schritt = 2.2) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / schritt)); return Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n]); };
 const giebelhaus = ({ breite = 16, tiefe = 10, hoehe = 7, wand = "#d8ccb0", dach = "#4a4a52", saat = 3 } = {}) => { const g = new THREE.Group();
   const wt = canvasTex(256, 256, (x, w, h) => { const r = zufall(saat); x.fillStyle = wand; x.fillRect(0, 0, w, h);
@@ -192,6 +194,9 @@ export const NORMANDIE = (() => {
     p.position.set(x, 0, z); p.rotation.y = Math.PI + (r() - 0.5) * 0.08; p.scale.setScalar(0.92); p.visible = false; g.add(p); R.ATTRAPPEN.push(p); }
   R.zeige = (n) => R.ATTRAPPEN.forEach((p, i) => p.visible = i < n);
   R.zeige(0);
+  // Gras (nur neuer Look): Wiese ohne Hecke und Einfahrt, dazu der Hof bis zum Weg
+  gras(g, { x0: -59, x1: 59, z0: -49, z1: 49, n: 15000, frei: (x, z) => !(x < -56 && z > 26 && z < 38) });
+  gras(g, { x0: -98, x1: -66, z0: 14, z1: 50, n: 3800, saat: 33, frei: (x, z) => (x < -83 || x > -68) && !(x < -95.5) && !(x < -90 && Math.abs(z - 30) < 2.4) });
   return R; })();
 
 // ---------- RHEIN ----------
@@ -214,4 +219,5 @@ export const RHEIN = (() => {
   for (const [x, z] of [[-30, 104], [-10, 108], [30, 104]]) { const t = zelt(); t.position.set(x, 0, z); t.rotation.y = r(); g.add(t); }
   // Weiter flussab („ganz woanders“): Sturmboote auf dem Wasser
   R.BOOTE = []; for (let i = 0; i < 6; i++) { const b = schlauchboot(); b.position.set(300 + (i % 3) * 16, 0.05, 20 - Math.floor(i / 3) * 18 - i * 2); b.rotation.y = Math.PI; g.add(b); R.BOOTE.push(b); }
+  gras(g, { x0: -90, x1: 90, z0: 38, z1: 118, n: 11000, saat: 51 });
   return R; })();
