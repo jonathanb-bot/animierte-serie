@@ -46,6 +46,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.ref }}
+          # nur die nötigen Ordner (22.12.: das ganze Projekt, über 2 GB, brauchte 8–17 min pro Rechner)
+          sparse-checkout: |
+            block/bibliothek-2d
+            block/${{ github.event.inputs.folge }}
       - id: p
         run: |
           set -eo pipefail
@@ -72,6 +76,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.ref }}
+          # nur die nötigen Ordner (22.12.: das ganze Projekt, über 2 GB, brauchte 8–17 min pro Rechner)
+          sparse-checkout: |
+            block/bibliothek-2d
+            block/${{ github.event.inputs.folge }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -118,6 +126,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.ref }}
+          # nur die nötigen Ordner (22.12.: das ganze Projekt, über 2 GB, brauchte 8–17 min pro Rechner)
+          sparse-checkout: |
+            block/bibliothek-2d
+            block/${{ github.event.inputs.folge }}
       - uses: actions/download-artifact@v4
         with:
           path: stuecke
