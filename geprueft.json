@@ -2616,6 +2616,12 @@
    "bild_s": 77.6,
    "ton_s": 77.61,
    "lufs": -16.5
+  },
+  "taeglich/block-b21.mp4": {
+   "ok": true,
+   "bild_s": 86.0,
+   "ton_s": 85.99,
+   "lufs": -17.3
   }
  },
  "serien": {
@@ -3092,6 +3098,10 @@
   "block-b20-en": {
    "titel": "My parents were my kids for a whole day",
    "datei": "taeglich/block-b20-en.mp4"
+  },
+  "block-b21": {
+   "titel": "Vier Soldaten hoben einen 30-Tonnen-Panzer hoch",
+   "datei": "taeglich/block-b21.mp4"
   }
  },
  "taeglich_staffeln": {
