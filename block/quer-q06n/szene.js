@@ -496,7 +496,7 @@ sh(E[38] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, Z_WEHE + 10) }); 
   nahK(q, ich, 5.4, -0.8, -0.2, 42); });
 // 39 „Danke fürs Ablenken. Gruß, K.“ (Zettel groß)
 sh(E[39] + 0.3, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, Z_WEHE + 10) }); busStecken(); BUS.updateMatrixWorld(true); const seite = BUS.localToWorld(V(3.6, 0, 1)); seite.y = 0.06; stell(ich, seite, richt(seite, BUS.position) + Math.PI, { ges: "angst", armR: 2.4, armRz: 0.2 });
-  ZT.visible = true; ZT.position.copy(Fg.handPos(ich, true)).add(V(0, 0.6, 0)); ZT.rotation.set(0, ich.rotation.y, 0); ich.updateMatrixWorld(true); const r = V(Math.sin(ich.rotation.y), 0, Math.cos(ich.rotation.y)); ZT.position.addScaledVector(r, 0.7); const z = ZT.position.clone();
+  ZT.visible = true; ZT.position.copy(Fg.handPos(ich, true)).add(V(0, 0.6, 0)); ZT.rotation.set(0, ich.rotation.y, 0); ich.updateMatrixWorld(true); const r = V(Math.sin(ich.rotation.y), 0, Math.cos(ich.rotation.y)); ZT.position.copy(ich.position).addScaledVector(r, 1.0).add(V(-r.z * 1.15, 3.9, r.x * 1.15)); const z = ZT.position.clone();
   kamera.fahrt(q, z.clone().addScaledVector(r, 2.6).add(V(0, 0.15, 0)), z.clone().addScaledVector(r, 2.2).add(V(0, 0.15, 0)), z, z, 40); });
 // 40 Währenddessen schleichen ihre Leute in alle Häuser: Kellerfenster, Katzenklappe, Kamin
 sh(E[40] + 0.1, (t, q) => { const g1 = wz("Kellerfenster", 40) - 0.3, g2 = wz("Katzenklappen", 40) - 0.2, g3 = wz("Kamine", 40) - 0.2; const k = teil(t, [g1, g2, g3]); nachtAussen(t, { flocken: hausP(HAUS_YIL, 0) });
@@ -517,7 +517,7 @@ sh(E[42] + 0.1, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, Z_WEHE + 10) }); 
   nahK(q, papa, 4.6, -1.0, -0.4, 40); });
 // 43 Nur ein Wort: Pssst. (Handybildschirm groß)
 sh(E[43] + 0.4, (t, q) => { nachtAussen(t, { flocken: VP(0, 0, Z_WEHE + 10) }); stell(papa, VP(4, 0.06, Z_WEHE + 18), 0.6, { ges: "staunen", armR: 2.2, armRz: 0.4, kopfNeig: 0.3 }); telHand(papa); telText(["OPA:", "", "PSSST.", "🤫"]);
-  const z = TEL.position.clone(); const r = V(Math.sin(papa.rotation.y), 0.35, Math.cos(papa.rotation.y)).normalize(); kamera.fahrt(q, z.clone().addScaledVector(r, 2.2), z.clone().addScaledVector(r, 1.7), z, z, 38); });
+  TEL.position.copy(papa.position).add(V(Math.sin(0.6) * 0.9 - Math.cos(0.6) * 1.7, 4.9, Math.cos(0.6) * 0.9 + Math.sin(0.6) * 1.7)); const z = TEL.position.clone(); const r = V(Math.sin(papa.rotation.y), 0.35, Math.cos(papa.rotation.y)).normalize(); kamera.fahrt(q, z.clone().addScaledVector(r, 2.2), z.clone().addScaledVector(r, 1.7), z, z, 38); });
 // ===== 22:00 =====
 // 44 Papa ruft die Nachbarn an, einen nach dem anderen (läuft vor dem Haus auf und ab), Zahl der Anrufe
 sh(E[44] + 0.1, (t, q) => { nachtAussen(t, { schilder: true }); const a = (t - Z[44]) * 0.35; stell(papa, VOR(6 + Math.sin(a) * 2.5, 0.3, -2 + Math.cos(a * 1.3) * 3), Math.cos(a) > 0 ? 0.4 : Math.PI - 0.4, { ges: "reden", lauf: 1, phase: t * 5, armR: 2.7, armRz: 0.4 }); telHand(papa); telText([["YILMAZ", "BEN", "SOMMER", "PFEIFFER", "MÜLLER"][Math.floor(Math.max(0, t - Z[44]) / 1.2) % 5], "", B.T({ de: "Anruf …", en: "Calling …" })]);
@@ -743,9 +743,9 @@ sh(E[91] + 0.1, (t, q) => { const g1 = wz("schaut", 91) - 0.2, g2 = wz("klettert
   kamera.fahrt(q, DB.pos(-4.6, 3.4, 5.2), DB.pos(-4.2, 3.2, 4.6), DB.pos(0.6, 1.8, 0.6), DB.pos(0.4, 1.6, 0.4), 50); });
 // 92 Er stempelt: Letzter Schläfer: Fritz. Das Haus gehört uns. (Klemmbrett groß)
 sh(E[92] + 0.1, (t, q) => { innen(DB, 13, "#ffe8d8", 10); const ts = wz("gestempelt", 92); brettZeichnen(t > ts + 0.2); stell(pruefer, DB.pos(1.4, 0, 1.6), -2.5, { ges: t > ts ? "froh" : "ernst", armL: 1.6, armR: t > ts - 0.3 && t < ts + 0.3 ? 2.4 : 1.6 });
-  BRETT.visible = true; BRETT.position.copy(Fg.handPos(pruefer, false)).add(V(0, 0.8, 0)); BRETT.rotation.set(-0.5, pruefer.rotation.y, 0); STEMPEL.visible = true; STEMPEL.position.copy(BRETT.position).add(V(0, t > ts - 0.3 && t < ts + 0.2 ? 0.25 : 1.0, 0)); STEMPEL.rotation.y = pruefer.rotation.y;
-  if (t > wz("Das", 92)) kz(BRETT.position.clone().add(V(0, 1.6, 0)), "🏠 ✓", "#4ef07a", 1.0); const z = BRETT.position.clone(); const r = V(Math.sin(pruefer.rotation.y), 0.9, Math.cos(pruefer.rotation.y)).normalize();
-  kamera.fahrt(q, z.clone().addScaledVector(r, 2.6), z.clone().addScaledVector(r, 2.1), z, z, 40); });
+  BRETT.visible = true; BRETT.position.copy(DB.pos(1.4, 3.0, 1.6)).add(V(Math.sin(-2.5) * 1.5 + 0.5, 0, Math.cos(-2.5) * 1.5 - 0.4)); BRETT.rotation.set(-0.5, -2.5, 0, "YXZ"); STEMPEL.visible = true; { const zu = ease((t - ts + 0.35) / 0.25) * (1 - ease((t - ts - 0.2) / 0.4)); STEMPEL.position.copy(BRETT.position).add(V(-0.5 * (1 - zu) - 0.1, lerp(1.9, -0.2, zu), -0.5)); } STEMPEL.rotation.y = pruefer.rotation.y;
+  if (t > wz("Das", 92)) kz(BRETT.position.clone().add(V(0, 1.6, 0)), "🏠 ✓", "#4ef07a", 1.0); const z = BRETT.position.clone(); const r = V(Math.sin(-2.5), 0.55, Math.cos(-2.5)).normalize();
+  kamera.fahrt(q, z.clone().addScaledVector(r, 3.4), z.clone().addScaledVector(r, 2.7), z.clone().add(V(0, -0.35, 0)), z.clone().add(V(0, -0.3, 0)), 46); });
 // 93 Die ganze Straße jubelt – Krall steht allein im Schnee
 sh(E[93] + 0.1, (t, q) => { morgenAussen(t); const tc = wz("Und", 93) - 0.1; if (t < tc) { dmenge(t, { strasse: true, modus: "jubel", blick: { x: VOR(0, 0, 0).x, z: VOR(0, 0, 0).z } }); [[papa, 4, -1.4], [mama, 4.4, 1.0], [ich, 5.6, 0]].forEach(([f, x, z], i) => stell(f, VOR(x, 0.12, z), Math.PI / 2, { ges: "lachen", armL: 2.8, armR: 2.8, huepf: 0.4 * Math.max(0, Math.sin(t * 8 + i)) }));
     Rq.konfettiSetzen(t, true); Rq.konfettiW.position.copy(VOR(6, 0, 0)); kamera.fahrt(q, VOR(-0.6, 6, -8), VOR(-0.4, 6.6, -6), VOR(8, 2.6, 0), VOR(8, 2.6, 0), 56); return; }
