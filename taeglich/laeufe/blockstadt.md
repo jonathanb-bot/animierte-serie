@@ -16,6 +16,7 @@
 > - **„Ich → Familie → Stadt → Welt“ (#48)** gilt weiter, aber nur, wenn der Schritt danach etwas für dich ändert.
 > - **Nicht wiederholen:** „Opa wird blass / vor 50 Jahren“ (b14, b15, b16, b18). Opa kennt das Geheimnis höchstens in jeder fünften Folge.
 > - **Entwürfe, noch ohne Stimme und ohne Szene** (dürfen verbessert oder durch eine bessere Idee ersetzt werden): 23.12. `block/entwurf/briefkasten-morgen`, 24.12. `block/entwurf/zehn-kilo`, 25.12. `block/entwurf/kommt-nie-wieder` (Berlin 1948: vorher Fakten prüfen, auf YouTube nach ähnlichen Videos suchen, Erfundenes in der Beschreibung nennen).
+> - **Like/Abo (Jonathan 22.12.):** in jede Beschreibung (DE + EN) ein kurzer Satz, z. B. „Liken und Abonnieren kostet dich nichts und hilft mir sehr.“ / „Liking and subscribing is free and helps me a lot.“ Nicht im Video sprechen.
 > - In `verlauf.json` → `elemente` „Bauplan“ eintragen, damit die Wochenanalyse vorher/nachher vergleichen kann.
 
 > **NEUE ERZÄHLERSTIMME ZUBENELGENUBI (Jonathan 20.12., Issue #60):** In allen neuen Folgen (Blockstadt DE + EN, Querformat) spricht der Erzähler („ich“, cooler Junge) Gemini „Zubenelgenubi“ (lässig, verschmitzt, schnell, Ziel 130 Hz ± 1,5 HT, nur Auswahl, nie bearbeiten #41) statt Puck – automatisch in `block/stimme.py`. Ersetzt #47 für neue Folgen; alte Blockfiguren-Folgen behalten Puck (`ERZAEHLER=puck`). Geschichts-Folgen weiter Orus, Figurenstimmen unverändert.
