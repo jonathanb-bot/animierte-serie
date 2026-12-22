@@ -1,0 +1,59 @@
+  Erzähler Zubenelgenubi (Ziel 130 Hz ± 1.5 HT)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.0 s abgeschnitten
+    3 Zeilen zugeordnet (33 Wörter erkannt, Skript 33)
+  Abschnitt 1 Versuch 1: F0 120 Hz, Spanne 20.4 HT, Wert 0.94
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.1 s abgeschnitten
+    1 Zeilen zugeordnet (15 Wörter erkannt, Skript 15)
+  Abschnitt 2 Versuch 1: F0 119 Hz, Spanne 17.0 HT, Wert 4.30
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 26.0 s abgeschnitten
+    1 Zeilen zugeordnet (15 Wörter erkannt, Skript 15)
+  Abschnitt 2 Versuch 2: F0 123 Hz, Spanne 12.2 HT, Wert 1.13
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.8 s abgeschnitten
+    1 Zeilen zugeordnet (14 Wörter erkannt, Skript 15)
+  Abschnitt 2 Versuch 3: F0 112 Hz, Spanne 18.6 HT, Wert 5.18
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.8 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 6)
+  Abschnitt 3: papa (Orus)
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.2 s abgeschnitten
+    1 Zeilen zugeordnet (11 Wörter erkannt, Skript 11)
+  Abschnitt 4 Versuch 1: F0 134 Hz, Spanne 16.8 HT, Wert 0.30
+    Gemini (Gacrux): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.1 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 5: opa (Gacrux)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.2 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 31)
+  Abschnitt 6 Versuch 1: F0 137 Hz, Spanne 33.0 HT, Wert 0.48
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.0 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 7 Versuch 1: F0 147 Hz, Spanne 12.7 HT, Wert 5.24
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.4 s abgeschnitten
+    1 Zeilen zugeordnet (8 Wörter erkannt, Skript 8)
+  Abschnitt 7 Versuch 2: F0 142 Hz, Spanne 17.3 HT, Wert 1.15
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.7 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 8: papa (Orus)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.8 s abgeschnitten
+    3 Zeilen zugeordnet (38 Wörter erkannt, Skript 38)
+  Abschnitt 9 Versuch 1: F0 153 Hz, Spanne 29.8 HT, Wert 5.44
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.7 s abgeschnitten
+    3 Zeilen zugeordnet (38 Wörter erkannt, Skript 38)
+  Abschnitt 9 Versuch 2: F0 130 Hz, Spanne 24.4 HT, Wert -0.39
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.3 s abgeschnitten
+    3 Zeilen zugeordnet (24 Wörter erkannt, Skript 24)
+  Abschnitt 10 Versuch 1: F0 133 Hz, Spanne 18.6 HT, Wert 0.04
+Dauer 60.8 Abschnitte (F0, Spanne): [(120, 20.4), (123, 12.2), ('papa', 'Orus'), (134, 16.8), ('opa', 'Gacrux'), (137, 33.0), (142, 17.3), ('papa', 'Orus'), (130, 24.4), (133, 18.6)]
+final: Stimme 64.18 s, Video 65.66 s
