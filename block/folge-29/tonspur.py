@@ -22,6 +22,8 @@ for k in range(3): T.fx(T.Z[5] + 0.35 + k * 0.5, T.sweep(520, 760, 0.24), 0.03);
 for k in range(6): T.fx(w("zwei", 5, 0.58) + k * 0.13, T.klick(0.9), 0.045)
 for k in range(4): T.fx(w("tausend", 5, 0.78) + k * 0.1, T.klick(0.5), 0.04)
 for k in range(9): T.fx(T.Z[6] + k * 0.17, T.klick(0.4), 0.028)
+k = 0
+while T.Z[6] + k / 1.5 < w("um", 6, 0.5) - 0.15: T.fx(T.Z[6] + k / 1.5, T.boom(0.22), 0.03); k += 1   # Ball prellt (Meme-Gag)
 T.fx(w("um", 6, 0.5) + 0.4, T.boom(0.7), 0.09); T.fx(T.Z[7], T.glocke(60, 2.0), 0.045)
 T.fx(T.Z[8] + 0.7, T.sweep(300, 1100, 0.3), 0.03); flatter(T.Z[8] + 0.7, T.Z[8] + 1.5, 0.025); td = w("doch", 8, 0.5); T.fx(td + 0.15, T.sweep(1100, 300, 0.3), 0.03); flatter(td + 0.15, td + 1.2, 0.03)
 T.fx(T.Z[10] + 0.4, T.klick(0.35), 0.03); T.uhr(T.Z[11], T.E[12] - T.Z[11], 0.05)

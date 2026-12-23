@@ -56,3 +56,5 @@ Stars mit echter Aufgabe in der Geschichte (Helfer oder Gegner), Leute mit eigen
 | q16 | `zopp` (tauscht auch) | lehrer, bibliothekarin | `klassenzimmer` |
 | q17 | `gerda` (will den Drachen verhaften), `toni` | baecker, feuerwehrfrau | Bäckerei-Straße, `freizeitpark` |
 | q18 | `bob`, `bling` (kauft das Internet) | dj, influencerin | `raumstation` |
+
+**Meme-Gag für q07 (23.12.):** Silvester, alle feiern, nur einer trainiert allein Basketball: `memes.js` → `M.trainiert(…)`, 2–3 s im Hintergrund, später noch einmal an unpassender Stelle (`block/MEMES.md`).

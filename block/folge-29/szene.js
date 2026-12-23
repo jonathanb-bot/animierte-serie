@@ -4,7 +4,7 @@ import * as B from "../folge.js";
 B.neuerLook();
 await B.laden(); const { Z, E, DAUER } = B.F;
 const { ich, papa, mama, oma } = await import("../bibliothek-2d/figuren.js"); const { ROLLEN } = await import("../bibliothek-2d/rollen.js");
-const S = await import("../bausteine.js"); const G = await import("../geldregen.js"); const F = await import("../fluss.js");
+const S = await import("../bausteine.js"), M = await import("../memes.js"); const G = await import("../geldregen.js"); const F = await import("../fluss.js");
 const { V, sh, kamera, Fg, Al, Wt, Z_, THREE, T } = B; const { std, box, kug, zyl, kl, stell, richt, kopf, nahK, cut, anteil, teil, karte, O } = S;
 const wz = S.wortzeit({ regnet: "rains", eine: "one", morgen: "tomorrow", ein: "one", schild: "sign", klebt: "stuck", ich: "all", zehn: "ten", feuerwehrauto: "fire", zwei: "two", tausend: "thousand", um: "ten", und: "and", doch: "but", ihr: "her", jetzt: "now", mein: "my", drücke: "push", kein: "not", geschafft: "did", geldschein: "bill", bekommst: "get", nur: "only", steht: "says" });
 const TXT = (de, en) => T({ de, en }); const ease = B.ease, eio = B.easeIO; const BD = Al.BUNTDORF, BP = (x, z, y = 0.28) => BD.pos(x, y, z); const R = G.STUBE29, SP = R.pos; const RP = (x, y, z) => F.FLUSS.pos(70 + x, y, 27.2 + z);
@@ -13,6 +13,7 @@ const TXT = (de, en) => T({ de, en }); const ease = B.ease, eio = B.easeIO; cons
 const f_ = (o) => Fg.figur({ aufloesung: 1.0, ...o });
 const { STARS, LEUTE } = await import("../bibliothek-2d/stars.js");   // neue Figuren (23.12.): Toni Toast und Gans Gerda jubeln und hamstern mit
 const leute = ["saengerin", "toni", "postbote", "koechin", "gerda", "influencerin", "nachbarinAmira", "trainer", "verkehrskind"].map((r) => f_({ ...(STARS[r]?.opt ?? LEUTE[r]), haelt: r === "influencerin" ? "handy" : null }));
+const sportler = f_({ ...LEUTE.skater, hemd: "#e8343a", hut: null, haelt: null, brust: "11" });   // Meme-Gag (memes.js): Alle hamstern, nur einer trainiert
 const nachbar = f_({ hemd: "#3a9a6a", weste: "#e8c050", hose: "#3a3a48", haare: "#c86a2a", frisur: "locken", schnurrbart: true, haut: "#f0c8a8", schuhe: "#2a2a2a", skala: 1.02, aufloesung: 1.2 });
 
 // ---------- Dinge ----------
@@ -46,7 +47,7 @@ sh(E[5] + 0.1, (t, q) => { platz(); cut(t, Z[5]); const g = [wz("zwei", 5, 0.58)
   if (k === 1) { PO.forEach((p, i) => { legen(p, BP(38.6 + i * 2.7, 2.2 - i * 0.5), 0.35 - i * 0.7); p.userData.w(t, i * 2); }); stell(ich, BP(40.0, 0.2), 0, { ges: "lachen", armL: 1.5, armR: 1.5, handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, g[0], g[1]), BP(40.1, 12.6, 3.9), BP(40.1, 11.8, 3.7), BP(39.95, 2, 2.6), BP(39.95, 2, 2.6), 46); }
   if (k === 2) { for (let i = 0; i < 3; i++) ; legen(PZ, BP(39.2, 2)); PZ.scale.setScalar(1.2); stell(ich, BP(41.3, 2.9), -0.4, { ges: "schwindelig", armL: 1.4, armR: 1.4, handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, g[1], E[5]), BP(40.4, 13.6, 3.6), BP(40.4, 12.6, 4.6), BP(40.1, 2, 2.6), BP(40.1, 2, 3.4), 48); } });
 // 6 Die ganze Stadt kauft · um zehn sind alle Läden leer
-sh(E[6] + 0.12, (t, q) => { S.abend(); BD.brunnen.visible = false; legen(TEP, BP(40, 0, 0.3)); cut(t, Z[6]); const tu = wz("um", 6, 0.5) - 0.1; if (t < tu) { leute.forEach((f, i) => { const z = -7 - (i % 3) * 2.2, d = i % 2 ? 1 : -1, x = 34 + ((i * 1.9 + d * t * 2.6) % 15 + 15) % 15; stell(f, BP(x, z), d * 1.0, { ges: ["panik", "anstrengung", "begeistert"][i % 3], renn: 1, phase: t * 9 + i, armL: 1.2, armR: 1.2 }); if (i < TUETEN.length) legen(TUETEN[i], Fg.handPos(f, true).clone().add(V(0, -0.9, 0.2))); }); stell(ich, BP(40.2, 1.2), 0, { ges: "nervoes", armL: 0.8, armR: 0.8, handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, Z[6], tu), BP(40.4, 12.6, 5.0), BP(40.2, 11.4, 4.6), BP(40.2, -3, 2.8), BP(40.2, -3, 2.8), 52); }
+sh(E[6] + 0.12, (t, q) => { S.abend(); BD.brunnen.visible = false; legen(TEP, BP(40, 0, 0.3)); cut(t, Z[6]); const tu = wz("um", 6, 0.5) - 0.1; if (t < tu) { leute.forEach((f, i) => { const z = -7 - (i % 3) * 2.2, d = i % 2 ? 1 : -1, x = 34 + ((i * 1.9 + d * t * 2.6) % 15 + 15) % 15; stell(f, BP(x, z), d * 1.0, { ges: ["panik", "anstrengung", "begeistert"][i % 3], renn: 1, phase: t * 9 + i, armL: 1.2, armR: 1.2 }); if (i < TUETEN.length) legen(TUETEN[i], Fg.handPos(f, true).clone().add(V(0, -0.9, 0.2))); }); M.trainiert(t, sportler, BP(42.9, -4.2), -0.25, { t0: Z[6], gr: 0.75 }); stell(ich, BP(40.2, 1.2), 0, { ges: "nervoes", armL: 0.8, armR: 0.8, handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, Z[6], tu), BP(40.4, 12.6, 5.0), BP(40.2, 11.4, 4.6), BP(40.2, -3, 2.8), BP(40.2, -3, 2.8), 52); }
   else { cut(t, tu); const a = ease(anteil(t, tu + 0.35, tu + 0.55)); legen(LEER, BP(31, -18.2, 5.0 + 1.2 * (1 - a)), 0, 0, -0.08); LEER.visible = t > tu + 0.3; karte("22:00", "10:00 PM", "rot"); stell(ich, BP(33.1, -11.8), -0.2, { ges: "geschockt", armL: 1.8, armR: 1.8, handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, tu, E[6] + 0.12), BP(32.4, 1.2, 4.8), BP(32.2, -0.4, 4.6), BP(31.9, -18, 4.6), BP(31.9, -18, 4.6), 50); } });
 // 7 Immer noch eine halbe Million (Wohnzimmer, Nacht)
 sh(E[7] + 0.12, (t, q) => { stube(22, 40); cut(t, Z[7]); legen(HA, SP(0, 0, -1.6)); stell(ich, SP(0, 0, 1.6), 0, { spricht: true, ges: "panik", zielL: "stirn", handL: "offen", armR: 1.5, handR: "offen" }); karte(TXT("500.000 €", "$500,000"), "", "rot"); kamera.fahrt(q, SP(0.3, 4.0, 7.8), SP(0.2, 3.8, 7.0), SP(0, 3.0, 0), SP(0, 3.0, 0), 54); });
@@ -76,4 +77,4 @@ sh(DAUER + 1, (t, q) => { cut(t, Z[17]); const te = E[17] + 0.1; if (t < te) { s
 
 const TEILE = [BK, HA, HB, TEP, FW, ...PO, PZ, RW, SCH, TA, S1, SCHL, ...FL, ...TUETEN, LEER];
 B.start({ eigeneAutos: true, nach: () => S.nach(),
-  grund: (t) => { S.grund(t); G.regenAus(); BD.brunnen.visible = true; TA.scale.setScalar(1); PZ.scale.setScalar(1); SCH.userData.wehen(0, 0); TEILE.forEach(o => { o.visible = false; }); R.an(false); } });
+  grund: (t) => { S.grund(t); M.aus(); G.regenAus(); BD.brunnen.visible = true; TA.scale.setScalar(1); PZ.scale.setScalar(1); SCH.userData.wehen(0, 0); TEILE.forEach(o => { o.visible = false; }); R.an(false); } });

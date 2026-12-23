@@ -1,0 +1,79 @@
+{
+ "_info": "Aktuelle Memes für Blockstadt und Querformat. Jede Woche neu prüfen (python3 memes.py zeigt, was fällig ist). halt = wie viele Tage ab 'frisch_bis_basis' ein Meme noch frisch wirkt. Nur Geste und Wort übernehmen, eigene Figuren, nie echte Personen. aufrufe/quelle ehrlich eintragen, Unklares als unklar.",
+ "stand": "2026-12-23",
+ "memes": [
+  {
+   "name": "Huss Huss Huss",
+   "seit": "2026-11-13",
+   "zuletzt_gesehen": "2026-12-15",
+   "halt": 28,
+   "wo": "TikTok, Roblox-Videos, Remixe",
+   "bedeutung": "In dieser Stadt feiern alle, nur einer trainiert allein Basketball und schnauft dabei „Huss, huss, huss“.",
+   "bei_uns": "memes.js trainiert(): Alle feiern, kaufen oder rennen, nur einer im Hintergrund prellt stur den Ball. Wort HUSS! im Bild.",
+   "passt_zu": "jede Szene, in der die ganze Stadt dasselbe macht",
+   "quelle": "https://routenote.com/radar/what-is-the-huss-huss-huss-tiktok-song-the-in-this-town-meme-explained/",
+   "ideen": [
+    "In meiner Stadt feiert jeder jede Nacht, nur ich trainiere"
+   ],
+   "benutzt": [
+    "b29"
+   ]
+  },
+  {
+   "name": "Patrick / Patryk, der Hase",
+   "seit": "2026-11-18",
+   "zuletzt_gesehen": "2026-12-15",
+   "halt": 28,
+   "wo": "TikTok, Instagram, Tanz seit Anfang Dezember",
+   "bedeutung": "Jemand ruft seinen Hasen und hält ihm Kohl hin, der Hase ignoriert ihn komplett.",
+   "bei_uns": "memes.js hoertNicht(): unser Hase Hugo Hops, Kohlblatt, gelangweilter Blick. Unser Ruf ist HUGO!. Den echten Jungen aus dem Clip NIE zeigen oder nennen (Kind).",
+   "passt_zu": "jede Szene, in der jemand nicht auf dich hört",
+   "quelle": "https://knowyourmeme.com/memes/patrick-rabbit-patryk-rabbit",
+   "ideen": [
+    "In meiner Stadt hören Haustiere plötzlich aufs Wort, nur meins nicht"
+   ],
+   "benutzt": [
+    "b31"
+   ]
+  },
+  {
+   "name": "Papa(s) Fritas",
+   "seit": "2026-11-20",
+   "seit_genau": false,
+   "zuletzt_gesehen": "2026-12-15",
+   "halt": 28,
+   "wo": "TikTok, Roblox-Videos (tanzende Kartoffel)",
+   "bedeutung": "Ohrwurm über Pommes, die ganze Stadt singt und tanzt mit, keiner versteht den Text.",
+   "bei_uns": "memes.js singen(): Fritz Fritte (eigene Figur). Eigener Text LA LA LA, NICHT das Lied oder den Liedtext übernehmen (Urheberrecht, Herkunft unklar).",
+   "passt_zu": "falscher Moment: Alle fangen an zu singen, während du Hilfe brauchst",
+   "quelle": "https://www.tiktok.com/discover/papa-frita-meme",
+   "ideen": [
+    "In meiner Stadt muss jeder singen statt sprechen"
+   ],
+   "benutzt": []
+  },
+  {
+   "name": "Du bist gut genug",
+   "seit": "2026-01-01",
+   "seit_genau": false,
+   "zuletzt_gesehen": "2026-12-23",
+   "halt": 0,
+   "wo": "Deutschland, unter den Jugendwörtern 2026",
+   "bedeutung": "Deutsches Lied und Spruch, das ganze Jahr bekannt.",
+   "bei_uns": "höchstens als Schild im Hintergrund",
+   "passt_zu": "Trostmomente",
+   "quelle": "https://www.simon-schnetzer.com/blog/jugendwoerter-2026",
+   "ideen": [],
+   "benutzt": []
+  }
+ ],
+ "sprache": {
+  "stand": "2026-12-23",
+  "woerter": [
+   "Ragebait (Jugendwort 2026: absichtlich wütend machen)",
+   "Peak (das Beste)",
+   "Crashout (ausrasten)"
+  ],
+  "regel": "Höchstens 1 Jugendwort pro Folge, und nur, wenn eine Figur es wirklich so sagen würde. Erwachsene, die es falsch benutzen, sind lustiger."
+ }
+}

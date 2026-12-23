@@ -79,6 +79,7 @@ export const VORN = {
 
 // ---------- In der Hand (0/0 = Handmitte, Zeichnung steht aufrecht, 24 = Handradius) ----------
 export const HAND = {
+  kohlblatt: (x, h) => { h.pfad(x, "M0 24 Q-20 -10 -66 -30 Q-104 -74 -72 -116 Q-78 -160 -30 -168 Q0 -200 34 -168 Q80 -158 74 -116 Q104 -72 66 -30 Q20 -10 0 24 Z", h.verlauf(x, "#7ac84a", -80, -190, 80, 20, 0.35, 0.8), h.INK, 9); h.linie(x, [0, 20, 0, -146], 9, "#e4f6c4"); for (const [a, b] of [[-46, -84], [46, -88], [-34, -128], [36, -130]]) h.linie(x, [0, b + 34, a, b], 6, "#e4f6c4"); },
   lupe: (x, h) => { h.linie(x, [0, 10, 0, -50], 22); h.linie(x, [0, 10, 0, -50], 11, "#8a5a30"); h.kreis(x, 0, -100, 50, "rgba(180,230,255,0.45)", 16); h.kreis(x, 0, -100, 50, null, 8, "#c8c8d0"); h.bogen(x, [-24, -112], [-14, -134], [8, -134], 7, "#ffffff"); },
   megafon: (x, h) => { h.pfad(x, "M-20 -46 L84 -104 L84 26 L-20 -10 Z", h.verlauf(x, "#e8343a", -20, -100, 84, 20, 0.25, 0.8), h.INK, 9); h.ellipse(x, 84, -39, 18, 65, "#ffffff", 8); h.pfad(x, "M-54 -48 h34 v40 h-34 z", "#ffffff", h.INK, 8); },
   klemmbrett: (x, h) => { x.save(); x.rotate(-0.12); h.pfad(x, "M-62 -130 h124 v164 h-124 z", "#a8703a", h.INK, 9); h.pfad(x, "M-48 -112 h96 v134 h-96 z", "#ffffff", h.INK, 5); for (const y of [-84, -58, -32, -6]) h.linie(x, [-32, y, 32, y], 6, "#8a93a8"); h.pfad(x, "M-24 -144 h48 v24 h-48 z", "#8a8e9a", h.INK, 6); x.restore(); },

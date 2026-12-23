@@ -1,5 +1,7 @@
 # Lauf „Wochenanalyse“ (samstags 10:37, neuer Chat) – Zahlen der Gewinner-Nische, Upload-Plan nachschärfen, Nachschnitt
 
+> **Zusätzlich jede Woche (23.12.):** Meme-Liste erneuern nach `block/MEMES.md` → „So bleibt es aktuell“ (`block/memes.json`, `stand` setzen, alte streichen, 1 Idee für eine Meme-Folge notieren).
+
 > **ABSPRUNG-ANALYSE JEDE WOCHE (Jonathan 21.12.: „am Ende der Woche an die Analyse, wo die Leute aufhören, warum? Und wie du es verbessern kannst“):** Pflicht in jedem Samstagslauf für die **aktuellen** Formate – Blockstadt-Shorts (DE + EN) und Querformat 3D. Schritt 3b unten.
 
 

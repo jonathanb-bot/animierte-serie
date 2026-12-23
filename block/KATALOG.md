@@ -357,6 +357,9 @@ Neu (19.12., Folge 19 „Mauerfall“, Geschichte):
 - **Neue Figuren-Optionen** (`zubehoer2d.js`): `koerper` (rund, breit, muskel, lang, klein), `kopfform`, `hut` + `hutFarbe` (18 Hüte), `extras` (Augenklappe, Monokel, Herzbrille, Schutzbrille, Headset, Langbart, Antennen …), `haelt` / `haeltL` (Gegenstand in der rechten / linken Hand, 18 Stück), `umhang`, `schuerze`, `guertel`, `schleifeHals`; Frisuren: irokese, afro, bob, tolle, hochzopf, dreads, seitenscheitel, wild, kopftuch.
 - **Besetzung:** vorn höchstens 3 handelnde Figuren (du, Helfer, Gegner), dahinter 1–3 Leute mit eigener Tätigkeit, hinten die Menge. Hauptmerkmal und Hauptfarbe nie ändern, Running Gag jedes Mal anders. Neue Figur zuerst als schwarzer Umriss prüfen.
 
+## Memes (23.12.) – `memes.js`, Regeln und Ablauf: `MEMES.md`, Liste: `memes.json`, Prüfung: `memes.py`
+Neu: Hase `STARS.hugo` (hört nie), Pommestüte `STARS.fritz` (singt), `haelt: "kohlblatt"`, Basketball, Ausruf-Wörter `M.ruf(…)`, fertige Gags `M.trainiert`, `M.hoertNicht`, `M.singen`.
+
 ## Kulissen (23.12.) – `kulissen.js`, Vorlage mit allen Orten: `orte-test/szene.js` (Bild: `orte-test/uebersicht.jpg`)
 `const K = await import("../kulissen.js"); const FP = K.freizeitpark();` In der Einstellung: `FP.an(t); K.licht(FP);`, Figuren auf `FP.pos(x, y, z)` (Spielfläche x −6…6, z −2…6, Kamera bei +z). In `B.start({ grund: t => { S.grund(t); K.aus(); … }, nach: S.nach })`. Höchstens 2–3 Orte pro Folge, jeder wird erst beim Aufruf gebaut. Quer- und Hochformat geprüft (Standbilder), noch nicht in einem fertigen Video.
 - **`freizeitpark()`**: Riesenrad, Achterbahn mit Zug, Karussell mit Pferden, Buden, Wimpel. · **`supermarkt()`**: Regalschlucht, Obstinsel, Kasse 7, `einkaufswagen()`. · **`flughafen()`**: Fensterfront, `flugzeug(farbe)`, Anzeigetafel, Kofferband, startendes Flugzeug. · **`unterwasser()`**: Glaskuppel-Stadt, Korallen, Fischschwarm, Wal, Luftblasen.

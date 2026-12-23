@@ -1,5 +1,7 @@
 # Lauf „Querformat lang“ im 3D-Stil (Mo–Sa 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **AKTUELLE MEMES EINBAUEN (Auftrag Jonathan 23.12.):** Regeln in `block/MEMES.md`. Vorher `python3 block/memes.py <Erscheinungstag>`: nur `frisch` benutzen, höchstens 1 Meme als kurzer Hintergrund-Gag pro Folge, höchstens 1 ganze Meme-Folge pro Woche, nie in Geschichts-Folgen. Baukasten `block/memes.js`, Liste `block/memes.json` (jede Woche neu suchen). Nie echte Personen (besonders Kinder), fremde Lieder oder fremde Figuren übernehmen.
+
 > **EINPRÄGSAME FIGUREN, VIELE LEUTE, NEUE KULISSEN (Auftrag Jonathan 23.12.):** In jeder neuen Folge (Blockstadt + Querformat) 1–2 `STARS` und 2–5 verschiedene `LEUTE` aus `block/bibliothek-2d/stars.js` mit einem echten Grund in der Handlung einbauen, dazu möglichst ein neuer Ort. Höchstens 3 handelnde Figuren gleichzeitig (Kurzvideo), Hauptmerkmal und Farbe eines Stars nie ändern, Geschichts-Folgen nur mit Figuren, die in die Zeit passen. Übersicht: `block/KATALOG.md` → „Stars, Leute und Wesen“, Bericht: `reports/Einprägsame Figuren und Kulissen.md`.
 
 > **2 LANGE VIDEOS PRO WOCHE: DONNERSTAG 17:00 + SONNTAG 9:00 (±30 min, nur deutscher Kanal; Jonathan 23.12. „entscheid alles du“, ersetzt Mittwoch + Samstag):**
