@@ -186,7 +186,7 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.muster?.hose) { x.save(); x.beginPath(); x.moveTo(b.h[0], b.h[1]); x.quadraticCurveTo(b.c[0], b.c[1], b.f[0], b.f[1] - 6); x.strokeStyle = mix(s.hose, "#ffffff", 0.45); x.lineWidth = 40; x.setLineDash([5, 22]); x.stroke();
       if (s.muster.hose === "karo") { x.strokeStyle = dunkel(s.hose, 0.6); x.lineWidth = 6; x.setLineDash([]); for (const o of [-11, 11]) { x.beginPath(); x.moveTo(b.h[0] + o, b.h[1]); x.quadraticCurveTo(b.c[0] + o, b.c[1], b.f[0] + o, b.f[1] - 14); x.stroke(); } } x.restore(); } } }
   for (const n of ["R", "L"]) schuh(G.beine[n], n === "R" ? (hinten ? 1 : -1) : (hinten ? -1 : 1));
-  if (FIGURSTIL.neu) { HANDFARBE = FIGURSTIL.hautMix === undefined ? "#ffffff" : s.kopf;   // Hals: Kopf schwebt nicht mehr
+  if (FIGURSTIL.neu) { HANDFARBE = s.handschuhe ?? (FIGURSTIL.hautMix === undefined ? "#ffffff" : s.kopf);   // Hals: Kopf schwebt nicht mehr
     const [nx, ny] = G.kopf, un = G.rot(0, P.sy + G.bob + 16), bz = 24 * k; x.beginPath(); x.moveTo(nx, ny + P.kr - 14); x.lineTo(un[0], un[1]); x.strokeStyle = INK; x.lineWidth = bz * 2 + 16; x.stroke(); x.strokeStyle = dunkel(s.kopf, 0.86); x.lineWidth = bz * 2; x.stroke(); }
   // 2) Oberkörper (gekippt um die Hüfte)
   x.save(); x.translate(0, G.hip); x.rotate(G.kipp); x.translate(0, -G.hip);
@@ -256,6 +256,7 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
   H(() => { x.save(); x.translate(hx / k, 0);
     if (s.kappe) { const kf = s.kappe; pfad(x, "M176 210 Q190 96 350 90 Q510 96 524 210 Q350 180 176 210 Z", verlauf(x, kf, 200, 90, 500, 210, 0.2, 0.75), INK, 10); const d = seite >= 0 ? 1 : -1; pfad(x, `M${350 + d * 40} 200 Q${350 + d * 190} 186 ${350 + d * 250} 214 Q${350 + d * 180} 232 ${350 + d * 40} 222 Z`, dunkel(kf, 0.8), INK, 9); kreis(x, 350, 92, 12, kf, 6); }
     if (s.muetze) { const mf = s.muetze; pfad(x, "M190 200 Q200 70 350 60 Q500 70 510 200 Z", verlauf(x, mf, 200, 60, 500, 200, 0.15, 0.75), INK, 10); pfad(x, "M180 196 Q350 170 520 196 L520 226 Q350 204 180 226 Z", "#141418", INK, 8); stern(x, 350, 130, 24, "#f0c030", 4); }
+    if (s.pagenkappe) { const pf = s.pagenkappe; pfad(x, "M232 176 L244 84 Q350 58 456 84 L468 176 Q350 150 232 176 Z", verlauf(x, pf, 230, 70, 470, 180, 0.15, 0.75), INK, 10); pfad(x, "M230 150 Q350 124 470 150 L471 178 Q350 152 229 178 Z", "#e0b040", INK, 6); linie(x, [250, 104, 450, 104], 5, "#e0b040"); }   // Hotelpage (Folge 27)
     if (s.zylinder) { const zf = s.zylinder === true ? "#1a1a1e" : s.zylinder; pfad(x, "M250 150 L262 -120 Q350 -136 438 -120 L450 150 Z", verlauf(x, zf, 250, -130, 450, 150, 0.25, 0.8), INK, 10); pfad(x, "M256 100 L444 100 L448 150 L252 150 Z", s.zylinderBand ?? "#c8a030", INK, 6); pfad(x, "M160 160 Q350 120 540 160 Q350 196 160 160 Z", zf, INK, 9); }
     if (s.krone) pfad(x, "M240 140 L230 40 L290 90 L350 20 L410 90 L470 40 L460 140 Z", verlauf(x, "#ffd23a", 230, 20, 470, 140, 0.3, 0.8), INK, 9);
     if (s.helm) { const hf = s.helm; pfad(x, "M180 210 Q186 70 350 64 Q514 70 520 210 Z", verlauf(x, hf, 200, 60, 500, 210, 0.3, 0.8), INK, 10); pfad(x, "M150 206 Q350 186 550 206 L550 228 Q350 214 150 228 Z", dunkel(hf, 0.85), INK, 8); linie(x, [350, 70, 350, 200], 8); }

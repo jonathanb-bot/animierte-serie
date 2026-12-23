@@ -1,0 +1,36 @@
+# Ton „Eiffelturm verkauft“: Musik geschichte.wav (ART), Stimme unbearbeitet (#41). Englisch über lang.py --ton (SPRACHE=en)
+import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
+from tonbib import Ton
+from zeilen import stimmungen
+EN = os.environ.get("SPRACHE") == "en"
+W = {"verkauft": "selling", "trinkgeld": "tip", "siebentausend": "seven", "stempel": "stamp", "hält": "holds", "denn": "because", "abend": "evening", "zimmer": "room", "sag": "don't", "er": "he", "den": "nobody"}
+T = Ton()
+def w(wort, z, frac=0.4):
+    try: return T.wz(W.get(wort, wort) if EN else wort, z)
+    except StopIteration: return T.Z[z] + frac * (T.E[z] - T.Z[z])
+T.musik(stimmungen[:len(T.Z)])
+def ding(t, g=0.04, n=91): T.fx(t, T.glocke(n, 1.4), g)
+def schein(t, g=0.03): T.fx(t, T.rausch(0.3, 2200, 8000), g); T.fx(t + 0.28, T.klick(0.6), g)
+def platsch(t, g=0.06): T.fx(t, T.rausch(1.4, 200, 2500), g)
+T.voegel(0.0, T.E[0]); T.fx(w("verkauft", 0, 0.35), T.boom(0.9), 0.08); T.fx(w("verkauft", 0, 0.35) - 0.2, T.sweep(1100, 300, 0.25), 0.03)
+ding(w("trinkgeld", 1, 0.8) - 0.55, 0.045, 96)
+for k in range(8): T.fx(T.Z[2] + k * 0.27, T.klick(0.45), 0.022)
+T.fx(w("siebentausend", 3, 0.42) - 0.1, T.boom(1.0), 0.08)
+T.voegel(T.Z[4], T.E[4])
+for k in range(14): T.fx(T.Z[5] + 0.1 + k * 0.19, T.klick(0.25 + 0.05 * (k % 4)), 0.016)
+T.fx(T.Z[5] + 0.4, T.brumm(1.6, 52), 0.03)
+T.fx(w("stempel", 6, 0.42), T.klick(1.1), 0.07); T.glitzer(w("stempel", 6, 0.42) + 1.4, 0.4, dichte=5, g=0.01)
+T.fx(w("hält", 8, 0.6), T.sweep(500, 900, 0.25), 0.028)
+ding(T.Z[9], 0.04, 93); schein(w("denn", 9, 0.38) + 0.3)
+T.fx(T.Z[10], T.klick(0.9), 0.05); ta = w("abend", 10, 0.2) - 0.1
+for k in range(3): T.fx(ta + k * 0.21, T.klick(1.2), 0.07)
+T.fx(w("zimmer", 10, 0.7) - 0.2, T.rausch(1.6, 200, 900), 0.028); T.fx(w("zimmer", 10, 0.7) - 0.25, T.boom(1.3), 0.06)
+T.fx(w("stempel", 11, 0.5) - 0.15, T.boom(0.9), 0.08)
+for k in range(9): T.fx(T.Z[12] + k * 0.16, T.klick(0.4), 0.03)
+T.fx(w("sag", 12, 0.72) - 0.1, T.zisch(0.35), 0.03); schein(T.Z[13] + 0.35, 0.035)
+T.fx(T.Z[14] + 0.1, T.glocke(60, 2.6), 0.05)
+for k in range(5): T.fx(T.Z[15] + 0.05 + k * 0.3, T.klick(0.45), 0.025)
+T.fx(w("verkauft", 15, 0.55) - 0.05, T.boom(0.9), 0.07)
+tm = w("er", 16, 0.4); platsch(tm, 0.035); T.fx(tm + 0.15, T.brumm(1.5, 58), 0.07); T.fx(tm + 0.15, T.brumm(1.5, 87), 0.04)
+td = w("den", 17, 0.45); T.fx(td, T.sweep(900, 200, 0.9), 0.03); T.fx(td + 1.25, T.boom(0.9), 0.06); T.voegel(T.Z[17], T.E[17] + 1.2)
+T.mischen()
