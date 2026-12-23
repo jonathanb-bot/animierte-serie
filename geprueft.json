@@ -2670,6 +2670,12 @@
    "bild_s": 88.63,
    "ton_s": 88.62,
    "lufs": -17.4
+  },
+  "taeglich/block-b25-en.mp4": {
+   "ok": true,
+   "bild_s": 89.1,
+   "ton_s": 89.09,
+   "lufs": -16.6
   }
  },
  "serien": {
@@ -3182,6 +3188,10 @@
   "block-b25": {
    "titel": "Was wäre, wenn heute ein Atomkrieg beginnt?",
    "datei": "taeglich/block-b25.mp4"
+  },
+  "block-b25-en": {
+   "titel": "What if a nuclear war started today?",
+   "datei": "taeglich/block-b25-en.mp4"
   }
  },
  "taeglich_staffeln": {
