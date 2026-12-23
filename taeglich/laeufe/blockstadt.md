@@ -6,7 +6,7 @@
 > - Tageslauf an einem dieser Tage: `git fetch`, dann `posten/plan.json` auf `main` prüfen. Ist `taeglich-insta-bNN` für heute eingeplant → **sofort aufhören, nichts bauen**.
 > - Noch nicht eingeplant, aber der letzte Commit mit „Vorproduktion“ auf `taeglich` ist jünger als 3 Stunden → ebenfalls aufhören, die Folge ist in Arbeit.
 > - Nur wenn beides nicht zutrifft: die Folge aus dem reservierten Ordner fertig machen (Stimme und Szene nicht neu erfinden) und einplanen.
-> - Stand 23.12. 01:30: b22 (DE + EN) und b23 (DE) sind eingeplant. Alle Folgen b22–b25 werden gerade mit dem besseren Flacker-Filter neu gerendert und danach in diesem Chat ausgetauscht bzw. eingeplant. **Nicht noch einmal bauen.**
+> - Stand 23.12. 04:40: b22 bis b25 (DE + EN) sind alle mit dem neuen Flacker-Filter gerendert, geprüft und bis 26.12. im Plan (`posten/plan.json`). **Nicht noch einmal bauen.**
 > - **Flacker-Filter (23.12.):** `tmedian` allein zerriss Gesichter und Hände schneller Figuren. Jetzt `block/filter.sh` (in `kodieren.sh`, `flicken.sh` und im Render-Workflow). Bei der Endkontrolle schnelle Stellen (Winken, Kameraflug, Zähler) mit 10 Bildern pro Sekunde ansehen, 1 Bild pro Sekunde reicht nicht.
 > - **Eingeplantes Video austauschen:** neues MP4 nach `ausgabe/taeglich-<id>[-en].mp4`, dann `python taeglich/veroeffentlichen.py <id> [--englisch] --austauschen` (Zeiten bleiben).
 > - **b25 = 26.12. `block/folge-25` (Atomkrieg, ART ernst) ist ebenfalls reserviert.** Ab dem 27.12. (Art: In meiner Stadt …) wieder normal, nächste freie Nummer b26.

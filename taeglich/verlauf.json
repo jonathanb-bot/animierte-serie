@@ -3310,7 +3310,17 @@
      "family"
     ],
     "kommentar_frage": "Which promise are you carrying around?",
-    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Opa Gacrux, Mama Kore – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b23-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-25T03:15:00",
+      "instagram": "2026-12-24T19:09:00",
+      "youtube": "2026-12-24T20:23:00"
+     },
+     "lufs": -15.2,
+     "dauer_s": 73.37
+    }
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b23.mp4",
@@ -3369,7 +3379,27 @@
      "1948"
     ],
     "kommentar_frage": "Would you have hidden the chickens?",
-    "stimme": "Erzähler Orus (neutral, Geschichte), Mama Kore – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Orus (neutral, Geschichte), Mama Kore – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b24-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-26T03:07:00",
+      "instagram": "2026-12-25T19:17:00",
+      "youtube": "2026-12-25T20:39:00"
+     },
+     "lufs": -17.1,
+     "dauer_s": 76.4
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b24.mp4",
+    "geplant": {
+     "tiktok": "2026-12-25T18:33:00",
+     "instagram": "2026-12-25T11:35:00",
+     "youtube": "2026-12-25T13:08:00"
+    },
+    "lufs": -17.2,
+    "dauer_s": 78.2
    }
   },
   {
@@ -3419,7 +3449,27 @@
      "animation"
     ],
     "kommentar_frage": "Would you have believed the computer?",
-    "stimme": "Erzähler Charon (ernst, neue Auswahl nach Videoart), Mama Kore – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Charon (ernst, neue Auswahl nach Videoart), Mama Kore – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b25-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-27T03:10:00",
+      "instagram": "2026-12-26T18:44:00",
+      "youtube": "2026-12-26T20:42:00"
+     },
+     "lufs": -16.6,
+     "dauer_s": 89.1
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b25.mp4",
+    "geplant": {
+     "tiktok": "2026-12-26T18:52:00",
+     "instagram": "2026-12-26T12:11:00",
+     "youtube": "2026-12-26T11:03:00"
+    },
+    "lufs": -17.4,
+    "dauer_s": 88.63
    }
   }
  ]
