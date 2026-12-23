@@ -339,12 +339,12 @@ for (const post of plan.posts) {
         commercialContentType: "none", videoMadeWithAi: false /* KI-Haken aus: Jonathans Vorgabe 2.11., Issue #15 */, contentPreviewConfirmed: true, expressConsentGiven: true }
     : post.platform === "youtube"
     ? { title: post.titel, visibility: "public", madeForKids: false, categoryId: "24" }
-    : (plan.instagram || {});
+    : { ...(plan.instagram || {}), ...(post.thumbnail ? { instagramThumbnail: post.thumbnail } : {}) }; // Titelbild (Jonathan 23.12.)
   const body = {
     content: post.text,
     // Thumbnail (Jonathan 16.12.: lange Videos immer mit spannendem Thumbnail): Zernio nimmt es als `thumbnail` am Video-Eintrag
     // (docs.zernio.com/platforms/youtube/posts: „A `thumbnail` on the media item sets the custom cover.“)
-    mediaItems: [{ type: "video", url: post.video, ...(post.thumbnail ? { thumbnail: post.thumbnail } : {}) }],
+    mediaItems: [{ type: "video", url: post.video, ...(post.thumbnail && post.platform === "youtube" ? { thumbnail: post.thumbnail } : {}) }],
     platforms: [{ platform: post.platform, accountId: acc._id, ...(Object.keys(platformSpecificData).length ? { platformSpecificData } : {}) }],
     scheduledFor: post.zeit,
     timezone: "Europe/Berlin",
@@ -352,7 +352,8 @@ for (const post of plan.posts) {
   };
   // KI-Haken aus (Issue #15): Laut Zernio-Doku (docs.zernio.com/platforms/tiktok/posts) muss TikTok die Einstellungen
   // als `tiktokSettings` auf oberster Ebene bekommen. platformSpecificData allein reichte nicht (Jonathan 3.11.).
-  if (post.platform === "tiktok") body.tiktokSettings = { ...platformSpecificData, videoMadeWithAi: false };
+  if (post.platform === "tiktok") body.tiktokSettings = { ...platformSpecificData, videoMadeWithAi: false,
+    ...(post.thumbnail ? { video_cover_image_url: post.thumbnail } : {}) }; // Titelbild (docs.zernio.com/platforms/tiktok/posts)
   if (post.platform === "youtube") body.tags = post.tags || ["zombie", "animation", "story", "24 stock", "shorts"];
   const r = await api("POST", "/posts", body, KEYS[acc._k]);
   const id = r.json?.post?._id || r.json?._id || r.json?.id || null;
