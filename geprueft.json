@@ -2706,6 +2706,12 @@
    "bild_s": 66.17,
    "ton_s": 66.15,
    "lufs": -15.5
+  },
+  "taeglich/block-b28-en.mp4": {
+   "ok": true,
+   "bild_s": 65.67,
+   "ton_s": 65.66,
+   "lufs": -15.9
   }
  },
  "serien": {
@@ -3242,6 +3248,10 @@
   "block-b28": {
    "titel": "Was wäre, wenn jede Tür in ein anderes Land führt?",
    "datei": "taeglich/block-b28.mp4"
+  },
+  "block-b28-en": {
+   "titel": "What if every door led to a different country?",
+   "datei": "taeglich/block-b28-en.mp4"
   }
  },
  "taeglich_staffeln": {
