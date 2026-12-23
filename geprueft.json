@@ -2694,6 +2694,12 @@
    "bild_s": 73.3,
    "ton_s": 73.28,
    "lufs": -17.4
+  },
+  "taeglich/block-b26-en.mp4": {
+   "ok": true,
+   "bild_s": 66.33,
+   "ton_s": 66.39,
+   "lufs": -15.0
   }
  },
  "serien": {
@@ -3222,6 +3228,10 @@
   "block-b27-en": {
    "titel": "This man sold the Eiffel Tower",
    "datei": "taeglich/block-b27-en.mp4"
+  },
+  "block-b26-en": {
+   "titel": "In my town you can even return your little brother",
+   "datei": "taeglich/block-b26-en.mp4"
   }
  },
  "taeglich_staffeln": {
