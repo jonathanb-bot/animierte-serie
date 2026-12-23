@@ -22,6 +22,8 @@ const von = Number(process.env.VON || 0), bis = process.env.BIS ? Number(process
   const liste = process.env.LISTE ? fs.readFileSync(process.env.LISTE, "utf8").split(/\s+/).filter(Boolean).map(Number) : null;
   const zeiten = nurBilder ? process.argv[bi + 1].split(",").map(Number) : liste ? liste.map(k => k / FPS) : Array.from({ length: n }, (_, i) => i / FPS).slice(von, bis ?? n);
   if (nurBilder) { fs.rmSync("bilder", { recursive: true, force: true }); fs.mkdirSync("bilder"); } else fs.mkdirSync(ordner, { recursive: true });
+  // Vorlauf (23.12.): das erste Bild eines Teils war zu hell (Schatten/Umgebungslicht noch nicht durchgelaufen, q06 Bild 450/6750/8550) → zweimal vorrendern
+  if (zeiten.length) for (let k = 0; k < 2; k++) { await page.evaluate(t => window.renderAt(t), zeiten[0]); await page.screenshot({ type: "jpeg", quality: 50, timeout: 180000 }); }
   let i = 0; const t0 = Date.now();
   for (const t of zeiten) {
     const nr = liste ? liste[i] : von + i; const name0 = nurBilder ? null : `${ordner}/${String(nr).padStart(5, "0")}.jpg`;
