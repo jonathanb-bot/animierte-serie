@@ -94,3 +94,19 @@ Beide Motive müssen im Video vorkommen: (1) Garage mit der rauchenden Karton-Ze
 Ursprüngliche Beschreibung:
 Links „ZURÜCK: 0 %“ (rot) – ich verzweifelt neben einer selbstgebauten, rauchenden Zeitmaschine aus Kartons und Kabeln.
 Rechts „VORWÄRTS: ✓“ (grün) – ich als Astronaut im All vor der Erde, große Uhr, deren Zeiger langsamer läuft; Pfeil auf die Uhr.
+
+## Drehbuch-Stand 23.12. (Lauf Mi 21:23) – `zeilen.py`, 109 Zeilen, ~1.490 Wörter (Schätzung ~8:50, echte Stimme meist schneller)
+Änderungen gegenüber dem Beat-Sheet oben (Aufträge vom 23.12.: Stars/Leute, Bauplan, Memes):
+- **Kevin → `STARS.finster`** (Doktor Finster, kleinster Bösewicht der Straße, filmt alles). Wette wörtlich: „Hundert Euro, dass du dieses Video nie wiedersiehst“ → er stolpert am Ende über seine eigenen Worte und gibt das Sparschwein zurück.
+- **Neu `STARS.ruby`** (Erfinderin, „Was soll schon schiefgehen?“) baut mit mir die **Karton-Zeitmaschine** (Thumbnail-Motiv 1: rauchend, ich heule, Z12–Z19) und schaltet die Navi-Korrektur aus.
+- **Astronaut vor der Erde** (Thumbnail-Motiv 2) = meine Vorstellung am Abend von Tag 2 (Z35, Raumstation + goldene Uhr).
+- **Saat/Ernte:** Kleingedrucktes unter „Video gelöscht“ (Z1, nur gehört) → Finsters Zeitlupe zeigt „In den Papierkorb verschoben, wird nach 7 Tagen endgültig gelöscht“ (Z90–Z93). Die roten Kabel der Maschine (Z12) sind mein Ladekabel (Z96).
+- **Entscheidung mit Preis:** Ich sage in Finsters Kamera vor einer Million Leuten „Zeitreisen gehen nicht, Finster hat gewonnen“ (Z102), um das Kabel zu bekommen. Nach „wiederhergestellt“ nur noch 4 kurze Zeilen (~15 s), Sternen-Fakt gestrichen.
+- **„Opa wird blass“ gestrichen** (bauplan: verbraucht). Opa bekommt den Schlüssel-Cliffhanger ohne Blässe.
+- **Meme-Gag (frisch am 27.12.):** singende Pommestüte `STARS.fritz` (`M.singen`, LA LA LA) kommt als einziger Gast zur nachgebauten Hawking-Party (Z82). Danach `python3 block/memes.py --benutzt "Papa(s) Fritas" w01`.
+- **LEUTE:** pilot (Atomuhr-Flug), astronautin (Raumstation), reporterin + professor + koechin (Menge Tag 4).
+- **Neue Orte:** `K.flughafen()`, `K.raumstation()`/`Wt.weltraum()`, `K.klassenzimmer()` (Opas Klassenraum mit Tafel), See mit Papas Auto.
+- **ART = "lustig"** (Zubenelgenubi + hintergrund.wav) – der Erzähler ist der coole Junge; „weltall“ (Sadaltager) hätte einen fremden Erzähler und noch kein Musikstück.
+- Kapitel: Z0 Tag 1 · Z22 Tag 2 · Z38 Tag 3 · Z52 Tag 4 · Z70 Tag 5 · Z84 Tag 6 · Z94 Tag 7.
+- **Thumbnail `quer/thumbnails/w01.jpg` liegt noch NICHT im Repo** (weder `taeglich` noch `main`) → vor dem Einplanen von Jonathan holen oder selbst nach Schritt 10b bauen.
+- **Stimme 23.12.:** Gemini-Kontingent nach 10 Abschnitten erschöpft (alle 7 Schlüssel), nichts gespeichert. Gemessen bis dahin: Erzähler 126–142 Hz, Wortzuordnung sauber (z. B. 135/136, 103/104). Der Lauf Do 24.12. beginnt mit `python3 block/lang.py block/quer-w01` (ca. 13 Anfragen + Wiederholungen bei falscher Tonhöhe), danach Szenen.
