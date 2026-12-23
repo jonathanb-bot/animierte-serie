@@ -2652,6 +2652,12 @@
    "bild_s": 73.37,
    "ton_s": 73.36,
    "lufs": -15.2
+  },
+  "taeglich/block-b24.mp4": {
+   "ok": true,
+   "bild_s": 78.2,
+   "ton_s": 78.19,
+   "lufs": -17.2
   }
  },
  "serien": {
@@ -3152,6 +3158,10 @@
   "block-b23-en": {
    "titel": "In my town, every promise weighs 20 pounds",
    "datei": "taeglich/block-b23-en.mp4"
+  },
+  "block-b24": {
+   "titel": "Der Pilot, der Schokolade vom Himmel warf",
+   "datei": "taeglich/block-b24.mp4"
   }
  },
  "taeglich_staffeln": {
