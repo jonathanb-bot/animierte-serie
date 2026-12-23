@@ -2688,6 +2688,12 @@
    "bild_s": 69.53,
    "ton_s": 69.57,
    "lufs": -18.7
+  },
+  "taeglich/block-b27-en.mp4": {
+   "ok": true,
+   "bild_s": 73.3,
+   "ton_s": 73.28,
+   "lufs": -17.4
   }
  },
  "serien": {
@@ -3212,6 +3218,10 @@
   "block-b27": {
    "titel": "Dieser Mann verkaufte den Eiffelturm",
    "datei": "taeglich/block-b27.mp4"
+  },
+  "block-b27-en": {
+   "titel": "This man sold the Eiffel Tower",
+   "datei": "taeglich/block-b27-en.mp4"
   }
  },
  "taeglich_staffeln": {
