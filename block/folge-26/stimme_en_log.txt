@@ -40,3 +40,42 @@
     1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
   Abschnitt 5: mama (Kore)
     Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.6 s abgeschnitten
+    3 Zeilen zugeordnet (44 Wörter erkannt, Skript 44)
+  Abschnitt 6 Versuch 1: F0 176 Hz, Spanne 16.6 HT, Wert 7.97
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    3 Zeilen zugeordnet (44 Wörter erkannt, Skript 44)
+  Abschnitt 6 Versuch 2: F0 147 Hz, Spanne 16.5 HT, Wert 4.86
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.1 s abgeschnitten
+    3 Zeilen zugeordnet (44 Wörter erkannt, Skript 44)
+  Abschnitt 6 Versuch 3: F0 147 Hz, Spanne 26.6 HT, Wert 4.70
+  ACHTUNG Abschnitt 6: 147 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (33 Wörter erkannt, Skript 32)
+  Abschnitt 7 Versuch 1: F0 117 Hz, Spanne 12.7 HT, Wert 4.98
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 26.0 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 7 Versuch 2: F0 139 Hz, Spanne 11.0 HT, Wert 1.40
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.0 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 7 Versuch 3: F0 124 Hz, Spanne 14.0 HT, Wert 0.81
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 23.0 s abgeschnitten
+    2 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 8 Versuch 1: F0 160 Hz, Spanne 21.8 HT, Wert 6.19
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 24.6 s abgeschnitten
+    2 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 8 Versuch 2: F0 142 Hz, Spanne 18.4 HT, Wert 4.16
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 24.1 s abgeschnitten
+    2 Zeilen zugeordnet (23 Wörter erkannt, Skript 23)
+  Abschnitt 8 Versuch 3: F0 150 Hz, Spanne 14.6 HT, Wert 5.37
+  ACHTUNG Abschnitt 8: 142 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+Dauer 61.2 Abschnitte (F0, Spanne): [(136, 31.9), ('papa', 'Orus'), (127, 32.1), (134, 10.6), ('mama', 'Kore'), (147, 26.6), (124, 14.0), (142, 18.4)]
+final: Stimme 64.90 s, Video 66.38 s
