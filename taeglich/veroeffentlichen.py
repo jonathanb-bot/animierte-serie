@@ -33,6 +33,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/jonathanb-bot/animierte-serie"
+TITEL_RAW = "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/titel/{id}.jpg"
 RAW = "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/{id}.mp4"
 ZIEL_LUFS = -15.0
 MAX_DAUER = 89.0
@@ -144,6 +145,13 @@ def klonen(branch: str, pfade: list[str], name: str) -> Path:
     return ziel
 
 
+def titelbild(vid: str) -> Path | None:
+    """Titelbild einer Blockstadt-Kurzfolge (Jonathan 23.12.): block/folge-NN/titelbild.jpg (1080×1920), englisch titelbild_en.jpg."""
+    m = re.fullmatch(r"block-b(\d+)(-en)?", vid)
+    f = ROOT / "block" / f"folge-{m[1]}" / f"titelbild{'_en' if m[2] else ''}.jpg" if m else None
+    return f if f and f.exists() else None
+
+
 def ablegen(vid: str, datei: Path, ergebnis: dict, eintrag: dict, probe: bool) -> None:
     yu = klonen("youtube-upload", ["/geprueft.json", "/pruefen.py", "/README.md"], "youtube-upload")   # ohne /taeglich/: sonst lädt git alle alten Videos (22.12.)
     (yu / "taeglich").mkdir(exist_ok=True)
@@ -158,6 +166,9 @@ def ablegen(vid: str, datei: Path, ergebnis: dict, eintrag: dict, probe: bool) -
         pp = pp.replace('+ sorted((ROOT / "24-stock-kurz").glob("*.mp4")):',
                         '+ sorted((ROOT / "24-stock-kurz").glob("*.mp4")) + sorted((ROOT / "taeglich").glob("*.mp4")):')
         (yu / "pruefen.py").write_text(pp, encoding="utf-8")
+    if tb := titelbild(vid):
+        (yu / "taeglich" / "titel").mkdir(exist_ok=True); shutil.copy(tb, yu / "taeglich" / "titel" / f"{vid}.jpg")
+        lauf("git", "add", "--sparse", f"taeglich/titel/{vid}.jpg", cwd=yu)
     lauf("git", "add", "--sparse", f"taeglich/{vid}.mp4", "geprueft.json", "pruefen.py", cwd=yu)
     # liegt das Video schon unverändert dort (z. B. TikTok und Instagram/YouTube getrennt eingeplant, 8.11.), nichts committen
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=yu).returncode == 0:
@@ -258,6 +269,8 @@ def einplanen(vid: str, eintrag: dict, zeit: dt.datetime, yt_zeit: dt.datetime, 
         z = streuen(freie_zeit(plan["posts"], loeschen, platform, z, konto))
         post = {"id": pid, "platform": platform, "zeit": z.strftime("%Y-%m-%dT%H:%M:00"),
                 "serie": "taeglich-en" if englisch else "taeglich", "video": url}
+        if titelbild(vid):
+            post["thumbnail"] = TITEL_RAW.format(id=vid)
         if konto and not englisch:
             post["konto"] = konto   # eigener YouTube-Kanal (--yt-konto, Jonathan 24.11.)
         if englisch:
@@ -372,6 +385,8 @@ def main(argv=None) -> int:
     url = RAW.format(id=vid)
     if not a.probe:
         warten_auf_raw(url, fertig.stat().st_size)
+        if tb := titelbild(vid):
+            warten_auf_raw(TITEL_RAW.format(id=vid), tb.stat().st_size)
     if a.austauschen:
         return austauschen(url, a.probe)
     geplant = einplanen(vid, eintrag_text, zeit, yt_zeit, url, a.probe, f"-{a.ersetzen}" if a.ersetzen else "",

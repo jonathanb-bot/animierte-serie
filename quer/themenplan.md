@@ -5,14 +5,19 @@ Jonathan lässt die Thumbnails vorab mit ChatGPT erstellen und schickt sie; jede
 und #58 (Absprung-Analyse, Like/Abo bei 25–45 s). Thumbnail-Datei: `block/quer-qNN/thumbnail.jpg` (1280×720); Jonathans Originale liegen dauerhaft in `quer/thumbnails/qNN.jpg` (dort ins Folgenverzeichnis kopieren).
 Das Thumbnail-Motiv muss im Video als echte Einstellung vorkommen (gleiche Figuren, Kleidung, Requisiten wie im Bild).
 
-Eingegangen: q07 (ich arm mit Flicken, nachts | ich mit goldener Amtskette vor Rathaus, Feuerwerk, roter Teppich), q08 (Opa winzig auf meiner Hand, weint | Papa riesig wie ein Haus über bunten Häusern, Nacht),
-q09 (Opa grimmig mit leerem Geldbeutel, Nacht | Mama jubelt in einem Berg goldener Herz-Münzen), q10 (ich gehe, „-1 €“ am Fuß |
-gewundene Straße auf einen Hügel zu Omas Fachwerkhaus, Nacht), q11 (ganze Familie jubelt vor Bungalow | Hochhaus bis in die Wolken,
-Opa oben am Fenster, Familie von hinten), q12 (ich mit Handy 3 %, Schweißtropfen | Burg mit Bannern, drei Ritter zeigen lachend),
-q13 (ich grau unter grauen Leuten, die auf mich zeigen | Familie in Regenbogen-Streifen), q14 (ich gelangweilt am Schultisch |
-ich winzig auf aufgeschlagenem Geometriebuch), q15 (Opa weinend am Boden | Opa fliegt über den Wolken, Bart flattert),
-q16 (ich jubelnd | Lehrer mit meiner Frisur, Brille, rote Krawatte, am Pult), q17 (Bruder malt mit Wachsmalstift einen Drachen |
-grüner Block-Drache fliegt über die Bäckerei-Straße), q18 (ich weinend, WLAN durchgestrichen | ich jubelnd, grünes Unendlich-Zeichen).
+**Neue Bilder vom 23.12.2026 (gezeichnete Figuren, ersetzen die alten Block-Bilder; alle 12 liegen in `quer/thumbnails/`).** Motive (links | rechts):
+- q07: ich weinend, Jacke mit Flicken, nachts neben Pappkarton-Unterschlupf und Blechdose | ich jubelnd, Goldkette mit Rathaus-Anhänger, roter Teppich, Rathaus mit Säulen, Feuerwerk.
+- q08: ich weinend in der Werkstatt, Opa winzig (lachend, Daumen hoch) auf meiner Hand | Papa zwinkernd, riesig über bunten Häusern am Tag, Daumen hoch.
+- q09: Opa grimmig mit offenem, leerem Geldbeutel, nachts im Hof | Mama jubelt bis zur Hüfte in goldenen Herz-Münzen.
+- q10: ich mache einen großen Schritt, Sonnenuntergang, rotes „-1 €“ am Fuß | gewundene Straße mit Laternen, nachts, Oma winkt am Fenster des Fachwerkhauses.
+- q11: ich, Opa, Mama, Papa, Bruder jubeln vor dem flachen Haus | dasselbe Haus als Turm über den Wolken, Opa ganz oben am Fenster.
+- q12: ich weinend mit Handy (roter Akku) im Zimmer | ich ratlos mit Fragezeichen vor der Burg, drei lachende Ritter (rot, blau, lila) zeigen auf mich.
+- q13: alles grau, Opa, Mama, Papa, Bruder und Oma zeigen wütend auf mich | ich und Familie Arm in Arm in Regenbogen-Streifen.
+- q14: ich gelangweilt am Schultisch, blauer Rucksack mit gelber Raute | ich winzig auf dem riesigen Mathebuch.
+- q15: Opa weinend am Werkstattboden, Papierflügel mit Klebeband | Opa fliegt über den Wolken, Flugzeug daneben, Bart flattert.
+- q16: ich jubelnd im Zimmer | ich als Lehrer (Stachelhaare, Brille, weißes Hemd, rote Krawatte) erschrocken vor dem Standspiegel.
+- q17: Bruder malt mit Wachsmalstiften einen grünen Drachen | derselbe Drache fliegt lachend über die Bäckerei-Straße.
+- q18: ich weinend, durchgestrichenes WLAN-Zeichen, Laptop | ich jubelnd im Weltall neben leuchtend grünem Unendlich-Zeichen, Erde dahinter.
 
 **Zuerst (Test Wissenschaft, Jonathan 21.12.): w01 „Zeitreise – 7 Tage, um eine Zeitmaschine zu bauen“, erscheint So 27.12.2026 (`python quer/veroeffentlichen.py w01 --tag 2026-12-27`), Storyline `block/quer-w01/plan.md`.**
 

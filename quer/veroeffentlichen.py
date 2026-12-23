@@ -106,6 +106,9 @@ def main(argv=None) -> int:
     # Thumbnail (Jonathan 16.12.: „immer bei den langen Videos ein Thumbnail, interessant, spannend, passend“) – Pflicht.
     # Gebaut mit block/thumbnail.cjs + block/thumbnail.py → block/quer-qNN/thumbnail.jpg (englisch thumbnail_en.jpg).
     thumb = ROOT / "block" / f"quer-{a.folge}" / ("thumbnail_en.jpg" if a.en else "thumbnail.jpg")
+    vorlage = ROOT / "quer" / "thumbnails" / f"{a.folge}.jpg"   # Jonathans fertiges Bild (ChatGPT) hat Vorrang
+    if not a.en and vorlage.exists() and thumb.parent.exists():
+        thumb.write_bytes(vorlage.read_bytes())
     if not thumb.exists():
         print(f"NICHT eingeplant: Thumbnail fehlt ({thumb.relative_to(ROOT)}) – erst mit block/thumbnail.cjs + thumbnail.py bauen"); return 1
     from PIL import Image
