@@ -2700,6 +2700,12 @@
    "bild_s": 66.33,
    "ton_s": 66.39,
    "lufs": -15.0
+  },
+  "taeglich/block-b28.mp4": {
+   "ok": true,
+   "bild_s": 66.17,
+   "ton_s": 66.15,
+   "lufs": -15.5
   }
  },
  "serien": {
@@ -3232,6 +3238,10 @@
   "block-b26-en": {
    "titel": "In my town you can even return your little brother",
    "datei": "taeglich/block-b26-en.mp4"
+  },
+  "block-b28": {
+   "titel": "Was wäre, wenn jede Tür in ein anderes Land führt?",
+   "datei": "taeglich/block-b28.mp4"
   }
  },
  "taeglich_staffeln": {
