@@ -37,3 +37,22 @@ Das Thumbnail-Motiv muss im Video als echte Einstellung vorkommen (gleiche Figur
 | q16 | Sa 30.01. | In meiner Stadt tauscht um Mitternacht jeder den Körper mit seinem Nachbarn – ich war plötzlich mein Lehrer | „ICH“ | „MEIN LEHRER?!“ |
 | q17 | Mi 03.02. | In meiner Stadt bekommst du alles, was du malst – mein kleiner Bruder malte einen Drachen | „1 BILD“ | „1 DRACHE“ |
 | q18 | Sa 06.02. | In meiner Stadt hat jeder nur 10 Minuten Internet am Tag – ich fand das Passwort für unendlich | „10 MIN“ | „∞ MIN“ |
+
+## Besetzung und Orte (23.12., Auftrag „einprägsame Figuren, viele Leute, Kulissen“) – Vorschlag, die Handlung entscheidet
+Stars mit echter Aufgabe in der Geschichte (Helfer oder Gegner), Leute mit eigener Tätigkeit im Hintergrund. Figuren: `block/bibliothek-2d/stars.js`, Orte: `block/kulissen.js`.
+
+| Folge | Stars (Aufgabe) | Leute | Ort |
+|---|---|---|---|
+| w01 | `ruby` (baut mit), `bob` (nimmt alles wörtlich) | professor | wie im Plan |
+| q07 | `stempel` (Gegner: verwaltet die Lose), `toni` (Helfer) | reporterin, feuerwehrfrau, richterin | Rathausplatz, `kiosk` |
+| q08 | `bling` (Gegner, riesig), `kalle` | chef, trainer, influencerin | `supermarkt`, Stadt |
+| q09 | `karl` (bekommt nie eins), `finster` (Gegner: klaut Komplimente) | saengerin, malerin | `kiosk` |
+| q10 | `blitz` (Helferin), `stempel` (kassiert) | postbote, skater | Stadt, Land, `burg` als Umweg |
+| q11 | `bling` (will den höchsten Turm), `miez` | bauarbeiter, handwerkerin | Vorstadt |
+| q12 | nur Zeitgemäßes: ritter, koenig, hirte | prinzessin, wikinger nicht (falsche Zeit) | `burg` |
+| q13 | `willi` (Regenbogen verrät euch), `gerda` (Kontrolle) | malerin, nachbarinAmira | Stadt in Grau |
+| q14 | `ruby` (Sitznachbarin), `turbo` | lehrer, skater | `klassenzimmer` |
+| q15 | `finster` (wettet dagegen), `bello` | pilot, astronautin | `flughafen` |
+| q16 | `zopp` (tauscht auch) | lehrer, bibliothekarin | `klassenzimmer` |
+| q17 | `gerda` (will den Drachen verhaften), `toni` | baecker, feuerwehrfrau | Bäckerei-Straße, `freizeitpark` |
+| q18 | `bob`, `bling` (kauft das Internet) | dj, influencerin | `raumstation` |
