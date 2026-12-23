@@ -61,8 +61,8 @@ sondern mehr auf die Wirkung, Hintergrund, Figuren, einzelne Bewegungen.“ Lieb
     Jede Einstellung, die nur Licht/Kulisse zeigt oder in der alle starr stehen, wird neu gebaut. Zusätzlich die 1,5-s-Prüfung (#49).
 
 ### Zeit
-- Zwei Läufe pro Folge (Do: Ideen, Beat-Sheet, Text, Stimme; Fr: Szenen in Ruhe, Rendern, Einplanen). Keine englische Fassung mehr (#57).
-  Reicht es nicht bis Samstag, schiebt `veroeffentlichen.py` automatisch auf den nächsten freien Samstag.
+- Zwei Läufe pro Folge (Mo/Do: Ideen, Beat-Sheet, Text, Stimme; Di/Fr: Szenen in Ruhe, Rendern, Einplanen). Keine englische Fassung mehr (#57).
+  Reicht es nicht, schiebt `veroeffentlichen.py` automatisch auf den nächsten freien Donnerstag/Sonntag.
 
 ## Stand: Technik fertig (27.11.)
 
@@ -74,7 +74,7 @@ Alle drei Bausteine sind gebaut und getestet (Testfolge `block/quer-test` = Folg
 | Rendern auf GitHub | Workflow „Querformat 3D rendern“ (`.github/workflows/block-quer-rendern.yml` auf `main`): 30-s-Stücke auf bis zu 20 Rechnern (ca. 6 s pro Bild → ca. 3–3,5 h für 10 min), entflackert, Release `quer-qNN` / `quer-qNN-en` |
 | Stimme in großen Abschnitten | `python3 block/lang.py block/quer-qNN` (9 Zeilen pro Anfrage, 1 Versuch, ca. 17 Anfragen pro Sprache, Puck unbearbeitet), `--ton` → `ton.m4a` |
 
-Ablauf pro Folge: `taeglich/laeufe/quer.md` (Do Deutsch, Fr Englisch, Samstag veröffentlicht). `render.cjs`/`mitten.cjs` starten ihren
+Ablauf pro Folge: `taeglich/laeufe/quer.md` (zwei Abende je Folge, Donnerstag + Sonntag veröffentlicht). `render.cjs`/`mitten.cjs` starten ihren
 Webserver selbst (`block/server.cjs`). Hinweis Lautheit: Wie bei der Blockstadt bringt `lautheit.py` die Mischung ohne Begrenzer nur so weit
 hoch, wie die Spitzen es erlauben (Testfolge −19 LUFS statt −14), die Stimme bleibt dabei unverändert (#41).
 
@@ -111,7 +111,8 @@ hoch, wie die Spitzen es erlauben (Testfolge −19 LUFS statt −14), die Stimme
 ## Festgelegt (Jonathan 24.11.)
 - **1920×1080 mit 30 fps** (Jonathan 29.11., Issue #49: „HD reicht, 30 fps reichen“; ersetzt 2560×1440/60 fps vom 24.11.). Workflow rendert mit `SKALA=1.5 FPS=30`.
 - **Abnahme (Issue #49):** Standbilder etwa alle 1,5 s (`node block/mitten.cjs <zeiten>`), nicht nur die Mitte jeder Einstellung. Nichts steckt ineinander (Baum im Haus, Mensch in Laterne, Figur in Wand/Möbel), auch nicht während Kamerafahrten. Menschenmengen müssen sichtbar sein, nicht nur ihre Zahlen oder Rufe.
-- **Takt (Jonathan 23.12., ersetzt „1 pro Woche, samstags“): 2 lange Videos pro Woche, Mittwoch 16:00 + Samstag 11:00 (±30 min), nur Deutsch.** Läufe 21:23: So + Mo → Mittwoch, Mi + Do → Samstag, Fr Reserve.
+- **Takt (23.12., ersetzt Mittwoch + Samstag): 2 lange Videos pro Woche, Donnerstag 17:00 + Sonntag 9:00 (±30 min), nur Deutsch.** Läufe 21:23: Mo + Di → Donnerstag, Do + Fr → Sonntag, Mi + Sa Reserve.
+  Tage nach vidIQ (deutschsprachige lange Videos): Sonntag/Samstag am stärksten, Mittwoch/Dienstag am schwächsten, Unterschied nur wenige Prozent. Auf 3 pro Woche erst, wenn zwei Folgen nacheinander nach 72 h über 5.000 Aufrufe haben und 2 Folgen Vorrat da sind.
   Grundlage (Metricool 2026, 799.718 Videos, nur Zusammenhang, kein Beweis): 2–4 lange Videos pro Woche laufen am besten, 4–7 bringen nur ca. 6 % mehr Aufrufe im Monat, über 7 sinken die Gesamtaufrufe. **Obergrenze 4 pro Woche.** 2 liegen im besten Bereich und sind in der Qualität von #56 machbar (2 Abende je Video).
 
 ## Gemini-Verbrauch (Rechnung 24.11.)

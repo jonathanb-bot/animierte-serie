@@ -18,7 +18,7 @@ Unter ca. 1.000 Aufrufen liefert YouTube keine Kurve (leer). Zuordnung Sekunde �
 | q03 „100 Wörter“ | `Qm7N0_U6aAE` | 8:21 | 10.150 (Studio: ca. 22.000 seit Erstellung, 21.818 aus Empfehlungen) | **3:55 = 47,0 %** | 29 |
 | q04 „22 Uhr Strom aus“ | `rbjpcBEhneM` | 8:05 | 186 | 3:20 = 41,3 % | 0 |
 
-q04 wurde kaum empfohlen (186 gegen 10.150) – noch ohne eigenes Thumbnail (Pflicht erst seit 16.12.), Kurve noch nicht verfügbar.
+(Stand 18.12., inzwischen überholt: siehe „Stand 23.12.2026“.)
 
 ## q03 – exakte Kurve (vidIQ 18.12.)
 Bindung: 0:25 → 82 %, 0:30 → 78 %, 1:00 → 69 %, 1:15 → 66 %, **1:20 → 59 %**, 1:50 → 50 %, 2:30 → 48 %, 4:10 → 42 %, 6:00 → 37 %, Ende 30 %.
@@ -34,7 +34,32 @@ Relativ zu gleich langen Videos: 0,37–0,48 (unter Durchschnitt), **am schwäch
 | 5:36–5:41 | nur 47, Bindung steigt auf 43 % | Mias Ball rollt auf die Straße, Bus kommt | **Action hält und wird nochmal angesehen** |
 | 8:01–8:16 | 75/102/167 | „Seitdem …“ nach der Auflösung | Ende zu lang |
 
+## Stand 23.12.2026: q03, q04, q05 im Vergleich
+| Folge | Aufrufe (23.12.) | Ø Wiedergabe (bis 20.12.) | Abos (bis 20.12.) | 1. Tag |
+|---|---|---|---|---|
+| q03 „100 Wörter“ | 75.238 | 3:51 = 46,0 % | 99 | 25 |
+| q04 „22 Uhr Strom aus“ | 11.345 | 3:41 = 45,7 % | 10 | 82 |
+| q05 | 7.332 (nach 3 Tagen) | 3:46 = 41,7 % (nur erste Stunden) | – | 824 |
+
+- **Lange Videos zünden spät:** q03 lag 12 Tage fast still (5–280 pro Tag) und kam dann auf 16.030 am 19.12.; q04 zündete an Tag 4. → erst nach 14 Tagen beurteilen.
+- Quellen: ca. 83 % Startseite/Abo-Feed, 15–20 % „ähnliche Videos“, Suche fast nichts → **Titelbild + Titel + erste 30 s entscheiden**, Suchwörter kaum.
+- Ein neues langes Video hat dem alten bisher nicht erkennbar geschadet (wenige Datenpunkte).
+
+## q04 – exakte Kurve (vidIQ 23.12., 486 s)
+| Stelle | Bindung | Was passiert | Folgerung |
+|---|---|---|---|
+| 0:05–0:29 | 98 → 79 % (größter Verlust) | Hook erklärt die Regel | schon im Hook handeln, nicht nur ansagen |
+| 0:29–0:34 | 79 → 73 % | „Aber von vorn“, ruhige Beschreibung | **keine Rückblende nach dem Hook** |
+| 1:37–1:42 | 59,8 → 54,6 % | Wechsel in ruhige Szene | Steigerung bei ca. 1:30 |
+| 2:30 | 50 % | – | – |
+| 3:15–3:30 | relativ am schwächsten (0,35) | Satellit, Nachrichten, Aufzählung | keine Aufzählung ohne „ich“ |
+| 5:21–5:30 | relativ am stärksten (0,52), wird nochmal angesehen | Enthüllung mit den Fahrrädern, alle treten | **eine sichtbare, verrückte Enthüllung schon in Minute 2** |
+| ab 7:51 | 30,7 → 22,6 % | Nachspann nach der Auflösung | Schluss höchstens 15 s |
+
 ## Muster → Vorgaben für jedes Beat-Sheet
+0. **Neu (23.12., q03 und q04 gleich):** nie „Aber von vorn“ oder Rückblende nach dem Hook – die Geschichte läuft ab Sekunde 0 einfach weiter.
+   Um 1:30 eine neue sichtbare Gefahr. Zwischen 3:00 und 3:30 keine Aufzählung/Nachrichten-Montage. Das stärkste „Wie bitte?!“-Bild der
+   Folge kommt einmal vor 2:30 und einmal gegen 5:20.
 1. **Kritische Zone 0:25–2:00** (hier gehen ca. 30 Punkte verloren, danach nur noch ca. 0,4 pro 10 s). Spätestens bei 0:30 die erste echte
    Gefahr; bei **ca. 1:05–1:10** und **ca. 1:30–1:40** je eine harte Steigerung (5–15 s vor den gemessenen Abfällen 1:15 und 1:40).
 2. **Den Höhepunkt des ersten Akts nicht im Hook verraten.** Der Hook stellt eine Frage, die erst später beantwortet wird

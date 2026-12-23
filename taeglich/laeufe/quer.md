@@ -1,16 +1,19 @@
-# Lauf „Querformat lang“ im 3D-Stil (So, Mo, Mi, Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
+# Lauf „Querformat lang“ im 3D-Stil (Mo–Sa 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
 > **EINPRÄGSAME FIGUREN, VIELE LEUTE, NEUE KULISSEN (Auftrag Jonathan 23.12.):** In jeder neuen Folge (Blockstadt + Querformat) 1–2 `STARS` und 2–5 verschiedene `LEUTE` aus `block/bibliothek-2d/stars.js` mit einem echten Grund in der Handlung einbauen, dazu möglichst ein neuer Ort. Höchstens 3 handelnde Figuren gleichzeitig (Kurzvideo), Hauptmerkmal und Farbe eines Stars nie ändern, Geschichts-Folgen nur mit Figuren, die in die Zeit passen. Übersicht: `block/KATALOG.md` → „Stars, Leute und Wesen“, Bericht: `reports/Einprägsame Figuren und Kulissen.md`.
 
-> **AB JETZT 2 LANGE VIDEOS PRO WOCHE: MITTWOCH + SAMSTAG (Auftrag Jonathan 23.12., nur deutscher Kanal):** Mittwoch 16:00 und Samstag 11:00 (±30 min).
-> **So + Mo** 21:23 bauen das Mittwoch-Video, **Mi + Do** 21:23 das Samstag-Video (erster Abend Geschichte + Stimme, zweiter Abend Szenen, Rendern, Einplanen).
-> **Freitag = Reserve:** nur Angefangenes fertig machen; ist nichts offen, sofort aufhören und **keine** neue Folge beginnen.
-> Obergrenze: höchstens 4 lange Videos pro Woche, nie 2 am selben Tag. Ein drittes nur auf Jonathans Wunsch. Qualität geht vor (#56): Wird eine Folge
-> nicht gut genug fertig, rutscht sie auf den nächsten freien Mittwoch/Samstag. Termine je Folge: `quer/themenplan.md`.
-> **Übergang:** w01 (So 27.12.) wird von den Läufen Mi 23.12. (Stimme nur, falls Gemini-Kontingent da ist), Do 24.12. und Fr 25.12. gebaut;
-> q07 (Silvester!) von So 27.12. + Mo 28.12. für Mi 30.12.
+> **2 LANGE VIDEOS PRO WOCHE: DONNERSTAG 17:00 + SONNTAG 9:00 (±30 min, nur deutscher Kanal; Jonathan 23.12. „entscheid alles du“, ersetzt Mittwoch + Samstag):**
+> **Mo + Di** 21:23 bauen das Donnerstag-Video, **Do + Fr** 21:23 das Sonntag-Video (erster Abend Geschichte + Stimme, zweiter Abend Szenen, Rendern, Einplanen).
+> **Mi + Sa = Reserve:** nur Angefangenes fertig machen; ist nichts offen, sofort aufhören und **keine** neue Folge beginnen.
+> Wird eine Folge nicht gut genug fertig (#56), rutscht sie auf den nächsten freien Donnerstag/Sonntag. Termine: `quer/themenplan.md`.
+> **Häufigkeit:** erst auf 3 pro Woche (Di dazu) erhöhen, wenn zwei Folgen nacheinander nach 72 Stunden über 5.000 Aufrufe haben **und** 2 fertige Folgen auf Vorrat liegen. Obergrenze 4, nie 2 am selben Tag.
+> **Beurteilen:** eine Folge erst nach 14 Tagen bewerten (q03 lag 12 Tage still und hatte danach 75.000 Aufrufe). Nie vorher löschen oder Titel ständig wechseln.
+> **Übergang:** w01 (So 27.12., `--tag 2026-12-27`) bauen die Läufe Mi 23.12. (Stimme nur, falls Gemini-Kontingent da ist), Do 24.12. und Fr 25.12., Reserve Sa 26.12.;
+> q07 (Silvester!) am Mo 28.12. + Di 29.12., Reserve Mi 30.12., für **Do 31.12. vormittags** (`--tag 2026-12-31 --uhr 11:00`).
+> **Neue Pflicht-Regeln aus den Zahlen vom 23.12.:** `quer/analyse/retention.md` → „Muster“ (Anfang ohne Rückblende, Steigerung vor 1:35, keine Aufzählung um 3:15, Schluss höchstens 15 s).
+> In die Beschreibung immer „Weiterschauen:“ mit dem Link zur stärksten Folge (zurzeit q03: https://youtu.be/Qm7N0_U6aAE).
 
-> **NÄCHSTE FOLGE = WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 11:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
+> **NÄCHSTE FOLGE = WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 9:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
 
 > **NEUE ERZÄHLERSTIMME ZUBENELGENUBI (Jonathan 20.12., Issue #60):** In allen neuen Folgen (Blockstadt DE + EN, Querformat) spricht der Erzähler („ich“, cooler Junge) Gemini „Zubenelgenubi“ (lässig, verschmitzt, schnell, Ziel 130 Hz ± 1,5 HT, nur Auswahl, nie bearbeiten #41) statt Puck – automatisch in `block/stimme.py`. Ersetzt #47 für neue Folgen; alte Blockfiguren-Folgen behalten Puck (`ERZAEHLER=puck`). Geschichts-Folgen weiter Orus, Figurenstimmen unverändert.
 
@@ -26,8 +29,8 @@
 
 > **3D-TECHNIK FERTIG (27.11.):** Die langen Querformat-Videos laufen komplett im 3D-Stil der Blockstadt (`quer/FORMAT-3D.md`).
 > Der alte Stil (`render.mjs`, `taeglich/episoden/quer-qNN.txt`, Workflow `quer-rendern.yml`) wird für neue Folgen **nicht mehr** benutzt.
-> **2 lange Videos pro Woche, Mittwoch + Samstag, nur Deutsch.** **Erster Abend (So/Mi):** 3 Ideen, Beat-Sheet, Geschichte, Stimme.
-> **Zweiter Abend (Mo/Do):** Szenen mit Bewegung und Hintergrundfiguren, Standbilder, Ton, Rendern, Thumbnail, Einplanen (#56, #57).
+> **2 lange Videos pro Woche, Donnerstag + Sonntag, nur Deutsch.** **Erster Abend (Mo/Do):** 3 Ideen, Beat-Sheet, Geschichte, Stimme.
+> **Zweiter Abend (Di/Fr):** Szenen mit Bewegung und Hintergrundfiguren, Standbilder, Ton, Rendern, Thumbnail, Einplanen (#56, #57).
 
 Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantität (#30). Verbindlich: `quer/FORMAT-3D.md`,
 `quer/FORMAT.md` (Geschichte: Hook, Wendungen, Kapitel), `block/README.md` + `block/KATALOG.md` (Bibliothek, Regeln), Plan `quer/folgen.json`.
@@ -96,7 +99,7 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
     Wichtiges verdeckt. Ohne Thumbnail
     plant `quer/veroeffentlichen.py` nicht ein (es lädt es nach `youtube-upload/quer-thumbs/` und Zernio setzt es als YouTube-Cover).
 11. **Veröffentlichen:** `TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py qNN [--tag JJJJ-MM-TT]` (Standard nächster
-    freier Mittwoch 16:00 oder Samstag 11:00, ±30 min; steht in `quer/folgen.json` bei der Folge `termin`, dann `--tag <termin>` – q05: Mittwoch 2026-12-23),
+    freier Donnerstag 17:00 oder Sonntag 9:00, ±30 min; steht in `quer/folgen.json` bei der Folge `termin`, dann `--tag <termin>` – q05: Mittwoch 2026-12-23),
     Workflow „Posts einplanen“ abwarten, Log auf ✓ prüfen. In `quer/folgen.json` `veroeffentlicht.de` mit Post-ID und Zeit eintragen.
 
 ## Abschluss (jeder Lauf)
@@ -105,4 +108,4 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
 18. **Bescheid geben:** PushNotification, eine Zeile: Titel, Termin, Länge (bzw. was noch fehlt).
 
 Reicht die Zeit oder das Gemini-Kontingent nicht: Fertiges sichern, nichts halb posten. Der nächste Lauf macht weiter (Schritt 3).
-Wird es nicht rechtzeitig fertig, nimmt `veroeffentlichen.py` automatisch den nächsten freien Mittwoch oder Samstag.
+Wird es nicht rechtzeitig fertig, nimmt `veroeffentlichen.py` automatisch den nächsten freien Donnerstag oder Sonntag.

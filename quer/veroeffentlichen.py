@@ -6,7 +6,7 @@ Aufruf:  TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py q
 - Video: GitHub-Release `quer-q01` bzw. `quer-q01-en` (ab q03 im 3D-Stil: Workflow „Querformat 3D rendern“
   `block-quer-rendern.yml`, vorher „Querformat rendern (lange Videos)“), wird vorher
   heruntergeladen und geprüft (Ton = Bild, Lautheit, 1920×1080 oder 2560×1440, 7–14 min, erstes Bild nicht schwarz).
-- Termin: nächster freier Mittwoch oder Samstag (Jonathan 23.12.: 2 lange Videos pro Woche; vorher nur samstags). Deutsch Mo–Fr 16:00, Sa/So 11:00 (Jonathan 21.12., Echtzeit-Daten), Englisch 23:30 (US-Nachmittag), jeweils ±30 min gestreut (Issue #26).
+- Termin: nächster freier Donnerstag 17:00 oder Sonntag 9:00 (2 lange Videos pro Woche, Zahlen vom 23.12.; andere Tage nur mit --tag, Uhrzeit änderbar mit --uhr), Englisch 23:30 (US-Nachmittag), jeweils ±30 min gestreut (Issue #26).
 - Serie `quer` / `quer-en`: getrennt von der Analyse der Kurzvideos (Jonathan 17.11.: „extern von Analyse“).
 - Metadaten aus `quer/folgen.json` (titel, beschreibung, tags; englisch unter `en`).
 """
@@ -28,13 +28,14 @@ sys.path.insert(0, str(ROOT / "quer"))
 from kapitel import kapitel  # noqa: E402
 
 REPO = "jonathanb-bot/animierte-serie"
-TAGE = (2, 5)  # Mittwoch + Samstag (Jonathan 23.12., quer/FORMAT-3D.md → „Takt“; vorher nur Samstag)
+TAGE = (3, 6)  # Donnerstag + Sonntag (23.12., quer/FORMAT-3D.md → „Takt“)
+STAERKSTE = "https://youtu.be/Qm7N0_U6aAE"  # q03, bisher stärkste lange Folge – bei neuem Spitzenreiter ändern
 UHR = {"de": (17, 0), "en": (23, 30)}
 # Jonathan 21.12. (YT-Studio-Echtzeit 48 h): Zuschauer aktiv ca. 7–20 Uhr, Werktag vormittags schwach (Schule), Wochenende den ganzen Tag stark,
-# nach 21 Uhr fast nichts. Deutsch deshalb Mo–Fr 16:00 (vor dem Abend-Hoch 17–19 Uhr), Sa/So 11:00 (ganzer Tag aktiv).
+# nach 21 Uhr fast nichts. vidIQ 23.12. (deutsche lange Videos): So 9 Uhr und Do 17 Uhr am besten, Mi/Di am schwächsten.
 def uhr(sprache: str, tag: dt.date) -> tuple:
     if sprache != "de": return UHR[sprache]
-    return (11, 0) if tag.weekday() >= 5 else (16, 0)
+    return {3: (17, 0), 6: (9, 0), 5: (11, 0)}.get(tag.weekday(), (16, 0))
 
 
 def release_url(rid: str) -> str:
@@ -77,7 +78,8 @@ def main(argv=None) -> int:
     ap.add_argument("folge", help="z. B. q01")
     ap.add_argument("--en", action="store_true", help="englische Fassung (YouTube englisch, 3. Zernio-Konto)")
     ap.add_argument("--probe", action="store_true", help="alles prüfen, nichts pushen")
-    ap.add_argument("--tag", help="fester Tag JJJJ-MM-TT statt nächster freier Mittwoch/Samstag (z. B. Mittwoch 2026-12-23, Jonathan 17.12.)")
+    ap.add_argument("--tag", help="fester Tag JJJJ-MM-TT statt nächster freier Donnerstag/Sonntag")
+    ap.add_argument("--uhr", help="feste Uhrzeit HH:MM, nur mit --tag (z. B. Silvester 11:00); wird weiter ±30 min gestreut")
     a = ap.parse_args(argv)
 
     meta_all = json.loads((ROOT / "quer" / "folgen.json").read_text(encoding="utf-8"))
@@ -132,7 +134,7 @@ def main(argv=None) -> int:
         print(f"{pid} steht schon im Plan."); return 0
     serie = "quer-en" if a.en else "quer"
     if a.tag:
-        h, mi = uhr(sprache, dt.date.fromisoformat(a.tag))
+        h, mi = map(int, a.uhr.split(":")) if a.uhr else uhr(sprache, dt.date.fromisoformat(a.tag))
         basis = dt.datetime.combine(dt.date.fromisoformat(a.tag), dt.time(h, mi))
         if basis < dt.datetime.now(V.BERLIN).replace(tzinfo=None) + dt.timedelta(hours=2):
             print(f"NICHT eingeplant: Tag {a.tag} liegt zu nah oder in der Vergangenheit"); return 1
@@ -145,7 +147,7 @@ def main(argv=None) -> int:
             zeit = dt.datetime.fromisoformat(de["zeit"]) + dt.timedelta(hours=6)
     post = {"id": pid, "platform": "youtube", "zeit": zeit.strftime("%Y-%m-%dT%H:%M:00"), "serie": serie, "video": url,
             "titel": m["titel"][:100], "tags": m["tags"], "thumbnail": thumb_url,
-            "text": m["beschreibung"] + ("\n\nChapters:\n" if a.en else "\n\nKapitel:\n") + "\n".join(kapitel(rid)) + ("\n\nSubscribe for the next story." if a.en else "\n\nAbonnier den Kanal für die nächste Geschichte.")}
+            "text": m["beschreibung"] + ("\n\nChapters:\n" if a.en else "\n\nKapitel:\n") + "\n".join(kapitel(rid)) + ("\n\nSubscribe for the next story." if a.en else f"\n\nWeiterschauen: {STAERKSTE}\n\nAbonnier den Kanal für die nächste Geschichte.")}
     if a.en:
         post["konto"] = "zernio:3"
     plan["posts"].append(post)

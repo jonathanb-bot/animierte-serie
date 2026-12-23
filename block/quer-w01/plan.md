@@ -17,6 +17,8 @@ Echte Wissenschaft, aber als Geschichte mit Einsatz (#56): jede Erklärung ist e
 - **Like/Abo-Satz bei ca. 0:30** (nach dem Hook), am Ende kein Aufruf.
 - Jede Kapitelgrenze endet mit einer offenen Frage (Cliffhanger), jede Erklärung ≤ 20 s, dann sofort ein Bild/Versuch.
 
+- **Neu 23.12. (q04-Kurve):** Handlung läuft ab Sekunde 0 (Löschen sieht man live, nicht nur erzählen), kein Rückblick. Bei ca. 1:30 scheitert sichtbar der erste Versuch. Der See-Gag mit dem Navi liegt vor 2:30. Bei 3:15–3:30 keine reine Erklärung: „Schwerkraft-Raum“ bricht zusammen. Bei ca. 5:20 ein verrücktes Bild. Nach „wiederhergestellt“ höchstens 15–20 s bis zum Schluss: Sternen-Fakt und E-Mail kurz.
+
 ## Figuren
 - **ich** (cool, Kopfhörer) – erzählt, will die Zeit zurückdrehen.
 - **Opa** – früher Physiklehrer, trocken-witzig, hat eine Garage voller alter Geräte. Am Ende das Herz der Geschichte.
