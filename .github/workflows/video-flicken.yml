@@ -1,0 +1,44 @@
+name: Einzelne Bilder im fertigen Video ersetzen
+
+# Nimmt ein fertiges Video aus einem Release, ersetzt einzelne falsche Bilder durch das saubere Nachbarbild
+# (block/bilder_ersetzen.py auf taeglich) und legt das Ergebnis als neues Release ab. Ton unverändert. (23.12., q06)
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Release des fertigen Videos, z. B. quer-q06f"
+        required: true
+      ziel:
+        description: "Name des neuen Release, z. B. quer-q06g"
+        required: true
+      ersetzen:
+        description: "Bilder, z. B. 450=449 8550=8551"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  flicken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ github.event.inputs.name }}
+      ZIEL: ${{ github.event.inputs.ziel }}
+      ERSETZEN: ${{ github.event.inputs.ersetzen }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: taeglich
+          sparse-checkout: block/bibliothek-2d
+      - run: |
+          set -eo pipefail
+          [[ "$NAME" =~ ^[a-z0-9-]+$ && "$ZIEL" =~ ^[a-z0-9-]+$ && "$NAME" != "$ZIEL" && "$ERSETZEN" =~ ^[0-9=\ ]+$ ]] || { echo "Eingaben ungültig"; exit 1; }
+          which ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          git show HEAD:block/bilder_ersetzen.py > bilder_ersetzen.py
+          gh release download "$NAME" -p "$NAME.mp4"
+          python3 bilder_ersetzen.py "$NAME.mp4" "$ZIEL.mp4" $ERSETZEN
+          ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration -of compact "$ZIEL.mp4" | tee info.txt
+          gh release view "$ZIEL" >/dev/null 2>&1 || gh release create "$ZIEL" --title "$ZIEL" --notes "$NAME mit ersetzten Einzelbildern: $ERSETZEN" --target main
+          gh release upload "$ZIEL" "$ZIEL.mp4" info.txt --clobber
