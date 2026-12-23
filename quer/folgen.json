@@ -300,6 +300,40 @@
      "fassung": "2 – neuer Look (22.12.), Szene block/quer-q06n"
     }
    }
+  },
+  {
+   "id": "w01",
+   "arbeitstitel": "Wissenschafts-Test: Zeitreise (7 Tage, um eine Zeitmaschine zu bauen)",
+   "muster": "Ziel + Uhr (7 Tage) + Gegner mit Wette (Doktor Finster) + jeder Tag ein echter Physik-Versuch, der scheitert + Saat (Kleingedrucktes/Papierkorb) + Entscheidung mit Preis vor Finsters Kamera (Beat-Sheet block/quer-w01/plan.md)",
+   "welt": "Opas Garage mit Karton-Zeitmaschine, Flughafen, See mit Papas Auto, Raumstation vor der Erde, Keller, Menge vor dem Haus, Opas alter Klassenraum (Hawking-Party), Finsters Garage",
+   "regel": "keine (Wissenschafts-Folge): Kann man in der Zeit zurückreisen?",
+   "stil": "3d",
+   "art": "wissenschaft",
+   "termin": "2026-12-27",
+   "termin_grund": "Jonathan 21.12.: Wissenschafts-Test „Zeitreise“, Sonntag 27.12. 9:00 ±30",
+   "warum": "Von 3 Ideen (7 Tage für eine Zeitmaschine; erster Zeitreisender; KI baut 2087 die Zeitmaschine) die mit dem stärksten Einsatz (Omas einziges Lied für Opa), klarer Uhr und echten, zeigbaren Fakten in jedem Kapitel (#56)",
+   "titel": "Ich hatte 7 TAGE, um eine Zeitmaschine zu bauen (und die Physik war gegen mich)",
+   "beschreibung": "Ich habe aus Versehen das Wichtigste gelöscht, was mein Opa besitzt: das einzige Video, in dem meine Oma ihm ein Lied singt. In sieben Tagen hat er Geburtstag. Also musste ich in der Zeit zurückreisen.\n\nAtomuhren im Linienflug, ein Navi, das Papa in den See schickt, ein Schwerkraft-Keller, ein Wurmloch aus zwei Spiegeln, Stephen Hawkings Party für Zeitreisende und eine KI, die immer nur „0 %“ sagt – jeder Versuch beruht auf echter Physik. Und Doktor Finster hat hundert Euro gewettet, dass ich das Video nie wiedersehe.\n\nDie Fakten: Hafele-Keating-Experiment (1971), GPS-Zeitkorrektur, Zeitdehnung auf der ISS, NIST-Atomuhren mit 33 cm Höhenunterschied (2010), Einstein-Rosen-Brücke (1935), Kip Thorne und das Wurmloch als Zeitmaschine, Casimir-Effekt, Großvater-Paradox, Hawkings Zeitreisenden-Party (2009), simulierte Zeitschleifen mit Lichtteilchen. Die Familie, Ruby, Doktor Finster und NOVA sind erfunden.\n\nWeiterschauen: https://youtu.be/Qm7N0_U6aAE",
+   "tags": [
+    "zeitreise",
+    "zeitmaschine",
+    "wissenschaft",
+    "physik",
+    "einstein",
+    "schwarzes loch",
+    "wurmloch",
+    "stephen hawking",
+    "ki",
+    "animation",
+    "story",
+    "geschichte",
+    "opa",
+    "deutsch"
+   ],
+   "thumbnail": {
+    "datei": "quer/thumbnails/w01.jpg",
+    "von": "Jonathan (ChatGPT), 22.12."
+   }
   }
  ]
 }
