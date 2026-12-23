@@ -1,0 +1,35 @@
+# Ton „Umtausch“: Musik nach ART (lustig), Stimme unbearbeitet (#41). Englisch über lang.py --ton (SPRACHE=en)
+import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
+from tonbib import Ton
+from zeilen import stimmungen
+EN = os.environ.get("SPRACHE") == "en"
+W = {"sogar": "even", "konsole": "console", "gegen": "got", "den": "he", "weg": "gone", "schenkt": "gives", "dann": "then", "aber": "but", "doch": "but", "zurücktauschen": "getting", "handy": "phone", "ganzes": "money", "schiebe": "push", "und": "and", "es": "it's", "für": "for"}
+T = Ton()
+def w(wort, z, frac=0.4):
+    try: return T.wz(W.get(wort, wort) if EN else wort, z)
+    except StopIteration: return T.Z[z] + frac * (T.E[z] - T.Z[z])
+T.musik(stimmungen[:len(T.Z)])
+def ding(t, g=0.045): T.fx(t, T.glocke(91, 1.4), g)
+def wusch(t, g=0.03): T.fx(t, T.sweep(350, 1300, 0.28), g)
+def sieg(t, g=0.045):
+    for k, m in enumerate([84, 88, 91, 96]): T.fx(t + k * 0.11, T.glocke(m, 1.2), g)
+wusch(w("sogar", 0, 0.62) - 0.1); T.fx(w("sogar", 0, 0.62) + 0.35, T.klick(0.9), 0.05)
+tk = w("konsole", 1, 0.62) + 0.1; wusch(tk, 0.03); T.fx(tk + 0.5, T.rausch(1.1, 300, 5000), 0.075); T.fx(tk + 0.5, T.boom(0.9), 0.07)
+for k in range(6): T.fx(tk + 0.95 + k * 0.12, T.sweep(280 + 50 * (k % 3), 540, 0.08), 0.02)
+ding(w("gegen", 2, 0.62) - 0.1); T.glitzer(w("gegen", 2, 0.62), 0.6, dichte=6, g=0.012)
+T.fx(T.Z[3], T.brumm(0.9, 60), 0.025)
+T.fx(w("den", 4, 0.68) - 0.05, T.sweep(700, 300, 0.22), 0.03)
+ts = T.Z[5] + 0.42; T.fx(ts, T.boom(0.7), 0.11); T.fx(ts, T.klick(1.2), 0.1); T.fx(w("weg", 5, 0.55), T.rausch(1.0, 200, 1500), 0.022)
+for k in range(4): T.fx(T.Z[6] + 0.1 + k * 0.42, T.rausch(0.22, 1500, 5000), 0.014)
+ding(w("schenkt", 6, 0.6) + 0.45, 0.03)
+T.fx(T.Z[9], T.glocke(60, 2.4), 0.05); T.uhr(T.Z[9], T.E[9] - T.Z[9], 0.05)
+for k in range(int((w("aber", 10, 0.42) - T.Z[10]) / 0.17)): T.fx(T.Z[10] + k * 0.17, T.klick(0.4), 0.03)
+T.fx(w("aber", 10, 0.42) - 0.05, T.boom(0.9), 0.05)
+T.fx(w("doch", 11, 0.3) - 0.1, T.boom(1.0), 0.08); T.uhr(T.Z[12], T.E[12] - T.Z[12], 0.06)
+for a, z, f in (("handy", 13, 0.16), ("ganzes", 13, 0.32)): T.fx(w(a, z, f) + 0.13, T.klick(1.0), 0.07)
+T.fx(w("schiebe", 13, 0.62) - 0.1, T.rausch(0.9, 200, 1800), 0.03)
+T.fx(T.Z[14] + 0.35, T.klick(0.8), 0.05); wusch(T.Z[14] + 0.45); sieg(w("und", 14, 0.5), 0.05)
+T.fx(w("es", 15, 0.55) - 0.1, T.rausch(0.45, 1800, 7000), 0.03)
+T.fx(T.Z[16], T.glocke(72, 2.4), 0.03); T.glitzer(w("für", 16, 0.72), 0.9, dichte=6, g=0.012)
+te = T.E[16] + 0.9; T.fx(te + 0.45, T.klick(0.7), 0.045); ding(te + 0.5, 0.035)
+T.mischen()

@@ -1,0 +1,42 @@
+  Erzähler Zubenelgenubi (Ziel 130 Hz ± 1.5 HT)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 34)
+  Abschnitt 1 Versuch 1: F0 200 Hz, Spanne 24.0 HT, Wert 10.06
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 26.4 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 34)
+  Abschnitt 1 Versuch 2: F0 170 Hz, Spanne 25.8 HT, Wert 7.27
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.0 s abgeschnitten
+    3 Zeilen zugeordnet (35 Wörter erkannt, Skript 34)
+  Abschnitt 1 Versuch 3: F0 136 Hz, Spanne 31.9 HT, Wert 0.33
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.3 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 2: papa (Orus)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.3 s abgeschnitten
+    3 Zeilen zugeordnet (39 Wörter erkannt, Skript 39)
+  Abschnitt 3 Versuch 1: F0 120 Hz, Spanne 13.6 HT, Wert 1.38
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.7 s abgeschnitten
+    3 Zeilen zugeordnet (39 Wörter erkannt, Skript 39)
+  Abschnitt 3 Versuch 2: F0 127 Hz, Spanne 32.1 HT, Wert 0.01
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.9 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 4 Versuch 1: F0 134 Hz, Spanne 10.6 HT, Wert 0.85
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.7 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 4 Versuch 2: F0 144 Hz, Spanne 14.4 HT, Wert 4.75
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 22.3 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 4 Versuch 3: F0 105 Hz, Spanne 16.7 HT, Wert 6.39
+    Gemini (Kore): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.5 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 5: mama (Kore)
+    Gemini (Zubenelgenubi): 3 Zeilen …
