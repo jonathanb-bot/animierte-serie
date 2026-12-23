@@ -14175,17 +14175,6 @@
   "http": 201,
   "am": "2026-12-22T07:39:01.712Z"
  },
- "quer-yt-q06": {
-  "ok": true,
-  "zeit": "2026-12-23T17:12:00",
-  "fassung": 2,
-  "zernioId": "6b2abafb1730414974a8fd78",
-  "yt": true,
-  "k": 1,
-  "konto": "storys4youytube",
-  "http": 201,
-  "am": "2026-12-22T18:01:32.141Z"
- },
  "taeglich-tiktok-en-b22": {
   "ok": true,
   "zeit": "2026-12-24T03:53:00",
@@ -14434,5 +14423,16 @@
   "konto": "storys4you_eng",
   "http": 201,
   "am": "2026-12-23T03:36:33.622Z"
+ },
+ "quer-yt-q06": {
+  "ok": true,
+  "zeit": "2026-12-23T17:12:00",
+  "fassung": 3,
+  "zernioId": "6b2b54a5c82cf5237b2aa918",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4youytube",
+  "http": 201,
+  "am": "2026-12-23T04:57:09.550Z"
  }
 }
