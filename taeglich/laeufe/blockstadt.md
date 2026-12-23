@@ -6,7 +6,9 @@
 > - Tageslauf an einem dieser Tage: `git fetch`, dann `posten/plan.json` auf `main` prüfen. Ist `taeglich-insta-bNN` für heute eingeplant → **sofort aufhören, nichts bauen**.
 > - Noch nicht eingeplant, aber der letzte Commit mit „Vorproduktion“ auf `taeglich` ist jünger als 3 Stunden → ebenfalls aufhören, die Folge ist in Arbeit.
 > - Nur wenn beides nicht zutrifft: die Folge aus dem reservierten Ordner fertig machen (Stimme und Szene nicht neu erfinden) und einplanen.
-> - Stand 22.12. 23:55: b22, b23 und b24 rendern auf GitHub (Releases `folge-22`, `folge-22-en`, `folge-23`, … je fertiges MP4). Texte stehen in `verlauf.json`. Fehlt nur: Endkontrolle, nach `ausgabe/taeglich-block-bNN[-en].mp4` legen, `veroeffentlichen.py`.
+> - Stand 23.12. 01:30: b22 (DE + EN) und b23 (DE) sind eingeplant. Alle Folgen b22–b25 werden gerade mit dem besseren Flacker-Filter neu gerendert und danach in diesem Chat ausgetauscht bzw. eingeplant. **Nicht noch einmal bauen.**
+> - **Flacker-Filter (23.12.):** `tmedian` allein zerriss Gesichter und Hände schneller Figuren. Jetzt `block/filter.sh` (in `kodieren.sh`, `flicken.sh` und im Render-Workflow). Bei der Endkontrolle schnelle Stellen (Winken, Kameraflug, Zähler) mit 10 Bildern pro Sekunde ansehen, 1 Bild pro Sekunde reicht nicht.
+> - **Eingeplantes Video austauschen:** neues MP4 nach `ausgabe/taeglich-<id>[-en].mp4`, dann `python taeglich/veroeffentlichen.py <id> [--englisch] --austauschen` (Zeiten bleiben).
 > - **b25 = 26.12. `block/folge-25` (Atomkrieg, ART ernst) ist ebenfalls reserviert.** Ab dem 27.12. (Art: In meiner Stadt …) wieder normal, nächste freie Nummer b26.
 
 > **NEUER LOOK + HANDLUNGSREGELN AB 23.12. (Auftrag Jonathan 22.12.: recherchieren und umsetzen, besonders Kulisse, Personen, Handlung):** Bericht `reports/Blockstadt Videos sichtbar verbessern.md`, Musterszene `block/look-demo/szene.js`, Bausteine `block/KATALOG.md` → „Neuer Look“.

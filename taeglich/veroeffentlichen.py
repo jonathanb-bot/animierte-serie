@@ -293,10 +293,32 @@ def einplanen(vid: str, eintrag: dict, zeit: dt.datetime, yt_zeit: dt.datetime, 
     return {p["platform"]: p["zeit"] for p in neu}
 
 
+def austauschen(url: str, probe: bool) -> int:
+    """Neue Fassung für alle noch offenen Posts mit diesem Video: „fassung“ erhöhen, zernio.mjs löscht den alten Termin und plant neu ein."""
+    repo_main = klonen("main", ["/posten/"], "main")
+    datei = repo_main / "posten" / "plan.json"
+    plan = json.loads(datei.read_text(encoding="utf-8"))
+    bald = (dt.datetime.now(BERLIN).replace(tzinfo=None) + dt.timedelta(minutes=30)).isoformat()[:16]
+    neu = [p for p in plan["posts"] if p.get("video") == url and p["zeit"][:16] > bald and p["id"] not in (plan.get("loeschen") or [])]
+    if not neu:
+        print("Kein offener Post mit diesem Video"); return 1
+    for p in neu:
+        p["fassung"] = p.get("fassung", 1) + 1
+        print(f"  {p['id']}: {p['zeit']} → Fassung {p['fassung']}")
+    datei.write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    lauf("git", "add", "posten/plan.json", cwd=repo_main)
+    lauf("git", "commit", "-q", "-m", commit_text(f"Neue Fassung: {url.rsplit('/', 1)[-1]}"), cwd=repo_main)
+    if not probe:
+        pushen(repo_main, "main")
+        print("Plan gepusht – „Posts einplanen“ tauscht die Termine bei Zernio aus.")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("id", help="z. B. video-001")
-    ap.add_argument("--zeit", required=True, help="TikTok + Instagram, Europe/Berlin, z. B. 2026-11-01T18:00")
+    ap.add_argument("--austauschen", action="store_true", help="schon eingeplante, noch nicht gepostete Folge: neu gerendertes Video einsetzen, Zeiten bleiben (23.12.)")
+    ap.add_argument("--zeit", help="TikTok + Instagram, Europe/Berlin, z. B. 2026-11-01T18:00")
     ap.add_argument("--yt-zeit", help="YouTube (Standard: 30 Minuten nach --zeit)")
     ap.add_argument("--probe", action="store_true", help="alles prüfen und vorbereiten, aber nichts pushen")
     ap.add_argument("--ersetzen", metavar="SUFFIX", help="neu vertonte Fassung: neue Post-IDs mit -SUFFIX, Text leicht anders (5.11.)")
@@ -308,6 +330,8 @@ def main(argv=None) -> int:
     ap.add_argument("--englisch", action="store_true",
                     help="englische Fassung: Video ausgabe/taeglich-<id>-en.mp4, Texte aus dem Eintrag → en, englische Konten")
     a = ap.parse_args(argv)
+    if a.austauschen: a.zeit = "2099-01-01T00:00"   # Zeiten kommen aus dem Plan
+    if not a.zeit: ap.error("--zeit fehlt")
     global YT_KONTO
     YT_KONTO = a.yt_konto or os.environ.get("YT_KONTO") or None
 
@@ -348,6 +372,8 @@ def main(argv=None) -> int:
     url = RAW.format(id=vid)
     if not a.probe:
         warten_auf_raw(url, fertig.stat().st_size)
+    if a.austauschen:
+        return austauschen(url, a.probe)
     geplant = einplanen(vid, eintrag_text, zeit, yt_zeit, url, a.probe, f"-{a.ersetzen}" if a.ersetzen else "",
                         tuple(a.plattformen.split(",")), insta_zeit, a.englisch)
 
