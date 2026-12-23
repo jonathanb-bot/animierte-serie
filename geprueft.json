@@ -2676,6 +2676,12 @@
    "bild_s": 89.1,
    "ton_s": 89.09,
    "lufs": -16.6
+  },
+  "taeglich/block-b26.mp4": {
+   "ok": true,
+   "bild_s": 62.57,
+   "ton_s": 62.55,
+   "lufs": -15.9
   }
  },
  "serien": {
@@ -3192,6 +3198,10 @@
   "block-b25-en": {
    "titel": "What if a nuclear war started today?",
    "datei": "taeglich/block-b25-en.mp4"
+  },
+  "block-b26": {
+   "titel": "In meiner Stadt kannst du sogar deinen Bruder umtauschen",
+   "datei": "taeglich/block-b26.mp4"
   }
  },
  "taeglich_staffeln": {
