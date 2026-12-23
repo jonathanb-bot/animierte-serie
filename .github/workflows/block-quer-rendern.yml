@@ -107,7 +107,7 @@ jobs:
           test "$(ls block/$F/frames | wc -l)" -eq $(( BIS - VON )) || { echo "Bilder fehlen"; exit 1; }
           python3 block/entflackern.py "block/$F/frames"
           mkdir -p stueck
-          ffmpeg -y -v error -framerate 30 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -vf tpad=start=1:stop=1:start_mode=clone:stop_mode=clone,tmedian=radius=1 \
+          ffmpeg -y -v error -framerate 30 -start_number $VON -i "block/$F/frames/%05d.jpg" -frames:v $(( BIS - VON )) -filter_complex "[0:v]$(bash block/filter.sh)[v]" -map "[v]" \
             -c:v libx264 -preset slow -crf ${{ github.event.inputs.format == 'hoch' && '18 -maxrate 8M -bufsize 16M' || '17 -maxrate 12M -bufsize 24M' }} -pix_fmt yuv420p -r 30 -g 60 \
             "stueck/$(printf %03d ${{ matrix.i }}).mp4"
           ffprobe -v error -show_entries stream=width,height,nb_frames -of compact "stueck/$(printf %03d ${{ matrix.i }}).mp4"
