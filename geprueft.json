@@ -2646,6 +2646,12 @@
    "bild_s": 65.63,
    "ton_s": 65.66,
    "lufs": -15.7
+  },
+  "taeglich/block-b23-en.mp4": {
+   "ok": true,
+   "bild_s": 73.37,
+   "ton_s": 73.36,
+   "lufs": -15.2
   }
  },
  "serien": {
@@ -3142,6 +3148,10 @@
   "block-b22": {
    "titel": "Dieser Briefkasten verschiebt jedes Problem auf morgen",
    "datei": "taeglich/block-b22.mp4"
+  },
+  "block-b23-en": {
+   "titel": "In my town, every promise weighs 20 pounds",
+   "datei": "taeglich/block-b23-en.mp4"
   }
  },
  "taeglich_staffeln": {
