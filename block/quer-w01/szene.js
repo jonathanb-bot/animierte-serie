@@ -4,7 +4,7 @@
 // Keller („Schwerkraft-Raum“), Menge vor dem Haus, Opas Stube, Opas alter Klassenraum (Hawking-Party), Finsters Garage.
 // Regeln: #46/#49 nichts steckt ineinander, #56 jede Einstellung mit Handlung + Nebenfiguren, kein Licht-Motiv, kein Wackeln.
 import * as B from "../folge.js";
-B.neuerLook(); // COMIC B.Fg.comic();
+B.neuerLook(); B.Fg.comic();
 await B.laden(); const { Z, E, DAUER } = B.F;
 const S = await import("../bausteine.js"), K = await import("../kulissen.js"), W = await import("../welten.js"), M = await import("../memes.js"), O = await import("../objekte.js");
 const { ich, opa, mama, papa, bruder } = await import("../bibliothek-2d/figuren.js"); const { STARS, LEUTE } = await import("../bibliothek-2d/stars.js");
@@ -83,8 +83,8 @@ const RAUCH = (() => { const g = new THREE.Group(), r = S.zuf(9), m = new THREE.
 const LUKE_AB = weg((() => { const l = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.14, 12, 40), phys("#8a8c96", 0.3, 0.6)); return l; })());
 
 // --- Goldene Uhr (Thumbnail-Motiv 2) ---
-const machUhr = () => { const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.28, 16, 48), phys("#e8b83a", 0.25, 0.8)); g.add(r); const z = leinw(3.9, 3.9, 512, (x, w, h) => { x.fillStyle = "#fffaf0"; x.beginPath(); x.arc(w / 2, h / 2, w / 2, 0, 6.29); x.fill(); x.fillStyle = "#3a2a1a"; x.font = "900 54px Inter"; x.textAlign = "center"; x.textBaseline = "middle"; for (let i = 1; i <= 12; i++) { const a = i / 12 * 6.283; x.fillText(i, w / 2 + Math.sin(a) * w * 0.38, h / 2 - Math.cos(a) * h * 0.38); } });
-  z.position.z = -0.05; g.add(z); const zg = (l, b, c) => { const m = box(b, l, 0.06, std({ color: c })); m.geometry.translate(0, l / 2, 0); m.position.z = 0.05; g.add(m); return m; }; g.userData.std = zg(1.1, 0.14, "#2a1a10"); g.userData.min = zg(1.6, 0.09, "#2a1a10"); g.userData.sek = zg(1.7, 0.04, "#e83a3a"); return g; }; const GUHR = weg(machUhr());
+const machUhr = () => { const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.28, 16, 48), phys("#e8b83a", 0.25, 0.8)); g.add(r); const zc = document.createElement("canvas"); zc.width = zc.height = 512; ((x, w, h) => { x.fillStyle = "#fffaf0"; x.fillRect(0, 0, w, h); x.fillStyle = "#3a2a1a"; x.font = "900 54px Inter"; x.textAlign = "center"; x.textBaseline = "middle"; for (let i = 1; i <= 12; i++) { const a = i / 12 * 6.283; x.fillText(i, w / 2 + Math.sin(a) * w * 0.38, h / 2 - Math.cos(a) * h * 0.38); } })(zc.getContext("2d"), 512, 512);
+  const ztx = new THREE.CanvasTexture(zc); ztx.colorSpace = THREE.SRGBColorSpace; const z = new THREE.Mesh(new THREE.CircleGeometry(1.95, 48), new THREE.MeshBasicMaterial({ map: ztx })); z.position.z = -0.05; g.add(z); const zg = (l, b, c) => { const m = box(b, l, 0.06, std({ color: c })); m.geometry.translate(0, l / 2, 0); m.position.z = 0.05; g.add(m); return m; }; g.userData.std = zg(1.1, 0.14, "#2a1a10"); g.userData.min = zg(1.6, 0.09, "#2a1a10"); g.userData.sek = zg(1.7, 0.04, "#e83a3a"); return g; }; const GUHR = weg(machUhr());
 const guhr = (t, tempo = 1) => { GUHR.userData.sek.rotation.z = -t * tempo * 1.2; GUHR.userData.min.rotation.z = -t * tempo * 0.1; GUHR.userData.std.rotation.z = -1.2 - t * tempo * 0.01; };
 
 // --- Kleinkram ---
@@ -499,7 +499,7 @@ sh(DAUER + 1, (t, q) => { stube(t, true); STUBE.tvAn(true, t); const tc = M_(108
 sh(DAUER + 6, (t, q) => { garage(t); GA.userData.licht.intensity = 6; rauchen(t, 1); ZM.userData.wirbel(t, 1); ZM.userData.birnen(0.4); stell(ich, GP(-1.6, 0, 1.6), 0.25, { ges: "weinen", zielL: "stirn", zielR: "stirn", armL: 2, armR: 2, handL: "offen", handR: "offen" });
   kamera.fahrt(0, GP(-0.6, 3.6, 8.4), GP(-0.6, 3.6, 8.4), GP(0.2, 2.8, -1), GP(0.2, 2.8, -1), 48); });
 // B: ich als Astronaut vor der Erde, große goldene Uhr
-sh(DAUER + 9, (t, q) => { all(); WR.raketen(0); WR.dreh(1.2); stell(ichAstro, ALL_P, 0.35, { ges: "begeistert", armL: 2.0, handL: "offen" }); HELM.visible = true; legen(GUHR, ALL_P.clone().add(V(4.6, 3.0, -1)), -0.3); GUHR.scale.setScalar(1.2); guhr(4, 0.3); allK(0, ALL_P, 46); });
+sh(DAUER + 9, (t, q) => { all(); WR.raketen(0); WR.dreh(1.2); stell(ichAstro, ALL_P, 0.35, { ges: "begeistert", armL: 2.0, handL: "offen" }); HELM.visible = true; legen(GUHR, ALL_P.clone().add(V(4.0, 3.0, -1)), -0.3); GUHR.scale.setScalar(1.2); guhr(4, 0.3); kamera.fahrt(0, ALL_P.clone().add(V(2.4, 3.0, 9.5)), ALL_P.clone().add(V(2.4, 3.0, 9.5)), ALL_P.clone().add(V(2.2, 2.6, -6)), ALL_P.clone().add(V(2.2, 2.6, -6)), 46); });
 
 ALLE.forEach(f => { f.userData.s.an = f.userData.s.an || {}; f.userData.s0 = f.scale.x; });
 const EXTRA_WEG = [FLIEGER, GUHR2, SAT, LOCH, WURM, SCHILD, BALLONS, TORTE, TISCH, MOLEKUEL, LICHTRING, LAMPE, HECKE, KALENDER, ISS, KTUER];
