@@ -40,5 +40,5 @@ B4. „NOCH 1 MINUTE“: Geldscheine regnen vom Nachthimmel, ICH stehe panisch b
 B5. „10 TAGE WEG“: ICH in einfacher Kleidung aus dem Jahr 1582 mit einem Geburtstagskuchen, geschockt vor einem alten Kalender. Aus dem Kalender sind zehn Blätter herausgerissen und fliegen davon.
 B6. „-10 SEKUNDEN“: ICH drücke auf eine riesige rote Taste mit zwei Pfeilen nach links. Vor mir schweben die Scherben einer Vase in der Luft und setzen sich wieder zusammen.
 
-ABLAUF: Prüf vor jedem Bild, ob Figur, Text und Format stimmen. Erstelle jetzt nur A1. Wenn ich „weiter“ schreibe, mach das nächste Bild: A2, A3 bis A12, danach B1 bis B6. Schreib unter jedes Bild nur seine Nummer.
+ABLAUF: Prüf vor jedem Bild, ob Figur, Text und Format stimmen. Erstelle jetzt nur B1. Wenn ich „weiter“ schreibe, mach das nächste Bild in dieser Reihenfolge: B2 bis B6, danach A1 bis A12. Schreib unter jedes Bild nur seine Nummer.
 ```
