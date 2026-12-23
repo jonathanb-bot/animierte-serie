@@ -7,7 +7,7 @@ const { ich, mama, papa, bruder } = await import("../bibliothek-2d/figuren.js");
 const { ROLLEN } = await import("../bibliothek-2d/rollen.js");
 const S = await import("../bausteine.js"); const U = await import("../umtausch.js");
 const { V, sh, kamera, Fg, Al, Wt, Z_, THREE, T } = B; const { std, box, kug, kl, stell, richt, geh, kopf, nahK, cut, anteil, teil, karte, O } = { ...S, O: await import("../objekte.js") };
-const wz = S.wortzeit({ sogar: "even", er: "he", konsole: "console", gegen: "got", ich: "i'm", hält: "holding", den: "he", weg: "gone", schenkt: "gives", kein: "not", um: "at", aber: "but", drängle: "cut", doch: "but", schickt: "sends", zurücktauschen: "getting", fahrrad: "bike", handy: "phone", ganzes: "money", schiebe: "push", und: "and", kassenbon: "receipt", teddy: "teddy", neue: "new", für: "for" });
+const wz = S.wortzeit({ sogar: "even", er: "he", konsole: "console", gegen: "got", ich: "i'm", hält: "holding", den: "he", weg: "gone", schenkt: "gives", kein: "not", um: "at", aber: "but", drängle: "cut", doch: "but", schickt: "sends", zurücktauschen: "getting", fahrrad: "bike", handy: "phone", ganzes: "money", schiebe: "push", und: "and", kassenbon: "receipt", teddy: "teddy", neue: "new", gegen16: "for", für: "me" });
 const TXT = (de, en) => T({ de, en }); const ease = B.ease, eio = B.easeIO;
 const L = U.laden(), BAD = U.bad(); const P = L.pos, BD = Al.BUNTDORF, BP = (x, z) => BD.pos(x, 0.28, z);
 const ST = Al.STUBE, SP = (x, z, y = 0.06) => V(ST.g.position.x + x, y, ST.g.position.z + z); const KU = Al.KUECHE, KP = (x, z, y = 0.06) => V(KU.g.position.x + x, y, KU.g.position.z + z);
