@@ -19,6 +19,8 @@
 //   Automatisch: Posen federn (ausholen, überschwingen), Atmen, Gewicht verlagern, Lider, Blicksprünge, Hals, Lichtkante, Schatten in Sonnenrichtung.
 import { THREE, FIGURSTIL } from "./welt.js";
 import * as Bw from "./bewegung.js";
+import * as Zb from "./zubehoer2d.js";   // Körperformen, Hüte, Gegenstände (23.12.)
+import { WESEN } from "./wesen2d.js";     // Tiere, Roboter, Fantasiewesen (23.12.)
 
 export const U = 5.6 / 1000;                                    // Designeinheit → lokale Figureneinheit (Blockfigur = 5,6 hoch)
 const BOX = { x0: -560, x1: 560, y0: -1300, y1: 80 }, BW = BOX.x1 - BOX.x0, BH = BOX.y1 - BOX.y0;
@@ -33,6 +35,8 @@ const PROP = {
   kind: { kr: 182, ky: -700, sy: -495, hy: -262, bw: 80, bwh: 88, arm: 225, lw: 13 },
   erw: { kr: 160, ky: -832, sy: -640, hy: -338, bw: 94, bwh: 98, arm: 292, lw: 14 },
 };
+
+const prop = (s) => (s.P ??= s.koerper || s.masse ? { ...(s.kind ? PROP.kind : PROP.erw), ...(Zb.KOERPER[s.koerper] ?? {}), ...(s.masse ?? {}) } : s.kind ? PROP.kind : PROP.erw);
 
 // ---------- Gesichtsausdrücke ----------
 // augen: offen | halb | weit | zu_froh | zu | kneif | herz | x | stern | spirale | traurig ; brauen: [hebenL, neigL, hebenR, neigR] (neig > 0 = böse)
@@ -101,6 +105,8 @@ const HINTEN = {   // Teile hinter dem Kopf
 const GLANZ = { stachel: "M250 150 Q300 118 350 120 M395 112 Q440 112 478 140", strubbel: "M240 150 Q290 110 345 112 M395 100 Q445 100 480 130", kurz: "M250 150 Q300 125 350 122 M400 120 Q440 125 470 150",
   zopf: "M240 150 Q300 115 360 112 M410 112 Q450 120 480 150", dutt: "M250 150 Q300 122 350 120", lang: "M240 150 Q300 115 360 112 M410 112 Q450 120 480 150", locken: "M250 140 Q280 120 300 122 M400 110 Q430 112 450 130" };
 
+Object.assign(HAAR, Zb.HAAR2); Object.assign(HINTEN, Zb.HINTEN2); Object.assign(GLANZ, Zb.GLANZ2);
+
 // ---------- kleine Zeichenhelfer ----------
 const pfad = (x, d, fuell, strich = INK, lw = 10) => { const p = new Path2D(d); if (fuell) { x.fillStyle = fuell; x.fill(p); } if (strich && lw) { x.strokeStyle = strich; x.lineWidth = lw; x.stroke(p); } };
 const kreis = (x, cx, cy, r, fuell, lw = 8, strich = INK) => { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); if (fuell) { x.fillStyle = fuell; x.fill(); } if (lw) { x.strokeStyle = strich; x.lineWidth = lw; x.stroke(); } };
@@ -112,6 +118,8 @@ const tropfen = (x, cx, cy, s, farbe = "#6ac8f8") => { x.beginPath(); x.moveTo(c
 const herz = (x, cx, cy, s, farbe = "#ff3a6a") => { x.beginPath(); x.moveTo(cx, cy + 16 * s); x.bezierCurveTo(cx - 30 * s, cy - 4 * s, cx - 16 * s, cy - 28 * s, cx, cy - 12 * s); x.bezierCurveTo(cx + 16 * s, cy - 28 * s, cx + 30 * s, cy - 4 * s, cx, cy + 16 * s); x.fillStyle = farbe; x.fill(); x.strokeStyle = INK; x.lineWidth = 4 * s; x.stroke(); };
 const stern = (x, cx, cy, r, farbe = "#ffd23a", lw = 4) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); x.fillStyle = farbe; x.fill(); x.strokeStyle = INK; x.lineWidth = lw; x.stroke(); };
 const text = (x, t, cx, cy, groesse, farbe) => { x.font = `900 ${groesse}px 'Inter Display', Inter, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.strokeStyle = "#ffffff"; x.lineWidth = groesse * 0.22; x.strokeText(t, cx, cy); x.strokeStyle = INK; x.lineWidth = groesse * 0.08; x.strokeText(t, cx, cy); x.fillStyle = farbe; x.fillText(t, cx, cy); };
+
+export const HELFER = { pfad, kreis, ellipse, linie, bogen, verlauf, tropfen, herz, stern, text, dunkel, mix, INK };
 
 // ---------- Muster ----------
 const muster = (x, art, farbe, box) => { if (!art) return; const [x0, y0, x1, y1] = box; x.save(); const d = dunkel(farbe, 0.62), h = mix(farbe, "#ffffff", 0.75);
@@ -133,12 +141,13 @@ const hand = (x, hx, hy, ang, art, k = 1) => { x.save(); x.translate(hx, hy); x.
   x.restore(); };
 
 // ---------- Aufbau aus Optionen ----------
+const dunkleHaut = (c) => { if (!c) return false; const k = col(c); return 0.3 * k.r + 0.59 * k.g + 0.11 * k.b < 0.2; };   // dunkle Haut nicht weiß überlagern, sonst wirkt sie grau (23.12.)
 export const spec = (o = {}) => { const sk = o.skala ?? 1, kind = o.kind ?? sk < 0.85; return { ...o, kind, sk,
   kurzeHose: o.kurzeHose ?? kind, hemd: o.hemd ?? "#4a7ae8", hose: o.hose ?? "#2a3858", schuhe: o.schuhe ?? "#2a2a30", frisur: o.frisur ?? "kurz",
-  kopf: mix(o.haut ?? "#f0d4b8", "#ffffff", FIGURSTIL.hautMix ?? 0.74) }; };
+  kopf: mix(o.haut ?? "#f0d4b8", "#ffffff", FIGURSTIL.neu && FIGURSTIL.hautMix !== undefined && dunkleHaut(o.haut) ? 0.02 : FIGURSTIL.hautMix ?? 0.74) }; };
 
 // ---------- Geometrie einer Pose (für Zeichnen, handPos, kopfPos) ----------
-export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = Math.max(p.lauf, p.renn), amp = p.lauf * 0.7 + p.renn * 1.1;
+export const layout = (s, p) => { const P = prop(s), L = Math.max(p.lauf, p.renn), amp = p.lauf * 0.7 + p.renn * 1.1;
   const sn = Math.sin(p.phase), cs = Math.cos(p.phase * 2), seite = p.seite;
   const bob = -(0.5 - 0.5 * cs) * (28 * p.lauf + 52 * p.renn) - Math.sin(p.atmen * 2.2) * 4 - p.huepf / U - (p.sitz > 1.5 ? 0 : p.sitz * 20);
   const hip = P.hy + bob, bein = -P.hy, neu = FIGURSTIL.neu;
@@ -175,7 +184,10 @@ export const layout = (s, p) => { const P = s.kind ? PROP.kind : PROP.erw, L = M
 
 // ---------- Figur zeichnen ----------
 export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.P, k = P.kr / 182, lw = P.lw, seite = p.seite, hinten = p.hinten;
+  if (s.wesen) return WESEN[s.wesen](x, s, p, t, G, { ...HELFER, gesicht: hinten ? () => {} : gesicht, symbol, hand, GES });
   x.lineCap = x.lineJoin = "round";
+  const umh = () => { x.save(); x.translate(0, G.hip); x.rotate(G.kipp); x.translate(0, -G.hip); Zb.umhang(x, HELFER, s.umhang, P.bw, P.sy + G.bob, P.bwh, G.hip, Math.sin(t * 2 + (s.seed ?? 0)) * 6 - seite * 60 * Math.max(p.lauf, p.renn)); x.restore(); };
+  if (s.umhang && !hinten) umh();
   // 1) Beine, Hose, Schuhe
   const beinZug = (b, farbe, breite) => { x.beginPath(); x.moveTo(b.h[0], b.h[1]); x.quadraticCurveTo(b.c[0], b.c[1], b.f[0], b.f[1] - 6); if (breite) { x.strokeStyle = INK; x.lineWidth = breite + 12; x.stroke(); x.strokeStyle = farbe; x.lineWidth = breite; x.stroke(); } else { x.strokeStyle = INK; x.lineWidth = lw; x.stroke(); } };
   const schuh = (b, dir) => { const vorn = Math.abs(seite) > 0.3 ? Math.sign(seite) : dir; x.save(); x.translate(b.f[0], b.f[1]); x.scale(vorn, 1);
@@ -209,25 +221,29 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.ranzen) { const rf = dunkel(s.ranzen === true ? "#2a8ae8" : s.ranzen, 0.7); linie(x, [-bw + 18, sy + 14, -bw + 24, unten - 20], 16, INK); linie(x, [-bw + 18, sy + 14, -bw + 24, unten - 20], 9, rf); linie(x, [bw - 18, sy + 14, bw - 24, unten - 20], 16, INK); linie(x, [bw - 18, sy + 14, bw - 24, unten - 20], 9, rf); }
     for (const [o, f] of [["jacke", s.jacke], ["weste", s.weste]]) if (f) { const lg = o === "weste" ? unten - 6 : unten + 6, innen = o === "weste" ? bw * 0.42 : bw * 0.36;
       for (const d of [-1, 1]) pfad(x, `M${d * (bw + 4)} ${sy + 8} Q${d * (bw - 14)} ${sy - 2} ${d * innen} ${sy - 4} L${d * (innen - 4)} ${lg} Q${d * (bwh + 4)} ${lg + 8} ${d * (bwh + 14)} ${lg - 4} Z`, verlauf(x, f, d * bw, sy, d * innen, lg, 0.2, 0.78), INK, 9);
-      if (o === "jacke") { linie(x, [-bw - 4, lg - 34, -innen + 2, lg - 34], 6); linie(x, [bw + 4, lg - 34, innen - 2, lg - 34], 6); } }
+      if (o === "jacke") { const tb = s.koerper ? bwh + 8 : bw + 4; linie(x, [-tb, lg - 34, -innen + 2, lg - 34], 6); linie(x, [tb, lg - 34, innen - 2, lg - 34], 6); } }
   } else if (FIGURSTIL.neu && (s.jacke || s.weste)) { const f = s.jacke || s.weste, lg = s.jacke ? unten + 6 : unten - 6;   // Jacke/Weste auch von hinten
     pfad(x, `M${-bw - 4} ${sy + 8} Q0 ${sy - 24} ${bw + 4} ${sy + 8} L${bwh + 14} ${lg - 4} Q0 ${lg + 20} ${-bwh - 14} ${lg - 4} Z`, verlauf(x, f, -bw, sy, bw, lg, 0.14, 0.76), INK, 9); linie(x, [0, sy + 30, 0, lg - 14], 4, dunkel(f, 0.6)); if (s.jacke) linie(x, [-bwh - 4, lg - 34, bwh + 4, lg - 34], 6);
   } else if (s.kapuze || s.jacke) pfad(x, `M${-bw * 0.7} ${sy - 4} Q0 ${sy + 40} ${bw * 0.7} ${sy - 4} Q0 ${sy - 30} ${-bw * 0.7} ${sy - 4} Z`, s.jacke || s.hemd, INK, 7);
-  x.restore();
+  if (!hinten && s.schuerze) { pfad(x, `M${-bw * 0.62} ${sy + 60} h${bw * 1.24} L${bwh * 0.9} ${unten + 44} Q0 ${unten + 62} ${-bwh * 0.9} ${unten + 44} Z`, s.schuerze, INK, 8); linie(x, [-bw * 0.6, sy + 62, -bw * 0.42, sy], 7); linie(x, [bw * 0.6, sy + 62, bw * 0.42, sy], 7); pfad(x, `M${-bwh * 0.4} ${unten - 60} h${bwh * 0.8} v44 q${-bwh * 0.4} 12 ${-bwh * 0.8} 0 z`, dunkel(s.schuerze, 0.9), INK, 6); }
+  if (!hinten && s.guertel) { linie(x, [-bwh - 4, unten - 22, bwh + 4, unten - 22], 34); linie(x, [-bwh, unten - 22, bwh, unten - 22], 22, s.guertel); pfad(x, `M-24 ${unten - 42} h48 v40 h-48 z`, "#ffd23a", INK, 7); }
+  if (!hinten && s.schleifeHals) for (const d of [-1, 1]) pfad(x, `M0 ${sy + 22} L${d * 48} ${sy - 4} L${d * 48} ${sy + 50} Z`, s.schleifeHals, INK, 7);
+  x.restore(); if (s.umhang && hinten) umh();
   // 3) Arme + Hände (Punkte sind schon gekippt)
   const armZug = (n) => { const a = G.arme[n]; x.beginPath(); x.moveTo(a.s[0], a.s[1]); x.quadraticCurveTo(a.c[0], a.c[1], a.h[0], a.h[1]); x.strokeStyle = INK; x.lineWidth = lw; x.stroke();
+    if (!hinten || Math.abs(seite) > 0.3) { const hd = n === "R" ? s.haelt : s.haeltL, hf = Zb.HAND[hd]; if (hf && a.art !== "tasche") { x.save(); x.translate(a.h[0], a.h[1]); x.scale(s.kind ? 0.9 : 1, s.kind ? 0.9 : 1); hf(x, HELFER, s); x.restore(); } }
     if (a.art === "tasche") { bogen(x, [a.h[0] - 18 * a.dir, a.h[1] - 4], [a.h[0], a.h[1] - 16], [a.h[0] + 18 * a.dir, a.h[1] + 2], 9); return; }
     const ang = Math.atan2(a.h[1] - a.c[1], a.h[0] - a.c[0]) - Math.PI / 2; hand(x, a.h[0], a.h[1], a.finger ? ang + (Math.PI - ((ang + 4 * Math.PI) % (2 * Math.PI))) * a.finger : ang, a.art, s.kind ? 1 : 1.12); };
   for (const n of ["R", "L"]) if (!G.arme[n].vorn) armZug(n);
   if (s.an?.decke) { const o = sy + 96, u = 40, b = bwh + 78, df = s.an.decke; pfad(x, `M${-b} ${o + 10} Q0 ${o - 26} ${b} ${o + 10} L${b + 16} ${u - 30} Q${b + 10} ${u + 14} ${b - 30} ${u + 14} L${-b + 30} ${u + 14} Q${-b - 10} ${u + 14} ${-b - 16} ${u - 30} Z`, verlauf(x, df, -b, o, b, u, 0.16, 0.76), INK, 10);   // Bettdecke (22.12.)
     pfad(x, `M${-b - 4} ${o + 8} Q0 ${o - 30} ${b + 4} ${o + 8} L${b + 6} ${o + 62} Q0 ${o + 26} ${-b - 6} ${o + 62} Z`, mix(df, "#ffffff", 0.72), INK, 8); for (const q of [0.36, 0.66]) bogen(x, [-b + 30, o + (u - o) * q + 20], [0, o + (u - o) * q - 6], [b - 30, o + (u - o) * q + 20], 5, dunkel(df, 0.7)); }
   // 4) Kopf
-  const [kx, ky] = G.kopf, kr = P.kr; x.save(); x.translate(kx, ky); x.rotate(G.kipp * 0.5 + p.kopfNeig * 0.45 * (seite >= 0 ? 1 : -1)); x.translate(-kx, -ky);
+  const [kx, ky] = G.kopf, kr = P.kr; x.save(); x.translate(kx, ky); x.rotate(G.kipp * 0.5 + p.kopfNeig * 0.45 * (seite >= 0 ? 1 : -1)); if (s.kopfform) x.scale(...Zb.KOPFFORM[s.kopfform]); x.translate(-kx, -ky);
   const H = (d) => { x.save(); x.translate(kx, ky); x.scale(k, k); x.translate(-350, -300); d(); x.restore(); };   // Designraum der Frisur
   const fh = s.haare ?? "#5a3418", fr = (s.pudel || s.an?.zipfel) && ["strubbel", "stachel", "locken"].includes(s.frisur) ? "kurz" : s.frisur, hx = seite * kr * 0.08;
   if (s.schal) { x.save(); pfad(x, `M${-P.bw} ${ky + kr - 30} Q0 ${ky + kr + 40} ${P.bw} ${ky + kr - 30} L${P.bw + 6} ${ky + kr + 10} Q0 ${ky + kr + 80} ${-P.bw - 6} ${ky + kr + 10} Z`, s.schal, INK, 8); x.restore(); }
   if (HINTEN[fr] && s.haare && !hinten) H(() => { x.save(); x.translate(hx / k, 0); pfad(x, HINTEN[fr], verlauf(x, fh, 300, 100, 600, 500, 0.15, 0.7), INK, 10); x.restore(); });
-  const kg = x.createRadialGradient(kx - kr * 0.3, ky - kr * 0.36, kr * 0.1, kx, ky, kr * 1.05); kg.addColorStop(0, "#ffffff"); kg.addColorStop(0.66, s.kopf); kg.addColorStop(1, dunkel(s.kopf, 0.84));
+  const kg = x.createRadialGradient(kx - kr * 0.3, ky - kr * 0.36, kr * 0.1, kx, ky, kr * 1.05); kg.addColorStop(0, FIGURSTIL.neu && dunkleHaut(s.haut) ? mix(s.kopf, "#ffd8b0", 0.22) : "#ffffff"); kg.addColorStop(0.66, s.kopf); kg.addColorStop(1, dunkel(s.kopf, 0.84));
   kreis(x, kx, ky, kr, kg, 10);
   if (hinten) {   // Hinterkopf: Haare decken den Kopf ab
     if (s.haare && fr !== "glatze") { x.save(); x.beginPath(); x.arc(kx, ky, kr - 5, 0, 7); x.clip(); x.fillStyle = verlauf(x, fh, kx - kr, ky - kr, kx + kr, ky + kr, 0.1, 0.75); if (FIGURSTIL.neu) { x.beginPath(); x.moveTo(kx - kr, ky - kr); x.lineTo(kx + kr, ky - kr); x.lineTo(kx + kr, ky + kr * 0.45); x.quadraticCurveTo(kx + kr * 0.55, ky + kr * 0.98, kx, ky + kr * 0.8); x.quadraticCurveTo(kx - kr * 0.55, ky + kr * 0.98, kx - kr, ky + kr * 0.45); x.closePath(); x.fill(); }
@@ -253,6 +269,8 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
     if (s.brille) { for (const d of [-1, 1]) kreis(x, d * 58, 2, 36, "rgba(220,240,255,0.18)", 7); bogen(x, [-22, -2], [0, -12], [22, -2], 6); linie(x, [-94, -4, -160, -16], 6); linie(x, [94, -4, 160, -16], 6); }
     if (s.sonnenbrille) { for (const d of [-1, 1]) pfad(x, `M${d * 22} -18 h${d * 72} q${d * 4} 0 ${d * 2} 14 q${-d * 6} 34 ${-d * 38} 32 q${-d * 32} -2 ${-d * 36} -32 z`, "#14121a", INK, 6); linie(x, [-22, -14, 22, -14], 7); x.fillStyle = "rgba(255,255,255,0.55)"; x.fillRect(-80, -12, 16, 6); x.fillRect(50, -12, 16, 6); }
     x.restore(); }
+  if (s.extras && !hinten) { x.save(); x.translate(kx + seite * kr * 0.2, ky); x.scale(k, k); for (const e of s.extras) { if (!Zb.VORN[e]) throw new Error("Extra gibt es nicht: " + e); Zb.VORN[e](x, HELFER, s); } x.restore(); }
+  if (s.hut) H(() => { if (!Zb.HUETE[s.hut]) throw new Error("Hut gibt es nicht: " + s.hut); x.translate(hx / k, 0); Zb.HUETE[s.hut](x, HELFER, s.hutFarbe); });
   H(() => { x.save(); x.translate(hx / k, 0);
     if (s.kappe) { const kf = s.kappe; pfad(x, "M176 210 Q190 96 350 90 Q510 96 524 210 Q350 180 176 210 Z", verlauf(x, kf, 200, 90, 500, 210, 0.2, 0.75), INK, 10); const d = seite >= 0 ? 1 : -1; pfad(x, `M${350 + d * 40} 200 Q${350 + d * 190} 186 ${350 + d * 250} 214 Q${350 + d * 180} 232 ${350 + d * 40} 222 Z`, dunkel(kf, 0.8), INK, 9); kreis(x, 350, 92, 12, kf, 6); }
     if (s.muetze) { const mf = s.muetze; pfad(x, "M190 200 Q200 70 350 60 Q500 70 510 200 Z", verlauf(x, mf, 200, 60, 500, 200, 0.15, 0.75), INK, 10); pfad(x, "M180 196 Q350 170 520 196 L520 226 Q350 204 180 226 Z", "#141418", INK, 8); stern(x, 350, 130, 24, "#f0c030", 4); }
@@ -408,7 +426,7 @@ export const ausrichten = (f, cam) => { const u = f.userData, m = u.mesh; f.upda
   const sk = f.scale.y || 1, dy = cam.position.y - (wp.y + 2.6 * sk), pitch = Math.atan2(dy, dist);
   m.rotation.set(0, 0, 0); m.rotation.y = yaw - fy; m.rotation.x = -Math.max(-0.5, Math.min(0.7, pitch)) * 0.55; m.position.set(0, 0, 0);
   if (FIGURSTIL.neu && p.liegen > 0.5) {   // neuer Look: liegt wirklich in der Achse des Betts, Bildebene zur Kamera, auch von oben richtig (22.12.)
-    const ky = -(u.s.kind ? PROP.kind : PROP.erw).ky, A = LA.set(-fwdX, 0, -fwdZ), C = LC.copy(wp).addScaledVector(A, ky * U * sk), n = LN.subVectors(cam.position, C).normalize(); C.y += sk * (0.2 + 0.5 * (1 - Math.max(0, n.y))); n.subVectors(cam.position, C).normalize();
+    const ky = -prop(u.s).ky, A = LA.set(-fwdX, 0, -fwdZ), C = LC.copy(wp).addScaledVector(A, ky * U * sk), n = LN.subVectors(cam.position, C).normalize(); C.y += sk * (0.2 + 0.5 * (1 - Math.max(0, n.y))); n.subVectors(cam.position, C).normalize();
     const o = LO.copy(A).addScaledVector(n, -A.dot(n)), len = o.length(); if (len > 1e-3) o.normalize(); else o.set(0, 1, 0); const r = LR.crossVectors(o, n), sy = Math.max(0.5, len), vor = FIGURSTIL.vor === 0 ? 0 : 1.1, dc = cam.position.distanceTo(C), kl = Math.max(0.5, (dc - vor) / dc);
     m.quaternion.setFromRotationMatrix(LM.makeBasis(r, o, n)); m.quaternion.premultiply(LQ.copy(f.getWorldQuaternion(LQ)).invert()); m.scale.set(kl, kl * sy, 1);
     C.addScaledVector(n, dc * (1 - kl)).addScaledVector(o, -ky * U * sk * kl * sy); m.position.copy(f.worldToLocal(C)); p.liegeWinkel = 0; p.hinten = false; p.seite = p.liegeSeite ?? 0; if (u.schlag) u.schlag.visible = false; m.updateMatrixWorld(true); return; }
@@ -427,8 +445,8 @@ const designZuWelt = (f, px, py) => { const m = f.userData.mesh, p = f.userData.
   return m.localToWorld(new THREE.Vector3(x * U, -y * U, 0.03)); };
 export const handPos2d = (f, rechts = true, cam) => { if (cam) ausrichten(f, cam); const G = layout(f.userData.s, f.userData.p), a = G.arme[rechts ? "R" : "L"]; return designZuWelt(f, a.h[0], a.h[1]); };
 export const kopfPos2d = (f, cam) => { if (cam) ausrichten(f, cam);
-  if (FIGURSTIL.neu && f.userData.p.liegen > 0.5) { f.updateMatrixWorld(true); return f.localToWorld(new THREE.Vector3(0, 0.6, (f.userData.s.kind ? PROP.kind : PROP.erw).ky * U)); }   // liegend: fester Punkt, unabhängig von der Kamera
-  if (FIGURSTIL.neu && !f.userData.p.liegeWinkel) { const u = f.userData, m = u.mesh, sx = m.scale.x, sy = m.scale.y, rx = m.rotation.x, po = m.position.clone(); m.scale.set(1, 1, 1); m.position.set(0, 0, 0); m.rotation.x = 0; m.updateMatrixWorld(true); const P = u.s.kind ? PROP.kind : PROP.erw;   // ruhiger Punkt für die Kamera: ohne Nicken, Atmen, Federn (sonst wackelt das Bild)
+  if (FIGURSTIL.neu && f.userData.p.liegen > 0.5) { f.updateMatrixWorld(true); return f.localToWorld(new THREE.Vector3(0, 0.6, prop(f.userData.s).ky * U)); }   // liegend: fester Punkt, unabhängig von der Kamera
+  if (FIGURSTIL.neu && !f.userData.p.liegeWinkel) { const u = f.userData, m = u.mesh, sx = m.scale.x, sy = m.scale.y, rx = m.rotation.x, po = m.position.clone(); m.scale.set(1, 1, 1); m.position.set(0, 0, 0); m.rotation.x = 0; m.updateMatrixWorld(true); const P = prop(u.s);   // ruhiger Punkt für die Kamera: ohne Nicken, Atmen, Federn (sonst wackelt das Bild)
     const v = designZuWelt(f, 0, P.ky - u.p.huepf / U - (u.p.sitz > 0.5 ? 20 : 0)); m.scale.set(sx, sy, 1); m.position.copy(po); m.rotation.x = rx; m.updateMatrixWorld(true); return v; } const G = layout(f.userData.s, f.userData.p); return designZuWelt(f, G.kopf[0], G.kopf[1]); };
 
 // Licht: Pappfiguren sind ungeschattet (flacher Zeichenstil); Helligkeit/Farbe folgt grob dem Szenenlicht (Tag/Abend/Nacht)

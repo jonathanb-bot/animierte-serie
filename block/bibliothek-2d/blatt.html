@@ -4,6 +4,8 @@
 <script type="module">
 import * as F2 from "../figuren2d.js";
 import { ROLLEN } from "./rollen.js";
+import { STARS, LEUTE } from "./stars.js";
+import { FIGURSTIL } from "../welt.js";
 const art = new URLSearchParams(location.search).get("art") || "gesichter";
 const c = document.getElementById("c"), x = c.getContext("2d");
 const NP = { phase: 0, lauf: 0, renn: 0, sitz: 0, liegen: 0, kopfNeig: 0, kopfDreh: 0, armL: 0, armR: 0, armLz: 0, armRz: 0, huepf: 0, atmen: 0, neig: 0, kipp: 0, seite: 0, hinten: false, blinzeln: false };
@@ -26,6 +28,14 @@ if (art === "gesichter") {   // alle Ausdrücke am Kopf von „ich“
   const namen = Object.keys(ROLLEN), sp = 9, zw = 420, zh = 900; c.width = sp * zw; c.height = Math.ceil(namen.length / sp) * zh; x.fillStyle = "#e9e4dc"; x.fillRect(0, 0, c.width, c.height);
   const ges = ["ernst", "froh", "froh", "nachdenken", "grinsen", "stolz", "schadenfroh", "lachen", "ernst", "stolz", "froh", "froh", "lachen", "begeistert", "froh", "froh", "wuetend", "zwinkern"];
   namen.forEach((n, i) => { const s = F2.spec(ROLLEN[n]), sc = 0.66; x.setTransform(sc, 0, 0, sc, (i % sp) * zw + zw / 2, Math.floor(i / sp) * zh + zh - 70); F2.zeichneFigur(x, s, { ...NP, ges: ges[i % ges.length], seite: 0.1 }, 0.3); schrift(n.toUpperCase(), (i % sp) * zw + zw / 2, Math.floor(i / sp) * zh + zh - 20, 34); });
+} else if (art === "stars" || art === "leute" || art === "umrisse") {   // neuer Look; umrisse = nur schwarze Form (Test: erkennt man die Figur?)
+  FIGURSTIL.neu = true; FIGURSTIL.hautMix = 0.15; const L = art === "leute" ? LEUTE : Object.fromEntries(Object.entries(STARS).map(([n, v]) => [n, v.opt])), namen = Object.keys(L), sp = art === "leute" ? 8 : 5, zw = 560, zh = 1010; c.width = sp * zw; c.height = Math.ceil(namen.length / sp) * zh; x.fillStyle = "#e9e4dc"; x.fillRect(0, 0, c.width, c.height);
+  const ges = { toni: "idee", gerda: "wuetend", karl: "liebevoll", willi: "lachen", bob: "froh", zopp: "staunen", miez: "genervt", bello: "lachen", turbo: "froh", stempel: "stolz", bling: "grinsen", ruby: "frech", kalle: "froh", blitz: "lachen", finster: "wuetend" }, hoch = { karl: 1.3, bello: 1.6, blitz: 0, ruby: 0.9 };
+  const RG = ["froh", "lachen", "grinsen", "frech", "stolz", "staunen"];
+  namen.forEach((n, i) => { const s = F2.spec(L[n]), sc = 0.72 * (s.kind ? 0.9 : 1), q = document.createElement("canvas"); q.width = zw; q.height = zh; const y = q.getContext("2d"); y.setTransform(sc, 0, 0, sc, zw / 2, zh - 90);
+    F2.zeichneFigur(y, s, { ...NP, ges: ges[n] ?? RG[i % 6], armR: s.haelt ? 1.1 : hoch[n] ?? 0.2, armL: hoch[n] ?? 0.1, handL: null, seite: 0.12, lauf: n === "turbo" ? 1 : 0 }, 0.3);
+    if (art === "umrisse") { y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = "source-in"; y.fillStyle = "#15121a"; y.fillRect(0, 0, zw, zh); }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(q, (i % sp) * zw, Math.floor(i / sp) * zh); schrift(n.toUpperCase(), (i % sp) * zw + zw / 2, Math.floor(i / sp) * zh + zh - 22, 40); });
 } else {   // alle Figuren in ganzer Größe, je 3 Posen
   const namen = Object.keys(FIG), zw = 620, zh = 1150; c.width = namen.length * zw; c.height = zh; x.fillStyle = "#e9e4dc"; x.fillRect(0, 0, c.width, c.height);
   const posen = { ich: { ges: "cool", armR: 2.6, armRz: -0.2, handR: "peace", handL: "tasche" }, opa: { ges: "grinsen", armR: 1.3, handR: "daumen" }, mama: { ges: "froh", armL: 2.5, handL: "offen" }, papa: { ges: "zwinkern", armR: 1.5, handR: "zeigen" }, bruder: { ges: "lachen", armL: 2.9, armR: 2.9, handL: "offen", handR: "offen" }, oma: { ges: "froh", armL: 0.6 } };

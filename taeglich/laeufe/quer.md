@@ -1,5 +1,7 @@
 # Lauf „Querformat lang“ im 3D-Stil (So, Mo, Mi, Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
 
+> **EINPRÄGSAME FIGUREN, VIELE LEUTE, NEUE KULISSEN (Auftrag Jonathan 23.12.):** In jeder neuen Folge (Blockstadt + Querformat) 1–2 `STARS` und 2–5 verschiedene `LEUTE` aus `block/bibliothek-2d/stars.js` mit einem echten Grund in der Handlung einbauen, dazu möglichst ein neuer Ort. Höchstens 3 handelnde Figuren gleichzeitig (Kurzvideo), Hauptmerkmal und Farbe eines Stars nie ändern, Geschichts-Folgen nur mit Figuren, die in die Zeit passen. Übersicht: `block/KATALOG.md` → „Stars, Leute und Wesen“, Bericht: `reports/Einprägsame Figuren und Kulissen.md`.
+
 > **AB JETZT 2 LANGE VIDEOS PRO WOCHE: MITTWOCH + SAMSTAG (Auftrag Jonathan 23.12., nur deutscher Kanal):** Mittwoch 16:00 und Samstag 11:00 (±30 min).
 > **So + Mo** 21:23 bauen das Mittwoch-Video, **Mi + Do** 21:23 das Samstag-Video (erster Abend Geschichte + Stimme, zweiter Abend Szenen, Rendern, Einplanen).
 > **Freitag = Reserve:** nur Angefangenes fertig machen; ist nichts offen, sofort aufhören und **keine** neue Folge beginnen.
