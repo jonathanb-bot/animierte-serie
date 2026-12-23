@@ -12,3 +12,24 @@
     3 Zeilen zugeordnet (29 Wörter erkannt, Skript 29)
   Abschnitt 3 Versuch 1: F0 147 Hz, Spanne 29.1 HT, Wert 4.70
     Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.5 s abgeschnitten
+    3 Zeilen zugeordnet (29 Wörter erkannt, Skript 29)
+  Abschnitt 3 Versuch 2: F0 141 Hz, Spanne 24.5 HT, Wert 1.00
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.4 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 4 Versuch 1: F0 160 Hz, Spanne 15.1 HT, Wert 6.48
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 25.4 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 4 Versuch 2: F0 143 Hz, Spanne 16.8 HT, Wert 4.36
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.6 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 4 Versuch 3: F0 174 Hz, Spanne 16.6 HT, Wert 7.78
+  ACHTUNG Abschnitt 4: 143 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 25.1 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 36)
+  Abschnitt 5 Versuch 1: F0 195 Hz, Spanne 21.7 HT, Wert 9.63
+    Gemini (Zubenelgenubi): 3 Zeilen …

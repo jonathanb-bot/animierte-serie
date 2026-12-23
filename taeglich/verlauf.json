@@ -3471,6 +3471,156 @@
     "lufs": -17.4,
     "dauer_s": 88.63
    }
+  },
+  {
+   "id": "block-b26",
+   "datum": "2026-12-27",
+   "titel": "In meiner Stadt kannst du sogar deinen Bruder umtauschen",
+   "emoji": "📦",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "In meiner Stadt …: Am Schalter tauschst du alles um, sogar Menschen, bis 18 Uhr rückgängig. Ich tausche meinen Bruder gegen einen perfekten, der nie lacht, und gebe alles her, um ihn zurückzuholen. Saat/Ernte: der zerknüllte Zettel ist ein Kassenbon, er hat seinen Teddy gegen eine neue Konsole für mich getauscht.",
+   "kulisse": "Umtausch-Laden, Badezimmer, Wohnzimmer, Küche, Buntdorf-Platz mit Schlange",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "umtausch.js (neu)",
+    "ART lustig"
+   ],
+   "beschreibung": "In meiner Stadt kannst du alles umtauschen, sogar deinen kleinen Bruder. Was würdest du umtauschen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#geschichte",
+    "#bruder"
+   ],
+   "tags": [
+    "in meiner stadt",
+    "bruder",
+    "weihnachten",
+    "umtausch",
+    "geschichte",
+    "animation"
+   ],
+   "kommentar_frage": "Was würdest du umtauschen?",
+   "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "In my town you can even return your little brother",
+    "beschreibung": "In my town you can return anything, even your little brother. What would you return? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#storytime",
+     "#brother"
+    ],
+    "tags": [
+     "in my town",
+     "brother",
+     "christmas",
+     "storytime",
+     "animation"
+    ],
+    "kommentar_frage": "What would you return?",
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)"
+   }
+  },
+  {
+   "id": "block-b27",
+   "datum": "2026-12-28",
+   "titel": "Dieser Mann verkaufte den Eiffelturm",
+   "emoji": "🗼",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "Geschichte: Victor Lustig, Paris 1925. Belegt: gefälschte Behördenbriefe, Treffen mit Schrotthändlern im Hôtel de Crillon, 7.000 Tonnen, nur 20 Jahre geplant, Poisson zahlt und schweigt aus Scham, zweiter Versuch, Anzeige, Flucht nach Amerika. Erfunden: du als Hotelpage, Papa, abfärbender Stempel, Trinkgeld. Quellen: toureiffel.paris, Smithsonian, Wikipedia, Mental Floss.",
+   "kulisse": "Paris 1925: Marsfeld mit Eiffelturm, Hotelsuite, Straße mit Schrottladen, Dampfer",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "paris.js (neu)",
+    "ART geschichte"
+   ],
+   "beschreibung": "1925 verkaufte Victor Lustig in Paris den Eiffelturm an einen Schrotthändler und versuchte es danach noch einmal. Das ist wirklich passiert. Der Hotelpage und sein Papa sind erfunden. Hättest du geschwiegen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#geschichte",
+    "#wissen"
+   ],
+   "tags": [
+    "geschichte",
+    "eiffelturm",
+    "paris",
+    "victor lustig",
+    "wissen",
+    "animation"
+   ],
+   "kommentar_frage": "Hättest du geschwiegen?",
+   "stimme": "Erzähler Orus (geschichte), Papa Charon – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "This man sold the Eiffel Tower",
+    "beschreibung": "In 1925, Victor Lustig sold the Eiffel Tower to a scrap dealer in Paris, and then tried it again. That really happened. The bellboy and his dad are made up. Would you have kept quiet? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#history",
+     "#storytime"
+    ],
+    "tags": [
+     "history",
+     "eiffel tower",
+     "paris",
+     "victor lustig",
+     "con man",
+     "animation"
+    ],
+    "kommentar_frage": "Would you have kept quiet?",
+    "stimme": "Erzähler Orus (geschichte), Papa Charon – Gemini, unbearbeitet (#41)"
+   }
+  },
+  {
+   "id": "block-b28",
+   "datum": "2026-12-29",
+   "titel": "Was wäre, wenn jede Tür in ein anderes Land führt?",
+   "emoji": "🚪",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "Was wäre, wenn …: Jede Tür führt in ein anderes Land, solange sie offen bleibt. 40 Pinguine kommen aus dem Kühlschrank, ich knalle die Tür zu, alle Türen fallen zu und Papa ist in Paris. Saat/Ernte: Hinter der Katzenklappe liegt Mama seit Langem heimlich am Strand, daneben Papa mit dem Brot.",
+   "kulisse": "Hausflur mit Portaltüren, New York, Dschungel, Südpol, Paris, Küche mit Pinguinen, Wüste, Strand",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "tueren.js (neu)",
+    "welten.js",
+    "ART lustig"
+   ],
+   "beschreibung": "Was wäre, wenn jede Tür bei dir zu Hause in ein anderes Land führt? Bei mir kamen erst mal vierzig Pinguine. Wohin würdest du zuerst gehen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#waswärewenn",
+    "#geschichte"
+   ],
+   "tags": [
+    "was wäre wenn",
+    "türen",
+    "pinguine",
+    "paris",
+    "reise",
+    "animation"
+   ],
+   "kommentar_frage": "Wohin würdest du zuerst gehen?",
+   "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "What if every door led to a different country?",
+    "beschreibung": "What if every door in your house led to a different country? In mine, forty penguins showed up first. Where would you go? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#whatif",
+     "#storytime"
+    ],
+    "tags": [
+     "what if",
+     "doors",
+     "penguins",
+     "paris",
+     "travel",
+     "animation"
+    ],
+    "kommentar_frage": "Where would you go first?",
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }
