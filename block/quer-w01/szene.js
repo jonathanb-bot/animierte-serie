@@ -19,7 +19,7 @@ const f_ = (o) => Fg.figur({ aufloesung: 1.2, ...o });
 const ruby = f_(STARS.ruby.opt), finster = f_(STARS.finster.opt), fritz = f_(STARS.fritz.opt);
 const finsterK = f_({ ...STARS.finster.opt, haelt: "handy" });          // Finster filmt
 const pilot = f_(LEUTE.pilot), astro = f_(LEUTE.astronautin), repo = f_({ ...LEUTE.reporterin, haelt: "mikrofon" }), prof = f_(LEUTE.professor), koechin = f_(LEUTE.koechin);
-const ichAstro = f_({ ...LEUTE.astronautin, haut: "#f0c8a0", haare: "#5a3418", frisur: "strubbel", kopfhoerer: true, skala: ich.userData.s.skala ?? 0.74 });
+const ichAstro = f_({ ...LEUTE.astronautin, koerper: undefined, hemd: "#fbfbfd", hose: "#fbfbfd", schuhe: "#fbfbfd", guertel: "#d8262e", brust: "▬", brustFarbe: "#d8262e", haut: "#f0c8a0", haare: "#5a3418", frisur: "strubbel", kopfhoerer: true, skala: ich.userData.s.skala ?? 0.74 });   // wie in Jonathans Thumbnail: weißer Anzug, rote Streifen, Glashelm, Kopfhörer
 const ALLE = [ich, opa, mama, papa, bruder, ruby, finster, finsterK, fritz, pilot, astro, repo, prof, koechin, ichAstro];
 const geh = (f, p0, p1, t, t0, t1, pose = {}, renn = false) => { const a = kl((t - t0) / (t1 - t0)); return stell(f, lerpV(p0, p1, a), S.richt(p0, p1), { ...(a > 0 && a < 1 ? (renn ? { renn: 1 } : { lauf: 1 }) : {}), phase: t * (renn ? 10 : 6), ...pose }); };
 const nah = (q, f, abst, seite = 0, h = 0, fov = 40) => S.nahK(q, f, KE.g.visible ? Math.min(abst, 4.2) : abst, seite, h, KE.g.visible ? fov + 8 : fov);
@@ -207,7 +207,7 @@ const KALENDER = weg(leinw(1.6, 2.0, 400, (x, w, h) => { x.fillStyle = "#fffaf0"
 sh(E[3] + 0.1, (t, q) => { neu(t, 3); stube(t); S.karte(B.T({ de: "NOCH 7 TAGE", en: "7 DAYS LEFT" }), null, "gelb"); legen(KALENDER, SP(-7.8, 3.4, -1), Math.PI / 2); stell(ich, SP(-5.4, 0, 0.6), 0.5, { ges: "panik", zielL: "wange", zielR: "wange", handL: "offen", handR: "offen" });
   kamera.fahrt(anteil(t, Z[3], E[3]), SP(-1.6, 3.6, 3.8), SP(-2.2, 3.5, 3.2), SP(-7.2, 3.0, -0.6), SP(-7.4, 3.1, -0.8), 44); });
 // 4 Ich muss zurück – Vorschau: ich als Astronaut vor der Erde, die goldene Uhr läuft langsam
-sh(E[4] + 0.1, (t, q) => { neu(t, 4); all(); WR.raketen(0); WR.dreh(1.2 + t * 0.01); stell(ichAstro, ALL_P, 0.35, { ges: "staunen", armL: 1.8, handL: "offen", armR: 0.4 }); HELM.visible = true; legen(GUHR, ALL_P.clone().add(V(4.2, 3.2, -1)), -0.3); guhr(t, 0.3); allK(anteil(t, Z[4], E[4]), ALL_P); });
+sh(E[4] + 0.1, (t, q) => { neu(t, 4); all(); WR.raketen(0); WR.dreh(1.2 + t * 0.01); stell(ichAstro, ALL_P, 0.35, { ges: "staunen", armL: 1.8, handL: "offen", armR: 0.4 }); legen(GUHR, ALL_P.clone().add(V(4.2, 3.2, -1)), -0.3); guhr(t, 0.3); allK(anteil(t, Z[4], E[4]), ALL_P); });
 // 5 Like + Abo: vor dem Haus, Daumen hoch; im Hintergrund schaut Finster über den Zaun
 sh(E[5] + 0.1, (t, q) => { neu(t, 5); aussen(t); legen(ZAUN, VOR(5, 0, -9)); stell(ich, VOR(6, 0.1, -1), Math.PI / 2 + 0.3, { ges: "lachen", spricht: true, armR: 2.4, handR: "daumen", armL: 0.4 }); stell(finster, Z_FIN, 0.6, { ges: "skeptisch", armL: 1.2, armR: 1.2 });
   geh(ruby, VOR(16, 0.1, -16), VOR(16, 0.1, 10), t, Z[5] - 1, E[5] + 2, { ges: "froh" }); kamera.fahrt(anteil(t, Z[5], E[5]), VOR(14, 3.9, 2.4), VOR(13.4, 3.8, 1.8), VOR(6, 3.0, -1.6), VOR(6, 3.0, -1.8), 44); });
@@ -293,7 +293,7 @@ sh(E[33] + 0.1, (t, q) => { neu(t, 33); see(); const p = WI.pos(-18, -1.1, -34);
 sh(E[34] + 0.1, (t, q) => { see(); const p = WI.pos(-18, -1.1, -34); legen(AUTO, p, Math.PI); const dy = DACH(); stell(papa, V(p.x, dy, p.z), 0.25, { sitz: 2, ges: "lachen", spricht: true, armR: 2.2, handR: "daumen" }); papa.updateMatrixWorld(true); legen(ENTE, Fg.kopfPos(papa).add(V(0, 0.75, 0)), 0.8 + 0.3 * Math.sin(t * 3)); nah(anteil(t, Z[34], E[34]), papa, 5.5, 0.6, 0.2, 40); });
 // 35 Am Abend: ich stelle mir vor, ich wäre Astronaut – Raumstation, goldene Uhr läuft langsamer (Thumbnail-Motiv 2)
 const ISS = weg((() => { const g = new THREE.Group(); const m = zyl(1.2, 1.2, 10, phys("#e8ecf4", 0.35, 0.5), 20); m.rotation.z = Math.PI / 2; g.add(m); for (const s of [-1, 1]) for (const z of [-3, 3]) { const p = box(6, 0.08, 2.6, std({ color: "#2a3a8a", metalness: 0.5, roughness: 0.3 })); p.position.set(s * 8, 0, z); g.add(p); } const st_ = box(22, 0.3, 0.3, phys("#c8ccd4")); g.add(st_); return g; })());
-sh(E[35] + 0.1, (t, q) => { neu(t, 35); all(); WR.raketen(0); WR.dreh(0.6 + t * 0.01); stell(ichAstro, ALL_P, 0.35, { ges: "begeistert", armL: 2.2, armR: 1.4, handL: "offen", handR: "offen", kipp: 0.08 * Math.sin(t * 0.7) }); HELM.visible = true; legen(GUHR, ALL_P.clone().add(V(4.2, 3.4, -1)), -0.3); GUHR.scale.setScalar(1); guhr(t, 0.25);
+sh(E[35] + 0.1, (t, q) => { neu(t, 35); all(); WR.raketen(0); WR.dreh(0.6 + t * 0.01); stell(ichAstro, ALL_P, 0.35, { ges: "begeistert", armL: 2.2, armR: 1.4, handL: "offen", handR: "offen", kipp: 0.08 * Math.sin(t * 0.7) }); legen(GUHR, ALL_P.clone().add(V(4.2, 3.4, -1)), -0.3); GUHR.scale.setScalar(1); guhr(t, 0.25);
   legen(ISS, ALL_P.clone().add(V(-9, 6, -14)), 0.4, 0.2); kamera.fahrt(anteil(t, Z[35], E[35]), ALL_P.clone().add(V(2, 3.6, 13)), ALL_P.clone().add(V(0, 3.0, 11)), ALL_P.clone().add(V(1.5, 2.6, -8)), ALL_P.clone().add(V(1.4, 2.8, -8)), 52); });
 // 36 NOVA: Gewonnene Zeit: fast nichts. Verlorene Zeit: ein ganzer Tag.
 sh(E[36] + 0.1, (t, q) => { neu(t, 36); stube(t, true); handyVor(t, 36, B.T({ de: "nova|FAST NICHTS|zu", en: "nova|ALMOST NOTHING|zu" }), SP(2, 3.2, 3.6), SP(-1, 2.4, -3.8), 0.3); });
@@ -499,7 +499,7 @@ sh(DAUER + 1, (t, q) => { stube(t, true); STUBE.tvAn(true, t); const tc = M_(108
 sh(DAUER + 6, (t, q) => { garage(t); GA.userData.licht.intensity = 6; rauchen(t, 1); ZM.userData.wirbel(t, 1); ZM.userData.birnen(0.4); stell(ich, GP(-1.6, 0, 1.6), 0.25, { ges: "weinen", zielL: "stirn", zielR: "stirn", armL: 2, armR: 2, handL: "offen", handR: "offen" });
   kamera.fahrt(0, GP(-0.6, 3.6, 8.4), GP(-0.6, 3.6, 8.4), GP(0.2, 2.8, -1), GP(0.2, 2.8, -1), 48); });
 // B: ich als Astronaut vor der Erde, große goldene Uhr
-sh(DAUER + 9, (t, q) => { all(); WR.raketen(0); WR.dreh(1.2); stell(ichAstro, ALL_P, 0.35, { ges: "begeistert", armL: 2.0, handL: "offen" }); HELM.visible = true; legen(GUHR, ALL_P.clone().add(V(4.0, 3.0, -1)), -0.3); GUHR.scale.setScalar(1.2); guhr(4, 0.3); kamera.fahrt(0, ALL_P.clone().add(V(2.4, 3.0, 9.5)), ALL_P.clone().add(V(2.4, 3.0, 9.5)), ALL_P.clone().add(V(2.2, 2.6, -6)), ALL_P.clone().add(V(2.2, 2.6, -6)), 46); });
+sh(DAUER + 9, (t, q) => { all(); WR.raketen(0); WR.dreh(1.2); stell(ichAstro, ALL_P, 0.35, { ges: "begeistert", armL: 2.0, handL: "offen" }); legen(GUHR, ALL_P.clone().add(V(4.0, 3.0, -1)), -0.3); GUHR.scale.setScalar(1.2); guhr(4, 0.3); kamera.fahrt(0, ALL_P.clone().add(V(2.4, 3.0, 9.5)), ALL_P.clone().add(V(2.4, 3.0, 9.5)), ALL_P.clone().add(V(2.2, 2.6, -6)), ALL_P.clone().add(V(2.2, 2.6, -6)), 46); });
 
 ALLE.forEach(f => { f.userData.s.an = f.userData.s.an || {}; f.userData.s0 = f.scale.x; });
 const EXTRA_WEG = [FLIEGER, GUHR2, SAT, LOCH, WURM, SCHILD, BALLONS, TORTE, TISCH, MOLEKUEL, LICHTRING, LAMPE, HECKE, KALENDER, ISS, KTUER];

@@ -332,11 +332,8 @@
    ],
    "thumbnail": {
     "datei": "quer/thumbnails/w01.jpg",
-    "von": "selbst gebaut 23.12. (block/quer-w01/thumb_roh, Einstellungen nach dem Videoende)",
-    "text": [
-     "ZURÜCK: 0 %",
-     "VORWÄRTS: ✓"
-    ]
+    "von": "Jonathan (ChatGPT), 22.12.",
+    "ersatz": "quer/thumbnails/w01_eigen.jpg (aus dem Video, 23.12.)"
    }
   }
  ]

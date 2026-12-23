@@ -108,5 +108,5 @@ Rechts „VORWÄRTS: ✓“ (grün) – ich als Astronaut im All vor der Erde, g
 - **Neue Orte:** `K.flughafen()`, `K.raumstation()`/`Wt.weltraum()`, `K.klassenzimmer()` (Opas Klassenraum mit Tafel), See mit Papas Auto.
 - **ART = "lustig"** (Zubenelgenubi + hintergrund.wav) – der Erzähler ist der coole Junge; „weltall“ (Sadaltager) hätte einen fremden Erzähler und noch kein Musikstück.
 - Kapitel: Z0 Tag 1 · Z22 Tag 2 · Z38 Tag 3 · Z52 Tag 4 · Z70 Tag 5 · Z84 Tag 6 · Z94 Tag 7.
-- **Thumbnail `quer/thumbnails/w01.jpg` liegt noch NICHT im Repo** (weder `taeglich` noch `main`) → vor dem Einplanen von Jonathan holen oder selbst nach Schritt 10b bauen.
+- **Thumbnail:** Jonathans `quer/thumbnails/w01.jpg` (liegt seit 22.12. im Repo). Ersatz aus dem Video: `w01_eigen.jpg`. Astronaut im Video an Jonathans Bild angepasst (weißer Anzug, rote Streifen, Glashelm, Kopfhörer).
 - **Stimme 23.12.:** Gemini-Kontingent nach 10 Abschnitten erschöpft (alle 7 Schlüssel), nichts gespeichert. Gemessen bis dahin: Erzähler 126–142 Hz, Wortzuordnung sauber (z. B. 135/136, 103/104). Der Lauf Do 24.12. beginnt mit `python3 block/lang.py block/quer-w01` (ca. 13 Anfragen + Wiederholungen bei falscher Tonhöhe), danach Szenen.
