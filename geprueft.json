@@ -2658,6 +2658,12 @@
    "bild_s": 78.2,
    "ton_s": 78.19,
    "lufs": -17.2
+  },
+  "taeglich/block-b24-en.mp4": {
+   "ok": true,
+   "bild_s": 76.4,
+   "ton_s": 76.52,
+   "lufs": -17.1
   }
  },
  "serien": {
@@ -3162,6 +3168,10 @@
   "block-b24": {
    "titel": "Der Pilot, der Schokolade vom Himmel warf",
    "datei": "taeglich/block-b24.mp4"
+  },
+  "block-b24-en": {
+   "titel": "The pilot who dropped chocolate from the sky",
+   "datei": "taeglich/block-b24-en.mp4"
   }
  },
  "taeglich_staffeln": {
