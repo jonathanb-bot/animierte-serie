@@ -3659,7 +3659,17 @@
      "animation"
     ],
     "kommentar_frage": "Where would you go first?",
-    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b28-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-30T03:19:00",
+      "instagram": "2026-12-29T18:35:00",
+      "youtube": "2026-12-29T20:16:00"
+     },
+     "lufs": -15.9,
+     "dauer_s": 65.67
+    }
    },
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b28.mp4",
