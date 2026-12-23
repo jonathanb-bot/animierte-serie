@@ -2682,6 +2682,12 @@
    "bild_s": 62.57,
    "ton_s": 62.55,
    "lufs": -15.9
+  },
+  "taeglich/block-b27.mp4": {
+   "ok": true,
+   "bild_s": 69.53,
+   "ton_s": 69.57,
+   "lufs": -18.7
   }
  },
  "serien": {
@@ -3202,6 +3208,10 @@
   "block-b26": {
    "titel": "In meiner Stadt kannst du sogar deinen Bruder umtauschen",
    "datei": "taeglich/block-b26.mp4"
+  },
+  "block-b27": {
+   "titel": "Dieser Mann verkaufte den Eiffelturm",
+   "datei": "taeglich/block-b27.mp4"
   }
  },
  "taeglich_staffeln": {
