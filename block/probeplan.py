@@ -2,6 +2,8 @@
 python3 probeplan.py <ordner>  → <ordner>/plan_final.json (wird von stimme.py später überschrieben). ~2,9 Wörter/s wie Puck mit Storytime-Anweisung."""
 import sys, json, re
 sys.path.insert(0, sys.argv[1]); from zeilen import zeilen
+import re as _r
+zeilen = [_r.sub(r"^(opa|mama|papa|grau|krall|blitz|toni):\s*", "", z) for z in zeilen]
 t = 0.25; out = []
 for z in zeilen:
     w = z.split(); d = max(1.0, len(w) / 2.9); ws = []
