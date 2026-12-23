@@ -2664,6 +2664,12 @@
    "bild_s": 76.4,
    "ton_s": 76.52,
    "lufs": -17.1
+  },
+  "taeglich/block-b25.mp4": {
+   "ok": true,
+   "bild_s": 88.63,
+   "ton_s": 88.62,
+   "lufs": -17.4
   }
  },
  "serien": {
@@ -3172,6 +3178,10 @@
   "block-b24-en": {
    "titel": "The pilot who dropped chocolate from the sky",
    "datei": "taeglich/block-b24-en.mp4"
+  },
+  "block-b25": {
+   "titel": "Was wäre, wenn heute ein Atomkrieg beginnt?",
+   "datei": "taeglich/block-b25.mp4"
   }
  },
  "taeglich_staffeln": {
