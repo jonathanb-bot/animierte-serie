@@ -11,7 +11,8 @@ const TXT = (de, en) => T({ de, en }); const ease = B.ease, eio = B.easeIO; cons
 
 // ---------- Figuren ----------
 const f_ = (o) => Fg.figur({ aufloesung: 1.0, ...o });
-const leute = ["nachbarin", "baecker", "bauarbeiter", "aerztin", "nachbar", "maedchen", "lehrer", "kind", "oma2"].map((r, i) => f_({ ...ROLLEN[r], haut: ["#e8b890", "#f0c8a8", "#c88a60", "#d8a078", "#8a5a3a", "#f0c8a8", "#e8b890", "#a8703a", "#f0d0b8"][i] }));
+const { STARS, LEUTE } = await import("../bibliothek-2d/stars.js");   // neue Figuren (23.12.): Toni Toast und Gans Gerda jubeln und hamstern mit
+const leute = ["saengerin", "toni", "postbote", "koechin", "gerda", "influencerin", "nachbarinAmira", "trainer", "verkehrskind"].map((r) => f_({ ...(STARS[r]?.opt ?? LEUTE[r]), haelt: r === "influencerin" ? "handy" : null }));
 const nachbar = f_({ hemd: "#3a9a6a", weste: "#e8c050", hose: "#3a3a48", haare: "#c86a2a", frisur: "locken", schnurrbart: true, haut: "#f0c8a8", schuhe: "#2a2a2a", skala: 1.02, aufloesung: 1.2 });
 
 // ---------- Dinge ----------
