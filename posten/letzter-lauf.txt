@@ -1,5 +1,9 @@
 Verbundene Konten: tiktok:storys4you.de1, instagram:sto.rys4you, tiktok:storys4you_eng (2. Zernio-Konto), youtube:storys4youytube (2. Zernio-Konto), youtube:storys4you_eng (3. Zernio-Konto), instagram:sory4you_eng (3. Zernio-Konto)
-↻ quer-yt-q06: 2026-12-23T17:12:00 → 2026-12-23T17:12:00 (neue Fassung 3)
-  quer-yt-q06: Prüfung ok (Bild, Ton, Lautstärke)
-✓ quer-yt-q06 eingeplant für 2026-12-23T17:12:00 (6b2b54a5c82cf5237b2aa918)
-Fertig: 1 neu eingeplant, 0 Fehler.
+  taeglich-tiktok-b26: Prüfung ok (Bild, Ton, Lautstärke)
+✓ taeglich-tiktok-b26 eingeplant für 2026-12-27T19:02:00 (6b2b999b21ef7b1779e68535)
+  KI-Kennzeichnung laut Zernio: "videoMadeWithAi":false, "videoMadeWithAi":false
+  taeglich-insta-b26: Prüfung ok (Bild, Ton, Lautstärke)
+✓ taeglich-insta-b26 eingeplant für 2026-12-27T12:26:00 (6b2b999ff2ebb19d25cfe488)
+  taeglich-yt-b26: Prüfung ok (Bild, Ton, Lautstärke)
+✓ taeglich-yt-b26 eingeplant für 2026-12-27T13:01:00 (6b2b99a3752d083f2e1815da)
+Fertig: 3 neu eingeplant, 0 Fehler.
