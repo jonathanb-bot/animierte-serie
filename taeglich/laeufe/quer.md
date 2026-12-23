@@ -1,4 +1,12 @@
-# Lauf „Querformat lang“ im 3D-Stil (Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
+# Lauf „Querformat lang“ im 3D-Stil (So, Mo, Mi, Do + Fr 21:23, neuer Chat) – Jonathan 17.11. (Issue #37), 3D-Umstieg 24.11.
+
+> **AB JETZT 2 LANGE VIDEOS PRO WOCHE: MITTWOCH + SAMSTAG (Auftrag Jonathan 23.12., nur deutscher Kanal):** Mittwoch 16:00 und Samstag 11:00 (±30 min).
+> **So + Mo** 21:23 bauen das Mittwoch-Video, **Mi + Do** 21:23 das Samstag-Video (erster Abend Geschichte + Stimme, zweiter Abend Szenen, Rendern, Einplanen).
+> **Freitag = Reserve:** nur Angefangenes fertig machen; ist nichts offen, sofort aufhören und **keine** neue Folge beginnen.
+> Obergrenze: höchstens 4 lange Videos pro Woche, nie 2 am selben Tag. Ein drittes nur auf Jonathans Wunsch. Qualität geht vor (#56): Wird eine Folge
+> nicht gut genug fertig, rutscht sie auf den nächsten freien Mittwoch/Samstag. Termine je Folge: `quer/themenplan.md`.
+> **Übergang:** w01 (So 27.12.) wird von den Läufen Mi 23.12. (Stimme nur, falls Gemini-Kontingent da ist), Do 24.12. und Fr 25.12. gebaut;
+> q07 (Silvester!) von So 27.12. + Mo 28.12. für Mi 30.12.
 
 > **NÄCHSTE FOLGE = WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 11:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
 
@@ -16,8 +24,8 @@
 
 > **3D-TECHNIK FERTIG (27.11.):** Die langen Querformat-Videos laufen komplett im 3D-Stil der Blockstadt (`quer/FORMAT-3D.md`).
 > Der alte Stil (`render.mjs`, `taeglich/episoden/quer-qNN.txt`, Workflow `quer-rendern.yml`) wird für neue Folgen **nicht mehr** benutzt.
-> **1 langes Video pro Woche, immer samstags, nur Deutsch** (17:00 ±30 min). **Donnerstag:** 3 Ideen, Beat-Sheet, Geschichte, Stimme.
-> **Freitag:** Szenen mit Bewegung und Hintergrundfiguren, Standbilder, Ton, Rendern, Thumbnail, Einplanen (#56, #57).
+> **2 lange Videos pro Woche, Mittwoch + Samstag, nur Deutsch.** **Erster Abend (So/Mi):** 3 Ideen, Beat-Sheet, Geschichte, Stimme.
+> **Zweiter Abend (Mo/Do):** Szenen mit Bewegung und Hintergrundfiguren, Standbilder, Ton, Rendern, Thumbnail, Einplanen (#56, #57).
 
 Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantität (#30). Verbindlich: `quer/FORMAT-3D.md`,
 `quer/FORMAT.md` (Geschichte: Hook, Wendungen, Kapitel), `block/README.md` + `block/KATALOG.md` (Bibliothek, Regeln), Plan `quer/folgen.json`.
@@ -28,11 +36,11 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
    dann `pip install -q -r requirements.txt && npm ci --ignore-scripts --no-audit --no-fund && (cd block && npm ci --ignore-scripts --no-audit --no-fund)`.
 2. **Regeln lesen:** offene Issues mit Label `dringlich` (vor allem #37, #41, #42, #44, #45, #46), `quer/FORMAT-3D.md`.
 3. **Stand in `quer/folgen.json`** (erste Folge ohne `veroeffentlicht.de`; `veroeffentlicht.en` gibt es nicht mehr, #57):
-   - Folge hat noch keine Stimme (`block/quer-qNN/plan_final.json`) → Schritte 4–5 (Donnerstag).
-   - Stimme da, Video fehlt → Schritte 6–11 (Freitag).
+   - Folge hat noch keine Stimme (`block/quer-qNN/plan_final.json`) → Schritte 4–5 (erster Abend: So/Mi; freitags keine neue Folge beginnen).
+   - Stimme da, Video fehlt → Schritte 6–11 (zweiter Abend: Mo/Do).
    - Angefangenes (Szene da, Stimme/Video fehlt) wird zuerst fertig gemacht, egal welcher Tag.
 
-## Ablauf (Do: Schritte 3b–5, Fr: Schritte 6–11)
+## Ablauf (So/Mi: Schritte 3b–5, Mo/Do: Schritte 6–11)
 
 3b. **Absprung-Analyse (Pflicht vor dem Beat-Sheet, #58):** Für alle bisherigen deutschen Querformat-Folgen die Zuschauerbindung holen:
    Ø Wiedergabedauer (s und %) und die Stellen, an denen die Kurve am stärksten fällt. Quellen der Reihe nach:
@@ -86,7 +94,7 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
     Wichtiges verdeckt. Ohne Thumbnail
     plant `quer/veroeffentlichen.py` nicht ein (es lädt es nach `youtube-upload/quer-thumbs/` und Zernio setzt es als YouTube-Cover).
 11. **Veröffentlichen:** `TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py qNN [--tag JJJJ-MM-TT]` (Standard nächster
-    Samstag 17:00 ±30 min; steht in `quer/folgen.json` bei der Folge `termin`, dann `--tag <termin>` – q05: Mittwoch 2026-12-23),
+    freier Mittwoch 16:00 oder Samstag 11:00, ±30 min; steht in `quer/folgen.json` bei der Folge `termin`, dann `--tag <termin>` – q05: Mittwoch 2026-12-23),
     Workflow „Posts einplanen“ abwarten, Log auf ✓ prüfen. In `quer/folgen.json` `veroeffentlicht.de` mit Post-ID und Zeit eintragen.
 
 ## Abschluss (jeder Lauf)
@@ -95,4 +103,4 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
 18. **Bescheid geben:** PushNotification, eine Zeile: Titel, Termin, Länge (bzw. was noch fehlt).
 
 Reicht die Zeit oder das Gemini-Kontingent nicht: Fertiges sichern, nichts halb posten. Der nächste Lauf macht weiter (Schritt 3).
-Wird es bis Samstag nicht fertig, verschiebt `veroeffentlichen.py` automatisch auf den nächsten freien Samstag.
+Wird es nicht rechtzeitig fertig, nimmt `veroeffentlichen.py` automatisch den nächsten freien Mittwoch oder Samstag.

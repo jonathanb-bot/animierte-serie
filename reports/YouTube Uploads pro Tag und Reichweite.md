@@ -32,3 +32,13 @@ Die ersten beiden Zeilen widersprechen sich teilweise: Ob der einzelne Short bei
 4. **Entscheiden:** Steigen die Gesamtaufrufe und bleiben die langen Videos stabil, behalte 2. Brechen die langen Videos ein oder leidet die Qualität, geh zurück auf 1.
 
 **3 oder mehr pro Tag empfehle ich nicht.** Eine Strafe ist nicht belegt, aber die Daten sind dünn und der Aufwand geht leicht auf Kosten der Qualität. Ein besserer Short bringt dir vermutlich mehr als ein zusätzlicher schwacher.
+
+## Nachtrag 23.12.: Lange Videos
+
+**Auch hier nennt YouTube kein Maximum.** Die beste gefundene Studie (Metricool 2026, 799.718 Videos, nur Korrelation) zeigt:
+
+- **2–4 lange Videos pro Woche** laufen am besten ([Metricool](https://metricool.com/youtube-trends/)).
+- 4–7 pro Woche bringen nur etwa 6 % mehr Aufrufe im Monat. **Über 7 pro Woche sinken die Gesamtaufrufe.**
+- Gegenstimme: Eine kleine Auswertung von 198 kleinen Kanälen fand mehr Aufrufe pro Video bei höchstens 1 Upload pro Woche ([YouMind](https://youmind.com/blog/best-time-to-post-on-youtube-and-upload-frequency-guide), nur Suchauszug gelesen).
+
+**Umgesetzt (Entscheidung, keine YouTube-Regel):** 2 lange Videos pro Woche, Mittwoch und Samstag, Obergrenze 4. Das ersetzt den Rat oben, bei 1 langem Video pro Woche zu bleiben.

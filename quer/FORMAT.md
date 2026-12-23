@@ -1,6 +1,6 @@
 # Querformat-Serie („quer“) – Format (Jonathan 17.11.2026, Issue #37)
 
-Lange animierte Du-Geschichten im **Querformat 16:9** für YouTube, **8–12 min**, **Deutsch + Englisch**, **3× pro Woche (Mo/Mi/Fr)**. Läuft **getrennt von der Analyse** der Kurzvideos: Serie `quer`/`quer-en`, sie zählt nicht in den Vergleich Masse- gegen Qualitätsphase (#34, #36). Bauanleitung aus der Vorlagen-Analyse: `quer/vorlagen.md`.
+Lange animierte Du-Geschichten im **Querformat 16:9** für YouTube, **8–12 min**, **nur Deutsch** (#57), **2× pro Woche (Mi + Sa, Jonathan 23.12.)**. Läuft **getrennt von der Analyse** der Kurzvideos: Serie `quer`/`quer-en`, sie zählt nicht in den Vergleich Masse- gegen Qualitätsphase (#34, #36). Bauanleitung aus der Vorlagen-Analyse: `quer/vorlagen.md`.
 
 ## Feste Regeln (wie überall)
 Stimme Orus (`@vortrag lebendig`, `@klang studio`, nie flüstern), Stil „leuchtend“, `@qualitaet max`, Du-Erzählung (#31: alle Figuren gehören zu dir), nie „Fortsetzung folgt“ (#11), **keine Fragen ans Publikum** (#8), nie „Echter Fakt“ (#2), kein `@hud` (#19), KI-Haken aus (#15), erstes Bild nie schwarz, Blut höchstens angedeutet. Fakten nur, wenn sie stimmen (vorher prüfen). Nie fremde Figuren, Marken oder Szenen nachbauen.

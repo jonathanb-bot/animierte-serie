@@ -111,7 +111,8 @@ hoch, wie die Spitzen es erlauben (Testfolge −19 LUFS statt −14), die Stimme
 ## Festgelegt (Jonathan 24.11.)
 - **1920×1080 mit 30 fps** (Jonathan 29.11., Issue #49: „HD reicht, 30 fps reichen“; ersetzt 2560×1440/60 fps vom 24.11.). Workflow rendert mit `SKALA=1.5 FPS=30`.
 - **Abnahme (Issue #49):** Standbilder etwa alle 1,5 s (`node block/mitten.cjs <zeiten>`), nicht nur die Mitte jeder Einstellung. Nichts steckt ineinander (Baum im Haus, Mensch in Laterne, Figur in Wand/Möbel), auch nicht während Kamerafahrten. Menschenmengen müssen sichtbar sein, nicht nur ihre Zahlen oder Rufe.
-- **1 langes Video pro Woche, immer samstags** (Deutsch 17:00, Englisch 23:30, ±30 min). Der Lauf startet donnerstags 21:23 (Geschichte, Szenen, Deutsch) und freitags 21:23 (Englisch).
+- **Takt (Jonathan 23.12., ersetzt „1 pro Woche, samstags“): 2 lange Videos pro Woche, Mittwoch 16:00 + Samstag 11:00 (±30 min), nur Deutsch.** Läufe 21:23: So + Mo → Mittwoch, Mi + Do → Samstag, Fr Reserve.
+  Grundlage (Metricool 2026, 799.718 Videos, nur Zusammenhang, kein Beweis): 2–4 lange Videos pro Woche laufen am besten, 4–7 bringen nur ca. 6 % mehr Aufrufe im Monat, über 7 sinken die Gesamtaufrufe. **Obergrenze 4 pro Woche.** 2 liegen im besten Bereich und sind in der Qualität von #56 machbar (2 Abende je Video).
 
 ## Gemini-Verbrauch (Rechnung 24.11.)
 | Was | Anfragen |
@@ -124,7 +125,7 @@ hoch, wie die Spitzen es erlauben (Testfolge −19 LUFS statt −14), die Stimme
 | Langes Video Englisch | 16–20 |
 
 Kontingent: etwa 10 Anfragen pro Schlüssel und Tag, 5 Schlüssel ≈ 50. Die Stimme des langen Videos wird deshalb verteilt:
-**Donnerstag Deutsch, Freitag Englisch** (je Tag dann 32–53, im ungünstigsten Fall knapp über 50). Mit 1–2 zusätzlichen Schlüsseln
+**(überholt seit 17.12., nur noch Deutsch, ca. 17 Anfragen am So und Mi)** Donnerstag Deutsch, Freitag Englisch (je Tag dann 32–53, im ungünstigsten Fall knapp über 50). Mit 1–2 zusätzlichen Schlüsseln
 (`GEMINI_API_KEY_6`, `_7`) ist immer Luft.
 
 ## Erzähler (Jonathan 25.11.: „entscheid du“ → entschieden)

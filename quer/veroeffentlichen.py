@@ -6,8 +6,7 @@ Aufruf:  TAEGLICH_TRAILER=<Attributionszeilen> python quer/veroeffentlichen.py q
 - Video: GitHub-Release `quer-q01` bzw. `quer-q01-en` (ab q03 im 3D-Stil: Workflow „Querformat 3D rendern“
   `block-quer-rendern.yml`, vorher „Querformat rendern (lange Videos)“), wird vorher
   heruntergeladen und geprüft (Ton = Bild, Lautheit, 1920×1080 oder 2560×1440, 7–14 min, erstes Bild nicht schwarz).
-- Termin: nächster freier Samstag (quer/FORMAT-3D.md, Jonathan 24.11.: 1 langes Video pro Woche, immer samstags;
-  vorher Mo/Mi/Fr). Deutsch Mo–Fr 16:00, Sa/So 11:00 (Jonathan 21.12., Echtzeit-Daten), Englisch 23:30 (US-Nachmittag), jeweils ±30 min gestreut (Issue #26).
+- Termin: nächster freier Mittwoch oder Samstag (Jonathan 23.12.: 2 lange Videos pro Woche; vorher nur samstags). Deutsch Mo–Fr 16:00, Sa/So 11:00 (Jonathan 21.12., Echtzeit-Daten), Englisch 23:30 (US-Nachmittag), jeweils ±30 min gestreut (Issue #26).
 - Serie `quer` / `quer-en`: getrennt von der Analyse der Kurzvideos (Jonathan 17.11.: „extern von Analyse“).
 - Metadaten aus `quer/folgen.json` (titel, beschreibung, tags; englisch unter `en`).
 """
@@ -29,7 +28,7 @@ sys.path.insert(0, str(ROOT / "quer"))
 from kapitel import kapitel  # noqa: E402
 
 REPO = "jonathanb-bot/animierte-serie"
-TAGE = (5,)  # Samstag (seit dem 3D-Umstieg, quer/FORMAT-3D.md; vorher Mo/Mi/Fr)
+TAGE = (2, 5)  # Mittwoch + Samstag (Jonathan 23.12., quer/FORMAT-3D.md → „Takt“; vorher nur Samstag)
 UHR = {"de": (17, 0), "en": (23, 30)}
 # Jonathan 21.12. (YT-Studio-Echtzeit 48 h): Zuschauer aktiv ca. 7–20 Uhr, Werktag vormittags schwach (Schule), Wochenende den ganzen Tag stark,
 # nach 21 Uhr fast nichts. Deutsch deshalb Mo–Fr 16:00 (vor dem Abend-Hoch 17–19 Uhr), Sa/So 11:00 (ganzer Tag aktiv).
@@ -78,7 +77,7 @@ def main(argv=None) -> int:
     ap.add_argument("folge", help="z. B. q01")
     ap.add_argument("--en", action="store_true", help="englische Fassung (YouTube englisch, 3. Zernio-Konto)")
     ap.add_argument("--probe", action="store_true", help="alles prüfen, nichts pushen")
-    ap.add_argument("--tag", help="fester Tag JJJJ-MM-TT statt nächster freier Samstag (z. B. Mittwoch 2026-12-23, Jonathan 17.12.)")
+    ap.add_argument("--tag", help="fester Tag JJJJ-MM-TT statt nächster freier Mittwoch/Samstag (z. B. Mittwoch 2026-12-23, Jonathan 17.12.)")
     a = ap.parse_args(argv)
 
     meta_all = json.loads((ROOT / "quer" / "folgen.json").read_text(encoding="utf-8"))
