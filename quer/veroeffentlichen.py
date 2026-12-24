@@ -80,6 +80,7 @@ def main(argv=None) -> int:
     ap.add_argument("--probe", action="store_true", help="alles prüfen, nichts pushen")
     ap.add_argument("--tag", help="fester Tag JJJJ-MM-TT statt nächster freier Donnerstag/Sonntag")
     ap.add_argument("--uhr", help="feste Uhrzeit HH:MM, nur mit --tag (z. B. Silvester 11:00); wird weiter ±30 min gestreut")
+    ap.add_argument("--release", help="Video aus einem anderen Release nehmen, z. B. quer-w01f nach block/bilder_ersetzen.py (Workflow „Einzelne Bilder ersetzen“); sonst quer-<folge>")
     a = ap.parse_args(argv)
 
     meta_all = json.loads((ROOT / "quer" / "folgen.json").read_text(encoding="utf-8"))
@@ -92,7 +93,7 @@ def main(argv=None) -> int:
         if not m.get(feld):
             print(f"Feld „{feld}“ fehlt ({sprache})"); return 1
     rid = f"quer-{a.folge}" + ("-en" if a.en else "")
-    url = release_url(rid)
+    url = release_url(a.release or rid)   # 24.12.: --release für geflickte Fassungen (wie q06 → quer-q06g)
 
     with tempfile.TemporaryDirectory() as tmp:
         datei = Path(tmp) / f"{rid}.mp4"
