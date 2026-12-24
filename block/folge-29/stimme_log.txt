@@ -11,3 +11,53 @@
     Stilanweisung mitgelesen – bis 19.3 s abgeschnitten
     1 Zeilen zugeordnet (3 Wörter erkannt, Skript 3)
   Abschnitt 3: papa (Orus)
+    Stilanweisung mitgelesen – bis 25.2 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 4 Versuch 1: F0 154 Hz, Spanne 16.7 HT, Wert 5.64
+    Stilanweisung mitgelesen – bis 22.9 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 4 Versuch 2: F0 174 Hz, Spanne 15.7 HT, Wert 7.87
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    3 Zeilen zugeordnet (33 Wörter erkannt, Skript 32)
+  Abschnitt 4 Versuch 3: F0 168 Hz, Spanne 20.3 HT, Wert 7.08
+  ACHTUNG Abschnitt 4: 154 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 24.3 s abgeschnitten
+    1 Zeilen zugeordnet (14 Wörter erkannt, Skript 14)
+  Abschnitt 5 Versuch 1: F0 158 Hz, Spanne 32.5 HT, Wert 6.02
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 23.7 s abgeschnitten
+    1 Zeilen zugeordnet (14 Wörter erkannt, Skript 14)
+  Abschnitt 5 Versuch 2: F0 167 Hz, Spanne 29.0 HT, Wert 6.90
+    Gemini (Zubenelgenubi): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.5 s abgeschnitten
+    1 Zeilen zugeordnet (14 Wörter erkannt, Skript 14)
+  Abschnitt 5 Versuch 3: F0 150 Hz, Spanne 28.1 HT, Wert 5.10
+  ACHTUNG Abschnitt 5: 150 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Kore): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.1 s abgeschnitten
+    1 Zeilen zugeordnet (5 Wörter erkannt, Skript 5)
+  Abschnitt 6: mama (Kore)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.6 s abgeschnitten
+    3 Zeilen zugeordnet (27 Wörter erkannt, Skript 27)
+  Abschnitt 7 Versuch 1: F0 145 Hz, Spanne 16.5 HT, Wert 4.69
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.8 s abgeschnitten
+    3 Zeilen zugeordnet (27 Wörter erkannt, Skript 27)
+  Abschnitt 7 Versuch 2: F0 150 Hz, Spanne 26.7 HT, Wert 5.02
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.5 s abgeschnitten
+    3 Zeilen zugeordnet (27 Wörter erkannt, Skript 27)
+  Abschnitt 7 Versuch 3: F0 160 Hz, Spanne 12.7 HT, Wert 6.72
+  ACHTUNG Abschnitt 7: 145 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.8 s abgeschnitten
+    3 Zeilen zugeordnet (19 Wörter erkannt, Skript 19)
+  Abschnitt 8 Versuch 1: F0 119 Hz, Spanne 15.2 HT, Wert 1.36
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 23.2 s abgeschnitten
+    2 Zeilen zugeordnet (17 Wörter erkannt, Skript 17)
+  Abschnitt 9 Versuch 1: F0 134 Hz, Spanne 27.1 HT, Wert 0.11
+Dauer 59.0 Abschnitte (F0, Spanne): [(137, 22.7), (128, 14.4), ('papa', 'Orus'), (154, 16.7), (150, 28.1), ('mama', 'Kore'), (145, 16.5), (119, 15.2), (134, 27.1)]
+final: Stimme 63.00 s, Video 64.48 s
