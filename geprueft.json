@@ -2712,6 +2712,12 @@
    "bild_s": 65.67,
    "ton_s": 65.66,
    "lufs": -15.9
+  },
+  "taeglich/block-b29.mp4": {
+   "ok": true,
+   "bild_s": 61.8,
+   "ton_s": 61.91,
+   "lufs": -15.0
   }
  },
  "serien": {
@@ -3252,6 +3258,10 @@
   "block-b28-en": {
    "titel": "What if every door led to a different country?",
    "datei": "taeglich/block-b28-en.mp4"
+  },
+  "block-b29": {
+   "titel": "In meiner Stadt regnet es einmal im Jahr Geld",
+   "datei": "taeglich/block-b29.mp4"
   }
  },
  "taeglich_staffeln": {
