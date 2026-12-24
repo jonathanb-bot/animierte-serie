@@ -60,7 +60,7 @@ const ZM = (() => { const g = new THREE.Group();
   const k1 = box(3.4, 3.2, 2.6, KARTON); k1.position.y = 1.6; g.add(k1); const k2 = box(2.2, 1.4, 2.0, KARTON); k2.position.set(-0.3, 3.9, 0); g.add(k2); const k3 = box(1.2, 1.0, 1.2, KARTON); k3.position.set(1.0, 3.7, 0.2); g.add(k3);
   for (const [x, y, w_, h_] of [[0, 1.6, 3.42, 0.22], [0, 2.7, 3.42, 0.18], [-0.3, 3.9, 2.22, 0.2]]) { const b = box(w_, h_, 2.64, KLEBE); b.position.set(x, y, 0); g.add(b); }
   const luke = new THREE.Group(); luke.position.set(-0.2, 1.7, 1.32); g.add(luke); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.14, 12, 40), phys("#8a8c96", 0.3, 0.6)); luke.add(ring);
-  const wirbel = Al.leinwand(1.9, 1.9, { px: 400 }); wirbel.position.z = -0.02; luke.add(wirbel); g.userData.wirbel = (t, an = 1) => wirbel.userData.zeichne((x, w, h) => { x.fillStyle = "#1a0a2e"; x.fillRect(0, 0, w, h); x.save(); x.translate(w / 2, h / 2); x.rotate(t * 2.2);
+  const wirbel = Al.leinwand(1.9, 1.9, { px: 400 }); wirbel.position.z = 0.012; luke.add(wirbel);   /* vor der Kartonwand (z 1,30), sonst Z-Fighting */ g.userData.wirbel = (t, an = 1) => wirbel.userData.zeichne((x, w, h) => { x.fillStyle = "#1a0a2e"; x.fillRect(0, 0, w, h); x.save(); x.translate(w / 2, h / 2); x.rotate(t * 2.2);
     for (let i = 0; i < 5; i++) { x.strokeStyle = ["#b05aff", "#7a3aff", "#ff7af0", "#5a8aff", "#d8a0ff"][i]; x.globalAlpha = 0.25 + 0.65 * an; x.lineWidth = 16; x.beginPath(); for (let a = 0; a < 9; a += 0.1) { const r = a * 20 + i * 4; x.lineTo(Math.cos(a + i * 1.25) * r, Math.sin(a + i * 1.25) * r); } x.stroke(); } x.restore(); x.globalAlpha = 1;
     x.globalCompositeOperation = "destination-in"; x.beginPath(); x.arc(w / 2, h / 2, w / 2 - 4, 0, 6.29); x.fill(); x.globalCompositeOperation = "source-over"; });
   g.userData.luke = luke;
@@ -350,7 +350,7 @@ sh(E[52] + 0.1, (t, q) => { neu(t, 52); aussen(t); tag_(t, 4); menge(t, 1); repo
 // 53 Finsters Video: „Junge baut Zeitmaschine und heult“ – 1 Million Aufrufe
 sh(E[53] + 0.1, (t, q) => { aussen(t); menge(t, 2); handyVor(t, 53, B.T({ de: "kanal|JUNGE BAUT ZEITMASCHINE\nUND HEULT|1.000.000", en: "kanal|BOY BUILDS TIME MACHINE\nAND CRIES|1,000,000" }), VOR(3, 3.6, -3), VOR(12, 2.6, 2), 0.3); });
 // 54 Reporterin, Professor, jemand verkauft Würstchen
-sh(E[54] + 0.1, (t, q) => { neu(t, 54); aussen(t); menge(t, 1); reporter(t); stell(ich, VOR_TREPPE, Math.PI / 2, { ges: "staunen" }); kamera.fahrt(anteil(t, Z[54], E[54]), VOR(1.6, 6.8, -1.5), VOR(1.8, 6.6, 0.5), VOR(8, 2.2, 3), VOR(8, 2.2, 1), 52); });
+sh(E[54] + 0.1, (t, q) => { neu(t, 54); aussen(t); menge(t, 1); reporter(t); kamera.fahrt(anteil(t, Z[54], E[54]), VOR(1.6, 6.8, -1.5), VOR(1.8, 6.6, 0.5), VOR(8, 2.2, 3), VOR(8, 2.2, 1), 52); });
 // 55 Ich auf der Treppe: „Heute baue ich ein Wurmloch.“
 sh(E[55] + 0.1, (t, q) => { aussen(t); menge(t, 2); reporter(t); stell(ich, VOR_TREPPE, Math.PI / 2, { ges: "stolz", spricht: true, armR: 2.6, handR: "faust", zielL: "huefte" }); kamera.fahrt(anteil(t, Z[55], E[55]), VOR(9.5, 2.6, -1), VOR(9.0, 2.4, -0.4), VOR(2.2, 3.2, 0.4), VOR(2.2, 3.4, 0.4), 42); });
 // 56 Ein Wurmloch: Trichter durch den Raum (Weltall)
@@ -365,14 +365,14 @@ sh(E[58] + 0.1, (t, q) => { neu(t, 58); all(); WR.raketen(0); const p = WR.pos(1
 sh(E[59] + 0.1, (t, q) => { all(); WR.raketen(0); const p = WR.pos(120, 70, -60), a = ease(anteil(t, Z[59] + 0.3, M_(59, 0.45))); legen(WURM, p, 0, 0, Math.PI / 2); WURM.scale.set(5 * (1 - 0.92 * a), 5, 5 * (1 - 0.92 * a)); WURM.userData.m.rotation.y = t * 0.3;
   if (t > wz("Negative", 59)) kz(p.clone().add(V(0, 14, 0)), "−E ?", "#ff5a8a", 1.4); kamera.fahrt(0, p.clone().add(V(0, 20, 70)), p.clone().add(V(0, 20, 70)), p, p, 50); });
 // 60 Zwischen zwei Metallplatten, ganz nah: winzige negative Energie (Casimir) – Platten auf dem Gartentisch
-sh(E[60] + 0.1, (t, q) => { neu(t, 60); aussen(t); menge(t, 0); const a = ease(anteil(t, Z[60], M_(60, 0.7))); legen(SPIEGEL[0], VOR(4.0, 2.2, -0.2 - 0.6 * (1 - a)), 0); legen(SPIEGEL[1], VOR(4.0, 2.2, 0.2 + 0.6 * (1 - a)), Math.PI); SPIEGEL.forEach(s => s.rotation.y += Math.PI / 2);
-  stell(ruby, VOR(3.0, 0.1, 0), Math.PI / 2, { ges: "anstrengung", armL: 1.6, armR: 1.6, zielL: VOR(4.0, 2.2, -0.3 - 0.6 * (1 - a)), zielR: VOR(4.0, 2.2, 0.3 + 0.6 * (1 - a)) }); kamera.fahrt(anteil(t, Z[60], E[60]), VOR(8.2, 3.0, 3.0), VOR(7.6, 2.9, 2.6), VOR(3.6, 2.4, 0), VOR(3.6, 2.4, 0), 40); });
+sh(E[60] + 0.1, (t, q) => { neu(t, 60); aussen(t); menge(t, 0); const a = ease(anteil(t, Z[60], M_(60, 0.7))); legen(SPIEGEL[0], VOR(4.0, 1.6, -0.2 - 0.6 * (1 - a)), 0); legen(SPIEGEL[1], VOR(4.0, 1.6, 0.2 + 0.6 * (1 - a)), Math.PI); SPIEGEL.forEach(s => s.rotation.y += Math.PI / 2);
+  stell(ruby, VOR(3.0, 0.1, 0), Math.PI / 2, { ges: "anstrengung", armL: 1.6, armR: 1.6, zielL: VOR(4.0, 1.6, -0.3 - 0.6 * (1 - a)), zielR: VOR(4.0, 1.6, 0.3 + 0.6 * (1 - a)) }); kamera.fahrt(anteil(t, Z[60], E[60]), VOR(8.2, 3.0, 3.0), VOR(7.6, 2.9, 2.6), VOR(3.6, 2.4, 0), VOR(3.6, 2.4, 0), 40); });
 // 61 Ruby hält die Spiegel vor hundert Leuten
-sh(E[61] + 0.1, (t, q) => { aussen(t); menge(t, 0); reporter(t); legen(SPIEGEL[0], VOR(4.0, 2.8, -0.12), Math.PI / 2); legen(SPIEGEL[1], VOR(4.0, 2.8, 0.12), -Math.PI / 2); stell(ruby, VOR(3.0, 0.1, 0), Math.PI / 2, { ges: "stolz", armL: 1.6, armR: 1.6, zielL: VOR(4.0, 2.8, -0.2), zielR: VOR(4.0, 2.8, 0.2) }); stell(ich, VOR(2.4, 0.1, 2.4), 1.4, { ges: "begeistert" }); mengeK(anteil(t, Z[61], E[61]), 50); });
+sh(E[61] + 0.1, (t, q) => { aussen(t); menge(t, 0); reporter(t); legen(SPIEGEL[0], VOR(4.0, 1.6, -0.12), Math.PI / 2); legen(SPIEGEL[1], VOR(4.0, 1.6, 0.12), -Math.PI / 2); stell(ruby, VOR(3.0, 0.1, 0), Math.PI / 2, { ges: "stolz", armL: 1.6, armR: 1.6, zielL: VOR(4.0, 1.6, -0.2), zielR: VOR(4.0, 1.6, 0.2) }); stell(ich, VOR(2.4, 0.1, 2.4), 1.4, { ges: "begeistert" }); mengeK(anteil(t, Z[61], E[61]), 50); });
 // 62 Alle halten die Luft an (Menge staunt, Kamera gleitet über die Gesichter)
-sh(E[62] + 0.1, (t, q) => { aussen(t); menge(t, 0); reporter(t); stell(ich, VOR(2.4, 0.1, 2.4), 1.4, { ges: "nervoes", zielR: "mund", armR: 1.4 }); kamera.fahrt(anteil(t, Z[62], E[62] + 0.4), VOR(1.6, 4.4, -6), VOR(1.6, 4.4, 6), VOR(10, 2.6, -4), VOR(10, 2.6, 4), 42); });
+sh(E[62] + 0.1, (t, q) => { aussen(t); menge(t, 0); reporter(t); kamera.fahrt(anteil(t, Z[62], E[62] + 0.4), VOR(1.6, 4.4, -6), VOR(1.6, 4.4, 6), VOR(10, 2.6, -4), VOR(10, 2.6, 4), 42); });
 // 63 Nichts ist passiert.
-sh(E[63] + 0.1, (t, q) => { aussen(t); menge(t, 3); legen(SPIEGEL[0], VOR(4.0, 2.8, -0.12), Math.PI / 2); legen(SPIEGEL[1], VOR(4.0, 2.8, 0.12), -Math.PI / 2); stell(ruby, VOR(3.0, 0.1, 0), Math.PI / 2, { ges: "peinlich", armL: 1.6, armR: 1.6, zielL: VOR(4.0, 2.8, -0.2), zielR: VOR(4.0, 2.8, 0.2) }); kamera.fahrt(0, VOR(7.4, 3.4, 4.6), VOR(7.4, 3.4, 4.6), VOR(3.4, 2.9, 0), VOR(3.4, 2.9, 0), 40); });
+sh(E[63] + 0.1, (t, q) => { aussen(t); menge(t, 3); legen(SPIEGEL[0], VOR(4.0, 1.6, -0.12), Math.PI / 2); legen(SPIEGEL[1], VOR(4.0, 1.6, 0.12), -Math.PI / 2); stell(ruby, VOR(3.0, 0.1, 0), Math.PI / 2, { ges: "peinlich", armL: 1.6, armR: 1.6, zielL: VOR(4.0, 1.6, -0.2), zielR: VOR(4.0, 1.6, 0.2) }); kamera.fahrt(0, VOR(7.4, 3.4, 4.6), VOR(7.4, 3.4, 4.6), VOR(3.4, 2.9, 0), VOR(3.4, 2.9, 0), 40); });
 // 64 NOVA: Energie wie ein ganzer Planet
 sh(E[64] + 0.1, (t, q) => { aussen(t); menge(t, 3); handyVor(t, 64, B.T({ de: "nova|1 PLANET|zu", en: "nova|1 PLANET|zu" }), VOR(3, 3.6, -3), VOR(12, 2.6, 2), 0.3); });
 // 65 Die Leute gehen – Finster lädt hoch: „Tag 4: Er scheitert schon wieder“
