@@ -1,2 +1,4 @@
 Verbundene Konten: tiktok:storys4you.de1, instagram:sto.rys4you, tiktok:storys4you_eng (2. Zernio-Konto), youtube:storys4youytube (2. Zernio-Konto), youtube:storys4you_eng (3. Zernio-Konto), instagram:sory4you_eng (3. Zernio-Konto)
-Fertig: 0 neu eingeplant, 0 Fehler.
+  quer-yt-w01: Prüfung ok (Bild, Ton, Lautstärke)
+✓ quer-yt-w01 eingeplant für 2026-12-27T09:30:00 (6b2d3b44f1052cbf1ee70732)
+Fertig: 1 neu eingeplant, 0 Fehler.
