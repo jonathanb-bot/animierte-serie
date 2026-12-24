@@ -2718,6 +2718,12 @@
    "bild_s": 61.8,
    "ton_s": 61.91,
    "lufs": -15.0
+  },
+  "taeglich/block-b29-en.mp4": {
+   "ok": true,
+   "bild_s": 71.03,
+   "ton_s": 71.02,
+   "lufs": -15.0
   }
  },
  "serien": {
@@ -3262,6 +3268,10 @@
   "block-b29": {
    "titel": "In meiner Stadt regnet es einmal im Jahr Geld",
    "datei": "taeglich/block-b29.mp4"
+  },
+  "block-b29-en": {
+   "titel": "In my town, it rains money once a year",
+   "datei": "taeglich/block-b29-en.mp4"
   }
  },
  "taeglich_staffeln": {
