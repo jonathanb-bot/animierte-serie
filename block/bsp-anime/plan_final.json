@@ -1,0 +1,120 @@
+{
+ "dauer": 37.6,
+ "ohneStimme": true,
+ "zeilen": [
+  {
+   "text": "Ruinenplatz, roter Mond, der Kämpfer kommt",
+   "start": 0.0,
+   "dauer": 3.4,
+   "woerter": []
+  },
+  {
+   "text": "Der Dämon hebt den Kopf",
+   "start": 3.4,
+   "dauer": 1.8,
+   "woerter": []
+  },
+  {
+   "text": "Augen leuchten",
+   "start": 5.2,
+   "dauer": 1.4,
+   "woerter": []
+  },
+  {
+   "text": "Schwert ziehen",
+   "start": 6.6,
+   "dauer": 1.2,
+   "woerter": []
+  },
+  {
+   "text": "Großschwert holt aus",
+   "start": 7.8,
+   "dauer": 1.8,
+   "woerter": []
+  },
+  {
+   "text": "Einschlag, Ausweichen",
+   "start": 9.6,
+   "dauer": 1.2,
+   "woerter": []
+  },
+  {
+   "text": "Den Arm hinauf",
+   "start": 10.8,
+   "dauer": 1.8,
+   "woerter": []
+  },
+  {
+   "text": "Sprung, Drehung, Horn ab",
+   "start": 12.6,
+   "dauer": 2.2,
+   "woerter": []
+  },
+  {
+   "text": "Gebrüll",
+   "start": 14.8,
+   "dauer": 1.2,
+   "woerter": []
+  },
+  {
+   "text": "Getroffen, gegen die Säule",
+   "start": 16.0,
+   "dauer": 1.6,
+   "woerter": []
+  },
+  {
+   "text": "Am Boden",
+   "start": 17.6,
+   "dauer": 1.6,
+   "woerter": []
+  },
+  {
+   "text": "Aura",
+   "start": 19.2,
+   "dauer": 2.4,
+   "woerter": []
+  },
+  {
+   "text": "Dämon holt aus",
+   "start": 21.6,
+   "dauer": 1.4,
+   "woerter": []
+  },
+  {
+   "text": "Ansturm",
+   "start": 23.0,
+   "dauer": 1.6,
+   "woerter": []
+  },
+  {
+   "text": "Zusammenprall",
+   "start": 24.6,
+   "dauer": 1.2,
+   "woerter": []
+  },
+  {
+   "text": "Durch die Klinge, durch den Dämon",
+   "start": 25.8,
+   "dauer": 1.8,
+   "woerter": []
+  },
+  {
+   "text": "Landung, Schwert zurück",
+   "start": 27.6,
+   "dauer": 2.2,
+   "woerter": []
+  },
+  {
+   "text": "Der Dämon zerfällt",
+   "start": 29.8,
+   "dauer": 3.6,
+   "woerter": []
+  },
+  {
+   "text": "Er geht",
+   "start": 33.4,
+   "dauer": 2.6,
+   "woerter": []
+  }
+ ]
+}
