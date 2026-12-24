@@ -92,6 +92,14 @@ Arbeite selbstständig und ohne Rückfragen, auf Deutsch. Qualität vor Quantit�
    Fertig, wenn das Release `quer-qNN` die mp4 hat.
 10. **Ansehen:** erst `python3 block/blitzer.py <Video>` (findet aufblitzende Einzelbilder) und `python3 block/versatz.py <Video> quer-qNN` (Bild und Ton gleich? q03–q06 liefen bis 1 s auseinander), dann 6 Bilder ziehen (Anfang, 4 Stichproben, Ende) und ansehen, Ton/Bild-Länge im `info.txt` des Release.
 10b. **Thumbnail (Pflicht, Jonathan 16.12.: „immer bei den langen Videos ein Thumbnail, interessant, spannend, passend“):**
+    **Packaging-Prüfliste (Jonathan 24.12., TikTok-Analyse `reports/Packaging – Titel und Thumbnail (TikTok-Analyse 24.12.).md`):**
+    Titel und Thumbnail zuerst planen, beides muss zusammenpassen (am Bild erraten können, worum es geht) · vorher die erfolgreichste
+    Folge des Kanals ansehen und deren Idee/Aufbau weiterführen · zwei Hauptfiguren als Gegenpole im Split (warm ↔ kalt), Trennlinie
+    genau in der Mitte, jede Hälfte rein · Hauptfiguren riesig (70–90 % der Bildhöhe ihrer Hälfte), beide gleich stark, kein leerer
+    Himmel/Boden/Wasser · übertreiben (Handy!) · Text ergänzt den Titel, wiederholt ihn nicht · keine billig/veraltet wirkenden Figuren.
+    Kommt das Thumbnail von ChatGPT: `quer/thumbnails/PROMPT-chatgpt.md` (Figuren dort als hochwertige 3D-Figuren). Eigenes Thumbnail im
+    Split-Format: zwei Rohbilder mit `thumbnail.cjs`, dann `python3 thumbnail.py --split links.png rechts.png ziel.jpg "LINKS" "RECHTS"
+    --fokus x,y x,y --zoom 1.6 [--rot links] [--gruen rechts] [--pfeil x,y]`.
     Aus dem Kontaktbogen (7.) das spannendste Bild wählen: großes, klares Motiv (unmögliches Ding, große Menge, Gesicht mit Gefühl),
     hell genug, nicht schon in den ersten Sekunden verraten, was die Pointe ist. Dann
     `cd block && FOLGE=quer-qNN FORMAT=quer node thumbnail.cjs <Sekunde>` (3D-Bild ohne Untertitel/Karten → `quer-qNN/thumb_roh/`) und
