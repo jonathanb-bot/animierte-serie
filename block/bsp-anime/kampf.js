@@ -37,7 +37,7 @@ export const kaempfer = () => { const R = geruest(), g = R.g; R.H0 = 2.3;
   const wurzel = J("wurzel", g, 0, 0, 0), huefte = J("huefte", wurzel, 0, R.H0, 0);
   T(kap(0.29, 0.3), M.hose, huefte, 0, 0, 0, 0, 0, Math.PI / 2, [1, 1, 0.82]);
   const bauch = J("bauch", huefte, 0, 0.16, 0); T(kap(0.27, 0.3), M.mantel, bauch, 0, 0.24, 0, 0, 0, 0, [1.12, 1, 0.76]); T(new THREE.BoxGeometry(0.64, 0.1, 0.44), M.leder, bauch, 0, 0.02, 0);
-  T(new THREE.BoxGeometry(0.12, 0.1, 0.05), M.metall, bauch, 0, 0.02, 0.23);   // Gürtelschnalle
+  T(new THREE.BoxGeometry(0.12, 0.1, 0.05), std({ color: "#5c6472", roughness: 0.5, metalness: 0.7 }), bauch, 0, 0.02, 0.23);   // Gürtelschnalle (matter, spiegelt das Feuer nicht grell)
   const brust = J("brust", bauch, 0, 0.48, 0); T(kap(0.33, 0.42), M.mantel, brust, 0, 0.3, 0, 0, 0, 0, [1.3, 1, 0.8]); T(new THREE.BoxGeometry(0.3, 0.62, 0.05), M.futter, brust, 0, 0.3, 0.27);
   T(new THREE.CylinderGeometry(0.25, 0.31, 0.36, 18, 1, true, Math.PI * 0.35, Math.PI * 1.3), M.mantel, brust, 0, 0.86, -0.02);   // hoher Kragen, vorn offen
   const ruest = T(new THREE.SphereGeometry(0.24, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.metall, brust, -0.47, 0.66, 0, 0, 0, 0.35, [1, 0.7, 1.05]);   // Schulterpanzer rechts
@@ -163,7 +163,7 @@ export const arena = (x0, z0) => { const g = new THREE.Group(); g.position.set(x
     for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(w * (0.25 + r() * 0.35), h * (0.08 + r() * 0.2), d * 0.9), k ? dunkel : haus); b.position.set(m.position.x + (r() - 0.5) * w * 0.6, h + h * 0.04 * k, m.position.z); b.rotation.set(r() * 0.5 - 0.25, a, r() * 0.9 - 0.45); g.add(b); } }
   // Trümmer verstreut
   const TG = new THREE.DodecahedronGeometry(1, 0), tr = new THREE.InstancedMesh(TG, stein2, 260), MM = new THREE.Matrix4(), QQ = new THREE.Quaternion();
-  for (let i = 0; i < 260; i++) { const a = r() * 6.28, d = 12 + r() * 110, s = 0.3 + r() * r() * 3.2; if (d < 34 && Math.abs(Math.sin(a)) < 0.5) { i--; continue; } QQ.setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3)); MM.compose(V(Math.sin(a) * d, s * 0.35, Math.cos(a) * d), QQ, V(s, s * (0.5 + r() * 0.5), s)); tr.setMatrixAt(i, MM); }
+  for (let i = 0; i < 260; i++) { const a = r() * 6.28, d = 12 + r() * 110, s = 0.3 + r() * r() * 3.2; const tx = Math.sin(a) * d, tz = Math.cos(a) * d; if ((d < 34 && Math.abs(Math.sin(a)) < 0.5) || (Math.abs(tx) < 11 && tz < -24 && tz > -72)) { i--; continue; } QQ.setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3)); MM.compose(V(Math.sin(a) * d, s * 0.35, Math.cos(a) * d), QQ, V(s, s * (0.5 + r() * 0.5), s)); tr.setMatrixAt(i, MM); }
   g.add(tr);
   // Himmel: Kuppel mit Verlauf und Sternen, roter Mond mit Hof
   const HT = leinwand(1024, 1024, (x, w, h) => { const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#04040c"); gr.addColorStop(0.38, "#0d0818"); gr.addColorStop(0.47, "#2a0f22"); gr.addColorStop(0.5, "#5a1a24"); gr.addColorStop(0.53, "#1a0c14"); gr.addColorStop(1, "#0a0608");
@@ -204,7 +204,7 @@ export const ring = (farbe = "#ffd0a0") => { const m = new THREE.Mesh(new THREE.
 // Speedlines und Bildwirkungen als Zeichenfläche über dem Bild
 export const ueberlagerung = () => { const c = document.createElement("canvas"); c.width = 1920; c.height = 1080; c.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5"; document.getElementById("wrap").appendChild(c); const x = c.getContext("2d");
   return { leeren: () => x.clearRect(0, 0, 1920, 1080),
-    linien: (t, st, cx = 960, cy = 540, farbe = "255,255,255") => { if (st <= 0.01) return; const rr = zufall(1 + Math.floor(t * 30) * 7919); x.save(); for (let i = 0; i < 90; i++) { const a = rr() * Math.PI * 2, r0 = 330 + rr() * 330, r1 = r0 + 260 + rr() * 900, b = 1 + rr() * 4;
+    linien: (t, st, cx = 960, cy = 540, farbe = "255,255,255") => { if (st <= 0.01) return; const rr = zufall(1 + Math.floor(t * 15) * 7919); x.save(); for (let i = 0; i < 90; i++) { const a = rr() * Math.PI * 2, r0 = 330 + rr() * 330, r1 = r0 + 260 + rr() * 900, b = 1 + rr() * 4;
       x.strokeStyle = `rgba(${farbe},${(0.25 + rr() * 0.55) * st})`; x.lineWidth = b; x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.stroke(); } x.restore(); },
     schwarz: (o) => { if (o <= 0) return; x.fillStyle = `rgba(0,0,0,${Math.min(1, o)})`; x.fillRect(0, 0, 1920, 1080); },
     balken: (o) => { if (o <= 0) return; x.fillStyle = "#000"; x.fillRect(0, 0, 1920, 108 * o); x.fillRect(0, 1080 - 108 * o, 1920, 108 * o); } }; };

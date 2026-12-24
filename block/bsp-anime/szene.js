@@ -9,7 +9,7 @@ const { V, sh, kamera, Wt, THREE } = B; const CAM = Wt.cam, ease = B.ease, eio =
 // =================== WELT, FIGUREN, EFFEKTE ===================
 const AR = K.arena(24000, -24000), A = AR.A;
 const HELD = K.kaempfer(), DAE = K.daemon(); Wt.scene.add(HELD.g, DAE.g);
-Wt.scene.environment = K.umgebung(); const ATM = K.atmosphaere();
+Wt.scene.environment = K.umgebung(); const ATM = K.atmosphaere(); Wt.renderer.toneMappingExposure = 1.32;   // etwas heller, sonst säuft die Nacht ab
 const STAUB = K.wolke(40, { farbe: "#4e454e" }), DAMPF = K.wolke(16, { farbe: "#b8a8a8" }), FEUER = K.wolke(36, { farbe: "#ff7a2a", add: true }), AURA = K.wolke(40, { farbe: "#5ae8ff", add: true }), BLITZ = K.wolke(3, { farbe: "#ffffff", add: true, tiefe: false });
 const SCHWEIF = K.schweif(44), STREIF = K.schweif(30), RING = K.ring("#ffcf9a"), RING2 = K.ring("#8af4ff"), BODENRING = K.ring("#5ae8ff");
 const steinMat = std_({ color: "#4a4650", roughness: 0.9 }); function std_(o) { return new THREE.MeshStandardMaterial({ roughness: 0.8, ...o }); }
@@ -59,7 +59,7 @@ const DH = {
   kopfhoch: (t) => ({ brust: [-0.08, 0, 0], kopf: [-0.18, 0, 0], armL: { seit: 0.3, ell: 0.4 }, armR: { vor: 0.25, seit: 0.25, ell: 0.45, hand: [0.92, 0, 0] }, beinL: { vor: 0.1, seit: 0.12, knie: 0.12 }, beinR: { vor: -0.1, seit: 0.12, knie: 0.1 } }),
   ausholen: { huefte: [-0.1, -0.3, 0], brust: [-0.25, -0.3, 0], kopf: [0.1, 0.2, 0], armR: { vor: 2.85, seit: 0.35, ell: 0.9, hand: [0.9, 0, 0] }, armL: { vor: 0.5, seit: 0.5, ell: 0.6 }, beinL: { vor: 0.35, seit: 0.15, knie: 0.3 }, beinR: { vor: -0.3, seit: 0.15, knie: 0.2 } },
   schlag: { huefte: [0.35, 0.2, 0], bauch: [0.3, 0, 0], brust: [0.25, 0.15, 0], kopf: [-0.2, 0, 0], tief: 0.12, armR: { vor: 1.25, seit: 0.1, ell: 0.05, hand: [1.57, 0, 0] }, armL: { vor: 0.3, seit: 0.6, ell: 0.5 }, beinL: { vor: 0.7, seit: 0.15, knie: 0.9 }, beinR: { vor: -0.45, seit: 0.15, knie: 0.4 } },
-  bruellen: { huefte: [-0.05, 0, 0], brust: [-0.35, 0, 0], hals: [-0.2, 0, 0], kopf: [-0.4, 0, 0], armL: { vor: 0.6, seit: 0.9, ell: 0.9 }, armR: { vor: 0.6, seit: 0.6, ell: 0.6, hand: [0.8, 0, 0] }, beinL: { vor: 0.2, seit: 0.15, knie: 0.2 }, beinR: { vor: -0.2, seit: 0.15, knie: 0.2 } },
+  bruellen: { huefte: [-0.05, 0, 0], brust: [-0.25, 0, 0], hals: [-0.08, 0, 0], kopf: [-0.18, 0, 0], armL: { vor: 0.6, seit: 0.9, ell: 0.9 }, armR: { vor: 0.6, seit: 0.6, ell: 0.6, hand: [0.8, 0, 0] }, beinL: { vor: 0.2, seit: 0.15, knie: 0.2 }, beinR: { vor: -0.2, seit: 0.15, knie: 0.2 } },
   rueckhand: { huefte: [0.1, 0.6, 0], brust: [0.1, 0.4, 0], kopf: [0, 0.3, 0], armL: { vor: 1.4, seit: -0.6, ell: 0.2, dreh: 0.4 }, armR: { vor: 0.4, seit: 0.5, ell: 0.6, hand: [0.6, 0, 0] }, beinL: { vor: 0.2, seit: 0.15, knie: 0.2 }, beinR: { vor: -0.2, seit: 0.15, knie: 0.2 } },
 };
 // Riesen-Klinge so stellen, dass ihre Spitze (oder Mitte) einen Punkt trifft: Dämon verschieben
@@ -83,7 +83,7 @@ const strahlen = (t, st, p) => { if (st <= 0.01) return; const q = p.clone().pro
 
 // =================== EINSTELLUNGEN ===================
 // 1) Ruinenplatz, roter Mond: ich komme ins Bild (von hinten), der Dämon steht reglos, atmet
-sh(3.4, (t) => { const p = PH.clone().add(V(0.4, 0, 6 - 1.9 * t)); welt(t, A(0, 12, 12)); held(p, Math.PI, H.gehen(t * 4.2, 0.9), t, 0.7); HELD.leuchten(0.2, 0.15);
+sh(3.4, (t) => { const p = PH.clone().add(V(0.4, 0, 6 - 1.9 * t)); welt(t, A(0, 12, 12), { key: 1.5, rim: 1.6, hemi: 0.95 }); held(p, Math.PI, H.gehen(t * 4.2, 0.9), t, 0.7); HELD.leuchten(0.2, 0.15);
   daem(PD, 0, DH.stehen(t), t); DAE.glut(0.15, 1.6 + 0.3 * Math.sin(t * 2)); kam(eio(t / 3.4), A(6, 1.6, 58), A(5.2, 2.2, 53.5), A(0, 15, -12), A(0, 16, -12), 48); });
 // 2) Der Dämon hebt den Kopf, die Augen glühen auf, Dampf aus dem Maul
 sh(5.2, (t) => { const u = ease(an(t, 3.5, 4.8)); welt(t, PD.clone().add(V(0, 30, 0)), { key: 1.2 }); daem(PD, 0, K.mische(DH.stehen(t), DH.kopfhoch(t), u), t); DAE.glut(0.2 + 3.8 * an(t, 4.2, 4.7), 1.8 + 0.8 * u); held(PH, Math.PI, H.stehen, t);
@@ -93,8 +93,9 @@ sh(5.2, (t) => { const u = ease(an(t, 3.5, 4.8)); welt(t, PD.clone().add(V(0, 30
 sh(6.6, (t) => { welt(t, PH, { key: 0.55, rim: 1.4 }); held(PH, Math.PI, H.stehen, t, 0.8); HELD.leuchten(0.25 + 2.2 * an(t, 5.55, 5.9), 0.2); daem(PD, 0, DH.kopfhoch(t), t); DAE.glut(4, 2.6);
   const kp = K.weltPos(HELD.J.kopf).add(V(0, 0.3, 0)); kam(eio(an(t, 5.2, 6.6)), kp.clone().add(V(0.35, 0.02, -1.55)), kp.clone().add(V(0.3, 0.02, -1.25)), kp, kp, 30); });
 // 4) Schwert ziehen: Klinge gleitet aus der Scheide, die Schneide leuchtet
-sh(7.8, (t) => { const u = an(t, 6.75, 7.5); welt(t, PH, { key: 0.7, rim: 1.4 }); held(PH, Math.PI, K.mische(H.stehen, H.ziehen, ease(an(t, 6.6, 6.85))), t, 0.8); HELD.leuchten(2.2, 0.3 + 2.4 * u);
-  HELD.schwertIn("scheide", ease(u) * 0.9); const hp = K.weltPos(HELD.J.huefte); glanzSw(30 * u); kam(eio(an(t, 6.6, 7.8)), hp.clone().add(V(-2.2, 0.5, -2.4)), hp.clone().add(V(-2.0, 0.55, -2.1)), hp.clone().add(V(0.6, 0.1, -0.3)), hp.clone().add(V(0.4, 0.3, -0.6)), 40); });
+sh(7.8, (t) => { const u = an(t, 6.75, 7.5); welt(t, PH, { key: 0.9, rim: 1.5, hemi: 0.7 }); held(PH, Math.PI, K.mische(H.stehen, H.ziehen, ease(an(t, 6.6, 6.85))), t, 0.8); HELD.leuchten(2.2, 0.3 + 2.4 * u);
+  HELD.schwertIn("scheide", ease(u) * 0.9); glanzSw(7 * u); const hu = K.weltPos(HELD.J.huefte), ko = K.weltPos(HELD.J.kopf), L4 = hu.distanceTo(ko), tg = hu.clone().lerp(ko, 0.42);
+  kam(eio(an(t, 6.6, 7.8)), tg.clone().add(V(-0.38, -0.05, -1).multiplyScalar(L4 * 3.3)), tg.clone().add(V(-0.32, -0.08, -1).multiplyScalar(L4 * 2.8)), tg, tg.clone().add(V(0, L4 * 0.05, 0)), 36); });
 // 5) Totale von der Seite: der Dämon holt aus und schlägt zu, ich stehe bereit
 const T5 = 7.8, T6 = 9.6, SCHLAG = PH.clone();
 sh(T6, (t) => { welt(t, A(0, 14, 14), { key: 1.1 }); HELD.schwertIn("hand"); held(PH, Math.PI, H.bereit, t, 0.7); HELD.leuchten(2.2, 2.4); glanzSw(25);
@@ -104,21 +105,22 @@ sh(T6, (t) => { welt(t, A(0, 14, 14), { key: 1.1 }); HELD.schwertIn("hand"); hel
   kam(eio(an(t, T5, T6)) * 0.3, PH.clone().add(V(4.5, 2.2, 9)), PH.clone().add(V(4.2, 2.0, 8)), A(0, 24, -8), A(0, 21, -6), 62); });
 // 6) Einschlag: die Klinge kracht in den Boden, ich bin schon weg (blauer Streif, Speedlines)
 const AUSW = PH.clone().add(V(12, 0, -5));
-sh(10.8, (t) => { const d = t - T6; welt(t, SCHLAG, { key: 1.1 }); HELD.schwertIn("hand"); const u = ease(kl(d / 0.22)); const p = PH.clone().lerp(AUSW, u);
+sh(10.8, (t) => { const d = t - T6; welt(t, SCHLAG, { key: 1.1, hemi: 0.7 }); HELD.schwertIn("hand"); const u = ease(kl(d / 0.22)); const p = PH.clone().lerp(AUSW, u);
   held(p, Math.PI - 1.2 * (1 - u), u < 1 ? H.ansturm : H.bereit, t, 1.4); HELD.leuchten(2.2, 2.4); glanzSw(25);
   dTreffe(DH.schlag, SCHLAG.clone().add(V(0, 1, 0))); daem(DAE.g.position.clone(), 0, DH.schlag, t); DAE.glut(4, 2.8);
   RING.setze(SCHLAG.clone().add(V(0, 0.3, 0)), 4 + 40 * ease(kl(d / 0.8)), 0.55 * (1 - kl(d / 0.8))); truemmer(t, T6, SCHLAG, 1.0); const st = staub(t, T6, SCHLAG, 1.2); STAUB.setze(st ?? []);
   const sv = an(t, T6, T6 + 0.22); if (sv > 0 && d < 0.6) { const a0 = PH.clone().add(V(0, 2.2, 0)), dirS = AUSW.clone().sub(PH).normalize(); STREIF.setze(a0.clone().lerp(AUSW.clone().add(V(0, 2.2, 0)), 0.5), dirS, V(0, 1, 0), -0.0, 0.0, 0, 0, 0); }
-  Wt.grade.uniforms.uFlash.value = 0.18 * Math.max(0, 1 - d / 0.15);
-  kam(0, A(-16, 1.4, 52), A(-16, 1.4, 52), SCHLAG.clone().add(V(4, 4, 0)), SCHLAG.clone().add(V(4, 4, 0)), 58); UE.leeren(); strahlen(t, d < 0.35 ? 1 - d / 0.35 : 0, p.clone().add(V(0, 2.3, 0))); });
+  Wt.grade.uniforms.uFlash.value = 0.1 * Math.max(0, 1 - d / 0.12);
+  kam(0, PH.clone().add(V(5, 1.8, 14)), PH.clone().add(V(5, 1.8, 14)), PH.clone().add(V(6, 4, -6)), PH.clone().add(V(6, 4, -6)), 52); UE.leeren(); strahlen(t, d < 0.35 ? 1 - d / 0.35 : 0, p.clone().add(V(0, 2.3, 0))); });
 // 7) Ich renne die Klinge und den Arm hinauf (Kamera fährt seitlich mit)
 const T7 = 10.8, T8 = 12.6;
 const armPfad = () => { dTreffe(DH.schlag, SCHLAG.clone().add(V(0, 1, 0))); K.haltung(DAE, DH.schlag); return [K.weltPos(DAE.spitze), K.weltPos(DAE.mitte), K.weltPos(DAE.J.handR), K.weltPos(DAE.J.uaR), K.weltPos(DAE.J.oaR).add(V(0, 3, 0))]; };
 const aufPfad = (P, u) => { const L = []; let ges = 0; for (let i = 0; i < P.length - 1; i++) { const l = P[i].distanceTo(P[i + 1]); L.push(l); ges += l; } let s = u * ges; for (let i = 0; i < L.length; i++) { if (s <= L[i] || i === L.length - 1) { const f = kl(s / L[i]); return [P[i].clone().lerp(P[i + 1], f), P[i + 1].clone().sub(P[i]).normalize()]; } s -= L[i]; } };
-sh(T8, (t) => { welt(t, SCHLAG.clone().add(V(0, 12, -14)), { key: 1.1 }); HELD.schwertIn("hand"); const P = armPfad(); daem(DAE.g.position.clone(), 0, DH.schlag, t); DAE.glut(4, 2.8);
+sh(T8, (t) => { welt(t, SCHLAG.clone().add(V(0, 12, -14)), { key: 1.1, rim: 1.4, hemi: 0.75 }); HELD.schwertIn("hand"); const P = armPfad(); daem(DAE.g.position.clone(), 0, DH.schlag, t); DAE.glut(4, 2.8);
   const u = an(t, T7, T8), [p, dir] = aufPfad(P, 0.06 + 0.94 * u); const fuss = p.clone().add(V(0, 2.6, 0)); held(fuss, Math.atan2(dir.x, dir.z), H.rennen(t * 15), t, 1.6, 1); HELD.leuchten(2.2, 2.4); glanzSw(22);
   funken(t, T7 + Math.floor((t - T7) * 6) / 6, fuss.clone(), 0.25, 0.16, 18); const seite = V(-dir.z, 0, dir.x).normalize();
-  kam(0, fuss.clone().add(seite.clone().multiplyScalar(-8.5)).add(dir.clone().multiplyScalar(-2)).add(V(0, 2.6, 0)), fuss.clone().add(seite.clone().multiplyScalar(-8.5)).add(dir.clone().multiplyScalar(-2)).add(V(0, 2.6, 0)), fuss.clone().add(dir.clone().multiplyScalar(3)).add(V(0, 2.2, 0)), fuss.clone().add(dir.clone().multiplyScalar(3)).add(V(0, 2.2, 0)), 54);
+  if (t < 11.75) { const kp7 = fuss.clone().add(seite.clone().multiplyScalar(13)).add(V(0, 2.2, 0)), zl7 = fuss.clone().add(dir.clone().multiplyScalar(2)).add(V(0, 1.8, 0)); kam(0, kp7, kp7, zl7, zl7, 50); }   // erst von der Seite: ich renne die schräge Klinge hinauf
+  else { const kp7 = fuss.clone().add(dir.clone().multiplyScalar(-7)).add(seite.clone().multiplyScalar(-1.8)).add(V(0, 3.4, 0)), zl7 = fuss.clone().add(dir.clone().multiplyScalar(9)).add(V(0, 2.4, 0)); kam(0, kp7, kp7, zl7, zl7, 58); }   // dann hinter mir her auf den Kopf zu
   UE.leeren(); strahlen(t, 0.55, fuss.clone().add(V(0, 2, 0))); });
 // 8) Sprung von der Schulter, Drehung in Zeitlupe, Hieb gegen das Horn – die Spitze bricht ab
 const T9 = 14.8, TSCHNITT = 13.9;
@@ -134,20 +136,21 @@ sh(T9, (t) => { welt(t, A(0, 34, -10), { key: 1.2, rim: 1.3 }); HELD.schwertIn("
   funken(t, TSCHNITT, hp, 0.7, 0.9, 80); Wt.grade.uniforms.uFlash.value = 0.08 * Math.max(0, 1 - (t - TSCHNITT) / 0.12) * (t >= TSCHNITT ? 1 : 0);
   const w = (t - T8) * 0.55; kam(0, c.clone().add(V(Math.sin(w) * 11, 1.5, Math.cos(w) * 11)), c.clone().add(V(Math.sin(w) * 11, 1.5, Math.cos(w) * 11)), c.clone().lerp(hp, 0.35), c.clone().lerp(hp, 0.35), 48); });
 // 9) Gebrüll: der Dämon reißt das Maul auf, Lava spritzt aus dem Schnitt, die Hornspitze fällt vorbei
-sh(16.0, (t) => { const u = ease(an(t, T9, T9 + 0.5)); welt(t, PD.clone().add(V(0, 30, 0)), { key: 1.3 }); daem(PD, 0, K.mische(DH.kopfhoch(t), DH.bruellen, u), t); DAE.kiefer.rotation.x = 0.55 * u; DAE.glut(4.5, 3.2);
+sh(16.0, (t) => { const u = ease(an(t, T9, T9 + 0.5)); welt(t, PD.clone().add(V(0, 30, 0)), { key: 1.3, rim: 1.6, hemi: 0.7 }); daem(PD, 0, K.mische(DH.kopfhoch(t), DH.bruellen, u), t); DAE.kiefer.rotation.x = 0.55 * u; DAE.glut(4.5, 3.2);
   DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false; held(PH, Math.PI, H.stehen, t); HELD.g.visible = false;
   const kp = K.weltPos(DAE.J.kopf); HORNSTUECK.visible = true; HORNSTUECK.position.copy(kp.clone().add(V(-6, 6 - 22 * (t - T9), 9))); HORNSTUECK.rotation.set(t * 3, t, t * 2);
-  FEUER.setze(Array.from({ length: 16 }, (_, i) => { const s = ((t * 1.2 + i * 0.07) % 1); return { p: kp.clone().add(V((i % 4 - 1.5) * 0.9, 0.4 - s * 2, 3.5 + s * 9)), s: 1.5 + 3 * s, o: 0.35 * (1 - s) * u }; }));
-  lavaLicht.position.copy(kp).add(V(0, -3, 8)); lavaLicht.intensity = 140 * u; kam(eio(an(t, T9, 16.0)) * 0.5, kp.clone().add(V(9, -9, 27)), kp.clone().add(V(8, -8.5, 24)), kp.clone().add(V(0, -2, 0)), kp.clone().add(V(0, -2, 0)), 46); });
+  const hs = hornPos(); FEUER.setze(Array.from({ length: 16 }, (_, i) => { const s = ((t * 1.4 + i * 0.0625) % 1); return { p: hs.clone().add(V(-s * 5 - (i % 3) * 0.4, 1 + s * 7 - s * s * 9, s * 3)), s: 0.9 + 1.8 * s, o: 0.6 * (1 - s) * u }; }));
+  lavaLicht.position.copy(kp).add(V(0, 2, 10)); lavaLicht.intensity = 80 * u; const kz9 = K.weltPos(DAE.J.kopf).lerp(hs, 0.3);
+  kam(eio(an(t, T9, 16.0)) * 0.5, kz9.clone().add(V(7, -5, 30)), kz9.clone().add(V(6, -4.5, 26)), kz9.clone().add(V(0, -1, 0)), kz9.clone().add(V(0, -1, 0)), 42); });
 // 10) Rückhand: die Pranke fegt mich durch die Luft, ich krache gegen eine Säule
 const T10 = 16.0, T11 = 17.6, SAEULE = (() => { let b = K.R_SAEULEN[0]; for (const s of K.R_SAEULEN) if (s.p.x < 0 && s.p.z > (b.p.z ?? -1e9) && s.p.z < 40) b = s; return A(b.p.x, 0, b.p.z); })();
-sh(T11, (t) => { welt(t, A(-10, 12, 10), { key: 1.1 }); HELD.schwertIn("hand"); const d = t - T10, u = ease(an(t, T10, T10 + 0.45)); daem(PD, 0, K.mische(DH.bruellen, DH.rueckhand, u), t); DAE.glut(4, 2.8);
+sh(T11, (t) => { welt(t, A(-10, 12, 10), { key: 1.1, rim: 1.3, hemi: 0.7 }); HELD.schwertIn("hand"); const d = t - T10, u = ease(an(t, T10, T10 + 0.45)); daem(PD, 0, K.mische(DH.bruellen, DH.rueckhand, u), t); DAE.glut(4, 2.8);
   DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   const hp = hornPos().add(V(5, -1, 7)), aufprall = SAEULE.clone().add(V(2.5, 5, 0)), f = ease(an(t, T10 + 0.35, T10 + 0.95)); const p = d < 0.35 ? hp : hp.clone().lerp(aufprall, f).add(V(0, 6 * Math.sin(Math.PI * f), 0));
   held(f >= 1 ? aufprall.clone().add(V(0, -5 + 4.4 * 0, 0)) : p, Math.atan2(-1, 0.3), H.getroffen, t, 1.8); if (f >= 1) HELD.g.position.y = Math.max(0, 5 - (t - T10 - 0.95) * 18);
   HELD.leuchten(1.4, 1.2); const st = staub(t, T10 + 0.95, SAEULE.clone().add(V(2, 0, 0)), 1.0); STAUB.setze(st ?? []); truemmer(t, T10 + 0.95, SAEULE.clone().add(V(2, 5, 0)), 0.6, 40);
-  Wt.grade.uniforms.uFlash.value = 0.12 * Math.max(0, 1 - (t - T10 - 0.4) / 0.12) * (d > 0.4 ? 1 : 0);
-  const fz = p.clone(), q = an(t, T10 + 0.25, T10 + 0.9); kam(0, hp.clone().add(V(24, -4, 34)).lerp(A(34, 10, 76), q), hp.clone().add(V(24, -4, 34)).lerp(A(34, 10, 76), q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), 44); });
+  Wt.grade.uniforms.uFlash.value = 0.08 * Math.max(0, 1 - (t - T10 - 0.4) / 0.1) * (d > 0.4 ? 1 : 0);
+  const fz = p.clone(), q = an(t, T10 + 0.25, T10 + 0.9); kam(0, hp.clone().add(V(11, -2, 17)).lerp(A(34, 10, 76), q), hp.clone().add(V(11, -2, 17)).lerp(A(34, 10, 76), q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), 44); });
 // 11) Am Boden: ich knie im Staub, atme schwer, das Licht in den Augen wird schwach
 const KN = SAEULE.clone().add(V(3.5, 0, 2.5));
 sh(19.2, (t) => { welt(t, KN, { key: 0.6, rim: 1.2 }); HELD.schwertIn("hand"); held(KN, 2.4, H.knien, t, 0.3); HELD.J.brust.rotation.x += 0.03 * Math.sin(t * 6); HELD.leuchten(0.6 + 0.2 * Math.sin(t * 6), 0.4); daem(PD, 0, DH.stehen(t), t); DAE.glut(4, 2.6);
@@ -164,28 +167,32 @@ sh(T13, (t) => { const u = ease(an(t, T12, T12 + 0.9)), w = an(t, T12 + 0.5, T13
   const w2 = 2.4 + 0.25 * (t - T12); kam(0, KN.clone().add(V(Math.sin(w2) * 9, 0.9, Math.cos(w2) * 9)), KN.clone().add(V(Math.sin(w2) * 9, 0.9, Math.cos(w2) * 9)), KN.clone().add(V(0, 3.0, 0)), KN.clone().add(V(0, 3.0, 0)), 46); });
 // 13) Der Dämon holt erneut aus, Flammen laufen über die Klinge
 const T14 = 23.0;
-sh(T14, (t) => { const u = ease(an(t, T13, T13 + 1.0)); welt(t, A(0, 18, 0), { key: 1.2 }); daem(PD, 0, K.mische(DH.stehen(t), DH.ausholen, u), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
+sh(T14, (t) => { const u = ease(an(t, T13, T13 + 1.0)); welt(t, A(0, 18, 0), { key: 1.2, rim: 1.7, hemi: 0.75 }); daem(PD, 0, K.mische(DH.stehen(t), DH.ausholen, u), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   FEUER.setze(Array.from({ length: 36 }, (_, i) => { const s = ((i % 18) / 17), fl = ((t * 2 + i * 0.13) % 1); return { p: K.weltPos(DAE.mitte).lerp(K.weltPos(DAE.spitze), s * 1.15 - 0.1).add(V(0, 2.2 * fl, 0)), s: 3.5 + 3.5 * fl, o: 0.85 * u * (1 - fl * 0.6) }; }));
   held(KN, 2.4, H.aura, t, 1.5); HELD.leuchten(3.5, 4.5); lavaLicht.position.copy(K.weltPos(DAE.mitte)); lavaLicht.intensity = 260 * u;
-  kam(eio(an(t, T13, T14)) * 0.4, A(13, 2.5, 22), A(11, 2.8, 19), A(0, 27, -12), A(0, 30, -12), 64); });
+  kam(eio(an(t, T13, T14)) * 0.4, A(46, 7, 14), A(41, 8, 11), A(0, 31, -24), A(0, 35, -28), 60); });   // von der Seite: die Klinge im Profil, Flammen laufen darüber
 // 14) Ansturm: ich renne auf die Kamera zu (Speedlines) – Schnitt – die Riesenklinge fährt von oben herab
 const T15 = 24.6, ZUSAMMEN = A(0, 16, 14);
 sh(23.8, (t) => { const d = t - T14, p = KN.clone().lerp(A(0, 0, 22), ease(kl(d / 0.8))); welt(t, p, { key: 0.8, rim: 1.4 }); HELD.schwertIn("hand"); held(p, Math.atan2(A(0, 0, 22).x - KN.x, A(0, 0, 22).z - KN.z), H.ansturm, t, 2, 1); HELD.leuchten(3.5, 4.5); glanzSw(40);
   daem(PD, 0, DH.ausholen, t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   AURA.setze(Array.from({ length: 24 }, (_, i) => { const s = ((t * 3 + i * 0.11) % 1); return { p: p.clone().add(V(Math.sin(i * 2) * 0.8, 1 + (i % 5) * 0.8, -s * 6)), s: 1.2 * (1 - s), o: 0.7 * (1 - s) }; }));
-  const vor = A(0, 0, 22).sub(KN).normalize(); kam(0, p.clone().add(vor.clone().multiplyScalar(7)).add(V(0.6, 1.4, 0)), p.clone().add(vor.clone().multiplyScalar(7)).add(V(0.6, 1.4, 0)), p.clone().add(V(0, 2.3, 0)), p.clone().add(V(0, 2.3, 0)), 56);
+  const vor = A(0, 0, 22).sub(KN).normalize(), seit14 = V(-vor.z, 0, vor.x); const kp14 = p.clone().add(vor.clone().multiplyScalar(6.5)).add(seit14.clone().multiplyScalar(2.6)).add(V(0, 3.0, 0)); kam(0, kp14, kp14, p.clone().add(V(0, 2.3, 0)), p.clone().add(V(0, 2.3, 0)), 58);
   UE.leeren(); strahlen(t, 1, p.clone().add(V(0, 2.3, 0))); });
-sh(T15, (t) => { const u = ease(an(t, 23.8, T15 + 0.1)); welt(t, ZUSAMMEN, { key: 1.2 }); daem(PD, 0, K.mische(DH.ausholen, DH.schlag, u * 0.55), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
+sh(T15, (t) => { const u = ease(an(t, 23.8, T15 + 0.1)); welt(t, ZUSAMMEN, { key: 1.2, rim: 1.8, hemi: 0.8 }); daem(PD, 0, K.mische(DH.ausholen, DH.schlag, u * 0.55), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   FEUER.setze(Array.from({ length: 30 }, (_, i) => { const s = i / 29, fl = ((t * 2 + i * 0.13) % 1); return { p: K.weltPos(DAE.mitte).lerp(K.weltPos(DAE.spitze), s).add(V(0, 1.5 * fl, 0)), s: 2.5 + 2.5 * fl, o: 0.7 }; }));
-  HELD.g.visible = false; lavaLicht.position.copy(K.weltPos(DAE.mitte)); lavaLicht.intensity = 300; kam(eio(an(t, 23.8, T15)) * 0.5, A(4, 1.2, 26), A(4, 1.6, 22), K.weltPos(DAE.mitte), K.weltPos(DAE.spitze).lerp(K.weltPos(DAE.mitte), 0.5), 66); });
+  const [m14, s14] = klingenStand(); K.haltung(DAE, K.mische(DH.ausholen, DH.schlag, u * 0.55)); const ziel14 = m14.clone().lerp(s14, 0.45).add(V(0, -2.4, 7)), f14 = ease(an(t, 23.85, T15 + 0.25));
+  const ph14 = A(0, 0, 22).lerp(ziel14, f14); held(ph14, Math.PI, K.mische(H.ansturm, H.aufwaerts, ease(an(t, 23.8, 24.2))), t, 2); HELD.schwertIn("hand"); HELD.leuchten(3.5, 4.5); glanzSw(40);
+  AURA.setze(Array.from({ length: 20 }, (_, i) => { const s = ((t * 3 + i * 0.13) % 1); return { p: ph14.clone().add(V(Math.sin(i * 2) * 0.8, 1 + (i % 5) * 0.7 - s * 9, s * 2)), s: 2.6 * (1 - s) + 0.6, o: 0.8 * (1 - s) }; }));
+  lavaLicht.position.copy(K.weltPos(DAE.mitte)); lavaLicht.intensity = 300;
+  kam(eio(an(t, 23.8, T15)), A(31, 5, 78), A(29, 6, 73), A(-5, 28, 10), A(-6, 31, 10), 60); });   // weit: winziger leuchtender Held steigt der riesigen Klinge entgegen
 // 15) Zusammenprall in der Luft: Klinge gegen Klinge, Blitz, Ring, Funken, Zeitlupe
 const T16 = 25.8, TKLANG = 24.85;
 const klingenStand = () => { K.haltung(DAE, K.mische(DH.ausholen, DH.schlag, 0.55)); return [K.weltPos(DAE.mitte), K.weltPos(DAE.spitze)]; };
-sh(T16, (t) => { welt(t, ZUSAMMEN, { key: 1.2, rim: 1.5 }); daem(PD, 0, K.mische(DH.ausholen, DH.schlag, 0.55), t); DAE.glut(5, 3.4); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
+sh(T16, (t) => { welt(t, ZUSAMMEN, { key: 1.5, rim: 2.0, hemi: 0.75 }); daem(PD, 0, K.mische(DH.ausholen, DH.schlag, 0.55), t); DAE.glut(5, 3.4); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   const [m, sp] = klingenStand(); const kontakt = m.clone().lerp(sp, 0.45), tl = TKLANG + (t - TKLANG) * (t > TKLANG ? 0.18 : 1);
   const hp = kontakt.clone().add(V(0, -2.4, 3.0)).add(V(0, 0, 4 * (1 - ease(an(t, T15, TKLANG))))); HELD.schwertIn("hand"); held(hp, Math.PI, H.aufwaerts, tl, 1.6); HELD.leuchten(4, 5); glanzSw(60);
   const k = t - TKLANG; RING2.setze(kontakt, k > 0 ? 2 + 13 * ease(kl(k / 0.8)) : 0, k > 0 ? 0.3 * (1 - kl(k / 0.8)) : 0, CAM.position.clone().sub(kontakt).normalize()); funken(t, TKLANG, kontakt, 1.1, 1.2, 90);
-  BLITZ.setze(k > 0 && k < 0.5 ? [{ p: kontakt, s: 16 * (1 - k / 0.5) + 4, o: 0.8 * (1 - k / 0.5) }] : []); blitzLicht.position.copy(kontakt); blitzLicht.intensity = k > 0 ? 4000 * Math.max(0, 1 - k / 0.4) : 0; Wt.grade.uniforms.uFlash.value = k > 0 ? 0.22 * Math.max(0, 1 - k / 0.18) : 0;
+  BLITZ.setze(k > 0 && k < 0.45 ? [{ p: kontakt, s: 5 * (1 - k / 0.45) + 1.5, o: 0.6 * (1 - k / 0.45) }] : []); blitzLicht.position.copy(kontakt); blitzLicht.intensity = k > 0 ? 650 * Math.max(0, 1 - k / 0.3) : 0; Wt.grade.uniforms.uFlash.value = k > 0 ? 0.08 * Math.max(0, 1 - k / 0.1) : 0;
   const w = 0.6 + 0.5 * an(t, TKLANG, T16); kam(0, kontakt.clone().add(V(Math.sin(w) * 15, -2, Math.cos(w) * 15)), kontakt.clone().add(V(Math.sin(w) * 15, -2, Math.cos(w) * 15)), kontakt, kontakt, 50); });
 // 16) Ich schneide durch die Riesenklinge (sie bricht) und weiter den Dämon hinauf – eine Lichtlinie bleibt zurück
 const T17 = 27.6, LINIE = [A(-8, 8, -10), A(10, 34, -10)];
@@ -211,7 +218,7 @@ const daeEnde = (t) => { daem(PD, 0, K.mische(DH.ausholen, DH.schlag, 0.55), t);
 sh(T19, (t) => { const d = t - T18, fl = an(t, 30.4, 31.1), u = ease(an(t, 31.1, T19 + 3.0)); welt(t, A(0, 20, -12), { key: 1.0, rim: 1.2 }); held(LAND, Math.PI, H.stehen, t, 0.5); HELD.leuchten(1, 0.2); HELD.schwertIn("scheide", 0);
   daeEnde(t); DAE.glut(5 + 6 * fl, 2.4 + 5 * fl); if (t >= 31.1) { DAE.g.visible = false; ZERB.setze(u, MITTE, 34); }
   LICHTLINIE.visible = t < 31.3; LICHTLINIE.position.copy(MITTE).add(V(0, 0, 3.2)); LICHTLINIE.quaternion.setFromUnitVectors(V(0, 1, 0), LINIE[1].clone().sub(LINIE[0]).normalize()); LICHTLINIE.scale.set(0.3 + 1.4 * fl, LINIE[0].distanceTo(LINIE[1]), 0.3 + 1.4 * fl);
-  BLITZ.setze(t > 30.9 && t < 31.9 ? [{ p: MITTE.clone().add(V(0, 0, -2)), s: 70 * (1 - (t - 30.9)), o: 0.75 * (1 - (t - 30.9)) }] : []); Wt.grade.uniforms.uFlash.value = t > 31.05 && t < 31.35 ? 0.12 * (1 - (t - 31.05) / 0.3) : 0;
+  BLITZ.setze(t > 30.9 && t < 31.9 ? [{ p: MITTE.clone().add(V(0, 0, -2)), s: 70 * (1 - (t - 30.9)), o: 0.75 * (1 - (t - 30.9)) }] : []); Wt.grade.uniforms.uFlash.value = t > 31.05 && t < 31.25 ? 0.08 * (1 - (t - 31.05) / 0.2) : 0;
   FEUER.setze(Array.from({ length: 36 }, (_, i) => { const s = ((t * 0.5 + i * 0.07) % 1), q = LINIE[0].clone().lerp(LINIE[1], (i % 12) / 11); return { p: q.add(V((i % 3 - 1) * 3 + (i % 5 - 2) * 4 * u, 6 * s + 12 * u * (i % 4) / 3, -2)), s: 3 + 5 * s, o: 0.55 * (1 - s) * Math.max(fl, u) }; }));
   ATM.setze(t, A(0, 0, -10), { weite: 60, glutN: 260, hoch: 40 }); lavaLicht.position.copy(MITTE).add(V(0, 0, -8)); lavaLicht.intensity = 120 + 500 * fl * (1 - u) + 160 * u;
   kam(eio(an(t, T18, T19)) * 0.5, A(5, 2.2, -54), A(4.5, 2.6, -50), A(0, 19, -14), A(0, 19, -14), 58); });
@@ -220,7 +227,7 @@ sh(DAUER + 5, (t) => { const d = t - T19, p = LAND.clone().add(V(0, 0, -1.6 * d)
   daeEnde(t); DAE.glut(6, 4); DAE.g.visible = false; ZERB.setze(ease(an(t, 31.1, T19 + 3.0)), MITTE, 34);
   FEUER.setze(Array.from({ length: 24 }, (_, i) => { const s = ((t * 0.4 + i * 0.09) % 1); return { p: A((i % 6 - 2.5) * 7, 1 + 8 * s, -14 + (i % 4 - 1.5) * 6), s: 3 + 4 * s, o: 0.4 * (1 - s) }; }));
   ATM.setze(t, p, { weite: 50, glutN: 260, hoch: 30 }); lavaLicht.position.copy(A(0, 8, -18)); lavaLicht.intensity = 200;
-  kam(eio(an(t, T19, DAUER)) * 0.6, p.clone().add(V(0.5, 2.4, -6.5)), p.clone().add(V(0.5, 2.8, -9.5)), p.clone().add(V(0, 2.5, 0)), p.clone().add(V(0, 2.6, 0)), 40); UE.leeren(); UE.schwarz(an(t, 36.2, DAUER - 0.1)); });
+  kam(eio(an(t, T19, DAUER)) * 0.6, p.clone().add(V(0.5, 3.0, -6.5)), p.clone().add(V(0.5, 3.6, -9.0)), p.clone().add(V(0, 2.5, 0)), p.clone().add(V(0, 2.6, 0)), 40); UE.leeren(); UE.schwarz(an(t, 36.2, DAUER - 0.1)); });
 
 const TEILE = [HORNSTUECK, KLINGENSTUECK, LICHTLINIE, ...RISSE];
 B.start({ untertitel: false, nach: () => { S.nach(); }, grund: (t) => { S.grund(t); AR.g.visible = false; HELD.g.visible = false; DAE.g.visible = false; HELD.schwertIn("scheide"); ZERB.aus();
