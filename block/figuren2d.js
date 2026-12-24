@@ -9,6 +9,7 @@
 //   kopfhoerer, jacke/weste (offen über dem Hemd), kapuze, krawatte, kragen, goldkette, brust ("◆" oder Text), schal, ranzen,
 //   frisur: stachel | strubbel | kurz | zopf | dutt | lang | locken | glatze, bart, schnurrbart, brille, sonnenbrille,
 //   kappe, muetze (Polizei), zylinder, krone, helm, stahlhelm (Soldat 1944), propeller, nikolaus, muster { hemd, hose: streifen | karo | punkte }.
+//   punktAugen (schwarze Punktaugen ohne Weiß, Stil „Rick's Clips“), rock (mit kleid = Rockfarbe: Oberteil in hemd darüber) – beide 24.12.
 // Zusätzliche Pose-Optionen: handL/handR ("offen" | "faust" | "zeigen" | "peace" | "daumen" | "tasche"), symbol ("!!" | "?" | "schweiss" |
 //   "wut" | "zzz" | "herzen" | "sterne" | "idee" | "noten"), blickX/blickY (−1…1, Pupillen), mund ("reden" | "o" | …, überschreibt ges),
 //   seite (−1…1 erzwingt die Drehung), blinzeln: false.
@@ -211,6 +212,7 @@ export const zeichneFigur = (x, s, p, t = 0) => { const G = layout(s, p), P = G.
   const hemdFarbe = s.kleid && s.kleid !== true ? s.kleid : s.hemd;
   x.save(); const rp = new Path2D(rumpf); x.fillStyle = verlauf(x, hemdFarbe, -bw, sy, bwh, unten, 0.18, 0.78); x.fill(rp); x.clip(rp); muster(x, s.muster?.hemd, hemdFarbe, [-bwh - 70, sy - 30, bwh + 70, unten + 190]); x.restore();
   x.strokeStyle = INK; x.lineWidth = 9; x.stroke(new Path2D(rumpf));
+  if (s.rock && s.kleid) { const op = new Path2D(`M${-bw} ${sy + 8} Q0 ${sy - 22} ${bw} ${sy + 8} L${bwh + 8} ${unten - 16} Q0 ${unten + 2} ${-bwh - 8} ${unten - 16} Z`); x.save(); x.fillStyle = verlauf(x, s.hemd, -bw, sy, bwh, unten, 0.18, 0.78); x.fill(op); x.restore(); x.strokeStyle = INK; x.lineWidth = 9; x.stroke(op); }   // Rock (24.12.): kleid = Rockfarbe, Oberteil in hemd
   if (!hinten) {
     if (s.kapuze && !s.jacke) { pfad(x, `M${-bw * 0.42} ${unten - 70} h${bw * 0.84} q8 0 8 8 v24 q${-bw * 0.5} 10 ${-bw * 1.0} 0 v-24 q0 -8 8 -8z`, dunkel(s.hemd, 0.82), INK, 6);
       linie(x, [-30, sy + 6, -34, sy + 66], 6, "#f6f0e0"); linie(x, [30, sy + 6, 34, sy + 66], 6, "#f6f0e0"); kreis(x, -34, sy + 72, 6, "#f6f0e0", 3); kreis(x, 34, sy + 72, 6, "#f6f0e0", 3); }
@@ -312,7 +314,9 @@ const gesicht = (x, kx, ky, k, kr, s, p, t) => { gesPruefen(p.ges); const g = { 
     x.save(); x.translate(ex, ey); x.scale(schmal, 1);
     const weiss = (rx, ry) => ellipse(x, 0, 0, rx, ry, "#ffffff", 7);
     const pupille = (r) => { const ox = bx * 9 + 5, oy = byy * 9 + 5; kreis(x, ox, oy, r * pup, INK, 0); kreis(x, ox + 4, oy - 4, 3.6, "#ffffff", 0); };
-    if (art === "offen") { weiss(21, 28); pupille(10.5); }
+    if (s.punktAugen && ["offen", "halb", "weit", "traurig"].includes(art)) { const ox = bx * 7, oy = byy * 7 + (art === "offen" || art === "weit" ? 0 : 4), r = art === "weit" ? 15 : 12.5; ellipse(x, ox, oy, r, r * 1.22, INK, 0); kreis(x, ox + 4, oy - 6, 3.4, "#ffffff", 0);   // Punktaugen (24.12., Option punktAugen)
+      if (art === "halb") linie(x, [-20, -11, 20, -11], 7); else if (art === "traurig") linie(x, [18 * d, -6, -18 * d, -19], 7); }
+    else if (art === "offen") { weiss(21, 28); pupille(10.5); }
     else if (art === "halb" || art === "traurig") { const rx = 21, ry = 26; weiss(rx, ry); pupille(10.5);
       const lid = art === "halb" ? `M-30 ${g.schwer ? 2 : -8} Q0 ${g.schwer ? -6 : -20} 30 ${g.schwer ? 2 : -8} L30 -40 L-30 -40 Z` : `M${30 * d} -2 L${-30 * d} -18 L${-30 * d} -40 L${30 * d} -40 Z`;
       x.save(); x.beginPath(); x.ellipse(0, 0, rx - 3, ry - 3, 0, 0, 7); x.clip(); x.fillStyle = mix(s.kopf, "#e0d6d0", 0.35); x.fill(new Path2D(lid)); x.restore(); ellipse(x, 0, 0, rx, ry, null, 7);
@@ -326,7 +330,7 @@ const gesicht = (x, kx, ky, k, kr, s, p, t) => { gesPruefen(p.ges); const g = { 
     else if (art === "x") { linie(x, [-16, -16, 16, 16], 8); linie(x, [16, -16, -16, 16], 8); }
     else if (art === "stern") stern(x, 0, 0, 28, "#ffd23a", 5);
     else if (art === "spirale") { x.beginPath(); for (let a = 0; a < 14; a += 0.2) { const r = a * 1.9; x.lineTo(Math.cos(a + t * 6) * r, Math.sin(a + t * 6) * r); } x.strokeStyle = INK; x.lineWidth = 5; x.stroke(); }
-    if (lidZu > 0.02 && ["offen", "halb", "weit", "traurig"].includes(art)) { const [rx, ry] = art === "weit" ? [27, 33] : art === "offen" ? [21, 28] : [21, 26], uy = -ry + 2 * ry * lidZu;   // Lid fährt über das Auge
+    if (lidZu > 0.02 && !s.punktAugen && ["offen", "halb", "weit", "traurig"].includes(art)) { const [rx, ry] = art === "weit" ? [27, 33] : art === "offen" ? [21, 28] : [21, 26], uy = -ry + 2 * ry * lidZu;   // Lid fährt über das Auge
       x.save(); x.beginPath(); x.ellipse(0, 0, rx + 1, ry + 1, 0, 0, 7); x.clip(); x.fillStyle = dunkel(s.kopf, 0.8); x.fillRect(-40, -44, 80, uy + 44); linie(x, [-40, uy, 40, uy], 7); x.restore(); ellipse(x, 0, 0, rx, ry, null, 7); }
     x.restore();
     // Augenbraue

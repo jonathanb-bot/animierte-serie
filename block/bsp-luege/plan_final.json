@@ -1,0 +1,451 @@
+{
+ "dauer": 33.136,
+ "zeilen": [
+  {
+   "text": "Was wäre, wenn jede Lüge dich kleiner macht?",
+   "start": 0.3,
+   "dauer": 3.207,
+   "woerter": [
+    [
+     0.3,
+     0.606,
+     "Was"
+    ],
+    [
+     0.626,
+     0.987,
+     "wäre,"
+    ],
+    [
+     1.007,
+     1.367,
+     "wenn"
+    ],
+    [
+     1.387,
+     1.748,
+     "jede"
+    ],
+    [
+     1.768,
+     2.128,
+     "Lüge"
+    ],
+    [
+     2.148,
+     2.509,
+     "dich"
+    ],
+    [
+     2.529,
+     3.052,
+     "kleiner"
+    ],
+    [
+     3.072,
+     3.487,
+     "macht?"
+    ]
+   ]
+  },
+  {
+   "text": "Leo zerbrach die Lieblingstasse seiner Mitbewohnerin.",
+   "start": 3.757,
+   "dauer": 2.493,
+   "woerter": [
+    [
+     3.757,
+     3.967,
+     "Leo"
+    ],
+    [
+     3.987,
+     4.389,
+     "zerbrach"
+    ],
+    [
+     4.409,
+     4.619,
+     "die"
+    ],
+    [
+     4.639,
+     5.271,
+     "Lieblingstasse"
+    ],
+    [
+     5.291,
+     5.616,
+     "seiner"
+    ],
+    [
+     5.636,
+     6.23,
+     "Mitbewohnerin."
+    ]
+   ]
+  },
+  {
+   "text": "Er stritt es ab und schrumpfte sofort auf die Hälfte.",
+   "start": 6.6,
+   "dauer": 3.921,
+   "woerter": [
+    [
+     6.6,
+     6.849,
+     "Er"
+    ],
+    [
+     6.869,
+     7.332,
+     "stritt"
+    ],
+    [
+     7.352,
+     7.601,
+     "es"
+    ],
+    [
+     7.621,
+     7.869,
+     "ab"
+    ],
+    [
+     7.889,
+     8.192,
+     "und"
+    ],
+    [
+     8.212,
+     8.89,
+     "schrumpfte"
+    ],
+    [
+     8.91,
+     9.373,
+     "sofort"
+    ],
+    [
+     9.393,
+     9.696,
+     "auf"
+    ],
+    [
+     9.716,
+     10.018,
+     "die"
+    ],
+    [
+     10.038,
+     10.501,
+     "Hälfte."
+    ]
+   ]
+  },
+  {
+   "text": "Er stritt es wieder ab. Kleiner.",
+   "start": 10.721,
+   "dauer": 2.493,
+   "woerter": [
+    [
+     10.721,
+     10.991,
+     "Er"
+    ],
+    [
+     11.011,
+     11.513,
+     "stritt"
+    ],
+    [
+     11.533,
+     11.803,
+     "es"
+    ],
+    [
+     11.823,
+     12.325,
+     "wieder"
+    ],
+    [
+     12.345,
+     12.615,
+     "ab."
+    ],
+    [
+     12.635,
+     13.194,
+     "Kleiner."
+    ]
+   ]
+  },
+  {
+   "text": "Er schob es auf jemand anderen. Noch kleiner.",
+   "start": 13.514,
+   "dauer": 3.207,
+   "woerter": [
+    [
+     13.514,
+     13.762,
+     "Er"
+    ],
+    [
+     13.782,
+     14.189,
+     "schob"
+    ],
+    [
+     14.209,
+     14.456,
+     "es"
+    ],
+    [
+     14.476,
+     14.777,
+     "auf"
+    ],
+    [
+     14.797,
+     15.258,
+     "jemand"
+    ],
+    [
+     15.278,
+     15.793,
+     "anderen."
+    ],
+    [
+     15.813,
+     16.167,
+     "Noch"
+    ],
+    [
+     16.187,
+     16.701,
+     "kleiner."
+    ]
+   ]
+  },
+  {
+   "text": "Jetzt sah sogar die kaputte Tasse riesig aus.",
+   "start": 16.921,
+   "dauer": 3.207,
+   "woerter": [
+    [
+     16.921,
+     17.322,
+     "Jetzt"
+    ],
+    [
+     17.342,
+     17.637,
+     "sah"
+    ],
+    [
+     17.657,
+     18.058,
+     "sogar"
+    ],
+    [
+     18.078,
+     18.374,
+     "die"
+    ],
+    [
+     18.394,
+     18.899,
+     "kaputte"
+    ],
+    [
+     18.919,
+     19.32,
+     "Tasse"
+    ],
+    [
+     19.34,
+     19.793,
+     "riesig"
+    ],
+    [
+     19.813,
+     20.109,
+     "aus."
+    ]
+   ]
+  },
+  {
+   "text": "Noch eine Ausrede wirkte plötzlich gefährlich.",
+   "start": 20.379,
+   "dauer": 2.493,
+   "woerter": [
+    [
+     20.379,
+     20.659,
+     "Noch"
+    ],
+    [
+     20.679,
+     20.96,
+     "eine"
+    ],
+    [
+     20.98,
+     21.39,
+     "Ausrede"
+    ],
+    [
+     21.41,
+     21.777,
+     "wirkte"
+    ],
+    [
+     21.797,
+     22.293,
+     "plötzlich"
+    ],
+    [
+     22.313,
+     22.851,
+     "gefährlich."
+    ]
+   ]
+  },
+  {
+   "text": "Schließlich gab er zu, dass es seine Schuld war.",
+   "start": 23.221,
+   "dauer": 3.564,
+   "woerter": [
+    [
+     23.221,
+     23.969,
+     "Schließlich"
+    ],
+    [
+     23.989,
+     24.298,
+     "gab"
+    ],
+    [
+     24.318,
+     24.572,
+     "er"
+    ],
+    [
+     24.592,
+     24.846,
+     "zu,"
+    ],
+    [
+     24.866,
+     25.23,
+     "dass"
+    ],
+    [
+     25.25,
+     25.505,
+     "es"
+    ],
+    [
+     25.525,
+     25.943,
+     "seine"
+    ],
+    [
+     25.963,
+     26.437,
+     "Schuld"
+    ],
+    [
+     26.457,
+     26.766,
+     "war."
+    ]
+   ]
+  },
+  {
+   "text": "Die Wahrheit machte ihn wieder normal groß.",
+   "start": 26.986,
+   "dauer": 2.85,
+   "woerter": [
+    [
+     26.986,
+     27.266,
+     "Die"
+    ],
+    [
+     27.286,
+     27.816,
+     "Wahrheit"
+    ],
+    [
+     27.836,
+     28.266,
+     "machte"
+    ],
+    [
+     28.286,
+     28.566,
+     "ihn"
+    ],
+    [
+     28.586,
+     29.016,
+     "wieder"
+    ],
+    [
+     29.036,
+     29.466,
+     "normal"
+    ],
+    [
+     29.486,
+     29.816,
+     "groß."
+    ]
+   ]
+  },
+  {
+   "text": "Leider half das der Tasse überhaupt nicht.",
+   "start": 30.086,
+   "dauer": 2.85,
+   "woerter": [
+    [
+     30.086,
+     30.524,
+     "Leider"
+    ],
+    [
+     30.544,
+     30.88,
+     "half"
+    ],
+    [
+     30.9,
+     31.185,
+     "das"
+    ],
+    [
+     31.205,
+     31.491,
+     "der"
+    ],
+    [
+     31.511,
+     31.898,
+     "Tasse"
+    ],
+    [
+     31.918,
+     32.509,
+     "überhaupt"
+    ],
+    [
+     32.529,
+     32.916,
+     "nicht."
+    ]
+   ]
+  }
+ ],
+ "ohneStimme": true
+}
