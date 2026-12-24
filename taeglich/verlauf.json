@@ -3731,7 +3731,27 @@
      "animation"
     ],
     "kommentar_frage": "What would you buy first?",
-    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b29-en.mp4",
+     "geplant": {
+      "tiktok": "2026-12-31T03:07:00",
+      "instagram": "2026-12-30T18:55:00",
+      "youtube": "2026-12-30T20:35:00"
+     },
+     "lufs": -15.0,
+     "dauer_s": 71.03
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b29.mp4",
+    "geplant": {
+     "tiktok": "2026-12-30T18:57:00",
+     "instagram": "2026-12-30T11:49:00",
+     "youtube": "2026-12-30T13:42:00"
+    },
+    "lufs": -15.0,
+    "dauer_s": 61.8
    }
   }
  ]
