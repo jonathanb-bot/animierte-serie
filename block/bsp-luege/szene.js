@@ -99,11 +99,12 @@ const groesse = (t) => { let k = 1, sx = 1, sy = 1; for (const [te, a, b] of WEC
 const leoGroesse = (t) => { const [x, y, z] = groesse(t); leo.scale.set(BASIS * x, BASIS * y, BASIS * z); };
 // „Ich war's nicht“: beide Handflächen vor der Brust (mit Leos aktueller Größe), nicht seitlich in sie hinein
 const abwehr = (t) => { const k = groesse(t)[2]; return { zielL: P_LEO.clone().add(V(-0.5 * k, 3.0 * k, 0.5 * k)), zielR: P_LEO.clone().add(V(0.5 * k, 3.0 * k, 0.5 * k)), armL: 1.2, armR: 1.2, handL: "offen", handR: "offen" }; };
+const schluck = (t) => ease(kl((t - 0.75) / 0.35)) * (1 - ease(kl((t - 2.4) / 0.35)));
 const schuetteln = (t, a, b) => (t > a && t < b ? 0.42 * Math.sin((t - a) * 17) * Math.sin(Math.PI * kl((t - a) / (b - a))) : 0);   // Kopfschütteln = Lügen
 
 // =================== TASSE UND SCHERBEN STELLEN ===================
 const tasseUndScherben = (t) => {
-  if (t < tFall) { const h = Fg.handPos(leo, true), schluck = t > 0.8 && t < 2.7; legen(TASSE, h.clone().add(V(0.08, -0.22, 0.12)), 0, -0.4, schluck ? 0.55 : 0); return; }
+  if (t < tFall) { const h = Fg.handPos(leo, true); legen(TASSE, h.clone().add(V(0.08, -0.22, 0.12)), 0, -0.4, 0.55 * schluck(t)); return; }
   if (t < tBruch) { const u = (t - tFall) / (tBruch - tFall), p0 = Fg.handPos(leo, true).clone().add(V(0.08, -0.22, 0.12)), p1 = P_BRUCH.clone().add(V(0, 0.02, 0)); legen(TASSE, p0.clone().lerp(p1, u).add(V(0.1 * u, -0.0 * u * u, 0)).setY(p0.y + (p1.y - p0.y) * u * u), 0.3 * u, 0, -2.2 * u); return; }
   const u = ease(kl((t - tBruch) / 0.2)), hop = (k) => 0.18 * Math.sin(Math.PI * kl((t - tBruch) / 0.22)) * (0.5 + 0.5 * ((k * 7) % 3) / 2);
   [...SCHERBEN, HENKEL, BODEN, ...SPLITTER].forEach((m, k) => { const d = m.userData; legen(m, P_BRUCH.clone().add(d.p.clone().multiplyScalar(0.25 + 0.75 * u)).add(V(0, hop(k), 0)), d.r[0], d.r[1], d.r[2]); });
@@ -128,7 +129,9 @@ const KAM_A = [RP(0.1, 3.55, 7.3), RP(0.05, 2.72, -1.2), 56];
 sh(C1, (t, q) => { kueche();
   const vorBruch = t < tBruch, ss = schuetteln(t, Z[2] + 0.2, tS1 - 0.08) + schuetteln(t, Z[3] + 0.15, tS2 - 0.08);
   let pl;
-  if (t < tFall) pl = { ges: t > 0.8 && t < 2.7 ? "zwinkern" : "froh", zielR: t > 0.8 && t < 2.7 ? "mund" : "brust", armR: 1.3, handR: "faust", zielL: "huefte", armL: 0.6 };
+  if (t < tFall) { const sc = schluck(t), basis = { ges: "froh", armR: 1.3, handR: "faust", zielL: "huefte", armL: 0.6 };   // Hand gleitet zwischen Brust und Mund (Zielpunkte aus der Figur selbst)
+    stell(leo, P_LEO, 0.15, { ...basis, zielR: "brust" }); const hB = Fg.handPos(leo, true).clone(); stell(leo, P_LEO, 0.15, { ...basis, zielR: "mund" }); const hM = Fg.handPos(leo, true).clone();
+    pl = { ...basis, ges: sc > 0.5 ? "zwinkern" : "froh", zielR: sc <= 0.001 ? "brust" : sc >= 0.97 ? "mund" : hB.lerp(hM, sc) }; }
   else if (t < tBruch) pl = { ges: "geschockt", zielR: "brust", armR: 1.3, handR: "offen", armL: 0.6, handL: "offen" };   // Hand bleibt, wo die Tasse war
   else if (t < Z[2] + 0.1) pl = { ges: "geschockt", zielL: "wange", zielR: "wange", armL: 1.4, armR: 1.4, handL: "offen", handR: "offen", blickY: 0.8 };
   else if (t < tS1) pl = { ges: "nervoes", seite: ss, ...abwehr(t) };
