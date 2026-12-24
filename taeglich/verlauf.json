@@ -3681,6 +3681,58 @@
     "lufs": -15.5,
     "dauer_s": 66.17
    }
+  },
+  {
+   "id": "block-b29",
+   "datum": "2026-12-30",
+   "titel": "In meiner Stadt regnet es einmal im Jahr Geld",
+   "emoji": "💸",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "In meiner Stadt …: Einmal im Jahr regnet es eine Stunde lang Geld. Ein Geldschein verdeckt das Verb auf dem Schild, also glaube ich an zehnfache Schulden und vernichte alles im Reißwolf. Saat/Ernte: Der Schein weht weg, da steht „bekommst du zehnfach zurück“, nur Oma hat zu Ende gelesen.",
+   "kulisse": "Buntdorf im Geldregen, Rathaus, Wohnzimmer bei Nacht",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "geldregen.js (neu)",
+    "STARS/LEUTE",
+    "Meme-Gag Huss",
+    "ART lustig"
+   ],
+   "beschreibung": "In meiner Stadt regnet es einmal im Jahr eine Stunde lang Geld. Nur habe ich das Schild nicht zu Ende gelesen. Was würdest du zuerst kaufen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#inmeinerstadt",
+    "#geschichte"
+   ],
+   "tags": [
+    "in meiner stadt",
+    "geldregen",
+    "geld",
+    "millionär",
+    "geschichte",
+    "animation"
+   ],
+   "kommentar_frage": "Was würdest du zuerst kaufen?",
+   "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "In my town, it rains money once a year",
+    "beschreibung": "In my town, it rains money for one hour, once a year. I just didn't read the sign to the end. What would you buy first? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#inmytown",
+     "#storytime"
+    ],
+    "tags": [
+     "in my town",
+     "raining money",
+     "money",
+     "millionaire",
+     "story",
+     "animation"
+    ],
+    "kommentar_frage": "What would you buy first?",
+    "stimme": "Erzähler Zubenelgenubi, Papa Orus, Mama Kore – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }
