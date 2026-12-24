@@ -334,6 +334,16 @@
     "datei": "quer/thumbnails/w01.jpg",
     "von": "Jonathan (ChatGPT), 22.12.",
     "ersatz": "quer/thumbnails/w01_eigen.jpg (aus dem Video, 23.12.)"
+   },
+   "veroeffentlicht": {
+    "de": {
+     "post": "quer-yt-w01",
+     "zernio_id": "6b2d3b44f1052cbf1ee70732",
+     "zeit": "2026-12-27T09:30",
+     "laenge_s": 545.1,
+     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-w01f/quer-w01f.mp4",
+     "fassung": "2 – Szene block/quer-w01 (Comic, neuer Look), Bild 3125 (Flugzeug) per bilder_ersetzen.py durch 3124 ersetzt"
+    }
    }
   }
  ]
