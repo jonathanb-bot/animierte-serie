@@ -128,6 +128,9 @@ FIGUREN = {
     # Stars (23.12., bibliothek-2d/stars.js) – Vorschlag, noch NICHT gehört: vor der ersten Folge die Zeile anhören, sonst andere Stimme wählen
     "blitz": ("Sulafat", "eine freche, flotte Oma um die 75: warme, helle Stimme, schnell und verschmitzt, natürlich, nicht vorgelesen",
               "a cheeky, quick grandma around seventy-five: warm, bright voice, fast and mischievous, natural, not reading aloud"),
+    # q07 (24.12.): Herr Stempel vom Amt für alles (STARS.stempel) – pingeliger Beamter, knapp und förmlich, natürlich (keine Effekte, #41)
+    "stempel": ("Rasalgethi", "ein pingeliger Beamter um die 55 vom Amt: förmliche, knappe, etwas näselnde Stimme, sehr korrekt und von sich überzeugt, natürlich, nicht vorgelesen, nicht übertrieben böse",
+                "a fussy official around fifty-five: formal, clipped, slightly nasal voice, very correct and self-assured, natural, not reading aloud, not cartoonishly evil"),
     "toni": ("Leda", "ein kleiner, fröhlicher Toaster wie ein aufgewecktes Kind: helle, quirlige Stimme, begeistert, natürlich, nicht vorgelesen",
              "a small cheerful toaster like a lively kid: bright, bubbly voice, excited, natural, not reading aloud"),
 }

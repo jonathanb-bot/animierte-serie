@@ -345,6 +345,40 @@
      "fassung": "2 – Szene block/quer-w01 (Comic, neuer Look), Bild 3125 (Flugzeug) per bilder_ersetzen.py durch 3124 ersetzt"
     }
    }
+  },
+  {
+   "id": "q07",
+   "stil": "3d",
+   "termin": "2026-12-31",
+   "uhr": "11:00",
+   "termin_grund": "Silvester (themenplan.md, Jonathan 23.12.: q07 an Silvester schon 11:00)",
+   "titel": "In meiner Stadt wird an Silvester jedes Leben NEU AUSGELOST – und ich wohnte im Pappkarton",
+   "regel": "An Silvester um Mitternacht wird jedes Leben neu ausgelost (Beruf, Haus, Geld) – aus dem goldenen Losrad am Rathausplatz",
+   "welt": "Kalles Kiosk (Pappkarton dahinter), Rathausplatz mit Losrad, Rathaus mit rotem Teppich, Straße mit Bäckerei bis zum Ortsschild",
+   "muster": "Regel + Uhr bis Mitternacht/1 Uhr + Gegner (Herr Stempel, Metallkarte) gewinnt zweimal + es kippt durch meine Unterschrift + Geständnis live + Ernte in seiner eigenen Schrift (Beat-Sheet block/quer-q07/plan.md)",
+   "warum": "Von 3 Ideen (Metallkarte; Lebenstausch in der Familie; das letzte Los) die mit Gegner mit eigenem Plan, Wunsch eines Zwölfjährigen (Macht über Erwachsene), Kippen durch die eigene Tat (unterschreiben ohne lesen) und einer Schlusswendung, die schon auf dem Losrad steht; passt genau zum Thumbnail-Bogen arm → Bürgermeister.",
+   "beschreibung": "In meiner Stadt wird an Silvester um Mitternacht jedes Leben neu ausgelost. Letztes Jahr hat das goldene Losrad uns den Pappkarton gegeben. Und Herr Stempel, seit sieben Jahren Bürgermeister, will um fünf nach zwölf ein Gesetz unterschreiben: Wer zweimal hintereinander Pappkarton zieht, fährt um ein Uhr mit dem Bus aus der Stadt. Für immer.\n\nEin Toaster mit einem Geheimnis, eine Karte aus Metall, ein Losrad, das sich mit mir drin dreht, 500 Raketen – und eine Stunde, in der ich Bürgermeister war.\n\nFrohes neues Jahr! Welche Regel soll meine Stadt als Nächstes haben?\n\nWeiterschauen: https://youtu.be/Qm7N0_U6aAE",
+   "tags": [
+    "in meiner stadt",
+    "silvester",
+    "neujahr",
+    "bürgermeister",
+    "lotterie",
+    "animation",
+    "geschichte",
+    "story",
+    "blockstadt",
+    "familie",
+    "pappkarton",
+    "deutsch"
+   ],
+   "thumbnail": {
+    "motiv": "Jonathans ChatGPT-Bild quer/thumbnails/q07.jpg (Split: ich weinend am Pappkarton | ich mit Goldkette vor dem Rathaus)",
+    "text": [
+     "ARMES KIND",
+     "BÜRGERMEISTER"
+    ]
+   }
   }
  ]
 }

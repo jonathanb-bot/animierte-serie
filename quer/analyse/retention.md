@@ -72,3 +72,9 @@ Relativ zu gleich langen Videos: 0,37–0,48 (unter Durchschnitt), **am schwäch
 6. **Like/Abo-Satz** (#58): bei ca. 0:35–0:50 direkt nach einer offenen Frage, höchstens 6 s, sofort zurück in die Spannung.
 7. **Ende:** nach der Auflösung höchstens 15 s.
 8. **Ziel q05:** Ø über 50 %, bei 1:20 über 65 %, bei 2:00 über 57 %, relative Bindung ≥ 0,5 in Minute 1–2.
+
+## Stand 24.12.2026 (Lauf q07)
+- vidIQ nur 4 Credits (Kurve kostet 5, neue Credits ab 1.1.) → keine neue Kurve. q05 (`rxTnyRPljnc`): 7.332 Aufrufe nach 3 Tagen (Zernio 23.12.),
+  q06 erst seit 23.12. online (unter 1.000, noch keine Kurve). Die Muster 0–8 oben gelten unverändert; q07-Beat-Sheet (`block/quer-q07/plan.md`)
+  legt Steigerungen bei 0:30, 1:05, 1:35, 1:45–2:05 (Action), 2:40 (Bild), 3:20 (Kippen statt Aufzählung), 4:20 (Papa am Fahnenmast), 5:20 (Leinwand).
+- Nächster Lauf mit Credits (ab 1.1.): Kurven von q05 und q06 holen und hier eintragen.
