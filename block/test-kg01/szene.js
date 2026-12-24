@@ -103,7 +103,7 @@ sh(E[0] + 0.12, (t, q) => { kopf(t); gefuehle(t); const tj = wz("Ja,", 0) - 0.05
   if (t < tj) kz(KP(0.8, 3.6, 0), "Zzz", "#ffffff", 0.6); willi.scale.setScalar(willi.userData.s0 * 1.7); kamera.fahrt(anteil(t, 0, E[0]), KP(0.5, 4.6, 14), KP(0, 3.2, 7.2), KP(0, 3.4, -2), KP(0, 2.6, 0), 50); });
 // 1 Vorurteil: ich hänge gelangweilt auf dem Sofa, Uhr tickt, „GÄÄÄHN“ baut sich auf; Kamera fährt zurück
 sh(E[1] + 0.12, (t, q) => { cut(t, Z[1]); stube(t); const tg = M_(1, 0.55); sofaIch(t, { ges: t > tg && t < tg + 1.4 ? "muede" : "genervt", kopfNeig: 0.35, armL: 0.15, armR: t > tg && t < tg + 1.4 ? 1.6 : 0.15, zielR: t > tg && t < tg + 1.4 ? "mund" : undefined });
-  ruf(0, "GÄÄÄHN", SP(2.2, 3.9, -3.0), tg, 0.6, 1.6); kamera.fahrt(eio(anteil(t, Z[1], E[1])), SP(0.4, 3.2, 1.0), SP(0.6, 4.2, 6.0), SP(0.3, 2.6, -4), SP(0.3, 2.8, -4), 46); });
+  ruf(0, "GÄÄÄHN", SP(3.4, 4.4, -2.8), tg, 0.6, 1.4); kamera.fahrt(eio(anteil(t, Z[1], E[1])), SP(0.4, 3.2, 1.0), SP(0.6, 4.2, 6.0), SP(0.3, 2.6, -4), SP(0.3, 2.8, -4), 46); });
 // 2 Begriff als Figur: Willi mit Megafon schlägt Alarm („Such dir was Neues“)
 sh(E[2] + 0.12, (t, q) => { cut(t, Z[2]); kopf(t); gefuehle(t); const al = Math.sin(t * 9) > 0; stell(williM, KP(0, 0, 0), 0.25, { ges: "schreien", spricht: true, armR: 2.0, armL: 1.4, handL: "zeigen", huepf: 0.15 * Math.abs(Math.sin(t * 7)) });
   if (al) kz(KP(-1.6, 4.2, 0), "!", "#ff4a4a", 1.2); if (t > wz("Such", 2)) ruf(1, "NEU!", KP(2.6, 4.0, 0.4), wz("Such", 2), 0.4, 1.0, "#4af0ff"); williM.scale.setScalar(williM.userData.s0 * 1.7); kamera.fahrt(anteil(t, Z[2], E[2]), KP(3.0, 3.6, 8.4), KP(2.0, 3.3, 7.0), KP(0, 3.0, 0), KP(0, 3.0, 0), 46); });
