@@ -250,15 +250,16 @@ let T0 = 0; SZ.forEach(s => { s.t0 = T0; T0 += s.d; }); const GESAMT = T0;
 window.SZENEN = SZ.map(s => ({ t0: +s.t0.toFixed(2), d: s.d, text: (s.text || []).join(" ") }));   // für plan.py / Prüfung
 const TR = 0.6;   // Übergangsdauer
 const malen = (x, s, lt) => { x.save(); x.textAlign = "left"; x.textBaseline = "alphabetic"; s.zeichne(x, lt, s.d); if (s.text) textBlock(x, s.text, lt, { y: s.textY ?? 930, groesse: s.textGroesse ?? 66, akzent: s.akzent ?? "#ffd93a" }); x.restore(); };
+const malenZ = (c, s, lt) => { const z = 1 + 0.045 * eio(lt / s.d); c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); malen(c, s, lt); c.restore(); };   // Vorschub läuft auch im Übergang weiter (kein Größensprung)
 const bild = (x, t) => { let i = SZ.findIndex(s => t < s.t0 + s.d); if (i < 0) i = SZ.length - 1; const s = SZ[i], lt = t - s.t0;
   // Kamera der Szene: langsamer Vorschub (Bewegung in jeder Einstellung)
   const z = 1 + 0.045 * eio(lt / s.d), cam = (c, f) => { c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); f(); c.restore(); };
   if (i > 0 && lt < TR && (s.trans ?? "schieben") !== "schnitt") { const p = SZ[i - 1], u = eio(lt / TR), art = s.trans ?? "schieben"; const a = CA.getContext("2d"), b = CB.getContext("2d");
-    malen(a, p, p.d + lt); malen(b, s, lt);
+    malenZ(a, p, p.d + lt); malenZ(b, s, lt);
     if (art === "schieben") { x.drawImage(CA, -W * u, 0); x.drawImage(CB, W * (1 - u), 0); }
     else if (art === "zoom") { x.drawImage(CA, 0, 0); x.save(); x.globalAlpha = u; x.translate(W / 2, H / 2); const k = lerp(1.25, 1, u); x.scale(k, k); x.drawImage(CB, -W / 2, -H / 2); x.restore(); }
     else { x.drawImage(CA, 0, 0); x.globalAlpha = u; x.drawImage(CB, 0, 0); x.globalAlpha = 1; } return; }
-  cam(x, () => malen(x, s, lt)); };
+  malenZ(x, s, lt); };
 
 sh(DAUER + 5, (t, q) => { Wt.himmel.visible = false; Wt.boden.visible = false; kamera.fahrt(0, V(0, 50, 30), V(0, 50, 30), V(0, 50, 0), V(0, 50, 0), 40); LW.userData.zeichne((x) => bild(x, Math.min(t, GESAMT - 0.001))); });
 B.start({ untertitel: false, grund: (t) => { if (Wt.bloom) Wt.bloom.strength = 0.12; }, nach: () => vorKam() });
