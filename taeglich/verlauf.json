@@ -3803,7 +3803,27 @@
      "animation"
     ],
     "kommentar_frage": "Are the ten days missing on your phone too?",
-    "stimme": "Erzähler Orus (geschichte), Papa Charon – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Orus (geschichte), Papa Charon – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b30-en.mp4",
+     "geplant": {
+      "tiktok": "2027-01-01T03:48:00",
+      "instagram": "2026-12-31T19:29:00",
+      "youtube": "2026-12-31T20:07:00"
+     },
+     "lufs": -16.8,
+     "dauer_s": 71.23
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b30.mp4",
+    "geplant": {
+     "tiktok": "2026-12-31T19:24:00",
+     "instagram": "2026-12-31T12:17:00",
+     "youtube": "2026-12-31T13:57:00"
+    },
+    "lufs": -18.0,
+    "dauer_s": 72.33
    }
   }
  ]
