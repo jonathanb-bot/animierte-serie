@@ -49,6 +49,10 @@ jobs:
           # nur die nötigen Ordner (22.12.: das ganze Projekt, über 2 GB, brauchte 8–17 min pro Rechner)
           sparse-checkout: |
             block/bibliothek-2d
+            block/modelle
+            block/bewegungen
+            block/assets
+            block/hintergruende
             block/${{ github.event.inputs.folge }}
       - id: p
         run: |
@@ -79,6 +83,10 @@ jobs:
           # nur die nötigen Ordner (22.12.: das ganze Projekt, über 2 GB, brauchte 8–17 min pro Rechner)
           sparse-checkout: |
             block/bibliothek-2d
+            block/modelle
+            block/bewegungen
+            block/assets
+            block/hintergruende
             block/${{ github.event.inputs.folge }}
       - uses: actions/setup-node@v4
         with:
@@ -129,6 +137,10 @@ jobs:
           # nur die nötigen Ordner (22.12.: das ganze Projekt, über 2 GB, brauchte 8–17 min pro Rechner)
           sparse-checkout: |
             block/bibliothek-2d
+            block/modelle
+            block/bewegungen
+            block/assets
+            block/hintergruende
             block/${{ github.event.inputs.folge }}
       - uses: actions/download-artifact@v4
         with:
