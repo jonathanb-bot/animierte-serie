@@ -1,0 +1,92 @@
+# 3D-Figuren, Bewegungen, Licht – was installiert ist und was Jonathan tun muss (25.12.)
+
+Auftrag Jonathan 25.12.: „alles installieren und mir sagen, was ich machen muss“ (nach dem Anime-Kampf `bsp-anime` und der Werkzeug-Suche).
+Ziel: statt Figuren aus Grundkörpern echte 3D-Figuren mit Skelett, echte Bewegungen und realistischeres Licht – in unserer Engine, ohne Grafikkarte.
+
+## Schon installiert und getestet
+
+| Werkzeug | Wofür | Wo |
+|---|---|---|
+| **three-vrm 3.7.0** (pixiv, MIT) | Anime-Figuren im VRM-Format (z. B. aus VRoid Studio) in unserer Engine: Skelett, Gesichtsausdrücke, Blinzeln, Blick, Haar- und Kleidphysik | `block/vrm.js` |
+| **Mixamo-Übertragung** | Bewegungen von mixamo.com (FBX) auf jede VRM-Figur übertragen | `vrm.js` → `ladeMixamo`, `spiele` |
+| **Poly Haven** (CC0) | Rundum-Licht (HDRI), Texturen (Stein, Holz, Metall …), Modelle – frei, auch kommerziell | `block/polyhaven.py` (Download), `block/polyhaven.js` (Engine), Ablage `block/assets/polyhaven/` mit `quellen.json` |
+| **Blender 5.3.1** (als Python-Modul) | Modelle umbauen, Dateien umwandeln, Testfiguren/-bewegungen, fotorealistisch rendern (Cycles, langsam ohne Grafikkarte) | `block/blender/` |
+
+**Test der ganzen Kette:** `block/vrm-test` lädt eine Testfigur aus Blender (`modelle/testfigur.vrm`) und einen Schwerthieb im Mixamo-Format (`bewegungen/test_hieb.fbx`), dazu einen Steinboden und Nachtlicht von Poly Haven.
+Prüfen: `cd block && FORMAT=quer python3 bogen.py vrm-test 0.5`. Ergebnis: Figur lädt, Haltung, Hieb nach vorn, Schatten, Boden – alles richtig.
+Die Testfigur ist absichtlich schlicht (kein Gesicht, keine Haare). Die echten Figuren kommen aus VRoid Studio.
+
+## Was Jonathan tun muss
+
+### 1. Die Hauptfigur in VRoid Studio bauen (ca. 30–60 Minuten)
+
+1. **VRoid Studio** kostenlos installieren: vroid.com/en/studio oder über Steam („VRoid Studio“). Läuft auf Windows und Mac.
+2. **Neue Figur erstellen** und im Editor einstellen (Schieberegler wie in einem Spiel-Editor). Vorschlag für den Schwertkämpfer:
+   - Haare: silberweiß, stachelig
+   - Augen: hellblau bis türkis, Blick ernst
+   - Kleidung: langer dunkler Mantel, dunkle Hose, Stiefel
+3. **Exportieren:** Export-Menü öffnen (oben rechts, Symbol „Teilen/Exportieren“) → „Als VRM exportieren“, **VRM 1.0** wählen (0.0 geht auch). Bei den Angaben zur Figur:
+   - Autor: dein Kanalname
+   - Kommerzielle Nutzung: **erlaubt** (es ist deine eigene Figur)
+   - Gewaltdarstellung: **erlaubt** (sonst passt die Lizenz nicht zu Kampfszenen)
+4. **Datei schicken:** einfach hier in den Chat hängen oder auf GitHub hochladen: Repository → Branch `taeglich` → Ordner `block/modelle/` → „Add file → Upload files“. Name z. B. `held.vrm`.
+
+Fremde Figuren aus VRoid Hub nur, wenn dort **kommerzielle Nutzung erlaubt** und **Gewaltdarstellung erlaubt** steht. Den Riesen-Dämon kann VRoid nicht bauen (nur menschenähnliche Figuren), der bleibt in unserer Engine gebaut.
+
+### 2. Bewegungen von Mixamo holen (ca. 20 Minuten)
+
+1. **mixamo.com** öffnen und mit einem (kostenlosen) Adobe-Konto anmelden.
+2. Oben **„Animations“** wählen, Bewegung suchen, rechts auf **„Download“** klicken, mit genau diesen Einstellungen:
+   - Format: **FBX Binary (.fbx)**
+   - Skin: **Without Skin**
+   - Frames per Second: **30**
+   - Keyframe Reduction: **none**
+   - Bei Lauf-Bewegungen „In Place“ anhaken, falls angeboten.
+3. **Für einen Schwertkampf** (Suchbegriffe englisch; Mixamo hat dafür ganze Pakete, z. B. „Great Sword Pack“, „Sword And Shield Pack“):
+   - Schwert ziehen: `great sword draw` oder `draw sword`
+   - Angriffe: `great sword slash`, `great sword jump attack`, `sword spin attack`
+   - Abwehr und Ausweichen: `sword block`, `dodge`
+   - Getroffen werden: `hit reaction`, `knocked down`, `getting up`
+   - Knien und Aufstehen: `kneeling`, `stand up`
+   - Rennen: `sprint` oder `great sword run`
+   - Schwert wegstecken: `sheath sword`
+4. **Dateien schicken** wie oben, in den Ordner `block/bewegungen/`. Die Namen sind egal, einfache Namen helfen (`ziehen.fbx`, `hieb1.fbx` …).
+
+Mehr ist nicht nötig. Sobald Figur und Bewegungen da sind, baue ich daraus den Test-Kampf.
+
+### 3. Optional
+
+- **Eigener Rechner mit guter Grafikkarte:** In der Claude-App „Remote Control“ einschalten (Einstellungen → Claude Code → Remote Control) und Blender installieren (blender.org). Dann rendere ich Blender-Szenen dort, oft 10- bis 50-mal schneller.
+- **Blender MCP:** nur wenn ich Blender mit Oberfläche auf deinem Rechner steuern soll. In der Cloud nicht nötig.
+- **Freie Kampf-Pakete von Rokoko oder MoCap Online:** erst die Lizenz prüfen. Sie haben andere Knochennamen als Mixamo und müssen erst umgewandelt werden (geht mit Blender).
+- **KI-Video über vidIQ (Kling, Veo, Seedance):** nichts zu installieren. Ich frage vorher kostenlos den Preis ab, Credits gebe ich nur mit deinem OK aus.
+
+### Nicht verwenden
+
+- **Hunyuan3D** (Tencent): Die Lizenz gilt nicht in der EU.
+- **Bandai-Namco-Bewegungen:** nur nicht-kommerziell erlaubt.
+- **TRELLIS.2** (Bild → 3D-Modell): braucht eine große NVIDIA-Grafikkarte. Ein Teil steht unter einer NVIDIA-Lizenz, die vorher geprüft werden muss.
+
+## Für Claude: so wird damit gebaut
+
+```js
+const VR = await import("../vrm.js"), PH = await import("../polyhaven.js");
+const held = await VR.ladeVRM("../modelle/held.vrm"); Wt.scene.add(held.scene);
+held.scene.scale.setScalar(4.4 / VR.groesse(held));                  // auf Zielgröße bringen (VRoid: ~1,6 m)
+const hieb = await VR.ladeMixamo("../bewegungen/hieb1.fbx", held);
+const licht = await PH.ladeHDRI(Wt.renderer, "../assets/polyhaven/hdri/moonless_golf_1k.hdr");
+sh(4.0, (t) => {
+  Wt.scene.environment = licht.umgebung;
+  VR.spiele(held, [[hieb, t - 2.6]]);                                // Bewegung zur Zeit t (kein Takt, jedes Bild einzeln)
+  VR.drehe(held, "head", [0, 0.2, 0]);                               // Feinschliff über der Bewegung
+  VR.gesicht(held, { angry: 0.7, blink: VR.blinzeln(t) }); VR.blick(held, CAM.position);
+  VR.bild(held, t);                                                  // immer zuletzt: Skelett, Gesicht, Haarphysik
+  schwert.position.copy(VR.knochenPos(held, "rightHand"));          // Schwert an die Hand
+});
+```
+
+- Haare und Kleidung schwingen (Spring Bones). `V.bild` rechnet sie Bild für Bild nach. Springt die Zeit (Schnitt, neues Render-Stück), wird 1 s vorgerechnet, damit nichts in der Luft hängt.
+- Mehrere Bewegungen mischen: `VR.spiele(held, [[lauf, t, 0.6, true], [hieb, t - 3, 0.4]])` (Gewichte, Schleife).
+- Haltung ohne Mixamo: `VR.haltung(held, { rightUpperArm: [0, 0, 1.2], … })`. Winkel beziehen sich auf die T-Pose, Knochennamen nach VRM 1.0.
+- Poly Haven: `python3 block/polyhaven.py suche hdris night` → `hdri <id> 1k`, `textur <id> 1k`, `modell <id> 1k`. 1k reicht meist, über 2k nicht ins Repo.
+- Eigene Testbewegungen mit Blender: `block/blender/mixamo_testbewegung.py` als Vorlage. Beim FBX-Export nie vereinfachen (`bake_anim_simplify_factor=0`).

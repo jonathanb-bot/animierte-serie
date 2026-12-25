@@ -1,0 +1,42 @@
+// Test der VRM-Kette (Jonathan 25.12.: „alles installieren“): Testfigur aus Blender (modelle/testfigur.vrm) und Test-Hieb im
+// Mixamo-Format (bewegungen/test_hieb.fbx) in der Blockstadt-Engine. Echte Figuren aus VRoid Studio und echte Mixamo-Bewegungen
+// werden genauso geladen (siehe block/3D-FIGUREN.md). Prüfen: FORMAT=quer python3 bogen.py vrm-test 0.5
+import * as B from "../folge.js";
+await B.laden(); const { DAUER } = B.F;
+const { V, sh, kamera, Wt, THREE } = B; const VR = await import("../vrm.js");
+const A = (x, y, z) => V(24000 + x, y, -24000 + z);   // weit weg von der Blockstadt
+
+// Bühne: Boden, ein paar Bezugsklötze, Licht
+const buehne = new THREE.Group(); Wt.scene.add(buehne);
+const boden = new THREE.Mesh(new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#3a3f4a", roughness: 0.85 })); boden.position.copy(A(0, 0, 0)); boden.receiveShadow = true; buehne.add(boden);
+for (const [x, z, h, f] of [[-3, -4, 1.2, "#8a5a44"], [3.5, -5, 2.2, "#46607a"], [-5, 2, 0.8, "#6a6a4a"]]) { const k = new THREE.Mesh(new THREE.BoxGeometry(1, h, 1), new THREE.MeshStandardMaterial({ color: f, roughness: 0.7 })); k.position.copy(A(x, h / 2, z)); k.castShadow = k.receiveShadow = true; buehne.add(k); }
+
+// Poly Haven (CC0): Nacht-HDRI als Rundum-Licht, Steinboden-Textur
+const PH = await import("../polyhaven.js");
+const hdri = await PH.ladeHDRI(Wt.renderer, "../assets/polyhaven/hdri/moonless_golf_1k.hdr");
+boden.material = await PH.ladeTextur("../assets/polyhaven/texturen", "rock_ground", "1k", { wiederholen: [14, 14] });
+const fig = await VR.ladeVRM("../modelle/testfigur.vrm"); Wt.scene.add(fig.scene); fig.scene.position.copy(A(0, 0, 0));
+const hieb = await VR.ladeMixamo("../bewegungen/test_hieb.fbx", fig);
+const H = VR.groesse(fig);
+Wt.schattenAn();
+
+const licht = (ziel) => { Wt.scene.environment = hdri.umgebung; Wt.scene.environmentIntensity = 1.2; Wt.himmel.visible = false; Wt.boden.visible = false; Wt.scene.background = new THREE.Color("#1b2030"); Wt.scene.fog.color.set("#1b2030"); Wt.scene.fog.density = 0.01;
+  Wt.hemi.intensity = 0.9; Wt.hemi.color.set("#c8d4ff"); Wt.hemi.groundColor.set("#3a3030"); Wt.mondLicht.intensity = 0;
+  Wt.key.color.set("#fff1e0"); Wt.key.intensity = 2.6; Wt.key.target.position.copy(ziel); Wt.key.position.copy(ziel).add(V(6, 10, 8));
+  Wt.rim.color.set("#8fb4ff"); Wt.rim.intensity = 1.6; Wt.rim.target.position.copy(ziel); Wt.rim.position.copy(ziel).add(V(-8, 6, -8)); };
+const mitte = A(0, H * 0.55, 0);
+
+// 1) eigene Haltung: Arme gesenkt, leicht in den Knien, Kopf zur Kamera, Blinzeln
+sh(2.0, (t) => { licht(mitte);
+  VR.haltung(fig, { leftUpperArm: [0, 0, -1.15], rightUpperArm: [0, 0, 1.15], leftLowerArm: [0, 0.35, 0], rightLowerArm: [0, -0.35, 0], spine: [0.05, 0, 0],
+    leftUpperLeg: [-0.18, 0, 0.04], rightUpperLeg: [-0.1, 0, -0.04], leftLowerLeg: [0.3, 0, 0], rightLowerLeg: [0.2, 0, 0], head: [0, 0.25 * Math.sin(t * 1.5), 0] });
+  VR.gesicht(fig, { blink: VR.blinzeln(t) }); VR.bild(fig, t);
+  kamera.fahrt(t / 2.0, A(1.6, 1.3, 3.6), A(1.2, 1.25, 3.2), mitte, mitte, 40); });
+// 2) Test-Hieb (Mixamo-Format) von der Seite: der rechte Arm holt nach hinten aus und schlägt nach vorn (+z)
+sh(3.6, (t) => { licht(mitte); VR.spiele(fig, [[hieb, (t - 2.0) * 0.95]]); VR.bild(fig, t);
+  kamera.fahrt(0, A(4.2, 1.2, 0.4), A(4.2, 1.2, 0.4), mitte, mitte, 40); });
+// 3) derselbe Hieb von vorn
+sh(DAUER + 5, (t) => { licht(mitte); VR.spiele(fig, [[hieb, (t - 3.6) * 1.4]]); VR.bild(fig, t);
+  kamera.fahrt(0, A(0.6, 1.3, 3.8), A(0.6, 1.3, 3.8), mitte, mitte, 40); });
+
+B.start({ untertitel: false });

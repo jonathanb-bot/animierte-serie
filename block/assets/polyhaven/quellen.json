@@ -1,0 +1,31 @@
+{
+ "moonless_golf": {
+  "name": "Moonless Golf",
+  "typ": "hdri",
+  "autoren": [
+   "Greg Zaal"
+  ],
+  "lizenz": "CC0 1.0 (Poly Haven)",
+  "seite": "https://polyhaven.com/a/moonless_golf",
+  "dateien": [
+   "assets/polyhaven/hdri/moonless_golf_1k.hdr"
+  ],
+  "geladen": "2026-12-25"
+ },
+ "rock_ground": {
+  "name": "Rock Ground",
+  "typ": "textur",
+  "autoren": [
+   "Rob Tuytel"
+  ],
+  "lizenz": "CC0 1.0 (Poly Haven)",
+  "seite": "https://polyhaven.com/a/rock_ground",
+  "dateien": [
+   "assets/polyhaven/texturen/rock_ground/rock_ground_ao_1k.jpg",
+   "assets/polyhaven/texturen/rock_ground/rock_ground_farbe_1k.jpg",
+   "assets/polyhaven/texturen/rock_ground/rock_ground_normal_1k.jpg",
+   "assets/polyhaven/texturen/rock_ground/rock_ground_rau_1k.jpg"
+  ],
+  "geladen": "2026-12-25"
+ }
+}

@@ -388,3 +388,14 @@ Vorlage mit allen Welten: `folge-25/szene.js`. Nur für Folgen mit `B.neuerLook(
 - **`ebene()`** (Wüste) und **`explosion(welt, x, z)`**: `.feuerball(t, radius, hitze, höhe)`, `.welle(t, front)` (Druckwelle als Staubwalze, biegt die Tannen), `.aufstieg(t, 0…1,4)` (Feuerball steigt, Staubsäule, Pilz). Nur sachlich, ohne Menschen im Bild.
 - **`flicken.sh`**: ersetzt eine fehlerhafte Stelle im fertigen Video, ohne alles neu zu rendern.
 - **Kamera**: keine schnellen Flüge mit Figur nah im Bild (der Filter gegen Flackern verschmiert dann das Gesicht) – lieber schneiden.
+
+## 3D-Figuren, Bewegungen, Licht (25.12., Anleitung `3D-FIGUREN.md`)
+
+| Datei | Was | Steuerung |
+|---|---|---|
+| `vrm.js` | VRM-Figuren (z. B. VRoid Studio) mit Skelett, Gesicht, Haar-/Kleidphysik | `ladeVRM`, `groesse`, `haltung`, `drehe`, `gesicht`, `blinzeln`, `blick`, `knochenPos`, `bild(vrm, t)` (immer zuletzt) |
+| `vrm.js` | Mixamo-Bewegungen (FBX „Without Skin“, 30 fps) auf VRM übertragen | `ladeMixamo(url, vrm)`, `spiele(vrm, [[clip, zeit, gewicht, schleife]])` |
+| `polyhaven.py` / `polyhaven.js` | Poly Haven (CC0): HDRI-Licht, Texturen, Modelle; Ablage `assets/polyhaven/`, Herkunft in `quellen.json` | `suche`, `hdri`, `textur`, `modell` · `ladeHDRI`, `ladeTextur`, `ladeModell` |
+| `blender/` | Blender 5.3.1 als Python-Modul: Testfigur (VRM), Testbewegung (FBX), Cycles-Test | `blender/README.md` |
+| `vrm-test/` | Probe der ganzen Kette (Testfigur, Hieb, Steinboden, Nachtlicht) | `FORMAT=quer python3 bogen.py vrm-test 0.5` |
+

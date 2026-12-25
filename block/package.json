@@ -2,5 +2,8 @@
   "name": "blockstadt",
   "private": true,
   "description": "Blockfiguren-Kurzvideos (Three.js, Bild für Bild in Chromium gerendert)",
-  "dependencies": { "three": "0.170.0" }
+  "dependencies": {
+    "@pixiv/three-vrm": "3.7.0",
+    "three": "0.170.0"
+  }
 }

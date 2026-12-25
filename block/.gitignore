@@ -24,3 +24,5 @@ strich-01/hg/roh_*
 strich-01/teile/
 strich-01/*.log
 strich-01/frames_test/
+# Poly-Haven-Texturen (CC0) gehören ins Repo, sonst fehlen sie beim Rendern auf GitHub
+!assets/polyhaven/**/*.jpg

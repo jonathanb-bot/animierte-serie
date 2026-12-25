@@ -1,0 +1,3 @@
+# Blender als Python-Modul (ohne Oberfläche), passend zu Python 3.13. Installieren:
+#   python3 -m venv ~/blender-venv && ~/blender-venv/bin/pip install -r block/blender/anforderungen.txt
+bpy==5.3.1
