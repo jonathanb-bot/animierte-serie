@@ -3753,6 +3753,58 @@
     "lufs": -15.0,
     "dauer_s": 61.8
    }
+  },
+  {
+   "id": "block-b30",
+   "datum": "2026-12-31",
+   "titel": "1582 fehlen zehn Tage im Kalender",
+   "emoji": "📅",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "Geschichte: Kalenderreform, Rom 1582. Belegt: auf den 4. folgte der 15. Oktober 1582, Papst Gregor XIII., Bulle „Inter gravissimas“, altes Jahr etwa 11 Minuten zu lang, gestrichene Tage zählen bei Fristen für Schulden nicht. Erfunden: du, Papa, Bäckerei, Geldverleiher, Mönch, Kuchen. Quellen: Wikipedia, Atlas Obscura, timeanddate, IFLScience.",
+   "kulisse": "Rom 1582: Platz vor der Kirche, Gasse mit Bäckerei, Backstube, Schlafkammer",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "rom.js (neu)",
+    "ART geschichte"
+   ],
+   "beschreibung": "Im Oktober 1582 strich der Papst zehn Tage aus dem Kalender: Auf den 4. folgte in Rom der 15. Oktober. Das ist wirklich passiert. Du, Papas Bäckerei und der Geldverleiher sind erfunden. Schau mal in deinen Handy-Kalender: Fehlen die Tage bei dir auch? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#geschichte",
+    "#wissen"
+   ],
+   "tags": [
+    "geschichte",
+    "kalender",
+    "1582",
+    "rom",
+    "papst",
+    "wissen",
+    "animation"
+   ],
+   "kommentar_frage": "Fehlen die zehn Tage auch in deinem Handy?",
+   "stimme": "Erzähler Orus (geschichte), Papa Charon – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "In 1582, ten days went missing",
+    "beschreibung": "In October 1582, the Pope cut ten days from the calendar: in Rome, October 4 was followed by October 15. That really happened. You, Dad's bakery and the moneylender are made up. Check your phone calendar: are the days missing for you too? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#history",
+     "#storytime"
+    ],
+    "tags": [
+     "history",
+     "calendar",
+     "1582",
+     "rome",
+     "pope",
+     "facts",
+     "animation"
+    ],
+    "kommentar_frage": "Are the ten days missing on your phone too?",
+    "stimme": "Erzähler Orus (geschichte), Papa Charon – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }
