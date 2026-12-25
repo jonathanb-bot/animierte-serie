@@ -14724,21 +14724,33 @@
   "am": "2026-12-25T09:09:14.877Z"
  },
  "taeglich-tiktok-en-b30": {
-  "ok": false,
+  "ok": true,
   "zeit": "2027-01-01T03:48:00",
-  "pruefung": "Video nicht abrufbar (HTTP 503)",
-  "am": "2026-12-25T09:09:43.291Z"
+  "zernioId": "6b2e3313de6b0892325525db",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4you_eng",
+  "http": 201,
+  "am": "2026-12-25T09:10:45.965Z"
  },
  "taeglich-insta-en-b30": {
-  "ok": false,
+  "ok": true,
   "zeit": "2026-12-31T19:29:00",
-  "pruefung": "Video nicht abrufbar (HTTP 503)",
-  "am": "2026-12-25T09:09:43.321Z"
+  "zernioId": "6b2e33180a66d25163c944ea",
+  "yt": false,
+  "k": 2,
+  "konto": "sory4you_eng",
+  "http": 201,
+  "am": "2026-12-25T09:10:48.336Z"
  },
  "taeglich-yt-en-b30": {
-  "ok": false,
+  "ok": true,
   "zeit": "2026-12-31T20:07:00",
-  "pruefung": "Video nicht abrufbar (HTTP 503)",
-  "am": "2026-12-25T09:09:43.333Z"
+  "zernioId": "6b2e3322daaa87f8289cda3c",
+  "yt": false,
+  "k": 2,
+  "konto": "storys4you_eng",
+  "http": 201,
+  "am": "2026-12-25T09:10:58.722Z"
  }
 }
