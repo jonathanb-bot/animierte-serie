@@ -400,4 +400,7 @@ Vorlage mit allen Welten: `folge-25/szene.js`. Nur für Folgen mit `B.neuerLook(
 | `vrm-test/` | Probe der ganzen Kette (Testfigur, Hieb, Steinboden, Nachtlicht) | `FORMAT=quer python3 bogen.py vrm-test 0.5` |
 | `animelook.js` | Sauberer Anime-Look: Umrisse, Toon-Schattierung, Neutral-Tonung, SMAA, Glühen nur bei echtem Leuchten | `animeLook(Wt, {…})`, `toon(obj)`, `verlauf(stufen)`; Vergleich `vrm-anime/` gegen `vrm-test/` |
 | `vrm.js` | Anime-Takt für Figuren | `spiele(vrm, liste, { stufen: 12 })`, `stufe(t, 12)` |
+| `malen.py` | Mal-Filter (verallgemeinerter Kuwahara): Panoramen und Texturen wie gemalte Anime-Hintergründe; Ergebnisse in `assets/gemalt/` | `python3 malen.py ein.jpg aus.jpg --radius 8` |
+| `hintergrund.js` | Gemalter Rundum-Himmel und Hintergrundplatten (z. B. ChatGPT-Bilder) mit Parallaxe | `panorama(url, {drehung})` → pro Bild `.an(Wt)`, `platte(Wt, url, {mitte, radius, richtung, breite})` |
+| `vrm-anime/` | Demo: gemalter Sonnenuntergang, gemalter Boden, Anime-Look, Anime-Takt | `FORMAT=quer python3 bogen.py vrm-anime 0.5` |
 

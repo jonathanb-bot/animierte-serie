@@ -20,12 +20,28 @@ const fig = await VR.ladeVRM("../modelle/testfigur.vrm"); Wt.scene.add(fig.scene
 const hieb = await VR.ladeMixamo("../bewegungen/test_hieb.fbx", fig);
 const H = VR.groesse(fig);
 Wt.schattenAn();
-if (ANIME) { const AL = await import("../animelook.js"); AL.animeLook(Wt); AL.toon(buehne); }
+// Anime-Variante (vrm-anime): sauberer Look, gemalter Sonnenuntergang als Himmel, gemalter Boden, Licht aus demselben HDRI
+let HIMMEL = null, sonne = null; const DREH = window.DREH ?? -1.565;
+if (ANIME) {
+  const AL = await import("../animelook.js"), HG = await import("../hintergrund.js");
+  AL.animeLook(Wt, { linien: window.LINIEN !== false });
+  HIMMEL = await HG.panorama("../assets/gemalt/himmel_feuer.jpg", { drehung: DREH, hell: 0.95 });
+  sonne = await PH.ladeHDRI(Wt.renderer, "../assets/polyhaven/hdri/the_sky_is_on_fire_1k.hdr");
+  const tb = await new THREE.TextureLoader().loadAsync("../assets/gemalt/boden_fels.jpg"); tb.colorSpace = THREE.SRGBColorSpace; tb.wrapS = tb.wrapT = THREE.RepeatWrapping; tb.repeat.set(28, 28); tb.anisotropy = 8;
+  boden.geometry = new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2); boden.material = new THREE.MeshStandardMaterial({ map: tb, color: "#a8968e", roughness: 0.95 });
+  AL.toon(buehne);
+}
 
-const licht = (ziel) => { Wt.scene.environment = hdri.umgebung; Wt.scene.environmentIntensity = 1.2; Wt.himmel.visible = false; Wt.boden.visible = false; Wt.scene.background = new THREE.Color("#1b2030"); Wt.scene.fog.color.set("#1b2030"); Wt.scene.fog.density = 0.01;
+const licht = (ziel) => { if (ANIME) return lichtAnime(ziel); Wt.scene.environment = hdri.umgebung; Wt.scene.environmentIntensity = 1.2; Wt.himmel.visible = false; Wt.boden.visible = false; Wt.scene.background = new THREE.Color("#1b2030"); Wt.scene.fog.color.set("#1b2030"); Wt.scene.fog.density = 0.01;
   Wt.hemi.intensity = 0.9; Wt.hemi.color.set("#c8d4ff"); Wt.hemi.groundColor.set("#3a3030"); Wt.mondLicht.intensity = 0;
   Wt.key.color.set("#fff1e0"); Wt.key.intensity = 2.6; Wt.key.target.position.copy(ziel); Wt.key.position.copy(ziel).add(V(6, 10, 8));
   Wt.rim.color.set("#8fb4ff"); Wt.rim.intensity = 1.6; Wt.rim.target.position.copy(ziel); Wt.rim.position.copy(ziel).add(V(-8, 6, -8)); };
+// Sonnenuntergang: Sonne hinter der Figur (Gegenlicht, warmer Rand), weiches Himmelslicht von vorn, Dunst in der Horizontfarbe
+const lichtAnime = (ziel) => { HIMMEL.an(Wt); Wt.boden.visible = false; Wt.scene.environment = sonne.umgebung; Wt.scene.environmentIntensity = 0.55;
+  Wt.scene.fog.color.set("#a88a8c"); Wt.scene.fog.density = 0.012;
+  Wt.hemi.intensity = 1.0; Wt.hemi.color.set("#f0c8c0"); Wt.hemi.groundColor.set("#3a2a30"); Wt.mondLicht.intensity = 0;
+  Wt.key.color.set("#ffc890"); Wt.key.intensity = 2.4; Wt.key.target.position.copy(ziel); Wt.key.position.copy(ziel).add(V(-3, 5, -14));
+  Wt.rim.color.set("#c8d8ff"); Wt.rim.intensity = 0.9; Wt.rim.target.position.copy(ziel); Wt.rim.position.copy(ziel).add(V(7, 6, 9)); };
 const mitte = A(0, H * 0.55, 0);
 
 // 1) eigene Haltung: Arme gesenkt, leicht in den Knien, Kopf zur Kamera, Blinzeln

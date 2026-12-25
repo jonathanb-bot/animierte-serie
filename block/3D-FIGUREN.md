@@ -28,7 +28,28 @@ Das läuft in unserer Engine ohne Grafikkarte, ein Bild dauert Sekundenbruchteil
 | ruhige Farben | Haut bleibt Haut statt weiß überstrahlt | Neutral-Tonung statt ACES, Glühen nur bei echtem Leuchten |
 | glatte Kanten | keine Treppen an schrägen Linien | SMAA am Ende der Kette |
 | Anime-Takt | Figuren bewegen sich 12-mal pro Sekunde wie im Anime, Kamera und Effekte bleiben flüssig. Wirkt echter und verzeiht kleine Bewegungsfehler | `VR.spiele(…, { stufen: 12 })` |
-| gemalte Hintergründe (nächster Schritt) | Anime-Hintergründe sind gemalt, nicht fotografiert | Bilder aus ChatGPT (Jonathan macht dort schon die Thumbnails) als Hintergrundebenen, oder ein Mal-Filter auf Poly-Haven-Bildern |
+| gemalte Hintergründe | Anime-Hintergründe sind gemalt, nicht fotografiert | Mal-Filter auf Poly-Haven-Panoramen oder Bilder aus ChatGPT als Hintergrundebenen (siehe unten) |
+
+### Gemalte Hintergründe (25.12., gebaut und getestet)
+
+Im Anime sind Hintergründe gemalt und die Figuren sauber davor. Zwei Wege, beide fertig (`block/hintergrund.js`, `block/malen.py`):
+
+1. **Automatisch aus Poly Haven:** Rundum-Bild laden und mit dem Mal-Filter (verallgemeinerter Kuwahara) in ein Gemälde verwandeln.
+   `python3 block/polyhaven.py panorama the_sky_is_on_fire` → `python3 block/malen.py block/assets/polyhaven/panorama/the_sky_is_on_fire.jpg block/assets/gemalt/himmel_feuer.jpg --breite 6144 --radius 8`
+   In der Szene: `const himmel = await HG.panorama("../assets/gemalt/himmel_feuer.jpg", { drehung: 1.565 })`, pro Bild `himmel.an(Wt)`. Licht aus demselben HDRI (`polyhaven.py hdri …`), dann passt die Beleuchtung zum Himmel.
+   Böden genauso malen (`malen.py … --radius 9 --durchgaenge 3 --kontrast 0.9`), Normalenkarte weglassen.
+2. **Eigene Bilder aus ChatGPT** (am schönsten, weil das Motiv genau passt): als gebogene Wand hinter der Szene, `await HG.platte(Wt, "../hintergruende/ruinen.png", { mitte, radius: 150, richtung, breite: 1.4 })`.
+   Mehrere Ebenen (Himmel weit, Stadt mittel, Trümmer nah, PNG mit Transparenz) ergeben Tiefe beim Kameraschwenk.
+
+**Vorlage für ChatGPT** (Jonathan, einfach kopieren und das Motiv anpassen):
+
+> Erstelle ein breites Hintergrundbild im Stil eines hochwertigen Anime-Kinofilms: gemalt, weiche Pinselstruktur, klare Formen, stimmungsvolles Licht. Motiv: zerstörter Stadtplatz bei Nacht, riesiger roter Mond, Ruinen von Hochhäusern, glühende Risse im Boden. Blick auf Augenhöhe, Horizont im unteren Drittel, Boden unten gut sichtbar. Querformat 16:9, so groß wie möglich. Keine Figuren, keine Menschen, keine Tiere, kein Text, keine Logos.
+
+Für Tiefe zusätzlich: „Jetzt nur die Trümmer im Vordergrund aus demselben Bild als eigene Ebene mit transparentem Hintergrund (PNG).“
+Bilder in den Chat hängen oder nach `block/hintergruende/` hochladen. Keinen Studio- oder Künstlernamen in den Text schreiben.
+
+**Demo:** `block/vrm-anime` (gemalter Sonnenuntergang, gemalter Boden, Testfigur im Anime-Look, Hieb im Anime-Takt).
+Gelernt: Toon-Stufen brauchen für abgewandte Flächen 0 direktes Licht (`verlauf()`), sonst zeichnet die Schattenkarte Streifen auf Kisten und Wände.
 
 ### Weitere geprüfte Möglichkeiten
 

@@ -7,6 +7,7 @@ Alles auf polyhaven.com ist CC0: frei, auch kommerziell, ohne Namensnennung. Jed
   python3 block/polyhaven.py hdri moonless_golf 1k      → block/assets/polyhaven/hdri/moonless_golf_1k.hdr
   python3 block/polyhaven.py textur rock_ground 1k      → block/assets/polyhaven/texturen/rock_ground/… (Farbe, Normalen, Rauheit, AO)
   python3 block/polyhaven.py modell wooden_crate_01 1k  → block/assets/polyhaven/modelle/wooden_crate_01/… (glTF mit Texturen)
+  python3 block/polyhaven.py panorama the_sky_is_on_fire  → Rundum-Bild als JPG (Vorlage für block/malen.py, nicht ins Repo)
 
 In der Engine: block/polyhaven.js (ladeHDRI, ladeTextur, ladeModell). 1k reicht meist (Licht, Boden aus der Ferne), 2k für Nahaufnahmen.
 Große Dateien (über 2k) nicht ins Repo legen."""
@@ -43,10 +44,10 @@ def speichern(url, datei, md5=None):
 def vermerken(aid, typ, dateien):
     q = os.path.join(ZIEL, "quellen.json")
     alle = json.load(open(q)) if os.path.exists(q) else {}
-    info = json_holen(f"/info/{aid}")
-    alle[aid] = {"name": info.get("name"), "typ": typ, "autoren": list((info.get("authors") or {}).keys()), "lizenz": "CC0 1.0 (Poly Haven)",
-                 "seite": f"https://polyhaven.com/a/{aid}", "dateien": sorted(os.path.relpath(d, HIER) for d in dateien),
-                 "geladen": time.strftime("%Y-%m-%d")}
+    info = json_holen(f"/info/{aid}"); alt = alle.get(aid, {})
+    alle[aid] = {"name": info.get("name"), "typ": ", ".join(sorted(set(filter(None, [alt.get("typ"), typ])))), "autoren": list((info.get("authors") or {}).keys()),
+                 "lizenz": "CC0 1.0 (Poly Haven)", "seite": f"https://polyhaven.com/a/{aid}",
+                 "dateien": sorted(set(alt.get("dateien", [])) | {os.path.relpath(d, HIER) for d in dateien}), "geladen": time.strftime("%Y-%m-%d")}
     os.makedirs(ZIEL, exist_ok=True)
     json.dump(alle, open(q, "w"), ensure_ascii=False, indent=1)
 
@@ -64,6 +65,13 @@ def hdri(aid, res="1k"):
     f = json_holen(f"/files/{aid}")["hdri"][res]["hdr"]
     d = speichern(f["url"], os.path.join(ZIEL, "hdri", f"{aid}_{res}.hdr"), f.get("md5"))
     vermerken(aid, "hdri", [d])
+
+
+def panorama(aid):
+    """Das HDRI als fertig belichtetes JPG (Rundum-Bild) – Vorlage für gemalte Hintergründe (block/malen.py). Bleibt außerhalb des Repos."""
+    f = json_holen(f"/files/{aid}")["tonemapped"]
+    d = speichern(f["url"], os.path.join(ZIEL, "panorama", f"{aid}.jpg"), f.get("md5"))
+    vermerken(aid, "panorama", [d])
 
 
 def textur(aid, res="1k"):
@@ -87,7 +95,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
         print(__doc__); sys.exit(0)
-    befehl = {"suche": suche, "hdri": hdri, "textur": textur, "modell": modell}.get(a[0])
+    befehl = {"suche": suche, "hdri": hdri, "panorama": panorama, "textur": textur, "modell": modell}.get(a[0])
     if not befehl:
         raise SystemExit(__doc__)
     befehl(*a[1:])

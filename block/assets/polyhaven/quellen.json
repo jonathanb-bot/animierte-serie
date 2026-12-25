@@ -27,5 +27,20 @@
    "assets/polyhaven/texturen/rock_ground/rock_ground_rau_1k.jpg"
   ],
   "geladen": "2026-12-25"
+ },
+ "the_sky_is_on_fire": {
+  "name": "The Sky Is On Fire",
+  "typ": "hdri, panorama",
+  "autoren": [
+   "Greg Zaal",
+   "Rico Cilliers"
+  ],
+  "lizenz": "CC0 1.0 (Poly Haven)",
+  "seite": "https://polyhaven.com/a/the_sky_is_on_fire",
+  "dateien": [
+   "assets/polyhaven/hdri/the_sky_is_on_fire_1k.hdr",
+   "assets/polyhaven/panorama/the_sky_is_on_fire.jpg"
+  ],
+  "geladen": "2026-12-25"
  }
 }
