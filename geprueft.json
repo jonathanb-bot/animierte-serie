@@ -2730,6 +2730,12 @@
    "bild_s": 72.33,
    "ton_s": 72.32,
    "lufs": -18.0
+  },
+  "taeglich/block-b30-en.mp4": {
+   "ok": true,
+   "bild_s": 71.23,
+   "ton_s": 71.27,
+   "lufs": -16.8
   }
  },
  "serien": {
@@ -3282,6 +3288,10 @@
   "block-b30": {
    "titel": "1582 fehlen zehn Tage im Kalender",
    "datei": "taeglich/block-b30.mp4"
+  },
+  "block-b30-en": {
+   "titel": "In 1582, ten days went missing",
+   "datei": "taeglich/block-b30-en.mp4"
   }
  },
  "taeglich_staffeln": {
