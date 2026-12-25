@@ -397,7 +397,7 @@ Vorlage mit allen Welten: `folge-25/szene.js`. Nur für Folgen mit `B.neuerLook(
 | `vrm.js` | Mixamo-Bewegungen (FBX „Without Skin“, 30 fps) auf VRM übertragen | `ladeMixamo(url, vrm)`, `spiele(vrm, [[clip, zeit, gewicht, schleife]])` |
 | `polyhaven.py` / `polyhaven.js` | Poly Haven (CC0): HDRI-Licht, Texturen, Modelle; Ablage `assets/polyhaven/`, Herkunft in `quellen.json` | `suche`, `hdri`, `textur`, `modell` · `ladeHDRI`, `ladeTextur`, `ladeModell` |
 | `blender/` | Blender 5.3.1 als Python-Modul: Testfigur (VRM), Testbewegung (FBX), Cycles-Test | `blender/README.md` |
-| `vrm-test/` | Probe der ganzen Kette (Testfigur, Hieb, Steinboden, Nachtlicht) | `FORMAT=quer python3 bogen.py vrm-test 0.5` |
+| `vrm-test/` | Probe der ganzen Kette (Testfigur, Hieb, Steinboden, Nachtlicht), Szene in `vrm_probe.js` | `FORMAT=quer python3 bogen.py vrm-test 0.5` |
 | `animelook.js` | Sauberer Anime-Look: Umrisse, Toon-Schattierung, Neutral-Tonung, SMAA, Glühen nur bei echtem Leuchten | `animeLook(Wt, {…})`, `toon(obj)`, `verlauf(stufen)`; Vergleich `vrm-anime/` gegen `vrm-test/` |
 | `vrm.js` | Anime-Takt für Figuren | `spiele(vrm, liste, { stufen: 12 })`, `stufe(t, 12)` |
 | `malen.py` | Mal-Filter (verallgemeinerter Kuwahara): Panoramen und Texturen wie gemalte Anime-Hintergründe; Ergebnisse in `assets/gemalt/` | `python3 malen.py ein.jpg aus.jpg --radius 8` |

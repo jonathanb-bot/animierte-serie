@@ -130,6 +130,7 @@ sh(4.0, (t) => {
 });
 ```
 
+- **Render-Workflow lädt nur bestimmte Ordner:** den Ordner der Folge, alle Dateien direkt in `block/` und `block/modelle`, `block/bewegungen`, `block/assets`, `block/hintergruende`, `block/bibliothek-2d`. Gemeinsame Szenen-Teile deshalb direkt nach `block/` legen (wie `vrm_probe.js`), nie aus einem fremden Folgen-Ordner importieren.
 - Haare und Kleidung schwingen (Spring Bones). `V.bild` rechnet sie Bild für Bild nach. Springt die Zeit (Schnitt, neues Render-Stück), wird 1 s vorgerechnet, damit nichts in der Luft hängt.
 - Mehrere Bewegungen mischen: `VR.spiele(held, [[lauf, t, 0.6, true], [hieb, t - 3, 0.4]])` (Gewichte, Schleife).
 - Haltung ohne Mixamo: `VR.haltung(held, { rightUpperArm: [0, 0, 1.2], … })`. Winkel beziehen sich auf die T-Pose, Knochennamen nach VRM 1.0.
