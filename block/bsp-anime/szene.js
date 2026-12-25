@@ -150,7 +150,7 @@ sh(T11, (t) => { welt(t, A(-10, 12, 10), { key: 1.1, rim: 1.3, hemi: 0.7 }); HEL
   held(f >= 1 ? aufprall.clone().add(V(0, -5 + 4.4 * 0, 0)) : p, Math.atan2(-1, 0.3), H.getroffen, t, 1.8); if (f >= 1) HELD.g.position.y = Math.max(0, 5 - (t - T10 - 0.95) * 18);
   HELD.leuchten(1.4, 1.2); const st = staub(t, T10 + 0.95, SAEULE.clone().add(V(2, 0, 0)), 1.0); STAUB.setze(st ?? []); truemmer(t, T10 + 0.95, SAEULE.clone().add(V(2, 5, 0)), 0.6, 40);
   Wt.grade.uniforms.uFlash.value = 0.08 * Math.max(0, 1 - (t - T10 - 0.4) / 0.1) * (d > 0.4 ? 1 : 0);
-  const fz = p.clone(), q = an(t, T10 + 0.25, T10 + 0.9); kam(0, hp.clone().add(V(11, -2, 17)).lerp(A(34, 10, 76), q), hp.clone().add(V(11, -2, 17)).lerp(A(34, 10, 76), q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), 44); });
+  const fz = p.clone(), q = an(t, T10 + 0.2, T10 + 1.1); kam(0, hp.clone().add(V(11, -2, 17)).lerp(A(34, 10, 76), q), hp.clone().add(V(11, -2, 17)).lerp(A(34, 10, 76), q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), fz.clone().lerp(SAEULE.clone().add(V(0, 5, 0)), 0.25 * q), 44); });
 // 11) Am Boden: ich knie im Staub, atme schwer, das Licht in den Augen wird schwach
 const KN = SAEULE.clone().add(V(3.5, 0, 2.5));
 sh(19.2, (t) => { welt(t, KN, { key: 0.6, rim: 1.2 }); HELD.schwertIn("hand"); held(KN, 2.4, H.knien, t, 0.3); HELD.J.brust.rotation.x += 0.03 * Math.sin(t * 6); HELD.leuchten(0.6 + 0.2 * Math.sin(t * 6), 0.4); daem(PD, 0, DH.stehen(t), t); DAE.glut(4, 2.6);
@@ -167,16 +167,20 @@ sh(T13, (t) => { const u = ease(an(t, T12, T12 + 0.9)), w = an(t, T12 + 0.5, T13
   const w2 = 2.4 + 0.25 * (t - T12); kam(0, KN.clone().add(V(Math.sin(w2) * 9, 0.9, Math.cos(w2) * 9)), KN.clone().add(V(Math.sin(w2) * 9, 0.9, Math.cos(w2) * 9)), KN.clone().add(V(0, 3.0, 0)), KN.clone().add(V(0, 3.0, 0)), 46); });
 // 13) Der Dämon holt erneut aus, Flammen laufen über die Klinge
 const T14 = 23.0;
-sh(T14, (t) => { const u = ease(an(t, T13, T13 + 1.0)); welt(t, A(0, 18, 0), { key: 1.2, rim: 1.7, hemi: 0.75 }); daem(PD, 0, K.mische(DH.stehen(t), DH.ausholen, u), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
+sh(T14, (t) => { const u = ease(an(t, T13, T13 + 1.0)); welt(t, A(0, 18, 0), { key: 1.2, rim: 1.7, hemi: 0.75 }); TRUEMMER.setze([]); daem(PD, 0, K.mische(DH.stehen(t), DH.ausholen, u), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   FEUER.setze(Array.from({ length: 36 }, (_, i) => { const s = ((i % 18) / 17), fl = ((t * 2 + i * 0.13) % 1); return { p: K.weltPos(DAE.mitte).lerp(K.weltPos(DAE.spitze), s * 1.15 - 0.1).add(V(0, 2.2 * fl, 0)), s: 3.5 + 3.5 * fl, o: 0.85 * u * (1 - fl * 0.6) }; }));
   held(KN, 2.4, H.aura, t, 1.5); HELD.leuchten(3.5, 4.5); lavaLicht.position.copy(K.weltPos(DAE.mitte)); lavaLicht.intensity = 260 * u;
   kam(eio(an(t, T13, T14)) * 0.4, A(46, 7, 14), A(41, 8, 11), A(0, 31, -24), A(0, 35, -28), 60); });   // von der Seite: die Klinge im Profil, Flammen laufen darüber
 // 14) Ansturm: ich renne auf die Kamera zu (Speedlines) – Schnitt – die Riesenklinge fährt von oben herab
 const T15 = 24.6, ZUSAMMEN = A(0, 16, 14);
-sh(23.8, (t) => { const d = t - T14, p = KN.clone().lerp(A(0, 0, 22), ease(kl(d / 0.8))); welt(t, p, { key: 0.8, rim: 1.4 }); HELD.schwertIn("hand"); held(p, Math.atan2(A(0, 0, 22).x - KN.x, A(0, 0, 22).z - KN.z), H.ansturm, t, 2, 1); HELD.leuchten(3.5, 4.5); glanzSw(40);
+// Laufweg um die Säule herum (sie steht genau zwischen mir und dem Dämon), Kamera fest am Ende des Wegs
+const P14 = (() => { const z = A(0, 0, 22), vor = z.clone().sub(KN).normalize(), quer = V(-vor.z, 0, vor.x); if (quer.z < 0) quer.negate(); const naechst = KN.clone().add(vor.clone().multiplyScalar(SAEULE.clone().sub(KN).dot(vor))), w = naechst.add(quer.multiplyScalar(5.5));
+  const mitte = SAEULE.clone().add(KN.clone().sub(SAEULE).normalize().add(w.clone().sub(SAEULE).normalize()).normalize().multiplyScalar(5.0)); return [KN.clone(), mitte, w, z]; })();   // Sockel der Säule 4,2 m breit: Abstand überall > 3,6 m
+const KAM14 = (() => { const [, , w, z] = P14, vor = z.clone().sub(w).normalize(), quer = V(-vor.z, 0, vor.x); return z.clone().add(vor.multiplyScalar(9)).add(quer.multiplyScalar(2.5)).add(V(0, 1.7, 0)); })();
+sh(23.8, (t) => { const d = t - T14, [p, dir] = aufPfad(P14, ease(kl(d / 0.8))); welt(t, p, { key: 0.8, rim: 1.4, hemi: 0.6 }); HELD.schwertIn("hand"); held(p, Math.atan2(dir.x, dir.z), H.ansturm, t, 2, 1); HELD.leuchten(3.5, 4.5); glanzSw(40); TRUEMMER.setze([]);
   daem(PD, 0, DH.ausholen, t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
-  AURA.setze(Array.from({ length: 24 }, (_, i) => { const s = ((t * 3 + i * 0.11) % 1); return { p: p.clone().add(V(Math.sin(i * 2) * 0.8, 1 + (i % 5) * 0.8, -s * 6)), s: 1.2 * (1 - s), o: 0.7 * (1 - s) }; }));
-  const vor = A(0, 0, 22).sub(KN).normalize(), seit14 = V(-vor.z, 0, vor.x); const kp14 = p.clone().add(vor.clone().multiplyScalar(6.5)).add(seit14.clone().multiplyScalar(2.6)).add(V(0, 3.0, 0)); kam(0, kp14, kp14, p.clone().add(V(0, 2.3, 0)), p.clone().add(V(0, 2.3, 0)), 58);
+  AURA.setze(Array.from({ length: 24 }, (_, i) => { const s = ((t * 3 + i * 0.11) % 1); return { p: p.clone().add(V(Math.sin(i * 2) * 0.8, 1 + (i % 5) * 0.8, 0)).add(dir.clone().multiplyScalar(-s * 6)), s: 1.2 * (1 - s), o: 0.7 * (1 - s) }; }));
+  kam(0, KAM14, KAM14, p.clone().add(V(0, 2.3, 0)), p.clone().add(V(0, 2.3, 0)), 46);
   UE.leeren(); strahlen(t, 1, p.clone().add(V(0, 2.3, 0))); });
 sh(T15, (t) => { const u = ease(an(t, 23.8, T15 + 0.1)); welt(t, ZUSAMMEN, { key: 1.2, rim: 1.8, hemi: 0.8 }); daem(PD, 0, K.mische(DH.ausholen, DH.schlag, u * 0.55), t); DAE.glut(5, 3.2); DAE.hornSpitze.kette.slice(4).forEach(k => { k.visible = false; }); DAE.hornSpitze.sp.visible = false;
   FEUER.setze(Array.from({ length: 30 }, (_, i) => { const s = i / 29, fl = ((t * 2 + i * 0.13) % 1); return { p: K.weltPos(DAE.mitte).lerp(K.weltPos(DAE.spitze), s).add(V(0, 1.5 * fl, 0)), s: 2.5 + 2.5 * fl, o: 0.7 }; }));
