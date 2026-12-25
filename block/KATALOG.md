@@ -398,4 +398,6 @@ Vorlage mit allen Welten: `folge-25/szene.js`. Nur für Folgen mit `B.neuerLook(
 | `polyhaven.py` / `polyhaven.js` | Poly Haven (CC0): HDRI-Licht, Texturen, Modelle; Ablage `assets/polyhaven/`, Herkunft in `quellen.json` | `suche`, `hdri`, `textur`, `modell` · `ladeHDRI`, `ladeTextur`, `ladeModell` |
 | `blender/` | Blender 5.3.1 als Python-Modul: Testfigur (VRM), Testbewegung (FBX), Cycles-Test | `blender/README.md` |
 | `vrm-test/` | Probe der ganzen Kette (Testfigur, Hieb, Steinboden, Nachtlicht) | `FORMAT=quer python3 bogen.py vrm-test 0.5` |
+| `animelook.js` | Sauberer Anime-Look: Umrisse, Toon-Schattierung, Neutral-Tonung, SMAA, Glühen nur bei echtem Leuchten | `animeLook(Wt, {…})`, `toon(obj)`, `verlauf(stufen)`; Vergleich `vrm-anime/` gegen `vrm-test/` |
+| `vrm.js` | Anime-Takt für Figuren | `spiele(vrm, liste, { stufen: 12 })`, `stufe(t, 12)` |
 

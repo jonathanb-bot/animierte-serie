@@ -16,6 +16,29 @@ Ziel: statt Figuren aus Grundkörpern echte 3D-Figuren mit Skelett, echte Bewegu
 Prüfen: `cd block && FORMAT=quer python3 bogen.py vrm-test 0.5`. Ergebnis: Figur lädt, Haltung, Hieb nach vorn, Schatten, Boden – alles richtig.
 Die Testfigur ist absichtlich schlicht (kein Gesicht, keine Haare). Die echten Figuren kommen aus VRoid Studio.
 
+## Der beste Weg: sauberer Anime-Look (25.12., Jonathan: „am effizientesten und am besten, so dass es sehr clean ausschaut“)
+
+Nicht „fotorealistisch“ (dafür fehlen Grafikkarte, Modellierer und Wochen), sondern **sauberer 3D-Anime** wie Guilty Gear Xrd oder Genshin.
+Das läuft in unserer Engine ohne Grafikkarte, ein Bild dauert Sekundenbruchteile, und die Kanten bleiben ruhig. Baustein `block/animelook.js`, Vergleich `block/vrm-test` (vorher) gegen `block/vrm-anime` (nachher).
+
+| Baustein | Was es bringt | Wie |
+|---|---|---|
+| Anime-Schattierung | flache Farben mit harter Schattenkante statt weichem Plastik-Look | VRoid-Figuren bringen MToon mit; Kulissen: `AL.toon(objekt)` |
+| Umrisslinien | klare dunkle Linien an Formkanten, keine Linien im Fotoboden | MToon-Umriss + Comic-Filter, `farbkanten: 0` |
+| ruhige Farben | Haut bleibt Haut statt weiß überstrahlt | Neutral-Tonung statt ACES, Glühen nur bei echtem Leuchten |
+| glatte Kanten | keine Treppen an schrägen Linien | SMAA am Ende der Kette |
+| Anime-Takt | Figuren bewegen sich 12-mal pro Sekunde wie im Anime, Kamera und Effekte bleiben flüssig. Wirkt echter und verzeiht kleine Bewegungsfehler | `VR.spiele(…, { stufen: 12 })` |
+| gemalte Hintergründe (nächster Schritt) | Anime-Hintergründe sind gemalt, nicht fotografiert | Bilder aus ChatGPT (Jonathan macht dort schon die Thumbnails) als Hintergrundebenen, oder ein Mal-Filter auf Poly-Haven-Bildern |
+
+### Weitere geprüfte Möglichkeiten
+
+| Möglichkeit | Bewertung |
+|---|---|
+| KI-Veredelung über vidIQ (MiniMax H3 macht aus unserem 3D-Video einen Anime-Clip) | Größter Qualitätssprung, aber 180 Credits pro 15 s (768p). Am 25.12. waren nur 4 Credits übrig, neue ab 1.1. Nur mit Jonathans OK. |
+| Bewegungen aus eigenem Video (Rokoko Vision, DeepMotion) | Gut für Spezialbewegungen, die Mixamo nicht hat. Kostenlose Stufen mit kleinem Monatskontingent, Lizenz für kommerzielle Nutzung vorher prüfen. |
+| Bewegungen aus Text (NVIDIA Kimodo, Tencent HY-Motion) | Offen verfügbar, braucht aber eine Grafikkarte, Lizenzen prüfen. Später. |
+| Fotorealismus mit Blender Cycles | Zu langsam ohne Grafikkarte (geschätzt 1–3 min pro Bild) und nicht „clean“ im Anime-Sinn. Blender nur zum Umwandeln und Vorbereiten. |
+
 ## Was Jonathan tun muss
 
 ### 1. Die Hauptfigur in VRoid Studio bauen (ca. 30–60 Minuten)
@@ -70,14 +93,15 @@ Mehr ist nicht nötig. Sobald Figur und Bewegungen da sind, baue ich daraus den 
 ## Für Claude: so wird damit gebaut
 
 ```js
-const VR = await import("../vrm.js"), PH = await import("../polyhaven.js");
+const VR = await import("../vrm.js"), PH = await import("../polyhaven.js"), AL = await import("../animelook.js");
+AL.animeLook(Wt); AL.toon(kulisse);                                   // sauberer Anime-Look (einmal oben)
 const held = await VR.ladeVRM("../modelle/held.vrm"); Wt.scene.add(held.scene);
 held.scene.scale.setScalar(4.4 / VR.groesse(held));                  // auf Zielgröße bringen (VRoid: ~1,6 m)
 const hieb = await VR.ladeMixamo("../bewegungen/hieb1.fbx", held);
 const licht = await PH.ladeHDRI(Wt.renderer, "../assets/polyhaven/hdri/moonless_golf_1k.hdr");
 sh(4.0, (t) => {
   Wt.scene.environment = licht.umgebung;
-  VR.spiele(held, [[hieb, t - 2.6]]);                                // Bewegung zur Zeit t (kein Takt, jedes Bild einzeln)
+  VR.spiele(held, [[hieb, t - 2.6]], { stufen: 12 });                 // Bewegung zur Zeit t, im Anime-Takt (12 Bilder/s)
   VR.drehe(held, "head", [0, 0.2, 0]);                               // Feinschliff über der Bewegung
   VR.gesicht(held, { angry: 0.7, blink: VR.blinzeln(t) }); VR.blick(held, CAM.position);
   VR.bild(held, t);                                                  // immer zuletzt: Skelett, Gesicht, Haarphysik

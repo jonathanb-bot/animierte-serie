@@ -29,9 +29,9 @@ const normalRT = new THREE.WebGLRenderTarget(W, H, { depthTexture: new THREE.Dep
 const normalMat = new THREE.MeshNormalMaterial();
 export const comic = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, tNormal: { value: normalRT.texture }, tWelt: { value: normalRT.depthTexture }, tTiefe: { value: null }, uPx: { value: new THREE.Vector2(1 / W, 1 / H) },
-    uNear: { value: 0.1 }, uFar: { value: 3000 }, uAn: { value: 0 }, uSat: { value: 1.38 }, uKon: { value: 1.12 }, uLinie: { value: 2.0 }, uDebug: { value: 0 } },
+    uNear: { value: 0.1 }, uFar: { value: 3000 }, uAn: { value: 0 }, uSat: { value: 1.38 }, uKon: { value: 1.12 }, uLinie: { value: 2.0 }, uDebug: { value: 0 }, uFarbkante: { value: 0.75 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse, tNormal, tWelt, tTiefe; uniform vec2 uPx; uniform float uNear, uFar, uAn, uSat, uKon, uLinie, uDebug; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse, tNormal, tWelt, tTiefe; uniform vec2 uPx; uniform float uNear, uFar, uAn, uSat, uKon, uLinie, uDebug, uFarbkante; varying vec2 vUv;
     float lin(float z){ float n = z * 2. - 1.; return (2. * uNear * uFar) / (uFar + uNear - n * (uFar - uNear)); }
     float wl(vec2 o){ return lin(texture2D(tWelt, vUv + o).x); }
     vec3 nn(vec2 o){ return texture2D(tNormal, vUv + o).xyz * 2. - 1.; }
@@ -48,7 +48,7 @@ export const comic = new ShaderPass({
       float gx = g[2] + 2. * g[5] + g[8] - g[0] - 2. * g[3] - g[6], gy = g[6] + 2. * g[7] + g[8] - g[0] - 2. * g[1] - g[2];
       float ec = smoothstep(0.55, 1.2, length(vec2(gx, gy)));
       float weit = 1. - smoothstep(60., 260., d0), himmel = step(uFar * 0.9, d0);
-      float linie = max(max(ed, enn * weit), ec * 0.75 * weit) * (1. - fig) * (1. - himmel * (1. - ed));
+      float linie = max(max(ed, enn * weit), ec * uFarbkante * weit) * (1. - fig) * (1. - himmel * (1. - ed));
       if (uDebug > 0.5) { gl_FragColor = vec4(fig, ed, ec, 1.); return; }
       c.rgb = mix(c.rgb, vec3(0.035, 0.03, 0.045), clamp(linie, 0., 1.) * 0.88);
       gl_FragColor = c; }` });

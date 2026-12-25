@@ -5,6 +5,7 @@ import * as B from "../folge.js";
 await B.laden(); const { DAUER } = B.F;
 const { V, sh, kamera, Wt, THREE } = B; const VR = await import("../vrm.js");
 const A = (x, y, z) => V(24000 + x, y, -24000 + z);   // weit weg von der Blockstadt
+const ANIME = window.ANIME === true, TAKT = ANIME ? 12 : 0;   // vrm-anime/ setzt den sauberen Anime-Look (Vergleich vorher/nachher)
 
 // Bühne: Boden, ein paar Bezugsklötze, Licht
 const buehne = new THREE.Group(); Wt.scene.add(buehne);
@@ -19,6 +20,7 @@ const fig = await VR.ladeVRM("../modelle/testfigur.vrm"); Wt.scene.add(fig.scene
 const hieb = await VR.ladeMixamo("../bewegungen/test_hieb.fbx", fig);
 const H = VR.groesse(fig);
 Wt.schattenAn();
+if (ANIME) { const AL = await import("../animelook.js"); AL.animeLook(Wt); AL.toon(buehne); }
 
 const licht = (ziel) => { Wt.scene.environment = hdri.umgebung; Wt.scene.environmentIntensity = 1.2; Wt.himmel.visible = false; Wt.boden.visible = false; Wt.scene.background = new THREE.Color("#1b2030"); Wt.scene.fog.color.set("#1b2030"); Wt.scene.fog.density = 0.01;
   Wt.hemi.intensity = 0.9; Wt.hemi.color.set("#c8d4ff"); Wt.hemi.groundColor.set("#3a3030"); Wt.mondLicht.intensity = 0;
@@ -29,14 +31,14 @@ const mitte = A(0, H * 0.55, 0);
 // 1) eigene Haltung: Arme gesenkt, leicht in den Knien, Kopf zur Kamera, Blinzeln
 sh(2.0, (t) => { licht(mitte);
   VR.haltung(fig, { leftUpperArm: [0, 0, -1.15], rightUpperArm: [0, 0, 1.15], leftLowerArm: [0, 0.35, 0], rightLowerArm: [0, -0.35, 0], spine: [0.05, 0, 0],
-    leftUpperLeg: [-0.18, 0, 0.04], rightUpperLeg: [-0.1, 0, -0.04], leftLowerLeg: [0.3, 0, 0], rightLowerLeg: [0.2, 0, 0], head: [0, 0.25 * Math.sin(t * 1.5), 0] });
+    leftUpperLeg: [-0.18, 0, 0.04], rightUpperLeg: [-0.1, 0, -0.04], leftLowerLeg: [0.3, 0, 0], rightLowerLeg: [0.2, 0, 0], head: [0, 0.25 * Math.sin(VR.stufe(t, TAKT) * 1.5), 0] });
   VR.gesicht(fig, { blink: VR.blinzeln(t) }); VR.bild(fig, t);
   kamera.fahrt(t / 2.0, A(1.6, 1.3, 3.6), A(1.2, 1.25, 3.2), mitte, mitte, 40); });
 // 2) Test-Hieb (Mixamo-Format) von der Seite: der rechte Arm holt nach hinten aus und schlägt nach vorn (+z)
-sh(3.6, (t) => { licht(mitte); VR.spiele(fig, [[hieb, (t - 2.0) * 0.95]]); VR.bild(fig, t);
+sh(3.6, (t) => { licht(mitte); VR.spiele(fig, [[hieb, (t - 2.0) * 0.95]], { stufen: TAKT }); VR.bild(fig, t);
   kamera.fahrt(0, A(4.2, 1.2, 0.4), A(4.2, 1.2, 0.4), mitte, mitte, 40); });
 // 3) derselbe Hieb von vorn
-sh(DAUER + 5, (t) => { licht(mitte); VR.spiele(fig, [[hieb, (t - 3.6) * 1.4]]); VR.bild(fig, t);
+sh(DAUER + 5, (t) => { licht(mitte); VR.spiele(fig, [[hieb, (t - 3.6) * 1.4]], { stufen: TAKT }); VR.bild(fig, t);
   kamera.fahrt(0, A(0.6, 1.3, 3.8), A(0.6, 1.3, 3.8), mitte, mitte, 40); });
 
 B.start({ untertitel: false });

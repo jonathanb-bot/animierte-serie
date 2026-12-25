@@ -88,6 +88,15 @@ while off < len(d):
 g = json.loads(ch[0][1]); idx = {nd.get("name"): i for i, nd in enumerate(g["nodes"])}
 fehlt = [n for n in K if n not in idx]; assert not fehlt, f"Knochen fehlen im Export: {fehlt}"
 g.setdefault("extensionsUsed", []).append("VRMC_vrm")
+# Anime-Schattierung wie bei VRoid-Figuren: MToon mit harter Schattenkante und dünnem dunklem Umriss
+g["extensionsUsed"].append("VRMC_materials_mtoon")
+for m in g.get("materials", []):
+    farbe = m.get("pbrMetallicRoughness", {}).get("baseColorFactor", [1, 1, 1, 1])
+    m.setdefault("extensions", {})["VRMC_materials_mtoon"] = {
+        "specVersion": "1.0", "transparentWithZWrite": False, "renderQueueOffsetNumber": 0,
+        "shadeColorFactor": [c * 0.5 for c in farbe[:3]], "shadingShiftFactor": -0.05, "shadingToonyFactor": 0.92, "giEqualizationFactor": 0.9,
+        "parametricRimColorFactor": [0, 0, 0], "rimLightingMixFactor": 1.0, "parametricRimFresnelPowerFactor": 5.0, "parametricRimLiftFactor": 0.0,
+        "outlineWidthMode": "worldCoordinates", "outlineWidthFactor": 0.0045, "outlineColorFactor": [0.04, 0.035, 0.05], "outlineLightingMixFactor": 0.0}
 g.setdefault("extensions", {})["VRMC_vrm"] = {
   "specVersion": "1.0",
   "meta": {"name": "Testfigur", "version": "1", "authors": ["Claude (für Jonathan)"], "licenseUrl": "https://vrm.dev/licenses/1.0/",

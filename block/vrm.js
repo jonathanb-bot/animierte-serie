@@ -120,12 +120,14 @@ export async function ladeMixamo(url, vrm, { name } = {}) {
 
 // Bewegungen zu einer bestimmten Zeit zeigen (keine Uhr, jedes Bild einzeln berechenbar):
 // V.spiele(vrm, [[clip, zeitInDerBewegung, gewicht = 1, schleife = false], …]). Mehrere Einträge werden gemischt (Gewichte).
-export function spiele(vrm, liste) {
+// { stufen: 12 } = Anime-Takt: die Figur bewegt sich nur 12-mal pro Sekunde („on twos“), Kamera und Effekte bleiben flüssig.
+export const stufe = (zeit, stufen) => (stufen ? Math.floor(zeit * stufen + 1e-6) / stufen : zeit);
+export function spiele(vrm, liste, { stufen = 0 } = {}) {
   const z = vrm.__z; if (!z.mixer) z.mixer = new THREE.AnimationMixer(vrm.scene);
   vrm.humanoid.resetNormalizedPose(); z.mixer.stopAllAction();
-  for (const [clip, zeit, gewicht = 1, schleife = false] of liste) {
+  for (let [clip, zeit, gewicht = 1, schleife = false] of liste) {
     const a = z.mixer.clipAction(clip); a.reset(); a.setLoop(schleife ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); a.clampWhenFinished = true;
-    a.setEffectiveWeight(gewicht); a.play(); a.time = schleife ? ((zeit % clip.duration) + clip.duration) % clip.duration : Math.max(0, Math.min(clip.duration - 1e-4, zeit));
+    zeit = stufe(zeit, stufen); a.setEffectiveWeight(gewicht); a.play(); a.time = schleife ? ((zeit % clip.duration) + clip.duration) % clip.duration : Math.max(0, Math.min(clip.duration - 1e-4, zeit));
   }
   z.mixer.update(0);
 }
