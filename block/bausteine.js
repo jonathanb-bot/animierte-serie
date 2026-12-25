@@ -53,6 +53,8 @@ export const unserHaus = ({ tuerFarbe = "#c83a3a" } = {}) => { const VS = Al.VOR
   return { g: k, HZ, breite, tiefe, H, front, VOR, VP, VS, VG, GK, nachbarn, tuerAuf: (a) => { g.rotation.y = Math.PI / 2 - a * 2.7; } }; };
 
 // ---------- Zimmer-Baukasten ----------
+// ACHTUNG Kamera nah an der vorderen Bodenkante: Liegt eine Bodenecke genau auf Höhe der Kameraebene, zeichnet der Software-Renderer 1–8 Bilder lang ein falsches Boden-Dreieck
+// (Füße abgeschnitten, b30 25.12.). Kamera so weit hinten lassen, dass y·sin(Neigung) deutlich größer ist als (Bodenkante z − Kamera z), Prüfung: block/blitzer.py + Bilder ansehen.
 export const raumBau = (x, z, Bb, T, Hh, wand, boden) => { const g = new THREE.Group(); g.position.set(x, 0, z); Wt.scene.add(g); const bo = box(Bb, 0.2, T, std({ color: boden, roughness: 0.7 })); bo.position.y = -0.1; g.add(bo);
   const de = box(Bb, 0.2, T, std({ color: "#f4f2ee", roughness: 0.9 })); de.position.y = Hh + 0.1; g.add(de); const wm = std({ color: wand, roughness: 0.9 }), lm = std({ color: "#ffffff", roughness: 0.6 });
   for (const [w, xx, zz, ry] of [[Bb, 0, -T / 2, 0], [T, -Bb / 2, 0, Math.PI / 2], [T, Bb / 2, 0, Math.PI / 2], [Bb, 0, T / 2, 0]]) { const m = box(w, Hh, 0.3, wm); m.position.set(xx, Hh / 2, zz); m.rotation.y = ry; g.add(m); const l = box(w, 0.3, 0.4, lm); l.position.set(xx, 0.15, zz); l.rotation.y = ry; g.add(l); }
