@@ -69,6 +69,8 @@ for (const id of H.HORROR_IDS) { let obj = null; E["horror-" + id] = { gruppe: "
 // Varianten (07.12., Folge 12): Gemüsesorten, Gemüsestand
 for (const art of ["karotte", "brokkoli", "gurke", "tomate", "rosenkohl"]) { let obj = null; E["objekt-gemuese-" + art] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.gemuese({ art }); imStudio(obj); } }; }
 { let obj = null; E["objekt-marktstand-gemuese"] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.marktstand({ name: "GEMÜSE", markise: ["#ffffff", "#3aa84a"], ware: "gemuese" }); imStudio(obj); } }; }
+{ let obj = null; E["objekt-losrad"] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.losrad(); obj.userData.klappe(0.6); obj.scale.setScalar(0.35); imStudio(obj); } }; }
+{ let obj = null; E["objekt-pappkarton"] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.pappkarton(); obj.userData.tuer(0.7); obj.scale.setScalar(0.6); imStudio(obj); } }; }
 for (const typ of ["smart", "impala", "charger", "jesko", "klein"]) { let obj = null; E["objekt-crashauto-" + typ] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || O.crashauto({ typ }); imStudio(obj); } }; }
 for (const [n, bau] of Object.entries(O.ALLE)) { let obj = null; E["objekt-" + n] = { gruppe: "Objekte (objekte.js)", zeige: () => { obj = obj || bau(); imStudio(obj); } }; }
 for (const n of Object.keys(F)) E["figur-" + n] = { gruppe: "Figuren", zeige: () => { halter.clear(); const f = FIG[n]; f.visible = true; f.position.copy(STUDIO); f.rotation.set(0, -0.35, 0); Fg.pose(f, { armR: 0.3, ges: "froh" });

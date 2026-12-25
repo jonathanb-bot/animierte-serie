@@ -13,14 +13,15 @@
 > **Übergang:** w01 (So 27.12., `--tag 2026-12-27`) bauen die Läufe Mi 23.12. (Stimme nur, falls Gemini-Kontingent da ist), Do 24.12. und Fr 25.12., Reserve Sa 26.12.;
 > q07 (Silvester!) am Mo 28.12. + Di 29.12., Reserve Mi 30.12., für **Do 31.12. vormittags** (`--tag 2026-12-31 --uhr 11:00`).
 > **Neue Pflicht-Regeln aus den Zahlen vom 23.12.:** `quer/analyse/retention.md` → „Muster“ (Anfang ohne Rückblende, Steigerung vor 1:35, keine Aufzählung um 3:15, Schluss höchstens 15 s).
-> **Stand q07 (Lauf Do 24.12.):** Ideen, Beat-Sheet `block/quer-q07/plan.md`, Drehbuch `zeilen.py` (110 Zeilen, 1365 Wörter) und `quer/folgen.json` fertig.
-> Stimme zur Hälfte: Gemini-Kontingent (7 Schlüssel) nach 15 Abschnitten leer. **Nächster Lauf zuerst den Cache holen**, dann ohne neue Anfragen weiter:
-> `git fetch origin cache-q07-stimme && git show origin/cache-q07-stimme:q07-tts-cache.tar.xz > /tmp/c.tar.xz && mkdir -p .cache/tts && tar -xJf /tmp/c.tar.xz -C .cache/tts`,
-> dann `cd block && VERSUCHE=1 python3 lang.py quer-q07`. Erzähler-Abschnitte 1, 8, 13, 15 lagen bei 114–150 Hz (Ziel 130 ± 1,5 HT): anhören, bei Bedarf
-> nur deren Cache-Datei löschen und neu anfragen. Herr Stempel (Rasalgethi) ist eine neue Stimme – vor dem Schnitt anhören. Danach Branch `cache-q07-stimme` löschen.
+> **Stand q07 (Lauf Fr 25.12.):** Stimme FERTIG (`block/quer-q07/plan_final.json`, `stimme_final.wav`, 7:58 min, 110 Zeilen, alle Wortzahlen ok).
+> Erzähler-Abschnitte 21 (112 Hz, ruhige Zeile „meine eigene Mama aus der Stadt geworfen“) und 27 (118 Hz) blieben nach 3 Versuchen knapp unter dem Fenster – so gelassen.
+> Figurenstimmen per Spracherkennung geprüft (Stempel/Rasalgethi klar und verständlich). Neu in `objekte.js`: `O.losrad()` (goldene Lostrommel, `dreh`, `klappe`,
+> `druck`, `wirbel`, Metallkarte am Magneten, Knopf oben) und `O.pappkarton()` (Karton-Zuhause mit Tür, Fenster, Decke, Kerze, Blechdose `userData.dose`),
+> Vorschau `node block/katalog_bilder.cjs objekt-losrad,objekt-pappkarton`. **Nächster Lauf (Mo 28.12., Sa 26.12. als Reserve erlaubt): Schritt 6 Szenen** (`block/quer-q07/szene.js`,
+> Vorlage `block/quer-q06n/szene.js`, Kiosk-Platz `K.kiosk()`, Rathaus wie in KATALOG „Rathaus“).
 > In die Beschreibung immer „Weiterschauen:“ mit dem Link zur stärksten Folge (zurzeit q03: https://youtu.be/Qm7N0_U6aAE).
 
-> **NÄCHSTE FOLGE = WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 9:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
+> *(erledigt: w01 ist für So 27.12. eingeplant)* **WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 9:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
 
 > **NEUE ERZÄHLERSTIMME ZUBENELGENUBI (Jonathan 20.12., Issue #60):** In allen neuen Folgen (Blockstadt DE + EN, Querformat) spricht der Erzähler („ich“, cooler Junge) Gemini „Zubenelgenubi“ (lässig, verschmitzt, schnell, Ziel 130 Hz ± 1,5 HT, nur Auswahl, nie bearbeiten #41) statt Puck – automatisch in `block/stimme.py`. Ersetzt #47 für neue Folgen; alte Blockfiguren-Folgen behalten Puck (`ERZAEHLER=puck`). Geschichts-Folgen weiter Orus, Figurenstimmen unverändert.
 

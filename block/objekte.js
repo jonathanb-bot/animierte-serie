@@ -1201,3 +1201,105 @@ export const pizzakarton = ({ text = "PIZZA" } = {}) => { const g = new THREE.Gr
 export const pizzastapel = ({ n = 10, text = "PIZZA", saat = 5 } = {}) => { const g = new THREE.Group(), r = zufall(saat);
   for (let i = 0; i < n; i++) { const p = pizzakarton({ text }); p.position.set((r() - 0.5) * 0.08, i * 0.205, (r() - 0.5) * 0.08); p.rotation.y = (r() - 0.5) * 0.25; g.add(p); } return g; };
 Object.assign(ALLE, { vertrag, pizzakarton, pizzastapel });
+
+// Losrad (q07 „Silvester-Los“, 25.12.): goldene Lostrommel auf einem Gestell, ca. 3,3 Figuren hoch (≈ „sechs Meter“), voller Karten.
+// Trommel = Drahtkorb (Ringe + Stäbe + leicht durchsichtige Hülle), dreht um die x-Achse (userData.dreh(winkel)), Klappe auf der Hülle
+// (userData.klappe(0…1)), roter Knopf ganz oben (userData.knopf, userData.druck(0…1)), Schildfläche vorne am Sockel (userData.schildPos).
+// Innen: Instanz-Karten (userData.karten), ganz unten am Magneten die Metallkarte (userData.metall, im Trommel-System, dreht mit).
+// Maße (Gruppe unskaliert): Achse y = 7,6, Trommel-Radius 4,2, Länge 7; vorne = +z.
+export const losrad = ({ n = 420 } = {}) => {
+  const g = new THREE.Group(), gold = new THREE.MeshStandardMaterial({ color: "#e8b83a", metalness: 0.75, roughness: 0.28 }), dunkel = new THREE.MeshStandardMaterial({ color: "#a8741a", metalness: 0.6, roughness: 0.4 });
+  const AY = 7.6, R = 4.2, L = 7;
+  // Sockel mit Treppe vorne und Schildfläche
+  an(g, rb(11, 1.2, 7.4, 0.2, mat("#7a2030", 0.6)), 0, 0.6, 0);
+  an(g, rb(11.4, 0.25, 7.8, 0.08, gold), 0, 1.25, 0);
+  // Gestell: je Seite zwei schräge Stützen (A-Form) + Querholm, Lager
+  for (const sx of [-1, 1]) { const x = sx * (L / 2 + 0.7);
+    for (const sz of [-1, 1]) { const s = an(g, rb(0.55, 7.2, 0.55, 0.12, gold), x, 1.3 + 3.4, sz * 1.5); s.rotation.x = -sz * 0.28; }
+    an(g, rb(0.7, 1.0, 1.1, 0.15, dunkel), x, AY, 0);
+    const kap = an(g, zyl(0.55, 0.55, 0.5, gold, 20), x, AY, 0); kap.rotation.z = Math.PI / 2; }
+  // Trommel
+  const tr = new THREE.Group(); tr.position.y = AY; g.add(tr);
+  for (const x of [-L / 2, -L / 6, L / 6, L / 2]) { const r = an(tr, new THREE.Mesh(new THREE.TorusGeometry(R, x === -L / 2 || x === L / 2 ? 0.24 : 0.13, 10, 48), gold), x, 0, 0); r.rotation.y = Math.PI / 2; }
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const s = an(tr, zyl(0.09, 0.09, L, gold, 8), 0, Math.sin(a) * R, Math.cos(a) * R); s.rotation.z = Math.PI / 2; }
+  for (const sx of [-1, 1]) { for (let i = 0; i < 6; i++) { const sp = an(tr, rb(0.12, R * 2 - 0.3, 0.12, 0.04, gold), sx * L / 2, 0, 0); sp.rotation.x = i / 6 * Math.PI; }
+    const nabe = an(tr, zyl(0.7, 0.7, 0.4, dunkel, 20), sx * L / 2, 0, 0); nabe.rotation.z = Math.PI / 2; }
+  const huelle = an(tr, new THREE.Mesh(new THREE.CylinderGeometry(R - 0.05, R - 0.05, L, 48, 1, true), new THREE.MeshPhysicalMaterial({ color: "#fff2c8", roughness: 0.08, transmission: 0, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })), 0, 0, 0);
+  huelle.rotation.z = Math.PI / 2; huelle.renderOrder = 2;
+  // Klappe (vorne auf der Hülle, Scharnier oben)
+  const kl = new THREE.Group(); kl.position.set(0, 1.25, R + 0.02); tr.add(kl);
+  const kb = new THREE.Group(); kl.add(kb);
+  an(kb, rb(2.4, 0.16, 0.16, 0.05, gold), 0, 0, 0); an(kb, rb(2.4, 0.16, 0.16, 0.05, gold), 0, -2.4, 0); an(kb, rb(0.16, 2.4, 0.16, 0.05, gold), -1.2, -1.2, 0); an(kb, rb(0.16, 2.4, 0.16, 0.05, gold), 1.2, -1.2, 0);
+  const kg = an(kb, new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), new THREE.MeshPhysicalMaterial({ color: "#fff2c8", roughness: 0.1, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })), 0, -1.2, 0.02);
+  an(kb, kugel(0.16, dunkel, 10), 0.9, -2.2, 0.15);
+  // Karten innen (dicht gepackt im unteren Teil, drehen mit)
+  const r = zufall(23), farben = ["#ffffff", "#f8e8b0", "#ffd8d8", "#d8ecff", "#e0ffd8", "#f0e0ff"];
+  const kartGeo = new THREE.BoxGeometry(0.9, 0.04, 0.6), km = new THREE.MeshStandardMaterial({ roughness: 0.75 });
+  const im = new THREE.InstancedMesh(kartGeo, km, n); const lage = [];
+  for (let i = 0; i < n; i++) { let y, z; do { const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * (R - 0.45); y = Math.sin(a) * rr; z = Math.cos(a) * rr; } while (y > -R * 0.05 + (r() - 0.5) * 1.2);
+    lage.push([(r() - 0.5) * (L - 0.8), y, z, r() * 6.28, r() * 6.28, r() * 6.28]); im.setColorAt(i, new THREE.Color(farben[i % farben.length])); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s1 = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+  const kartenSetzen = (wirbel = 0, t = 0) => { for (let i = 0; i < n; i++) { const [x, y, z, a, b, c] = lage[i]; const w = wirbel * (i % 7 / 7 + 0.3);
+      const ang = Math.atan2(y, z) + w * Math.sin(t * 1.3 + i), rr = Math.hypot(y, z) * (1 - 0.25 * wirbel * Math.abs(Math.sin(t * 2 + i)));
+      p.set(x + w * 0.4 * Math.sin(t * 3 + i), Math.sin(ang) * rr, Math.cos(ang) * rr); e.set(a + w * t * 3, b, c + w * t * 2); q.setFromEuler(e); m4.compose(p, q, s1); im.setMatrixAt(i, m4); }
+    im.instanceMatrix.needsUpdate = true; };
+  kartenSetzen(0); im.instanceColor.needsUpdate = true; tr.add(im);
+  // Magnet + Metallkarte ganz unten innen
+  const mag = new THREE.Group(); mag.position.set(-1.6, -R + 0.35, 0); tr.add(mag);
+  const hu = an(mag, new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.16, 10, 20, Math.PI), mat("#d8262e", 0.5)), 0, 0.1, 0); hu.rotation.set(Math.PI / 2, 0, Math.PI);
+  for (const sx of [-0.42, 0.42]) an(mag, bx(0.32, 0.1, 0.34, metall("#c8ccd4")), sx, 0.12, 0);
+  const metallKarte = an(mag, rb(1.3, 0.06, 0.85, 0.04, new THREE.MeshStandardMaterial({ color: "#d8dce4", metalness: 0.95, roughness: 0.15 })), 0, 0.32, 0);
+  // Knopf ganz oben auf einem Bügel über der Trommel
+  const bh = AY + R + 1.5;
+  for (const sx of [-1, 1]) an(g, rb(0.35, bh - AY - 0.2, 0.35, 0.1, gold), sx * (L / 2 + 0.7), (AY + bh) / 2, 0);
+  an(g, rb(L + 1.75, 0.4, 0.5, 0.12, gold), 0, bh, 0);
+  an(g, rb(1.2, 0.5, 1.2, 0.15, dunkel), 0, bh + 0.45, 0);
+  const knopf = an(g, new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: "#e81a2a", roughness: 0.25, clearcoat: 0.9 })), 0, bh + 0.7, 0);
+  g.userData = { trommel: tr, karten: im, metall: metallKarte, magnet: mag, knopf, klappeGruppe: kl, AY, R, L, knopfY: bh + 0.7,
+    schildPos: new THREE.Vector3(0, 0.62, 3.75), schildHoch: new THREE.Vector3(0, bh + 1.9, 0),
+    dreh: (w) => { tr.rotation.x = w; }, klappe: (o) => { kb.rotation.x = -1.9 * o; }, druck: (d) => { knopf.scale.y = 1 - 0.6 * d; }, wirbel: kartenSetzen };
+  return g;
+};
+
+// Pappkarton-Zuhause (q07, 25.12.): große Umzugskiste (≈ 1,5 Figuren hoch), offene Deckelklappen, ausgeschnittenes Fenster mit
+// Stoffvorhang, Tür-Lasche vorne (userData.tuer(0…1)), Klebeband, „ZERBRECHLICH“-Pfeile, innen Decke + Kerze; Blechdose einzeln
+// (userData.dose, kann in eine Hand). Vorne = +z, Boden y 0, innen frei bis x ±3,6 / z ±2,6.
+export const pappkarton = ({ breite = 8, tiefe = 6, hoehe = 6.2 } = {}) => {
+  const g = new THREE.Group(), papp = mat("#c8955a", 0.92), dunkel = mat("#a8763e", 0.95), innen = mat("#8a5e30", 0.95), band = mat("#d8b878", 0.6);
+  const W = breite, D = tiefe, H = hoehe, d = 0.12;
+  an(g, bx(W, H, d, papp), 0, H / 2, -D / 2);                       // Rückwand
+  for (const sx of [-1, 1]) an(g, bx(d, H, D, dunkel), sx * W / 2, H / 2, 0);   // Seiten
+  // Vorderwand mit Türöffnung (2,6 breit, 4,4 hoch) und Fenster rechts
+  const TB = 2.6, TH = 4.4, tx = -1.4;
+  an(g, bx((W / 2 + tx) - TB / 2, H, d, papp), (-W / 2 + (tx - TB / 2)) / 2, H / 2, D / 2);
+  const rx0 = tx + TB / 2, rbreit = W / 2 - rx0; const FX = rx0 + rbreit / 2, FB = 1.8, FH = 1.4, FY = 3.6;
+  an(g, bx(rbreit, FY - FH / 2, d, papp), FX, (FY - FH / 2) / 2, D / 2);
+  an(g, bx(rbreit, H - FY - FH / 2, d, papp), FX, H - (H - FY - FH / 2) / 2, D / 2);
+  for (const sx of [-1, 1]) an(g, bx((rbreit - FB) / 2, FH, d, papp), FX + sx * (FB / 2 + (rbreit - FB) / 4), FY, D / 2);
+  an(g, bx(TB, H - TH, d, papp), tx, TH + (H - TH) / 2, D / 2);
+  an(g, bx(W, 0.06, D, innen), 0, 0.03, 0);                           // Boden (Pappe)
+  // Vorhang im Fenster (rot kariert = Geschirrtuch) und Innenseite dunkler
+  const vh = an(g, new THREE.Mesh(new THREE.PlaneGeometry(FB * 0.55, FH), mat("#c83a3a", 0.9)), FX - FB * 0.22, FY, D / 2 - 0.1); vh.material.side = THREE.DoubleSide;
+  an(g, bx(W - 0.3, H - 0.2, 0.04, innen), 0, H / 2, -D / 2 + 0.1);
+  // Deckelklappen schräg nach außen
+  for (const [w, l, x, z, rx, rz] of [[W, D / 2, 0, -D / 2, -0.5, 0], [W, D / 2, 0, D / 2, 0.55, 0], [D, D / 2, -W / 2, 0, 0, 0.6], [D, D / 2, W / 2, 0, 0, -0.45]]) {
+    const k = new THREE.Group(); k.position.set(x, H, z); g.add(k); const p = an(k, bx(rz ? d : w, 0.02 + (rz ? w : d) * 0 + (rz ? 0 : 0), rz ? w : d, papp), 0, 0, 0);
+    p.geometry.dispose(); p.geometry = rz ? new THREE.BoxGeometry(l, d, w) : new THREE.BoxGeometry(w, d, l); p.position.set(rz ? Math.sign(x) * l / 2 : 0, 0, rz ? 0 : Math.sign(z) * l / 2);
+    k.rotation.x = rx ? -Math.sign(z) * (Math.PI / 2 - Math.abs(rx) * 1.6) * 0 + (z < 0 ? 0.9 : -0.9) * (rx ? 1 : 0) : 0; k.rotation.z = rz ? (x < 0 ? -1 : 1) * 0.9 : 0; }
+  // Klebeband und Aufdruck
+  an(g, bx(0.5, H + 0.01, 0.01, band), W / 2 - 1.0, H / 2, D / 2 + 0.07);
+  const schrift = tex(512, 256, (x, w, h) => { x.fillStyle = "#c8955a"; x.fillRect(0, 0, w, h); x.fillStyle = "#3a2410"; x.font = "900 70px sans-serif"; x.textAlign = "center"; x.fillText("↑↑ OBEN", w / 2, 100); x.font = "800 46px sans-serif"; x.fillText("ZERBRECHLICH", w / 2, 190); });
+  an(g, new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshStandardMaterial({ map: schrift, roughness: 0.92 })), -W / 2 - 0.07, 4.4, 0).rotation.y = -Math.PI / 2;
+  // Tür-Lasche (Scharnier links)
+  const tuer = new THREE.Group(); tuer.position.set(tx - TB / 2, 0, D / 2 + 0.02); g.add(tuer); an(tuer, bx(TB, TH, d, papp), TB / 2, TH / 2, 0);
+  // Innen: Decke, Kissen, Kerze im Glas
+  const decke = an(g, rb(3.4, 0.35, 2.6, 0.15, mat("#3a6ac8", 0.9)), -1.6, 0.2, -1.2); decke.rotation.y = 0.1;
+  an(g, rb(1.2, 0.45, 0.8, 0.2, mat("#f4e8d0", 0.9)), -2.6, 0.45, -2.1);
+  const kerze = an(g, zyl(0.14, 0.14, 0.5, mat("#f8f0e0", 0.6), 12), 2.2, 0.3, -1.8);
+  an(g, kugel(0.08, leucht(1.6, 1.1, 0.4), 8), 2.2, 0.62, -1.8);
+  // Blechdose (Familienkasse)
+  const dose = new THREE.Group(); an(dose, zyl(0.32, 0.32, 0.55, metall("#b8bcc4"), 18), 0, 0.275, 0); an(dose, zyl(0.34, 0.34, 0.08, metall("#d8262e"), 18), 0, 0.57, 0);
+  dose.position.set(1.2, 0.06, -0.6); g.add(dose);
+  g.userData = { tuer: (o) => { tuer.rotation.y = -1.9 * o; }, dose, kerze, innen: { x: W / 2 - 0.4, z: D / 2 - 0.4 }, tuerPos: new THREE.Vector3(tx, 0, D / 2), fenster: new THREE.Vector3(FX, FY, D / 2) };
+  return g;
+};
