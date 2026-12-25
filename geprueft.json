@@ -2724,6 +2724,12 @@
    "bild_s": 71.03,
    "ton_s": 71.02,
    "lufs": -15.0
+  },
+  "taeglich/block-b30.mp4": {
+   "ok": true,
+   "bild_s": 72.33,
+   "ton_s": 72.32,
+   "lufs": -18.0
   }
  },
  "serien": {
@@ -3272,6 +3278,10 @@
   "block-b29-en": {
    "titel": "In my town, it rains money once a year",
    "datei": "taeglich/block-b29-en.mp4"
+  },
+  "block-b30": {
+   "titel": "1582 fehlen zehn Tage im Kalender",
+   "datei": "taeglich/block-b30.mp4"
   }
  },
  "taeglich_staffeln": {
