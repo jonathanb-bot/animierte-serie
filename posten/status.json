@@ -14722,5 +14722,23 @@
   "konto": "storys4youytube",
   "http": 201,
   "am": "2026-12-25T09:09:14.877Z"
+ },
+ "taeglich-tiktok-en-b30": {
+  "ok": false,
+  "zeit": "2027-01-01T03:48:00",
+  "pruefung": "Video nicht abrufbar (HTTP 503)",
+  "am": "2026-12-25T09:09:43.291Z"
+ },
+ "taeglich-insta-en-b30": {
+  "ok": false,
+  "zeit": "2026-12-31T19:29:00",
+  "pruefung": "Video nicht abrufbar (HTTP 503)",
+  "am": "2026-12-25T09:09:43.321Z"
+ },
+ "taeglich-yt-en-b30": {
+  "ok": false,
+  "zeit": "2026-12-31T20:07:00",
+  "pruefung": "Video nicht abrufbar (HTTP 503)",
+  "am": "2026-12-25T09:09:43.333Z"
  }
 }
