@@ -1,2 +1,39 @@
   Geschichts-Folge: neutraler Erzähler Orus (Jonathan 16.12.)
     Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.3 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 36)
+  Abschnitt 1 Versuch 1: F0 124 Hz, Spanne 16.8 HT, Wert 0.54
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 21.6 s abgeschnitten
+    1 Zeilen zugeordnet (12 Wörter erkannt, Skript 12)
+  Abschnitt 2 Versuch 1: F0 128 Hz, Spanne 9.0 HT, Wert 0.77
+    Gemini (Charon): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.3 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 3: papa (Charon)
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 21.2 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 4 Versuch 1: F0 117 Hz, Spanne 22.3 HT, Wert 4.46
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 20.0 s abgeschnitten
+    3 Zeilen zugeordnet (34 Wörter erkannt, Skript 34)
+  Abschnitt 5 Versuch 1: F0 113 Hz, Spanne 9.6 HT, Wert 5.80
+    Gemini (Orus): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 19.5 s abgeschnitten
+    3 Zeilen zugeordnet (29 Wörter erkannt, Skript 29)
+  Abschnitt 6 Versuch 1: F0 125 Hz, Spanne 13.5 HT, Wert 0.73
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.9 s abgeschnitten
+    1 Zeilen zugeordnet (10 Wörter erkannt, Skript 10)
+  Abschnitt 7 Versuch 1: F0 112 Hz, Spanne 8.9 HT, Wert 6.11
+    Gemini (Charon): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 17.5 s abgeschnitten
+    1 Zeilen zugeordnet (7 Wörter erkannt, Skript 7)
+  Abschnitt 8: papa (Charon)
+    Gemini (Orus): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.1 s abgeschnitten
+    1 Zeilen zugeordnet (14 Wörter erkannt, Skript 14)
+  Abschnitt 9 Versuch 1: F0 145 Hz, Spanne 13.6 HT, Wert 4.91
+Dauer 67.1 Abschnitte (F0, Spanne): [(124, 16.8), (128, 9.0), ('papa', 'Charon'), (117, 22.3), (113, 9.6), (125, 13.5), (112, 8.9), ('papa', 'Charon'), (145, 13.6)]
+final: Stimme 70.86 s, Video 72.34 s

@@ -4,7 +4,7 @@ import * as B from "../folge.js";
 B.neuerLook();
 await B.laden(); const { Z, E } = B.F;
 const S = await import("../bausteine.js"), R = await import("../rom.js"); const { V, sh, kamera, Fg, Wt, Z_, THREE, T } = B; const { kl, stell, nahK, cut, anteil, karte, geh } = S; const ease = B.ease, eio = B.easeIO, TXT = (de, en) => T({ de, en });
-const wz = S.wortzeit({ und: "and", wachst: "wake", nicht: "doesn't", denn: "because", jahrhunderten: "centuries", tausend: "thousand", papas: "dad's", jetzt: "now", lacht: "laughs", da: "there", aber: "but", kaut: "chews", schulden: "debts", ihr: "you", zehn: "ten", handy: "phone" });
+const wz = S.wortzeit({ du: "you", und: "and", wachst: "wake", nicht: "doesn't", denn: "because", jahrhunderten: "centuries", tausend: "thousand", papas: "dad's", jetzt: "now", lacht: "laughs", da: "there", aber: "but", kaut: "chews", schulden: "debts", ihr: "you", zehn: "ten", handy: "phone" });
 const RP = R.ROM.pos, BP = R.BACK.pos, SP = R.SCHLAF.pos;
 
 // ---------- Figuren (1582) ----------
@@ -28,7 +28,9 @@ const KZ = -45.2, KY = 1.36;   // oberste Stufe vor der Kirchentür
 
 // =================== EINSTELLUNGEN ===================
 // 0 Einschlafen am 4., aufwachen am 15.
-sh(E[0] + 0.12, (t, q) => { const tw = wz("wachst", 0, 0.6) - 0.15; cut(t, tw); if (t < tw) { kammer(true); const [k, d] = R.SCHLAF.bett(); du.userData.s.an = { decke: "#c25a48" }; S.liegt(du, k, d, t, { ges: "schlaf" }); karte("4. OKTOBER", "OCTOBER 4"); kamera.fahrt(eio(anteil(t, 0, tw)), SP(-2.4, 5.5, 4.4), SP(-2.4, 5.2, 3.0), SP(-2.4, 2.0, -2.6), SP(-2.4, 2.1, -3.2), 50); }
+sh(E[0] + 0.12, (t, q) => { const td = wz("du", 0, 0.35) - 0.12, tw = wz("wachst", 0, 0.6) - 0.15; cut(t, td); cut(t, tw);
+  if (t < td) { rom(); const z = 7.4 + 1.5 * t; volk(t, 4, { ges: "lachen" }); stell(du, RP(0.1, 0, z), 0.05, { renn: 1, phase: t * 12, spricht: true, ges: "begeistert", armL: 2.4 + 0.25 * Math.sin(t * 11), armR: 0.8, handL: "offen", handR: "faust" }); karte(TXT("ROM 1582", "ROME 1582"), "", "gelb"); kamera.fahrt(0, RP(0.5, 3.6, z + 8.4), RP(0.5, 3.6, z + 8.4), RP(0.1, 2.9, z), RP(0.1, 2.9, z), 46); }
+  else if (t < tw) { kammer(true); const [k, d] = R.SCHLAF.bett(); du.userData.s.an = { decke: "#c25a48" }; S.liegt(du, k, d, t, { ges: "schlaf" }); KAL.scale.setScalar(0.42); legen(KAL, SP(-2.4, 4.35, -4.9), 0); KAL.userData.reiss(t, kl((t - td - 0.35) / (tw - td - 0.35))); kamera.fahrt(eio(anteil(t, td, tw)), SP(-2.4, 5.0, 4.6), SP(-2.4, 4.6, 3.2), SP(-2.4, 2.9, -3.6), SP(-2.4, 3.0, -3.8), 46); }
   else { kammer(false); const u = t - tw; stell(du, SP(1.3, 0, 0.2), 0.05, { ges: "geschockt", armL: 1.8, armR: 1.8, handL: "offen", handR: "offen", huepf: 0.7 * Math.max(0, Math.sin(u * 7)) * Math.exp(-u * 2.6) }); karte("15. OKTOBER!", "OCTOBER 15!", "rot"); kamera.fahrt(anteil(t, tw, E[0]), SP(1.5, 3.6, 5.2), SP(1.4, 3.3, 5.0), SP(1.3, 2.7, 0), SP(1.3, 2.6, 0), 58); } });
 // 1 Titelbild: ich mit Kuchen vor dem Kalender, zehn Blätter fliegen heraus – und der Kuchen ist weg
 sh(E[1] + 0.12, (t, q) => { cut(t, Z[1]); kammer(false); const tn = wz("nicht", 1, 0.85) - 0.2, u = kl((t - Z[1] - 0.7) / (E[1] - Z[1] - 0.5)); KAL.scale.setScalar(0.62); legen(KAL, SP(3.55, 3.9, -3.2), -0.16); KAL.userData.reiss(t, u); stell(du, SP(1.35, 0, -1.0), 0.3, { ges: t < tn ? "staunen" : "geschockt", armL: 1.35, handL: "offen", armR: t < tn ? 0.4 : 2.2, handR: "offen", zielR: t < tn ? "huefte" : undefined }); if (t < tn) { inHand(KU, du, false, 0.12, 0.35); KU.scale.setScalar(0.95); } kamera.fahrt(anteil(t, Z[1], E[1]), SP(2.6, 3.8, 5.2), SP(2.6, 3.7, 5.0), SP(2.45, 2.9, -2.4), SP(2.45, 3.0, -2.4), 62); });
