@@ -14752,5 +14752,65 @@
   "konto": "storys4you_eng",
   "http": 201,
   "am": "2026-12-25T09:10:58.722Z"
+ },
+ "taeglich-tiktok-b31": {
+  "ok": true,
+  "zeit": "2027-01-01T18:38:00",
+  "zernioId": "6b2f82f9cbad129837921efd",
+  "yt": false,
+  "k": 0,
+  "konto": "storys4you.de1",
+  "http": 201,
+  "am": "2026-12-26T09:03:55.162Z"
+ },
+ "taeglich-insta-b31": {
+  "ok": true,
+  "zeit": "2027-01-01T11:37:00",
+  "zernioId": "6b2f82fd5a6e133636c0ac30",
+  "yt": false,
+  "k": 0,
+  "konto": "sto.rys4you",
+  "http": 201,
+  "am": "2026-12-26T09:03:57.538Z"
+ },
+ "taeglich-yt-b31": {
+  "ok": true,
+  "zeit": "2027-01-01T13:50:00",
+  "zernioId": "6b2f82ff3ebec6b63f6b39d1",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4youytube",
+  "http": 201,
+  "am": "2026-12-26T09:03:59.943Z"
+ },
+ "taeglich-tiktok-en-b31": {
+  "ok": true,
+  "zeit": "2027-01-02T03:15:00",
+  "zernioId": "6b2f83022e891624c7d381ab",
+  "yt": true,
+  "k": 1,
+  "konto": "storys4you_eng",
+  "http": 201,
+  "am": "2026-12-26T09:04:05.861Z"
+ },
+ "taeglich-insta-en-b31": {
+  "ok": true,
+  "zeit": "2027-01-01T18:42:00",
+  "zernioId": "6b2f8308cbad129837921f57",
+  "yt": false,
+  "k": 2,
+  "konto": "sory4you_eng",
+  "http": 201,
+  "am": "2026-12-26T09:04:09.028Z"
+ },
+ "taeglich-yt-en-b31": {
+  "ok": true,
+  "zeit": "2027-01-01T20:03:00",
+  "zernioId": "6b2f830b2e891624c7d381e2",
+  "yt": false,
+  "k": 2,
+  "konto": "storys4you_eng",
+  "http": 201,
+  "am": "2026-12-26T09:04:11.363Z"
  }
 }
