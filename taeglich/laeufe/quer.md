@@ -13,12 +13,11 @@
 > **Übergang:** w01 (So 27.12., `--tag 2026-12-27`) bauen die Läufe Mi 23.12. (Stimme nur, falls Gemini-Kontingent da ist), Do 24.12. und Fr 25.12., Reserve Sa 26.12.;
 > q07 (Silvester!) am Mo 28.12. + Di 29.12., Reserve Mi 30.12., für **Do 31.12. vormittags** (`--tag 2026-12-31 --uhr 11:00`).
 > **Neue Pflicht-Regeln aus den Zahlen vom 23.12.:** `quer/analyse/retention.md` → „Muster“ (Anfang ohne Rückblende, Steigerung vor 1:35, keine Aufzählung um 3:15, Schluss höchstens 15 s).
-> **Stand q07 (Lauf Fr 25.12.):** Stimme FERTIG (`block/quer-q07/plan_final.json`, `stimme_final.wav`, 7:58 min, 110 Zeilen, alle Wortzahlen ok).
-> Erzähler-Abschnitte 21 (112 Hz, ruhige Zeile „meine eigene Mama aus der Stadt geworfen“) und 27 (118 Hz) blieben nach 3 Versuchen knapp unter dem Fenster – so gelassen.
-> Figurenstimmen per Spracherkennung geprüft (Stempel/Rasalgethi klar und verständlich). Neu in `objekte.js`: `O.losrad()` (goldene Lostrommel, `dreh`, `klappe`,
-> `druck`, `wirbel`, Metallkarte am Magneten, Knopf oben) und `O.pappkarton()` (Karton-Zuhause mit Tür, Fenster, Decke, Kerze, Blechdose `userData.dose`),
-> Vorschau `node block/katalog_bilder.cjs objekt-losrad,objekt-pappkarton`. **Nächster Lauf (Mo 28.12., Sa 26.12. als Reserve erlaubt): Schritt 6 Szenen** (`block/quer-q07/szene.js`,
-> Vorlage `block/quer-q06n/szene.js`, Kiosk-Platz `K.kiosk()`, Rathaus wie in KATALOG „Rathaus“).
+> **Stand q07 (Lauf Sa 26.12.):** Stimme, Szene (`block/quer-q07/szene.js`, alle 110 Einstellungen, Kontaktbogen geprüft), Tonspur (`tonspur.py` → `ton.m4a`) FERTIG.
+> Rendern gestartet Sa 26.12. 21:06 UTC (Workflow-Lauf 52008679357, Release `quer-q07`). Thumbnail von Jonathan: `quer/thumbnails/q07.jpg`.
+> **Nächster Lauf:** Schritte 10–11 – Release `quer-q07` prüfen (`blitzer.py`, `versatz.py`, 6 Bilder), dann `veroeffentlichen.py q07 --tag 2026-12-31 --uhr 11:00`.
+> Neu in q07: Rathausplatz-Kulisse (Losrad statt Brunnen, Rathaus mit Säulen/Fahnenmast/Dach-Leinwand, roter Teppich), hohler Bus „RAUS“ (man sieht Fahrer und Fahrgäste),
+> Feuerwerk (reine Funktion von t), Leinwand mit gezeichnetem Gesicht (`F2.zeichneFigur`, die Live-Kamera zeigt keine 2D-Figuren!), Toast-Flug, Goldkette (Gold leicht leuchtend, sonst schwarz bei Nacht).
 > In die Beschreibung immer „Weiterschauen:“ mit dem Link zur stärksten Folge (zurzeit q03: https://youtu.be/Qm7N0_U6aAE).
 
 > *(erledigt: w01 ist für So 27.12. eingeplant)* **WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 9:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
