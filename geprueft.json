@@ -2736,6 +2736,12 @@
    "bild_s": 71.23,
    "ton_s": 71.27,
    "lufs": -16.8
+  },
+  "taeglich/block-b31.mp4": {
+   "ok": true,
+   "bild_s": 65.73,
+   "ton_s": 65.73,
+   "lufs": -15.2
   }
  },
  "serien": {
@@ -3292,6 +3298,10 @@
   "block-b30-en": {
    "titel": "In 1582, ten days went missing",
    "datei": "taeglich/block-b30-en.mp4"
+  },
+  "block-b31": {
+   "titel": "Was wäre, wenn du 10 Sekunden zurückspulen könntest?",
+   "datei": "taeglich/block-b31.mp4"
   }
  },
  "taeglich_staffeln": {
