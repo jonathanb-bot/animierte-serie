@@ -60,6 +60,7 @@ export const HUETE = {
 
 // ---------- Vorn auf dem Gesicht / Kopf (Designraum 0/0 = Kopfmitte, 182 = Radius) ----------
 export const VORN = {
+  nasenpommes: (x, h) => { for (const d of [-1, 1]) { x.save(); x.translate(d * 15, 40); x.rotate(-d * 0.22); h.pfad(x, "M-11 -8 H11 V92 H-11 Z", h.verlauf(x, "#ffd04a", -11, 0, 11, 0, 0.35, 0.82), h.INK, 7); x.restore(); } },
   augenklappe: (x, h) => { h.linie(x, [-160, -88, 150, 40], 10); h.pfad(x, "M26 -30 Q58 -44 94 -28 Q98 26 60 40 Q24 28 26 -30 Z", "#1c1820", h.INK, 7); },
   monokel: (x, h) => { h.kreis(x, 58, 2, 40, "rgba(220,240,255,0.3)", 9, "#c89a20"); h.kreis(x, 58, 2, 45, null, 3); h.bogen(x, [94, 22], [140, 90], [120, 176], 5, "#c89a20"); },
   narbe: (x, h) => { h.linie(x, [96, 36, 132, 92], 8, "#b85a5a"); for (const q of [0.25, 0.6]) h.linie(x, [90 + 36 * q, 46 + 56 * q, 118 + 36 * q, 34 + 56 * q], 6, "#b85a5a"); },
@@ -79,6 +80,7 @@ export const VORN = {
 
 // ---------- In der Hand (0/0 = Handmitte, Zeichnung steht aufrecht, 24 = Handradius) ----------
 export const HAND = {
+  zahnbuerste: (x, h) => { h.linie(x, [0, 46, 0, -110], 22); h.linie(x, [0, 46, 0, -110], 11, "#2a8ae8"); h.pfad(x, "M6 -124 h30 v44 h-30 z", "#ffffff", h.INK, 7); },
   kohlblatt: (x, h) => { h.pfad(x, "M0 24 Q-20 -10 -66 -30 Q-104 -74 -72 -116 Q-78 -160 -30 -168 Q0 -200 34 -168 Q80 -158 74 -116 Q104 -72 66 -30 Q20 -10 0 24 Z", h.verlauf(x, "#7ac84a", -80, -190, 80, 20, 0.35, 0.8), h.INK, 9); h.linie(x, [0, 20, 0, -146], 9, "#e4f6c4"); for (const [a, b] of [[-46, -84], [46, -88], [-34, -128], [36, -130]]) h.linie(x, [0, b + 34, a, b], 6, "#e4f6c4"); },
   lupe: (x, h) => { h.linie(x, [0, 10, 0, -50], 22); h.linie(x, [0, 10, 0, -50], 11, "#8a5a30"); h.kreis(x, 0, -100, 50, "rgba(180,230,255,0.45)", 16); h.kreis(x, 0, -100, 50, null, 8, "#c8c8d0"); h.bogen(x, [-24, -112], [-14, -134], [8, -134], 7, "#ffffff"); },
   megafon: (x, h) => { h.pfad(x, "M-20 -46 L84 -104 L84 26 L-20 -10 Z", h.verlauf(x, "#e8343a", -20, -100, 84, 20, 0.25, 0.8), h.INK, 9); h.ellipse(x, 84, -39, 18, 65, "#ffffff", 8); h.pfad(x, "M-54 -48 h34 v40 h-34 z", "#ffffff", h.INK, 8); },
