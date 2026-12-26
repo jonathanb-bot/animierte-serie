@@ -319,6 +319,7 @@ sh(E[32] + 0.1, (t, q) => { platz(t, { schnee: 0.6 }); LU.dreh(W_STOP()); S.kart
 // ===== Kapitel 3: Mitternacht =====
 const KARTE_S = tafel(1.0, 0.66, (x, w, h) => { x.fillStyle = "#fbf6e8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#8a6a2a"; x.lineWidth = 8; x.strokeRect(6, 6, w - 12, h - 12); x.fillStyle = "#2a2430"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = FONT(h * 0.2); x.fillText(TXT("BUSFAHRER", "BUS DRIVER"), w / 2, h * 0.54, w * 0.86); }, 256); KARTE_S.material.side = THREE.DoubleSide; S.weg(KARTE_S);
 const mitte = (t, o = {}) => { platz(t, { fw: o.fw ?? 0, schnee: 0.4, fwMitte: o.fwMitte, nb: o.nb }); LU.dreh(W_STOP() + (o.dreh ?? 0)); menge(t, { jubel: o.jubel, bus: o.bus, frei: o.frei }); leute(t, { jubel: o.jubel, still: o.still, n: o.n }); };
+const VORNFREI = (x, z) => x > 30.6;
 const famV = (t, o = {}) => { const ry = Math.PI / 2; stell(o.papa ?? papa, VORN.papa, ry - 0.2, { ges: "froh", armL: 0.4, armR: 0.4, ...o.pPapa }); stell(o.mama ?? mama, VORN.mama, ry + 0.2, { ges: "ernst", armL: 0.4, armR: 0.4, ...o.pMama });
   stell(o.opa ?? opa, VORN.opa, ry - 0.3, { ges: "froh", armL: 0.4, armR: 0.4, ...o.pOpa }); if (!o.ohneIch) stell(ich, VORN.ich, ry, { ges: "nervoes", armL: 0.4, armR: 0.4, ...o.pIch }); if (!o.ohneStempel) stell(stempel, VORN.stempel, ry + 0.3, { ges: "stolz", armL: 0.4, armR: 0.9, ...o.pStempel }); };
 const KAM_GES = (q, z0, z1, fov = 44) => fahrt(q, Q(38.4, 3.6, z0), Q(38.4, 3.6, z1), Q(31, 3.0, z0 - 0.6), Q(31, 3.0, z1 - 0.6), fov);   // Gesichter von vorn (Blick nach Westen, Menge dahinter)
@@ -327,30 +328,30 @@ const ZIFFER = ["10", "9", "8", "7", "6", "5", "4", "3", "2", "1"];
 sh(E[33] + 0.1, (t, q) => { mitte(t); famV(t, { pIch: { ges: "nervoes" } }); M.trainiert(t, LT[3], P(23, -17), 0.6, { t0: Z[33], gr: 0.8 }); const ws = [["zehn", "10"], ["neun", "9"], ["acht", "8"]];
   ws.forEach(([w, z], i) => { const a = W_(w, 33, 0.5 + i * 0.15); M.ruf(4 + i, z, Q(43, 16.5, -8), kl((t - a + 0.05) / 0.9, 0, 1), 3.4, "#ffffff"); }); fahrt(eio(AN(t, 33)), Q(14, 12, 12), Q(18, 10.5, 9), Q(42, 9, -8), Q(42, 8.5, -8), 52); });
 // 34 Drei, zwei, eins – Gesichter (Papa, Opa, Mama, ich), Stempel grinst
-sh(E[34] + 0.1, (t, q) => { mitte(t, { n: 0 }); famV(t, { pPapa: { ges: "begeistert", armL: 1.2, armR: 1.2, handL: "faust", handR: "faust" }, pOpa: { ges: "nervoes" }, pMama: { ges: "nervoes", zielL: "mund" }, pIch: { ges: "angst" }, pStempel: { ges: "schadenfroh" } });
+sh(E[34] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI }); famV(t, { pPapa: { ges: "begeistert", armL: 1.2, armR: 1.2, handL: "faust", handR: "faust" }, pOpa: { ges: "nervoes" }, pMama: { ges: "nervoes", zielL: "mund" }, pIch: { ges: "angst" }, pStempel: { ges: "schadenfroh" } });
   [["drei", "3"], ["zwei", "2"], ["eins", "1"]].forEach(([w, z], i) => { const a = W_(w, 34, 0.3 + i * 0.3); M.ruf(4 + i, z, Q(33.5, 6.2, lerp(-9, -3, i / 2)), kl((t - a + 0.05) / 0.8, 0, 1), 1.4, "#ffffff"); }); KAM_GES(eio(AN(t, 34)), -11.5, -3, 50); });
 // 35 Feuerwerk! Das Losrad spuckt die Karten aus, jeder fängt seine
 sh(E[35] + 0.1, (t, q) => { mitte(t, { fw: 1, jubel: true, dreh: (t - Z[35]) * 1.5 }); LU.wirbel(1, t); kartenFlug(AN(t, 35) * 1.1); famV(t, { pPapa: { ges: "lachen", armL: 2.6, armR: 2.6 }, pIch: { ges: "staunen", armL: 2.2, armR: 2.2, handL: "offen", handR: "offen" } });
   fahrt(eio(AN(t, 35)), Q(22, 4.5, 10), Q(21, 6, 12), Q(40, 12, -6), Q(40, 16, -6), 56); });
 // 36 Papa: Feuerwerk-Tester (Schutzbrille) · Opa: Schüler, erste Klasse
-sh(E[36] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.7, jubel: true }); const to = W_("opa", 36, 0.5) - 0.1; cut(t, to);
+sh(E[36] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.7, jubel: true }); const to = W_("opa", 36, 0.5) - 0.1; cut(t, to);
   if (t < to) { famV(t, { papa: papaF, pPapa: { ges: "begeistert", armR: 2.6, handR: "faust", armL: 1.3, huepf: 0.25 * Math.abs(Math.sin(t * 6)) } }); zahl(TXT("FEUERWERK-TESTER", "FIREWORKS TESTER"), kopf(papaF).add(V(0, 1.4, 0)), "#ff9a3a", 1.0); nah(q, papaF, 7.5, 1.4, 0, 42); return; }
   famV(t, { papa: papaF, pOpa: { ges: "geschockt", armL: 1.4, armR: 1.4, handL: "offen", handR: "offen" } }); zahl(TXT("SCHÜLER, 1. KLASSE", "PUPIL, 1ST GRADE"), kopf(opa).add(V(0, 1.4, 0)), "#6ac8ff", 1.0); nah(q, opa, 7.0, 1.2, 0, 42); });
 // 37 Opa: „Ich muss morgen in die Schule?“ (jemand drückt ihm eine Schultüte in den Arm)
-sh(E[37] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.6, jubel: true }); famV(t, { papa: papaF, pOpa: SP_(opa, { ges: "verwirrt", armL: 1.4, armR: 1.0, handL: "offen" }) }); legen(SCHULTUETE, hand(opa, false).add(V(0, 0.1, 0)), Math.PI / 2, 0, 0.3); zahl(TXT("SCHÜLER, 1. KLASSE", "PUPIL, 1ST GRADE"), kopf(opa).add(V(0, 1.4, 0)), "#6ac8ff", 1.0);
+sh(E[37] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.6, jubel: true }); famV(t, { papa: papaF, pOpa: SP_(opa, { ges: "verwirrt", armL: 1.4, armR: 1.0, handL: "offen" }) }); legen(SCHULTUETE, hand(opa, false).add(V(0, 0.1, 0)), Math.PI / 2, 0, 0.3); zahl(TXT("SCHÜLER, 1. KLASSE", "PUPIL, 1ST GRADE"), kopf(opa).add(V(0, 1.4, 0)), "#6ac8ff", 1.0);
   nah(q, opa, 6.6, -1.0, 0, 40); });
 // 38 Mamas Karte: Pappkarton. Schon wieder.
-sh(E[38] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.5, jubel: true }); famV(t, { papa: papaF, pMama: { ges: "traurig", armR: 1.4, armL: 0.3, kopfNeig: 0.25 } }); if (t > W_("pappkarton", 38, 0.4) - 0.2) zahl(TXT("PAPPKARTON", "CARDBOARD BOX"), kopf(mama).add(V(0, 1.4, 0)), "#ff5a5a", 1.1); nah(q, mama, 6.8, 1.0, 0, 42); });
+sh(E[38] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.5, jubel: true }); famV(t, { papa: papaF, pMama: { ges: "traurig", armR: 1.4, armL: 0.3, kopfNeig: 0.25 } }); if (t > W_("pappkarton", 38, 0.4) - 0.2) zahl(TXT("PAPPKARTON", "CARDBOARD BOX"), kopf(mama).add(V(0, 1.4, 0)), "#ff5a5a", 1.1); nah(q, mama, 6.8, 1.0, 0, 42); });
 // 39 Herr Stempel: Busfahrer – er dreht seine Karte dreimal um
-sh(E[39] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.5, jubel: true }); famV(t, { papa: papaF, ohneStempel: true }); stell(stempelL, VORN.stempel, Math.PI / 2 + 0.3, { ges: t > W_("dreimal", 39) ? "verwirrt" : "geschockt", armR: 1.6, armL: 0.4 });
+sh(E[39] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.5, jubel: true }); famV(t, { papa: papaF, ohneStempel: true }); stell(stempelL, VORN.stempel, Math.PI / 2 + 0.3, { ges: t > W_("dreimal", 39) ? "verwirrt" : "geschockt", armR: 1.6, armL: 0.4 });
   legen(KARTE_S, hand(stempelL).add(V(0, 0.45, 0)), Math.PI / 2 + 0.3 + Math.PI * 2 * 3 * kl((t - W_("karte", 39, 0.5)) / 1.6)); zahl(TXT("BUSFAHRER", "BUS DRIVER"), kopf(stempelL).add(V(0, 1.4, 0)), "#d89aff", 1.0); nah(q, stempelL, 7, -1.2, 0, 42); });
 // 40 Und ich? Meine Karte war schwer. Aus Metall.
-sh(E[40] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.4, jubel: true }); famV(t, { papa: papaF, pIch: { ges: t > W_("metall", 40) ? "staunen" : "anstrengung", armL: 1.2, armR: 1.2, handL: "faust", handR: "faust", neig: 0.2 } }); legen(METALL, hand(ich).lerp(hand(ich, false), 0.5).add(V(0.25, 0.25, 0)), Math.PI / 2, -0.3); nah(q, ich, 5.6, 0.6, -0.4, 42); });
+sh(E[40] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.4, jubel: true }); famV(t, { papa: papaF, pIch: { ges: t > W_("metall", 40) ? "staunen" : "anstrengung", armL: 1.2, armR: 1.2, handL: "faust", handR: "faust", neig: 0.2 } }); legen(METALL, hand(ich).lerp(hand(ich, false), 0.5).add(V(0.25, 0.25, 0)), Math.PI / 2, -0.3); nah(q, ich, 5.6, 0.6, -0.4, 42); });
 // 41 Bürgermeister.
-sh(E[41] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.4, still: true }); famV(t, { papa: papaF, pIch: { ges: "staunen", armL: 1.9, armR: 1.9, handL: "faust", handR: "faust" }, pPapa: { ges: "geschockt" }, pMama: { ges: "geschockt" }, pOpa: { ges: "geschockt" }, pStempel: { ges: "geschockt" } });
+sh(E[41] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.4, still: true }); famV(t, { papa: papaF, pIch: { ges: "staunen", armL: 1.9, armR: 1.9, handL: "faust", handR: "faust" }, pPapa: { ges: "geschockt" }, pMama: { ges: "geschockt" }, pOpa: { ges: "geschockt" }, pStempel: { ges: "geschockt" } });
   legen(METALL, kopf(ich).add(V(0.2, 1.0, 0)), Math.PI / 2, 0.1); zahl(TXT("BÜRGERMEISTER", "MAYOR"), kopf(ich).add(V(0, 2.1, 0)), "#ffd23a", 1.4); nah(q, ich, 8.5, 0.6, 0.4, 44); });
 // 42 Herrn Stempel fällt das Monokel aus dem Auge
-sh(E[42] + 0.1, (t, q) => { mitte(t, { n: 0, fw: 0.4, still: true }); const tf = W_("monokel", 42, 0.4) - 0.1, u = kl((t - tf) / 0.7); stell(u > 0 ? stempelO : stempel, VORN.stempel, Math.PI / 2 - 0.5, { ges: "geschockt", armL: 0.3, armR: 0.3, kopfNeig: -0.05 });
+sh(E[42] + 0.1, (t, q) => { mitte(t, { n: 0, frei: VORNFREI, fw: 0.4, still: true }); const tf = W_("monokel", 42, 0.4) - 0.1, u = kl((t - tf) / 0.7); stell(u > 0 ? stempelO : stempel, VORN.stempel, Math.PI / 2 - 0.5, { ges: "geschockt", armL: 0.3, armR: 0.3, kopfNeig: -0.05 });
   if (u > 0) { const k = kopf(stempelO), r = V(Math.sin(Math.PI / 2 - 0.5 + Math.PI / 2), 0, Math.cos(Math.PI / 2 - 0.5 + Math.PI / 2)); legen(MONO, k.clone().addScaledVector(r, 0.28).add(V(0, 0.15 - 3.3 * u * u, 0.0)), u * 6, u * 4); }
   nah(q, u > 0 ? stempelO : stempel, 4.6, -0.6, 0, 40); });
 // 43 Roter Teppich, Feuerwerk – die Richterin hängt mir die goldene Kette um (Thumbnail rechts)
@@ -480,8 +481,8 @@ sh(E[73] + 0.1, (t, q) => { kioskVersteck(t, { toni: { ges: "geschockt", armL: 2
   if (u < 1) toastFlug(kopf(toni).add(V(0, 0.2, 0)), kopf(stempel).add(V(0, 0, 0.45)), u, 0.6); else legen(TOAST, kopf(stempel).add(V(0, 0, 0.45)), 0); if (u >= 1) M.ruf(4, "PLING!", kopf(stempel).add(V(0.5, 1.4, 0.5)), kl((t - tg - 0.45) / 1.2, 0, 1), 0.9);
   fahrt(eio(AN(t, 73)), KP(-0.4, 3.4, -3.4), KP(-0.6, 3.4, -3.8), KP(-5, 3.6, -8.6), KP(-5, 3.6, -8.6), 44); });
 // 74 „Gefunden“, sagt Herr Stempel (Toast im Gesicht, Mama taucht auf)
-sh(E[74] + 0.1, (t, q) => { kioskVersteck(t, { auf: true, toni: { ges: "peinlich" } }); stell(stempel, KP(-5.0, 0, -7.4), Math.PI - 0.3, SP_(stempel, { ges: "stolz", armR: 1.8, handR: "zeigen", zielR: kopf(mama), armL: 0.4 })); legen(TOAST, kopf(stempel).add(V(Math.sin(Math.PI - 0.3) * 0.55, 0.1, Math.cos(Math.PI - 0.3) * 0.55)), Math.PI - 0.3, 0.2);
-  fahrt(eio(AN(t, 74)), KP(-0.6, 4.2, -2.6), KP(-1.0, 4.2, -3.0), KP(-4.6, 4.0, -9.4), KP(-4.6, 4.0, -9.4), 48); });
+sh(E[74] + 0.1, (t, q) => { kioskVersteck(t, { auf: true, toni: { ges: "peinlich" } }); stell(stempel, KP(-5.6, 0, -6.6), 0.25, SP_(stempel, { ges: "stolz", armL: 1.9, handL: "zeigen", zielL: kopf(mama), armR: 0.4 })); legen(TOAST, kopf(stempel).add(V(Math.sin(0.25) * 0.5, 0.05, Math.cos(0.25) * 0.5)), 0.25, 0.15);
+  fahrt(eio(AN(t, 74)), KP(-3.6, 3.8, 1.8), KP(-3.8, 3.8, 1.0), KP(-5.0, 3.4, -8.2), KP(-5.0, 3.4, -8.2), 46); });
 // 75 00:50 – Mama sitzt im Bus, ganz hinten, mit unserer Blechdose (daneben prellt einer stur seinen Ball)
 const mamaHinten = (pose = {}) => { BUS.updateMatrixWorld(true); stell(mama, BUS.userData.hinten(BUS).add(V(0, 0.35, 0)), BUS.rotation.y + Math.PI, { sitz: 2, ges: "traurig", armL: 1.2, armR: 1.2, handL: "offen", handR: "offen", ...pose }); legen(DOSE, hand(mama).lerp(hand(mama, false), 0.5).add(V(0, -0.1, 0)), 0); };
 sh(E[75] + 0.1, (t, q) => { mitte(t, { fw: 0, bus: true, n: 4 }); bus(BUS_P, BUS_RY); S.karte("00:50", "12:50 AM"); mamaHinten(); M.trainiert(t, LT[3], BW(4.2, 0, -3), BUS_RY + Math.PI / 2, { t0: Z[75], gr: 0.7 });
@@ -513,8 +514,16 @@ sh(E[82] + 0.1, (t, q) => { mitte(t, { fw: 0, bus: true, n: 0, frei: (x, z) => z
 
 // ===== Kapitel 6: 00:58 – Die Wahrheit =====
 const ICH_W = P(54, 3.4), REP_P = P(56.2, 5.6);
-const screen = (f, abst = 3.2) => { f.updateMatrixWorld(true); const k = kopf(f).add(V(0, -0.3, 0)), v = V(Math.sin(f.rotation.y), 0, Math.cos(f.rotation.y)); leinwand(true, k.clone().addScaledVector(v, abst).add(V(0, 0.3, 0)), k, 34); };
-const KAM_LW = (q, fov = 50) => fahrt(q, Q(45.0, 3.0, -1.8), Q(45.8, 3.1, -1.4), Q(61, 8.6, 7.0), Q(61, 8.8, 7.2), fov);   // ich vorn, dahinter Rathaus mit Leinwand
+const F2 = await import("../figuren2d.js"), NP2 = { phase: 0, lauf: 0, renn: 0, sitz: 0, liegen: 0, kopfNeig: 0, kopfDreh: 0, armL: 0, armR: 0, armLz: 0, armRz: 0, huepf: 0, atmen: 0, neig: 0, kipp: 0, seite: 0, hinten: false, blinzeln: false };
+const LWT = tafel(12, 6.75, () => {}, 1024); LWT.position.z = 0.29; LW.add(LWT); let LW_K = null;
+// Leinwand-Bild: mein Gesicht (gezeichnet wie die Figur, Mikrofon in der Hand) oder der Zettel STEMPEL; reine Funktion des Modus
+const lwZeige = (modus, ges = "ernst") => { const k = modus + ":" + ges; LWT.visible = modus !== "aus"; LW.userData.aus.visible = modus === "aus"; if (k === LW_K || modus === "aus") return; LW_K = k;
+  LWT.userData.zeichne((x, w, h) => { const g = x.createRadialGradient(w / 2, h * 0.45, 10, w / 2, h * 0.45, w * 0.6); g.addColorStop(0, "#3a5a9a"); g.addColorStop(1, "#141c34"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    if (modus === "gesicht") { const sp = F2.spec({ ...ICH, haelt: "mikrofon" }), pp = { ...NP2, ges, armR: 1.5, armL: 0.2 }, G = F2.layout(sp, pp), sc = h / 520; x.save(); x.setTransform(sc, 0, 0, sc, w / 2 - G.kopf[0] * sc, h * 0.4 - G.kopf[1] * sc); F2.zeichneFigur(x, sp, pp, 0.3); x.restore(); }
+    else { x.save(); x.translate(w / 2, h * 0.46); x.rotate(-0.05); x.fillStyle = "#fff59a"; x.fillRect(-w * 0.3, -h * 0.2, w * 0.6, h * 0.4); x.fillStyle = "#4a2a7a"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = FONT(h * 0.17); x.fillText("STEMPEL", 0, h * 0.01, w * 0.55); x.restore(); }
+    x.fillStyle = "#d81a2a"; x.fillRect(0, h * 0.86, w, h * 0.14); x.fillStyle = "#ffffff"; x.font = FONT(h * 0.075); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(TXT("● LIVE  ·  RATHAUSPLATZ  ·  SILVESTER", "● LIVE  ·  TOWN SQUARE  ·  NEW YEAR'S EVE"), w * 0.03, h * 0.93, w * 0.94); }); };
+const screen = (f, ges = "ernst") => lwZeige("gesicht", ges);
+const KAM_LW = (q, fov = 62) => fahrt(q, Q(42.6, 2.8, -0.8), Q(43.2, 2.9, -0.5), Q(60.5, 8.2, 6.6), Q(60.5, 8.4, 6.8), fov);   // ich vorn, dahinter Rathaus mit Leinwand
 // 83 Ich gebe ihm die Kette nicht (halte sie fest, schüttle den Kopf)
 sh(E[83] + 0.1, (t, q) => { SZENE_K(t); stell(ich, ICH_W, Math.PI / 2 + 0.9, { ges: "wuetend", armL: 1.3, armR: 1.3, zielL: "brust", zielR: "brust", handL: "faust", handR: "faust", kopfDreh: 0.35 * Math.sin((t - Z[83]) * 9) * kl(1 - (t - Z[83]) / 2) }); kette(ich);
   stell(stempel, P(52.2, 5.2), Math.PI / 2 - 0.7, { ges: "genervt", neig: 0.4, armR: 1.4, handR: "offen", zielR: kopf(ich).add(V(-0.5, -1.4, 0.6)), armL: 0.4 }); nah(q, ich, 6.2, 1.6, 0, 42); });
@@ -524,14 +533,14 @@ sh(E[84] + 0.1, (t, q) => { SZENE_K(t); const tg = W_("genommen", 84, 0.4), tl =
   stell(reporterin, REP_P, Math.PI + 0.4, { ges: hat ? "geschockt" : "reden", armR: hat ? 1.2 : 1.6, armL: 0.4 });
   if (t > tl) { screen(ichM); KAM_LW(eio(anteil(t, tl, E[84]))); return; } fahrt(eio(anteil(t, Z[84], tl)), Q(51.4, 3.4, 9.6), Q(51.8, 3.4, 9.0), Q(55, 3.2, 4.4), Q(55, 3.2, 4.4), 42); });
 // 85 „Ich habe betrogen. Meine Karte ist aus Metall. Sie hing im Losrad an einem Magneten.“
-sh(E[85] + 0.1, (t, q) => { SZENE_K(t); stell(ichM, ICH_W, -Math.PI / 2 + 0.2, SP_(ichM, { ges: "traurig", armR: 1.7, zielR: "mund", armL: 0.4 })); kette(ichM); screen(ichM); stell(reporterin, REP_P, Math.PI + 0.4, { ges: "staunen", armL: 0.4, armR: 0.4 });
+sh(E[85] + 0.1, (t, q) => { SZENE_K(t); stell(ichM, ICH_W, -Math.PI / 2 + 0.2, SP_(ichM, { ges: "traurig", armR: 1.7, zielR: "mund", armL: 0.4 })); kette(ichM); screen(ichM, Math.floor(t * 6) % 2 ? "reden" : "traurig"); stell(reporterin, REP_P, Math.PI + 0.4, { ges: "staunen", armL: 0.4, armR: 0.4 });
   const tw = W_("metall", 85, 0.5) - 0.2; cut(t, tw); if (t < tw) { nah(q, ichM, 6.0, -0.8, 0, 42); return; } KAM_LW(0.5 + 0.5 * eio(anteil(t, tw, E[85])), 44); });
 // 86 Der ganze Platz wird still. Sogar das Feuerwerk.
-sh(E[86] + 0.1, (t, q) => { mitte(t, { fw: kl(1 - (t - Z[86]) / 1.8) * 0.8, bus: true, still: true }); bus(BUS_P, BUS_RY); teppich(true); stell(ichM, ICH_W, -Math.PI / 2 + 0.2, { ges: "traurig", armR: 1.7, zielR: "mund", armL: 0.4 }); kette(ichM); screen(ichM);
+sh(E[86] + 0.1, (t, q) => { mitte(t, { fw: kl(1 - (t - Z[86]) / 1.8) * 0.8, bus: true, still: true }); bus(BUS_P, BUS_RY); teppich(true); stell(ichM, ICH_W, -Math.PI / 2 + 0.2, { ges: "traurig", armR: 1.7, zielR: "mund", armL: 0.4 }); kette(ichM); screen(ichM, "traurig");
   fahrt(eio(AN(t, 86)), Q(60, 7.5, 5.5), Q(60.5, 8.5, 6), Q(34, 3.0, 2), Q(34, 3.0, 2), 54); });
 // 87 Ich halte den Zettel aus meiner Tasche hoch: STEMPEL. Sieben Jahre lang dieselbe Karte.
 sh(E[87] + 0.1, (t, q) => { SZENE_K(t); const th = W_("hochgehalten", 87, 0.4) - 0.3, a = ease(kl((t - th) / 0.5)); stell(ichM, ICH_W, -Math.PI / 2 + 0.2, { ges: "ernst", armR: 1.7, zielR: "mund", armL: 0.4 + 2.4 * a }); kette(ichM);
-  ichM.updateMatrixWorld(true); NAMEZ.visible = true; NAMEZ.position.copy(hand(ichM, false)).add(V(0, 0.35, 0)); NAMEZ.rotation.set(0, ichM.rotation.y, 0); if (a > 0.5) leinwand(true, NAMEZ.position.clone().add(V(-2.6, 0, 0)), NAMEZ.position, 22); else screen(ichM);
+  ichM.updateMatrixWorld(true); NAMEZ.visible = true; NAMEZ.position.copy(hand(ichM, false)).add(V(0, 0.35, 0)); NAMEZ.rotation.set(0, ichM.rotation.y, 0); if (a > 0.5) lwZeige("zettel"); else screen(ichM);
   if (t > W_("sieben", 87, 0.6)) zahl(TXT("7 JAHRE", "7 YEARS"), kopf(ichM).add(V(0, 1.5, 0)), "#d89aff", 1.1); KAM_LW(0.6 + 0.4 * eio(AN(t, 87)), 42); });
 // 88 „Sieben Jahre?“ – erst einer, dann noch einer, dann der ganze Platz
 sh(E[88] + 0.1, (t, q) => { mitte(t, { fw: 0, bus: true, jubel: true, n: 8 }); bus(BUS_P, BUS_RY); const rufe = [W_("gerufen", 88, 0.3), W_("noch", 88, 0.5), W_("platz", 88, 0.8)];
@@ -621,5 +630,5 @@ sh(DAUER + 11, (t, q) => { platz(t, { fw: 1, fwMitte: P(78, 0, -10) }); teppich(
 const ALLEF = [ich, papa, mama, opa, ichM, ichS, papaF, opaL, mamaK, stempel, stempelO, stempelL, toni, kalle, reporterin, feuerwehrfrau, richterin, ...LT];
 const TEILE = [...GH, MEDAILLE, TABLETT, KARTE_S, HEBEL, TOAST, KETTE, METALL, SCHULTUETE, KELLE, MONO, STAPEL, GESETZ, RAKETEN, WUNDER, KFLUG, BUS, PK2, ZAUN, PULT, STIFT, FWA, DLEIT, NAMEZ];
 B.start({ eigeneAutos: true, nach: S.nach, grund: (t) => { S.grund(t); M.aus(); K.aus(); BD.brunnen.visible = true; Wt.boden.visible = true; Wt.himmel.visible = true; ALLEF.forEach(f => { f.visible = false; });
-  TEILE.forEach(o => { o.visible = false; }); LAMPE.visible = false; KEGEL.visible = false; FLOCKEN.visible = false; FW.visible = false; teppich(false); leinwand(false); Al.videowand.visible = false; Al.rauch(0, false);
+  TEILE.forEach(o => { o.visible = false; }); LAMPE.visible = false; KEGEL.visible = false; FLOCKEN.visible = false; FW.visible = false; teppich(false); leinwand(false); lwZeige("aus"); Al.rauch(0, false);
   LU.klappe(0); LU.dreh(0); LU.druck(0); LU.wirbel(0); LU.karten.visible = true; LU.metall.visible = true; ZET.visible = true; Z_.mengeZahl = null; BUS.rotation.x = 0; GESETZ.scale.setScalar(1); HEBEL.visible = false; zettel("stempel"); doseZurueck(); LR.visible = true; } });
