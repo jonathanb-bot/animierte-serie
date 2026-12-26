@@ -3876,7 +3876,27 @@
      "animation"
     ],
     "kommentar_frage": "What would you rewind first?",
-    "stimme": "Erzähler Zubenelgenubi, Oma Blitz Sulafat, Toni Toast Leda – Gemini, unbearbeitet (#41)"
+    "stimme": "Erzähler Zubenelgenubi, Oma Blitz Sulafat, Toni Toast Leda – Gemini, unbearbeitet (#41)",
+    "veroeffentlicht": {
+     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b31-en.mp4",
+     "geplant": {
+      "tiktok": "2027-01-02T03:15:00",
+      "instagram": "2027-01-01T18:42:00",
+      "youtube": "2027-01-01T20:03:00"
+     },
+     "lufs": -15.1,
+     "dauer_s": 70.97
+    }
+   },
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/block-b31.mp4",
+    "geplant": {
+     "tiktok": "2027-01-01T18:38:00",
+     "instagram": "2027-01-01T11:37:00",
+     "youtube": "2027-01-01T13:50:00"
+    },
+    "lufs": -15.2,
+    "dauer_s": 65.73
    }
   }
  ]
