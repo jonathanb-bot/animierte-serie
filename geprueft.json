@@ -2742,6 +2742,12 @@
    "bild_s": 65.73,
    "ton_s": 65.73,
    "lufs": -15.2
+  },
+  "taeglich/block-b31-en.mp4": {
+   "ok": true,
+   "bild_s": 70.97,
+   "ton_s": 70.95,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -3302,6 +3308,10 @@
   "block-b31": {
    "titel": "Was wäre, wenn du 10 Sekunden zurückspulen könntest?",
    "datei": "taeglich/block-b31.mp4"
+  },
+  "block-b31-en": {
+   "titel": "What if you could rewind ten seconds?",
+   "datei": "taeglich/block-b31-en.mp4"
   }
  },
  "taeglich_staffeln": {
