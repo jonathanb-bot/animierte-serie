@@ -3825,6 +3825,59 @@
     "lufs": -18.0,
     "dauer_s": 72.33
    }
+  },
+  {
+   "id": "block-b31",
+   "datum": "2027-01-01",
+   "titel": "Was wäre, wenn du 10 Sekunden zurückspulen könntest?",
+   "emoji": "⏪",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "Was wäre, wenn …: Eine rote Taste spult zehn Sekunden zurück, nur wer eine hat, merkt es. Rennen gegen Oma Blitz um ein Jahr Eis, ich verliere Toni Toast in der Kurve und opfere den letzten Druck und den Sieg für Toni. Saat/Ernte: Oma Blitz weicht Dosen vor dem Fallen aus, sie hat dieselbe Taste.",
+   "kulisse": "Wohnzimmer, Supermarkt mit Rennstrecke",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "kulissen.js supermarkt",
+    "zurueck.js (neu)",
+    "STARS Oma Blitz + Toni Toast",
+    "Meme-Gag Hase",
+    "ART lustig"
+   ],
+   "beschreibung": "Was wäre, wenn du zehn Sekunden zurückspulen könntest? Ich habe damit versucht, Oma Blitz zu schlagen. Was würdest du als Erstes zurückspulen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#waswärewenn",
+    "#geschichte"
+   ],
+   "tags": [
+    "was wäre wenn",
+    "zeit zurückspulen",
+    "zeitreise",
+    "rennen",
+    "supermarkt",
+    "animation"
+   ],
+   "kommentar_frage": "Was würdest du als Erstes zurückspulen?",
+   "stimme": "Erzähler Zubenelgenubi, Oma Blitz Sulafat, Toni Toast Leda – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "What if you could rewind ten seconds?",
+    "beschreibung": "What if you could rewind ten seconds? I used it to try to beat Grandma Flash. What would you rewind first? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#whatif",
+     "#storytime"
+    ],
+    "tags": [
+     "what if",
+     "rewind time",
+     "time travel",
+     "race",
+     "supermarket",
+     "animation"
+    ],
+    "kommentar_frage": "What would you rewind first?",
+    "stimme": "Erzähler Zubenelgenubi, Oma Blitz Sulafat, Toni Toast Leda – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }
