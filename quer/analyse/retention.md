@@ -78,3 +78,9 @@ Relativ zu gleich langen Videos: 0,37–0,48 (unter Durchschnitt), **am schwäch
   q06 erst seit 23.12. online (unter 1.000, noch keine Kurve). Die Muster 0–8 oben gelten unverändert; q07-Beat-Sheet (`block/quer-q07/plan.md`)
   legt Steigerungen bei 0:30, 1:05, 1:35, 1:45–2:05 (Action), 2:40 (Bild), 3:20 (Kippen statt Aufzählung), 4:20 (Papa am Fahnenmast), 5:20 (Leinwand).
 - Nächster Lauf mit Credits (ab 1.1.): Kurven von q05 und q06 holen und hier eintragen.
+
+## Stand 26.12.2026 (Wochenanalyse)
+- Zernio 26.12.: q03 83.133 · q04 14.063 (14 Tage) · **q05 11.758 nach 5,7 Tagen** (schneller als q04, das 11.345 erst nach 11 Tagen hatte) ·
+  **q06 nur 211 nach 2,7 Tagen** (erstes langes Video mit 2D-Figuren/neuem Look, Mi 23.12. 17:12 vor Heiligabend). Erst nach 14 Tagen (6.1.) beurteilen (#63).
+- vidIQ weiter 4 Credits → keine Kurven. **Ab 1.1. zuerst q05 und q06** (je 5 Credits) holen und hier eintragen.
+- Neu aus den Shorts (gilt auch hier, Muster 0 bestätigt): b24 verlor nach einer Rückblende direkt nach dem Hook 9 Punkte in 2 s → nie zurückspringen.

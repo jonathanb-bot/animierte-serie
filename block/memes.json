@@ -1,11 +1,11 @@
 {
  "_info": "Aktuelle Memes für Blockstadt und Querformat. Jede Woche neu prüfen (python3 memes.py zeigt, was fällig ist). halt = wie viele Tage ab 'frisch_bis_basis' ein Meme noch frisch wirkt. Nur Geste und Wort übernehmen, eigene Figuren, nie echte Personen. aufrufe/quelle ehrlich eintragen, Unklares als unklar.",
- "stand": "2026-12-23",
+ "stand": "2026-12-26",
  "memes": [
   {
    "name": "Huss Huss Huss",
    "seit": "2026-11-13",
-   "zuletzt_gesehen": "2026-12-15",
+   "zuletzt_gesehen": "2026-12-23",
    "halt": 28,
    "wo": "TikTok, Roblox-Videos, Remixe",
    "bedeutung": "In dieser Stadt feiern alle, nur einer trainiert allein Basketball und schnauft dabei „Huss, huss, huss“.",
@@ -67,6 +67,22 @@
    "quelle": "https://www.simon-schnetzer.com/blog/jugendwoerter-2026",
    "ideen": [],
    "benutzt": []
+  },
+  {
+   "name": "Doomsday. Doomsday.",
+   "seit": "2026-12-15",
+   "seit_genau": false,
+   "zuletzt_gesehen": "2026-12-23",
+   "halt": 14,
+   "wo": "TikTok, Lip-Sync-Trend zum Kinostart eines Superheldenfilms (US-Start 18.12.)",
+   "bedeutung": "Jemand ist von einem Thema besessen, das sonst keinen interessiert; er wiederholt das Wort, die anderen winken ab.",
+   "bei_uns": "Nur das Wort DOOMSDAY! mit M.ruf() im Bild oder von unserer Figur gesagt, die anderen gähnen. NIE den Originalton, die Schauspieler oder Filmfiguren zeigen/nennen (echte Personen, fremde Figuren).",
+   "passt_zu": "eine Figur redet ständig über ihr Lieblingsthema, alle anderen genervt",
+   "quelle": "https://virlo.ai/trends/doomsday-movie-interview-meme (Aggregator, Zahlen ungefähr); Herkunft des Clips laut Quellen widersprüchlich = unklar",
+   "ideen": [
+    "In meiner Stadt muss jeder dreimal am Tag sein Lieblingsthema rufen"
+   ],
+   "benutzt": []
   }
  ],
  "sprache": {
@@ -77,5 +93,17 @@
    "Crashout (ausrasten)"
   ],
   "regel": "Höchstens 1 Jugendwort pro Folge, und nur, wenn eine Figur es wirklich so sagen würde. Erwachsene, die es falsch benutzen, sind lustiger."
- }
+ },
+ "nicht_aufgenommen": [
+  {
+   "stand": "2026-12-26",
+   "name": "In this town everybody's … except me and my bros",
+   "grund": "Bedeutung unklar, möglicherweise anzüglich"
+  },
+  {
+   "stand": "2026-12-26",
+   "name": "Grinch „I wore a tie“ / GTA-6-Konsole aus dem Fenster",
+   "grund": "fremde Filmfigur bzw. Gewalt"
+  }
+ ]
 }

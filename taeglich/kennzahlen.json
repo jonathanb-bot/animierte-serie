@@ -588,7 +588,58 @@
    },
    "erkenntnis": "Reichweite entscheidet sich in der ersten Testrunde: TikTok zweite Welle nur ab 10 s ≥ ~25 %, YouTube Tag 2 nur ab ~55–60 % Ø Wiedergabe. Neue Arten (cfp01, b16, b17 Geschichte) verlieren zwischen 3 und 6 s 20–27 Punkte (Satz 2 nur Stimmung) und bleiben bei ~240 (TikTok) / ~1.390 (YT de). b18 Was wäre wenn schafft die Welle (751). Rollentausch/Wunsch-Regeln weiter am stärksten (b14 IG de 1.809). YouTube de wächst stark durch Querformat q03 (15.070, +169 Abos/30 Tage). 18.12. ohne Folge.",
    "vidiq_credits_danach": 59
+  },
+  {
+   "datum": "2026-12-26T09:39",
+   "quelle": "Wochenanalyse (Zernio 554 Posts; vidIQ 4 Credits, keine Abrufe)",
+   "tiktok": {
+    "follower": 84,
+    "median_letzte_20": 690,
+    "median_neu": 788,
+    "neu_woche": "b19 790, b20 1.017, b21 788, b22 741, b23 696, b24 729 (15 h)",
+    "schwelle": "zweite Welle ab 10 s ≥ ~25 %, alle 6 Folgen geschafft"
+   },
+   "instagram": {
+    "follower": 42,
+    "aufrufe_30_tage": 39237,
+    "reichweite_30_tage": 22310,
+    "median_letzte_20": 760,
+    "median_neu": 790,
+    "neu_woche": "b24 1.527 (22 h), b20 1.445, b21 1.320, b22 790, b23 319, b19 149"
+   },
+   "youtube": {
+    "kanal": "storys4youytube",
+    "abonnenten": 290,
+    "aufrufe_30_tage": 162233,
+    "minuten_30_tage": 358157,
+    "abos_30_tage": "+302/-41",
+    "median_letzte_20": 1989,
+    "median_neu": 1322,
+    "neu_woche": "b20 3.776, b22 1.787, b24 1.456, b19 1.322, b23 1.215, b21 1.206",
+    "quer": "q03 83.133, q04 14.063, q05 11.758 (5,7 Tage), q06 211 (2,7 Tage)"
+   },
+   "tiktok_eng": {
+    "follower": 5,
+    "median_letzte_20": 717,
+    "median_neu": 738,
+    "trend": "erholt: b20–b22 bei 738–754"
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 7227,
+    "median_letzte_20": 183,
+    "median_neu": 162,
+    "hinweis": "b20/b23/b24 ohne Zahlen (Zernio-Sync 3. Konto)"
+   },
+   "youtube_eng": {
+    "follower": 61,
+    "aufrufe_30_tage": 22577,
+    "minuten_30_tage": 12450,
+    "median_letzte_20": 1092,
+    "median_neu": 1010
+   },
+   "erkenntnis": "Hook-Gesetz wirkt: alle 6 DE-Folgen inkl. 3 Geschichten bestehen die TikTok-Testrunde. Jahr/Ort als erste Wörter kosten 2–4 s 11–19 Punkte (andere 7–10); Rückblende nach dem Hook (b24) und Zahlen-Erklärung in Satz 2 (b19) sind die Absprungstellen. Rollentausch (b20) bleibt Spitze."
   }
  ],
- "letzte_analyse": "taeglich/analyse/2026-12-19-woche.md"
+ "letzte_analyse": "taeglich/analyse/2026-12-26-woche.md"
 }

@@ -357,3 +357,19 @@ Dann bekommen die englischen Konten täglich 2 Posts: das Nischen-Video (wie bis
 ## Aus der Wochenanalyse (Absprung-Analyse, jeden Samstag ergänzt – Jonathan 21.12.)
 
 _Hier trägt der Samstagslauf die konkreten Änderungen ein (Sekunde, Zeile, Zahl → was die nächsten Folgen anders machen). Die neuesten Punkte gelten vor älteren._
+
+**26.12.2026** (Bericht `taeglich/analyse/2026-12-26-woche.md`, TikTok-Kurven b19–b24 DE + EN):
+1. **Geschichte: Bild zuerst, Jahr/Ort danach.**
+   - Beleg: Zwischen 2 und 4 s verlieren die Geschichten −11/−14/−19 Punkte (b19/b24/b21), die anderen Folgen nur −7/−9/−10. Englisch ist gleich.
+   - Die schlechteste Folge ist b21: „1944, Frankreich. Du bist zehn …“. Das Panzer-Bild kommt erst bei ~4 s.
+   - So soll es klingen: „Vier Soldaten heben einen Panzer hoch, und du stehst daneben. Frankreich, 1944.“
+2. **Keine Rückblende nach dem Hook.**
+   - Beleg: b24 springt bei 6,6 s vom Hühner-Hook zurück zum Kaugummi am Zaun. Danach verliert sie 6–8 s −9 Punkte, auf Englisch liegt die 10-s-Bindung bei 9 %.
+   - Die Geschichte läuft ab Sekunde 0 vorwärts.
+3. **Satz 2 ist eine Tat oder ein Problem von dir, nie eine Zahlen-Erklärung.**
+   - Beleg: b19 sagt bei 5,4 s „Sie ist 155 Kilometer lang. Seit 28 Jahren …“. Danach verliert sie 4–6 s −9 Punkte, der Instagram-Abbruch liegt bei 52,5 % (149 Aufrufe).
+4. **Regel-Folgen: Vorteil für dich spätestens in Satz 2.**
+   - Beleg: b23 nennt den Vorteil erst bei 9,6 s. Ergebnis: Instagram 319, TikTok en 10 s 19 %.
+5. **Rollentausch Kind ↔ Eltern weiter vorn.**
+   - Beleg: b20 ist die beste Folge der Woche (TikTok de 1.017, 10 s 31 %; YouTube de 3.776; Instagram de 1.445).
+   - Die Länge bleibt bei höchstens 85 s. b21 hatte 86 s, am Ende waren nur noch 5 % dabei.
