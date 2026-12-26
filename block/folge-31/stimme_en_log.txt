@@ -1,0 +1,60 @@
+  Erzähler Zubenelgenubi (Ziel 130 Hz ± 1.5 HT)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.0 s abgeschnitten
+    3 Zeilen zugeordnet (33 Wörter erkannt, Skript 33)
+  Abschnitt 1 Versuch 1: F0 140 Hz, Spanne 15.6 HT, Wert 1.16
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 24.1 s abgeschnitten
+    2 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 2 Versuch 1: F0 133 Hz, Spanne 26.8 HT, Wert 0.04
+    Gemini (Sulafat): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 19.2 s abgeschnitten
+    1 Zeilen zugeordnet (3 Wörter erkannt, Skript 3)
+  Abschnitt 3: blitz (Sulafat)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 25.3 s abgeschnitten
+    3 Zeilen zugeordnet (35 Wörter erkannt, Skript 36)
+  Abschnitt 4 Versuch 1: F0 148 Hz, Spanne 16.8 HT, Wert 4.98
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 23.9 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 36)
+  Abschnitt 4 Versuch 2: F0 144 Hz, Spanne 16.0 HT, Wert 4.59
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    3 Zeilen zugeordnet (36 Wörter erkannt, Skript 36)
+  Abschnitt 4 Versuch 3: F0 134 Hz, Spanne 19.4 HT, Wert 0.11
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.2 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 5 Versuch 1: F0 157 Hz, Spanne 14.6 HT, Wert 6.19
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 22.1 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 5 Versuch 2: F0 136 Hz, Spanne 10.5 HT, Wert 1.08
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.3 s abgeschnitten
+    3 Zeilen zugeordnet (31 Wörter erkannt, Skript 31)
+  Abschnitt 5 Versuch 3: F0 125 Hz, Spanne 14.4 HT, Wert 0.64
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 22.6 s abgeschnitten
+    2 Zeilen zugeordnet (13 Wörter erkannt, Skript 13)
+  Abschnitt 6 Versuch 1: F0 172 Hz, Spanne 27.7 HT, Wert 7.45
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 23.4 s abgeschnitten
+    2 Zeilen zugeordnet (13 Wörter erkannt, Skript 13)
+  Abschnitt 6 Versuch 2: F0 151 Hz, Spanne 22.9 HT, Wert 5.19
+    Gemini (Zubenelgenubi): 2 Zeilen …
+    Stilanweisung mitgelesen – bis 22.2 s abgeschnitten
+    2 Zeilen zugeordnet (13 Wörter erkannt, Skript 13)
+  Abschnitt 6 Versuch 3: F0 172 Hz, Spanne 29.7 HT, Wert 7.45
+  ACHTUNG Abschnitt 6: 151 Hz liegt außerhalb der Tonlage 130 Hz ± 1.5 HT – neu erzeugen (VERSUCHE erhöhen)
+    Gemini (Leda): 1 Zeilen …
+    Stilanweisung mitgelesen – bis 18.1 s abgeschnitten
+    1 Zeilen zugeordnet (4 Wörter erkannt, Skript 4)
+  Abschnitt 7: toni (Leda)
+    Gemini (Zubenelgenubi): 3 Zeilen …
+    Stilanweisung mitgelesen – bis 24.6 s abgeschnitten
+    3 Zeilen zugeordnet (32 Wörter erkannt, Skript 32)
+  Abschnitt 8 Versuch 1: F0 124 Hz, Spanne 19.3 HT, Wert 0.41
+Dauer 64.9 Abschnitte (F0, Spanne): [(140, 15.6), (133, 26.8), ('blitz', 'Sulafat'), (134, 19.4), (125, 14.4), (151, 22.9), ('toni', 'Leda'), (124, 19.3)]
+final: Stimme 69.21 s, Video 70.69 s
