@@ -21,6 +21,7 @@
 > Neu in q07: Rathausplatz-Kulisse (Losrad statt Brunnen, Rathaus mit Säulen/Fahnenmast/Dach-Leinwand, roter Teppich), hohler Bus „RAUS“ (man sieht Fahrer und Fahrgäste),
 > Feuerwerk (reine Funktion von t), Leinwand mit gezeichnetem Gesicht (`F2.zeichneFigur`, die Live-Kamera zeigt keine 2D-Figuren!), Toast-Flug, Goldkette (Gold leicht leuchtend, sonst schwarz bei Nacht).
 > In die Beschreibung immer „Weiterschauen:“ mit dem Link zur stärksten Folge (zurzeit q03: https://youtu.be/Qm7N0_U6aAE).
+> Dazu ab q08 eine offene Frage zur Folge als Kommentar-Anlass (z. B. „Was hättest du an meiner Stelle gemacht?“), nicht im Video sprechen (Jonathan 27.12.).
 
 > *(erledigt: w01 ist für So 27.12. eingeplant)* **WISSENSCHAFTS-TEST w01 „Zeitreise“ (Jonathan 21.12.):** Der nächste Querformat-Lauf baut `block/quer-w01` nach der fertigen Storyline `block/quer-w01/plan.md` (2D-Figuren + Comic-Look `B.Fg.comic()`, Stimme Zubenelgenubi, ca. 8:00) und plant sie für **Sonntag 27.12.2026** ein (`--tag 2026-12-27`, 9:00 ±30). Thumbnail kommt von Jonathan (ChatGPT) → `quer/thumbnails/w01.jpg`. Danach weiter mit `quer/themenplan.md` (q07 …).
 
