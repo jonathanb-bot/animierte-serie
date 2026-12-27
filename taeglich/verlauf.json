@@ -3898,6 +3898,61 @@
     "lufs": -15.2,
     "dauer_s": 65.73
    }
+  },
+  {
+   "id": "block-b32",
+   "datum": "2027-01-02",
+   "titel": "In meiner Stadt muss jeder das neueste Meme nachmachen",
+   "emoji": "🍟",
+   "serie": "Blockstadt (eigenständig; 3-Tage-Wechsel; neuer Look)",
+   "art": "blockstadt",
+   "fassung": "eine Fassung für alle Plattformen (≤ 89 s, keine A/B/C-Frage)",
+   "thema": "In meiner Stadt …: Jeder muss das neueste Meme nachmachen, wer es erfindet, bekommt 100.000 €. Mein Schrei „Ich will nach Hause“ schickt alle nach Hause, der Kiosk brennt, ich opfere das Geld und sende mein peinlichstes Video „Bitte komm zurück“. Saat/Ernte: Hase Hugo hört nie, auch am Ende nicht.",
+   "kulisse": "Buntdorf, Rathaus, Bad, Kiosk, Wohnzimmer",
+   "elemente": [
+    "neuer Look",
+    "Bauplan",
+    "Meme-Folge (Huss, Hase)",
+    "STARS Hugo Hops + Fritz Fritte",
+    "kiosk",
+    "Hook-Gesetz 26.12.",
+    "ART lustig"
+   ],
+   "beschreibung": "In meiner Stadt muss jeder das neueste Meme nachmachen, und wer es erfindet, bekommt hunderttausend Euro. Welches Meme sollte deine ganze Stadt nachmachen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.",
+   "hashtags": [
+    "#inmeinerstadt",
+    "#memes"
+   ],
+   "tags": [
+    "in meiner stadt",
+    "meme",
+    "memes",
+    "huss",
+    "hase",
+    "geschichte",
+    "animation"
+   ],
+   "kommentar_frage": "Welches Meme sollte deine ganze Stadt nachmachen?",
+   "stimme": "Erzähler Zubenelgenubi, Mama Kore, Opa Gacrux – Gemini, unbearbeitet (#41)",
+   "en": {
+    "titel": "In my town, everyone has to copy the newest meme",
+    "beschreibung": "In my town, everyone has to copy the newest meme, and whoever invents it gets a hundred thousand dollars. Which meme should your whole town copy? Liking and subscribing is free and helps me a lot.",
+    "hashtags": [
+     "#inmytown",
+     "#memes"
+    ],
+    "tags": [
+     "in my town",
+     "meme",
+     "memes",
+     "huss",
+     "rabbit",
+     "story",
+     "animation"
+    ],
+    "kommentar_frage": "Which meme should your whole town copy?",
+    "stimme": "Erzähler Zubenelgenubi, Mama Kore, Opa Gacrux – Gemini, unbearbeitet (#41)"
+   }
   }
  ]
 }

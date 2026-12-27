@@ -31,4 +31,5 @@ Wir übernehmen das Prinzip, nicht Handlung, Figuren oder Lied.
 - `M.trainiert(t, figur, ort, drehung, { wort: "HUSS!", t0 })`: Alle feiern, einer prellt stur den Ball (Meme „Huss Huss Huss“).
 - `M.hoertNicht(t, rufer, hase, ort, { wort: "HUGO!", t0, ab })`: Kind mit `haelt: "kohlblatt"` ruft, `STARS.hugo` hört nicht. Ab `ab` geht er weg.
 - `M.singen(t, fritz, [leute], ort, { wort: "LA LA LA!" })`: `STARS.fritz` singt, alle machen mit.
+- Eigenes Titelbild für kurze Folgen (wenn Jonathan keins schickt): Vorlage `titel-32/szene.js`, Text mit `titelbild.py`.
 - `M.ruf(nummer, wort, ort, alter 0…1, größe)`: jedes beliebige Ausruf-Wort als Comic-Text. Damit geht jedes neue Meme ohne neuen Bau.
