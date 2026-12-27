@@ -2754,6 +2754,12 @@
    "bild_s": 67.3,
    "ton_s": 67.28,
    "lufs": -15.0
+  },
+  "taeglich/block-b32-en.mp4": {
+   "ok": true,
+   "bild_s": 71.73,
+   "ton_s": 71.72,
+   "lufs": -15.1
   }
  },
  "serien": {
@@ -3322,6 +3328,10 @@
   "block-b32": {
    "titel": "In meiner Stadt muss jeder das neueste Meme nachmachen",
    "datei": "taeglich/block-b32.mp4"
+  },
+  "block-b32-en": {
+   "titel": "In my town, everyone has to copy the newest meme",
+   "datei": "taeglich/block-b32-en.mp4"
   }
  },
  "taeglich_staffeln": {
