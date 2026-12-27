@@ -339,7 +339,8 @@ for (const post of plan.posts) {
         commercialContentType: "none", videoMadeWithAi: false /* KI-Haken aus: Jonathans Vorgabe 2.11., Issue #15 */, contentPreviewConfirmed: true, expressConsentGiven: true }
     : post.platform === "youtube"
     ? { title: post.titel, visibility: "public", madeForKids: false, categoryId: "24" }
-    : { ...(plan.instagram || {}), ...(post.thumbnail ? { instagramThumbnail: post.thumbnail } : {}) }; // Titelbild (Jonathan 23.12.)
+    : { ...(plan.instagram || {}), ...(post.thumbnail ? { instagramThumbnail: post.thumbnail } : {}),
+        isAiGenerated: true };   // KI-Label an (Jonathan 27.12., Bericht „Mehr Follower“: Instagram empfiehlt seit 02.12.2026 Reels mit nicht gekennzeichneter realistisch klingender KI-Stimme nicht mehr an Nicht-Follower; das Label selbst kostet keine Reichweite). Titelbild (23.12.)
   const body = {
     content: post.text,
     // Thumbnail (Jonathan 16.12.: lange Videos immer mit spannendem Thumbnail): Zernio nimmt es als `thumbnail` am Video-Eintrag
