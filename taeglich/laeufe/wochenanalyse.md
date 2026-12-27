@@ -1,5 +1,7 @@
 # Lauf „Wochenanalyse“ (samstags 10:37, neuer Chat) – Zahlen der Gewinner-Nische, Upload-Plan nachschärfen, Nachschnitt
 
+> **FOLLOW-QUOTE JEDE WOCHE (Jonathan 27.12., Issue #68, `taeglich/wachstum.md` Punkt 12):** Für jede Folge der Woche Follows bzw. Abos pro 1.000 Aufrufe je Plattform gegen den eigenen 30-Tage-Median (Skill `serien-analytics` → „Follow-Quote“). Getrennt ausweisen: Geschichtsformat, Zweiteiler, Ausgang, DE-Instagram 12 vs. 17 Uhr. Am Ende: die 3 Folgen mit der höchsten Follow-Quote je Konto zum Anpinnen an Jonathan melden, Ausgänge der letzten 2 Wochen prüfen (nie 3× gleich), Kontostatus beider Instagram-Konten (monatlich) und Publikumsländer der EN-Konten (monatlich).
+
 > **Zusätzlich jede Woche (23.12.):** Meme-Liste erneuern nach `block/MEMES.md` → „So bleibt es aktuell“ (`block/memes.json`, `stand` setzen, alte streichen, 1 Idee für eine Meme-Folge notieren).
 
 > **ABSPRUNG-ANALYSE JEDE WOCHE (Jonathan 21.12.: „am Ende der Woche an die Analyse, wo die Leute aufhören, warum? Und wie du es verbessern kannst“):** Pflicht in jedem Samstagslauf für die **aktuellen** Formate – Blockstadt-Shorts (DE + EN) und Querformat 3D. Schritt 3b unten.

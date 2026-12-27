@@ -1,5 +1,7 @@
 # Lauf „Blockstadt“: täglich 1 eigenständige Folge (Regel „In meiner Stadt …“, Geschichte oder freie spannende Story; 07:07, neuer Chat)
 
+> **WACHSTUM: ZWÖLF MASSNAHMEN AUS DEM BERICHT „MEHR FOLLOWER“ (Jonathan 27.12.: „ja, alles umsetzen“, Issue #68):** Für alle neuen Folgen (Blockstadt DE + EN, Querformat) gilt `taeglich/wachstum.md`. Kurz: Zielgruppe offiziell Teens ab 13 und junge Erwachsene (nie „für Kinder“), „Made for kids“-Prüfung vor jedem YouTube-Upload, Serienrahmen (Ich-Erzähler als Markengesicht, nummerierte Formatnamen „Stadt-Regel #NN“ …, Look bis Ende März 2027 stabil), alle zwei Wochen ein Zweiteiler als Test (ändert #39/#45 dafür; nie „Folge mir für Teil 2“), Regel im ersten Bild und Satz + ein Teil-Moment pro Folge, Tafel zur langen Folge nur im YouTube-Schnitt (ändert die Regel vom 22.12. dafür), KI-Label Instagram an (automatisch in `posten/zernio.mjs`) / TikTok aus / YouTube aus mit Satz in der Beschreibung (ersetzt #15 „immer aus“), Ausgänge, Eskalation, Thumbnails und Musik abwechseln (gegen YouTube „inauthentic content“), Teen-Filter und neue Uhrzeiten, Messen in Follows pro 1.000 Aufrufe. Bericht: `reports/Mehr Follower für animierte Storys.md`.
+
 > **ZURÜCK ZU 3D-FIGUREN (Jonathan 26.12.: „wir steigen wieder um von diesen 2D-Dingern auf die 3D-Dinger, passt irgendwie nicht so“):** Alle NEUEN Folgen (Blockstadt DE + EN und Querformat) wieder mit den 3D-Blockfiguren statt der gezeichneten 2D-Figuren. Ganz oben in `szene.js` `B.neuerLook({ figuren: "3d" });` (neuer Look bleibt: Licht, Schatten, natürliche Haut; Probe `block/test-3d`). Familie und Rollen wie in den Folgen bis b20 (Blockfiguren-Optionen in `block/figuren.js`), Stars (Finster, Toni, Stempel …) als 3D-Blockfiguren mit gleicher Hauptfarbe und gleichem Hauptmerkmal nachbauen. Ersetzt #59 für neue Folgen. Fertige und eingeplante Folgen (b26–b32, w01, q07) bleiben, wie sie sind. Später echte 3D-Figuren aus VRoid (`block/3D-FIGUREN.md`), sobald Jonathan sie liefert. Issue 67.
 
 > **AKTUELLE MEMES EINBAUEN (Auftrag Jonathan 23.12.):** Regeln in `block/MEMES.md`. Vorher `python3 block/memes.py <Erscheinungstag>`: nur `frisch` benutzen, höchstens 1 Meme als kurzer Hintergrund-Gag pro Folge, höchstens 1 ganze Meme-Folge pro Woche, nie in Geschichts-Folgen. Baukasten `block/memes.js`, Liste `block/memes.json` (jede Woche neu suchen). Nie echte Personen (besonders Kinder), fremde Lieder oder fremde Figuren übernehmen.
@@ -212,7 +214,7 @@ Arbeite selbstständig, ohne Rückfragen, auf Deutsch. Qualität vor Quantität 
   - TikTok und Instagram: volle Länge, ideal 75–110 s.
   - YouTube: höchstens 89 s. `zusammen_yt.py` lässt Nebensätze weg und läuft höchstens 6 % schneller.
 - **Uhrzeiten (Berlin, das Skript streut ±30 min):**
-  - Instagram 12:00
+  - Instagram **Test (Issue #68):** 28.12.–03.01. 17:00 · 04.–10.01. 12:00 · 11.–17.01. 17:00, danach der Sieger (Follows pro 1.000 erreichte Konten); vorher 12:00
   - YouTube **Mo–Fr 13:30, Sa/So 11:00** (Jonathan 21.12., YT-Studio-Echtzeit: Zuschauer aktiv ca. 7–20 Uhr, werktags vormittags schwach wegen Schule, Wochenende ganztags stark, nach 21 Uhr fast nichts → früh am Tag posten, damit der Short viele aktive Stunden bekommt; ist die Folge später fertig: sofort, nie nach 19:00)
   - TikTok 19:00
 
@@ -332,7 +334,7 @@ Fehlt für die Geschichte ein Element: es in der Bibliothek bauen (Regeln im Ski
     - Einträge `block-bNN` und `block-bNNk` in `verlauf.json` anlegen: `titel`, `beschreibung` mit der Frage, 2 Hashtags, `kommentar_frage`, `antworten`.
     - Dann:
       ```
-      TAEGLICH_TRAILER=<Attribution> python taeglich/veroeffentlichen.py block-bNN --max-dauer 120 --plattformen tiktok,instagram --insta-zeit <heute>T12:00 --zeit <heute>T19:00
+      TAEGLICH_TRAILER=<Attribution> python taeglich/veroeffentlichen.py block-bNN --max-dauer 120 --plattformen tiktok,instagram --insta-zeit <heute>T<12:00 oder 17:00 laut Test> --zeit <heute>T19:00
       TAEGLICH_TRAILER=<Attribution> python taeglich/veroeffentlichen.py block-bNNk --plattformen youtube --zeit <heute>T19:00 --yt-zeit <heute>T13:30 (Sa/So T11:00) --yt-konto storys4youytube
       ```
       **Neuer YouTube-Kanal ab 25.11. (Jonathan 24.11.):** Die neuen Folgen gehen auf den neuen Kanal. Er heißt `storys4youytube` (2. Zernio-Konto, verbunden am 24.11.). Fehlt er in `posten/konten.txt`, YouTube nicht planen, sondern Jonathan Bescheid geben.
@@ -354,9 +356,9 @@ Dann bekommen die englischen Konten täglich 2 Posts: das Nischen-Video (wie bis
 - **Rendern:** `SPRACHE=en SKALA=2 PLAN=en/plan_final.json ORDNER=frames_en ./rendern.sh <folge>`, YouTube-Fassung ≤ 89 s ebenso mit `en/plan_yt.json`.
   Ton mit `tonspur.py` (PLAN/STIMME/MIX auf die englischen Dateien), kodieren wie oben, `lautheit.py`.
 - **Veröffentlichen:** Eintrag `en` in `verlauf.json` (titel, beschreibung, hashtags, tags auf Englisch), dann
-  `python taeglich/veroeffentlichen.py block-bNN --englisch --max-dauer 120 --plattformen tiktok,instagram --insta-zeit <heute>T19:00 --zeit <morgen>T03:30`
-  und `… block-bNNk --englisch --plattformen youtube --zeit <morgen>T03:30 --yt-zeit <heute>T20:30`.
-  Uhrzeiten (Berlin, ±30 min): Instagram 19:00, YouTube 20:30, TikTok 03:30 (US-Abend). So liegen sie über 2 h neben dem Nischen-Video (22:00/23:30/01:00).
+  `python taeglich/veroeffentlichen.py block-bNN --englisch --max-dauer 120 --plattformen tiktok,instagram --insta-zeit <heute>T23:00 --zeit <morgen>T00:30`
+  und `… block-bNNk --englisch --plattformen youtube --zeit <morgen>T00:30 --yt-zeit <heute>T22:00`.
+  Uhrzeiten (Berlin, ±30 min, seit 27.12., Issue #68): Instagram 23:00, YouTube 22:00, TikTok 00:30 (US-Nachmittag/Abend vor der US-Push-Sperre um 21 Uhr für 13–15-Jährige). Monatlich Publikumsländer prüfen; bei überwiegend UK/EU auf 19:00–20:30 vorziehen. (Vorher Instagram 19:00, YouTube 20:30, TikTok 03:30.)
 
 ## Aus der Wochenanalyse (Absprung-Analyse, jeden Samstag ergänzt – Jonathan 21.12.)
 

@@ -29,6 +29,12 @@ Struktur rettet keine schwache Idee: Hits und Flops derselben Kanäle sind gleic
 - **Zeitdruck** hängt an einer Folge („sonst kommt kein Krankenwagen durch“), nicht an einem Countdown.
 - **Saat** zweimal zeigen: einmal hören, einmal nur sehen. Ernte in höchstens 10 Wörtern. Braucht sie ein „weil“, fehlt die Saat.
 
+## 1b. Wachstum (Issue #68, `taeglich/wachstum.md`)
+- **Ausgang streuen:** sieg / niederlage / gegner_faellt / offen / doppelte_wendung, nie dreimal hintereinander derselbe (in `verlauf.json` → `ausgang`). Eskalation nicht immer gleich staffeln.
+- **Regel im ersten Bild und im ersten Satz.** Pro Folge ein **Teil-Moment** (Bild oder Satz, den man Freunden schickt): `HANDLUNG["teilmoment"] = Zeile`.
+- **Zweiteiler alle zwei Wochen erlaubt** (Test): Teil 1 endet mit einer echten Frage, jede Folge bleibt für sich verständlich, nie „Folge mir für Teil 2“.
+- Zielgruppe Teens ab 13: keine Altersangabe unter 13, keine Kraftausdrücke, keine nachahmbaren Stunts.
+
 ## 2. Je Art
 
 - **In meiner Stadt …:** Regel mit etwas Sichtbarem (Stein, Zahl, Farbe). Du nutzt sie aus, die Nebenwirkung versperrt dir den Weg, der schnelle falsche Ausweg steht gegen den langsamen ehrlichen. Entwurf: `entwurf/zehn-kilo`.

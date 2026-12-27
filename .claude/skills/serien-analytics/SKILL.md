@@ -29,6 +29,12 @@ python3 .claude/skills/serien-analytics/kennzahlen.py        # Hook, Bindung, Fa
 
 Für jeden Ausreißer und Flop: das Drehbuch öffnen und den **ersten Satz (Hook)**, Thema, Stimmung, Kulissen, Länge und Uhrzeit vergleichen. Erst ab ca. 10 Posts pro Gruppe von einer Regel sprechen, vorher „Tendenz“.
 
+## Follow-Quote (Issue #68, ab 27.12. Pflicht)
+- Je Folge, Format und Plattform: **Follows bzw. Abos pro 1.000 Aufrufe** (TikTok: neue Follower des Videos, Instagram: Follows aus dem Reel, YouTube: Abos aus dem Video), verglichen mit dem eigenen Median der letzten 30 Tage.
+- Bewerten: Instagram nach 24 h, TikTok nach 3–7 Tagen, lange Folgen nach 14 Tagen; über ein Format erst nach 10 Folgen urteilen.
+- Immer getrennt ausweisen: Geschichtsformat, Zweiteiler, Ausgang (`ausgang`), DE-Instagram 12 vs. 17 Uhr (Test bis 17.01.). Die drei Folgen mit der höchsten Follow-Quote je Konto zum Anpinnen nennen.
+- Geschichtsformat nach 10 Folgen unter 70 % des Medians → Geschichte künftig von bekannten Figuren einrahmen (Opa als Zeitzeuge), Jonathans Entscheidung vom 27.12.
+
 ## Ergebnis
 
 Wie in ANALYSE.md: Bericht `taeglich/analyse/JJJJ-MM-TT.md`, Vorgaben `taeglich/analyse/aktuell.md` (Mehr davon / Weniger davon / genau 1 Experiment / Themenvorschläge), Verlauf `taeglich/kennzahlen.json`. Zusätzlich in den Bericht:
