@@ -1,7 +1,8 @@
 # b33 „Nur der Griff“ – Art „In meiner Stadt …“ (Idee Jonathan 26.12.: am Anfang der Schwächste, am Ende der Stärkste; alle ziehen ein Schwert, ich nur den Stiel).
+# Titel mit Formatnummer: „Stadt-Regel #NN“ (Issue #68). Zielgruppe 13+ (keine Altersangabe unter 13). Kinder-Prüfung vor dem Upload: 13+ ok.
 # ENTWURF 27.12.: Drehbuch fertig und geprüft, Stimme und Szene fehlen. Erste Folge wieder mit 3D-FIGUREN statt 2D (Auftrag Jonathan 26.12.).
 # Drei Ideen (bauplan.md, Abschnitt 0):
-#   A „Nur der Griff“ – alle ziehen mit zwölf ein Schwert aus dem Stein, ich nur den Griff; die Klinge kommt nur, wenn ich sie nicht für mich brauche. GEWÄHLT:
+#   A „Nur der Griff“ – alle ziehen mit dreizehn ein Schwert aus dem Stein, ich nur den Griff; die Klinge kommt nur, wenn ich sie nicht für mich brauche. GEWÄHLT:
 #     Wunsch eines Zwölfjährigen (stärker sein als alle), Bild in Sekunde 1 (leerer Griff zwischen langen Klingen), Wendung steckt in der Regel auf dem Stein.
 #   B „Das kleinste Tier“ – jeder bekommt ein Kampftier, ich eine Schnecke, die am Ende als einzige durch den Spalt passt. Witzig, aber kein Gegner mit Plan.
 #   C „Level 1 für immer“ – alle steigen Stufen auf, ich bleibe auf 1; am Ende kann mich der Endgegner nicht treffen. Zu abstrakt, schwer im ersten Bild.
@@ -12,7 +13,7 @@
 # Orte: Marktplatz mit dem Schwertstein (neu), Garten (Üben), Kiosk, Marktplatz bei Nacht, Turnierplatz mit Fahnen (neu).
 ART = "lustig"
 Z = [
-    ("In meiner Stadt zieht jeder mit zwölf ein Schwert aus dem Stein. Ich nur den Griff.", "spannung"),   # 0
+    ("In meiner Stadt zieht jeder mit dreizehn ein Schwert aus dem Stein. Ich nur den Griff.", "spannung"),   # 0
     ("Auf dem Stein steht: Die Klinge kommt, wenn du sie nicht für dich brauchst.", "geheimnis"),   # 1
     ("Finster lacht am lautesten. Seine Klinge: zwei Meter.", "traurig"),   # 2
     ("finster: Wer am Sonntag verliert, putzt ein Jahr lang das Schwert des anderen!", "spannung"),   # 3
@@ -36,6 +37,6 @@ HANDLUNG = {
     "satz": "Weil ich nur einen Griff gezogen habe und Finster beim Turnier schlagen will, versuche ich nachts ein zweites Schwert zu ziehen, dadurch breche ich den Stein und wecke den Riesen, also muss ich wegrennen und gewinnen oder Finster schützen",
     "wunsch": "beim Turnier am Sonntag Finster schlagen und kein Jahr lang sein Schwert putzen",
     "gegner": "Finster, der die längste Klinge hat und mich vor der ganzen Stadt auslacht",
-    "einsatz": 3, "saat": 1, "versuch": 4, "kippt": 7, "entscheidung": 13, "preis": 16, "ernte": 17,
+    "teilmoment": 14, "ausgang": "niederlage", "einsatz": 3, "saat": 1, "versuch": 4, "kippt": 7, "entscheidung": 13, "preis": 16, "ernte": 17,
 }
 EXTRA = {0: 0.2, 1: 0.3, 2: 0.15, 3: 0.15, 4: 0.15, 6: 0.2, 7: 0.3, 8: 0.3, 9: 0.2, 10: 0.2, 11: 0.35, 12: 0.45, 13: 0.45, 14: 0.3, 15: 0.35, 16: 0.3}
