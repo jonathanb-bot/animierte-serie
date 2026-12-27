@@ -2748,6 +2748,12 @@
    "bild_s": 70.97,
    "ton_s": 70.95,
    "lufs": -15.1
+  },
+  "taeglich/block-b32.mp4": {
+   "ok": true,
+   "bild_s": 67.3,
+   "ton_s": 67.28,
+   "lufs": -15.0
   }
  },
  "serien": {
@@ -3312,6 +3318,10 @@
   "block-b31-en": {
    "titel": "What if you could rewind ten seconds?",
    "datei": "taeglich/block-b31-en.mp4"
+  },
+  "block-b32": {
+   "titel": "In meiner Stadt muss jeder das neueste Meme nachmachen",
+   "datei": "taeglich/block-b32.mp4"
   }
  },
  "taeglich_staffeln": {
