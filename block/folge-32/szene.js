@@ -6,7 +6,7 @@ await B.laden(); const { Z, E } = B.F;
 const { ich, papa, mama, opa, bruder } = await import("../bibliothek-2d/figuren.js"); const { STARS, LEUTE } = await import("../bibliothek-2d/stars.js");
 const S = await import("../bausteine.js"), M = await import("../memes.js"), K = await import("../kulissen.js"), G = await import("../geldregen.js"), U = await import("../umtausch.js"), F = await import("../fluss.js");
 const { V, sh, kamera, Fg, Al, Wt, Z_, THREE, T } = B; const { kl, stell, cut, anteil, teil, karte } = S; const ease = B.ease, eio = B.easeIO, TXT = (de, en) => T({ de, en });
-const wz = S.wortzeit({ also: "so", das: "i", aber: "but", er: "he", nur: "but", und: "and", die: "the", sogar: "even", mein: "my", dann: "then", schreie: "scream", busfahrer: "driver", ärztin: "doctor", bitte: "please", dreht: "turns" });
+const wz = S.wortzeit({ also: "so", heute: "today", aber: "but", er: "he", nur: "but", und: "and", die: "the", sogar: "even", mein: "my", dann: "then", schreie: "scream", busfahrer: "driver", ärztin: "doctor", bitte: "please", dreht: "turns" });
 const BD = Al.BUNTDORF, BP = (x, z, y = 0.28) => BD.pos(x, y, z), RP = (x, y, z) => F.FLUSS.pos(70 + x, y, 27.2 + z), KI = K.kiosk(), KP = KI.pos, ST = G.STUBE29, SP = ST.pos, BA = U.bad(), AP = BA.pos, SZ = S.schlafzimmer();
 
 // ---------- Figuren ----------
@@ -33,14 +33,14 @@ const RE = [[-2.9, -1.4], [2.9, -1.2], [-1.6, -3.6], [1.7, -3.8], [-4.4, -4.6], 
 // =================== EINSTELLUNGEN ===================
 // 0 Die ganze Stadt macht dasselbe
 sh(E[0] + 0.12, (t, q) => { platz(); huss(t, leute, RE.map(([x, z]) => BP(40 + x, z))); stell(ich, BP(40, 2.4), 0, { spricht: true, ges: t < 1.3 ? "geschockt" : "verwirrt", armL: 1.5, armR: 1.5, handL: "offen", handR: "offen" }); kamera.fahrt(eio(anteil(t, 0, E[0])), BP(40.2, 11.4, 3.8), BP(40.4, 15.0, 5.0), BP(40, 2, 2.9), BP(40, -1, 3.0), 50); });
-// 1 Gestern: einer trainiert allein, Bruder filmt · heute: alle Huss
-sh(E[1] + 0.12, (t, q) => { cut(t, Z[1]); const ta = wz("also", 1, 0.55) - 0.12; cut(t, ta); if (t < ta) { platz("abend"); M.trainiert(t, sportler, BP(39.4, 1.5), 0.15, { t0: Z[1], gr: 0.9 }); stell(bruderH, BP(42.3, 0.2), -0.9, { ges: "grinsen", armR: 1.5 }); kamera.fahrt(anteil(t, Z[1], ta), BP(40.4, 13.4, 4.0), BP(40.2, 11.8, 3.6), BP(40.4, 1.4, 2.8), BP(40.3, 1.4, 2.7), 48); }
-  else { platz(); huss(t, leute.slice(0, 7), RE.map(([x, z]) => BP(40 + x * 0.95, z + 1.6))); kamera.fahrt(anteil(t, ta, E[1]), BP(41.5, 15.0, 5.4), BP(38.8, 14.6, 4.8), BP(40.2, -1, 2.9), BP(39.8, -1, 2.9), 50); } });
+// 1 Schild am Rathaus: 100.000 € · Heute will ich das sein
+sh(E[1] + 0.12, (t, q) => { cut(t, Z[1]); S.tag(); B.sonne(0.5, 0.85); const td = wz("heute", 1, 0.62) - 0.12, p = RP(-5.2, 0.05, 5.2); cut(t, td); legen(SCHILD, p, 0.08); if (t < td) { stell(ich, RP(-2.15, 0.05, 6.6), -0.5, { ges: "staunen", armL: 0.4, armR: 1.4, handR: "zeigen" }); kamera.fahrt(eio(anteil(t, Z[1], td)), RP(-3.6, 4.4, 18.0), RP(-3.9, 4.2, 16.9), RP(-4.25, 3.3, 5), RP(-4.35, 3.4, 5), 49); }
+  else { stell(ich, RP(-3.8, 0.05, 9.0), 0, { spricht: true, ges: "gierig", armL: 2.4, handL: "faust", armR: 0.8, zielR: "brust" }); kamera.fahrt(anteil(t, td, E[1]), RP(-3.6, 3.5, 16.6), RP(-3.7, 3.3, 15.4), RP(-3.9, 2.9, 9), RP(-3.8, 2.8, 9), 44); } });
 // 2 Mama im Bad
 sh(E[2] + 0.12, (t, q) => { cut(t, Z[2]); bad(); const u = Math.abs(Math.sin((t - Z[2]) * 5)); stell(mamaZ, AP(-0.3, 0, 0.2), 0.1, { spricht: true, ges: "anstrengung", armR: 1.5, handR: "faust", zielR: u > 0.5 ? "mund" : "wange", armL: 0.6, handL: "faust", huepf: 0.25 * u }); stell(ich, AP(1.75, 0, 0.9), -0.5, { ges: "genervt", armL: 0.3, armR: 0.3 }); kamera.fahrt(anteil(t, Z[2], E[2]), AP(0.3, 4.5, 6.6), AP(0.3, 4.45, 6.5), AP(0.3, 2.9, 0), AP(0.3, 2.9, 0), 64); });
-// 3 Schild am Rathaus: 100.000 € · Das will ich sein
-sh(E[3] + 0.12, (t, q) => { cut(t, Z[3]); S.tag(); B.sonne(0.5, 0.85); const td = wz("das", 3, 0.68) - 0.12, p = RP(-5, 0.05, 5.2); cut(t, td); legen(SCHILD, p, 0.08); if (t < td) { stell(ich, RP(-2.7, 0.05, 7.2), -0.5, { ges: "staunen", armL: 0.4, armR: 1.4, handR: "zeigen" }); kamera.fahrt(eio(anteil(t, Z[3], td)), RP(-3.6, 4.4, 17.4), RP(-4.2, 4.2, 15.6), RP(-4.3, 3.3, 5), RP(-4.5, 3.4, 5), 48); }
-  else { stell(ich, RP(-3.8, 0.05, 9.0), 0, { spricht: true, ges: "gierig", armL: 2.4, handL: "faust", armR: 0.8, zielR: "brust" }); kamera.fahrt(anteil(t, td, E[3]), RP(-3.6, 3.5, 16.6), RP(-3.7, 3.3, 15.4), RP(-3.9, 2.9, 9), RP(-3.8, 2.8, 9), 44); } });
+// 3 Noch ist es der Junge mit dem Basketball · alle machen Huss
+sh(E[3] + 0.12, (t, q) => { cut(t, Z[3]); const ta = wz("huss", 3, 0.62) - 0.12; cut(t, ta); if (t < ta) { platz("abend"); M.trainiert(t, sportler, BP(39.4, 1.5), 0.15, { t0: Z[3], gr: 0.9 }); stell(bruderH, BP(42.3, 0.2), -0.9, { ges: "grinsen", armR: 1.5 }); kamera.fahrt(anteil(t, Z[3], ta), BP(40.4, 13.4, 4.0), BP(40.2, 11.8, 3.6), BP(40.4, 1.4, 2.8), BP(40.3, 1.4, 2.7), 48); }
+  else { platz(); huss(t, leute.slice(0, 7), RE.map(([x, z]) => BP(40 + x * 0.95, z + 1.6))); kamera.fahrt(anteil(t, ta, E[3]), BP(41.5, 15.0, 5.4), BP(38.8, 14.6, 4.8), BP(40.2, -1, 2.9), BP(39.8, -1, 2.9), 50); } });
 // 4 Hugo hört nicht und geht
 sh(E[4] + 0.12, (t, q) => { cut(t, Z[4]); platz(); const te = wz("er", 4, 0.82) - 0.1; M.hoertNicht(t, ichKohl, hugo, BP(40, 2), { t0: Z[4], ab: te, abstand: 2.9, gr: 0.95 }); kamera.fahrt(eio(anteil(t, Z[4], E[4])), BP(40.3, 14.0, 4.0), BP(40.6, 13.0, 3.6), BP(40.1, 2, 2.4), BP(40.5, 2, 2.4), 46); });
 // 5 Bruder filmt alles, keiner lacht
@@ -63,7 +63,7 @@ sh(E[9] + 0.12, (t, q) => { cut(t, Z[9]); platz("morgen"); const g = [wz("busfah
 const brand = (t, gr) => { legen(FLAMME, KP(-6, 2.75, -8.9)); FLAMME.userData.an(t, gr); const o = KP(-6, 8.2, -11.8); Al.rauch(t, true, { x: o.x, y: o.y, z: o.z, t0: t - 6 }); };
 sh(E[10] + 0.12, (t, q) => { cut(t, Z[10]); kiosk(t); brand(t, 1.25); stell(opa, KP(-0.4, 0, 0.6), -0.1, { spricht: true, ges: "panik", armR: 1.9, handR: "zeigen", armL: 1.2, handL: "offen" }); stell(ich, KP(2.0, 0, 1.4), -0.4, { ges: "geschockt", zielL: "wange", zielR: "wange", handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, Z[10], E[10]), KP(1.6, 4.6, 15.6), KP(1.2, 4.6, 14.8), KP(-1.0, 4.0, -2), KP(-1.1, 4.0, -2), 52); });
 // 11 Die Feuerwehr liegt im Bett
-sh(E[11] + 0.12, (t, q) => { cut(t, Z[11]); S.innen(SZ, 22, "#ffe4c4", 11); const [k, d] = SZ.bett(-1); feuerP.userData.s.an = { decke: "#6a8ad8" }; S.liegt(feuerP, k, d, t, { ges: "schlaf" }); kamera.fahrt(eio(anteil(t, Z[11], E[11])), SZ.pos(-1.3, 5.6, 4.0), SZ.pos(-1.3, 5.2, 2.6), SZ.pos(-1.3, 2.3, -3.2), SZ.pos(-1.3, 2.5, -3.8), 48); });
+sh(E[11] + 0.12, (t, q) => { cut(t, Z[11]); S.innen(SZ, 22, "#ffe4c4", 11); const [k, d] = SZ.bett(-1); feuerP.userData.s.an = { decke: "#6a8ad8" }; S.liegt(feuerP, k, d, t, { ges: "schlaf" }); kamera.fahrt(eio(anteil(t, Z[11], E[11])), SZ.pos(-1.3, 5.5, 3.3), SZ.pos(-1.3, 5.2, 2.3), SZ.pos(-1.3, 2.3, -3.2), SZ.pos(-1.3, 2.5, -3.8), 48); });
 // 12 Der Bruder hat noch ein Video
 sh(E[12] + 0.12, (t, q) => { cut(t, Z[12]); stube(9, 20); const tm = wz("mein", 12, 0.55) - 0.12; cut(t, tm); if (t < tm) { stell(ich, SP(0, 0, 0.6), 0, { spricht: true, ges: "nachdenklich", zielR: "kinn", armL: 0.4 }); kamera.fahrt(anteil(t, Z[12], tm), SP(0.3, 3.9, 7.2), SP(0.2, 3.8, 7.0), SP(0, 2.7, 0), SP(0, 2.7, 0), 52); }
   else { stell(bruderH, SP(1.2, 0, 0.4), -0.35, { ges: "grinsen", armR: 1.7, armL: 0.6, zielL: "huefte" }); stell(ich, SP(-1.4, 0, 0.6), 0.5, { ges: "panik", armL: 1.6, armR: 1.6, handL: "offen", handR: "offen" }); kamera.fahrt(anteil(t, tm, E[12]), SP(0.1, 3.9, 7.2), SP(0.1, 3.8, 7.0), SP(0, 2.5, 0), SP(0, 2.5, 0), 56); } });

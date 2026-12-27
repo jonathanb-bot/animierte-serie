@@ -1,13 +1,13 @@
-# b32 „Das Meme-Gesetz“ – Art „In meiner Stadt …“, 02.01. ENTWURF (Meme-Folge, Bauplan block/bauplan.md). Vor der Stimme `python3 block/memes.py 2027-01-02`: Ist „Huss“ vorbei, nur das Wort in Z. 1/2 gegen das neueste Meme tauschen.
+# b32 „Das Meme-Gesetz“ – Art „In meiner Stadt …“, 02.01. ENTWURF (Meme-Folge, Bauplan block/bauplan.md). Vor der Stimme `python3 block/memes.py 2027-01-02`: Ist „Huss“ vorbei, nur das Wort in Z. 2/3 gegen das neueste Meme tauschen.
 # Regel: Wer das Meme des Tages ist, bekommt 100.000 Euro, und die ganze Stadt muss alles nachmachen, was er im Video tut und SAGT (wörtlich).
 # Saat: Z. 4 (Hugo Hops hört nie, wenn ich rufe) und Z. 5 (der Bruder filmt immer alles, auch das). Ernte: Mein Hilferuf „Bitte komm zurück“ holt die ganze Stadt zurück, nur Hugo nicht.
 # Neue Figuren: Hugo Hops, Fritz Fritte (Hintergrund). Leute: feuerwehrfrau, postbote, koechin, trainer. Ort: Rathausplatz, kiosk. Bruder stumm (keine geprüfte Stimme).
 ART = "lustig"
 Z = [
     ("In meiner Stadt muss jeder das neueste Meme nachmachen.", "staunen"),   # 0
-    ("Gestern hat einer beim Basketball geschnauft. Also machen heute alle: Huss!", "froh"),   # 1
+    ("Und wer das Meme erfindet, bekommt hunderttausend Euro. Heute will ich das sein!", "froh"),   # 1
     ("mama: Huss! Huss! Zähne putzen!", "froh"),   # 2
-    ("Wer das nächste Meme wird, bekommt hunderttausend Euro. Das will ich sein, heute noch!", "froh"),   # 3
+    ("Noch machen alle den Jungen mit dem Basketball nach: Huss! Aber nicht mehr lange.", "froh"),   # 3
     ("Also rufe ich meinen Hasen. Aber Hugo hört nie auf mich. Er geht einfach.", "geheimnis"),   # 4
     ("Mein Bruder filmt alles. Nur lacht leider keiner.", "geheimnis"),   # 5
     ("Also stecke ich mir Pommes in die Nase und schreie: Ich will nach Hause!", "action"),   # 6
@@ -28,6 +28,6 @@ HANDLUNG = {
     "satz": "Weil ich das nächste Meme sein will, schreie ich Unsinn in die Kamera, dadurch geht die ganze Stadt nach Hause, also muss ich den Kiosk brennen lassen oder mein peinlichstes Video senden",
     "wunsch": "heute noch das Meme sein und hunderttausend Euro bekommen",
     "gegner": "mein Bruder, der jedes peinliche Video von mir aufhebt",
-    "einsatz": 3, "saat": 4, "versuch": 5, "kippt": 8, "entscheidung": 14, "preis": 15, "ernte": 17,
+    "einsatz": 1, "saat": 4, "versuch": 5, "kippt": 8, "entscheidung": 14, "preis": 15, "ernte": 17,
 }
 EXTRA = {0: 0.15, 1: 0.2, 4: 0.3, 5: 0.25, 7: 0.2, 8: 0.2, 9: 0.2, 11: 0.2, 12: 0.2, 13: 0.4, 14: 0.45, 15: 0.3, 16: 0.35, 17: 0.4}

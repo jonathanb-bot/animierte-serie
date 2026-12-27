@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, ".."); sys.path.insert(0, ".")
 from tonbib import Ton
 from zeilen import stimmungen
 EN = os.environ.get("SPRACHE") == "en"
-W = {"also": "so", "das": "i", "aber": "but", "er": "he", "schreie": "scream", "sogar": "even", "dann": "then", "bitte": "please", "dreht": "turns"}
+W = {"also": "so", "heute": "today", "aber": "but", "er": "he", "schreie": "scream", "sogar": "even", "dann": "then", "bitte": "please", "dreht": "turns"}
 T = Ton()
 def w(wort, z, frac=0.4):
     try: return T.wz(W.get(wort, wort) if EN else wort, z)
@@ -15,9 +15,9 @@ def ball(t0, t1, g=0.035):   # Prellen wie im Bild (1,5-mal pro Sekunde)
 def pop(t, g=0.04): T.fx(t, T.sweep(420, 980, 0.12), g)
 def sieg(t, g=0.05):
     for k, m in enumerate([84, 88, 91, 96]): T.fx(t + k * 0.11, T.glocke(m, 1.2), g)
-pop(0.35); ball(T.Z[1], w("also", 1, 0.55)); pop(w("also", 1, 0.55), 0.03)
+pop(0.35); ball(T.Z[3], w("huss", 3, 0.62)); pop(w("huss", 3, 0.62), 0.03)
 for k in range(5): T.fx(T.Z[2] + k * 0.3, T.rausch(0.14, 2500, 8000), 0.02)
-T.fx(T.Z[3] + 0.3, T.glocke(88, 1.4), 0.04); pop(w("das", 3, 0.68), 0.03)
+T.fx(T.Z[1] + 0.3, T.glocke(88, 1.4), 0.04); pop(w("heute", 1, 0.62), 0.03)
 T.fx(w("er", 4, 0.82), T.sweep(500, 220, 0.5), 0.03); T.fx(T.Z[5], T.klick(0.8), 0.05); T.fx(w("nur", 5, 0.5), T.sweep(400, 180, 0.6), 0.025)
 for k in range(2): T.fx(w("schreie", 6, 0.55) - 0.75 + k * 0.18, T.klick(0.5), 0.05)
 sieg(T.Z[7]); T.jubel(T.Z[7] + 0.3, 1.6); T.fx(T.Z[8] - 0.05, T.boom(0.8), 0.07); T.jubel(T.Z[8] + 0.9, 1.4)
