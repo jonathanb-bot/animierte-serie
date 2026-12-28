@@ -1,0 +1,77 @@
+{
+ "dauer": 60.0,
+ "zeilen": [
+  {
+   "text": "Gleisbauer sägt eine Lücke in die Schiene",
+   "start": 0,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Chef kommt, wird lila vor Wut",
+   "start": 5,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Konkurrent: PERFEKTE SCHIENE – OHNE LÜCKEN",
+   "start": 10,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Sein Zug gleitet lautlos",
+   "start": 15,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Unser Zug: KLACK-KLACK, alle lachen",
+   "start": 20,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Zeitung: KLACK-KLACK-LINIE",
+   "start": 25,
+   "dauer": 4.5,
+   "woerter": []
+  },
+  {
+   "text": "Juli: 48 Grad",
+   "start": 29.5,
+   "dauer": 4.0,
+   "woerter": []
+  },
+  {
+   "text": "Lückenlose Schiene glüht und verbiegt sich",
+   "start": 33.5,
+   "dauer": 5.5,
+   "woerter": []
+  },
+  {
+   "text": "Zug der Konkurrenz bremst gerade noch",
+   "start": 39,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Unsere Lücke schließt sich",
+   "start": 44,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Unser Zug fährt sicher durch",
+   "start": 49,
+   "dauer": 5,
+   "woerter": []
+  },
+  {
+   "text": "Sonnenuntergang über der Brücke",
+   "start": 54,
+   "dauer": 4.4,
+   "woerter": []
+  }
+ ]
+}
