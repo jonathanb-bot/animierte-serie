@@ -42,5 +42,21 @@
    "assets/polyhaven/panorama/the_sky_is_on_fire.jpg"
   ],
   "geladen": "2026-12-25"
+ },
+ "gravel_stones": {
+  "name": "Gravel Stones",
+  "typ": "textur",
+  "autoren": [
+   "Amal Kumar"
+  ],
+  "lizenz": "CC0 1.0 (Poly Haven)",
+  "seite": "https://polyhaven.com/a/gravel_stones",
+  "dateien": [
+   "assets/polyhaven/texturen/gravel_stones/gravel_stones_ao_1k.jpg",
+   "assets/polyhaven/texturen/gravel_stones/gravel_stones_farbe_1k.jpg",
+   "assets/polyhaven/texturen/gravel_stones/gravel_stones_normal_1k.jpg",
+   "assets/polyhaven/texturen/gravel_stones/gravel_stones_rau_1k.jpg"
+  ],
+  "geladen": "2026-12-28"
  }
 }

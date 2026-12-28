@@ -1,0 +1,23 @@
+{
+ "dauer": 10.0,
+ "zeilen": [
+  {
+   "text": "Arbeiter sägt Lücken",
+   "start": 0,
+   "dauer": 3.6,
+   "woerter": []
+  },
+  {
+   "text": "Chef findet das verrückt",
+   "start": 3.6,
+   "dauer": 3.0,
+   "woerter": []
+  },
+  {
+   "text": "Hitze: Schiene verbiegt sich",
+   "start": 6.6,
+   "dauer": 1.8,
+   "woerter": []
+  }
+ ]
+}

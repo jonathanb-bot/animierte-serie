@@ -307,7 +307,7 @@ const gesicht = (x, kx, ky, k, kr, s, p, t) => { gesPruefen(p.ges); const g = { 
   const blink = !neu && p.blinzeln !== false && ((t + (s.seed ?? 0)) % (3.1 + (s.seed ?? 0) % 1.7)) < 0.12;
   const augen = Array.isArray(g.augen) ? g.augen : [g.augen, g.augen];
   // Wangen
-  if (g.wangen) { x.fillStyle = `rgba(242,130,130,${0.32 * g.wangen})`; for (const d of [-1, 1]) { x.beginPath(); x.ellipse(d * 92, 54, 24, 12, 0, 0, 7); x.fill(); } }
+  if (g.wangen && !s.ohneWangen) { x.fillStyle = `rgba(242,130,130,${0.32 * g.wangen})`; for (const d of [-1, 1]) { x.beginPath(); x.ellipse(d * 92, 54, 24, 12, 0, 0, 7); x.fill(); } }
   if (g.extra?.includes("ringe")) { x.strokeStyle = "rgba(110,80,130,0.5)"; x.lineWidth = 6; for (const d of [-1, 1]) { x.beginPath(); x.arc(d * 58, 26, 22, 0.2 * Math.PI, 0.8 * Math.PI); x.stroke(); } }
   for (let i = 0; i < 2; i++) { const d = i ? 1 : -1, ex = d * 58, ey = 0, schmal = 1 - Math.abs(seite) * (d * seite < 0 ? 0.22 : 0); let art = augen[i];
     if ((blink || lidZu > 0.75) && ["offen", "halb", "weit", "traurig"].includes(art)) art = "blinzeln";
