@@ -13,7 +13,7 @@ Zubenelgenubi (`ART = "lustig"`). Stimmen: Papa Orus, Mama Kore, Opa Gacrux, Ton
   Pappkarton (Stempels eigene Regel für Betrüger) – und ihn sieben Jahre.
 - B „Ich zog Opas Leben“ – Lebenstausch innerhalb der Familie (ich werde Opa, Opa Schulkind). Witzig, aber kein Gegner mit eigenem Plan, Einsatz klein.
 - C „Das letzte Los“ – Das Losrad geht kaputt, wer um Mitternacht keine Karte hat, hat kein Leben mehr. Hoher Einsatz, aber zu abstrakt und düster.
-→ A: Thumbnail-Bogen arm → Bürgermeister passt genau, Wunsch eines Zwölfjährigen (Macht über Erwachsene), es kippt durch meine eigene Tat
+→ A: Thumbnail-Bogen arm → Bürgermeister passt genau, Wunsch eines Dreizehnjährigen (Macht über Erwachsene), es kippt durch meine eigene Tat
 (unterschreiben ohne lesen), Gegner mit Gesicht gewinnt zweimal (Bus, Kiosk), Schlusswendung steckt in seiner eigenen Schrift auf dem Losrad.
 
 ## Absprung-Gegenmittel (`quer/analyse/retention.md`, Muster 0–8)

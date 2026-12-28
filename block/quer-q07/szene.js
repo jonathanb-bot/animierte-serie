@@ -439,7 +439,7 @@ sh(E[61] + 0.1, (t, q) => { mitte(t, { fw: 0, bus: true, n: 4 }); bus(BUS_P, BUS
 sh(E[62] + 0.1, (t, q) => { mitte(t, { fw: 0, bus: true, n: 4 }); teppich(true); stell(ich, TREPPE, -Math.PI / 2 + 0.6, { ges: "traurig", armL: 0.6, armR: 0.6 }); kette(ich); GH.forEach((h, i) => legen(h, Q(63.6 + i * 0.7, 0.35, 1.6 - i * 0.5), i, -Math.PI / 2));
   stell(stempel, P(61.2, 3.8), -Math.PI / 2 + 2.2, SP_(stempel, { ges: t < W_("amt", 62) ? "schadenfroh" : "stolz", armR: 1.7, armL: 0.4 })); if (t > W_("januar", 62) - 0.3) zahl(TXT("AMT: 1.1. – 9:00", "OFFICE: JAN 1 – 9 AM"), kopf(stempel).add(V(0, 1.3, 0)), "#d89aff", 1.0);
   fahrt(eio(AN(t, 62)), Q(55.4, 3.6, 8.6), Q(55.8, 3.6, 8.0), Q(62.6, 3.2, 2.0), Q(62.6, 3.2, 2.0), 44); });
-// 63 Die Richterin nickt: „Unterschrift ist Unterschrift. Auch mit zwölf.“
+// 63 Die Richterin nickt: „Unterschrift ist Unterschrift. Auch mit dreizehn.“
 sh(E[63] + 0.1, (t, q) => { mitte(t, { fw: 0, bus: true, n: 4 }); teppich(true); stell(ich, TREPPE, -Math.PI / 2 - 0.8, { ges: "traurig", armL: 0.6, armR: 0.6 }); kette(ich);
   stell(richterin, P(61.0, -4.2), -2.43, { ges: "ernst", kopfNeig: 0.18 * Math.max(0, Math.sin((t - Z[63]) * 5)), armL: 0.4, armR: 0.4, zielR: "brust" }); fahrt(eio(AN(t, 63)), Q(57.0, 3.4, -8.8), Q(57.4, 3.4, -8.4), Q(61, 3.4, -4.2), Q(61, 3.4, -4.2), 44); });
 // 64 Plan zwei: Papa ist Feuerwerk-Tester – und hat fünfhundert Raketen

@@ -19,7 +19,11 @@
 > **Neue Pflicht-Regeln aus den Zahlen vom 23.12.:** `quer/analyse/retention.md` → „Muster“ (Anfang ohne Rückblende, Steigerung vor 1:35, keine Aufzählung um 3:15, Schluss höchstens 15 s).
 > **Stand q07 (Lauf Sa 26.12.):** Stimme, Szene (`block/quer-q07/szene.js`, alle 110 Einstellungen, Kontaktbogen geprüft), Tonspur (`tonspur.py` → `ton.m4a`) FERTIG.
 > Rendern gestartet Sa 26.12. 21:06 UTC (Workflow-Lauf 52008679357, Release `quer-q07`). Thumbnail von Jonathan: `quer/thumbnails/q07.jpg`.
-> **Nächster Lauf:** Schritte 10–11 – Release `quer-q07` prüfen (`blitzer.py`, `versatz.py`, 6 Bilder), dann `veroeffentlichen.py q07 --tag 2026-12-31 --uhr 11:00`.
+> **Lauf Mo 28.12.:** erstes Rendern geprüft (Versatz 0, Blitzer nur echte Bewegung). Bei der „Made for kids“-Prüfung (#68) fiel die Altersangabe „zwölf“ auf →
+> Zeilen 1, 47, 63 auf „dreizehn“ geändert, nur diese drei neu gesprochen (Zubenelgenubi, im Zusammenhang mit den Nachbarzeilen, Spracherkennung ok, feste Verstärkung auf Nachbarpegel),
+> in die fertige Stimme eingesetzt, Ton neu (`ton.m4a`, 481,2 s). Neu-Rendern gestartet Mo 28.12. abends (Release `quer-q07` wird überschrieben).
+> **Nächster Lauf (Di 29.12.):** Schritte 10–11 – neues Release `quer-q07` prüfen (`info.txt` ≈ 481 s, `blitzer.py`, `versatz.py`, 6 Bilder + Sekunde 11, 209, 279 „dreizehn“), dann `veroeffentlichen.py q07 --tag 2026-12-31 --uhr 11:00`.
+> `folgen.json` q07 hat schon `kinderpruefung`, KI-Satz; „Weiterschauen“ hängt das Skript selbst an.
 > Neu in q07: Rathausplatz-Kulisse (Losrad statt Brunnen, Rathaus mit Säulen/Fahnenmast/Dach-Leinwand, roter Teppich), hohler Bus „RAUS“ (man sieht Fahrer und Fahrgäste),
 > Feuerwerk (reine Funktion von t), Leinwand mit gezeichnetem Gesicht (`F2.zeichneFigur`, die Live-Kamera zeigt keine 2D-Figuren!), Toast-Flug, Goldkette (Gold leicht leuchtend, sonst schwarz bei Nacht).
 > In die Beschreibung immer „Weiterschauen:“ mit dem Link zur stärksten Folge (zurzeit q03: https://youtu.be/Qm7N0_U6aAE).

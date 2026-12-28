@@ -12,7 +12,7 @@ ART = "lustig"   # Zubenelgenubi + hintergrund.wav
 Z = [
     # == 23:00 – Der Pappkarton ==
     ("In meiner Stadt wird an Silvester um Mitternacht jedes Leben neu ausgelost. Und ich wohne in einem Pappkarton.", "spannung"),
-    ("Um Mitternacht war ich Bürgermeister. Mit zwölf. Und um fünf nach zwölf wollte ich nur noch zurück in diesen Karton.", "geheimnis"),
+    ("Um Mitternacht war ich Bürgermeister. Mit dreizehn. Und um fünf nach zwölf wollte ich nur noch zurück in diesen Karton.", "geheimnis"),
     ("Dreiundzwanzig Uhr. Seit einem Jahr wohnen Mama, Papa, Opa und ich hinter Kalles Kiosk. Letztes Silvester hat uns das Losrad Pappkarton gegeben.", "traurig"),
     ("papa: Kein Problem! Diesmal ziehen wir eine Villa.", "froh"),
     ("mama: Das hast du letztes Jahr auch gesagt.", "spannung"),
@@ -61,7 +61,7 @@ Z = [
     ("stempel: Herzlichen Glückwunsch, Herr Bürgermeister. Sie haben noch Arbeit.", "geheimnis"),
     ("Und er hat mir einen Stapel Papier hingelegt. Und einen Stift.", "spannung"),
     # == 00:05 – Herr Bürgermeister ==
-    ("Ich war zwölf und Bürgermeister. Ich habe unterschrieben, so schnell ich konnte. Ohne zu lesen.", "action"),
+    ("Ich war dreizehn und Bürgermeister. Ich habe unterschrieben, so schnell ich konnte. Ohne zu lesen.", "action"),
     ("Eis zum Frühstück. Unterschrieben. Hausaufgaben verboten. Unterschrieben.", "froh"),
     ("Vor dem Rathaus haben die Kinder getanzt. Die Erwachsenen haben mich angestarrt.", "froh"),
     ("Sogar Papa hat Herr Bürgermeister zu mir gesagt.", "froh"),
@@ -78,7 +78,7 @@ Z = [
     # == 00:15 – Abgelehnt ==
     ("Ich bin die Rathaustreppe hochgerannt und habe das Gesetz in zwei Stücke gerissen.", "action"),
     ("Abgelehnt, hat Herr Stempel gesagt. Gesetze ändert nur das Amt. Und das Amt öffnet erst am ersten Januar. Um neun.", "spannung"),
-    ("Die Richterin hat genickt. Unterschrift ist Unterschrift, hat sie gesagt. Auch mit zwölf.", "spannung"),
+    ("Die Richterin hat genickt. Unterschrift ist Unterschrift, hat sie gesagt. Auch mit dreizehn.", "spannung"),
     ("Also Plan zwei. Papa war jetzt Feuerwerk-Tester. Und er hatte fünfhundert Raketen.", "action"),
     ("papa: Kein Problem! Ich blockiere den Bus.", "action"),
     ("Er hat alle fünfhundert auf einmal angezündet.", "action"),
