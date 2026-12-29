@@ -205,6 +205,26 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
   ganze Folge): meldet für jede Sekunde und jeden Einstellungswechsel angeschnittene Köpfe, seitlich abgeschnittene Figuren,
   halbe Köpfe aus der Menge am Bildrand, zu kleine Figuren und halb sichtbare Requisiten. Vor jedem Prüf-Render laufen
   lassen; erlaubt sind nur Figuren, die gerade sichtbar ins Bild laufen oder bei einem Schwenk hinausgleiten.
+- **Leistung und Qualität (gemessen 29.12. auf dem iMac, Jonathan: „wie viel fps und Qualität am besten“):**
+  Die Renderzeit hängt fast nur von den Samples ab: je Bild 0,4 s fest + 0,10–0,21 s je Sample. 72 s Video, 30 fps:
+
+  | Samples | Zeit | Abweichung zu 96 Samples (PSNR) |
+  |---|---|---|
+  | 48 | 4,7 h | – |
+  | 40 | 3,9 h | 48,7 dB |
+  | 24 | 2,5 h | 45,4 dB |
+  | 16 | 1,7 h | 43,2 dB |
+  | 12 | 1,3 h | 41,7 dB |
+
+  Zum Vergleich: allein die Kompression auf Vorbild-Bitrate (2,5 / 1,05 Mbit/s) liegt bei 43,2 / 40,1 dB. Körnung entsteht
+  nur im Glas (Punktmuster-Transparenz `DITHERED`), sie wechselt von Bild zu Bild (Flimmern) und übersteht die Kompression,
+  selbst bei 40 Samples. Alle anderen Flächen weichen bei 16 Samples unter 1 von 255 Stufen ab. **Darum: Glas immer
+  `BLENDED` als einfache Fläche (eine Lage), dann 16 Samples = sauberer als vorher mit 40** (Zeiten oben noch mit altem
+  Glas; im Container kostet das neue Glas je Bild nur 8 % mehr, Zeit auf dem iMac mit `museum-voll3` nachmessen).
+  **30 fps bleiben** (#50): beide Vorbilder laufen mit echten 30 fps ohne doppelte Bilder, Instagram verlangt für Reels
+  mindestens 30 fps; 24 fps sparen nur 20 %, 60 fps kosten das Doppelte. Nicht lohnend: 75 % Auflösung (39,9 statt
+  43,2 dB, nur rund 20 % schneller), Raytracing aus (35,8 dB), weniger Schattenstrahlen (nur 3–7 % schneller), jedes zweite Bild
+  berechnen lassen (ffmpeg-Zwischenbilder: Doppelbilder an Funken, Haaren, Helmen).
 - Bewegungsunschärfe braucht in Blender echte Zwischenbilder: Zustand pro Bild über `frame_change_pre` setzen statt nur
   vor jedem Render.
 

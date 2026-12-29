@@ -40,6 +40,14 @@ def _verschiebe(b, v):
     return b
 
 
+def _scheibe(a, b, hoehe):
+    """Senkrechte Glasfläche von a nach b (eine Lage)."""
+    bm = bmesh.new()
+    v = [bm.verts.new(p) for p in (a, b, (b[0], b[1], b[2] + hoehe), (a[0], a[1], a[2] + hoehe))]
+    bm.faces.new(v)
+    return bm
+
+
 def _dreh(b, winkel, achse='Z', zentrum=(0, 0, 0)):
     bmesh.ops.rotate(b, verts=b.verts, cent=zentrum, matrix=Matrix.Rotation(winkel, 3, achse))
     return b
@@ -261,10 +269,16 @@ def materialien():
     M["eisen"] = pbr("Eisen", F("#1d1d22"), 0.4, 0.6)
     M["stahl_weiss"] = pbr("StahlWeiss", F("#f3f3ef"), 0.32, 0.15)
     M["glas"] = pbr("GlasFassade", F("#7cbde8"), 0.03, 0.3, alpha=0.32)
-    try:
-        M["glas"].surface_render_method = 'DITHERED'
-    except Exception:
-        pass
+    # Echt durchsichtig (BLENDED) statt Punktmuster (DITHERED): kein Körnen und kein Flimmern im Glas, dafür reichen 16 Samples
+    # (gemessen 29.12.: Punktmuster flimmert selbst bei 40 Samples, das Muster wechselt von Bild zu Bild).
+    # Fassadenscheiben sind einfache Flächen: eine Lage mit 1-(1-0,32)² = 0,54 Deckkraft statt Vorder- + Rückseite (halber Aufwand).
+    M["glas_scheibe"] = pbr("GlasScheibe", F("#7cbde8"), 0.03, 0.3, alpha=0.54)
+    for name_ in ("glas", "glas_scheibe"):
+        for eig, wert in (("surface_render_method", 'BLENDED'), ("use_transparency_overlap", True)):
+            try:
+                setattr(M[name_], eig, wert)
+            except Exception as ex:
+                print("Glas", eig, ex)
     M["beton"] = pbr("Beton", F("#d2cfc8"), 0.85)
     M["decke"] = pbr("Decke", F("#dedcd6"), 0.8, emission=F("#f1efe8"), estaerke=0.65)
     M["boden_innen"] = pbr("BodenInnen", F("#c08a54"), 0.45)
@@ -552,14 +566,14 @@ class Rohrmuseum:
             w.rotation_euler = (0, 0, d_)
         # Glasfassaden vorn/hinten/seitlich mit weißen Sprossen
         for (yy, nm) in ((y0, "Vorn"), (y1, "Hinten")):
-            obj_aus_bm("MusGlas" + nm, bm_box(L_, 0.05, H, ((x0 + x1) / 2, yy, H / 2)), M["glas"], parent=g)
+            obj_aus_bm("MusGlas" + nm, _scheibe((x0, yy, 0), (x1, yy, 0), H), M["glas_scheibe"], parent=g)
             sp = obj_aus_bm("MusSprosse" + nm, bm_box(0.1, 0.16, H, (x0 + 0.75, yy - 0.06 if yy == y0 else yy + 0.06, H / 2)), M["stahl_weiss"], parent=g)
             a = sp.modifiers.new("x", 'ARRAY')
             a.use_relative_offset, a.use_constant_offset = False, True
             a.constant_offset_displace = (1.5, 0, 0)
             a.count = int(L_ / 1.5)
         for xx in (x0, x1):
-            obj_aus_bm("MusGlasSeite", bm_box(0.05, y1 - y0, H, (xx, (y0 + y1) / 2, H / 2)), M["glas"], parent=g)
+            obj_aus_bm("MusGlasSeite", _scheibe((xx, y0, 0), (xx, y1, 0), H), M["glas_scheibe"], parent=g)
         # Stahlskelett: Säulen vorn und hinten, Träger je Geschoss, Kreuzstreben, Konsolen (Gerberetten)
         bm = bmesh.new()
         for ys in (MUS_SAEULEN_Y, y1 + (y0 - MUS_SAEULEN_Y)):
