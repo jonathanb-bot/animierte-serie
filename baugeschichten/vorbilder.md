@@ -1,0 +1,70 @@
+# Baugeschichten – Auswertung der Vorbilder (29.12.)
+
+Nur Aufbau, Look und Machart werden übernommen – nie Figuren, Szenen oder Handlung (Regel #42).
+Gemessen mit ffmpeg (Standbilder alle 2,5 s), faster-whisper (Erzähltext) und `farbcheck.py`.
+
+## Vorbild 1: „Why Perfect Railroads Don't Work“ (TikTok, hochkant, 65 s)
+
+- Vollbild hochkant, Untertitel in der Bildmitte (ca. 70 % Höhe), 212 Wörter = **195 Wörter/min**.
+- Ablauf: verrückte Tat (Lücken sägen) → Wettrennen zweier Firmen → jüngster Ingenieur → Chef läuft lila an,
+  „Du ruinierst meine Eisenbahn!“ → Rivale baut lückenlos, wird zuerst fertig → Spitzname der Zeitung, Kunden laufen über →
+  Sommer: Lücken schrumpfen in Stufen (Mai: eine Münze passt hinein, Juli: kaum ein Blatt Papier) → Ironie des Chefs →
+  die perfekte Schiene „stöhnt“ in der Sonne → heißester Tag: Lücken schließen sich → die perfekte Schiene schlägt aus wie
+  eine Schlange, **genau als ein Zug darauf rollt** (Ende auf dem Höhepunkt).
+- Look: roter Canyon, Schotter mit echter Struktur, glänzende Schienen, Bahnhofshalle, Salonwagen, Abendlicht am Ende.
+- Messung: Helligkeit 0,65, Sättigung 0,49.
+
+## Vorbild 2: „Why the Ugly Bridge Survived the Storm“ (TikTok-Teil „Part1“, 4:12 min)
+
+- Ursprünglich 16:9, auf TikTok in ein Hochkantbild mit unscharfem Hintergrund gesetzt (Titelkasten oben, „Part1“ unten).
+  936 Wörter = **223 Wörter/min**, Untertitel unten mittig, einzelne Wörter gelb hervorgehoben.
+- Ablauf (Zeit in s): 0 Haken (1.000 Löcher, „mit Absicht“, man sieht das Meer durch die Straße) · 5 Wettrennen, Maut für
+  50 Jahre · 15 jüngster Ingenieur mit Notizbuch, Drachen und einer Frisur „vom Wind gemacht“, Arbeiter spotten ·
+  30 Tat, Chef läuft lila an, Dialog-Gags („Warum sehe ich einen Fisch?“), höfliche Weigerung, Stift fällt durch die Löcher
+  ins Meer · 64 Rivale: schlank, glatt, Chefingenieur mit weißem Schal lacht durchs Fernrohr · 83 Eröffnung zuerst mit
+  Kapelle, Band, Torte – Torte fällt im Wind um („Niemand dachte sich was dabei. Vielleicht hätten sie das sollen.“) ·
+  100 eigene Eröffnung mit Rabatt-Torte (falsche Aufschrift), Brücke pfeift im Wind, Spitzname, Mautkassierer strickt
+  (Running Gag) · 135 Ultimatum bis Neujahr, Chef sabotiert heimlich nachts mit Brettern, Gag (Ärmel festgenagelt),
+  Vorausdeutung („Merk dir diese Bretter.“) · 176 Kommentarfrage + Abo-Satz mit Witz · 187 Eskalation beim Rivalen
+  nach Monaten (Oktober: Kaffeebecher rutscht, November: Autos hüpfen handhoch und alle lieben es, Dezember: 1 m Wellen,
+  rotes Auto verschwindet hinter einem „Hügel“) · 235 Held erklärt die Physik in einem Satz, fliegt raus („Sein Hut folgt
+  ihm hinaus.“).
+- Look: Alpen mit Schnee, türkiser Kanal, Tannenwälder, Dorf mit Kirche und Steinviadukt, rote Brücke mit Lochblech,
+  weiße glatte Brücke, Mauthäuschen, Büro, Nachtszene mit Taschenlampe.
+- Messung (Bildteil ohne TikTok-Rahmen): Helligkeit 0,58, Sättigung 0,37 (inkl. Nacht- und Innenbilder).
+
+## Figuren (beide Vorbilder gleich gezeichnet)
+
+- Flache 2D-Zeichnungen in einer 3D-Welt, werfen Schatten.
+- Kopf: Kreis, gebrochenes Weiß (`#ecebe8`, `#efeeec`, `#e8e8e1` gemessen), Umriss fast schwarz, ca. 3,5–4 % des
+  Kopfdurchmessers.
+- Ganzkörper (Held, Vorbild 2): Kopf 170 px, Rumpf 135 px + Hose 50 px, Rumpfbreite 95 px, Beine ca. 80 px,
+  Arme als Striche mit beigen Händen (`#e9d2b1`), Ohr beige (`#f6d2b1`) im Kopfkreis.
+  Vorbild 1 hat längere, dünnere Beine (ca. 1,3 × Kopf).
+- Kleidung kräftig: Gelb `#efa601`, Hose `#2a4674`, Braun `#752d18`, Lila `#58357f`, Grün `#226f5e`, Haare Orange `#d45e00`.
+- Gesichter: Punktaugen, dicke Brauen, kleiner Mund, keine Nase, rosa Wangen nur bei Gefühl, Gesicht rückt bei
+  ¾-Ansicht zur Seite.
+- In beiden Vorbildern läuft der Chef vor Wut **lila** an – fester Lacher des Formats.
+
+## Welt (Vorbild 2, gemessen)
+
+Himmel `#0567bd`, Wasser `#43b4ca`, Wiese `#8ba849`, Tannen nah `#28511b` / fern `#6b9569`, Fels `#b9b4b2`,
+Dächer `#a5531f`, Beton `#bcc0c2`, Kirche `#eeede2`, Viadukt `#ddd1b5`.
+
+## Kamera
+
+- Fast jedes Standbild im Abstand von 2,5 s zeigt eine andere Einstellung → ca. alle 2–4 s neu.
+- Die Kamera fährt ständig (Drohnenflüge, Kreisfahrten, Fahrten am Boden), viele Übergänge als schnelle Fahrt mit
+  Bewegungsunschärfe, Großaufnahmen bei jeder Pointe, Details (Kuchen, Fisch unter der Straße, Lochblech).
+
+## Unser erster Versuch („Die Lücke in der Schiene“, 29.12.) im Vergleich
+
+| Punkt | Vorbilder | unser Short | was ändern |
+|---|---|---|---|
+| Ton | Erzähler + Musik | stumm | Erzähler Zubenelgenubi, Geräusche |
+| Schnitt | alle 2–4 s, Kamera bewegt | 13 Einstellungen à 4,5 s, kaum Bewegung | doppelt so viele Einstellungen, immer Bewegung |
+| Figuren | 2D gezeichnet, Kopf ⅓ der Figur, schmaler Rumpf | 3D-Puppen, dicker Eier-Rumpf, steif | 2D-Ausschnittpuppen nach `FORMAT.md` Abschnitt 4 |
+| Helligkeit | 0,58–0,65 | 0,47 | heller belichten, Sonne stärker |
+| Welt | voll belebt, viele Requisiten | viel leerer Sand | Hintergrundfiguren, Fahrzeuge, Vögel, Gag-Requisiten |
+| Licht | Leuchten, Dunst, Unschärfe | flacher | Glare, Dunst, mehr Tiefenunschärfe |
+| Objekte | fein modelliert | sichtbare Kästen | mehr Fasen, Details |

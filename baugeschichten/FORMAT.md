@@ -1,0 +1,204 @@
+# Baugeschichten – Format und feste Regeln (Jonathan 29.12., Issue #69)
+
+> Jonathan, 29.12.: „Eine Geschichte in dieser Art … das könnte auch zum Beispiel sein, wie ein bestimmtes auffälliges Museum
+> oder irgendwie sowas gebaut wird … dass du einmal alles überdenkst an Regeln für Farbe, für die Zeichnung, für die Figuren,
+> dass es alles genau so aussieht.“
+
+**Gilt nur für dieses Format** (eigene Folgen, eigener Ordner). Blockstadt, Querformat 3D und alle anderen Serien bleiben,
+wie sie sind (dort gelten weiter #67 „3D-Figuren“ usw.).
+
+**Vorbilder (nur Aufbau und Look, nie Figuren, Szenen oder Handlung 1:1, Regel #42):**
+1. „Why Perfect Railroads Don't Work“ (TikTok, hochkant, 65 s): Schienen mit Dehnungslücken gegen die „perfekte“ Schiene.
+2. „Why the Ugly Bridge Survived the Storm“ (TikTok-Teil eines 16:9-Videos, 4:12 min): Brücke mit 1.000 Löchern gegen die
+   glatte Brücke, die im Wind schwingt.
+
+Messwerte, Ablauf der Vorbilder und Vergleich mit unserem ersten Versuch: `baugeschichten/vorbilder.md`.
+Erster Versuch: „Die Lücke in der Schiene“ (`block/blender/schiene/`, Release `schiene-short-60s`).
+
+---
+
+## 1. Was eine Baugeschichte ist
+
+Ein **echter Fakt aus Technik oder Architektur**, erzählt als witzige, spannende Geschichte:
+**Die hässliche, seltsame Lösung gewinnt – die schöne, „perfekte“ scheitert.** Oder: Warum ein auffälliges Bauwerk
+(Museum, Brücke, Turm, Damm, Bahnhof …) genau so gebaut wurde, obwohl alle darüber gelacht haben.
+
+- Der Fakt muss stimmen (Quelle notieren in `folgen.json`). Übertreiben darf man nur die Bilder (Brücke wellt 1 m, Schiene
+  biegt sich wie eine Schlange), nie die Ursache.
+- **Du bist die Hauptfigur** (#31): „Du bist der jüngste Ingenieur auf der Baustelle.“ Alle anderen gehören zu dir
+  („dein Chef“, „deine Arbeiter“).
+- Die Figuren sind **erfunden**. Bei echten Bauwerken: keine echten Personen als Comicfigur, keine erfundenen Zitate
+  echter Architekten. Die Geschichte ist „angelehnt an“, der letzte Satz nennt den echten Fakt („So steht es heute in Paris.“).
+- Zielgruppe Teens ab 13 und junge Erwachsene (#68), kein Horror (#54), keine Gewalt im Bild.
+
+## 2. Bauplan der Handlung (beide Vorbilder folgen exakt diesem Muster)
+
+| # | Takt | Kurz (60–70 s) | Lang (16:9) | Beispiel aus den Vorbildern (nur Muster) |
+|---|---|---|---|---|
+| 1 | **Haken: die verrückte Tat** – erstes Bild und erster Satz zeigen das Seltsame, „mit Absicht“ | 0–3 s | 0–5 s | Löcher in die neue Brücke schneiden |
+| 2 | **Wettrennen + Einsatz**: zwei Firmen bauen um die Wette, wer zuerst fertig ist, gewinnt alles (Kunden, Maut für 50 Jahre) | 3–10 s | 5–15 s | |
+| 3 | **Du + Spleen**: jüngster Ingenieur, 1–2 komische Merkmale (Notizbuch, Drachen …), andere lachen | 10–14 s | 15–30 s | |
+| 4 | **Chef läuft lila an** + kurzer Dialog-Gag, du weigerst dich (höflich) | 14–22 s | 30–65 s | „Warum sehe ich einen Fisch?“ |
+| 5 | **Rivale**: glatt, elegant, schön, fertig zuerst, wird gefeiert, lacht dich aus | 22–30 s | 65–100 s | Eröffnung mit Kapelle und Torte |
+| 6 | **Spott**: Zeitung gibt dir einen Spitznamen, Kunden weg, ein Running Gag | 30–36 s | 100–135 s | „Klack-Klack-Linie“ |
+| 7 | **Uhr tickt / Vorzeichen**: kleine Warnung, die keiner ernst nimmt („Niemand dachte sich was dabei. Vielleicht hätten sie das sollen.“) | 36–40 s | 135–175 s | |
+| 8 | **Natur eskaliert in Stufen mit Zeitangabe** (Mai → Juli, Oktober → Dezember), jedes Mal ein Alltagsbild | 40–55 s | 185–235 s | Münze passt in die Lücke → nur noch ein Blatt Papier |
+| 9 | **Wende**: deine Lösung hält, die perfekte versagt spektakulär | 55–65 s | 235–250 s | Schiene schlägt aus wie eine Schlange |
+| 10 | **Schluss**: auf dem Höhepunkt enden oder trockene Pointe; letzter Satz = echter Fakt | letzte 3 s | letzte 5 s | |
+
+- Alle 8–12 s eine Steigerung (#47), mindestens 3 Lacher pro Minute (trockener Humor: wörtlich genommene Übertreibungen,
+  kleine Absurditäten wie „Sein Hut folgt ihm hinaus.“).
+- Running Gags über die ganze Folge (z. B. Mautkassierer strickt erst eine Mütze, dann eine Mütze für das Häuschen).
+- Langform: ein Satz „Liken und Abonnieren unterstützt mich sehr …“ bei ca. 25–45 s (#58), Kommentarfrage vor der Wende
+  („Würdest du über die Käsereibe fahren oder über die glatte?“). Am Ende kein Aufruf.
+- Nie „Fortsetzung folgt“ (#11), nie „Folge mir für Teil 2“ (#68). Drehbuch vorher mit `block/drehbuch_pruefen.py` testen.
+
+## 3. Farbe
+
+Ziel: **hell, satt, sonnig, sauber** – wie ein Spielzeugland bei bestem Wetter. Gemessen an den Vorbildern:
+
+| Wert (Mittel über das ganze Video) | Vorbild 1 | Vorbild 2 | unser Schienen-Short | **Ziel** |
+|---|---|---|---|---|
+| Helligkeit (HSV-V) | 0,65 | 0,58 | 0,47 – zu dunkel | **0,58–0,68** |
+| Sättigung (HSV-S) | 0,49 | 0,37 | 0,50 | **0,37–0,52** |
+
+Prüfen mit `python3 baugeschichten/farbcheck.py <video oder Bildordner>` (vor dem Veröffentlichen Pflicht).
+
+**Feste Farben (gemessen, ±10 %):**
+
+| Was | Farbe | Regel |
+|---|---|---|
+| Himmel oben | `#0567bd` → zum Horizont heller `#8ec8f0` | kräftiges Blau, weiche weiße Haufenwolken, nie grau |
+| Wasser | `#43b4ca` türkis, tief `#1a6ab8` | glänzend, leichte Wellen, Spiegelungen |
+| Wiese | `#8ba849`, sonnig `#9cc84a` | gelbgrün, sattes Gras |
+| Wald (Tannen) | nah `#28511b`, fern `#6b9569` (Dunst) | dichte Nadelwälder als Rahmen |
+| Fels | Alpen `#b9b4b2` mit Schnee, Canyon rot-orange-lila gebändert | Hintergrund in mehreren Schichten mit Dunst/Wolkenbändern |
+| Dächer, Holz | `#a5531f`, `#c08a54` | warme Akzente |
+| Beton, Kirche, Mauern | `#bcc0c2`, `#eeede2`, `#ddd1b5` | hell und sauber |
+| Signalfarben am Bauwerk | Rot `#d8261c`, Gelb `#f2c200`, Weiß | **unser Bauwerk kräftig (rot/gelb)**, **Rivale weiß/silber** – sofort unterscheidbar |
+| Schatten | bläulich-neutral, weich | nie schwarz, kein „Absaufen“ (höchstens 3 % fast schwarze Bildpunkte außer Umrissen) |
+
+- Jede Kulisse hat **eine Grundstimmung** (Tag sonnig ist Standard). Nacht = tiefes Blau `#1c2c5a` mit warmen Lampen,
+  Innenräume = warmes Licht, Abend = Orange/Rosa. Kein Grau-in-Grau, kein Nebelbild.
+- Licht in Blender: Sonne kräftig (EEVEE ca. 5–7), Himmel-HDRI mit erhöhter Sättigung, AgX „Punchy“, leichtes Leuchten
+  (Glare/Bloom) an hellen Stellen, Luftdunst in der Ferne. Lieber eine Stufe heller als dunkler.
+
+## 4. Zeichnung der Figuren
+
+Die Figuren sind **flach gezeichnet (2D)** und stehen in der 3D-Welt – genau wie in beiden Vorbildern. Keine 3D-Puppen
+(die Rundkopf-Puppen aus `block/blender/schiene/figuren.py` sind dafür zu plump und zu steif).
+Ausnahme von #67 nur für dieses Format, weil der Look „genau so“ sein soll.
+
+**Maße in Kopfdurchmessern K** (gemessen am Vorbild, ±10 %):
+
+| Teil | Form | Maß |
+|---|---|---|
+| Kopf | fast exakter Kreis (Breite : Höhe = 1 : 0,95), **gebrochenes Weiß `#ecebe8`**, keine Hautfarbe | 1 K |
+| Rumpf | abgerundetes Rechteck („Bohne“), unten leicht schmaler, mit Kleidung | Höhe 0,8 K + Hose 0,3 K, Breite 0,55–0,65 K (dicke Figuren 0,8–0,9 K) |
+| Hals | keiner – der Kopf sitzt direkt auf dem Rumpf und überlappt ihn ein wenig | |
+| Arme | dunkle Striche (Farbe wie Umriss), mit Ellbogen | Länge 0,85 K, Dicke 0,035 K |
+| Hände | **hell-beige `#e9d2b1`**, Umriss, Faust oder 4 Finger + Daumen | 0,2 K |
+| Beine | dunkle Striche, kleine dunkle Schuhe | Standard 0,5–0,7 K; lange dürre Beine (1,2 K) nur als Merkmal einzelner Figuren |
+| Ohr | kleiner beiger Kreis `#f6d2b1` mit Innenstrich, **innen im Kopfkreis** auf der Seite, die vom Blick weg zeigt | 0,12 K |
+| Gesamthöhe ohne Haare/Hut | | ca. 2,6–2,8 K (Kopf = gut ein Drittel der Figur) |
+
+**Linie:** ein **fast schwarzer Umriss `#1a1416`**, überall gleich dick **3,5–4 % von K** (bei 1080p und Kopf 170 px
+also ca. 6 px), um Kopf, Rumpf, Hose, Hände, Haare, Hüte, Kragen, Taschen. Leicht handgezeichnet, runde Enden, keine
+Schraffur.
+
+**Füllung:** flache Farben + **eine** weiche Schattenstufe auf der lichtabgewandten Seite (Kleidung ca. 15 % dunkler,
+Kopf ca. 8 % grau). Kein Glanz, keine Verläufe, kein Szenenlicht auf den Figuren außer einer leichten Farbtönung
+bei Nacht/Innen (15–25 %). Die Figuren **werfen einen weichen Schatten** auf den Boden.
+
+**Gesicht:**
+- Augen: schwarze stehende Ovale (Breite 0,07 K, Höhe 0,09 K), Abstand 0,28–0,32 K, Höhe etwas über der Kopfmitte.
+  Lachen = umgedrehte Bögen ^ ^, Schreck = weiße Kreisaugen mit Punkt, Halbaugen = halb geschlossen (arrogant/verschmitzt).
+- Brauen: dicke schwarze Striche (0,04 × 0,15 K), sie tragen die Gefühle.
+- Mund: einfacher Strich (0,15–0,2 K); offen dunkelrot mit Zunge; Wut = Zähne. **Keine Nase.**
+- Wangen: zarte rosa Ovale nur bei Freude, Verlegenheit, Verliebtheit.
+- **Blickrichtung:** Der Kopf bleibt ein Kreis. Für die ¾-Ansicht wandern Augen, Brauen und Mund zur Blickseite
+  (bis 0,25 K), auf der anderen Seite erscheint das Ohr. Der Rumpf bleibt gleich, Kleidungsdetails rücken mit.
+
+**Merkmale statt Gesichter:** Jede Figur erkennt man an **einem großen Merkmal** (Frisur, Schnurrbart, Hut, Schal) und
+**einer Kleidungsfarbe**. Die Merkmale sind groß und übertrieben (Schnurrbart halb so breit wie der Kopf).
+
+**Feste Besetzung (eigene Figuren, nicht die der Vorbilder):**
+
+| Figur | Merkmal | Farben |
+|---|---|---|
+| **Du** – jüngster Ingenieur | wuscheliges braunes Haar mit einer abstehenden Strähne, Bleistift hinter dem Ohr, kleines blaues Notizbuch | Weste dunkelgrün `#2f7a5a` über weißem Hemd, Hose blau `#2a4674` |
+| **Dein Chef** | Glatze mit grauem Haarkranz, buschige graue Brauen, Fliege, Taschenuhr; **läuft vor Wut lila an** (`#c9a3d6` → `#8a4fa8`) | Dreiteiler dunkelblau `#243a6a`, Fliege rot |
+| **Der Rivale** (Chefingenieur der Konkurrenz) | sehr groß und schmal, glänzende Haartolle, weißer Anzug, Einstecktuch, lacht mit der Hand vor dem Mund | Weiß `#f4f2ec`, Krawatte hellblau |
+| **Nebenfiguren** | Arbeiter mit gelben Helmen, Mautkassierer, Reporterin, Bürgermeister, Kinder, Menge | je eine Grundfarbe, aus `block/bibliothek-2d/stars.js` (LEUTE) erlaubt |
+
+Höchstens 3 handelnde Figuren gleichzeitig, Menschenmengen sichtbar im Bild (#49).
+
+**Ausdrücke (Pflichtsatz):** neutral, verschmitzt (Halbaugen + schiefes Grinsen), breit lachen, stolz/arrogant (Kinn hoch),
+wütend (Zähne, Brauen tief), **lila vor Wut**, Schreck (Kreisaugen, O-Mund), verlegen (Wangen, Schweißtropfen), traurig,
+seekrank (grünlich), schlafend.
+
+**Bewegung:** leicht federnd, Arme drehen frei (Gesten zu jedem Satz), Squash & Stretch bei Sprüngen, Blinzeln alle 3–5 s,
+Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#46).
+
+## 5. Welt und Kulissen
+
+- **Echte 3D-Welt, stilisiert**: saubere Formen mit weichen Kanten, leicht übersättigte Texturen (Poly Haven, CC0),
+  viel Vegetation, Fernkulisse in Schichten (Berge/Canyon/Stadt) mit Dunst- und Wolkenbändern.
+- **Jeder Ort lebt**: Hintergrundfiguren mit eigenen Tätigkeiten, Autos, Züge auf Viadukten, Vögel, Fahnen, Rauch.
+- **Das Bauwerk der Folge ist der Star** und kommt in zwei Versionen vor (unseres: kräftig, auffällig, „hässlich“;
+  das des Rivalen: weiß, glatt, elegant). Beide sind detailreich gebaut (Geländer, Nieten, Laternen, Schilder).
+- **Gag-Requisiten** erzählen mit: Torte mit Schrift, Zeitung mit Schlagzeile, Schilder, Notizbuch, Popcornwagen.
+  Schrift in der Welt immer auf Deutsch (Marken und Logos erlaubt, #42).
+- Pro Folge mindestens **3 Orte** (Baustelle/Bauwerk, Büro oder Innenraum, Ort der Leute wie Bahnhof/Mautstelle/Platz).
+- Physik-Momente groß zeigen: Nahaufnahme (Münze in der Lücke, Fisch unter der Fahrbahn), dann Totale.
+
+## 6. Kamera und Schnitt
+
+- **Neue Einstellung alle 2–4 s** (Kurzform 18–25 Einstellungen pro Minute). Unser erster Versuch hatte nur 13 in 60 s.
+- **Die Kamera ist immer in Bewegung**: Fahrten, Schwenks, Drohnenflüge über das Bauwerk, Kreisfahrten um Figuren.
+  Übergänge oft als schnelle Fahrt mit Bewegungsunschärfe. Kein Wackeln.
+- Mischung pro Takt: Totale (Bauwerk, Landschaft) → Halbnah (zwei Figuren, Gegenspieler links/rechts) → **Großaufnahme**
+  bei jeder Pointe (Kopf 30–50 % der Bildhöhe) → Detail/Insert (Gag-Requisite) → Fahrer-Sicht (POV).
+- Kamera meist **tief** (Kniehöhe der Figuren oder knapp über dem Boden), Figuren groß im Bild, nie verloren in der Fläche.
+- Tiefenunschärfe bei Nah- und Detailbildern (f/2–4), Bewegungsunschärfe bei schnellen Fahrten.
+
+## 7. Untertitel
+
+- 1–3 Wörter, wortgenau zur Stimme, **weiß, sehr fett** (Arial Black / Arial Rounded Bold), **dicker schwarzer Rand**
+  (ca. 12 % der Schrifthöhe) + weicher Schatten; **Schlüsselwörter gelb `#ffe14a`** (1–2 pro Satz).
+- Hochkant: Bildmitte, Grundlinie bei ca. 68–72 % der Bildhöhe, Versalhöhe ca. 2,4 % der Bildhöhe (≈ 46 px).
+- 16:9: unten mittig, Grundlinie bei ca. 90 % der Höhe, Versalhöhe ca. 5 % der Bildhöhe.
+- Höchstens 8 Texttafeln im Bild zusätzlich (#22.12.), Schrift in der Welt zählt nicht.
+
+## 8. Ton
+
+- Erzähler in Du-Form, **schnell und trocken-witzig** (DE ca. 170–190 Wörter pro Minute, Kurzform ca. 180–210 Wörter),
+  `ART = "lustig"` → Gemini Zubenelgenubi + `hintergrund.wav` (`block/stimme.py`, `block/tonbib.py`).
+  Stimme nie bearbeiten (#41).
+- Figurenzeilen kurz und mit eigenen Figurenstimmen (Chef, Rivale), sparsam (2–5 Zeilen pro Kurzfolge).
+- Geräusche tragen die Physik: Klack, Pfeifen im Wind, Knarren, Hammer, Wellenrauschen. Vor der Wende Musik kurz weg.
+
+## 9. Längen und Technik
+
+- **Kurzform (Standard):** 1080×1920, 30 fps, 60–75 s (#50). **Langform** (16:9, 1920×1080) später möglich, dann gelten
+  zusätzlich die Querformat-Regeln (`quer/FORMAT-3D.md`, Thumbnail #66).
+- Welt in **Blender per Python** (Vorlage `block/blender/schiene/werkzeug.py`, `welt.py`), Rendern mit **EEVEE auf
+  Jonathans iMac** (ca. 5 s pro Bild, Ablauf `block/blender/schiene/README.md`).
+- **Figuren (noch zu bauen):** 2D-Ausschnittpuppen aus gefüllten Blender-Kurven (Füllung + schwarze, etwas größere
+  Randkopie dahinter), Teile mit Gelenken, immer zur Kamera gedreht, werfen Schatten. Gesicht als austauschbare Formen
+  (Augen, Brauen, Münder), ¾-Ansicht durch Verschieben der Gesichtsgruppe + Ohr. Erst ein Figurenblatt aller Figuren und
+  Ausdrücke rendern und Jonathan zeigen.
+- Bewegungsunschärfe braucht in Blender echte Zwischenbilder: Zustand pro Bild über `frame_change_pre` setzen statt nur
+  vor jedem Render.
+
+## 10. Abnahme vor dem Veröffentlichen
+
+- [ ] Fakt geprüft und Quelle in `folgen.json`
+- [ ] Bauplan-Takte 1–10 erfüllt, erster Satz = verrückte Tat, letzter Satz = echter Fakt
+- [ ] `farbcheck.py`: Helligkeit 0,58–0,68, Sättigung 0,37–0,52
+- [ ] Figuren 2D nach Abschnitt 4 (Kopfkreis weiß, Umriss 3,5–4 % K, Hände beige, Ohr bei ¾-Ansicht)
+- [ ] Einstellungen alle 2–4 s, Kamera bewegt sich in jeder Einstellung
+- [ ] Untertitel wortgenau, Schlüsselwörter gelb
+- [ ] Stimme unbearbeitet, Lautheit geprüft
+- [ ] Fertiges Video komplett angesehen: Standbild alle ~1,5 s (#47, #49), nichts steckt ineinander, erstes Bild nicht schwarz
+- [ ] `taeglich/MASTER.md` Abschnitt 9 abgehakt, Kinderprüfung und KI-Label nach #68

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "bau01",
+    "titel": "Die Lücke in der Schiene",
+    "fakt": "Schienen brauchen Dehnungslücken (oder Spannung beim Verlegen): Stahl dehnt sich bei Hitze aus, sonst verbiegt sich das Gleis (Gleisverwerfung).",
+    "quellen": ["Deutsche Bahn / DB Netz: Gleisverwerfungen bei Hitze", "Wärmeausdehnung von Stahl ca. 12 µm pro m und Kelvin"],
+    "format": "kurz, 1080x1920, 30 fps, 60 s",
+    "stand": "Version 1 (29.12.): stumm, 3D-Puppen, zu dunkel – erfüllt FORMAT.md noch nicht",
+    "code": "block/blender/schiene/",
+    "video": "Release schiene-short-60s"
+  }
+]
