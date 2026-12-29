@@ -744,7 +744,7 @@ def untertitel_rendern():
         gr = 0.74
         t1 = text("UT", w, gr, weiss, loc=(0, y, 0.02))
         t2 = text("UTr", w, gr, schwarz, loc=(0, y, 0.0))
-        t2.data.offset = 0.075
+        t2.data.offset = 0.038
         # Breite begrenzen
         update()
         breite = t1.dimensions.x
