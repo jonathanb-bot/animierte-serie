@@ -122,14 +122,14 @@ bei Nacht/Innen (15–25 %). Die Figuren **werfen einen weichen Schatten** auf d
 **Merkmale statt Gesichter:** Jede Figur erkennt man an **einem großen Merkmal** (Frisur, Schnurrbart, Hut, Schal) und
 **einer Kleidungsfarbe**. Die Merkmale sind groß und übertrieben (Schnurrbart halb so breit wie der Kopf).
 
-**Feste Besetzung (eigene Figuren, nicht die der Vorbilder):**
+**Feste Besetzung (eigene Figuren, gleiche Zeichenart wie im Vorbild – gebaut in `baugeschichten/blender/figuren2d.py`, Figurenblatt `figurenblatt.py`):**
 
 | Figur | Merkmal | Farben |
 |---|---|---|
-| **Du** – jüngster Ingenieur | wuscheliges braunes Haar mit einer abstehenden Strähne, Bleistift hinter dem Ohr, kleines blaues Notizbuch | Weste dunkelgrün `#2f7a5a` über weißem Hemd, Hose blau `#2a4674` |
-| **Dein Chef** | Glatze mit grauem Haarkranz, buschige graue Brauen, Fliege, Taschenuhr; **läuft vor Wut lila an** (`#c9a3d6` → `#8a4fa8`) | Dreiteiler dunkelblau `#243a6a`, Fliege rot |
-| **Der Rivale** (Chefingenieur der Konkurrenz) | sehr groß und schmal, glänzende Haartolle, weißer Anzug, Einstecktuch, lacht mit der Hand vor dem Mund | Weiß `#f4f2ec`, Krawatte hellblau |
-| **Nebenfiguren** | Arbeiter mit gelben Helmen, Mautkassierer, Reporterin, Bürgermeister, Kinder, Menge | je eine Grundfarbe, aus `block/bibliothek-2d/stars.js` (LEUTE) erlaubt |
+| **Du** – jüngster Ingenieur | wilde braune Stachelhaare, Bleistift hinter dem Ohr | T-Shirt grün `#3fa34d`, Jeans `#2a4674` |
+| **Dein Chef** | Glatze mit grauem Haarkranz, großer grauer Walross-Schnurrbart, runde Brille, Uhrkette; **läuft vor Wut lila an** (`#a86ac0`) | Anzug dunkelblau `#2d3f6b`, Revers `#22325a`, rote Fliege, goldene Knöpfe |
+| **Der Rivale** | sehr groß und schmal (lange Beine), blonde Tolle mit Seitenscheitel, rote Nelke, lacht mit der Hand vor dem Mund | weißer Anzug `#f4f2ec`, Krawatte hellblau `#7fc4e8` |
+| **Nebenfiguren** | Arbeiter mit Bauhelm, Reporterin (rote Bob-Frisur), Kind mit Kappe, Menge in 8 Varianten | je eine kräftige Grundfarbe |
 
 Höchstens 3 handelnde Figuren gleichzeitig, Menschenmengen sichtbar im Bild (#49).
 
@@ -184,10 +184,14 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
   zusätzlich die Querformat-Regeln (`quer/FORMAT-3D.md`, Thumbnail #66).
 - Welt in **Blender per Python** (Vorlage `block/blender/schiene/werkzeug.py`, `welt.py`), Rendern mit **EEVEE auf
   Jonathans iMac** (ca. 5 s pro Bild, Ablauf `block/blender/schiene/README.md`).
-- **Figuren (noch zu bauen):** 2D-Ausschnittpuppen aus gefüllten Blender-Kurven (Füllung + schwarze, etwas größere
-  Randkopie dahinter), Teile mit Gelenken, immer zur Kamera gedreht, werfen Schatten. Gesicht als austauschbare Formen
-  (Augen, Brauen, Münder), ¾-Ansicht durch Verschieben der Gesichtsgruppe + Ohr. Erst ein Figurenblatt aller Figuren und
-  Ausdrücke rendern und Jonathan zeigen.
+- **Figuren (gebaut, 29.12.):** `baugeschichten/blender/figuren2d.py` – 2D-Ausschnittpuppen aus flachen Formen: Füllung +
+  Linienzug aus Kapseln (runde Enden, gleiche Linienbreite 3,6 % K), eigene Dreieckszerlegung, Gelenke für Hüfte, Knie,
+  Schulter, Ellbogen, Kopf; Gesichtsteile als austauschbare Formen (13 Ausdrücke), ¾-Ansicht durch Verschieben der
+  Gesichtsgruppe + Ohr. Die Figur dreht sich jedes Bild flach zur Kamera und wirft Schatten. Arme mit 2D-IK (`greife2d`).
+  Menschenmengen als Kollektions-Instanzen (8 Varianten).
+- **Ansicht „Standard“** (nicht AgX), damit die Figurenfarben genau den Hex-Werten entsprechen.
+- **iMac-Arbeiter** (`baugeschichten/imac/`): rendert Aufträge aus dem Repo ohne weitere Freigaben, Ergebnisse im Release
+  `baugeschichten-arbeit`.
 - Bewegungsunschärfe braucht in Blender echte Zwischenbilder: Zustand pro Bild über `frame_change_pre` setzen statt nur
   vor jedem Render.
 

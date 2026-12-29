@@ -1,12 +1,22 @@
 [
   {
-    "id": "bau01",
+    "id": "bau00",
     "titel": "Die Lücke in der Schiene",
     "fakt": "Schienen brauchen Dehnungslücken (oder Spannung beim Verlegen): Stahl dehnt sich bei Hitze aus, sonst verbiegt sich das Gleis (Gleisverwerfung).",
     "quellen": ["Deutsche Bahn / DB Netz: Gleisverwerfungen bei Hitze", "Wärmeausdehnung von Stahl ca. 12 µm pro m und Kelvin"],
     "format": "kurz, 1080x1920, 30 fps, 60 s",
-    "stand": "Version 1 (29.12.): stumm, 3D-Puppen, zu dunkel – erfüllt FORMAT.md noch nicht",
+    "stand": "Vorversuch (29.12.): stumm, 3D-Puppen, zu dunkel – erfüllt FORMAT.md nicht",
     "code": "block/blender/schiene/",
     "video": "Release schiene-short-60s"
+  },
+  {
+    "id": "bau01",
+    "titel": "Das Museum mit den Rohren außen",
+    "fakt": "Das Centre Pompidou (Paris, eröffnet 31.01.1977) hat alle Leitungen, Aufzüge und Rolltreppen außen, damit innen jedes Stockwerk rund 7.000 m² ohne tragende Wände frei aufteilbar ist. Farbcode: Blau Luft, Gelb Strom, Grün Wasser, Rot Aufzüge/Rolltreppen. Spitznamen: Raffinerie, Notre-Dame der Rohre.",
+    "quellen": ["centrepompidou.fr: Our building / Architectural secrets (colours, pipes) / Structure et modules", "Dezeen 05.11.2019", "NPR 22.02.2017"],
+    "format": "kurz, 1080x1920, 30 fps, 70 s",
+    "plan": "baugeschichten/folge01-museum/plan.md",
+    "code": "baugeschichten/blender/",
+    "stand": "in Arbeit: Bild ohne Stimme, Prüfrunden jede Sekunde"
   }
 ]
