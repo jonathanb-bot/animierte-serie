@@ -586,10 +586,13 @@ class Figur2D:
             self.mund_offen.scale = (1, 1, 1)
         self.aktiv["ausdruck"] = art
 
-    def blick(self, b):
-        """b = -1 (nach links) … 0 (vorn) … +1 (nach rechts): Gesicht rückt zur Seite, Ohr erscheint gegenüber."""
+    def blick(self, b, hoch=0.0):
+        """b = -1 (nach links) … 0 (vorn) … +1 (nach rechts): Gesicht rückt zur Seite, Ohr erscheint gegenüber.
+        hoch = -1 … +1: Gesicht rückt nach unten/oben (nach oben schauen)."""
         b = max(-1.0, min(1.0, b))
+        hoch = max(-1.0, min(1.0, hoch))
         self.gesicht.location.x = 0.17 * b
+        self.gesicht.location.z = 0.11 * hoch
         for i, a in enumerate(self.augen_g):
             s = -1 if i == 0 else 1
             a.location.x = s * 0.15 * (1 - 0.18 * abs(b)) + 0.03 * b

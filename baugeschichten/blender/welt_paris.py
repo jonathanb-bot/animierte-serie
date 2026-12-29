@@ -17,6 +17,8 @@ MUS_ETAGE = 4.4
 MUS_ETAGEN = 6
 MUS_SAEULEN_Y = 19.6      # Stahlskelett vor der Glasfassade
 MUS_SAEULEN_X = [-27, -18, -9, 0, 9, 18, 27]
+MUS_HALLE = 1             # dieses Geschoss ist doppelt hoch (Saal für den Wal): Decke darüber fehlt
+PFLASTER = ("#d2ac7e", "#e2c49a", "#9a7a56")   # Steine hell/dunkel, Fuge (warmer Sandstein, Ziel: Sättigung wie Vorbild)
 PAL_Y = -28.0             # Palast: Vorderkante der Treppe oben (Fassade zeigt nach +y)
 PAL_SAEULEN_X = [-14, -10, -6, -2, 2, 6, 10, 14]
 PAL_PODEST = 2.5
@@ -57,8 +59,8 @@ def mat_pflaster():
     vf = N(nt, 'ShaderNodeTexVoronoi', Scale=1.0, Randomness=0.85)
     L(nt, mp.outputs[0], vf.inputs['Vector'])
     rmp = N(nt, 'ShaderNodeValToRGB')
-    rmp.color_ramp.elements[0].color = F("#cbb698")
-    rmp.color_ramp.elements[1].color = F("#eadfca")
+    rmp.color_ramp.elements[0].color = F(PFLASTER[0])
+    rmp.color_ramp.elements[1].color = F(PFLASTER[1])
     L(nt, vf.outputs['Color'], rmp.inputs[0])
     fuge = N(nt, 'ShaderNodeMapRange')
     L(nt, vo.outputs['Distance'], fuge.inputs['Value'])
@@ -66,7 +68,7 @@ def mat_pflaster():
     fuge.inputs['From Max'].default_value = 0.07
     mix = N(nt, 'ShaderNodeMix', _data_type='RGBA')
     L(nt, fuge.outputs['Result'], mix.inputs['Factor'])
-    mix.inputs[6].default_value = F("#a8977e")
+    mix.inputs[6].default_value = F(PFLASTER[2])
     L(nt, rmp.outputs[0], mix.inputs[7])
     L(nt, dunst(nt, mix.outputs[2], start=60, ende=500, staerke=0.35, farbe="#b9d4ec"), p.inputs['Base Color'])
     bp = N(nt, 'ShaderNodeBump', Strength=0.5, Distance=0.05)
@@ -231,17 +233,18 @@ def materialien():
     M["rahmen"] = pbr("Rahmen", F("#f6f3ec"), 0.55)
     M["eisen"] = pbr("Eisen", F("#1d1d22"), 0.4, 0.6)
     M["stahl_weiss"] = pbr("StahlWeiss", F("#f3f3ef"), 0.32, 0.15)
-    M["glas"] = pbr("GlasFassade", F("#a9cde0"), 0.03, 0.3, alpha=0.28)
+    M["glas"] = pbr("GlasFassade", F("#7cbde8"), 0.03, 0.3, alpha=0.32)
     try:
         M["glas"].surface_render_method = 'DITHERED'
     except Exception:
         pass
     M["beton"] = pbr("Beton", F("#d2cfc8"), 0.85)
-    M["boden_innen"] = pbr("BodenInnen", F("#b8b0a2"), 0.4)
+    M["decke"] = pbr("Decke", F("#dedcd6"), 0.8, emission=F("#f1efe8"), estaerke=0.3)
+    M["boden_innen"] = pbr("BodenInnen", F("#c08a54"), 0.45)
     M["rohre"] = {k: mat_rohr("Rohr_" + k, v) for k, v in ROHRFARBEN.items() if k != "grau"}
     M["rohr_innen"] = pbr("RotInnen", F("#d8261c"), 0.4)
-    M["marmor"] = mat_marmor()
-    M["marmor_innen"] = mat_marmor("MarmorInnen", "#f3ede2", "#e4dccf")
+    M["marmor"] = mat_marmor("Marmor", "#f4e9d6", "#d9c7aa")
+    M["marmor_innen"] = mat_marmor("MarmorInnen", "#eccdb4", "#d4a98c")
     M["gold"] = pbr("Gold", F("#f0b830"), 0.22, 1.0)
     M["rasen"] = pbr("Rasen", F("#7cbd3f"), 0.9)
     M["laub"] = [pbr("Laub%d" % i, F(c), 0.8) for i, c in enumerate(("#5aa832", "#4a9a2a", "#6db83e"))]
@@ -252,6 +255,7 @@ def materialien():
     M["wal_bauch"] = pbr("WalBauch", F("#d6ecf8"), 0.3)
     M["schwarz"] = pbr("Schwarz", F("#1a1a1e"), 0.4, 0.3)
     M["weiss"] = pbr("Weiss", F("#f7f5f0"), 0.5)
+    M["gelb_schrift"] = pbr("GelbSchrift", F("#ffd23a"), 0.5)
     M["rot"] = pbr("Rot", F("#d8261c"), 0.4)
     M["blau"] = pbr("Blau", F("#1f4f9a"), 0.4)
     M["gruen"] = pbr("GruenMarkise", F("#2e7d4a"), 0.6)
@@ -468,12 +472,31 @@ class Rohrmuseum:
         L_ = x1 - x0
         H = MUS_ETAGE * MUS_ETAGEN
         self.H = H
-        # Geschossdecken (Beton) + Böden innen
+        # Geschossdecken (Beton) + Böden innen; über MUS_HALLE keine Decke (doppelt hoher Saal)
         for e in range(MUS_ETAGEN + 1):
+            if e == MUS_HALLE + 1:
+                continue
             z = e * MUS_ETAGE
-            obj_aus_bm("MusDecke%d" % e, bm_box(L_, y1 - y0, 0.5, ((x0 + x1) / 2, (y0 + y1) / 2, z + 0.0)), M["beton"], parent=g)
+            obj_aus_bm("MusDecke%d" % e, bm_box(L_, y1 - y0, 0.5, ((x0 + x1) / 2, (y0 + y1) / 2, z + 0.0)), M["decke"], parent=g)
             if e < MUS_ETAGEN:
                 obj_aus_bm("MusBoden%d" % e, bm_box(L_ - 0.4, y1 - y0 - 0.4, 0.04, ((x0 + x1) / 2, (y0 + y1) / 2, z + 0.27)), M["boden_innen"], parent=g)
+        # Fachwerkträger unter jeder Decke, quer über die ganze Tiefe (keine Stützen innen – darum geht es)
+        bm = bmesh.new()
+        for e in range(1, MUS_ETAGEN + 1):
+            if e == MUS_HALLE + 1:
+                continue
+            zo, zu = e * MUS_ETAGE - 0.3, e * MUS_ETAGE - 1.05
+            for xs in MUS_SAEULEN_X[1:-1]:
+                ya, yb = y0 + 0.3, y1 - 0.3
+                _teil(bm, bm_rohr([Vector((xs, ya, zo)), Vector((xs, yb, zo))], 0.09, 8))
+                _teil(bm, bm_rohr([Vector((xs, ya, zu)), Vector((xs, yb, zu))], 0.09, 8))
+                n = 10
+                for k in range(n):
+                    ya_k = ya + (yb - ya) * k / n
+                    yb_k = ya + (yb - ya) * (k + 1) / n
+                    a, b = (Vector((xs, ya_k, zu)), Vector((xs, yb_k, zo))) if k % 2 == 0 else (Vector((xs, ya_k, zo)), Vector((xs, yb_k, zu)))
+                    _teil(bm, bm_rohr([a, b], 0.05, 6))
+        self.traeger = obj_aus_bm("MusTraeger", bm, M["stahl_weiss"], parent=g)
         # Glasfassaden vorn/hinten/seitlich mit weißen Sprossen
         for (yy, nm) in ((y0, "Vorn"), (y1, "Hinten")):
             obj_aus_bm("MusGlas" + nm, bm_box(L_, 0.05, H, ((x0 + x1) / 2, yy, H / 2)), M["glas"], parent=g)
@@ -591,8 +614,8 @@ class Rohrmuseum:
             obj_aus_bm("Zaun", bm_box(3.0, 0.06, 2.0, (x, 15.0, 1.1)), M["weiss"], parent=self.bauzaun)
             obj_aus_bm("ZaunFuss", bm_box(0.3, 0.6, 0.15, (x - 1.5, 15.0, 0.08)), M["beton"], parent=self.bauzaun)
         banner = obj_aus_bm("Banner", bm_box(12.0, 0.08, 1.7, (-12, 14.92, 1.15)), M["blau"], parent=self.bauzaun)
-        text("BannerT1", "WETTBEWERB", 0.5, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 1.45), rot=(math.pi / 2, 0, 0), tiefe=0.01)
-        text("BannerT2", "DAS NEUE MUSEUM VON PARIS", 0.3, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 0.75), rot=(math.pi / 2, 0, 0), tiefe=0.01)
+        text("BannerT1", "WETTBEWERB", 0.46, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 1.66), rot=(math.pi / 2, 0, 0), tiefe=0.01)
+        text("BannerT2", "NEUES MUSEUM", 0.3, M["gelb_schrift"], parent=self.bauzaun, loc=(-12, 14.86, 1.2), rot=(math.pi / 2, 0, 0), tiefe=0.01)
 
     def _halbschale(self, ob):
         """Obere Hälfte der roten Schale wegnehmen (Ringe bleiben)."""
@@ -646,6 +669,19 @@ class Marmorpalast:
         for i in range(10):
             obj_aus_bm("PalStufe", bm_box(40, 6.0 - i * 0.6, 0.25, (0, PAL_Y + 3.0 - i * 0.3, 0.125 + i * 0.25)), mm, parent=g)
         obj_aus_bm("PalPodest", bm_box(46, 26, PAL_PODEST, (0, PAL_Y - 13, PAL_PODEST / 2)), mm, parent=g)
+        # Roter Teppich zur Eröffnung (nur in der Eröffnungsszene sichtbar)
+        self.teppich = leer("PalTeppich", g)
+        bt = bmesh.new()
+        for i in range(10):
+            yv = PAL_Y + 6.0 - 0.6 * i
+            _teil(bt, bm_box(4.0, 0.6, 0.02, (0, yv - 0.3, (i + 1) * 0.25 + 0.01)))
+            _teil(bt, bm_box(4.0, 0.02, 0.25, (0, yv + 0.011, i * 0.25 + 0.125)))
+        _teil(bt, bm_box(4.0, 3.4, 0.02, (0, PAL_Y - 1.7, PAL_PODEST + 0.01)))
+        _teil(bt, bm_box(4.0, 2.0, 0.02, (0, PAL_Y + 7.0, 0.01)))
+        obj_aus_bm("PalTeppichM", bt, M["teppich"], parent=self.teppich)
+        self.teppich.hide_render = True
+        for c in self.teppich.children:
+            c.hide_render = True
         # Hauptbau
         HB = 16.0
         obj_aus_bm("PalBau", bm_box(44, 22, HB, (0, PAL_Y - 15, PAL_PODEST + HB / 2)), mm, parent=g)
@@ -964,11 +1000,12 @@ class PalastSaal:
         g = self.g = leer("PalastSaal", loc=o)
         mm = M["marmor_innen"]
         B, T, H = 16.0, 30.0, 10.0
-        obj_aus_bm("SaalBoden", bm_box(B, T, 0.2, (0, 0, -0.1)), pbr("Schachbrett", F("#d8d2c8"), 0.2), parent=g)
+        obj_aus_bm("SaalBoden", bm_box(B, T, 0.2, (0, 0, -0.1)), pbr("Schachbrett", F("#eadcc2"), 0.2), parent=g)
+        dunkel = pbr("FlieseDunkel", F("#7c2a2a"), 0.2)
         for i in range(-7, 8):
             for j in range(-3, 4):
                 if (i + j) % 2 == 0:
-                    obj_aus_bm("Fliese", bm_box(2.0, 2.0, 0.02, (j * 2.0, i * 2.0, 0.01)), pbr("FlieseDunkel", F("#5a5a62"), 0.2), parent=g)
+                    obj_aus_bm("Fliese", bm_box(2.0, 2.0, 0.02, (j * 2.0, i * 2.0, 0.01)), dunkel, parent=g)
         # Rückwand (Kamera schaut auf y=+T/2) mit dem Bild
         obj_aus_bm("SaalRueck", bm_box(B, 0.4, H, (0, T / 2, H / 2)), mm, parent=g)
         for s in (-1, 1):
