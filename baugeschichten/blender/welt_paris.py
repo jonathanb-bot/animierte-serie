@@ -154,8 +154,8 @@ def rohr_front(material, wert):
 def mat_wasser(name="Wasserstrahl"):
     m, nt, out = neues_mat(name)
     p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.05)
-    p.inputs['Base Color'].default_value = F("#5fb8f0")
-    p.inputs['Alpha'].default_value = 0.9
+    p.inputs['Base Color'].default_value = F("#4aa8ec")
+    p.inputs['Alpha'].default_value = 0.92
     p.inputs['Emission Color'].default_value = F("#bfe6ff")
     p.inputs['Emission Strength'].default_value = 0.25
     try:
@@ -237,11 +237,11 @@ def materialien():
     except Exception:
         pass
     M["beton"] = pbr("Beton", F("#d2cfc8"), 0.85)
-    M["boden_innen"] = pbr("BodenInnen", F("#cfcac0"), 0.35)
+    M["boden_innen"] = pbr("BodenInnen", F("#b8b0a2"), 0.4)
     M["rohre"] = {k: mat_rohr("Rohr_" + k, v) for k, v in ROHRFARBEN.items() if k != "grau"}
     M["rohr_innen"] = pbr("RotInnen", F("#d8261c"), 0.4)
     M["marmor"] = mat_marmor()
-    M["marmor_innen"] = mat_marmor("MarmorInnen", "#f3ede2", "#d6cdbf")
+    M["marmor_innen"] = mat_marmor("MarmorInnen", "#f3ede2", "#e4dccf")
     M["gold"] = pbr("Gold", F("#f0b830"), 0.22, 1.0)
     M["rasen"] = pbr("Rasen", F("#7cbd3f"), 0.9)
     M["laub"] = [pbr("Laub%d" % i, F(c), 0.8) for i, c in enumerate(("#5aa832", "#4a9a2a", "#6db83e"))]
@@ -591,8 +591,8 @@ class Rohrmuseum:
             obj_aus_bm("Zaun", bm_box(3.0, 0.06, 2.0, (x, 15.0, 1.1)), M["weiss"], parent=self.bauzaun)
             obj_aus_bm("ZaunFuss", bm_box(0.3, 0.6, 0.15, (x - 1.5, 15.0, 0.08)), M["beton"], parent=self.bauzaun)
         banner = obj_aus_bm("Banner", bm_box(12.0, 0.08, 1.7, (-12, 14.92, 1.15)), M["blau"], parent=self.bauzaun)
-        text("BannerT1", "WETTBEWERB", 0.62, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 1.45), rot=(math.pi / 2, 0, 0), tiefe=0.01)
-        text("BannerT2", "DAS NEUE MUSEUM VON PARIS", 0.38, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 0.75), rot=(math.pi / 2, 0, 0), tiefe=0.01)
+        text("BannerT1", "WETTBEWERB", 0.5, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 1.45), rot=(math.pi / 2, 0, 0), tiefe=0.01)
+        text("BannerT2", "DAS NEUE MUSEUM VON PARIS", 0.3, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 0.75), rot=(math.pi / 2, 0, 0), tiefe=0.01)
 
     def _halbschale(self, ob):
         """Obere Hälfte der roten Schale wegnehmen (Ringe bleiben)."""
@@ -991,11 +991,13 @@ class PalastSaal:
             li = bpy.data.lights.new("SaalLicht", 'POINT')
             li.energy = 3500
             li.color = (1.0, 0.88, 0.7)
+            li.use_shadow = False
             lo = bpy.data.objects.new("SaalLicht", li)
             coll().objects.link(lo)
             lo.parent = k
         # Das teuerste Bild
         self.bild = leer("Bild", g, loc=(0, T / 2 - 0.25, 4.6))
+        self.bild.scale = (0.82, 1, 0.82)
         obj_aus_bm("BildRahmen", bm_box(5.2, 0.35, 3.8), M["gold"], parent=self.bild)
         obj_aus_bm("BildLeinwand", bm_box(4.4, 0.05, 3.0, (0, -0.18, 0)), M["gemaelde"], parent=self.bild)
         for s in (-1, 1):
@@ -1003,12 +1005,12 @@ class PalastSaal:
         obj_aus_bm("Kordel", bm_rohr([Vector((-3.0, T / 2 - 2.5, 0.95)), Vector((0, T / 2 - 2.5, 0.7)), Vector((3.0, T / 2 - 2.5, 0.95))], 0.04, 6), M["samt"], parent=g)
         # Risse (schwarze Linien) und Wasserstrahlen (erscheinen beim Rohrbruch)
         self.risse = []
-        for (a, b) in (((-2.8, 2.2), (-3.6, 3.4)), ((2.7, 1.8), (3.8, 2.9)), ((-2.9, -1.4), (-4.0, -2.2)), ((2.9, -1.0), (3.9, -1.9))):
+        for (a, b) in (((-2.25, 1.8), (-2.9, 2.8)), ((2.25, 1.5), (3.0, 2.4)), ((-2.3, -1.2), (-3.1, -1.9)), ((2.3, -0.9), (3.1, -1.6))):
             pts = [Vector((a[0] + (b[0] - a[0]) * u + 0.15 * math.sin(u * 13), T / 2 - 0.45, 4.6 + a[1] + (b[1] - a[1]) * u)) for u in np.linspace(0, 1, 8)]
             r = obj_aus_bm("Riss", bm_rohr(pts, 0.03, 5), M["schwarz"], parent=g)
             self.risse.append(r)
         self.strahlen = []
-        for (x, z, dx, dz) in ((-3.2, 7.4, -0.4, 0.5), (3.3, 6.9, 0.5, 0.4), (-3.4, 3.0, -0.5, -0.1), (3.4, 3.5, 0.4, 0.1)):
+        for (x, z, dx, dz) in ((-2.5, 6.6, 0.3, 0.6), (2.5, 6.3, -0.3, 0.5), (-2.6, 3.4, 0.2, 0.0), (2.6, 3.7, -0.2, 0.1)):
             sg = leer("Strahl", g, loc=(x, T / 2 - 0.5, z))
             pts = [Vector((0, 0, 0)), Vector((dx * 0.8, -1.2, dz * 0.6)), Vector((dx * 1.6, -2.6, dz - 0.8)), Vector((dx * 2.2, -3.8, dz - 2.6))]
             obj_aus_bm("StrahlR", bm_rohr(pts, 0.2, 12), M["wasser"], glatt=True, parent=sg)

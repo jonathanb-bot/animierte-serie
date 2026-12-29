@@ -222,13 +222,20 @@ def bauen():
     for e in (0, 1):
         for x in (-18, -6, 6, 18):
             li = bpy.data.lights.new("MusInnen", 'AREA')
-            li.energy = 2200
+            li.energy = 650
             li.size = 7.0
             li.use_shadow = False
             li.color = (1.0, 0.95, 0.88)
             lo = bpy.data.objects.new("MusInnen", li)
             bpy.context.scene.collection.children["Museum"].objects.link(lo)
             lo.location = (x, 32, e * W.MUS_ETAGE + 4.0)
+            lp = bpy.data.lights.new("MusInnenP", 'POINT')
+            lp.energy = 900
+            lp.shadow_soft_size = 2.0
+            lp.use_shadow = False
+            lpo = bpy.data.objects.new("MusInnenP", lp)
+            bpy.context.scene.collection.children["Museum"].objects.link(lpo)
+            lpo.location = (x, 30, e * W.MUS_ETAGE + 2.2)
     AKTIV["coll"] = sammlung("Palast")
     A["pal"] = W.Marmorpalast()
     A["kranP"] = W.Kran("KranP", -30, -48, 40, 32, math.radians(-20))
@@ -245,8 +252,8 @@ def bauen():
     A["band"] = leer("Band")
     for s in (-1, 1):
         obj_aus_bm("BandPfosten", WZ.bm_zyl(0.06, 0.06, 1.2, 10), W.M["gold"], parent=A["band"], loc=(s * 3.0, 0, 0.6))
-    A["band_l"] = obj_aus_bm("BandL", bm_box(3.0, 0.03, 0.25, (-1.5, 0, 1.05)), W.M["rot"], parent=A["band"])
-    A["band_r"] = obj_aus_bm("BandR", bm_box(3.0, 0.03, 0.25, (1.5, 0, 1.05)), W.M["rot"], parent=A["band"])
+    A["band_l"] = obj_aus_bm("BandL", bm_box(3.0, 0.03, 0.25, (1.5, 0, 0)), W.M["rot"], parent=A["band"], loc=(-3.0, 0, 1.05))
+    A["band_r"] = obj_aus_bm("BandR", bm_box(3.0, 0.03, 0.25, (-1.5, 0, 0)), W.M["rot"], parent=A["band"], loc=(3.0, 0, 1.05))
     A["schere"] = leer("Schere")
     for s in (-1, 1):
         b = bm_box(0.7, 0.03, 0.08, (0.35, 0, 0))
@@ -501,11 +508,11 @@ def zustand(A, t):
         A["schluessel"].location = hp
         A["schluessel"].rotation_euler = (0, 0.6 * math.sin(t * 9), 0)
         funken(A, t, True, (13.6, 16.9, h + 1.8), Vector((0, -1, 0)), 20)
-        K.setze(vmisch((10.6, 10.8, 2.0), (11.6, 12.4, h + 0.3), ein(u)), vmisch((13.0, 16.4, h - 1.0), (12.9, 16.3, h + 1.0), ein(u)), 24, 4.0)
+        K.setze(vmisch((11.2, 11.6, h - 1.2), (11.8, 12.7, h + 0.2), ein(u)), vmisch((13.0, 16.4, h + 0.6), (12.9, 16.3, h + 1.1), ein(u)), 26, 4.0)
 
     elif i == 1:   # ---- Drohne über den Platz ----
         Li.richtung((0.5, 0.35, -0.78))
-        K.setze(vmisch((4.0, -14.0, 80.0), (-3.0, -12.0, 70.0), glatt(u)), (0, -4, 0), 18, None)
+        K.setze(vmisch((-30.0, -86.0, 46.0), (-24.0, -76.0, 40.0), glatt(u)), (2.0, 10.0, 6.0), 20, None)
         menge(A, reihe(-30, 30, -18, 8, 26, seed=2), K, t)
 
     elif i == 2:   # ---- Banner, Chef und Rivale ----
@@ -514,7 +521,7 @@ def zustand(A, t):
         A["pokal"].scale = (0.9, 0.9, 0.9)
         chef = figur(A, "chef", (-13.3, 12.7, 0), K, "boese", 0.6, arm_r=(0.25, 0.3), arm_l=(0.2, 0.3))
         riv = figur(A, "rivale", (-10.7, 12.5, 0), K, "stolz", -0.6, arm_l=(0.5, 1.9), haende=("offen", "faust"))
-        K.setze(vmisch((-13.6, 7.4, 1.4), (-10.6, 7.6, 1.5), glatt(u)), (-12.0, 13.2, 1.5), 26, 3.0)
+        K.setze(vmisch((-13.4, 7.6, 1.45), (-10.8, 7.8, 1.5), glatt(u)), (-12.0, 13.4, 1.6), 21, 3.0)
 
     elif i == 3:   # ---- jüngster Ingenieur ----
         ang = mischen(-0.6, 0.5, glatt(u))
@@ -560,7 +567,7 @@ def zustand(A, t):
         A["roller_kopf"].rotation_euler = (0, math.pi / 2, 0)
 
     elif i == 5:   # ---- Chef schaut nach oben ----
-        chef = figur(A, "chef", vmisch((10.0, 4.0, 0), (12.6, 8.2, 0), min(1, u * 1.6)), K, "neutral", 0.4,
+        chef = figur(A, "chef", vmisch((13.8, 12.2, 0), (12.6, 8.2, 0), min(1, u * 1.6)), K, "neutral", -0.2,
                      kopf_neig=-0.12 * glatt(anteil(t, 17.8, 18.6)), **FG.gehen(t * 2.2, 1.0 if u < 0.62 else 0.0))
         lift = A["lift"]
         zeige(lift.g, True)
@@ -599,8 +606,8 @@ def zustand(A, t):
 
     elif i == 9:   # ---- Marmorpalast ----
         Li.richtung((-0.3, -0.6, -0.74))
-        figur(A, "arbeiter", (-7.5, -27.0, 2.5), K, "neutral", 0.3)
-        figur(A, "arbeiter2", (-4.5, -26.8, 2.5), K, "froh", -0.3)
+        figur(A, "arbeiter", (-8.0, -26.6, 4.12), K, "neutral", 0.3, arm_l=(1.6, 0.4), haende=("offen", "faust"))
+        figur(A, "arbeiter2", (6.0, -26.6, 8.12), K, "froh", -0.3, arm_r=(1.4, 0.5))
         K.setze(vmisch((4.0, -2.0, 1.6), (2.0, -10.0, 6.0), glatt(u)), (0, -32, mischen(6, 12, glatt(u))), 22, None)
 
     elif i == 10:   # ---- Rivale: „Ölraffinerie!“ ----
@@ -614,8 +621,8 @@ def zustand(A, t):
         zeige(A["band"], True)
         A["band"].location = (0, -26.6, 2.5)
         schnitt = anteil(t, 34.2, 34.8)
-        A["band_l"].rotation_euler = (0, 1.2 * schnitt, 0)
-        A["band_r"].rotation_euler = (0, -1.2 * schnitt, 0)
+        A["band_l"].rotation_euler = (0, 1.35 * schnitt, 0)
+        A["band_r"].rotation_euler = (0, -1.35 * schnitt, 0)
         riv = figur(A, "rivale", (0.5, -26.0, 2.5), K, "lachen", 0.0, arm_l=(1.3, 0.3), arm_r=(2.4, 0.2), haende=("offen", "faust"))
         zeige(A["schere"], True)
         A["schere"].location = hand_welt(riv, 1)
@@ -668,7 +675,7 @@ def zustand(A, t):
         A["wal"].g.rotation_euler = (-ra.steigung, 0, math.radians(-90))
         figur(A, "arbeiter", (-1.7, yc + 5.6, ra.hoehe(yc + 5.6)), K, "verlegen", 0.0, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=0.15)
         figur(A, "arbeiter3", (1.8, yc + 5.7, ra.hoehe(yc + 5.7)), K, "verlegen", 0.0, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=-0.15)
-        figur(A, "rivale", (4.2, -28.5, W.PAL_PODEST), K, "verlegen", -0.5, arm_r=(2.8, 1.8), haende=("faust", "offen"))
+        figur(A, "rivale", (5.0, -27.7, W.PAL_PODEST), K, "verlegen", -0.5, arm_r=(2.8, 1.8), haende=("faust", "offen"))
         K.setze(vmisch((8.5, -24.0, 4.6), (7.8, -24.8, 4.9), glatt(u)), (0.0, -29.0, 4.4), 24, None)
 
     elif i == 15:   # ---- Wasserrohr platzt im Palast ----
@@ -679,7 +686,7 @@ def zustand(A, t):
         FG.figurlicht((1.0, 0.92, 0.82))
         figur(A, "rivale", o + Vector((-3.2, 9.0, 0)), K, "schock" if t > 46.0 else "stolz", 0.4, arm_l=(2.6, 0.3), arm_r=(2.5, 0.3), haende=("offen", "offen"))
         menge(A, [tuple(o + Vector(p)) for p in [(2.5, 8.0, 0), (4.0, 6.5, 0), (-5.0, 6.0, 0)]], K, t)
-        K.setze(vmisch(o + Vector((0.0, -2.0, 3.0)), o + Vector((0.0, 5.5, 3.8)), ein(u)), o + Vector((0, 15.0, 4.6)), 24, 4.0)
+        K.setze(vmisch(o + Vector((0.0, -2.0, 3.0)), o + Vector((0.0, 4.5, 3.6)), ein(u)), o + Vector((0, 15.0, 4.4)), 20, 4.0)
 
     elif i == 16:   # ---- Marmor aufstemmen, Schild GESCHLOSSEN ----
         o = W.INNEN_PALAST
@@ -693,7 +700,7 @@ def zustand(A, t):
             zeige(h, True)
             h.location = o + Vector((x, 12.6, 0.0 + 0.02 * math.sin(t * 60 + k)))
         figur(A, "rivale", o + Vector((-5.2, 8.4, 0)), K, "traurig", 0.5)
-        K.setze(vmisch(o + Vector((-1.0, 6.0, 1.6)), o + Vector((-3.8, 4.6, 1.8)), glatt(u)), vmisch(o + Vector((0, 13.0, 1.6)), o + Vector((-4.0, 9.0, 1.7)), glatt(anteil(t, 50.2, 51.6))), 26, 3.0)
+        K.setze(vmisch(o + Vector((-1.0, 6.0, 1.6)), o + Vector((-3.8, 4.6, 1.8)), glatt(u)), vmisch(o + Vector((0, 13.0, 1.6)), o + Vector((-4.0, 9.0, 1.7)), glatt(anteil(t, 49.6, 50.6))), 26, 3.0)
 
     elif i == 17:   # ---- Bei dir platzt auch ein Rohr ----
         x, yp, r = mus.rohr_pos[("gruen", 22.3)]
@@ -703,9 +710,9 @@ def zustand(A, t):
     elif i == 18:   # ---- Arbeiter auf der Leiter, Museum bleibt offen ----
         x, yp, r = mus.rohr_pos[("gruen", 22.3)]
         zeige(A["leiter"], True)
-        A["leiter"].location = (x - 1.0, yp - r - 1.3, 0)
-        A["leiter"].rotation_euler = (math.radians(12), 0, 0)
-        arb = figur(A, "arbeiter", (x - 1.0, yp - r - 1.0, 3.2), K, "froh", 0.4)
+        A["leiter"].location = (x - 1.0, yp - r - 1.45, 0)
+        A["leiter"].rotation_euler = (math.radians(-12), 0, 0)
+        arb = figur(A, "arbeiter", (x - 1.0, yp - r - 1.0, 3.1), K, "froh", 0.4)
         greife2d(arb, 1, (x - 0.1, yp - r - 0.05, 5.1))
         zeige(A["schluessel"], True)
         A["schluessel"].location = hand_welt(arb, 1)

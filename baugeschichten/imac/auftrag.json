@@ -1,0 +1,32 @@
+{
+ "id": "museum-probe2",
+ "ordner": "museum",
+ "beschreibung": "Prüfrunde 2: aus jeder Sekunde ein Bild nach den Korrekturen aus Prüfrunde 1",
+ "dateien": [
+  "block/blender/schiene/werkzeug.py",
+  "baugeschichten/blender/figuren2d.py",
+  "baugeschichten/blender/welt_paris.py",
+  "baugeschichten/blender/film_museum.py"
+ ],
+ "schritte": [
+  {
+   "art": "bilder",
+   "skript": "film_museum.py",
+   "aus": "probe2",
+   "nur": "1,31,61,91,121,151,181,211,241,271,301,331,361,391,421,451,481,511,541,571,601,631,661,691,721,751,781,811,841,871,901,931,961,991,1021,1051,1081,1111,1141,1171,1201,1231,1261,1291,1321,1351,1381,1411,1441,1471,1501,1531,1561,1591,1621,1651,1681,1711,1741,1771,1801,1831,1861,1891,1921,1951,1981,2011,2041,2071,2100",
+   "samples": 32,
+   "neu": true
+  },
+  {
+   "art": "bogen",
+   "aus": "probe2",
+   "jede_sekunde": true
+  },
+  {
+   "art": "hochladen",
+   "dateien": [
+    "museum-probe2_bogen_*.jpg"
+   ]
+  }
+ ]
+}
