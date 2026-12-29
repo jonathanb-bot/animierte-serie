@@ -335,7 +335,7 @@ def materialien():
     MAT["canyon"] = mat_canyon()
     MAT["sand"] = mat_textur("Sand", "red_sand", 0.18, tint=F("#ff9a60"), normal_st=0.6)
     MAT["schotter"] = mat_textur("Schotterbett", "gravel_stones", 0.9, tint=F("#e0a890"))
-    MAT["schwelle"] = mat_textur("Schwelle", "weathered_planks", 0.7, tint=F("#b08a6a"), dunst_an=True)
+    MAT["schwelle"] = mat_textur("Schwelle", "weathered_planks", 0.7, tint=F("#d89868"), dunst_an=True)
     MAT["planken"] = mat_textur("Planken", "weathered_planks", 0.45, tint=F("#d0a070"), dunst_an=False)
     MAT["stahl"] = mat_stahl()
     MAT["stahlB"] = mat_stahl("StahlB", glut=True)
@@ -524,12 +524,13 @@ def schotterbett(name, y, x0, x1):
 def steine(name, y, x0, x1, dichte=110, seed=1):
     """Echte Schottersteine als ein Mesh (Ikosaeder, verzerrt, gedreht), Farbe pro Stein."""
     rng = np.random.default_rng(seed)
-    t = (1 + 5 ** 0.5) / 2
-    iv = np.array([(-1, t, 0), (1, t, 0), (-1, -t, 0), (1, -t, 0), (0, -1, t), (0, 1, t), (0, -1, -t), (0, 1, -t),
-                   (t, 0, -1), (t, 0, 1), (-t, 0, -1), (-t, 0, 1)], float)
-    iv /= np.linalg.norm(iv[0])
-    jf = np.array([(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
-                   (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)])
+    # Grundstein: Ikosaeder einmal unterteilt (42 Punkte) -> rundlicher Kiesel
+    bmi = bmesh.new()
+    bmesh.ops.create_icosphere(bmi, subdivisions=1, radius=1.0)
+    iv = np.array([v.co[:] for v in bmi.verts], float)
+    jf = np.array([[v.index for v in f.verts] for f in bmi.faces])
+    bmi.free()
+    NV = len(iv)
     n = int((x1 - x0) * 4.6 * dichte)
     xs = rng.uniform(x0, x1, n)
     ys = rng.uniform(-2.25, 2.25, n)
@@ -546,15 +547,15 @@ def steine(name, y, x0, x1, dichte=110, seed=1):
     Rm = np.stack([np.stack([1 - 2 * (yq * yq + z * z), 2 * (x * yq - z * w), 2 * (x * z + yq * w)], 1),
                    np.stack([2 * (x * yq + z * w), 1 - 2 * (x * x + z * z), 2 * (yq * z - x * w)], 1),
                    np.stack([2 * (x * z - yq * w), 2 * (yq * z + x * w), 1 - 2 * (x * x + yq * yq)], 1)], 1)
-    jitter = 1 + rng.uniform(-0.18, 0.18, (n, 12, 1))
+    jitter = 1 + rng.uniform(-0.12, 0.12, (n, NV, 1))
     v = iv[None, :, :] * jitter * sc[:, None, :]
     v = np.einsum('nij,nkj->nki', Rm, v)
     v += np.stack([xs, ys + y, zs], 1)[:, None, :]
     verts = v.reshape(-1, 3)
-    faces = (jf[None, :, :] + (np.arange(n) * 12)[:, None, None]).reshape(-1, 3)
+    faces = (jf[None, :, :] + (np.arange(n) * NV)[:, None, None]).reshape(-1, 3)
     pal = np.array([F(h)[:3] for h in ("#8a4a3a", "#a86a50", "#6a5a58", "#9a8a80", "#c89a78", "#5a3a34", "#b07858", "#7a6a68", "#d8b090", "#4a3a3a")])
     cols = pal[rng.integers(0, len(pal), n)] * rng.uniform(0.75, 1.15, (n, 1))
-    cols = np.repeat(cols, 12, axis=0)
+    cols = np.repeat(cols, NV, axis=0)
     me = bpy.data.meshes.new(name)
     me.vertices.add(len(verts))
     me.vertices.foreach_set('co', verts.astype(np.float32).ravel())

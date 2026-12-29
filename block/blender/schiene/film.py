@@ -402,6 +402,8 @@ def zustand(A, t):
     bpy.data.collections["Salon"].hide_render = not salon_an
     bpy.data.collections["Bahnhof"].hide_render = i != 5
     bpy.data.collections["Welt"].hide_render = salon_an or i == 5
+    for k in range(5):
+        bpy.data.objects["Tafelberg%d" % k].hide_render = i >= 11
     a, b, _ = EINST[i]
     u = (t - a) / (b - a)
     yl = GLEIS_A_Y + SCHIENE_Y   # linke Schiene (die gesägt wird)
