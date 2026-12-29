@@ -22,3 +22,6 @@ TEX=~/storys-blender/tex AUS=~/storys-blender $B -b -P film.py -- untertitel
 zsh zusammen.sh
 ```
 Testen in der Cloud: `~/blender-venv` mit bpy 5.3.1 + `apt-get install libegl1 libgl1-mesa-dri` → EEVEE läuft per Software (SKALA=0.25 SAMPLES=4, ~8 s pro Bild).
+
+**Stand 29.12.:** fertig gerendert auf dem iMac (EEVEE, ~5 s pro Bild, 48 Samples, gesamt ~2,5 h). Video: `~/storys-blender/ausgabe/die_luecke_in_der_schiene.mp4` (1080×1920, 30 fps, 60 s, 41 MB, ohne Ton). Endkontrolle alle 1,5 s bestanden.
+Skripte kommen auf den iMac per `curl` von raw.githubusercontent.com (Repo öffentlich, immer mit Commit-ID in der URL).
