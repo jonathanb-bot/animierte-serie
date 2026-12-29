@@ -787,10 +787,86 @@ def PAL_PODEST_Z():
 
 
 # ======================= Untertitel-Bilder =======================
+UT_HOEHEN = [0.70, 0.765, 0.635, 0.83, 0.57, 0.89, 0.50]   # Mitte der Zeile, Anteil von oben; 0,70 wie im Vorbild
+
+
+def untertitel_hoehen():
+    """Für jede Untertitelzeile eine Höhe wählen, auf der sie kein Gesicht und keine wichtige Schrift im Bild verdeckt.
+    Baut die Szene, setzt jede Zeitstufe wie beim Rendern und prüft die projizierten Kopf-Rechtecke. → untertitel/hoehen.json"""
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    sc, A = bauen()
+    cam = sc.camera
+
+    def box(objs):
+        xs, ys = [], []
+        for o in objs:
+            if o.type not in ('MESH', 'FONT') or o.hide_render:
+                continue
+            for c in o.bound_box:
+                q = world_to_camera_view(sc, cam, o.matrix_world @ Vector(c))
+                if q.z <= 0:
+                    return None
+                xs.append(q.x)
+                ys.append(1.0 - q.y)          # Anteil von oben
+        if not xs:
+            return None
+        return min(xs), max(xs), min(ys), max(ys)
+
+    hindernisse_obj = [A["zeitung"].g, A["saal"].schild] + [o for o in A["mus"].bauzaun.children if o.name.startswith("BannerT")]
+    hoehen = []
+    for (a, b, stueck) in untertitel_liste():
+        text_ = " ".join(w for w, g in stueck)
+        breite = min(0.87, 0.025 * len(text_) + 0.02)
+        x0, x1 = 0.5 - breite / 2, 0.5 + breite / 2
+        boxen = []
+        n = max(2, int((b - a) / 0.2) + 1)
+        for k in range(n):
+            t = a + (b - a) * k / (n - 1) - (0.001 if k == n - 1 else 0.0)
+            zustand(A, t)
+            SOLL.clear()
+            zustand(A, t)
+            anwenden(A)
+            update()
+            for f in A["fig"].values():
+                if getattr(f, "_soll", False):
+                    bx = box([f.kopf_f] + [o for o in f.haare.children_recursive] + ([o for o in f.hut.children_recursive] if f.hut else []))
+                    if bx:
+                        boxen.append(bx)
+            for ob in hindernisse_obj:
+                objs = [ob] + list(ob.children_recursive)
+                if any((not o.hide_render) and o.type in ('MESH', 'FONT') for o in objs):
+                    bx = box([o for o in objs if o.type in ('MESH', 'FONT')])
+                    if bx:
+                        boxen.append(bx)
+        beste, beste_ueberlapp = UT_HOEHEN[0], None
+        for h in UT_HOEHEN:
+            y0, y1 = h - 0.032, h + 0.032
+            ueber = 0.0
+            for (bx0, bx1, by0, by1) in boxen:
+                ix = max(0.0, min(x1, bx1 + 0.01) - max(x0, bx0 - 0.01))
+                iy = max(0.0, min(y1, by1 + 0.01) - max(y0, by0 - 0.01))
+                ueber += ix * iy
+            if ueber == 0.0:
+                beste, beste_ueberlapp = h, 0.0
+                break
+            if beste_ueberlapp is None or ueber < beste_ueberlapp:
+                beste, beste_ueberlapp = h, ueber
+        hoehen.append(beste)
+        print("UT %5.2f–%5.2f  %-28s Höhe %.3f%s" % (a, b, text_[:28], beste, "" if beste_ueberlapp == 0.0 else "  (Rest-Überlappung %.4f)" % beste_ueberlapp), flush=True)
+    out = os.path.join(AUS, "untertitel")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "hoehen.json"), "w") as f:
+        json.dump(hoehen, f)
+    return hoehen
+
+
 def untertitel_rendern():
     out = os.path.join(AUS, "untertitel")
     os.makedirs(out, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    WZ._fonts.clear()          # Schrift-Zwischenspeicher zeigt nach dem Zurücksetzen auf gelöschte Daten
+    AKTIV["coll"] = None
     sc = bpy.context.scene
     sc.render.engine = 'BLENDER_EEVEE'
     sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
@@ -811,9 +887,12 @@ def untertitel_rendern():
     gelb = emission("UTgelb", F("#ffe14a"), 1.0)
     schwarz = emission("UTschwarz", (0, 0, 0, 1), 1.0)
     schatten = emission("UTschatten", (0, 0, 0, 1), 1.0)
-    y = -(0.70 - 0.5) * 19.2
+    import json
+    hoehen_datei = os.path.join(out, "hoehen.json")
+    hoehen = json.load(open(hoehen_datei)) if os.path.exists(hoehen_datei) else None
     zeilen = []
     for k, (a, b, stueck) in enumerate(untertitel_liste()):
+        y = -((hoehen[k] if hoehen and k < len(hoehen) else 0.70) - 0.5) * 19.2
         for o in list(sc.collection.objects):
             if o.type == 'FONT':
                 bpy.data.objects.remove(o)
@@ -861,6 +940,8 @@ def untertitel_rendern():
 # ======================= Hauptprogramm =======================
 def main():
     if args and args[0] == "untertitel":
+        if not os.environ.get("UT_FEST"):
+            untertitel_hoehen()
         untertitel_rendern()
         return
     von = int(args[0]) if len(args) > 0 else 1

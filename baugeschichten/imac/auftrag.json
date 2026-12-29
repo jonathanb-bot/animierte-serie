@@ -1,7 +1,7 @@
 {
- "id": "museum-voll1",
+ "id": "museum-voll1-ut",
  "ordner": "museum",
- "beschreibung": "Folge 1 komplett ohne Stimme: alle 2.100 Bilder (48 Samples), Untertitel nach geplantem Text, Video, Prüfbögen aus jeder Sekunde",
+ "beschreibung": "Nach museum-voll1: Untertitel neu (weichen automatisch Gesichtern und Schrift im Bild aus), Video ohne Stimme neu zusammensetzen",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/figuren2d.py",
@@ -9,16 +9,6 @@
   "baugeschichten/blender/film_museum.py"
  ],
  "schritte": [
-  {
-   "art": "bilder",
-   "skript": "film_museum.py",
-   "aus": "voll1",
-   "von": 1,
-   "bis": 2100,
-   "teil": 300,
-   "samples": 48,
-   "neu": true
-  },
   {
    "art": "untertitel",
    "skript": "film_museum.py",
@@ -31,15 +21,9 @@
    "untertitel": true
   },
   {
-   "art": "bogen",
-   "aus": "voll1",
-   "jede_sekunde": true
-  },
-  {
    "art": "hochladen",
    "dateien": [
-    "museum_v1_ohne_stimme.mp4",
-    "museum-voll1_bogen_*.jpg"
+    "museum_v1_ohne_stimme.mp4"
    ]
   }
  ]
