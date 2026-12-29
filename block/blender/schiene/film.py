@@ -519,10 +519,10 @@ def zustand(A, t):
             mund = reich.kopf.matrix_world.translation if False else None
             update()
             kopfp = reich.kopf_ob.matrix_world.translation.copy()
-            ziel = tasse_ruhe.lerp(kopfp + Vector((0.18, 0.0, -0.13)), heb)
+            ziel = tasse_ruhe.lerp(kopfp + Vector((-0.3, -0.04, -0.14)), heb)
             tasse.parent = None
             tasse.location = ziel
-            tasse.rotation_euler = (0, -0.5 * heb, 0)
+            tasse.rotation_euler = (0, 0.5 * heb, 0)
             greife(reich, True, ziel + Vector((0.07, 0, 0.04)))
             reich.pose  # noqa
         else:
