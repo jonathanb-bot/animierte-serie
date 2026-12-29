@@ -232,6 +232,10 @@ def materialien():
     M["eisen"] = pbr("Eisen", F("#1d1d22"), 0.4, 0.6)
     M["stahl_weiss"] = pbr("StahlWeiss", F("#f3f3ef"), 0.32, 0.15)
     M["glas"] = pbr("GlasFassade", F("#a9cde0"), 0.03, 0.3, alpha=0.28)
+    try:
+        M["glas"].surface_render_method = 'DITHERED'
+    except Exception:
+        pass
     M["beton"] = pbr("Beton", F("#d2cfc8"), 0.85)
     M["boden_innen"] = pbr("BodenInnen", F("#cfcac0"), 0.35)
     M["rohre"] = {k: mat_rohr("Rohr_" + k, v) for k, v in ROHRFARBEN.items() if k != "grau"}

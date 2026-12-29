@@ -559,8 +559,10 @@ class Figur2D:
     # ---------- Steuerung ----------
     def _zeige(self, objs, an):
         for o in objs:
-            o.hide_render = not an
-            o["an"] = an
+            if o.hide_render != (not an):
+                o.hide_render = not an
+            if o.get("an", None) != an:
+                o["an"] = an
 
     def ausdruck(self, art, mund_offen=None):
         augen, w, h, mund, wangen, schweiss = AUSDRUCK[art]
@@ -630,7 +632,9 @@ class Figur2D:
 
     def sichtbar(self, an):
         for o in self.alle:
-            o.hide_render = (not an) or (not o.get("an", True))
+            h = (not an) or (not o.get("an", True))
+            if o.hide_render != h:
+                o.hide_render = h
 
     def kopf_farbe(self, farbe):
         """Kopf umfärben (z. B. lila vor Wut)."""

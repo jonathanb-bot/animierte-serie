@@ -224,6 +224,7 @@ def bauen():
             li = bpy.data.lights.new("MusInnen", 'AREA')
             li.energy = 2200
             li.size = 7.0
+            li.use_shadow = False
             li.color = (1.0, 0.95, 0.88)
             lo = bpy.data.objects.new("MusInnen", li)
             bpy.context.scene.collection.children["Museum"].objects.link(lo)
@@ -318,10 +319,27 @@ def update():
     bpy.context.view_layer.update()
 
 
+def setz(ob, h):
+    if ob.hide_render != h:
+        ob.hide_render = h
+
+
+SOLL = {}   # gewünschte Sichtbarkeit der Requisiten in diesem Bild (erst am Ende anwenden, damit nichts hin und her schaltet)
+
+
 def zeige(ob, an=True):
-    ob.hide_render = not an
+    SOLL[ob] = not an
     for o in ob.children_recursive:
-        o.hide_render = not an
+        SOLL[o] = not an
+
+
+def anwenden(A):
+    for ob, h in SOLL.items():
+        setz(ob, h)
+    SOLL.clear()
+    for f in A["fig"].values():
+        if not getattr(f, "_soll", False):
+            f.sichtbar(False)
 
 
 def greife2d(fig, seite, ziel, beuge_aussen=True):
@@ -350,6 +368,7 @@ def hand_welt(fig, seite):
 
 def figur(A, nm, pos, kam, ausdruck="neutral", blick=0.0, **pose):
     f = A["fig"][nm]
+    f._soll = True
     f.sichtbar(True)
     f.ausdruck(ausdruck, pose.pop("mund_offen", None))
     f.blick(blick)
@@ -363,12 +382,12 @@ def menge(A, plaetze, kam, t, huepf=0.0):
     for i, e in enumerate(A["menge"]):
         if i < len(plaetze):
             p = plaetze[i]
-            e.hide_render = False
+            setz(e, False)
             ph = math.sin(t * 2 * math.pi * (1.6 + 0.3 * (i % 4)) + i)
             e.location = (p[0], p[1], p[2] + huepf * 0.06 * max(0, ph))
             e.rotation_euler = (0, 0, math.atan2(kam.pos[0] - p[0], -(kam.pos[1] - p[1])))
         else:
-            e.hide_render = True
+            setz(e, True)
 
 
 def reihe(x0, x1, y0, y1, n, z=0.0, seed=0):
@@ -380,13 +399,13 @@ def reihe(x0, x1, y0, y1, n, z=0.0, seed=0):
 def funken(A, t, an, p, dir=Vector((0, -1, 0)), n=24, speed=1.0):
     for i, o in enumerate(A["funken"]):
         if not an or i >= n:
-            o.hide_render = True
+            SOLL[o] = True
             continue
         u = ((t * 2.5 * speed + i / n) % 1.0)
         r1 = (math.sin(i * 12.9898) * 43758.5453) % 1.0
         r2 = (math.sin(i * 78.233) * 12345.678) % 1.0
         v = Vector(((r1 - 0.5) * 1.4, dir.y * (0.5 + r2), 0.8 + r1)) * speed
-        o.hide_render = False
+        SOLL[o] = False
         o.location = Vector(p) + v * u * 0.8 + Vector((0, 0, -3.0 * (u * 0.8) ** 2))
 
 
@@ -394,10 +413,10 @@ def wasser_tropfen(objs, t, an, p, n=None, fall=2.5):
     n = n or len(objs)
     for i, o in enumerate(objs):
         if not an or i >= n:
-            o.hide_render = True
+            SOLL[o] = True
             continue
         u = ((t * 1.6 + i / n) % 1.0)
-        o.hide_render = False
+        SOLL[o] = False
         o.location = Vector(p) + Vector((0.03 * math.sin(i * 7), -0.05, -fall * u * u))
 
 
@@ -411,10 +430,10 @@ def einst_index(t):
 
 def alles_aus(A):
     for f in A["fig"].values():
-        f.sichtbar(False)
+        f._soll = False
         f.root.scale = (FG.K * f.skala, FG.K * f.skala, FG.K * f.skala)
     for e in A["menge"]:
-        e.hide_render = True
+        setz(e, True)
     for k in ("lift", "laster", "wal", "zeitung", "rampe"):
         zeige(A[k].g, False)
     zeige(A["rampe"].wagen, False)
@@ -423,7 +442,7 @@ def alles_aus(A):
     for h in A["hammer"]:
         zeige(h, False)
     for o in A["tropfen"] + A["spritzer"] + A["funken"]:
-        o.hide_render = True
+        SOLL[o] = True
     A["konfetti"].setze(0, (0, 0, 0), an=False)
     for tb in A["tauben"]:
         zeige(tb.g, False)
@@ -466,7 +485,7 @@ def zustand(A, t):
         W.rohr_front(W.M["rohre"][k], alle_bunt)
     for farbe, (o, m) in mus.held.items():
         W.rohr_front(m, 1.1 if i >= 5 else -0.1)
-    bpy.data.collections["Saal"].hide_render = i not in (15, 16)
+    setz(bpy.data.collections["Saal"], i not in (15, 16))
     Li.richtung((0.35, 0.65, -0.68))
 
     if i == 0:   # ---- Haken: du hängst Rohre nach außen ----
@@ -818,7 +837,9 @@ def main():
         t = (fr - 1) / FPS
         tz = time.time()
         zustand(A, t)
+        SOLL.clear()
         zustand(A, t)   # zweiter Durchlauf: Figuren und IK mit der Kamera dieses Bildes
+        anwenden(A)
         sc.frame_current = fr
         sc.render.filepath = ziel
         bpy.ops.render.render(write_still=True)
