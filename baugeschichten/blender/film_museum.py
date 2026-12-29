@@ -34,7 +34,7 @@ EINST = [
     (24.2, 26.8, "„Das ist nur das **Wasser**, Chef. Grün.“"),
     (26.8, 30.6, "Gegenüber baut die Konkurrenz einen **Marmorpalast**. Alles versteckt in den Wänden."),
     (30.6, 33.2, "„Eine **Ölraffinerie**! Mitten in Paris!“"),
-    (33.2, 36.8, "Der Palast ist **zuerst** fertig. Mit Kapelle, Konfetti und Torte."),
+    (33.2, 36.8, "Der Palast ist **zuerst** fertig. Mit Konfetti und Torte."),
     (36.8, 39.6, "Die Zeitung nennt dein Museum: die **Rohrfabrik**."),
     (39.6, 42.6, "Dann kommt die Kunst. Ein **Wal**. Zwölf Meter lang."),
     (42.6, 45.4, "Beim Palast passt er nicht zwischen die **Säulen**."),
@@ -626,7 +626,7 @@ def zustand(A, t):
 
     elif i == 10:   # ---- Rivale: „Ölraffinerie!“ – steht vor seiner Treppe, hinter ihm drüben das bunte Rohrmuseum ----
         riv = figur(A, "rivale", (7.6, -20.3, 0.0), K, "lachen" if u > 0.2 else "stolz", 0.3,
-                    arm_l=(2.7, 0.15), arm_r=(0.5, 1.6), haende=("zeigen", "offen"), mund_offen=0.5 + 0.5 * abs(math.sin(t * 12)))
+                    arm_l=(2.15, 0.05), arm_r=(0.5, 1.6), haende=("zeigen", "offen"), mund_offen=0.5 + 0.5 * abs(math.sin(t * 12)))
         K.setze(vmisch((7.5, -25.2, 1.7), (7.6, -24.8, 1.75), glatt(u)), (13.0, 15.0, 8.0), 20, None)
 
     elif i == 11:   # ---- Eröffnung ----
@@ -643,7 +643,7 @@ def zustand(A, t):
         A["torte"].location = (0.9, -21.0, 0.0)                  # Tortentisch unten auf dem Platz
         A["torte"].rotation_euler = (0, 0, 0)
         A["torte"].scale = (0.6, 0.6, 0.6)
-        figur(A, "reporterin", (-3.6, -25.3, treppe_z(-25.3)), K, "freude", 0.3, arm_l=(2.5, 0.3), arm_r=(2.4, 0.3), haende=("offen", "offen"))
+        figur(A, "reporterin", (-5.2, -25.3, treppe_z(-25.3)), K, "freude", 0.3, arm_l=(2.15, 0.4), arm_r=(2.1, 0.4), haende=("offen", "offen"))
         menge(A, reihe(-4.6, 0.9, -22.0, -20.6, 14, seed=5) + reihe(3.9, 5.6, -21.9, -21.2, 3, seed=6), K, t, huepf=1.0)
         A["konfetti"].setze(t, (0, -23, 2.5), True, 9.0, 12.0)
         K.setze(vmisch((-0.4, -12.6, 3.9), (0.1, -14.2, 3.8), glatt(u)), (0.6, -26.5, 3.2), 24, None)
@@ -671,7 +671,7 @@ def zustand(A, t):
         zeige(A["wal"].g, True)
         A["wal"].g.location = (x - 2.6, -2.0, 2.62)
         A["wal"].g.rotation_euler = (0, 0, 0)
-        figur(A, "kind", (-8.2, -8.4, 0), K, "schock" if t > 40.4 else "neutral", 0.6, arm_l=(2.6, 0.4), arm_r=(2.5, 0.4), haende=("offen", "offen"))
+        figur(A, "kind", (-8.2, -8.4, 0), K, "schock" if t > 40.4 else "neutral", 0.6, arm_l=(2.05, 0.5), arm_r=(2.0, 0.5), haende=("offen", "offen"))
         K.setze(vmisch((-3.8, -13.2, 1.9), (-4.4, -12.4, 2.0), glatt(u)), (-15.0, -2.0, 3.2), 20, None)
         menge(A, reihe(-30, -12, -10.5, -8.5, 7, seed=7), K, t)
 
@@ -709,7 +709,7 @@ def zustand(A, t):
             SOLL[sp] = False
             sp.location = e + Vector((math.cos(ang) * 0.6 * ph, math.sin(ang) * 0.6 * ph, 1.0 * ph - 1.0 * ph * ph))
         FG.figurlicht((1.0, 0.92, 0.82))
-        figur(A, "rivale", o + Vector((-0.1, 5.3, 0)), K, "schock" if t > 46.0 else "stolz", 0.4, arm_l=(2.6, 0.3), arm_r=(2.5, 0.3), haende=("offen", "offen"))
+        figur(A, "rivale", o + Vector((-0.1, 5.3, 0)), K, "schock" if t > 46.0 else "stolz", 0.4, arm_l=(2.1, 0.4), arm_r=(2.05, 0.4), haende=("offen", "offen"))
         menge(A, [tuple(o + Vector(p)) for p in [(1.6, 9.0, 0), (2.6, 10.2, 0), (-1.9, 10.8, 0)]], K, t)
         K.setze(vmisch(o + Vector((0.5, -0.5, 2.8)), o + Vector((0.4, 1.2, 3.0)), ein(u)), o + Vector((0, 15.0, 4.4)), 20, 4.0)
 
@@ -761,7 +761,7 @@ def zustand(A, t):
             p = wp + Matrix.Rotation(A["wal"].g.rotation_euler.z, 3, 'Z') @ Vector(((-3.0, 0.5, 3.0)[k], 0.0, (0.92, 1.5, 1.68)[k]))
             s.location = p
             s.scale = (1, 1, decke - p.z)
-        figur(A, "kind", (-15.5, 26.0, z0), K, "freude", 0.3, arm_l=(2.6, 0.3), haende=("zeigen", "faust"), hoch=0.8)
+        figur(A, "kind", (-15.5, 26.0, z0), K, "freude", 0.3, arm_l=(2.2, 0.1), haende=("zeigen", "faust"), hoch=0.8)
         menge(A, [(-12.5 + k * 1.9, 27.8 + (k % 3) * 2.0, z0) for k in range(8)], K, t)
         K.setze(vmisch((-19.4, 22.8, z0 + 1.3), (-18.8, 23.2, z0 + 1.5), glatt(u)), (-5.0, 30.5, z0 + 3.2), 17, None)
 

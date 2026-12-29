@@ -528,7 +528,7 @@ class Rohrmuseum:
         self.traeger = obj_aus_bm("MusTraeger", bm, M["stahl_weiss"], parent=g)
         # Blaue Luftrohre unter der Saaldecke, längs durch den ganzen Saal
         zl = (MUS_HALLE + 2) * MUS_ETAGE - 1.6
-        for yl in (28.0, 36.5):
+        for yl in (37.6, 40.6):
             obj_aus_bm("SaalLuftrohr", bm_rohr([Vector((x0 + 0.3, yl, zl)), Vector((x1 - 0.3, yl, zl))], 0.42, 20), M["rohre"]["blau"], glatt=True, parent=g)
             for xs in MUS_SAEULEN_X[1:-1]:
                 obj_aus_bm("SaalRohrSchelle", bm_torus(0.47, 0.05, 20, 6, 'X'), M["stahl_weiss"], parent=g, loc=(xs + 1.5, yl, zl))
