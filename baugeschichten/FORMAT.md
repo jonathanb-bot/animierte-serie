@@ -80,8 +80,11 @@ Prüfen mit `python3 baugeschichten/farbcheck.py <video oder Bildordner>` (vor d
 
 - Jede Kulisse hat **eine Grundstimmung** (Tag sonnig ist Standard). Nacht = tiefes Blau `#1c2c5a` mit warmen Lampen,
   Innenräume = warmes Licht, Abend = Orange/Rosa. Kein Grau-in-Grau, kein Nebelbild.
-- Licht in Blender: Sonne kräftig (EEVEE ca. 5–7), Himmel-HDRI mit erhöhter Sättigung, AgX „Punchy“, leichtes Leuchten
-  (Glare/Bloom) an hellen Stellen, Luftdunst in der Ferne. Lieber eine Stufe heller als dunkler.
+- Licht in Blender: Sonne kräftig, Himmel-HDRI mit erhöhter Sättigung, Ansicht „Standard“ (Abschnitt 9), Luftdunst in der
+  Ferne. Lieber eine Stufe heller als dunkler – aber große Flächen nie fast weiß: Weiß (Marmor, Stahl, Glas) braucht
+  satte Nachbarn (Himmel, Pflaster, Rohre, Teppich), sonst fällt die Sättigung unter 0,37 (Folge 1, Prüfrunde 2: 0,24).
+- Innenräume: Flächenlampen ohne Schatten unter der Decke plus leicht selbstleuchtende Decke; keine Punktlampen nahe an
+  Figuren oder Requisiten (überstrahlt zu Weiß).
 
 ## 4. Zeichnung der Figuren
 
@@ -192,6 +195,10 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
 - **Ansicht „Standard“** (nicht AgX), damit die Figurenfarben genau den Hex-Werten entsprechen.
 - **iMac-Arbeiter** (`baugeschichten/imac/`): rendert Aufträge aus dem Repo ohne weitere Freigaben, Ergebnisse im Release
   `baugeschichten-arbeit`.
+- **Rahmenprüfung ohne Rendern** (`baugeschichten/blender/rahmen_pruefen.py`, bpy-Modul im Container, ca. 1 min für die
+  ganze Folge): meldet für jede Sekunde und jeden Einstellungswechsel angeschnittene Köpfe, seitlich abgeschnittene Figuren,
+  halbe Köpfe aus der Menge am Bildrand, zu kleine Figuren und halb sichtbare Requisiten. Vor jedem Prüf-Render laufen
+  lassen; erlaubt sind nur Figuren, die gerade sichtbar ins Bild laufen oder bei einem Schwenk hinausgleiten.
 - Bewegungsunschärfe braucht in Blender echte Zwischenbilder: Zustand pro Bild über `frame_change_pre` setzen statt nur
   vor jedem Render.
 

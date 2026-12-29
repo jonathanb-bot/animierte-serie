@@ -1,7 +1,7 @@
 # Welt für Baugeschichten Folge 1 „Das Museum mit den Rohren außen“: Pariser Platz, Stadthäuser, Rohrmuseum (Stahlskelett,
 # bunte Rohre, rote Rolltreppenröhre), Marmorpalast der Konkurrenz, Saal im Palast, Requisiten. Alles aus Code.
 # Farben nach baugeschichten/FORMAT.md Abschnitt 3 (Ansicht „Standard“, Farben = sRGB-Werte).
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random, os
 import numpy as np
 from mathutils import Vector, Matrix, noise
 from werkzeug import (F, N, L, neues_mat, pbr, emission, leer, obj_aus_bm, obj_aus_daten, bm_box, bm_zyl, bm_rohr, bm_kugel,
@@ -18,7 +18,7 @@ MUS_ETAGEN = 6
 MUS_SAEULEN_Y = 19.6      # Stahlskelett vor der Glasfassade
 MUS_SAEULEN_X = [-27, -18, -9, 0, 9, 18, 27]
 MUS_HALLE = 1             # dieses Geschoss ist doppelt hoch (Saal für den Wal): Decke darüber fehlt
-PFLASTER = ("#d2ac7e", "#e2c49a", "#9a7a56")   # Steine hell/dunkel, Fuge (warmer Sandstein, Ziel: Sättigung wie Vorbild)
+PFLASTER = ("#d2a979", "#c39869", "#ddcaab")   # Platten zwei Töne + helle Fuge (warmer Sandstein, Ziel: Sättigung wie Vorbild)
 PAL_Y = -28.0             # Palast: Vorderkante der Treppe oben (Fassade zeigt nach +y)
 PAL_SAEULEN_X = [-14, -10, -6, -2, 2, 6, 10, 14]
 PAL_PODEST = 2.5
@@ -47,7 +47,34 @@ def _dreh(b, winkel, achse='Z', zentrum=(0, 0, 0)):
 
 # ======================= Materialien =======================
 def mat_pflaster():
+    """Platz: rechteckige Steinplatten im Verband (warmer Sandstein), helle Fugen, leichte Farbstreuung je Platte."""
     m, nt, out = neues_mat("Pflaster")
+    p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.8)
+    tc = N(nt, 'ShaderNodeTexCoord')
+    br = N(nt, 'ShaderNodeTexBrick', _offset=0.5, _squash=1.0)
+    br.inputs['Color1'].default_value = F(PFLASTER[0])
+    br.inputs['Color2'].default_value = F(PFLASTER[1])
+    br.inputs['Mortar'].default_value = F(PFLASTER[2])
+    br.inputs['Scale'].default_value = 1.0
+    br.inputs['Mortar Size'].default_value = 0.025
+    br.inputs['Mortar Smooth'].default_value = 0.3
+    br.inputs['Bias'].default_value = 0.0
+    br.inputs['Brick Width'].default_value = 0.9
+    br.inputs['Row Height'].default_value = 0.45
+    L(nt, tc.outputs['Object'], br.inputs['Vector'])
+    L(nt, dunst(nt, br.outputs['Color'], start=60, ende=500, staerke=0.35, farbe="#b9d4ec"), p.inputs['Base Color'])
+    bp = N(nt, 'ShaderNodeBump', Strength=0.35, Distance=0.04)
+    inv = N(nt, 'ShaderNodeMath', _operation='SUBTRACT')
+    inv.inputs[0].default_value = 1.0
+    L(nt, br.outputs['Fac'], inv.inputs[1])
+    L(nt, inv.outputs[0], bp.inputs['Height'])
+    L(nt, bp.outputs[0], p.inputs['Normal'])
+    L(nt, p.outputs[0], out.inputs[0])
+    return m
+
+
+def mat_pflaster_alt():
+    m, nt, out = neues_mat("PflasterAlt")
     p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.8)
     tc = N(nt, 'ShaderNodeTexCoord')
     mp = N(nt, 'ShaderNodeMapping')
@@ -98,11 +125,11 @@ def mat_stein(name, farbe, rau=0.85):
     return m
 
 
-def mat_marmor(name="Marmor", farbe="#f7f4ee", ader="#d9d2c8"):
+def mat_marmor(name="Marmor", farbe="#f7f4ee", ader="#d9d2c8", wellen=0.25):
     m, nt, out = neues_mat(name)
     p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.18)
     tc = N(nt, 'ShaderNodeTexCoord')
-    wv = N(nt, 'ShaderNodeTexWave', Scale=0.25, Distortion=6.0, Detail=4.0)
+    wv = N(nt, 'ShaderNodeTexWave', Scale=wellen, Distortion=6.0, Detail=4.0)
     L(nt, tc.outputs['Object'], wv.inputs['Vector'])
     rmp = N(nt, 'ShaderNodeValToRGB')
     rmp.color_ramp.elements[0].position = 0.0
@@ -239,12 +266,13 @@ def materialien():
     except Exception:
         pass
     M["beton"] = pbr("Beton", F("#d2cfc8"), 0.85)
-    M["decke"] = pbr("Decke", F("#dedcd6"), 0.8, emission=F("#f1efe8"), estaerke=0.3)
+    M["decke"] = pbr("Decke", F("#dedcd6"), 0.8, emission=F("#f1efe8"), estaerke=0.65)
     M["boden_innen"] = pbr("BodenInnen", F("#c08a54"), 0.45)
     M["rohre"] = {k: mat_rohr("Rohr_" + k, v) for k, v in ROHRFARBEN.items() if k != "grau"}
     M["rohr_innen"] = pbr("RotInnen", F("#d8261c"), 0.4)
     M["marmor"] = mat_marmor("Marmor", "#f4e9d6", "#d9c7aa")
-    M["marmor_innen"] = mat_marmor("MarmorInnen", "#eccdb4", "#d4a98c")
+    M["marmor_innen"] = mat_marmor("MarmorInnen", "#efe3cc", "#dccbb0", wellen=0.12)
+    M["saalwand"] = pbr("SaalwandRot", F("#b23c36"), 0.85)
     M["gold"] = pbr("Gold", F("#f0b830"), 0.22, 1.0)
     M["rasen"] = pbr("Rasen", F("#7cbd3f"), 0.9)
     M["laub"] = [pbr("Laub%d" % i, F(c), 0.8) for i, c in enumerate(("#5aa832", "#4a9a2a", "#6db83e"))]
@@ -262,6 +290,7 @@ def materialien():
     M["markise_rot"] = pbr("MarkiseRot", F("#b8282e"), 0.6)
     M["terracotta"] = pbr("Terracotta", F("#c0623a"), 0.8)
     M["wasser"] = mat_wasser()
+    M["strahl"] = pbr("StrahlHell", F("#6cc8f2"), 0.2, emission=F("#d8f3ff"), estaerke=0.55, alpha=0.86)
     M["gemaelde"] = mat_gemaelde()
     M["lampe"] = emission("LampeWarm", F("#ffe2a8"), 6.0)
     M["samt"] = pbr("SamtRot", F("#9a1a26"), 0.9)
@@ -497,6 +526,30 @@ class Rohrmuseum:
                     a, b = (Vector((xs, ya_k, zu)), Vector((xs, yb_k, zo))) if k % 2 == 0 else (Vector((xs, ya_k, zo)), Vector((xs, yb_k, zu)))
                     _teil(bm, bm_rohr([a, b], 0.05, 6))
         self.traeger = obj_aus_bm("MusTraeger", bm, M["stahl_weiss"], parent=g)
+        # Blaue Luftrohre unter der Saaldecke, längs durch den ganzen Saal
+        zl = (MUS_HALLE + 2) * MUS_ETAGE - 1.6
+        for yl in (28.0, 36.5):
+            obj_aus_bm("SaalLuftrohr", bm_rohr([Vector((x0 + 0.3, yl, zl)), Vector((x1 - 0.3, yl, zl))], 0.42, 20), M["rohre"]["blau"], glatt=True, parent=g)
+            for xs in MUS_SAEULEN_X[1:-1]:
+                obj_aus_bm("SaalRohrSchelle", bm_torus(0.47, 0.05, 20, 6, 'X'), M["stahl_weiss"], parent=g, loc=(xs + 1.5, yl, zl))
+        # Kunst im doppelt hohen Saal (bunt, damit man sieht: hier ist ein Museum)
+        z0 = MUS_HALLE * MUS_ETAGE + 0.29
+        kr, kg, kb = pbr("KunstRot", F("#e0302a"), 0.5), pbr("KunstGelb", F("#f6c81e"), 0.5), pbr("KunstBlau", F("#2a5fc8"), 0.5)
+        # Stellwand 1 mit Bild aus Farbfeldern und schwarzen Linien
+        obj_aus_bm("KunstWand", bm_box(5.4, 0.3, 4.2, (2.0, 38.0, z0 + 2.1)), M["weiss"], parent=g)
+        yb = 38.0 - 0.16
+        for (x0_, z0_, x1_, z1_, m_) in ((-0.8, 1.6, 1.2, 3.4, kr), (1.4, 2.6, 3.6, 3.4, kb), (1.4, 0.8, 2.4, 2.4, kg), (2.6, 0.8, 3.6, 2.4, M["weiss"])):
+            obj_aus_bm("KunstFeld", bm_box(x1_ - x0_, 0.02, z1_ - z0_, ((x0_ + x1_) / 2 + 0.2, yb, z0 + (z0_ + z1_) / 2)), m_, parent=g)
+        for (x0_, z0_, x1_, z1_) in ((-0.8, 1.55, 3.6, 1.65), (1.3, 0.8, 1.4, 3.4), (2.45, 0.8, 2.55, 2.6), (1.3, 2.5, 3.6, 2.6), (-0.8, 0.8, 3.6, 0.9), (-0.8, 3.35, 3.6, 3.45)):
+            obj_aus_bm("KunstLinie", bm_box(x1_ - x0_, 0.025, z1_ - z0_, ((x0_ + x1_) / 2 + 0.2, yb - 0.01, z0 + (z0_ + z1_) / 2)), M["schwarz"], parent=g)
+        # Stellwand 2: großes Bild Sonnenuntergang (Farbstreifen)
+        obj_aus_bm("KunstWand", bm_box(6.0, 0.3, 4.6, (-14.0, 38.6, z0 + 2.3)), M["weiss"], parent=g)
+        for k, c in enumerate(("#ffcf4a", "#ff9a3c", "#f2585a", "#b04a9e", "#4a3d9a")):
+            obj_aus_bm("KunstStreifen", bm_box(5.0, 0.02, 0.7, (-14.0, 38.6 - 0.16, z0 + 4.0 - k * 0.72)), pbr("Streifen%d" % k, F(c), 0.5), parent=g)
+        # Skulptur: drei gekippte bunte Würfel
+        for k, (m_, h_, d_) in enumerate(((kr, 0.0, 0.3), (kg, 1.7, -0.4), (kb, 3.2, 0.5))):
+            w = obj_aus_bm("KunstWuerfel", bm_box(1.8, 1.8, 1.8, (0, 0, 0.9)), m_, parent=g, loc=(6.5, 33.5, z0 + h_))
+            w.rotation_euler = (0, 0, d_)
         # Glasfassaden vorn/hinten/seitlich mit weißen Sprossen
         for (yy, nm) in ((y0, "Vorn"), (y1, "Hinten")):
             obj_aus_bm("MusGlas" + nm, bm_box(L_, 0.05, H, ((x0 + x1) / 2, yy, H / 2)), M["glas"], parent=g)
@@ -660,6 +713,24 @@ def _ohne_deckel(ob):
     bm.free()
 
 
+def _strahl(punkte, r0, r1, rseg=12):
+    """Wasserstrahl: Rohr entlang der Punkte, Radius von r0 (Austritt) auf r1 (Ende) verjüngt, offene Enden."""
+    bm = bmesh.new()
+    ringe = []
+    n = len(punkte)
+    for i, p in enumerate(punkte):
+        t = (punkte[min(i + 1, n - 1)] - punkte[max(i - 1, 0)]).normalized()
+        a = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+        u = t.cross(a).normalized()
+        v = t.cross(u).normalized()
+        r = r0 + (r1 - r0) * (i / max(1, n - 1)) ** 0.7
+        ringe.append([bm.verts.new(p + (u * math.cos(2 * math.pi * j / rseg) + v * math.sin(2 * math.pi * j / rseg)) * r) for j in range(rseg)])
+    for i in range(n - 1):
+        for j in range(rseg):
+            bm.faces.new((ringe[i][j], ringe[i + 1][j], ringe[i + 1][(j + 1) % rseg], ringe[i][(j + 1) % rseg]))
+    return bm
+
+
 # ======================= Marmorpalast =======================
 class Marmorpalast:
     def __init__(self):
@@ -685,6 +756,20 @@ class Marmorpalast:
         # Hauptbau
         HB = 16.0
         obj_aus_bm("PalBau", bm_box(44, 22, HB, (0, PAL_Y - 15, PAL_PODEST + HB / 2)), mm, parent=g)
+        obj_aus_bm("PalGesims", bm_box(44.6, 22.6, 0.5, (0, PAL_Y - 15, PAL_PODEST + HB + 0.25)), mm, parent=g)
+        zd = PAL_PODEST + HB + 0.5
+        bd = bmesh.new()
+        unten = [bd.verts.new((x, PAL_Y - 15 + y, zd)) for (x, y) in ((-22, -11), (22, -11), (22, 11), (-22, 11))]
+        oben = [bd.verts.new((x, PAL_Y - 15 + y, zd + 2.6)) for (x, y) in ((-19.5, -8.5), (19.5, -8.5), (19.5, 8.5), (-19.5, 8.5))]
+        for k in range(4):
+            bd.faces.new((unten[k], unten[(k + 1) % 4], oben[(k + 1) % 4], oben[k]))
+        bd.faces.new(oben)
+        obj_aus_bm("PalDach", bd, M["zink"], parent=g)
+        for k in range(8):   # Gauben im Zinkdach (vorn und hinten)
+            for sy in (-1, 1):
+                gx = -17.5 + k * 5.0
+                obj_aus_bm("PalGaube", bm_box(1.6, 1.2, 1.6, (gx, PAL_Y - 15 + sy * 10.0, zd + 1.0)), mm, parent=g)
+                obj_aus_bm("PalGaubeF", bm_box(1.0, 1.25, 1.0, (gx, PAL_Y - 15 + sy * 10.05, zd + 0.95)), M["fenster"], parent=g)
         # Säulenhalle: 8 kannelierte Säulen mit Basis und Kapitell
         self.saeulen = []
         for x in PAL_SAEULEN_X:
@@ -726,13 +811,13 @@ class Marmorpalast:
             obj_aus_bm("PalFenster", bm_box(2.2, 0.2, 6.0, (x, PAL_Y - 3.95, PAL_PODEST + 6.0)), M["fenster"], parent=g)
             obj_aus_bm("PalFensterG", bm_box(2.6, 0.25, 0.3, (x, PAL_Y - 3.9, PAL_PODEST + 9.1)), M["gold"], parent=g)
         # Kuppel auf Tambour mit goldener Laterne
-        obj_aus_bm("PalTambour", bm_zyl(8.5, 8.5, 4.0, 48), mm, parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 2.0))
+        obj_aus_bm("PalTambour", bm_zyl(8.5, 8.5, 4.0, 48), mm, parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 2.0 + 1.0))
         k = bm_kugel(8.6, 48, 24)
         for v in k.verts:
             v.co.z = max(v.co.z, 0.0)
-        obj_aus_bm("PalKuppel", k, pbr("KuppelBlau", F("#7fa8c8"), 0.35, 0.4), glatt=True, parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 4.0))
-        obj_aus_bm("PalLaterne", bm_zyl(1.0, 0.8, 3.0, 16), M["gold"], parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 4.0 + 8.6 + 1.2))
-        obj_aus_bm("PalSpitze", bm_kugel(0.6, 16, 10), M["gold"], glatt=True, parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 4.0 + 8.6 + 3.1))
+        obj_aus_bm("PalKuppel", k, pbr("KuppelBlau", F("#7fa8c8"), 0.35, 0.4), glatt=True, parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 5.0))
+        obj_aus_bm("PalLaterne", bm_zyl(1.0, 0.8, 3.0, 16), M["gold"], parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 5.0 + 8.6 + 1.2))
+        obj_aus_bm("PalSpitze", bm_kugel(0.6, 16, 10), M["gold"], glatt=True, parent=g, loc=(0, PAL_Y - 15, PAL_PODEST + HB + 5.0 + 8.6 + 3.1))
         # Gerüst (nur zur Bauzeit)
         self.geruest = leer("PalGeruest", g)
         bm = bmesh.new()
@@ -1001,15 +1086,19 @@ class PalastSaal:
         mm = M["marmor_innen"]
         B, T, H = 16.0, 30.0, 10.0
         obj_aus_bm("SaalBoden", bm_box(B, T, 0.2, (0, 0, -0.1)), pbr("Schachbrett", F("#eadcc2"), 0.2), parent=g)
-        dunkel = pbr("FlieseDunkel", F("#7c2a2a"), 0.2)
+        dunkel = pbr("FlieseDunkel", F("#2f2b2b"), 0.2)
         for i in range(-7, 8):
             for j in range(-3, 4):
                 if (i + j) % 2 == 0:
                     obj_aus_bm("Fliese", bm_box(2.0, 2.0, 0.02, (j * 2.0, i * 2.0, 0.01)), dunkel, parent=g)
         # Rückwand (Kamera schaut auf y=+T/2) mit dem Bild
-        obj_aus_bm("SaalRueck", bm_box(B, 0.4, H, (0, T / 2, H / 2)), mm, parent=g)
+        obj_aus_bm("SaalRueck", bm_box(B, 0.4, H, (0, T / 2, H / 2)), M["saalwand"], parent=g)
         for s in (-1, 1):
-            obj_aus_bm("SaalSeite", bm_box(0.4, T, H, (s * B / 2, 0, H / 2)), mm, parent=g)
+            obj_aus_bm("SaalSeite", bm_box(0.4, T, H, (s * B / 2, 0, H / 2)), M["saalwand"], parent=g)
+        for s in (-1, 1):   # Sockel und Gesims aus hellem Marmor an der Rückwand
+            pass
+        obj_aus_bm("SaalSockel", bm_box(B, 0.5, 0.8, (0, T / 2 - 0.05, 0.4)), mm, parent=g)
+        obj_aus_bm("SaalGesims", bm_box(B, 0.6, 0.5, (0, T / 2 - 0.1, H - 0.65)), mm, parent=g)
         obj_aus_bm("SaalDecke", bm_box(B, T, 0.4, (0, 0, H)), pbr("Stuck", F("#f4ecdc"), 0.6), parent=g)
         for x in (-5.5, 5.5):
             for y in (-9, -3, 3, 9):
@@ -1026,7 +1115,7 @@ class PalastSaal:
                 obj_aus_bm("Kerze", bm_kugel(0.13, 10, 6), M["lampe"], glatt=True, parent=k, loc=(math.cos(aa) * 1.2, math.sin(aa) * 1.2, 0.2))
             obj_aus_bm("LeuchterKette", bm_zyl(0.03, 0.03, 2.4, 6), M["gold"], parent=k, loc=(0, 0, 1.3))
             li = bpy.data.lights.new("SaalLicht", 'POINT')
-            li.energy = 3500
+            li.energy = float(os.environ.get("SAALLICHT", "2000"))
             li.color = (1.0, 0.88, 0.7)
             li.use_shadow = False
             lo = bpy.data.objects.new("SaalLicht", li)
@@ -1047,11 +1136,20 @@ class PalastSaal:
             r = obj_aus_bm("Riss", bm_rohr(pts, 0.03, 5), M["schwarz"], parent=g)
             self.risse.append(r)
         self.strahlen = []
+        self.strahl_enden = []
         for (x, z, dx, dz) in ((-2.5, 6.6, 0.3, 0.6), (2.5, 6.3, -0.3, 0.5), (-2.6, 3.4, 0.2, 0.0), (2.6, 3.7, -0.2, 0.1)):
             sg = leer("Strahl", g, loc=(x, T / 2 - 0.5, z))
-            pts = [Vector((0, 0, 0)), Vector((dx * 0.8, -1.2, dz * 0.6)), Vector((dx * 1.6, -2.6, dz - 0.8)), Vector((dx * 2.2, -3.8, dz - 2.6))]
-            obj_aus_bm("StrahlR", bm_rohr(pts, 0.2, 12), M["wasser"], glatt=True, parent=sg)
+            vx, vy, vz = dx * 1.2, -1.4, dz * 1.2 + 0.6
+            pts = []
+            for k in range(60):
+                u = k * 0.06
+                p = Vector((vx * u, vy * u, vz * u - u * u))
+                pts.append(p)
+                if z + p.z <= 0.03:
+                    break
+            obj_aus_bm("StrahlR", _strahl(pts, 0.17, 0.07, 14), M["strahl"], glatt=True, parent=sg)
             self.strahlen.append(sg)
+            self.strahl_enden.append(Vector((x, T / 2 - 0.5, 0)) + Vector((pts[-1].x, pts[-1].y, 0.02)))
         self.pfuetze = obj_aus_bm("Pfuetze", bm_zyl(1.0, 1.0, 0.02, 40), M["wasser"], parent=g, loc=(0, T / 2 - 3.0, 0.02))
         # Schild GESCHLOSSEN
         self.schild = leer("Geschlossen", g, loc=(-4.0, T / 2 - 6.0, 0))

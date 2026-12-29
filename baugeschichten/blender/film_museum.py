@@ -128,15 +128,15 @@ class Licht:
         env = N(nt, 'ShaderNodeTexEnvironment')
         env.image = bild("kloofendal_48d_partly_cloudy_puresky_2k.hdr")
         L(nt, mp.outputs[0], env.inputs['Vector'])
-        hsv = N(nt, 'ShaderNodeHueSaturation', Saturation=1.5, Value=1.0)
+        hsv = N(nt, 'ShaderNodeHueSaturation', Saturation=float(os.environ.get("HIMMEL_SAETTIGUNG", "2.1")), Value=1.0)
         L(nt, env.outputs['Color'], hsv.inputs['Color'])
         tint = N(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY')
         tint.inputs['Factor'].default_value = 1.0
         L(nt, hsv.outputs[0], tint.inputs[6])
-        tint.inputs[7].default_value = (0.78, 0.9, 1.2, 1)
+        tint.inputs[7].default_value = (0.66, 0.86, 1.25, 1)
         self.bg_cam = N(nt, 'ShaderNodeBackground', Strength=1.0)
         L(nt, tint.outputs[2], self.bg_cam.inputs['Color'])
-        self.bg_licht = N(nt, 'ShaderNodeBackground', Strength=0.8)
+        self.bg_licht = N(nt, 'ShaderNodeBackground', Strength=float(os.environ.get("WELTLICHT", "0.72")))
         L(nt, env.outputs['Color'], self.bg_licht.inputs['Color'])
         lp = N(nt, 'ShaderNodeLightPath')
         mx = N(nt, 'ShaderNodeMixShader')
@@ -145,7 +145,7 @@ class Licht:
         L(nt, self.bg_cam.outputs[0], mx.inputs[2])
         L(nt, mx.outputs[0], out.inputs['Surface'])
         sl = bpy.data.lights.new("Sonne", 'SUN')
-        sl.energy = float(os.environ.get("SONNE", "3.6"))
+        sl.energy = float(os.environ.get("SONNE", "3.3"))
         sl.angle = math.radians(1.5)
         sl.color = (1.0, 0.95, 0.86)
         self.sonne = bpy.data.objects.new("Sonne", sl)
@@ -499,11 +499,11 @@ def zustand(A, t):
     zeige(mus.bauzaun, i <= 8)
     zeige(pal.teppich, i == 11)
     # Rohrfarbe: bis Einstellung 4 grau, in 5 wird gemalt, danach bunt
-    alle_bunt = 1.1 if i >= 5 else (-0.1 if i < 4 else -0.1)
+    alle_bunt = 1.1 if (i >= 5 or i == 0) else -0.1   # Haken (Einstellung 1) zeigt schon das bunte Ergebnis
     for k in W.M["rohre"]:
         W.rohr_front(W.M["rohre"][k], alle_bunt)
     for farbe, (o, m) in mus.held.items():
-        W.rohr_front(m, 1.1 if i >= 5 else -0.1)
+        W.rohr_front(m, 1.1 if (i >= 5 or i == 0) else -0.1)
     setz(bpy.data.collections["Saal"], i not in (15, 16))
     Li.richtung((0.35, 0.65, -0.68))
 
@@ -524,8 +524,8 @@ def zustand(A, t):
 
     elif i == 1:   # ---- Drohne über den Platz ----
         Li.richtung((0.5, 0.35, -0.78))
-        K.setze(vmisch((-30.0, -86.0, 46.0), (-24.0, -76.0, 40.0), glatt(u)), (2.0, 10.0, 6.0), 20, None)
-        menge(A, reihe(-30, 30, -18, 8, 26, seed=2), K, t)
+        K.setze(vmisch((-26.0, -80.0, 50.0), (-21.0, -71.0, 45.0), glatt(u)), (2.0, 12.0, 8.0), 20, None)
+        menge(A, reihe(-26, 26, -16, 12, 26, seed=2), K, t)
 
     elif i == 2:   # ---- Banner, Chef und Rivale ----
         zeige(A["pokal"], True)
@@ -624,11 +624,10 @@ def zustand(A, t):
         figur(A, "arbeiter2", (3.0, -26.6, 8.12), K, "froh", -0.3, arm_r=(1.4, 0.5))
         K.setze(vmisch((4.0, -2.0, 1.6), (2.0, -10.0, 6.0), glatt(u)), (0, -32, mischen(6, 12, glatt(u))), 22, None)
 
-    elif i == 10:   # ---- Rivale: „Ölraffinerie!“ ----
-        Li.richtung((-0.3, -0.6, -0.74))
-        riv = figur(A, "rivale", (3.0, -24.0, 1.0), K, "lachen" if u > 0.2 else "stolz", 0.5,
-                    arm_l=(0.9, 2.2), arm_r=(2.0, 0.4), haende=("offen", "zeigen"), mund_offen=0.5 + 0.5 * abs(math.sin(t * 12)))
-        K.setze(vmisch((0.4, -17.4, 1.1), (1.2, -17.8, 1.2), glatt(u)), (3.0, -24.0, 3.1), 28, 2.8)
+    elif i == 10:   # ---- Rivale: „Ölraffinerie!“ – steht vor seiner Treppe, hinter ihm drüben das bunte Rohrmuseum ----
+        riv = figur(A, "rivale", (7.6, -20.3, 0.0), K, "lachen" if u > 0.2 else "stolz", 0.3,
+                    arm_l=(2.7, 0.15), arm_r=(0.5, 1.6), haende=("zeigen", "offen"), mund_offen=0.5 + 0.5 * abs(math.sin(t * 12)))
+        K.setze(vmisch((7.5, -25.2, 1.7), (7.6, -24.8, 1.75), glatt(u)), (13.0, 15.0, 8.0), 20, None)
 
     elif i == 11:   # ---- Eröffnung ----
         Li.richtung((-0.3, -0.6, -0.74))
@@ -641,19 +640,19 @@ def zustand(A, t):
         zeige(A["schere"], True)
         A["schere"].location = hand_welt(riv, 1)
         zeige(A["torte"], True)
-        A["torte"].location = (1.5, -21.5, 0.0)                  # Tortentisch unten auf dem Platz
+        A["torte"].location = (0.9, -21.0, 0.0)                  # Tortentisch unten auf dem Platz
         A["torte"].rotation_euler = (0, 0, 0)
-        A["torte"].scale = (0.65, 0.65, 0.65)
+        A["torte"].scale = (0.6, 0.6, 0.6)
         figur(A, "reporterin", (-3.6, -25.3, treppe_z(-25.3)), K, "freude", 0.3, arm_l=(2.5, 0.3), arm_r=(2.4, 0.3), haende=("offen", "offen"))
         menge(A, reihe(-4.6, 0.9, -22.0, -20.6, 14, seed=5) + reihe(3.9, 5.6, -21.9, -21.2, 3, seed=6), K, t, huepf=1.0)
         A["konfetti"].setze(t, (0, -23, 2.5), True, 9.0, 12.0)
         K.setze(vmisch((-0.4, -12.6, 3.9), (0.1, -14.2, 3.8), glatt(u)), (0.6, -26.5, 3.2), 24, None)
 
     elif i == 12:   # ---- Zeitung „DIE ROHRFABRIK“ ----
-        rep = figur(A, "reporterin", (2.0, 4.0, 0), K, "freude", 0.0)
+        rep = figur(A, "reporterin", (17.5, 4.0, 0), K, "freude", 0.0)
         zg = A["zeitung"]
         zeige(zg.g, True)
-        p = Vector((2.0, 3.6, 0.72))
+        p = Vector((17.5, 3.6, 0.72))
         zg.g.location = p
         zg.g.rotation_euler = blick_rot((0, 0, 0), (0, 1, 0))
         dvec = (K.pos - p)
@@ -662,7 +661,7 @@ def zustand(A, t):
         greife2d(rep, -1, p + Vector((-0.34, 0, 0.12)))
         greife2d(rep, 1, p + Vector((0.34, 0, 0.12)))
         rep.haende("offen", "offen")
-        K.setze(vmisch((2.3, -0.6, 1.0), (2.1, 1.2, 0.95), ein(u)), (2.0, 3.6, 0.95), 30, 2.4)
+        K.setze(vmisch((17.8, -0.6, 1.0), (17.6, 1.2, 0.95), ein(u)), (17.5, 3.6, 0.95), 30, 2.4)
 
     elif i == 13:   # ---- Laster mit Wal: rollt von links ins Bild und hält, Kopf schräg zur Kamera ----
         f = min(1.0, u / 0.72)
@@ -700,6 +699,15 @@ def zustand(A, t):
         saal = A["saal"]
         w = glatt(anteil(t, 45.9, 46.6))
         saal.setze(wasser=w, risse=1.0 if t > 45.7 else 0.0, pfuetze=glatt(anteil(t, 46.4, 49.0)))
+        for k, sp in enumerate(A["spritzer"]):
+            if w < 0.7:
+                SOLL[sp] = True
+                continue
+            e = o + saal.strahl_enden[k % 4]
+            ph = (t * 2.2 + k * 0.37) % 1.0
+            ang = k * 2.4
+            SOLL[sp] = False
+            sp.location = e + Vector((math.cos(ang) * 0.6 * ph, math.sin(ang) * 0.6 * ph, 1.0 * ph - 1.0 * ph * ph))
         FG.figurlicht((1.0, 0.92, 0.82))
         figur(A, "rivale", o + Vector((-0.1, 5.3, 0)), K, "schock" if t > 46.0 else "stolz", 0.4, arm_l=(2.6, 0.3), arm_r=(2.5, 0.3), haende=("offen", "offen"))
         menge(A, [tuple(o + Vector(p)) for p in [(1.6, 9.0, 0), (2.6, 10.2, 0), (-1.9, 10.8, 0)]], K, t)
@@ -745,33 +753,33 @@ def zustand(A, t):
         z0 = W.MUS_HALLE * W.MUS_ETAGE + 0.29
         decke = (W.MUS_HALLE + 2) * W.MUS_ETAGE - 0.25
         zeige(A["wal"].g, True)
-        wp = Vector((-5.0, 32.0, z0 + 4.6))
+        wp = Vector((-3.0, 32.0, z0 + 4.3))
         A["wal"].g.location = wp
-        A["wal"].g.rotation_euler = (0, 0, math.radians(-24 + 2 * math.sin(t * 0.8)))
+        A["wal"].g.rotation_euler = (0, 0, math.radians(150 + 2 * math.sin(t * 0.8)))   # Kopf schräg zur Kamera
         for k, s in enumerate(A["seile"]):
             zeige(s, True)
             p = wp + Matrix.Rotation(A["wal"].g.rotation_euler.z, 3, 'Z') @ Vector(((-3.0, 0.5, 3.0)[k], 0.0, (0.92, 1.5, 1.68)[k]))
             s.location = p
             s.scale = (1, 1, decke - p.z)
-        figur(A, "kind", (-9.6, 26.6, z0), K, "freude", 0.3, arm_l=(2.6, 0.3), haende=("zeigen", "faust"), hoch=0.8)
+        figur(A, "kind", (-15.5, 26.0, z0), K, "freude", 0.3, arm_l=(2.6, 0.3), haende=("zeigen", "faust"), hoch=0.8)
         menge(A, [(-12.5 + k * 1.9, 27.8 + (k % 3) * 2.0, z0) for k in range(8)], K, t)
-        K.setze(vmisch((-19.6, 23.6, z0 + 1.2), (-18.2, 24.2, z0 + 1.4), glatt(u)), (-6.0, 32.0, z0 + 3.4), 18, None)
+        K.setze(vmisch((-19.4, 22.8, z0 + 1.3), (-18.8, 23.2, z0 + 1.5), glatt(u)), (-5.0, 30.5, z0 + 3.2), 17, None)
 
     elif i == 20:   # ---- Chef nicht mehr lila ----
-        chef = figur(A, "chef", (1.0, 8.0, 0), K, "lachen", 0.3, arm_l=(1.4, 1.6), haende=("daumen", "faust"))
+        chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3, arm_l=(1.4, 1.6), haende=("daumen", "faust"))
         chef.kopf_farbe(FG.KOPF)
-        du = figur(A, "du", (2.3, 8.3, 0), K, "lachen", -0.3, arm_r=(0.5, 1.0))
+        du = figur(A, "du", (14.3, 9.3, 0), K, "lachen", -0.3, arm_r=(0.5, 1.0))
         ang = mischen(-0.35, 0.25, glatt(u))
-        K.setze((1.65 + 4.9 * math.sin(ang), 8.1 - 4.9 * math.cos(ang), 1.3), (1.65, 8.1, 1.25), 26, 2.8)
+        K.setze((13.65 + 4.9 * math.sin(ang), 9.1 - 4.9 * math.cos(ang), 1.3), (13.65, 9.1, 1.25), 26, 2.8)
         chef.pose(dreh_zu=K.pos, arm_l=(1.4, 1.6))
         du.pose(dreh_zu=K.pos, arm_r=(0.5, 1.0))
 
     else:   # ---- Drohnenflug zurück ----
-        chef = figur(A, "chef", (1.0, 8.0, 0), K, "lachen", 0.3)
-        figur(A, "du", (2.3, 8.3, 0), K, "lachen", -0.3)
-        tauben(A, [(0.0 + k * 0.6, 6.0 - (k % 2) * 0.5) for k in range(8)], t, K, flug=1.0, t0=64.8)
-        menge(A, [p for p in reihe(-30, 30, -16, 10, 48, seed=9) if (p[0] - 1.5) ** 2 + (p[1] - 2.0) ** 2 > 36.0][:40], K, t)
-        K.setze(vmisch((1.5, 2.0, 2.0), (-8.0, -40.0, 34.0), ein(u)), vmisch((1.6, 8.0, 1.4), (0.0, 26.0, 12.0), ein(u)), 20, None)
+        chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3)
+        figur(A, "du", (14.3, 9.3, 0), K, "lachen", -0.3)
+        tauben(A, [(12.4 + k * 0.6, 6.8 - (k % 2) * 0.5) for k in range(8)], t, K, flug=1.0, t0=64.8)
+        menge(A, [p for p in reihe(-30, 30, -16, 10, 48, seed=9) if (p[0] - 14.0) ** 2 + (p[1] - 3.5) ** 2 > 36.0][:40], K, t)
+        K.setze(vmisch((14.2, 3.4, 2.0), (-8.0, -40.0, 34.0), ein(u)), vmisch((13.7, 9.0, 1.4), (0.0, 26.0, 12.0), ein(u)), 20, None)
 
 
 def PAL_PODEST_Z():
