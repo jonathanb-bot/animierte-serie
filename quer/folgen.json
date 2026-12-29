@@ -380,6 +380,16 @@
      "ARMES KIND",
      "BÜRGERMEISTER"
     ]
+   },
+   "veroeffentlicht": {
+    "de": {
+     "post": "quer-yt-q07",
+     "zernio_id": "6b3418a633d36aae3a08aba3",
+     "zeit": "2026-12-31T11:16",
+     "laenge_s": 481.1,
+     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q07/quer-q07.mp4",
+     "fassung": "2 – Neu-Render 28.12. mit „dreizehn“ in Zeilen 1, 47, 63 (Spracherkennung im fertigen Video ok)"
+    }
    }
   }
  ]

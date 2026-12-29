@@ -22,7 +22,9 @@
 > **Lauf Mo 28.12.:** erstes Rendern geprüft (Versatz 0, Blitzer nur echte Bewegung). Bei der „Made for kids“-Prüfung (#68) fiel die Altersangabe „zwölf“ auf →
 > Zeilen 1, 47, 63 auf „dreizehn“ geändert, nur diese drei neu gesprochen (Zubenelgenubi, im Zusammenhang mit den Nachbarzeilen, Spracherkennung ok, feste Verstärkung auf Nachbarpegel),
 > in die fertige Stimme eingesetzt, Ton neu (`ton.m4a`, 481,2 s). Neu-Rendern gestartet Mo 28.12. abends (Release `quer-q07` wird überschrieben).
-> **Nächster Lauf (Di 29.12.):** Schritte 10–11 – neues Release `quer-q07` prüfen (`info.txt` ≈ 481 s, `blitzer.py`, `versatz.py`, 6 Bilder + Sekunde 11, 209, 279 „dreizehn“), dann `veroeffentlichen.py q07 --tag 2026-12-31 --uhr 11:00`.
+> **Lauf Di 29.12.: q07 FERTIG und eingeplant** – Release geprüft (481,1 s Bild = Ton, Versatz 0, Blitzer nur echte Bewegung, „13“ an Sekunde 11/209/279 per Spracherkennung),
+> Zernio `6b3418a633d36aae3a08aba3` für **Do 31.12. 11:16** (Log ✓). **Mi 30.12. = Reserve: nichts offen → sofort aufhören.**
+> **Nächster Lauf Do 31.12.:** q08 für **So 03.01.** beginnen (`quer/themenplan.md`: „jeder so groß wie sein Kontostand – mein Opa ist 2 cm“; 3D-Blockfiguren #67, Absprung-Analyse 3b, 3 Ideen + Beat-Sheet, Stimme), Fr 01.01. Szenen/Rendern/Einplanen.
 > `folgen.json` q07 hat schon `kinderpruefung`, KI-Satz; „Weiterschauen“ hängt das Skript selbst an.
 > Neu in q07: Rathausplatz-Kulisse (Losrad statt Brunnen, Rathaus mit Säulen/Fahnenmast/Dach-Leinwand, roter Teppich), hohler Bus „RAUS“ (man sieht Fahrer und Fahrgäste),
 > Feuerwerk (reine Funktion von t), Leinwand mit gezeichnetem Gesicht (`F2.zeichneFigur`, die Live-Kamera zeigt keine 2D-Figuren!), Toast-Flug, Goldkette (Gold leicht leuchtend, sonst schwarz bei Nacht).
