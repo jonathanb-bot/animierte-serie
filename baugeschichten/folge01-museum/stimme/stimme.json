@@ -1,0 +1,1194 @@
+{
+ "folge": "museum",
+ "erzaehler": "Sadaltager",
+ "zeilen": [
+  {
+   "einstellung": 1,
+   "stimme": "Sadaltager",
+   "text": "Du hängst alle Rohre eines Museums nach außen. Mit Absicht.",
+   "datei": "zeile_01.flac",
+   "dauer": 3.418,
+   "woerter": [
+    [
+     0.0,
+     0.44,
+     "Du"
+    ],
+    [
+     0.44,
+     0.72,
+     "hängst"
+    ],
+    [
+     0.72,
+     0.92,
+     "alle"
+    ],
+    [
+     0.92,
+     1.28,
+     "Rohre"
+    ],
+    [
+     1.28,
+     1.4,
+     "eines"
+    ],
+    [
+     1.4,
+     1.88,
+     "Museums"
+    ],
+    [
+     1.88,
+     1.98,
+     "nach"
+    ],
+    [
+     1.98,
+     2.28,
+     "außen."
+    ],
+    [
+     2.66,
+     2.8,
+     "Mit"
+    ],
+    [
+     2.8,
+     3.34,
+     "Absicht."
+    ]
+   ]
+  },
+  {
+   "einstellung": 2,
+   "stimme": "Sadaltager",
+   "text": "Zwei Firmen bauen um die Wette ein Kunstmuseum.",
+   "datei": "zeile_02.flac",
+   "dauer": 2.239,
+   "woerter": [
+    [
+     0.155,
+     0.395,
+     "Zwei"
+    ],
+    [
+     0.395,
+     0.695,
+     "Firmen"
+    ],
+    [
+     0.695,
+     0.835,
+     "bauen"
+    ],
+    [
+     0.835,
+     0.975,
+     "um"
+    ],
+    [
+     0.975,
+     1.095,
+     "die"
+    ],
+    [
+     1.095,
+     1.295,
+     "Wette"
+    ],
+    [
+     1.295,
+     1.415,
+     "ein"
+    ],
+    [
+     1.415,
+     2.015,
+     "Kunstmuseum."
+    ]
+   ]
+  },
+  {
+   "einstellung": 3,
+   "stimme": "Sadaltager",
+   "text": "Wer zuerst fertig ist, bekommt die größte Kunstsammlung der Stadt.",
+   "datei": "zeile_03.flac",
+   "dauer": 2.764,
+   "woerter": [
+    [
+     0.012,
+     0.132,
+     "Wer"
+    ],
+    [
+     0.132,
+     0.472,
+     "zuerst"
+    ],
+    [
+     0.472,
+     0.712,
+     "fertig"
+    ],
+    [
+     0.712,
+     0.912,
+     "ist,"
+    ],
+    [
+     0.992,
+     1.152,
+     "bekommt"
+    ],
+    [
+     1.152,
+     1.312,
+     "die"
+    ],
+    [
+     1.312,
+     1.692,
+     "größte"
+    ],
+    [
+     1.692,
+     2.252,
+     "Kunstsammlung"
+    ],
+    [
+     2.252,
+     2.372,
+     "der"
+    ],
+    [
+     2.372,
+     2.532,
+     "Stadt."
+    ]
+   ]
+  },
+  {
+   "einstellung": 4,
+   "stimme": "Sadaltager",
+   "text": "Du bist der jüngste Ingenieur auf der Baustelle.",
+   "datei": "zeile_04.flac",
+   "dauer": 2.252,
+   "woerter": [
+    [
+     0.226,
+     0.386,
+     "Du"
+    ],
+    [
+     0.386,
+     0.626,
+     "bist"
+    ],
+    [
+     0.626,
+     0.766,
+     "der"
+    ],
+    [
+     0.766,
+     1.086,
+     "jüngste"
+    ],
+    [
+     1.086,
+     1.466,
+     "Ingenieur"
+    ],
+    [
+     1.466,
+     1.586,
+     "auf"
+    ],
+    [
+     1.586,
+     1.686,
+     "der"
+    ],
+    [
+     1.686,
+     2.086,
+     "Baustelle."
+    ]
+   ]
+  },
+  {
+   "einstellung": 5,
+   "stimme": "Sadaltager",
+   "text": "Und du malst sie an: Blau für Luft, Gelb für Strom, Grün für Wasser.",
+   "datei": "zeile_05.flac",
+   "dauer": 3.758,
+   "woerter": [
+    [
+     0.059,
+     0.139,
+     "Und"
+    ],
+    [
+     0.139,
+     0.299,
+     "du"
+    ],
+    [
+     0.299,
+     0.559,
+     "malst"
+    ],
+    [
+     0.559,
+     0.659,
+     "sie"
+    ],
+    [
+     0.659,
+     0.839,
+     "an:"
+    ],
+    [
+     1.199,
+     1.439,
+     "Blau"
+    ],
+    [
+     1.439,
+     1.519,
+     "für"
+    ],
+    [
+     1.519,
+     1.719,
+     "Luft,"
+    ],
+    [
+     2.039,
+     2.259,
+     "Gelb"
+    ],
+    [
+     2.259,
+     2.319,
+     "für"
+    ],
+    [
+     2.319,
+     2.559,
+     "Strom,"
+    ],
+    [
+     2.979,
+     3.199,
+     "Grün"
+    ],
+    [
+     3.199,
+     3.339,
+     "für"
+    ],
+    [
+     3.339,
+     3.559,
+     "Wasser."
+    ]
+   ]
+  },
+  {
+   "einstellung": 6,
+   "stimme": "Sadaltager",
+   "text": "Dann schaut dein Chef nach oben.",
+   "datei": "zeile_06.flac",
+   "dauer": 1.683,
+   "woerter": [
+    [
+     0.13,
+     0.27,
+     "Dann"
+    ],
+    [
+     0.27,
+     0.55,
+     "schaut"
+    ],
+    [
+     0.55,
+     0.73,
+     "dein"
+    ],
+    [
+     0.73,
+     0.99,
+     "Chef"
+    ],
+    [
+     0.99,
+     1.17,
+     "nach"
+    ],
+    [
+     1.17,
+     1.43,
+     "oben."
+    ]
+   ]
+  },
+  {
+   "einstellung": 7,
+   "stimme": "Sadaltager",
+   "text": "Sein Gesicht wird lila.",
+   "datei": "zeile_07.flac",
+   "dauer": 1.085,
+   "woerter": [
+    [
+     0.035,
+     0.215,
+     "Sein"
+    ],
+    [
+     0.215,
+     0.395,
+     "Gesicht"
+    ],
+    [
+     0.395,
+     0.635,
+     "wird"
+    ],
+    [
+     0.635,
+     0.975,
+     "lila."
+    ]
+   ]
+  },
+  {
+   "einstellung": 8,
+   "stimme": "Gacrux",
+   "text": "„Warum hängt mein Klo an der Fassade?!“",
+   "datei": "zeile_08.flac",
+   "dauer": 3.77,
+   "woerter": [
+    [
+     0.0,
+     0.76,
+     "„Warum"
+    ],
+    [
+     0.76,
+     1.26,
+     "hängt"
+    ],
+    [
+     1.26,
+     1.52,
+     "mein"
+    ],
+    [
+     1.52,
+     2.18,
+     "Klo"
+    ],
+    [
+     2.18,
+     2.5,
+     "an"
+    ],
+    [
+     2.5,
+     2.68,
+     "der"
+    ],
+    [
+     2.68,
+     3.52,
+     "Fassade?!“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 9,
+   "stimme": "Sadaltager",
+   "text": "„Das ist nur das Wasser, Chef. Grün.“",
+   "datei": "zeile_09.flac",
+   "dauer": 2.421,
+   "woerter": [
+    [
+     0.0,
+     0.44,
+     "„Das"
+    ],
+    [
+     0.44,
+     0.64,
+     "ist"
+    ],
+    [
+     0.64,
+     0.82,
+     "nur"
+    ],
+    [
+     0.82,
+     0.96,
+     "das"
+    ],
+    [
+     0.96,
+     1.625,
+     "Wasser,"
+    ],
+    [
+     1.625,
+     2.1,
+     "Chef."
+    ],
+    [
+     2.1,
+     2.28,
+     "Grün.“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 10,
+   "stimme": "Sadaltager",
+   "text": "Gegenüber baut die Konkurrenz einen Marmorpalast. Alles versteckt in den Wänden.",
+   "datei": "zeile_10.flac",
+   "dauer": 4.428,
+   "woerter": [
+    [
+     0.17,
+     0.67,
+     "Gegenüber"
+    ],
+    [
+     0.67,
+     0.99,
+     "baut"
+    ],
+    [
+     0.99,
+     1.11,
+     "die"
+    ],
+    [
+     1.11,
+     1.55,
+     "Konkurrenz"
+    ],
+    [
+     1.55,
+     1.73,
+     "einen"
+    ],
+    [
+     1.73,
+     2.91,
+     "Marmorpalast."
+    ],
+    [
+     2.91,
+     3.15,
+     "Alles"
+    ],
+    [
+     3.15,
+     3.67,
+     "versteckt"
+    ],
+    [
+     3.67,
+     3.87,
+     "in"
+    ],
+    [
+     3.87,
+     3.95,
+     "den"
+    ],
+    [
+     3.95,
+     4.31,
+     "Wänden."
+    ]
+   ]
+  },
+  {
+   "einstellung": 11,
+   "stimme": "Rasalgethi",
+   "text": "„Eine Ölraffinerie! Mitten in Paris!“",
+   "datei": "zeile_11.flac",
+   "dauer": 4.36,
+   "woerter": [
+    [
+     0.0,
+     1.11,
+     "„Eine"
+    ],
+    [
+     1.11,
+     2.47,
+     "Ölraffinerie!"
+    ],
+    [
+     2.47,
+     3.47,
+     "Mitten"
+    ],
+    [
+     3.47,
+     3.73,
+     "in"
+    ],
+    [
+     3.73,
+     4.11,
+     "Paris!“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 12,
+   "stimme": "Sadaltager",
+   "text": "Der Palast ist zuerst fertig. Mit Konfetti und Torte.",
+   "datei": "zeile_12.flac",
+   "dauer": 2.538,
+   "woerter": [
+    [
+     0.006,
+     0.086,
+     "Der"
+    ],
+    [
+     0.086,
+     0.406,
+     "Palast"
+    ],
+    [
+     0.406,
+     0.486,
+     "ist"
+    ],
+    [
+     0.486,
+     0.726,
+     "zuerst"
+    ],
+    [
+     0.726,
+     0.986,
+     "fertig."
+    ],
+    [
+     1.346,
+     1.446,
+     "Mit"
+    ],
+    [
+     1.446,
+     1.886,
+     "Konfetti"
+    ],
+    [
+     1.886,
+     2.146,
+     "und"
+    ],
+    [
+     2.146,
+     2.406,
+     "Torte."
+    ]
+   ]
+  },
+  {
+   "einstellung": 13,
+   "stimme": "Sadaltager",
+   "text": "Die Zeitung nennt dein Museum: die Rohrfabrik.",
+   "datei": "zeile_13.flac",
+   "dauer": 2.561,
+   "woerter": [
+    [
+     0.0,
+     0.106,
+     "Die"
+    ],
+    [
+     0.106,
+     0.486,
+     "Zeitung"
+    ],
+    [
+     0.486,
+     0.806,
+     "nennt"
+    ],
+    [
+     0.806,
+     0.946,
+     "dein"
+    ],
+    [
+     0.946,
+     1.226,
+     "Museum:"
+    ],
+    [
+     1.226,
+     1.666,
+     "die"
+    ],
+    [
+     1.666,
+     2.386,
+     "Rohrfabrik."
+    ]
+   ]
+  },
+  {
+   "einstellung": 14,
+   "stimme": "Sadaltager",
+   "text": "Dann kommt die Kunst. Ein Wal. Zwölf Meter lang.",
+   "datei": "zeile_14.flac",
+   "dauer": 2.967,
+   "woerter": [
+    [
+     0.007,
+     0.147,
+     "Dann"
+    ],
+    [
+     0.147,
+     0.387,
+     "kommt"
+    ],
+    [
+     0.387,
+     0.487,
+     "die"
+    ],
+    [
+     0.487,
+     0.707,
+     "Kunst."
+    ],
+    [
+     1.127,
+     1.287,
+     "Ein"
+    ],
+    [
+     1.287,
+     2.007,
+     "Wal."
+    ],
+    [
+     2.007,
+     2.447,
+     "Zwölf"
+    ],
+    [
+     2.447,
+     2.587,
+     "Meter"
+    ],
+    [
+     2.587,
+     2.827,
+     "lang."
+    ]
+   ]
+  },
+  {
+   "einstellung": 15,
+   "stimme": "Sadaltager",
+   "text": "Beim Palast passt er nicht zwischen die Säulen.",
+   "datei": "zeile_15.flac",
+   "dauer": 1.85,
+   "woerter": [
+    [
+     0.028,
+     0.128,
+     "Beim"
+    ],
+    [
+     0.128,
+     0.548,
+     "Palast"
+    ],
+    [
+     0.548,
+     0.988,
+     "passt"
+    ],
+    [
+     0.988,
+     1.108,
+     "er"
+    ],
+    [
+     1.108,
+     1.208,
+     "nicht"
+    ],
+    [
+     1.208,
+     1.368,
+     "zwischen"
+    ],
+    [
+     1.368,
+     1.548,
+     "die"
+    ],
+    [
+     1.548,
+     1.748,
+     "Säulen."
+    ]
+   ]
+  },
+  {
+   "einstellung": 16,
+   "stimme": "Sadaltager",
+   "text": "Und im Winter platzt ein Wasserrohr. In der Wand. Hinter dem teuersten Bild.",
+   "datei": "zeile_16.flac",
+   "dauer": 3.548,
+   "woerter": [
+    [
+     0.038,
+     0.098,
+     "Und"
+    ],
+    [
+     0.098,
+     0.258,
+     "im"
+    ],
+    [
+     0.258,
+     0.518,
+     "Winter"
+    ],
+    [
+     0.518,
+     0.938,
+     "platzt"
+    ],
+    [
+     0.938,
+     0.998,
+     "ein"
+    ],
+    [
+     0.998,
+     1.478,
+     "Wasserrohr."
+    ],
+    [
+     1.698,
+     1.858,
+     "In"
+    ],
+    [
+     1.858,
+     1.998,
+     "der"
+    ],
+    [
+     1.998,
+     2.178,
+     "Wand."
+    ],
+    [
+     2.178,
+     2.678,
+     "Hinter"
+    ],
+    [
+     2.678,
+     2.898,
+     "dem"
+    ],
+    [
+     2.898,
+     3.258,
+     "teuersten"
+    ],
+    [
+     3.258,
+     3.398,
+     "Bild."
+    ]
+   ]
+  },
+  {
+   "einstellung": 17,
+   "stimme": "Sadaltager",
+   "text": "Sie müssen den Marmor aufstemmen. Der Palast schließt.",
+   "datei": "zeile_17.flac",
+   "dauer": 3.055,
+   "woerter": [
+    [
+     0.0,
+     0.46,
+     "Sie"
+    ],
+    [
+     0.46,
+     0.68,
+     "müssen"
+    ],
+    [
+     0.68,
+     0.84,
+     "den"
+    ],
+    [
+     0.84,
+     1.2,
+     "Marmor"
+    ],
+    [
+     1.2,
+     1.94,
+     "aufstemmen."
+    ],
+    [
+     2.12,
+     2.2,
+     "Der"
+    ],
+    [
+     2.2,
+     2.54,
+     "Palast"
+    ],
+    [
+     2.54,
+     3.0,
+     "schließt."
+    ]
+   ]
+  },
+  {
+   "einstellung": 18,
+   "stimme": "Sadaltager",
+   "text": "Bei dir platzt auch ein Rohr.",
+   "datei": "zeile_18.flac",
+   "dauer": 1.266,
+   "woerter": [
+    [
+     0.042,
+     0.182,
+     "Bei"
+    ],
+    [
+     0.182,
+     0.342,
+     "dir"
+    ],
+    [
+     0.342,
+     0.622,
+     "platzt"
+    ],
+    [
+     0.622,
+     0.782,
+     "auch"
+    ],
+    [
+     0.782,
+     0.862,
+     "ein"
+    ],
+    [
+     0.862,
+     1.122,
+     "Rohr."
+    ]
+   ]
+  },
+  {
+   "einstellung": 19,
+   "stimme": "Sadaltager",
+   "text": "Ein Arbeiter steigt außen auf die Leiter. Das Museum bleibt offen.",
+   "datei": "zeile_19.flac",
+   "dauer": 3.744,
+   "woerter": [
+    [
+     0.187,
+     0.507,
+     "Ein"
+    ],
+    [
+     0.507,
+     0.927,
+     "Arbeiter"
+    ],
+    [
+     0.927,
+     1.267,
+     "steigt"
+    ],
+    [
+     1.267,
+     1.627,
+     "außen"
+    ],
+    [
+     1.627,
+     1.747,
+     "auf"
+    ],
+    [
+     1.747,
+     1.867,
+     "die"
+    ],
+    [
+     1.867,
+     2.127,
+     "Leiter."
+    ],
+    [
+     2.467,
+     2.587,
+     "Das"
+    ],
+    [
+     2.587,
+     2.947,
+     "Museum"
+    ],
+    [
+     2.947,
+     3.247,
+     "bleibt"
+    ],
+    [
+     3.247,
+     3.587,
+     "offen."
+    ]
+   ]
+  },
+  {
+   "einstellung": 20,
+   "stimme": "Sadaltager",
+   "text": "Und drinnen ist jedes Stockwerk ein riesiger Saal. Der Wal passt rein.",
+   "datei": "zeile_20.flac",
+   "dauer": 3.811,
+   "woerter": [
+    [
+     0.255,
+     0.335,
+     "Und"
+    ],
+    [
+     0.335,
+     0.595,
+     "drinnen"
+    ],
+    [
+     0.595,
+     0.775,
+     "ist"
+    ],
+    [
+     0.775,
+     1.095,
+     "jedes"
+    ],
+    [
+     1.095,
+     1.575,
+     "Stockwerk"
+    ],
+    [
+     1.575,
+     1.775,
+     "ein"
+    ],
+    [
+     1.775,
+     2.215,
+     "riesiger"
+    ],
+    [
+     2.215,
+     2.555,
+     "Saal."
+    ],
+    [
+     2.795,
+     2.895,
+     "Der"
+    ],
+    [
+     2.895,
+     3.175,
+     "Wal"
+    ],
+    [
+     3.175,
+     3.415,
+     "passt"
+    ],
+    [
+     3.415,
+     3.655,
+     "rein."
+    ]
+   ]
+  },
+  {
+   "einstellung": 21,
+   "stimme": "Sadaltager",
+   "text": "Dein Chef ist plötzlich gar nicht mehr lila.",
+   "datei": "zeile_21.flac",
+   "dauer": 1.75,
+   "woerter": [
+    [
+     0.017,
+     0.177,
+     "Dein"
+    ],
+    [
+     0.177,
+     0.357,
+     "Chef"
+    ],
+    [
+     0.357,
+     0.517,
+     "ist"
+    ],
+    [
+     0.517,
+     0.837,
+     "plötzlich"
+    ],
+    [
+     0.837,
+     1.017,
+     "gar"
+    ],
+    [
+     1.017,
+     1.157,
+     "nicht"
+    ],
+    [
+     1.157,
+     1.257,
+     "mehr"
+    ],
+    [
+     1.257,
+     1.537,
+     "lila."
+    ]
+   ]
+  },
+  {
+   "einstellung": 22,
+   "stimme": "Sadaltager",
+   "text": "So steht es heute in Paris: das Centre Pompidou. Rohre außen, damit drinnen Platz für Kunst ist.",
+   "datei": "zeile_22.flac",
+   "dauer": 5.045,
+   "woerter": [
+    [
+     0.0,
+     0.205,
+     "So"
+    ],
+    [
+     0.205,
+     0.385,
+     "steht"
+    ],
+    [
+     0.385,
+     0.525,
+     "es"
+    ],
+    [
+     0.525,
+     0.685,
+     "heute"
+    ],
+    [
+     0.685,
+     0.845,
+     "in"
+    ],
+    [
+     0.845,
+     1.065,
+     "Paris:"
+    ],
+    [
+     1.565,
+     1.645,
+     "das"
+    ],
+    [
+     1.645,
+     1.905,
+     "Centre"
+    ],
+    [
+     1.905,
+     2.465,
+     "Pompidou."
+    ],
+    [
+     2.725,
+     3.045,
+     "Rohre"
+    ],
+    [
+     3.045,
+     3.425,
+     "außen,"
+    ],
+    [
+     3.625,
+     3.725,
+     "damit"
+    ],
+    [
+     3.725,
+     4.105,
+     "drinnen"
+    ],
+    [
+     4.105,
+     4.385,
+     "Platz"
+    ],
+    [
+     4.385,
+     4.585,
+     "für"
+    ],
+    [
+     4.585,
+     4.785,
+     "Kunst"
+    ],
+    [
+     4.785,
+     4.945,
+     "ist."
+    ]
+   ]
+  }
+ ]
+}

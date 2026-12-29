@@ -48,8 +48,24 @@ EINST = [
 ]
 DAUER = EINST[-1][1]
 
+# Takt nach der Stimme (baugeschichten/stimme.py → stimme.json): Einstellungen bekommen die Länge ihrer Zeile,
+# die Animation wird je Einstellung gestreckt. Ohne stimme.json (oder OHNE_STIMME=1) gelten die geplanten Zeiten.
+import takt
+STIMME = takt.stimme_laden(os.path.dirname(os.path.abspath(__file__)), "folge01-museum")
+SCHNITTE = takt.schnitte(EINST, STIMME)
+DAUER_NEU = SCHNITTE[-1][1]
+
+
+def t_alt(t):
+    return takt.t_alt(t, EINST, SCHNITTE)
+
 
 def untertitel_liste():
+    """Stücke zu 1–3 Wörtern mit Zeiten im fertigen Video (mit Stimme wortgenau, sonst geplant)."""
+    return takt.untertitel(EINST, STIMME, SCHNITTE)
+
+
+def untertitel_liste_geplant():
     """Text in Stücke zu 1–3 Wörtern (Satzzeichen trennen), Zeit nach Zeichen verteilt. Liefert (start, ende, [(wort, gelb)])."""
     out = []
     for (a, b, txt) in EINST:
@@ -822,7 +838,7 @@ def untertitel_hoehen():
         boxen = []
         n = max(2, int((b - a) / 0.2) + 1)
         for k in range(n):
-            t = a + (b - a) * k / (n - 1) - (0.001 if k == n - 1 else 0.0)
+            t = t_alt(a + (b - a) * k / (n - 1) - (0.001 if k == n - 1 else 0.0))
             zustand(A, t)
             SOLL.clear()
             zustand(A, t)
@@ -931,8 +947,8 @@ def untertitel_rendern():
                 f.write("file 'leer.png'\nduration %.3f\n" % (a - t))
             f.write("file '%s'\nduration %.3f\n" % (datei, b - a))
             t = b
-        if t < DAUER:
-            f.write("file 'leer.png'\nduration %.3f\n" % (DAUER - t))
+        if t < DAUER_NEU:
+            f.write("file 'leer.png'\nduration %.3f\n" % (DAUER_NEU - t))
         f.write("file 'leer.png'\n")
     print("Untertitel fertig:", len(zeilen))
 
@@ -945,7 +961,7 @@ def main():
         untertitel_rendern()
         return
     von = int(args[0]) if len(args) > 0 else 1
-    bis = int(args[1]) if len(args) > 1 else int(DAUER * FPS)
+    bis = int(args[1]) if len(args) > 1 else int(round(DAUER_NEU * FPS))
     t0 = time.time()
     sc, A = bauen()
     print("Aufbau %.1f s" % (time.time() - t0), flush=True)
@@ -959,14 +975,15 @@ def main():
             continue
         t = (fr - 1) / FPS
         tz = time.time()
-        zustand(A, t)
+        ta = t_alt(t)
+        zustand(A, ta)
         SOLL.clear()
-        zustand(A, t)   # zweiter Durchlauf: Figuren und IK mit der Kamera dieses Bildes
+        zustand(A, ta)   # zweiter Durchlauf: Figuren und IK mit der Kamera dieses Bildes
         anwenden(A)
         sc.frame_current = fr
         sc.render.filepath = ziel
         bpy.ops.render.render(write_still=True)
-        print("BILD %d t=%.2f %.1f s" % (fr, t, time.time() - tz), flush=True)
+        print("BILD %d t=%.2f (Plan %.2f) %.1f s" % (fr, t, ta, time.time() - tz), flush=True)
     print("FERTIG %.1f s" % (time.time() - t0))
 
 

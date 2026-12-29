@@ -1,29 +1,49 @@
 {
- "id": "museum-voll1-ut",
+ "id": "museum-voll2",
  "ordner": "museum",
- "beschreibung": "Nach museum-voll1: Untertitel neu (weichen automatisch Gesichtern und Schrift im Bild aus), Video ohne Stimme neu zusammensetzen",
+ "beschreibung": "Folge 1 mit Stimme: 2.167 Bilder im Takt der Stimme (72,2 s), Untertitel wortgenau und ohne Gesichter zu verdecken, Video mit Sprechspur, Prüfbögen aus jeder Sekunde",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/figuren2d.py",
   "baugeschichten/blender/welt_paris.py",
-  "baugeschichten/blender/film_museum.py"
+  "baugeschichten/blender/film_museum.py",
+  "baugeschichten/blender/takt.py",
+  "baugeschichten/folge01-museum/stimme/stimme.json",
+  "baugeschichten/folge01-museum/stimme/stimme_spur.flac"
  ],
  "schritte": [
   {
+   "art": "bilder",
+   "skript": "film_museum.py",
+   "aus": "voll2",
+   "von": 1,
+   "bis": 2167,
+   "teil": 300,
+   "samples": 40,
+   "neu": true
+  },
+  {
    "art": "untertitel",
    "skript": "film_museum.py",
-   "aus": "voll1"
+   "aus": "voll2"
   },
   {
    "art": "video",
-   "aus": "voll1",
-   "datei": "museum_v1_ohne_stimme.mp4",
-   "untertitel": true
+   "aus": "voll2",
+   "datei": "museum_v2_mit_stimme.mp4",
+   "untertitel": true,
+   "ton": "stimme_spur.flac"
+  },
+  {
+   "art": "bogen",
+   "aus": "voll2",
+   "jede_sekunde": true
   },
   {
    "art": "hochladen",
    "dateien": [
-    "museum_v1_ohne_stimme.mp4"
+    "museum_v2_mit_stimme.mp4",
+    "museum-voll2_bogen_*.jpg"
    ]
   }
  ]

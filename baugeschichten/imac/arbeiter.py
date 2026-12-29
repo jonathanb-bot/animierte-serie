@@ -5,7 +5,7 @@ Holt alle 60 s den neuesten Stand von Branch `taeglich`, liest `baugeschichten/i
 einmal aus. Es gibt nur feste Schrittarten (keine beliebigen Befehle):
   bilder      – Blender rendert Bilder (Liste oder Bereich), in Teilen
   untertitel  – Untertitelbilder rendern
-  video       – Bilder + Untertitel mit ffmpeg zum MP4 zusammensetzen
+  video       – Bilder + Untertitel (+ Tonspur „ton“) mit ffmpeg zum MP4 zusammensetzen
   bogen       – Kontaktbögen (je 12 Bilder nebeneinander) für die Prüfung
   hochladen   – Dateien als Release-Dateien nach GitHub (Release „baugeschichten-arbeit“)
 Status und Log gehen ebenfalls ins Release, damit die Cloud-Sitzung ohne Rückfrage nachsehen kann.
@@ -123,11 +123,18 @@ def schritt_video(auftrag, s, code, ordner):
     ziel = os.path.join(ordner, s["datei"])
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(aus, "frames", "f_%04d.png")]
     filt = "[0:v]scale=1080:1920:flags=lanczos,format=yuv420p[v]"
+    eingaenge = 1
     if s.get("untertitel", True) and os.path.exists(os.path.join(aus, "untertitel", "liste.txt")):
         cmd += ["-f", "concat", "-safe", "0", "-i", os.path.join(aus, "untertitel", "liste.txt")]
         filt = "[1:v]fps=30,format=rgba,scale=1080:1920[s];[0:v]scale=1080:1920:flags=lanczos[b];[b][s]overlay=0:0:shortest=1,format=yuv420p[v]"
-    cmd += ["-filter_complex", filt, "-map", "[v]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-r", "30",
-            "-movflags", "+faststart", ziel]
+        eingaenge = 2
+    ton = s.get("ton")   # Tonspur aus dem Code-Ordner (z. B. stimme_spur.flac) – wird nur verpackt, nie bearbeitet (#41)
+    if ton:
+        cmd += ["-i", os.path.join(code, os.path.basename(ton))]
+    cmd += ["-filter_complex", filt, "-map", "[v]"]
+    if ton:
+        cmd += ["-map", "%d:a" % eingaenge, "-c:a", "aac", "-b:a", "256k", "-ar", "48000"]
+    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-r", "30", "-movflags", "+faststart", ziel]
     r = sh(cmd)
     return "video %s rc %d %s" % (os.path.basename(ziel), r.returncode, r.stderr[-300:])
 

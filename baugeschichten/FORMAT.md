@@ -177,9 +177,13 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
 
 ## 8. Ton
 
-- Erzähler in Du-Form, **schnell und trocken-witzig** (DE ca. 170–190 Wörter pro Minute, Kurzform ca. 180–210 Wörter),
-  `ART = "lustig"` → Gemini Zubenelgenubi + `hintergrund.wav` (`block/stimme.py`, `block/tonbib.py`).
-  Stimme nie bearbeiten (#41).
+- Erzähler in Du-Form, **schnell und trocken-witzig** (DE ca. 170–190 Wörter pro Minute, Kurzform ca. 180–210 Wörter).
+  **Stimme wie im Vorbild** (Jonathan 29.12.: „ähnlich klingen wie das davor“): Gemini **Sadaltager** (Hörprobe 29.12.:
+  147 Hz / 15,6 HT, am nächsten am Vorbild 151 Hz / 14–16 HT), Werkzeug `baugeschichten/stimme.py` → Zeilen je Einstellung
+  + `stimme.json` (Wortzeiten). Figuren: Chef Gacrux, Rivale Rasalgethi, du = Erzählerstimme. Stimme nie bearbeiten (#41).
+- **Takt nach der Stimme** (`baugeschichten/blender/takt.py`): jede Einstellung = Zeile + 0,06 s Vorlauf + 0,2 s Lücke
+  (mind. 2 s, Schluss + 1,2 s), Animation je Einstellung gestreckt, Untertitel wortgenau; Sprechspur `baugeschichten/tonspur.py`.
+- Musik und Hintergrundgeräusche liefert Jonathan als MP3 (Folge 1); sie werden unter die unveränderte Stimme gemischt.
 - Figurenzeilen kurz und mit eigenen Figurenstimmen (Chef, Rivale), sparsam (2–5 Zeilen pro Kurzfolge).
 - Geräusche tragen die Physik: Klack, Pfeifen im Wind, Knarren, Hammer, Wellenrauschen. Vor der Wende Musik kurz weg.
 

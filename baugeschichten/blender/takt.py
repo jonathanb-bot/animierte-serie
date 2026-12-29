@@ -1,0 +1,100 @@
+"""Takt einer Baugeschichten-Folge nach der fertigen Stimme (ohne Blender nutzbar: Film, Untertitel, Tonspur).
+
+Die Animation ist in EINST (geplante Zeiten) gebaut. Sobald die Stimme da ist (stimme.json aus baugeschichten/stimme.py),
+bekommt jede Einstellung die Länge ihrer gesprochenen Zeile (+ Vorlauf + Lücke, mindestens MIN_EINST) und ihre Animation
+wird linear auf die neue Länge gestreckt (t_alt). Die Stimme selbst bleibt unverändert (#41) – nur das Bild passt sich an.
+"""
+import json
+import os
+
+VORLAUF = 0.06      # s vom Schnitt bis zum ersten Laut
+LUECKE = 0.20       # s nach dem letzten Laut bis zum nächsten Schnitt
+MIN_EINST = 2.0     # kürzeste Einstellung (Format: Kamera alle 2–4 s)
+ENDE_HALTEN = 1.2   # letzte Einstellung steht nach dem letzten Wort noch so lange
+
+
+def stimme_laden(hier, folge_ordner):
+    """stimme.json neben dem Skript (iMac) oder im Repo unter baugeschichten/<folge_ordner>/stimme/."""
+    if os.environ.get("OHNE_STIMME"):
+        return None
+    for p in (os.path.join(hier, "stimme.json"), os.path.join(hier, "..", folge_ordner, "stimme", "stimme.json")):
+        if os.path.exists(p):
+            with open(p) as f:
+                return json.load(f)
+    return None
+
+
+def schnitte(einst, stimme):
+    """[(start, ende, zeilenstart)] je Einstellung im fertigen Video."""
+    if not stimme:
+        return [(a, b, a + 0.12) for (a, b, _) in einst]
+    zeilen = stimme["zeilen"]
+    assert len(zeilen) == len(einst), "stimme.json passt nicht zu EINST"
+    out, t = [], 0.0
+    for k, z in enumerate(zeilen):
+        d = VORLAUF + z["dauer"] + (ENDE_HALTEN if k == len(zeilen) - 1 else LUECKE)
+        d = max(MIN_EINST, d)
+        out.append((round(t, 4), round(t + d, 4), round(t + VORLAUF, 4)))
+        t += d
+    return out
+
+
+def t_alt(t, einst, sch):
+    """Zeit im fertigen Video → Zeit im Animationsplan EINST (jede Einstellung linear gestreckt)."""
+    for k, (a, b, _) in enumerate(sch):
+        if t < b or k == len(sch) - 1:
+            a0, b0, _ = einst[k]
+            u = (t - a) / (b - a)
+            return a0 + min(max(u, 0.0), 0.9999) * (b0 - a0)
+    return einst[-1][1] - 0.001
+
+
+def untertitel(einst, stimme, sch):
+    """Untertitel-Stücke (1–3 Wörter) mit Zeiten im fertigen Video: [(start, ende, [(wort, gelb)])].
+    Mit Stimme wortgenau aus den Wortzeiten, sonst nach Zeichen verteilt (geplant)."""
+    out = []
+    for k, (a, b, txt) in enumerate(einst):
+        woerter = []
+        gelb = False
+        for tok in txt.split():
+            g0 = tok.startswith("**") or tok.startswith("„**")
+            w = tok.replace("**", "")
+            woerter.append([w, gelb or g0])
+            if "**" in tok:
+                n = tok.count("**")
+                if g0 and n == 1:
+                    gelb = True
+                elif not g0 and n == 1:
+                    gelb = False
+                    woerter[-1][1] = True
+        stuecke, cur, idx, cur_i = [], [], [], []
+        for j, (w, g) in enumerate(woerter):
+            cur.append((w, g))
+            cur_i.append(j)
+            ende = w[-1] in ".,!?:“" or w.endswith("?!“")
+            if len(cur) >= 3 or ende or (len(cur) == 2 and len(cur[0][0]) + len(w) > 16):
+                stuecke.append(cur)
+                idx.append(cur_i)
+                cur, cur_i = [], []
+        if cur:
+            stuecke.append(cur)
+            idx.append(cur_i)
+        sa, sb, zs = sch[k]
+        if stimme:
+            wz = stimme["zeilen"][k]["woerter"]
+            if len(wz) != len(woerter):
+                raise RuntimeError("Einstellung %d: %d Wörter im Text, %d mit Zeiten" % (k + 1, len(woerter), len(wz)))
+            starts = [max(sa, zs + wz[ii[0]][0] - 0.04) for ii in idx]
+            for m, (st, ii) in enumerate(zip(stuecke, idx)):
+                ende = starts[m + 1] if m + 1 < len(starts) else min(sb - 0.02, zs + wz[ii[-1]][1] + 0.35)
+                out.append((round(starts[m], 3), round(ende, 3), st))
+        else:
+            a2, b2 = sa + 0.12, sb - 0.15
+            gew = [max(5, sum(len(w) for w, _ in st)) for st in stuecke]
+            s = sum(gew)
+            t = a2
+            for st, gg in zip(stuecke, gew):
+                d = (b2 - a2) * gg / s
+                out.append((round(t, 3), round(t + d, 3), st))
+                t += d
+    return out
