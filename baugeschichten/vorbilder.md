@@ -33,6 +33,17 @@ Gemessen mit ffmpeg (Standbilder alle 2,5 s), faster-whisper (Erzähltext) und `
   weiße glatte Brücke, Mauthäuschen, Büro, Nachtszene mit Taschenlampe.
 - Messung (Bildteil ohne TikTok-Rahmen): Helligkeit 0,58, Sättigung 0,37 (inkl. Nacht- und Innenbilder).
 
+## Erzählerstimme (gemessen 29.12., Tonspur mit Musik, Autokorrelation wie `block/stimme.py`)
+
+| | Grundton (Median) | Melodie (10–90 %) | Tempo |
+|---|---|---|---|
+| Vorbild 1 (Schiene) | ca. 205 Hz (Musik verfälscht evtl. nach oben) | 13,6 HT | 195 Wörter/min |
+| Vorbild 2 (Brücke) | ca. 151 Hz | 16,1 HT | 223 Wörter/min |
+
+Männlicher Erzähler, warm, schnell, lebhafte Melodie, trockener Witz. Für die deutsche Fassung vor der Stimme Hörproben
+(je ein Satz) mit Zubenelgenubi (Standard „lustig“, ca. 130 Hz) und lebhafteren Gemini-Stimmen messen und die nächste
+an ca. 150 Hz / 14–16 HT / schnell wählen. Stimme nie bearbeiten (#41), nur auswählen.
+
 ## Figuren (beide Vorbilder gleich gezeichnet)
 
 - Flache 2D-Zeichnungen in einer 3D-Welt, werfen Schatten.
