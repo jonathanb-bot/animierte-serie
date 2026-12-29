@@ -110,8 +110,6 @@ class Figur:
             o = obj_aus_bm(name + "Halstuch", bm, mt, parent=self.rumpf)
             o.modifiers.new("dick", 'SOLIDIFY').thickness = 0.01
             umriss(o, 0.004, STRICH)
-            b2 = bm_kugel(0.03, 12, 8)
-            o = obj_aus_bm(name + "Knoten", b2, mt, parent=self.rumpf, loc=auf(0.0, 0.53, 0.02))
         if hosentraeger:
             for s in (-1, 1):
                 pts = [auf(s * x * breite, z, 0.006) for (x, z) in [(0.07, 0.56), (0.08, 0.4), (0.09, 0.22), (0.09, 0.12)]]

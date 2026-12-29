@@ -398,13 +398,17 @@ def zustand(A, t):
     sal = A["salon"]
     i = einst_index(t)
     zeige(A["schild"], i >= 2)
+    salon_an = i == 3 or (i == 4 and t >= 22.0) or (i == 9 and t >= 45.0)
+    bpy.data.collections["Salon"].hide_render = not salon_an
+    bpy.data.collections["Bahnhof"].hide_render = i != 5
+    bpy.data.collections["Welt"].hide_render = salon_an or i == 5
     a, b, _ = EINST[i]
     u = (t - a) / (b - a)
     yl = GLEIS_A_Y + SCHIENE_Y   # linke Schiene (die gesägt wird)
 
     if i == 0:   # ---------------- Sägen ----------------
         Li.setze("tag", (-0.55, 0.45, -0.62))
-        K.setze(vmisch((-1.75, 0.55, 1.05), (-1.35, 0.7, 1.0), glatt(u)), (0.15, 1.3, 0.8), 26, 2.8)
+        K.setze(vmisch((-2.5, 0.45, 1.15), (-2.05, 0.6, 1.1), glatt(u)), (0.15, 1.25, 0.8), 26, 2.8)
         sagen = t < 3.4
         s_pos = Vector((0.0, yl + 0.2 + 0.11 * math.sin(t * 2 * math.pi * 2.1), OK + 0.06 - 0.17 * anteil(t, 0.2, 3.3)))
         if not sagen:
