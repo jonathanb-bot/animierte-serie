@@ -759,6 +759,7 @@ def zustand(A, t):
         at.pfeile["tipp"].rotation_euler = (0, 0, -tipp)
         zeige(at.pfeile["echt"], False)
         zeige(at.pfeile["tipp"], False)
+        zeige(at.lampe, not (i == 21 and s >= w(1) - 0.06))          # beim Blick von oben hinge sie im Bild
         steh = o + Vector((-0.2, -1.62, 0))
         if i == 19:
             flug(K, o + Vector((4.3, -4.7, 2.2)), o + Vector((0.4, -0.7, 1.4)), o + Vector((2.45, -4.45, 1.7)), o + Vector((0.12, -1.1, 1.4)), glatt(u), 18.5, 21)

@@ -1423,6 +1423,35 @@ class Atelier:
         for k in range(3):
             a = k * 2 * math.pi / 3 + 0.5
             obj_aus_bm("APeriB", bm_rohr([Vector((0, 0, 1.35)), Vector((math.cos(a) * 0.45, math.sin(a) * 0.45, 0.0))], 0.03, 8), M["holz"], parent=self.peri)
+        # Teppich für den König: Rot mit Goldrand und Rauten
+        rot_t, gold_t = pbr("ATeppichR", F("#8e1f2a"), 0.95), pbr("ATeppichG", F("#c99a3a"), 0.9)
+        obj_aus_bm("ATeppich", bm_box(3.3, 5.2, 0.02, (0, 0, 0.012)), rot_t, parent=g, loc=(-0.55, -3.0, 0))
+        rahmen_ = bmesh.new()
+        for (sx, sy, px, py) in ((3.0, 0.07, 0, 2.38), (3.0, 0.07, 0, -2.38), (0.07, 4.83, 1.47, 0), (0.07, 4.83, -1.47, 0), (2.7, 0.025, 0, 2.22), (2.7, 0.025, 0, -2.22), (0.025, 4.47, 1.34, 0), (0.025, 4.47, -1.34, 0)):
+            _teil(rahmen_, bm_box(sx, sy, 0.006, (px, py, 0.026)))
+        for iy in range(-3, 4):
+            for ix in range(-1, 2):
+                r_ = _dreh(bm_box(0.2, 0.2, 0.006, (0, 0, 0)), math.pi / 4)
+                _teil(rahmen_, _verschiebe(r_, (ix * 0.8 + (0.4 if iy % 2 else 0) - (0.2 if iy % 2 else 0), iy * 0.62, 0.026)))
+        obj_aus_bm("ATeppichM", rahmen_, gold_t, parent=g, loc=(-0.55, -3.0, 0))
+        fr = bmesh.new()
+        for k in range(26):
+            for sy in (-1, 1):
+                _teil(fr, bm_box(0.05, 0.12, 0.01, (-1.6 + k * 0.128, sy * 2.66, 0.008)))
+        obj_aus_bm("ATeppichF", fr, gold_t, parent=g, loc=(-0.55, -3.0, 0))
+        # gerahmte Musterentwürfe an der linken Wand (das Muster liegt in Schiffsmetern, deshalb große Fläche und kleiner Maßstab)
+        for k, (y, z, br_, ho_) in enumerate(((2.9, 4.45, 46.0, 24.0), (0.9, 4.6, 40.0, 26.0), (-1.1, 4.4, 46.0, 24.0))):
+            bi = leer("ABild%d" % k, g, loc=(-6.32, y, z), rot=(0, 0, math.pi / 2))
+            sk = 0.034
+            t_ = obj_aus_bm("ABildF", bm_box(br_, 0.6, ho_, (0, 0, 9.0)), M["muster_n"][k * 2 % 6], parent=bi, loc=(0, 0, -9.0 * sk))
+            t_.scale = (sk, sk, sk)
+            for (sx, sz, px, pz) in ((br_ * sk + 0.14, 0.08, 0, ho_ * sk / 2 + 0.03), (br_ * sk + 0.14, 0.08, 0, -ho_ * sk / 2 - 0.03), (0.08, ho_ * sk + 0.14, br_ * sk / 2 + 0.03, 0), (0.08, ho_ * sk + 0.14, -br_ * sk / 2 - 0.03, 0)):
+                obj_aus_bm("ABildR", bm_box(sx, 0.07, sz, (px, -0.01, pz)), gold_t, parent=bi)
+        # Hängelampe über dem Drehteller
+        self.lampe = leer("ALampe", g)
+        obj_aus_bm("ALampeK", bm_zyl(0.015, 0.015, 2.1, 6), M["eisen"], parent=self.lampe, loc=(0.0, 2.1, 5.0))
+        obj_aus_bm("ALampeS", bm_lathe([(0.06, 0.34), (0.12, 0.3), (0.42, 0.02), (0.44, 0.0), (0.4, 0.0), (0.1, 0.26), (0.0, 0.28)], 40), M["gruen"], glatt=True, parent=self.lampe, loc=(0.0, 2.1, 3.62))
+        obj_aus_bm("ALampeL", bm_kugel(0.12, 18, 12), M["lampe"], glatt=True, parent=self.lampe, loc=(0.0, 2.1, 3.68))
         # Regale mit bunten Modellen, Staffelei, Farbtöpfe
         for (x, d) in ((-5.6, 0.0), (5.6, 0.0)):
             for z in (1.0, 1.9, 2.8):
