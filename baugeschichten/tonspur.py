@@ -38,8 +38,21 @@ def einst_laden(pfad):
 def bauen(folge):
     film, ordner = FOLGEN[folge]
     einst = einst_laden(film)
-    stimme = json.load(open(WURZEL / ordner / "stimme" / "stimme.json"))
+    unter = "stimme"
+    if (WURZEL / ordner / "sprecher.json").exists():         # am Stück gesprochen (aufnahme.py): fertige Spur nur bis zum Filmende mit Stille auffüllen
+        unter = json.load(open(WURZEL / ordner / "sprecher.json")).get("ordner", "stimme")
+    stimme = json.load(open(WURZEL / ordner / unter / "stimme.json"))
     sch = takt.schnitte(einst, stimme)
+    if stimme.get("durchgehend"):
+        if stimme.get("geschaetzt"):
+            print("ACHTUNG: Einstellungen %s sind noch nicht aufgenommen (stumm)" % stimme["geschaetzt"])
+        y, sr = sf.read(str(WURZEL / ordner / unter / stimme["datei"]), dtype="float32")
+        spur = np.zeros(int(round(sch[-1][1] * sr)), dtype=np.float32)
+        spur[:min(len(spur), len(y))] = y[:len(spur)]
+        ziel = WURZEL / ordner / unter / "stimme_voll.flac"
+        sf.write(str(ziel), spur, sr, subtype="PCM_24")
+        print("Sprechspur %.2f s, Spitze %.2f → %s" % (len(spur) / sr, float(np.abs(spur).max()), ziel.relative_to(WURZEL)))
+        return ziel
     sr = None
     spur = None
     for k, z in enumerate(stimme["zeilen"]):
