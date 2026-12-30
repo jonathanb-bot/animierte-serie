@@ -1,0 +1,21 @@
+{
+ "film": "blender/film_zebraschiff.py",
+ "ordner": "stimme4",
+ "figuren": {
+  "graumaler": {"stimme": "Umbriel", "stil": "Say this in German: a vain, elegant painter around forty, proud and very sure of himself, savouring every word"},
+  "admiral": {"stimme": "Alnilam", "stil": "Say this in German, shouting: a strict, round admiral around sixty, completely stunned and outraged, commanding voice"},
+  "kapitaen": {"stimme": "Fenrir", "stil": "Say this in German: a hectic submarine captain at the periscope, first sure, then more and more confused and faster"},
+  "koenig": {"stimme": "Iapetus", "stil": "Say this in German: a dignified, friendly king around fifty, calm, very sure, slightly lecturing"}
+ },
+ "bloecke": [
+  {"zeilen": [1, 6]},
+  {"zeilen": [7, 7], "wer": "graumaler"},
+  {"zeilen": [8, 9]},
+  {"zeilen": [10, 10], "wer": "admiral"},
+  {"zeilen": [11, 16]},
+  {"zeilen": [17, 17], "wer": "kapitaen"},
+  {"zeilen": [18, 20]},
+  {"zeilen": [21, 21], "wer": "koenig"},
+  {"zeilen": [22, 24]}
+ ]
+}

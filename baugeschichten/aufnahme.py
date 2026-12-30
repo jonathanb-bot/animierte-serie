@@ -14,7 +14,7 @@ Dazu gehört <folge>/sprecher.json:
 „bloecke“ darf fehlen: dann bilden die Erzählerzeilen zwischen zwei Figuren Blöcke zu höchstens 75 Wörtern, Figuren kommen aus "zeilen": {"9": "chef"}.
 
 Ergebnis: <ordner>/aufnahmen/bNN_vN.flac, <ordner>/stimme_spur.flac und <ordner>/stimme.json (Wortzeiten für blender/takt.py).
-Fehlen am Ende noch Blöcke (Tageslimit), werden ihre Zeiten geschätzt ("geschaetzt_ab"), damit das Bild schon rendern kann.
+Fehlen noch Blöcke (Tageslimit), werden ihre Zeiten geschätzt und die Einstellungen in "geschaetzt" gelistet; das Bild der anderen kann schon rendern.
 
 Kontingent: rund 10 Aufnahmen je Schlüssel, Modell und Tag, neu ab 9:00 Uhr. Der Erzähler geht nur mit Schlüssel 7. Schlüssel 2–6 mit
 gemini-3.8-flash-tts gehören dem Tageslauf Blockstadt (7:07): Figuren deshalb zuerst mit gemini-3.1-flash-tts-preview.
@@ -26,7 +26,6 @@ import base64
 import io
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -122,8 +121,8 @@ def figur(text, stimme, stil, versuche=8):
 
 def einst_zeilen(film):
     for k in ast.parse(open(HIER / film, encoding="utf-8").read()).body:
-        if isinstance(k, ast.Assign) and getattr(k.targets[0], "id", "") == "EINST":
-            return [" ".join(t.replace("**", "").split()) for _, _, t in ast.literal_eval(k.value)]
+        if isinstance(k, ast.Assign) and getattr(k.targets[0], "id", "") in ("EINST", "EINST_PLAN") and isinstance(k.value, ast.List):
+            return [" ".join(t.replace("**", "").replace("„", "").replace("“", "").split()) for _, _, t in ast.literal_eval(k.value)]
     raise SystemExit("EINST nicht gefunden in " + film)
 
 
@@ -214,14 +213,13 @@ def main():
     # beste Aufnahme je Block: Wortlaut zuerst, dann wenig Pausen und Tempo nahe 230 Wörter/min
     wahl_datei = aus / "aufnahmen" / "wahl.json"
     wahl = json.load(open(wahl_datei)) if wahl_datei.exists() else {}
-    teile, fehlt = [], None
+    teile, fehlt = [], []
     for k, (von, bis, wer) in enumerate(bl, 1):
         ds = sorted((aus / "aufnahmen").glob("b%02d_v*.flac" % k))
         if not ds:
-            fehlt = fehlt or k
+            fehlt.append(k)
+            teile.append((None, z[von - 1:bis]))
             continue
-        if fehlt:
-            raise SystemExit("Block %d fehlt, spätere Blöcke sind schon da: erst Block %d aufnehmen" % (fehlt, fehlt))
         text = " ".join(z[von - 1:bis])
         if str(k) not in wahl or not (aus / "aufnahmen" / wahl[str(k)]).exists() or len(ds) > wahl.get("_%d" % k, 0):
             m = []
@@ -236,18 +234,7 @@ def main():
     abst = {int(k): float(v) for k, v in cfg.get("abstand", {}).items()}
     info = A.zusammensetzen(teile, aus, luecke=cfg.get("luecke", 0.10), extra=abst)
     if fehlt:
-        ab, t = bl[fehlt - 1][0], info["dauer"] + 0.12
-        for i in range(ab - 1, len(z)):
-            t0, W = t, []
-            for x in z[i].split():
-                d = 0.055 * max(2, len(re.findall(r"[aeiouyäöü]+", x.lower())) * 2.6) + 0.02
-                W.append([round(t - t0, 3), round(t - t0 + d, 3), x])
-                t += d
-            info["zeilen"].append({"einstellung": i + 1, "text": z[i], "start": round(t0, 3), "dauer": round(t - t0, 3), "woerter": W})
-            t += 0.25
-        info["dauer"], info["geschaetzt_ab"] = round(t, 3), ab
-        json.dump(info, open(aus / "stimme.json", "w"), ensure_ascii=False, indent=1)
-        print("NOCH OFFEN ab Block %d (Einstellung %d): Zeiten geschätzt, später noch einmal aufrufen" % (fehlt, ab))
+        print("NOCH OFFEN: Block %s, Einstellungen %s sind geschätzt – später noch einmal aufrufen" % (fehlt, info["geschaetzt"]))
     for x in info["zeilen"]:
         print("%2d %6.2f–%6.2f  %s" % (x["einstellung"], x["start"], x["start"] + x["dauer"], x["text"][:95]))
     w = sum(len(x["woerter"]) for x in info["zeilen"])

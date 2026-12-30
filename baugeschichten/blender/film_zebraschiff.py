@@ -12,32 +12,54 @@ from werkzeug import F, AKTIV, sammlung, leer, vmisch, glatt, ein, anteil, misch
 import welt_meer as W
 
 # ======================= Einstellungen: (geplant von, bis, Text mit **Schlüsselwort**) =======================
+# Fassung 4 (30.12.): Text im Stil der viralen Vorbilder, am Stück gesprochen, Erzähler Stimme 2 „Kumpel“ (Jonathan: „2 Stimme am besten“),
+# Figurenstimmen wie in Fassung 3. Fassung 3 (freigegeben, eingeplant) steht in der Git-Geschichte und in stimme/.
 EINST_PLAN = [
-    (0.0, 3.6, "Du malst ein **Kriegsschiff** an wie ein **Zebra**. Mit Absicht."),
-    (3.6, 7.6, "Es ist April 1917. **U-Boote** versenken jeden Tag rund fünfzehn Schiffe."),
-    (7.6, 11.2, "Dein Admiral sucht die **Farbe**, die hilft. Zwei Maler, ein **Test**."),
-    (11.2, 14.8, "Ein U-Boot schießt mit **Übungstorpedos**. Wer getroffen wird, **verliert**."),
-    (14.8, 16.8, "Du bist der **jüngste** Maler am Hafen."),
-    (16.8, 19.4, "Dein Rivale streicht sein Schiff **grau** wie das Meer."),
+    (0.0, 3.6, "Wenn du ein **Kriegsschiff** anmalst wie ein **Zebra**, halten dich erst mal alle für komplett bescheuert."),
+    (3.6, 7.6, "Aber es ist April 1917, und **U-Boote** versenken jeden Tag rund fünfzehn Schiffe,"),
+    (7.6, 11.2, "also sucht dein Admiral die eine **Farbe**, die hilft: zwei Maler, ein **Test**."),
+    (11.2, 14.8, "Ein U-Boot schießt mit **Übungstorpedos** auf euch beide, und wer getroffen wird, ist **raus**."),
+    (14.8, 16.8, "Und du bist mit Abstand der **jüngste** Maler am ganzen Hafen."),
+    (16.8, 19.4, "Dein Rivale macht es wie jeder normale Mensch und streicht sein Schiff **grau** wie das Meer."),
     (19.4, 21.4, "„Mein Schiff ist **unsichtbar**!“"),
-    (21.4, 24.8, "Du nimmst Schwarz, Weiß, **Orange** und **Blau**. Kreuz und quer."),
-    (24.8, 27.6, "Dann kommt dein **Admiral**. Sein Gesicht wird **lila**."),
+    (21.4, 24.8, "Und du? Du nimmst Schwarz, Weiß, **Orange** und **Blau** und pinselst einfach kreuz und quer drüber."),
+    (24.8, 27.6, "Dann kommt dein **Admiral** um die Ecke, und sein Gesicht wird so **lila** wie Rotkohl."),
     (27.6, 29.8, "„Warum parkt hier ein **Zirkuszelt**?!“"),
-    (29.8, 32.0, "„Man **soll** es ja sehen, Herr Admiral.“"),
-    (32.0, 35.4, "Die Zeitung schreibt: halb **Kesselexplosion**, halb **Zugunglück**."),
-    (35.4, 38.8, "Der Rivale fährt zuerst. Graues Meer, graues Schiff. **Weg.**"),
-    (38.8, 42.0, "Dann kommt die **Sonne** raus. Und sein Schiff **raucht**."),
-    (42.0, 44.0, "**Klonk.** Volltreffer."),
-    (44.0, 46.6, "Jetzt du. Dich sieht **jeder**. Sofort."),
+    (29.8, 32.0, "„Man **soll** es ja sehen, Herr Admiral!“"),
+    (32.0, 35.4, "Und die Zeitung schreibt: halb **Kesselexplosion**, halb **Zugunglück**."),
+    (35.4, 38.8, "Also fährt erst mal dein Rivale raus: graues Meer, graues Schiff, zack, **weg**."),
+    (38.8, 42.0, "Doch dann kommt die **Sonne** raus, und sein Schiff qualmt wie ein alter **Grill**,"),
+    (42.0, 44.0, "und **klonk**: Volltreffer, mitten in die Seite."),
+    (44.0, 46.6, "Jetzt bist du dran, und dich sieht wirklich **jeder**. Sofort."),
     (46.6, 50.2, "„Es fährt nach **links**! Nein, nach **rechts**! Nein …“"),
-    (50.2, 54.0, "Ein Torpedo ist langsam. Man muss dahin zielen, wo das Schiff **gleich** ist."),
-    (54.0, 56.8, "Und das kann hier **keiner** sagen. **Daneben.**"),
-    (56.8, 60.0, "Sogar der **König** schaut durchs Rohr. Er war selbst Seemann."),
+    (50.2, 54.0, "Denn so ein Torpedo ist langsam, also muss man dahin zielen, wo das Schiff **gleich** ist."),
+    (54.0, 56.8, "Und genau das kann hier kein **Mensch** mehr sagen. **Daneben!**"),
+    (56.8, 60.0, "Sogar der **König** schaut durchs Rohr, und der war früher selbst Seemann."),
     (60.0, 62.0, "„Süd zu West. Ganz **klar**.“"),
-    (62.0, 64.0, "**Falsch.** Ostsüdost."),
-    (64.0, 68.6, "So fuhren im Ersten Weltkrieg über **viertausend** Schiffe. Jedes mit **eigenem** Muster."),
-    (68.6, 73.6, "Ob es half, weiß bis heute **keiner** genau. Aber die Versicherung gab **Rabatt**."),
+    (62.0, 64.0, "**Falsch**, Majestät: Ostsüdost!"),
+    (64.0, 68.6, "Glückwunsch, du Zebra-Maler: So fuhren im Ersten Weltkrieg über **viertausend** Schiffe, jedes mit **eigenem** Muster."),
+    (68.6, 73.6, "Ob es half, weiß bis heute **keiner** genau, aber die Versicherung gab **Rabatt**. Und jetzt folg mir, sonst streicht der Admiral dein Handy **grau**."),
 ]
+# Bildereignisse hängen an Wörtern: Einstellung → {Wortnummer in Fassung 3: Wort in Fassung 4 (und das wievielte)}
+WORT = {0: {8: "halten"}, 1: {5: "versenken", 9: "fünfzehn"}, 2: {7: "zwei", 9: "Test"}, 3: {2: "schießt", 8: "raus"},
+        7: {2: "Schwarz", 3: "Weiß", 4: "Orange", 6: "Blau", 7: "kreuz"}, 8: {3: "Admiral", 7: "lila"}, 12: {6: ("graues", 2), 8: "weg"}, 14: {0: "klonk"},
+        15: {2: "dich", 5: "Sofort"}, 17: {4: "also", 7: "zielen", 8: "wo", 9: "das", 11: "gleich"}, 18: {6: "Daneben"}, 21: {1: "Ostsüdost"},
+        23: {3: "weiß", 8: "aber", 10: "Versicherung", 12: "Rabatt"}}
+
+
+def wortnummer(i, k):
+    """Wortnummer aus Fassung 3 → Stelle desselben Bildereignisses im neuen Text"""
+    ziel = WORT.get(i, {}).get(k)
+    if ziel is None:
+        return k
+    ziel, n = ziel if isinstance(ziel, tuple) else (ziel, 1)
+    for j, x in enumerate(EINST_PLAN[i][2].replace("**", "").split()):
+        if x.strip("„“.,:!?").lower() == ziel.lower():
+            n -= 1
+            if n == 0:
+                return j
+    raise KeyError("%s fehlt in Einstellung %d" % (ziel, i))
+
 
 ALLE = ["Meer", "Hafen", "SchiffDu", "SchiffRiv", "Zivil", "Requisiten", "Tiefe", "UBInnen", "Atelier", "Strand", "Geleit", "Zeichen", "Menge", "Figuren"]
 M0 = Vector((900.0, 700.0, 0.0))          # offenes Meer, weit weg vom Hafen
@@ -280,7 +302,7 @@ def zustand(A, t):
     u = s / d
 
     def w(k):
-        return FILM.wort(i, k)
+        return FILM.wort(i, wortnummer(i, k))
     fig, K, Li = A["fig"], A["kam"], A["licht"]
     meer, S_du, S_riv = A["meer"], A["du_s"], A["riv_s"]
     figuren_aus(A)
@@ -471,7 +493,7 @@ def zustand(A, t):
         flug(K, (7.4, -0.6, 1.5), (px * 0.6 + 6.2 * 0.4, -4.6, 1.25), (6.35, -2.35, 1.32), (6.2, -4.6, 1.33), glatt(anteil(s, 0.15, w(7) + 0.3)), 30, 32, 2.0)
         if lila > 0.3:
             B.update()
-            k_ = f.kopf.matrix_world.translation
+            k_ = B.welt(f.kopf).translation
             for q, sd in zip(A["dampf"], (-1, 1)):
                 an(q)
                 q.setze(s, k_ + Vector((-sd * 0.29, 0.03, 0.03)), 0.16, 0.35, 0.6, t0=None, zug=(-sd * 1.05, 0, 0.5), gross=lila, schwer=-0.8, streck=0.3)
@@ -509,7 +531,7 @@ def zustand(A, t):
         fall = anteil(s, 0.95, 1.55)
         if 0 < fall < 1:
             B.update()
-            ziel = f.kopf.matrix_world.translation + Vector((0, 0, 0.42))
+            ziel = B.welt(f.kopf).translation + Vector((0, 0, 0.42))
             von = p + Vector((-0.9, -0.35, 0.15))
             zeige(A["klecks"].g, True)
             q = von.lerp(ziel, fall)
@@ -651,7 +673,7 @@ def zustand(A, t):
                       arm_l=(1.35, 0.4), haende=("faust", "zeigen"), neig=-0.06 * zeigt, huepf=0.04 * abs(math.sin(s * 10)))
             greife2d(f, 1, o + Vector((0.5, 1.75, 1.18)))
             sprecher(f, i, s)
-            mr = A["innen"].raeder[0].matrix_world.translation
+            mr = B.welt(A["innen"].raeder[0]).translation
             m2 = figur(A, "matrose", o + Vector((-1.3, 6.8, 0)), K, "schock", 0.3, arm_l=(1.2, 0.9), arm_r=(1.5 + 0.5 * math.sin(s * 14), 0.8 + 0.4 * math.cos(s * 14)), huepf=0.04 * abs(math.sin(s * 14)))
             for k, r in enumerate(A["innen"].raeder):
                 r.rotation_euler = (s * (6 if k % 2 else -7), 0, r.rotation_euler[2])
@@ -873,7 +895,7 @@ def hindernisse(A):
     return h
 
 
-FILM = B.Film("zebraschiff", EINST_PLAN, "folge02-zebraschiff", bauen, zustand, hindernisse, titelbild)
+FILM = B.Film("zebraschiff", EINST_PLAN, "folge02-zebraschiff", bauen, zustand, hindernisse, titelbild, stimme_ordner="stimme4", stimme_datei="zebra4_stimme.json")
 
 # Für rahmen_pruefen.py (gleiche Namen wie in film_museum.py)
 EINST, DAUER, DAUER_NEU = FILM.einst, FILM.dauer, FILM.dauer

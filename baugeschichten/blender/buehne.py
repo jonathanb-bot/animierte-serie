@@ -46,6 +46,9 @@ def render_einstellungen(sc, skala=None, samples=None):
         e.ray_tracing_options.resolution_scale = '2'
     except Exception:
         pass
+    if os.environ.get("SCHNELL"):      # Vorschau nur für den Bildaufbau (Container ohne Grafikkarte)
+        for k, v in (("use_raytracing", False), ("use_fast_gi", False), ("shadow_ray_count", 1), ("shadow_step_count", 1), ("shadow_resolution_scale", 0.25)):
+            setattr(e, k, v)
     sc.view_settings.view_transform = 'Standard'
     try:
         sc.view_settings.look = 'None'
@@ -197,14 +200,30 @@ def update():
     bpy.context.view_layer.update()
 
 
+def welt(ob):
+    """Weltmatrix aus der Elternkette selbst rechnen: spart je Bild mehrere Aktualisierungen der ganzen Szene (je 0,1–0,3 s)."""
+    m = ob.matrix_basis.copy()
+    p = ob.parent
+    while p is not None:
+        m = p.matrix_basis @ ob.matrix_parent_inverse @ m
+        ob, p = p, p.parent
+    return m
+
+
 def setz(ob, h):
     if ob.hide_render != h:
         ob.hide_render = h
 
 
+_KINDER = {}   # Unterobjekte je Gruppe (children_recursive sucht jedes Mal alle Objekte der Szene ab)
+
+
 def zeige(ob, an=True):
     SOLL[ob] = not an
-    for o in ob.children_recursive:
+    k = _KINDER.get(ob)
+    if k is None:
+        k = _KINDER[ob] = list(ob.children_recursive)
+    for o in k:
         SOLL[o] = not an
 
 
@@ -225,9 +244,8 @@ def szenen(alle, an):
 
 def greife2d(fig, seite, ziel, beuge_aussen=True):
     """2D-IK in der Figurenebene: Hand der Seite (+1 = Bildrechts/l, -1 = Bildlinks/r) zum Weltpunkt ziel."""
-    update()
     sp, el, ha = fig.arme[0 if seite < 0 else 1]
-    lokal = fig.becken.matrix_world.inverted() @ Vector(ziel)
+    lokal = welt(fig.becken).inverted() @ Vector(ziel)
     dx, dz = lokal.x - sp.location.x, lokal.z - sp.location.z
     l1, l2 = 0.42, 0.45
     d = max(1e-4, min(l1 + l2 - 1e-4, math.hypot(dx, dz)))
@@ -243,8 +261,7 @@ def greife2d(fig, seite, ziel, beuge_aussen=True):
 
 
 def hand_welt(fig, seite):
-    update()
-    return fig.arme[0 if seite < 0 else 1][2].matrix_world.translation.copy()
+    return welt(fig.arme[0 if seite < 0 else 1][2]).translation.copy()
 
 
 def figur(A, nm, pos, kam, ausdruck="neutral", blick=0.0, **pose):
@@ -292,11 +309,11 @@ UT_HOEHEN = [0.70, 0.765, 0.635, 0.57, 0.50, 0.44, 0.38, 0.32, 0.26, 0.20, 0.14]
 class Film:
     """Eine Folge: Takt nach der Stimme, Bilder, Untertitel."""
 
-    def __init__(self, name, einst, folge_ordner, bauen, zustand, hindernisse=None, titelbild=None):
+    def __init__(self, name, einst, folge_ordner, bauen, zustand, hindernisse=None, titelbild=None, stimme_ordner="stimme", stimme_datei="stimme.json"):
         self.name, self.bauen, self.zustand, self.titelbild = name, bauen, zustand, titelbild
         self.hindernisse = hindernisse        # Funktion A → Liste von Objekten, die kein Untertitel verdecken darf
         self.aus = os.environ.get("AUS", os.path.join(HIER, "ausgabe_" + name))
-        self.stimme = takt.stimme_laden(HIER, folge_ordner)
+        self.stimme = takt.stimme_laden(HIER, folge_ordner, stimme_ordner, stimme_datei)
         self.schnitte = takt.schnitte(einst, self.stimme)
         # Ab hier zählt nur noch die Zeit im fertigen Video: eine Einstellung ist genau so lang wie ihre Zeile (+ Lücke)
         self.einst = [(a, b, txt) for (a, b, _), (_, _, txt) in zip(self.schnitte, einst)]
@@ -510,8 +527,19 @@ class Film:
             t = (fr - 1) / FPS
             tz = time.time()
             self.stelle(A, t)
+            if os.environ.get("TROCKEN"):      # nur rechnen, nicht rendern: findet Programmfehler in Sekunden
+                update()
+                continue
             sc.frame_current = fr
             sc.render.filepath = ziel
             bpy.ops.render.render(write_still=True)
             print("BILD %d t=%.2f %.1f s" % (fr, t, time.time() - tz), flush=True)
+            if nur and len(bilder) <= 150:          # Probebilder: kleine JPG-Kopie für die Durchsicht
+                kl = os.path.join(self.aus, "klein")
+                os.makedirs(kl, exist_ok=True)
+                im = bpy.data.images.load(ziel)
+                im.scale(540, 960)
+                im.filepath_raw, im.file_format = os.path.join(kl, "%s_%04d.jpg" % (self.name, fr)), 'JPEG'
+                im.save()
+                bpy.data.images.remove(im)
         print("FERTIG %.1f s" % (time.time() - t0))

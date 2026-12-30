@@ -13,11 +13,11 @@ MIN_EINST = 2.0     # kürzeste Einstellung (Format: Kamera alle 2–4 s)
 ENDE_HALTEN = 1.2   # letzte Einstellung steht nach dem letzten Wort noch so lange
 
 
-def stimme_laden(hier, folge_ordner):
+def stimme_laden(hier, folge_ordner, unter="stimme", datei="stimme.json"):
     """stimme.json neben dem Skript (iMac) oder im Repo unter baugeschichten/<folge_ordner>/stimme/."""
     if os.environ.get("OHNE_STIMME"):
         return None
-    for p in (os.path.join(hier, "stimme.json"), os.path.join(hier, "..", folge_ordner, "stimme", "stimme.json")):
+    for p in (os.path.join(hier, datei), os.path.join(hier, "..", folge_ordner, unter, "stimme.json")):
         if os.path.exists(p):
             with open(p) as f:
                 return json.load(f)

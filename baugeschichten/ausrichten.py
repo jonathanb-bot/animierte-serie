@@ -84,27 +84,47 @@ def grenzen(y, sr=SR, unter=34.0):
     return max(0, an[0] * h - int(0.02 * sr)), min(len(y), (an[-1] + 1) * h + int(0.06 * sr))
 
 
+def schaetzen(zs):
+    """Wortzeiten eines Blocks, der noch nicht aufgenommen ist (rund 230 Wörter je Minute): [[a, b], …], Dauer"""
+    t, wz = 0.0, []
+    for z in zs:
+        for x in z.replace("**", "").split():
+            d = 0.055 * max(2, len(re.findall(r"[aeiouyäöü]+", x.lower())) * 2.6) + 0.02
+            wz.append([t, t + d])
+            t += d
+        t += 0.25
+    return wz, t - 0.25
+
+
 def zusammensetzen(bloecke, ziel, luecke=0.10, vorlauf=0.04, extra=None):
     """bloecke: [(wav, [zeilen])]; luecke = Stille zwischen zwei Blöcken; extra = {Zeilennummer: s} zusätzliche Stille vor dieser Zeile
-    (nur an Blockgrenzen möglich)."""
+    (nur an Blockgrenzen möglich). wav = None: Block fehlt noch, Zeiten werden geschätzt (stumm)."""
     import soundfile as sf
     ziel = Path(ziel)
     ziel.mkdir(parents=True, exist_ok=True)
-    spur, zeilen, t, nr = [], [], vorlauf, 0
+    spur, zeilen, t, nr, geschaetzt = [], [], vorlauf, 0, []
     spur.append(np.zeros(int(vorlauf * SR), np.float32))
     for k, (wav, zs) in enumerate(bloecke):
-        y = laden(wav)
-        a, b = grenzen(y)
-        y = y[a:b]
+        if wav is None:
+            wz, dauer = schaetzen(zs)
+            y = np.zeros(int(dauer * SR), np.float32)
+            geschaetzt += list(range(nr + 1, nr + 1 + len(zs)))
+        else:
+            y = laden(wav)
+            a, b = grenzen(y)
+            y = y[a:b]
         if k:
             p = luecke + (extra or {}).get(nr, 0.0)
             spur.append(np.zeros(int(p * SR), np.float32))
             t += int(p * SR) / SR
-        y16 = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "16000", "-f", "f32le", "-"],
-                             input=y.tobytes(), capture_output=True).stdout
         woerter = [w for z in zs for w in z.replace("**", "").split()]
-        wz, gleich = wortzeiten(woerter, erkennen(np.frombuffer(y16, np.float32).copy()), len(y) / SR)
-        print("Block %d: %.1f s, %d Wörter, %d %% erkannt" % (k + 1, len(y) / SR, len(woerter), round(100 * gleich)), flush=True)
+        if wav is None:
+            print("Block %d: fehlt noch, geschätzt %.1f s" % (k + 1, len(y) / SR), flush=True)
+        else:
+            y16 = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "16000", "-f", "f32le", "-"],
+                                 input=y.tobytes(), capture_output=True).stdout
+            wz, gleich = wortzeiten(woerter, erkennen(np.frombuffer(y16, np.float32).copy()), len(y) / SR)
+            print("Block %d: %.1f s, %d Wörter, %d %% erkannt" % (k + 1, len(y) / SR, len(woerter), round(100 * gleich)), flush=True)
         i = 0
         for z in zs:
             n = len(z.replace("**", "").split())
@@ -119,5 +139,7 @@ def zusammensetzen(bloecke, ziel, luecke=0.10, vorlauf=0.04, extra=None):
     y = np.concatenate(spur)
     sf.write(str(ziel / "stimme_spur.flac"), y, SR, subtype="PCM_24")
     info = {"durchgehend": True, "datei": "stimme_spur.flac", "dauer": round(len(y) / SR, 3), "zeilen": zeilen}
+    if geschaetzt:
+        info["geschaetzt"] = geschaetzt          # diese Einstellungen erst nach der Aufnahme endgültig rendern
     json.dump(info, open(ziel / "stimme.json", "w"), ensure_ascii=False, indent=1)
     return info
