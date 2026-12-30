@@ -47,10 +47,10 @@ def zettel(b=750, h=1050):
         if w: d.line((76, y - 4, 98, y + 22), fill="#d4342a", width=13); d.line((96, y + 22, 148, y - 46), fill="#d4342a", width=13)
         d.text((165, y), a, font=f, fill="#1d1f24", anchor="lm")
     d.line((60, 560, b - 60, 560), fill="#1d1f24", width=5)
-    mi(640, "Bitte zahlen:", f); mi(765, "110.000", fo("Montserrat-Black.ttf", 150), "#d4342a"); mi(890, "MARK", fo("Montserrat-Black.ttf", 96), "#d4342a")
-    st = Image.new("RGBA", (420, 150), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rounded_rectangle((8, 8, 411, 141), 20, outline=(40, 90, 170, 205), width=9)
-    sd.text((210, 75), "AUTSCH", font=fo("Montserrat-Black.ttf", 74), fill=(40, 90, 170, 205), anchor="mm"); st = st.rotate(9, expand=True, resample=Image.BICUBIC)
-    im.paste(st, (290, 905), st)
+    mi(632, "Bitte zahlen: über", f); mi(752, "110.000", fo("Montserrat-Black.ttf", 150), "#d4342a"); d.text((62, 905), "MARK", font=fo("Montserrat-Black.ttf", 96), fill="#d4342a", anchor="lm")
+    st = Image.new("RGBA", (340, 122), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rounded_rectangle((6, 6, 333, 115), 18, outline=(40, 90, 170, 205), width=8)
+    sd.text((170, 61), "AUTSCH", font=fo("Montserrat-Black.ttf", 60), fill=(40, 90, 170, 205), anchor="mm"); st = st.rotate(9, expand=True, resample=Image.BICUBIC)
+    im.paste(st, (372, 838), st)
     return im
 
 
@@ -70,10 +70,30 @@ def schild100(b=1332, h=372):
     d.text((b / 2, h / 2 - 6), "100 METER", font=fo("Montserrat-Black.ttf", 196), fill="#d4342a", anchor="mm"); return im
 
 
+def waage(g=1400):
+    """Zifferblatt der Hängewaage: 0 bis 20.000 Tonnen auf einem 270-Grad-Bogen (0 unten links)."""
+    im = Image.new("RGB", (g, g), "#fffdf2"); d = ImageDraw.Draw(im); c = g / 2
+    for k in range(0, 101):
+        a = math.radians(-135 + 2.7 * k); gross = k % 25 == 0; mittel = k % 5 == 0
+        r1, r0 = c * 0.93, c * (0.76 if gross else 0.82 if mittel else 0.87)
+        d.line((c + r0 * math.sin(a), c - r0 * math.cos(a), c + r1 * math.sin(a), c - r1 * math.cos(a)), fill="#1d1f24", width=22 if gross else 11 if mittel else 5)
+    f = fo("Montserrat-Black.ttf", 118)
+    for k, t in enumerate(("0", "5.000", "10.000", "15.000", "20.000")):
+        a = math.radians(-135 + 67.5 * k); r = c * (0.60 if k in (0, 4) else 0.50 if k in (1, 3) else 0.64)
+        d.text((c + r * math.sin(a), c - r * math.cos(a)), t, font=f, fill="#1d1f24", anchor="mm")
+    d.text((c, c * 1.86), "TONNEN", font=fo("Montserrat-Black.ttf", 130), fill="#d4342a", anchor="mm")
+    return im
+
+
+def banner72(b=2400, h=366):
+    im = Image.new("RGB", (b, h), "#fffdf2"); d = ImageDraw.Draw(im); d.rectangle((0, 0, b, 26), fill="#2f7fc4"); d.rectangle((0, h - 27, b, h), fill="#2f7fc4")
+    d.text((b / 2, h / 2 - 4), "OLYMPIA 1972", font=fo("Montserrat-Black.ttf", 268), fill="#1d3f73", anchor="mm"); return im
+
+
 if __name__ == "__main__":
     os.makedirs(Z, exist_ok=True)
-    logo().save(Z + "/bmw_logo.png"); stoff().save(Z + "/bmw_logo_stoff.png"); zettel().save(Z + "/strafzettel.png"); klappe().save(Z + "/filmklappe.png"); schild100().save(Z + "/schild100.png")
+    logo().save(Z + "/bmw_logo.png"); stoff().save(Z + "/bmw_logo_stoff.png"); zettel().save(Z + "/strafzettel.png"); klappe().save(Z + "/filmklappe.png"); schild100().save(Z + "/schild100.png"); waage().save(Z + "/waage.png"); banner72().save(Z + "/banner72.png")
     b = Image.new("RGB", (1640, 420), "#8899aa"); x = 10
-    for n in ("bmw_logo", "bmw_logo_stoff", "strafzettel", "filmklappe"):
+    for n in ("strafzettel", "waage", "banner72"):
         i = Image.open(Z + "/%s.png" % n); i.thumbnail((500, 400)); b.paste(i, (x, 10)); x += i.size[0] + 15
     b.save("/tmp/claude-0/s/599339812815/scratchpad/neu2/bmw_bilder.jpg")

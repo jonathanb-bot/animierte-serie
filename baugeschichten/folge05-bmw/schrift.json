@@ -1,4 +1,9 @@
-{"stil": "mitte", "karten": [],
+{"stil": "mitte", "karten": [
+ {"zeile": 10, "wort": "16.800", "worte": 2, "zahl": "16.800", "text": "TONNEN"},
+ {"zeile": 10, "wort": "12.000", "worte": 2, "zahl": "12.000", "text": "AUTOS", "dreh": 2},
+ {"zeile": 11, "wort": "99", "worte": 3, "zahl": "99,50", "text": "METER"},
+ {"zeile": 13, "wort": "110.000", "worte": 2, "zahl": "110.000", "text": "MARK", "runter": -0.19}
+],
  "ersetzen": {"99 Meter 50": "99,50 Meter"},
  "hoehen": {"13:kassierst": 0.5, "15": 0.575, "16": 0.5},
  "knopf": {"zeile": 16, "auf": "folg", "druck": "bauen", "y": 0.30}

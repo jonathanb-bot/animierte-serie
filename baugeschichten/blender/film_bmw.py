@@ -800,22 +800,25 @@ def bauen():
     A["eis"] = eiszapfen(M, g)
     # 6) Autos statt Etagen
     g = gruppe("autoturm")
-    # Autos liegen quer (Seitenansicht mit Rädern und Fenstern), damit man sie sofort als Autos erkennt
-    A["autoringe"] = []
+    # Parkdecks wie im Autoturm: Autos quer auf dünnen Platten, keins steckt im anderen
+    A["autoringe"], A["decks"] = [], []
     rnd = random.Random(9)
-    gr, lage = 1.25, 2.02
+    gr, lage, m = 1.12, 2.06, 7
+    dz4 = Netz()
+    for k in range(4):
+        dz4.prisma(lappen_flaeche(k, R + 0.12), -0.2, -0.02, 0, 0, 0)
+    deck = dz4.mesh("Deck", [M["alu"]])
     for z in range(int(N_ET * EH / lage)):
         orte, farben = [], []
         for (cx, cy, a) in LAPPEN:
-            m = 8
             for i in range(m):
                 w = a - ALPHA + 2 * ALPHA * (i + 0.5 + (0.45 if z % 2 else 0.0)) / m
                 if w > a + ALPHA - 0.12:
                     continue
-                orte.append((cx + (R - 1.15) * math.cos(w), cy + (R - 1.15) * math.sin(w), 0, w + (0 if rnd.random() < 0.5 else math.pi) + rnd.uniform(-0.03, 0.03), gr))
+                orte.append((cx + (R - 1.1) * math.cos(w), cy + (R - 1.1) * math.sin(w), 0, w + (0 if rnd.random() < 0.5 else math.pi), gr))
                 farben.append(rnd.choice(AUTOFARBEN))
-        o = viele("AutoRing%d" % z, am, orte, farben=farben, parent=g)
-        A["autoringe"].append(o)
+        A["autoringe"].append(viele("AutoRing%d" % z, am, orte, farben=farben, parent=g))
+        A["decks"].append(objekt("Deck%d" % z, deck, g))
     # 7) Frauenkirche und Höhenlinie
     g = gruppe("kirche", (-66, 26, 0))
     g.rotation_euler = (0, 0, math.radians(24))
@@ -870,6 +873,75 @@ def bauen():
             fz.flaeche([(x0, y0, z0), (x0, y1, z0), (x1, y1, z1), (x1, y0, z1)], k)
         fz.flaeche([(x, y1, z) for x, z in reversed(pk)], k)
     fz.ob("Pfeil", [M["gelb"], M["schwarz"]], g)
+    g = gruppe("geist")             # Vorschau der obersten Etage (Szene 6)
+    gm = matt("Geist", "#ffd23c", 0.6, 0.1, nebel=False, leucht=0.35)
+    [n for n in gm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0].inputs['Alpha'].default_value = 0.42
+    gm.surface_render_method = 'BLENDED'
+    gz = Netz()
+    for k in range(4):
+        gz.prisma(lappen_flaeche(k, R + 0.3), 0.0, EH, 0, 0, 0)
+    gz.ob("GeistEtage", [gm], g)
+    # Hängewaage (Szene 10)
+    g = gruppe("waage")
+    WR = 15.0
+    wz = Netz()
+    seg = 72
+    kr = [(math.cos(2 * math.pi * i / seg), math.sin(2 * math.pi * i / seg)) for i in range(seg)]
+    wz.flaeche([(WR * x, -2.0, WR * z) for x, z in kr], 0, [(0.5 + x / 2, 0.5 + z / 2) for x, z in kr])
+    for i in range(seg):
+        (x0, z0), (x1, z1) = kr[i], kr[(i + 1) % seg]
+        for (r0, y0), (r1, y1) in (((WR, -2.0), (WR, -3.0)), ((WR, -3.0), (WR + 1.7, -3.0)), ((WR + 1.7, -3.0), (WR + 1.7, 2.4))):
+            wz.flaeche([(r0 * x0, y0, r0 * z0), (r0 * x1, y0, r0 * z1), (r1 * x1, y1, r1 * z1), (r1 * x0, y1, r1 * z0)], 1)
+    wz.flaeche([((WR + 1.7) * x, 2.4, (WR + 1.7) * z) for x, z in reversed(kr)], 1)
+    wz.quader(-2.2, 2.2, -1.6, 1.6, WR + 1.2, WR + 5.0, 2)
+    wz.stange((0, 0, WR + 4.5), (0, 0, 420), 0.75, 12, 3)
+    wz.quader(-1.7, 1.7, -1.4, 1.4, -WR - 4.4, -WR - 1.0, 2)
+    haken = [(3.4 * math.sin(a), 0, -WR - 8.2 + 3.4 * math.cos(a)) for a in [math.radians(300) * k / 18 for k in range(19)]]
+    for p, q in zip(haken, haken[1:]):
+        wz.stange(p, q, 0.85, 10, 2)
+    A["waage"] = wz.ob("Waage", [bildmat("WaageBild", os.path.join(BILDER, "waage.png"), 0.7, 0.1, leucht=0.12), M["rot"], M["schwarz"], M["aludunkel"]], g)
+    oz = Netz()                      # Öse auf dem Kern, in die der Haken greift
+    bogen = [(0, 2.7 * math.cos(a), OBEN + 7.6 + 2.7 * math.sin(a) + 0.6) for a in [math.radians(-20 + 220 * k / 16) for k in range(17)]]
+    for p, q in zip(bogen, bogen[1:]):
+        oz.stange(p, q, 0.6, 10, 0)
+    oz.ob("Oese", [M["aludunkel"]], gruppe("oese"))
+    zz3 = Netz()
+    zz3.flaeche([(-0.75, -2.7, -3.2), (0.75, -2.7, -3.2), (0.16, -2.7, 11.2), (-0.16, -2.7, 11.2)], 0)
+    zz3.stange((0, -3.0, 0), (0, -2.2, 0), 1.6, 24, 1)
+    A["zeiger"] = zz3.ob("Zeiger", [M["rot"], M["schwarz"]], g)
+    # Flugzeug mit Banner „OLYMPIA 1972“ (Szene 12)
+    g = gruppe("flieger")
+    fl = Netz()
+    fl.stange((0, 0, 0), (15, 0, 0), 1.7, 16, 0)
+    fl.stange((-2.2, 0, 0), (0.1, 0, 0), 1.35, 16, 1)
+    fl.stange((14.8, 0, 0.1), (21.5, 0, 0.6), 0.95, 12, 0)
+    fl.quader(2.6, 7.6, -14.5, 14.5, 1.75, 2.25, 1)
+    fl.quader(18.6, 21.6, -4.6, 4.6, 0.7, 1.05, 1)
+    fl.flaeche([(17.6, 0.2, 0.9), (21.8, 0.2, 0.9), (22.0, 0.2, 5.4), (19.8, 0.2, 5.4)], 1)
+    fl.flaeche([(17.6, -0.2, 0.9), (19.8, -0.2, 5.4), (22.0, -0.2, 5.4), (21.8, -0.2, 0.9)], 1)
+    fl.quader(3.4, 6.9, -1.25, 1.25, 1.2, 1.8, 2)
+    for y in (-6.5, 6.5):
+        fl.stange((5.0, y, 1.8), (4.8, y * 0.22, -0.9), 0.14, 6, 3)
+    for y in (-2.0, 2.0):
+        fl.stange((3.0, y, -3.3), (3.6, y * 0.4, -1.0), 0.18, 6, 3)
+        fl.stange((3.0, y - 0.3, -3.3), (3.0, y + 0.3, -3.3), 0.85, 14, 3)
+    fl.stange((21.0, 0, 0.6), (36.0, 0, 0.4), 0.12, 6, 3)
+    fl.stange((36.0, 0, 0.4), (39.0, 0, 9.0), 0.16, 6, 3)
+    fl.stange((36.0, 0, 0.4), (39.0, 0, -9.0), 0.16, 6, 3)
+    A["flugzeug"] = fl.ob("Flugzeug", [M["creme"], M["rot"], M["glas"], M["schwarz"]], g)
+    pz = Netz()
+    for i in range(3):
+        a = 2 * math.pi * i / 3
+        c, s_ = math.cos(a), math.sin(a)
+        pz.flaeche([(-2.4, -0.35 * s_, 0.35 * c), (-2.4, 4.2 * c - 0.35 * s_, 4.2 * s_ + 0.35 * c), (-2.4, 4.2 * c + 0.35 * s_, 4.2 * s_ - 0.35 * c), (-2.4, 0.35 * s_, -0.35 * c)], 0)
+        pz.flaeche([(-2.38, 0.35 * s_, -0.35 * c), (-2.38, 4.2 * c + 0.35 * s_, 4.2 * s_ - 0.35 * c), (-2.38, 4.2 * c - 0.35 * s_, 4.2 * s_ + 0.35 * c), (-2.38, -0.35 * s_, 0.35 * c)], 0)
+    A["propeller"] = pz.ob("Propeller", [M["schwarz"]], g)
+    BL, BH = 118.0, 18.0
+    bz = Netz()
+    welle = lambda u: 1.5 * math.sin(u * 13) * u
+    bz.gitter(lambda u, v: (39 + BL * u, welle(u), (v - 0.5) * BH + 0.8 * math.sin(u * 9) * u), 60, 2, 0)
+    bn = bildmat("Banner72", os.path.join(BILDER, "banner72.png"), 0.85, 0.05, leucht=0.10)
+    A["banner"] = bz.ob("Banner", [bn], g)
     g = gruppe("auspuff")
     rauch = wolkenmat("Rauch", "#eef2f5", "#a9b6c1")
     A["puff2"] = []
@@ -1000,12 +1072,29 @@ def studio(M, g):
     tz = Netz()
     tz.flaeche([(-0.035, -0.135, 1.42), (0.035, -0.135, 1.42), (0.06, -0.142, 1.08), (0, -0.142, 1.0), (-0.06, -0.142, 1.08)], 0)
     tz.ob("Krawatte", [M["rot"]], b)
+    # „komplett irre“: Er tippt sich an die Schläfe, daneben dreht sich eine Spirale
+    S["chef_netze"] += (person_mesh("ChefIrre", M["schwarz"], None, arme=(0, "weg")),)
+    v = S["vogel"] = leer("Vogel", b)
+    az = Netz()
+    az.stange((0.27, 0, 1.42), (0.60, -0.10, 1.34), 0.052, 8, 0)
+    az.ob("Oberarm", [M["schwarz"]], v)
+    S["unterarm"] = leer("Unterarm", v, (0.60, -0.10, 1.34))
+    az = Netz()
+    az.stange((0, 0, 0), (-0.36, -0.04, 0.33), 0.050, 8, 0)
+    az.stange((-0.36, -0.04, 0.33), (-0.44, -0.03, 0.36), 0.030, 8, 0)
+    az.ob("UnterarmM", [M["schwarz"]], S["unterarm"])
+    sp = Netz()
+    n = 64
+    kurve = [((0.05 + 0.27 * k / n) * math.cos(2 * math.pi * 2.6 * k / n), 0, (0.05 + 0.27 * k / n) * math.sin(2 * math.pi * 2.6 * k / n)) for k in range(n + 1)]
+    for p, q in zip(kurve, kurve[1:]):
+        sp.stange(p, q, 0.030, 8, 0)
+    S["spirale"] = sp.ob("Spirale", [matt("SpiraleRot", "#d8332b", 0.7, 0.2, nebel=False, leucht=0.25)], g)
     return S
 
 
 # ======================= Zeit =======================
 ALLE = ["tuerme", "bohrung", "klee", "leine", "studio", "kern", "kreuz", "seile", "kran", "etagen", "attika", "attika2", "boden_etage", "arbeiter", "liege", "maler", "eis", "autoturm",
-        "kirche", "linie", "logos", "verbot", "olympia", "tuecher", "zettel", "muesli", "haeuschen", "pfeil", "auspuff"]
+        "kirche", "linie", "logos", "verbot", "olympia", "tuecher", "zettel", "muesli", "haeuschen", "pfeil", "auspuff", "geist", "waage", "oese", "flieger"]
 
 
 def an(A, *namen):
@@ -1066,7 +1155,8 @@ def zustand(A, t):
     A["etagen"][0].data = A["etage_normal"]
     hz = A["kreuz"].location
     A["kreuz"].location, A["kreuz"].rotation_euler = (0, 0, OBEN + 1.6), (0, 0, 0)
-    A["g"]["kern"].location = (0, 0, 0)
+    for n in ("kern", "kreuz", "seile"):
+        A["g"][n].location, A["g"][n].rotation_euler = (0, 0, 0), (0, 0, 0)
     A["g"]["attika"].location = (0, 0, OBEN)
     A["g"]["etagen"].location = (0, 0, 0)
     A["g"]["logos"].location = (0, 0, OBEN + 4.9)
@@ -1161,7 +1251,15 @@ def zustand(A, t):
         nein = math.sin((t - S(4)) * 11) * (0.5 if irre < 1 else 0.0)
         jubelt = t > ja - 0.05
         huepf = abs(math.sin((t - ja) * 10)) * 0.8 if jubelt else 0          # „Ja“: Arme hoch und hüpfen
-        Q["chef_m"].data = Q["chef_netze"][1 if jubelt else 0]
+        zeigt = t < W(4, "also") + 0.05                                       # zeigt dir den Vogel
+        Q["chef_m"].data = Q["chef_netze"][1 if jubelt else 2 if zeigt else 0]
+        zeig(Q["vogel"], zeigt)
+        Q["unterarm"].rotation_euler = (0, math.radians(7) * (0.5 + 0.5 * math.sin((t - S(4)) * 21)), 0)     # tippt an die Schläfe
+        sg = feder(anteil(t, S(4) + 0.10, S(4) + 0.38)) * (1 - glatt(anteil(t, W(4, "also") - 0.12, W(4, "also") + 0.05)))
+        zeig(Q["spirale"], sg > 0.02)
+        Q["spirale"].scale = (4.6 * max(0.02, sg),) * 3
+        Q["spirale"].location = (0.5 + 4.6 * 0.66, -44.2, 0.45 + 4.6 * 1.98)
+        Q["spirale"].rotation_euler = (0, -7.5 * (t - S(4)), 0)
         Q["hut"].location.z = 0.10 * abs(math.sin((t - ja) * 10 - 0.5)) if jubelt else 0.0
         c.location = (0.5, -43.5, 0.45 + huepf)
         dreh = mischen(math.radians(6), math.radians(184), glatt(anteil(t, b0 - 0.9, b0 - 0.3)) * (1 - glatt(anteil(t, ja - 0.55, ja - 0.1))))
@@ -1187,12 +1285,23 @@ def zustand(A, t):
         for o in A["seile"]:
             o.scale.z = 1 + 84 * s
         FAHRT[6].setze(K, t)
+        # „falsch rum“: Der Kern springt hoch, dreht sich um und landet auf dem Kreuz, dann wieder zurück (Kamera bleibt ruhig)
         fr = W(6, "falsch")
-        r = glatt(anteil(t, fr - 0.22, fr + 0.24)) * (1 - glatt(anteil(t, fr + 0.72, fr + 1.16)))
-        if r > 0:
-            K.setze(K.pos.copy(), K.ziel, K.cd.lens, roll=math.pi * r)
+        u1, u2 = anteil(t, fr - 0.26, fr + 0.22), anteil(t, fr + 0.76, fr + 1.20)
+        if u1 > 0 and u2 < 1:
+            w = math.pi * (glatt(u1) + glatt(u2))
+            az = math.atan2(K.pos.x, -K.pos.y)
+            Rm = Matrix.Rotation(w, 3, Vector((math.sin(az), -math.cos(az), 0)))
+            C = Vector((0, 0, 48.0))
+            hub = 26 * math.sin(math.pi * glatt(u1)) + 26 * math.sin(math.pi * glatt(u2))
+            s1 = t - (fr + 0.22)
+            if s1 > 0 and u2 <= 0:            # kleiner Nachfederer nach der Landung
+                hub += 3.0 * abs(math.sin(s1 * 13)) * math.exp(-s1 * 7)
+            for n in ("kern", "kreuz", "seile"):
+                A["g"][n].location = C + Vector((0, 0, hub)) - Rm @ C
+                A["g"][n].rotation_euler = Rm.to_euler()
         # Pfeil zeigt auf den leeren Platz ganz oben: Da kommt die erste Etage hin
-        ob = fr + 1.12                 # erst wenn das Bild wieder richtig herum steht
+        ob = fr + 1.10                 # erst wenn der Kern wieder richtig herum steht
         if t > ob:
             zeig(A["g"]["pfeil"], True)
             q = feder(anteil(t, ob, ob + 0.32), 1.6)
@@ -1201,6 +1310,9 @@ def zustand(A, t):
             A["g"]["pfeil"].scale = (0.78,) * 3
             A["g"]["pfeil"].location = re * (D + R - 4.5 + hin + 60 * (1 - q)) + Vector((0, 0, etagen_z(0) + 1.8))
             A["g"]["pfeil"].rotation_euler = (0, 0, math.atan2(K.pos.x, -K.pos.y))
+            zeig(A["g"]["geist"], True)            # durchsichtige Vorschau der obersten Etage
+            A["g"]["geist"].scale = (q, q, max(0.05, q))
+            A["g"]["geist"].location = (0, 0, etagen_z(0))
 
     elif t < S(8):    # ---------- 7: erste Etage am Boden, dann am Kern hoch ----------
         an(A, "kern", "kreuz", "seile", "kran", "boden_etage", "arbeiter", "liege")
@@ -1266,7 +1378,7 @@ def zustand(A, t):
 
     elif t < S(11):   # ---------- 10: hängt in der Luft, 12.000 Autos ----------
         au = W(10, "so") - 0.05
-        an(A, "kern", "kreuz", "seile", "etagen", "autoturm")
+        an(A, "kern", "kreuz", "seile", "etagen", "autoturm", "waage", "oese")
         nr = len(A["autoringe"])
         hs = fertig_turm()
         ende = W(10, "Autos") - 0.05
@@ -1286,7 +1398,24 @@ def zustand(A, t):
             q = feder(u, 2.2)
             o.scale = (0.8 + 0.2 * q, 0.8 + 0.2 * q, 1)
             o.rotation_euler = (0, 0, 0)
+            zeig(A["decks"][z], u > 0)
+            A["decks"][z].location.z, A["decks"][z].scale = ziel_z, o.scale
         FAHRT[10].setze(K, t)
+        # Hängewaage: kommt von oben, der Zeiger schlägt auf 16.800 Tonnen aus; bei den Autos bleibt er stehen (gleich schwer)
+        w0, w1 = S(10) + 0.12, W(10, "16.800")
+        q = plumps(anteil(t, w0 - 0.1, w0 + 0.45))
+        A["g"]["waage"].location = (0, 0, OBEN + 1.6 + 6.4 + 12.6 + 15.0 + 90 * (1 - q))
+        A["g"]["waage"].rotation_euler = (0, 0, math.atan2(K.pos.x, -K.pos.y))
+        A["g"]["oese"].rotation_euler = (0, 0, math.atan2(K.pos.x, -K.pos.y))
+        s = t - w1
+        ziel_w = math.radians(-135 + 270 * 16.8 / 20)
+        a_ = math.radians(-135)
+        if s > 0:
+            a_ += (ziel_w - a_) * (1 - math.exp(-s * 4.2) * math.cos(s * 9.5))
+        A["zeiger"].rotation_euler = (0, a_, 0)
+        sack = 1.5 * math.exp(-max(0, s) * 3.0) * math.sin(max(0, s) * 9.5)          # die Etagen federn, während sich der Zeiger einpendelt
+        for n in ("etagen", "seile"):
+            A["g"][n].location = (0, 0, -abs(sack) if s > 0 else 0)
 
     elif t < S(12):   # ---------- 11: nicht höher als die Frauenkirche ----------
         ho, fk, hoe = W(11, "Höher"), W(11, "Frauenkirche"), W(11, "hörst")
@@ -1321,9 +1450,12 @@ def zustand(A, t):
             A["verbot"].location = (zit, 0, zit)
             FAHRT[12].setze(K, t)
         else:
-            an(A, "kern", "seile", "etagen", "attika", "olympia")
+            an(A, "kern", "seile", "etagen", "attika", "olympia", "flieger")
             etagen_setzen(A, fertig_turm())
             FAHRT["olympia"].setze(K, t)
+            s = t - ol
+            A["g"]["flieger"].location = (-452 - 26 * s, 72, 213 + 1.2 * math.sin(s * 2.4))
+            A["propeller"].rotation_euler = (s * 31, 0, 0)
 
     elif t < S(14):   # ---------- 13: Stofflogos, Strafzettel ----------
         auf, st = W(13, "auf"), W(13, "kassierst") + 0.12
@@ -1436,7 +1568,7 @@ FAHRT = {}
 def fahrten(T):
     S, W = T.start, T.wort
     # (t, Azimut°, Höhe°, Abstand, Ziel, Brennweite)
-    FAHRT[1] = Fahrt((S(1), -28, 17, 205, (0, 0, 44), 27), (S(2), -4, 24, 225, (0, 0, 40), 27))
+    FAHRT[1] = Fahrt((S(1), -44, 11, 132, (0, 0, 46), 27), (W(1, "Motor"), -20, 19, 208, (0, 0, 43), 27), (S(2), -4, 24, 225, (0, 0, 40), 27))
     FAHRT[2] = Fahrt((S(2), -4, 24, 225, (0, 0, 40), 27), (W(2, "Kleeblatt") - 0.1, 26, 78, 215, (3, -6, 60), 27), (W(2, "damit"), 34, 76, 200, (2, -4, 66), 27),
                      (W(2, "Platz"), 52, 52, 128, (0, 0, 72), 27), (S(3), 66, 44, 92, (0, 0, 73), 27))
     FAHRT[3] = Fahrt((S(3), -52, 7, 190, (0, 0, 45), 25), (W(3, "hängst"), -34, 3.5, 170, (0, 0, 46), 25))
@@ -1449,7 +1581,7 @@ def fahrten(T):
     FAHRT[8] = Fahrt((S(8), -30, 14, 215, (0, 0, 50), 27), (W(8, "wird"), -8, 10, 200, (0, 0, 54), 27))
     FAHRT["maler"] = Fahrt((W(8, "wird") - 0.12, -20, 4, 9.6, (-1.9, -11.2, 86.35), 25), (S(9), -4, 3, 8.6, (0.6, -11.2, 86.3), 25))
     FAHRT[9] = Fahrt((S(9), 6, 5, 262, (26, 0, 54), 27), (S(10), 16, 9, 250, (26, 0, 54), 27))
-    FAHRT[10] = Fahrt((S(10), -40, 1.6, 118, (0, 0, 34), 24), (W(10, "Luft"), -26, 4, 150, (0, 0, 44), 25), (W(10, "12.000"), 2, 12, 178, (0, 0, 52), 27), (S(11), 14, 9, 78, (2, -10, 50), 27))
+    FAHRT[10] = Fahrt((S(10), -40, 3.0, 150, (0, 0, 60), 25), (W(10, "16.800") + 0.2, -32, 4.5, 172, (0, 0, 72), 25), (W(10, "Luft"), -20, 5, 172, (0, 0, 70), 25), (W(10, "12.000"), 2, 11, 186, (0, 0, 66), 26), (S(11), 14, 9, 78, (2, -10, 50), 27))
     FAHRT[11] = Fahrt((S(11), 2, 8, 170, (0, 0, 72), 27), (W(11, "Frauenkirche"), -10, 4, 285, (-36, 0, 60), 27), (S(12), -4, 3, 272, (-37, 0, 62), 27))
     FAHRT[12] = Fahrt((S(12), -8, 4, 84, (0, 0, 88), 28), (W(12, "dabei"), 3, 3, 76, (0, 0, 90), 28))
     FAHRT["olympia"] = Fahrt((W(12, "dabei") - 0.1, -20, 13, 372, (-408, 10, 82), 25), (S(13), -9, 9, 335, (-408, 10, 86), 25))
