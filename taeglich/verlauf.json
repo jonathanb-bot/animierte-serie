@@ -3973,6 +3973,54 @@
     "lufs": -15.0,
     "dauer_s": 67.3
    }
+  },
+  {
+   "id": "baugeschichte-bau01",
+   "datum": "2026-12-31",
+   "titel": "Warum dieses Museum alle Rohre außen trägt",
+   "emoji": "🔧",
+   "serie": "Baugeschichten (neues Format, Issue #69)",
+   "art": "baugeschichte",
+   "formatnummer": "Baugeschichte #1",
+   "fassung": "Fassung 2 (30.12.): 72 s, Stimme, Untertitel aus der Knopf-Zone, fester Song leise (#70)",
+   "thema": "Echte Technik als Geschichte: Centre Pompidou (Paris, 1977), alle Rohre, Treppen und Leitungen außen, bunt nach Aufgabe, damit innen jede Etage frei ist. Erfunden: Chef, Wette mit dem Palast, Wal, Rohrbrüche. Quellen: baugeschichten/folgen.json.",
+   "kulisse": "Paris: Platz, Rohrmuseum, Marmorpalast, Galeriesaal, Museumshalle (Blender)",
+   "elemente": [
+    "2D-Figuren in Blender-Welt",
+    "Rivale",
+    "Drohnenflug",
+    "Untertitel wortgenau"
+   ],
+   "beschreibung": "Baugeschichte #1: Das Centre Pompidou in Paris trägt seine Rohre wirklich außen. Blau für Luft, Gelb für Strom, Grün für Wasser. So bleibt innen jede Etage frei für Kunst. Dein Chef, die Wette und der Wal sind erfunden. Gerade wird das Haus bis 2030 renoviert. Welche verrückte Erfindung soll als Nächstes drankommen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.\nMusik: In this town (Xoetsy)",
+   "hashtags": [
+    "#architektur",
+    "#paris"
+   ],
+   "tags": [
+    "centre pompidou",
+    "paris",
+    "museum",
+    "architektur",
+    "rohre",
+    "technik",
+    "wissen",
+    "animation"
+   ],
+   "kommentar_frage": "Welche verrückte Erfindung soll als Nächstes drankommen?",
+   "ausgang": "sieg",
+   "kinderpruefung": "13+ ok",
+   "geprueft_von": "Claude (jede Sekunde angesehen), Jonathan hat das Video vor dem Einplanen gesehen",
+   "stimme": "Erzähler Sadaltager, Chef Gacrux, Rivale Rasalgethi – Gemini, unbearbeitet (#41)",
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/baugeschichte-bau01.mp4",
+    "geplant": {
+     "tiktok": "2026-12-31T17:04:00",
+     "instagram": "2026-12-31T16:37:00",
+     "youtube": "2027-01-01T17:22:00"
+    },
+    "lufs": -15.3,
+    "dauer_s": 72.23
+   }
   }
  ]
 }

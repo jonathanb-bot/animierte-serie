@@ -147,6 +147,10 @@ def klonen(branch: str, pfade: list[str], name: str) -> Path:
 
 def titelbild(vid: str) -> Path | None:
     """Titelbild einer Blockstadt-Kurzfolge (Jonathan 23.12.): block/folge-NN/titelbild.jpg (1080×1920), englisch titelbild_en.jpg."""
+    if m := re.fullmatch(r"baugeschichte-(bau\d+)(-en)?", vid):   # Baugeschichten (Issue #69): Titelbild liegt beim Plan der Folge
+        folge = next((f for f in json.loads((ROOT / "baugeschichten" / "folgen.json").read_text(encoding="utf-8")) if f["id"] == m[1]), {})
+        f = (ROOT / folge["plan"]).with_name(f"titelbild{'_en' if m[2] else ''}.jpg") if folge.get("plan") else None
+        return f if f and f.exists() else None
     m = re.fullmatch(r"block-b(\d+)(-en)?", vid)
     f = ROOT / "block" / f"folge-{m[1]}" / f"titelbild{'_en' if m[2] else ''}.jpg" if m else None
     return f if f and f.exists() else None
@@ -245,6 +249,12 @@ YT_KONTO = None   # deutsches YouTube-Konto für neue Folgen (None = Standard: 2
 KONTEN_EN = {"tiktok": "storys4you_eng", "instagram": "zernio:3", "youtube": "zernio:3"}
 
 
+def ki_satz(text: str, englisch: bool = False) -> str:
+    """YouTube: KI-Label bleibt aus, dafür steht dieser Satz in jeder Beschreibung (taeglich/wachstum.md Punkt 8, #68)."""
+    satz = "Animated and voiced with computer and AI assistance." if englisch else "Animation und Stimme mit Computer- und KI-Unterstützung erstellt."
+    return "" if satz in text else satz + "\n"
+
+
 def einplanen(vid: str, eintrag: dict, zeit: dt.datetime, yt_zeit: dt.datetime, url: str, probe: bool,
               endung: str = "", plattformen: tuple = ("tiktok", "instagram", "youtube"),
               insta_zeit: dt.datetime | None = None, englisch: bool = False) -> dict:
@@ -278,7 +288,7 @@ def einplanen(vid: str, eintrag: dict, zeit: dt.datetime, yt_zeit: dt.datetime, 
             if platform == "youtube":
                 post["titel"] = kopf[:100]
                 post["tags"] = (eintrag.get("tags") or ["animation", "story"]) + ["shorts"]
-                post["text"] = f"{eintrag['beschreibung']}\nSubscribe for the next story!\n\n{tags_txt}"
+                post["text"] = f"{eintrag['beschreibung']}\n{ki_satz(eintrag['beschreibung'], True)}Subscribe for the next story!\n\n{tags_txt}"
             else:
                 post["text"] = f"{kopf}\n{eintrag['beschreibung']}\n{'Follow for the next story!' if platform == 'tiktok' else ''}\n\n{tags_txt}".replace("\n\n\n", "\n\n")
         elif platform == "tiktok":
@@ -288,7 +298,7 @@ def einplanen(vid: str, eintrag: dict, zeit: dt.datetime, yt_zeit: dt.datetime, 
         else:
             post["titel"] = kopf[:100]
             post["tags"] = (eintrag.get("tags") or ["animation", "story"]) + ["shorts"]
-            post["text"] = f"{eintrag['beschreibung']}\nAbonnieren für die nächste Geschichte!\n\n{tags_txt}"
+            post["text"] = f"{eintrag['beschreibung']}\n{ki_satz(eintrag['beschreibung'])}Abonnieren für die nächste Geschichte!\n\n{tags_txt}"
         plan["posts"].append(post)
         neu.append(post)
     if not neu:
