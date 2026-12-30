@@ -1,6 +1,7 @@
 """Ton einer Baugeschichten-Folge: jede Zeile (unbearbeitet, #41) an ihren Platz im Takt, darunter leise der feste Song.
 
     python3 baugeschichten/tonspur.py museum
+    python3 baugeschichten/tonspur.py musik 78.6 ziel.flac      nur der Song (Videos ohne Stimme)
         → baugeschichten/folge01-museum/stimme/stimme_spur.flac   nur Stimme
         → baugeschichten/folge01-museum/stimme/ton_fertig.flac    Stimme + Musik (das kommt ins Video)
 Musik: der feste Song für alle Videos (Jonathan 30.12.), automatisch über block/tonbib.py, 18 LU unter der Stimme.
@@ -91,5 +92,32 @@ def mit_musik(spur_pfad):
     return ziel
 
 
-if __name__ == "__main__":
+def musik_allein(dauer, ziel, lautheit=-23.0):
+    """Für Videos ohne Stimme (nur Untertitel, Jonathan 30.12.): der feste Song leise, aber hörbar (−23 LUFS, rund 8 LU leiser als ein
+    normales Video), Anfang 0,15 s ein-, Ende 1,2 s ausgeblendet."""
+    import tonbib
+    x, sr = sf.read(tonbib.song_datei(), dtype="float64")
+    x, _, ueb = tonbib.bett_vorbereiten(x, sr)
+    n = int(round(dauer * sr))
+    bett, pos, ein = np.zeros((n, 2)), 0, np.linspace(0, 1, ueb)[:, None]
+    while pos < n:
+        y = x.copy()
+        if pos:
+            y[:ueb] *= ein
+        y[-ueb:] *= 1 - ein
+        e = min(n, pos + len(y))
+        bett[pos:e] += y[:e - pos]
+        pos += len(y) - ueb
+    bett *= 10 ** ((lautheit - tonbib.Ton._lufs(bett)) / 20)
+    a, r = int(0.15 * sr), int(1.2 * sr)
+    bett[:a] *= np.linspace(0, 1, a)[:, None]
+    bett[-r:] *= np.linspace(1, 0, r)[:, None]
+    sf.write(str(ziel), bett, sr, subtype="PCM_24")
+    print("Nur Musik: %.2f s, %.1f LUFS, Spitze %.2f → %s" % (n / sr, tonbib.Ton._lufs(bett), float(np.abs(bett).max()), ziel))
+    return ziel
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "musik":      # tonspur.py musik <sekunden> <ziel.flac>
+    musik_allein(float(sys.argv[2]), sys.argv[3])
+elif __name__ == "__main__":
     mit_musik(bauen(sys.argv[1] if len(sys.argv) > 1 else "museum"))
