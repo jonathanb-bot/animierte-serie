@@ -1,12 +1,12 @@
 {
  "durchgehend": true,
  "datei": "stimme_spur.flac",
- "dauer": 77.44,
+ "dauer": 77.72,
  "zeilen": [
   {
    "einstellung": 1,
    "text": "Wenn du ein Hochhaus bauen willst, das aussieht wie ein Motor, brauchst du erst mal vier Zylinder.",
-   "start": 0.04,
+   "start": 0.32,
    "dauer": 3.84,
    "woerter": [
     [
@@ -99,7 +99,7 @@
   {
    "einstellung": 2,
    "text": "Also schiebst du vier runde Türme zusammen, wie ein Kleeblatt, damit jeder einen Platz am Fenster kriegt.",
-   "start": 4.22,
+   "start": 4.5,
    "dauer": 3.92,
    "woerter": [
     [
@@ -192,7 +192,7 @@
   {
    "einstellung": 3,
    "text": "Und jetzt machst du was völlig Verrücktes: Du stellst sie nicht hin, du hängst sie auf.",
-   "start": 8.48,
+   "start": 8.76,
    "dauer": 4.14,
    "woerter": [
     [
@@ -280,7 +280,7 @@
   {
    "einstellung": 4,
    "text": "Dein Chef hält dich für komplett irre, also baust du ihm im Filmstudio eine ganze Etage in echt nach, mit Schreibtischen und allem, und er sagt tatsächlich Ja.",
-   "start": 13.16,
+   "start": 13.44,
    "dauer": 7.32,
    "woerter": [
     [
@@ -428,7 +428,7 @@
   {
    "einstellung": 5,
    "text": "In die Mitte kommt ein Kern aus Beton, da drin fahren die Aufzüge, und oben drauf legst du ein riesiges Kreuz.",
-   "start": 21.02,
+   "start": 21.3,
    "dauer": 4.62,
    "woerter": [
     [
@@ -541,7 +541,7 @@
   {
    "einstellung": 6,
    "text": "Und weil gleich alles an diesem Kreuz hängt, baust du dein Hochhaus falsch rum: zuerst die oberste Etage.",
-   "start": 25.86,
+   "start": 26.14,
    "dauer": 4.88,
    "woerter": [
     [
@@ -639,7 +639,7 @@
   {
    "einstellung": 7,
    "text": "Die baust du ganz bequem unten auf dem Boden, mit Wänden, Fenstern und allem, und ziehst sie dann am Kern nach oben.",
-   "start": 31.02,
+   "start": 31.3,
    "dauer": 4.48,
    "woerter": [
     [
@@ -757,7 +757,7 @@
   {
    "einstellung": 8,
    "text": "Darunter hängst du die nächste, und die nächste, und während du unten noch baust, wird oben schon gestrichen.",
-   "start": 35.9,
+   "start": 36.18,
    "dauer": 3.88,
    "woerter": [
     [
@@ -855,7 +855,7 @@
   {
    "einstellung": 9,
    "text": "So wächst dein Turm von oben nach unten, wie ein Eiszapfen.",
-   "start": 40.1,
+   "start": 40.38,
    "dauer": 2.5,
    "woerter": [
     [
@@ -918,7 +918,7 @@
   {
    "einstellung": 10,
    "text": "Am Ende hängen da 16.800 Tonnen in der Luft, so viel wie 12.000 Autos.",
-   "start": 43.02,
+   "start": 43.3,
    "dauer": 5.18,
    "woerter": [
     [
@@ -996,7 +996,7 @@
   {
    "einstellung": 11,
    "text": "Blöd nur: Höher als 100 Meter darfst du nicht, wegen der Frauenkirche, also hörst du bei 99 Meter 50 auf.",
-   "start": 48.62,
+   "start": 48.9,
    "dauer": 5.38,
    "woerter": [
     [
@@ -1104,7 +1104,7 @@
   {
    "einstellung": 12,
    "text": "Und dein Logo verbietet dir die Stadt auch noch, dabei fängt direkt nebenan gerade Olympia an.",
-   "start": 54.23,
+   "start": 54.51,
    "dauer": 3.9,
    "woerter": [
     [
@@ -1192,7 +1192,7 @@
   {
    "einstellung": 13,
    "text": "Also hängst du es trotzdem auf, aus Stoff, nennst das Ganze einen Test und kassierst über 100.000 Mark Strafe.",
-   "start": 58.43,
+   "start": 58.71,
    "dauer": 5.34,
    "woerter": [
     [
@@ -1295,7 +1295,7 @@
   {
    "einstellung": 14,
    "text": "Und weil daneben noch Platz ist, stellst du eine riesige Müslischüssel hin und nennst sie Museum.",
-   "start": 64.15,
+   "start": 64.43,
    "dauer": 3.8,
    "woerter": [
     [
@@ -1383,7 +1383,7 @@
   {
    "einstellung": 15,
    "text": "Glückwunsch! Du hast gerade den BMW-Vierzylinder in München entworfen, pünktlich und keine Mark teurer als geplant.",
-   "start": 68.79,
+   "start": 69.07,
    "dauer": 5.34,
    "woerter": [
     [
@@ -1471,7 +1471,7 @@
   {
    "einstellung": 16,
    "text": "Und jetzt folg mir, sonst musst du dein nächstes Haus wieder ganz normal von unten bauen.",
-   "start": 74.73,
+   "start": 75.01,
    "dauer": 2.6,
    "woerter": [
     [
@@ -1556,5 +1556,7 @@
     ]
    ]
   }
- ]
+ ],
+ "vorspann": 0.28,
+ "hinweis": "Zeitplan aus einer Probeaufnahme (nicht im Video zu hören); 0,28 s Vorspann, damit das erste Untertitelstück lesbar ist."
 }

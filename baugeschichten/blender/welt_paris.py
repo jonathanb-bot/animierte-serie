@@ -1136,11 +1136,16 @@ class Hebebuehne:
         self.schere = leer(name + "Schere", g, loc=(0, 0, 0.9))
         self.plattform = leer(name + "Plattform", g, loc=(0, 0, 3.0))
         obj_aus_bm(name + "Boden", bm_box(2.6, 1.3, 0.12, (0, 0, 0)), M["kran"], parent=self.plattform)
+        self.vorn = []          # vorderes Geländer (für Nahaufnahmen ausblendbar, sonst läuft es durchs Gesicht)
         for (sx, sy, px, py) in ((2.6, 0.05, 0, -0.63), (2.6, 0.05, 0, 0.63), (0.05, 1.3, -1.28, 0), (0.05, 1.3, 1.28, 0)):
-            obj_aus_bm(name + "Gel", bm_box(sx, sy, 0.05, (px, py, 1.05)), M["kran"], parent=self.plattform)
+            o = obj_aus_bm(name + "Gel", bm_box(sx, sy, 0.05, (px, py, 1.05)), M["kran"], parent=self.plattform)
+            if py < -0.1:
+                self.vorn.append(o)
         for x in (-1.25, 0, 1.25):
             for y in (-0.62, 0.62):
-                obj_aus_bm(name + "GelP", bm_box(0.05, 0.05, 1.05, (x, y, 0.52)), M["kran"], parent=self.plattform)
+                o = obj_aus_bm(name + "GelP", bm_box(0.05, 0.05, 1.05, (x, y, 0.52)), M["kran"], parent=self.plattform)
+                if y < 0:
+                    self.vorn.append(o)
         self.arme = []
         for k in range(6):
             for seite in (-0.5, 0.5):
@@ -1397,6 +1402,7 @@ class PalastSaal:
             self.risse.append(r)
         self.strahlen = []
         self.strahl_enden = []
+        self.strahl_wege = []      # Flugbahnen für bewegte Tropfen (die festen Strahlen sahen aus wie Stangen)
         for (x, z, dx, dz) in ((-2.5, 6.6, 0.3, 0.6), (2.5, 6.3, -0.3, 0.5), (-2.6, 3.4, 0.2, 0.0), (2.6, 3.7, -0.2, 0.1)):
             sg = leer("Strahl", g, loc=(x, T / 2 - 0.5, z))
             vx, vy, vz = dx * 1.2, -1.4, dz * 1.2 + 0.6
@@ -1407,10 +1413,17 @@ class PalastSaal:
                 pts.append(p)
                 if z + p.z <= 0.03:
                     break
-            obj_aus_bm("StrahlR", _strahl(pts, 0.17, 0.07, 14), M["strahl"], glatt=True, parent=sg)
+            obj_aus_bm("StrahlR", _strahl(pts[:9], 0.13, 0.10, 14), M["strahl"], glatt=True, parent=sg)
+            self.strahl_wege.append([Vector((x, T / 2 - 0.5, z)) + p for p in pts])
             self.strahlen.append(sg)
             self.strahl_enden.append(Vector((x, T / 2 - 0.5, 0)) + Vector((pts[-1].x, pts[-1].y, 0.02)))
-        self.pfuetze = obj_aus_bm("Pfuetze", bm_zyl(1.0, 1.0, 0.02, 40), M["wasser"], parent=g, loc=(0, T / 2 - 3.0, 0.02))
+        bp = bm_zyl(1.0, 1.0, 0.02, 96)
+        for v in bp.verts:                     # unregelmäßiger, runder Rand
+            w = math.atan2(v.co.y, v.co.x)
+            k = 1 + 0.10 * math.sin(3 * w + 1) + 0.07 * math.sin(5 * w) + 0.04 * math.sin(9 * w + 2)
+            v.co.x *= k
+            v.co.y *= k
+        self.pfuetze = obj_aus_bm("Pfuetze", bp, M["wasser"], parent=g, loc=(0, T / 2 - 3.0, 0.02))
         # Schild GESCHLOSSEN
         self.schild = leer("Geschlossen", g, loc=(-4.0, T / 2 - 6.0, 0))
         obj_aus_bm("GPfosten", bm_zyl(0.06, 0.06, 1.6, 10), M["gold"], parent=self.schild, loc=(0, 0, 0.8))

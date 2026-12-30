@@ -1013,6 +1013,9 @@ class ModellFilm:
                 continue
             t, tz = (fr - 1) / FPS, time.time()
             self.zustand(A, t)
+            if os.environ.get("TROCKEN"):      # nur rechnen, nicht rendern: findet Programmfehler in Sekunden
+                bpy.context.view_layer.update()
+                continue
             sc.frame_current = fr
             sc.render.filepath = ziel
             bpy.ops.render.render(write_still=True)

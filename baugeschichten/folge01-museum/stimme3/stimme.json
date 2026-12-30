@@ -1,7 +1,7 @@
 {
  "durchgehend": true,
  "datei": "stimme_spur.flac",
- "dauer": 84.455,
+ "dauer": 84.705,
  "zeilen": [
   {
    "einstellung": 1,
@@ -141,9 +141,9 @@
   },
   {
    "einstellung": 3,
-   "text": "Dabei läuft gerade ein Wettrennen: Zwei Firmen bauen um die Wette, und der Gewinner kriegt die größte Kunstsammlung der Stadt.",
+   "text": "Dabei läuft gerade ein Wettrennen: Zwei Firmen bauen um die Wette,",
    "start": 5.96,
-   "dauer": 4.7,
+   "dauer": 2.54,
    "woerter": [
     [
      0.0,
@@ -199,56 +199,64 @@
      2.32,
      2.54,
      "Wette,"
-    ],
-    [
-     2.54,
-     2.66,
-     "und"
-    ],
-    [
-     2.66,
-     2.76,
-     "der"
-    ],
-    [
-     2.76,
-     3.06,
-     "Gewinner"
-    ],
-    [
-     3.06,
-     3.26,
-     "kriegt"
-    ],
-    [
-     3.26,
-     3.36,
-     "die"
-    ],
-    [
-     3.36,
-     3.92,
-     "größte"
-    ],
-    [
-     3.92,
-     4.44,
-     "Kunstsammlung"
-    ],
-    [
-     4.44,
-     4.56,
-     "der"
-    ],
-    [
-     4.56,
-     4.7,
-     "Stadt."
     ]
    ]
   },
   {
    "einstellung": 4,
+   "text": "und der Gewinner kriegt die größte Kunstsammlung der Stadt.",
+   "start": 8.5,
+   "dauer": 2.16,
+   "woerter": [
+    [
+     0.0,
+     0.12,
+     "und"
+    ],
+    [
+     0.12,
+     0.22,
+     "der"
+    ],
+    [
+     0.22,
+     0.52,
+     "Gewinner"
+    ],
+    [
+     0.52,
+     0.72,
+     "kriegt"
+    ],
+    [
+     0.72,
+     0.82,
+     "die"
+    ],
+    [
+     0.82,
+     1.38,
+     "größte"
+    ],
+    [
+     1.38,
+     1.9,
+     "Kunstsammlung"
+    ],
+    [
+     1.9,
+     2.02,
+     "der"
+    ],
+    [
+     2.02,
+     2.16,
+     "Stadt."
+    ]
+   ]
+  },
+  {
+   "einstellung": 5,
    "text": "Und ausgerechnet du, der jüngste Ingenieur auf der ganzen Baustelle,",
    "start": 11.02,
    "dauer": 2.48,
@@ -306,7 +314,7 @@
    ]
   },
   {
-   "einstellung": 5,
+   "einstellung": 6,
    "text": "malst das Zeug auch noch knallbunt an: Blau für die Luft, Gelb für den Strom und Grün fürs Wasser.",
    "start": 13.76,
    "dauer": 3.62,
@@ -409,7 +417,7 @@
    ]
   },
   {
-   "einstellung": 6,
+   "einstellung": 7,
    "text": "Blöd nur, dass genau jetzt dein Chef nach oben schaut,",
    "start": 17.86,
    "dauer": 2.06,
@@ -467,7 +475,7 @@
    ]
   },
   {
-   "einstellung": 7,
+   "einstellung": 8,
    "text": "und der läuft lila an wie eine Aubergine.",
    "start": 19.92,
    "dauer": 2.22,
@@ -515,7 +523,7 @@
    ]
   },
   {
-   "einstellung": 8,
+   "einstellung": 9,
    "text": "Warum hängt mein Klo an der Fassade?!",
    "start": 22.42,
    "dauer": 2.36,
@@ -558,7 +566,7 @@
    ]
   },
   {
-   "einstellung": 9,
+   "einstellung": 10,
    "text": "Ganz ruhig, Chef, das ist nur das Wasser. Ist doch grün!",
    "start": 25.15,
    "dauer": 3.04,
@@ -621,10 +629,10 @@
    ]
   },
   {
-   "einstellung": 10,
-   "text": "Gegenüber baut die Konkurrenz nämlich einen Palast aus Marmor, und da sind alle Rohre schön brav in der Wand versteckt.",
+   "einstellung": 11,
+   "text": "Gegenüber baut die Konkurrenz nämlich einen Palast aus Marmor,",
    "start": 28.63,
-   "dauer": 5.1,
+   "dauer": 2.4,
    "woerter": [
     [
      0.0,
@@ -670,66 +678,74 @@
      1.98,
      2.4,
      "Marmor,"
-    ],
+    ]
+   ]
+  },
+  {
+   "einstellung": 12,
+   "text": "und da sind alle Rohre schön brav in der Wand versteckt.",
+   "start": 31.03,
+   "dauer": 2.7,
+   "woerter": [
     [
-     2.4,
-     2.72,
+     0.0,
+     0.32,
      "und"
     ],
     [
-     2.72,
-     2.84,
+     0.32,
+     0.44,
      "da"
     ],
     [
-     2.84,
-     2.96,
+     0.44,
+     0.56,
      "sind"
     ],
     [
-     2.96,
-     3.38,
+     0.56,
+     0.98,
      "alle"
     ],
     [
-     3.38,
-     3.74,
+     0.98,
+     1.34,
      "Rohre"
     ],
     [
-     3.74,
-     3.98,
+     1.34,
+     1.58,
      "schön"
     ],
     [
-     3.98,
-     4.46,
+     1.58,
+     2.06,
      "brav"
     ],
     [
-     4.46,
-     4.56,
+     2.06,
+     2.16,
      "in"
     ],
     [
-     4.56,
-     4.64,
+     2.16,
+     2.24,
      "der"
     ],
     [
-     4.64,
-     4.74,
+     2.24,
+     2.34,
      "Wand"
     ],
     [
-     4.74,
-     5.1,
+     2.34,
+     2.7,
      "versteckt."
     ]
    ]
   },
   {
-   "einstellung": 11,
+   "einstellung": 13,
    "text": "Eine Ölraffinerie! Mitten in Paris!",
    "start": 33.93,
    "dauer": 4.3,
@@ -762,7 +778,7 @@
    ]
   },
   {
-   "einstellung": 12,
+   "einstellung": 14,
    "text": "Und natürlich wird der Palast auch noch zuerst fertig, mit Konfetti, mit Torte, mit allem.",
    "start": 39.11,
    "dauer": 4.24,
@@ -845,7 +861,7 @@
    ]
   },
   {
-   "einstellung": 13,
+   "einstellung": 15,
    "text": "Und dein Museum? Das nennt die Zeitung nur noch: die Rohrfabrik.",
    "start": 43.87,
    "dauer": 3.36,
@@ -908,7 +924,7 @@
    ]
   },
   {
-   "einstellung": 14,
+   "einstellung": 16,
    "text": "Aber dann kommt die Kunst. Und die Kunst ist ein zwölf Meter langer Wal.",
    "start": 47.49,
    "dauer": 4.08,
@@ -986,7 +1002,7 @@
    ]
   },
   {
-   "einstellung": 15,
+   "einstellung": 17,
    "text": "Blöd für den Palast, denn der Wal passt nicht zwischen die Säulen.",
    "start": 51.89,
    "dauer": 2.6,
@@ -1054,7 +1070,7 @@
    ]
   },
   {
-   "einstellung": 16,
+   "einstellung": 18,
    "text": "Und es kommt noch besser: Im Winter platzt da drüben ein Wasserrohr, in der Wand, genau hinter dem teuersten Bild.",
    "start": 54.65,
    "dauer": 4.94,
@@ -1162,7 +1178,7 @@
    ]
   },
   {
-   "einstellung": 17,
+   "einstellung": 19,
    "text": "Also müssen sie den ganzen schönen Marmor aufstemmen und den Laden dichtmachen.",
    "start": 59.93,
    "dauer": 2.88,
@@ -1230,7 +1246,7 @@
    ]
   },
   {
-   "einstellung": 18,
+   "einstellung": 20,
    "text": "Bei dir platzt auch ein Rohr, also machst du auch dicht. Nee, Spaß!",
    "start": 63.37,
    "dauer": 2.86,
@@ -1303,7 +1319,7 @@
    ]
   },
   {
-   "einstellung": 19,
+   "einstellung": 21,
    "text": "Du stellst einfach eine Leiter an die Wand, schraubst kurz dran rum, und drinnen merkt es kein Mensch.",
    "start": 66.53,
    "dauer": 3.6,
@@ -1401,7 +1417,7 @@
    ]
   },
   {
-   "einstellung": 20,
+   "einstellung": 22,
    "text": "Und weil innen kein einziges Rohr im Weg ist, hast du auf jeder Etage einen riesigen Saal, da passt sogar der Wal rein.",
    "start": 70.45,
    "dauer": 5.179,
@@ -1524,7 +1540,7 @@
    ]
   },
   {
-   "einstellung": 21,
+   "einstellung": 23,
    "text": "Dein Chef hat plötzlich wieder eine ganz normale Farbe.",
    "start": 75.879,
    "dauer": 2.325,
@@ -1577,10 +1593,10 @@
    ]
   },
   {
-   "einstellung": 22,
-   "text": "Glückwunsch, du genialer Spinner: Du hast gerade das Centre Pompidou in Paris entworfen. Und jetzt folg mir, sonst wird dein Chef wieder lila.",
+   "einstellung": 24,
+   "text": "Glückwunsch, du genialer Spinner: Du hast gerade das Centre Pompidou in Paris entworfen.",
    "start": 78.454,
-   "dauer": 5.751,
+   "dauer": 3.835,
    "woerter": [
     [
      0.0,
@@ -1646,59 +1662,67 @@
      3.386,
      3.835,
      "entworfen."
-    ],
+    ]
+   ]
+  },
+  {
+   "einstellung": 25,
+   "text": "Und jetzt folg mir, sonst wird dein Chef wieder lila.",
+   "start": 82.539,
+   "dauer": 1.916,
+   "woerter": [
     [
-     3.835,
-     3.998,
+     0.0,
+     0.163,
      "Und"
     ],
     [
-     3.998,
-     4.161,
+     0.163,
+     0.326,
      "jetzt"
     ],
     [
-     4.161,
-     4.324,
+     0.326,
+     0.489,
      "folg"
     ],
     [
-     4.324,
-     4.487,
+     0.489,
+     0.652,
      "mir,"
     ],
     [
-     4.487,
-     4.65,
+     0.652,
+     0.815,
      "sonst"
     ],
     [
-     4.65,
-     4.813,
+     0.815,
+     0.978,
      "wird"
     ],
     [
-     4.813,
-     4.976,
+     0.978,
+     1.141,
      "dein"
     ],
     [
-     4.976,
-     5.139,
+     1.141,
+     1.304,
      "Chef"
     ],
     [
-     5.139,
-     5.445,
+     1.304,
+     1.61,
      "wieder"
     ],
     [
-     5.445,
-     5.751,
+     1.61,
+     1.916,
      "lila."
     ]
    ]
   }
  ],
- "geschaetzt_ab": 20
+ "geschaetzt_ab": 22
 }

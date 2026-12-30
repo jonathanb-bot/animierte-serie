@@ -1,12 +1,12 @@
 {
  "durchgehend": true,
  "datei": "stimme_spur.flac",
- "dauer": 76.74,
+ "dauer": 77.02,
  "zeilen": [
   {
    "einstellung": 1,
    "text": "Wenn du 200.000 Tonnen Konzerthaus auf ein altes Kakaolager stellst, sackt dir das Ding direkt in den Elbschlamm.",
-   "start": 0.04,
+   "start": 0.32,
    "dauer": 5.84,
    "woerter": [
     [
@@ -104,7 +104,7 @@
   {
    "einstellung": 2,
    "text": "Denn das Lager steht nur auf 1.111 Pfählen, und die waren für Kakaosäcke gedacht, nicht für ein ganzes Orchester.",
-   "start": 5.94,
+   "start": 6.22,
    "dauer": 5.3,
    "woerter": [
     [
@@ -207,7 +207,7 @@
   {
    "einstellung": 3,
    "text": "Also rammst du noch mal 621 Pfähle dazu, bis dein Haus mehr Beine hat als jeder Tausendfüßler.",
-   "start": 11.8,
+   "start": 12.08,
    "dauer": 4.9,
    "woerter": [
     [
@@ -300,7 +300,7 @@
   {
    "einstellung": 4,
    "text": "Doch jetzt ist das Lager innen im Weg, also höhlst du es aus wie einen Kürbis, und nur die alten Backsteinwände bleiben stehen.",
-   "start": 17.1,
+   "start": 17.38,
    "dauer": 5.74,
    "woerter": [
     [
@@ -423,7 +423,7 @@
   {
    "einstellung": 5,
    "text": "Oben drauf kommt ein Palast aus Glas, mit 1.100 Fenstern, und viele davon sind krumm gebogen, wie Kartoffelchips.",
-   "start": 23.24,
+   "start": 23.52,
    "dauer": 6.32,
    "woerter": [
     [
@@ -521,7 +521,7 @@
   {
    "einstellung": 6,
    "text": "Eins davon kostet ungefähr so viel wie ein Sportwagen, also bitte: kein Fußball vor dem Haus!",
-   "start": 29.79,
+   "start": 30.07,
    "dauer": 4.06,
    "woerter": [
     [
@@ -609,7 +609,7 @@
   {
    "einstellung": 7,
    "text": "Der Haken ist nur: Draußen tuten den ganzen Tag riesige Schiffe, und drinnen soll man eine Stecknadel fallen hören.",
-   "start": 34.39,
+   "start": 34.67,
    "dauer": 5.32,
    "woerter": [
     [
@@ -712,7 +712,7 @@
   {
    "einstellung": 8,
    "text": "Also baust du den Konzertsaal als eigenes Haus im Haus, 12.500 Tonnen schwer, und stellst ihn auf 362 Stahlfedern, wie eine Matratze.",
-   "start": 40.05,
+   "start": 40.33,
    "dauer": 8.88,
    "woerter": [
     [
@@ -830,7 +830,7 @@
   {
    "einstellung": 9,
    "text": "Das Schiff tutet, das Haus wackelt, und dein Saal pennt einfach weiter.",
-   "start": 49.35,
+   "start": 49.63,
    "dauer": 2.92,
    "woerter": [
     [
@@ -898,7 +898,7 @@
   {
    "einstellung": 10,
    "text": "Nur klingt es da drin jetzt wie im Badezimmer, also fräst du 10.000 Wandplatten, und jede hat ein anderes Muster, wie ein Fingerabdruck.",
-   "start": 52.97,
+   "start": 53.25,
    "dauer": 6.98,
    "woerter": [
     [
@@ -1021,7 +1021,7 @@
   {
    "einstellung": 11,
    "text": "Und damit die Leute hochkommen, baust du eine Rolltreppe, 82 Meter lang und so krumm, dass man das Ende nicht sieht.",
-   "start": 60.13,
+   "start": 60.41,
    "dauer": 5.82,
    "woerter": [
     [
@@ -1134,7 +1134,7 @@
   {
    "einstellung": 12,
    "text": "Dann kommt die Rechnung. Geplant waren 77 Millionen Euro. Es sind 866.",
-   "start": 66.35,
+   "start": 66.63,
    "dauer": 4.88,
    "woerter": [
     [
@@ -1202,7 +1202,7 @@
   {
    "einstellung": 13,
    "text": "Glückwunsch! Du hast gerade die Elbphilharmonie in Hamburg entworfen.",
-   "start": 71.93,
+   "start": 72.21,
    "dauer": 2.56,
    "woerter": [
     [
@@ -1255,7 +1255,7 @@
   {
    "einstellung": 14,
    "text": "Und jetzt folg mir, sonst musst du das alles bezahlen.",
-   "start": 74.69,
+   "start": 74.97,
    "dauer": 2.02,
    "woerter": [
     [
@@ -1310,5 +1310,7 @@
     ]
    ]
   }
- ]
+ ],
+ "vorspann": 0.28,
+ "hinweis": "Zeitplan aus einer Probeaufnahme (nicht im Video zu hören); 0,28 s Vorspann, damit das erste Untertitelstück lesbar ist."
 }

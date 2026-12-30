@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _wz = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "block", "blender", "schiene")
 if os.path.isdir(_wz):
     sys.path.insert(1, _wz)   # werkzeug.py (im Repo); auf dem iMac liegt es im selben Ordner
-import bpy
+import bpy, bmesh
 from mathutils import Vector, Matrix, Euler
 import werkzeug as WZ
 from werkzeug import F, N, L, AKTIV, sammlung, blick_rot, vmisch, glatt, ein, anteil, mischen, klemme, bild, text, emission, obj_aus_bm, bm_box, leer, DUNST
@@ -21,39 +21,62 @@ SKALA = float(os.environ.get("SKALA", "1.0"))
 SAMPLES = int(os.environ.get("SAMPLES", "48"))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
-# ======================= Einstellungen: (Start, Ende, Text mit **Schlüsselwort**) =======================
+# ======================= Einstellungen: (Start, Ende im Animationsplan, Text mit **Schlüsselwort**) =======================
+# Fassung 3 (30.12.): neuer Text im Stil der viralen Vorbilder, am Stück gesprochen (Erzähler Stimme 2 „Kumpel“, Chef Gacrux, Rivale Rasalgethi).
+# Die Zeiten sind die Plan-Zeiten der alten Fassung (darauf ist zustand() gebaut); ab 100 s stehen die neuen Einstellungen.
 EINST = [
-    (0.0, 3.3, "Du hängst alle **Rohre** eines Museums nach außen. **Mit Absicht.**"),
-    (3.3, 6.3, "Zwei Firmen bauen um die **Wette** ein Kunstmuseum."),
-    (6.3, 9.6, "Wer zuerst fertig ist, bekommt die **größte** Kunstsammlung der Stadt."),
-    (9.6, 12.4, "Du bist der **jüngste** Ingenieur auf der Baustelle."),
-    (12.4, 16.8, "Und du malst sie an: **Blau** für Luft, **Gelb** für Strom, **Grün** für Wasser."),
-    (16.8, 19.0, "Dann schaut dein **Chef** nach oben."),
-    (19.0, 21.6, "Sein Gesicht wird **lila**."),
-    (21.6, 24.2, "„Warum hängt mein **Klo** an der Fassade?!“"),
-    (24.2, 26.8, "„Das ist nur das **Wasser**, Chef. Grün.“"),
-    (26.8, 30.6, "Gegenüber baut die Konkurrenz einen **Marmorpalast**. Alles versteckt in den Wänden."),
-    (30.6, 33.2, "„Eine **Ölraffinerie**! Mitten in Paris!“"),
-    (33.2, 36.8, "Der Palast ist **zuerst** fertig. Mit Konfetti und Torte."),
-    (36.8, 39.6, "Die Zeitung nennt dein Museum: die **Rohrfabrik**."),
-    (39.6, 42.6, "Dann kommt die Kunst. Ein **Wal**. Zwölf Meter lang."),
-    (42.6, 45.4, "Beim Palast passt er nicht zwischen die **Säulen**."),
-    (45.4, 49.0, "Und im Winter platzt ein **Wasserrohr**. In der Wand. Hinter dem teuersten Bild."),
-    (49.0, 52.0, "Sie müssen den Marmor **aufstemmen**. Der Palast schließt."),
-    (52.0, 54.4, "Bei dir platzt auch ein Rohr."),
-    (54.4, 57.8, "Ein Arbeiter steigt **außen** auf die Leiter. Das Museum bleibt **offen**."),
-    (57.8, 62.0, "Und drinnen ist jedes Stockwerk ein **riesiger Saal**. Der Wal passt rein."),
-    (62.0, 64.6, "Dein Chef ist plötzlich gar nicht mehr **lila**."),
-    (64.6, 70.0, "So steht es heute in Paris: das **Centre Pompidou**. Rohre außen, damit drinnen Platz für Kunst ist."),
+    (0.0, 3.3, "Wenn du mitten in Paris ein Museum baust und alle **Rohre** einfach nach **draußen** hängst,"),
+    (100.0, 102.0, "erklärt dich erst mal die halbe Stadt für **verrückt**."),
+    (3.3, 6.3, "Dabei läuft gerade ein **Wettrennen**: Zwei Firmen bauen um die Wette,"),
+    (6.3, 9.6, "und der Gewinner kriegt die **größte** Kunstsammlung der Stadt."),
+    (9.6, 12.4, "Und ausgerechnet du, der **jüngste** Ingenieur auf der ganzen Baustelle,"),
+    (12.4, 16.8, "malst das Zeug auch noch **knallbunt** an: **Blau** für die Luft, **Gelb** für den Strom und **Grün** fürs Wasser."),
+    (16.8, 19.0, "Blöd nur, dass genau jetzt dein **Chef** nach oben schaut,"),
+    (19.0, 21.6, "und der läuft **lila** an wie eine **Aubergine**."),
+    (21.6, 24.2, "Warum hängt mein **Klo** an der Fassade?!"),
+    (24.2, 26.8, "Ganz ruhig, Chef, das ist nur das **Wasser**. Ist doch grün!"),
+    (26.8, 30.6, "Gegenüber baut die Konkurrenz nämlich einen Palast aus **Marmor**,"),
+    (110.0, 113.0, "und da sind alle Rohre schön brav in der Wand **versteckt**."),
+    (30.6, 33.2, "Eine **Ölraffinerie**! Mitten in Paris!"),
+    (33.2, 36.8, "Und natürlich wird der Palast auch noch **zuerst** fertig, mit Konfetti, mit Torte, mit allem."),
+    (36.8, 39.6, "Und dein Museum? Das nennt die Zeitung nur noch: die **Rohrfabrik**."),
+    (39.6, 42.6, "Aber dann kommt die Kunst. Und die Kunst ist ein zwölf Meter langer **Wal**."),
+    (42.6, 45.4, "Blöd für den Palast, denn der Wal passt nicht zwischen die **Säulen**."),
+    (45.4, 49.0, "Und es kommt noch besser: Im Winter platzt da drüben ein **Wasserrohr**, in der Wand, genau hinter dem **teuersten** Bild."),
+    (49.0, 52.0, "Also müssen sie den ganzen schönen Marmor **aufstemmen** und den Laden **dichtmachen**."),
+    (52.0, 54.4, "Bei dir platzt auch ein Rohr, also machst du auch dicht. Nee, **Spaß**!"),
+    (54.4, 57.8, "Du stellst einfach eine **Leiter** an die Wand, schraubst kurz dran rum, und drinnen merkt es kein Mensch."),
+    (57.8, 62.0, "Und weil innen kein einziges Rohr im Weg ist, hast du auf jeder Etage einen **riesigen Saal**, da passt sogar der **Wal** rein."),
+    (62.0, 64.6, "Dein Chef hat plötzlich wieder eine ganz **normale** Farbe."),
+    (64.6, 70.0, "Glückwunsch, du genialer Spinner: Du hast gerade das **Centre Pompidou** in Paris entworfen."),
+    (120.0, 123.0, "Und jetzt folg mir, sonst wird dein Chef wieder **lila**."),
 ]
-DAUER = EINST[-1][1]
+# Nummern, mit denen zustand() arbeitet: 0–21 wie in der alten Fassung, 22 = Stadt zeigt den Vogel, 23 = Rohre in der Wand, 24 = Chef wieder lila
+PLAN = [(0.0, 3.3), (3.3, 6.3), (6.3, 9.6), (9.6, 12.4), (12.4, 16.8), (16.8, 19.0), (19.0, 21.6), (21.6, 24.2), (24.2, 26.8), (26.8, 30.6), (30.6, 33.2), (33.2, 36.8),
+        (36.8, 39.6), (39.6, 42.6), (42.6, 45.4), (45.4, 49.0), (49.0, 52.0), (52.0, 54.4), (54.4, 57.8), (57.8, 62.0), (62.0, 64.6), (64.6, 70.0),
+        (100.0, 102.0), (110.0, 113.0), (120.0, 123.0)]
+PHASE = {22: 1, 23: 9, 24: 20}      # Bauzustand der neuen Einstellungen
 
-# Takt nach der Stimme (baugeschichten/stimme.py → stimme.json): Einstellungen bekommen die Länge ihrer Zeile,
-# die Animation wird je Einstellung gestreckt. Ohne stimme.json (oder OHNE_STIMME=1) gelten die geplanten Zeiten.
+# Takt nach der Stimme (baugeschichten/ausrichten.py → stimme3/stimme.json, am Stück gesprochen): jede Einstellung beginnt mit ihrem ersten Wort,
+# die Animation wird je Einstellung gestreckt; wichtige Bildereignisse liegen genau auf ihrem Wort (TW).
 import takt
-STIMME = takt.stimme_laden(os.path.dirname(os.path.abspath(__file__)), "folge01-museum")
+_hier = os.path.dirname(os.path.abspath(__file__))
+STIMME = None
+if not os.environ.get("OHNE_STIMME"):
+    import json as _json
+    for _p in (os.path.join(_hier, "museum3_stimme.json"), os.path.join(_hier, "..", "folge01-museum", "stimme3", "stimme.json")):
+        if os.path.exists(_p):
+            STIMME = _json.load(open(_p))
+            break
 SCHNITTE = takt.schnitte(EINST, STIMME)
 DAUER_NEU = SCHNITTE[-1][1]
+DAUER = DAUER_NEU
+
+
+def TW(i, wort, n=1, ende=False):
+    """Plan-Zeit, in der in Einstellung i (Nummer aus PLAN) das Wort gesprochen wird."""
+    k = next(k for k, e in enumerate(EINST) if e[0] == PLAN[i][0])
+    return takt.t_wort(k + 1, wort, EINST, STIMME, SCHNITTE, n, ende)
 
 
 def t_alt(t):
@@ -152,8 +175,11 @@ class Licht:
         tint.inputs[7].default_value = (0.66, 0.86, 1.25, 1)
         self.bg_cam = N(nt, 'ShaderNodeBackground', Strength=1.0)
         L(nt, tint.outputs[2], self.bg_cam.inputs['Color'])
-        self.bg_licht = N(nt, 'ShaderNodeBackground', Strength=float(os.environ.get("WELTLICHT", "0.72")))
-        L(nt, env.outputs['Color'], self.bg_licht.inputs['Color'])
+        self.bg_licht = N(nt, 'ShaderNodeBackground', Strength=float(os.environ.get("WELTLICHT", "0.80")))
+        kappe = N(nt, 'ShaderNodeVectorMath', _operation='MINIMUM')      # die Sonne im Himmelsbild gäbe sonst doppelte Schatten
+        kappe.inputs[1].default_value = (8.0, 8.0, 8.0)
+        L(nt, env.outputs['Color'], kappe.inputs[0])
+        L(nt, kappe.outputs[0], self.bg_licht.inputs['Color'])
         lp = N(nt, 'ShaderNodeLightPath')
         mx = N(nt, 'ShaderNodeMixShader')
         L(nt, lp.outputs['Is Camera Ray'], mx.inputs['Fac'])
@@ -161,7 +187,7 @@ class Licht:
         L(nt, self.bg_cam.outputs[0], mx.inputs[2])
         L(nt, mx.outputs[0], out.inputs['Surface'])
         sl = bpy.data.lights.new("Sonne", 'SUN')
-        sl.energy = float(os.environ.get("SONNE", "3.3"))
+        sl.energy = float(os.environ.get("SONNE", "3.8"))
         sl.angle = math.radians(1.5)
         sl.color = (1.0, 0.95, 0.86)
         self.sonne = bpy.data.objects.new("Sonne", sl)
@@ -222,6 +248,7 @@ def bauen():
     A = {}
     AKTIV["coll"] = sammlung("Stadt")
     W.boden()
+    W.stadt_fern()
     A["haeuser"] = [W.hausreihe("ReiheL", -60, 80, (-72, 0, 0), math.radians(90), 1),
                     W.hausreihe("ReiheR", -80, 60, (72, 0, 0), math.radians(-90), 2),
                     W.hausreihe("ReiheN", -70, 70, (0, 64, 0), 0.0, 3),
@@ -299,8 +326,11 @@ def bauen():
     obj_aus_bm("PokalK", b, W.M["gold"], glatt=True, parent=A["pokal"])
     # Tropfen (Leck) + Wasser für die Szene
     A["tropfen"] = [obj_aus_bm("Tropfen%d" % i, WZ.bm_kugel(0.06, 10, 6, 1, 1, 1.4), W.M["wasser"], glatt=True) for i in range(10)]
+    A["fluss"] = [obj_aus_bm("Fluss%d" % i, WZ.bm_kugel(0.105, 12, 8, 1, 1, 1.35), W.M["wasser"], glatt=True) for i in range(136)]
     A["spritzer"] = [obj_aus_bm("Spritzer%d" % i, WZ.bm_kugel(0.05, 8, 6), W.M["wasser"], glatt=True) for i in range(24)]
-    A["funken"] = [obj_aus_bm("Funke%d" % i, bm_box(0.03, 0.03, 0.03), emission("Funke", F("#ffb040"), 20.0)) for i in range(24)]
+    fm = [emission("Funke1", F("#ffd23a"), 1.0), emission("Funke2", F("#ff8a1e"), 1.0)]
+    A["funken"] = [obj_aus_bm("Funke%d" % i, WZ.bm_kugel(0.028, 8, 6, 0.6, 0.6, 2.2), fm[i % 2]) for i in range(24)]
+    neue_requisiten(A)
     AKTIV["coll"] = sammlung("Saal")
     A["saal"] = W.PalastSaal()
     # ---- Figuren ----
@@ -334,6 +364,50 @@ def bauen():
     A["licht"] = Licht(sc)
     A["kam"] = Kamera(sc)
     return sc, A
+
+
+def neue_requisiten(A):
+    """Requisiten der Fassung 3: Aubergine, Röntgenblick in die Wand, Wendeschild GESCHLOSSEN/OFFEN."""
+    A["neu"] = []
+    e = A["aubergine"] = leer("Aubergine")
+    prof = [(0.02, -0.46), (0.16, -0.44), (0.27, -0.34), (0.31, -0.18), (0.28, 0.0), (0.21, 0.18), (0.15, 0.32), (0.11, 0.42), (0.02, 0.45)]
+    b = WZ.bm_lathe(prof, 36)
+    for v in b.verts:
+        v.co.x += 0.10 * max(0.0, v.co.z + 0.1) ** 1.5
+    ob = obj_aus_bm("AubergineK", b, WZ.toon("AubergineF", "#7a3f96"), glatt=True, parent=e)
+    WZ.subsurf(ob, 1)
+    WZ.umriss(ob, 0.014)
+    bk = bmesh.new()
+    for k in range(6):
+        w = 2 * math.pi * k / 6
+        bmesh.ops.create_uvsphere(bk, u_segments=12, v_segments=8, radius=1.0, matrix=Matrix.Translation((0.05 + 0.075 * math.cos(w), 0.075 * math.sin(w), 0.375)) @ Matrix.Rotation(w, 4, 'Z') @ Matrix.Rotation(0.7, 4, 'Y') @ Matrix.Diagonal((0.10, 0.05, 0.025, 1)))
+    bmesh.ops.create_cone(bk, cap_ends=True, segments=10, radius1=0.035, radius2=0.028, depth=0.2, matrix=Matrix.Translation((0.075, 0, 0.5)))
+    ob = obj_aus_bm("AubergineG", bk, WZ.toon("AubergineGruen", "#5fa63c"), glatt=True, parent=e)
+    WZ.umriss(ob, 0.01)
+    # Röntgenblick: dunkle Tafel mit den versteckten Rohren, liegt vor der Rückwand des Palastsaals (hinter dem Bild)
+    o = W.INNEN_PALAST
+    x = A["roentgen"] = leer("Roentgen", None, loc=o + Vector((0, 14.72, 4.6)))
+    obj_aus_bm("RTafel", bm_box(8.4, 0.02, 7.4), emission("RTafelM", F("#16365e"), 1.0), parent=x)
+    rahmen = emission("RRahmen", F("#7fd0ff"), 1.0)
+    for (bx, bz, px, pz) in ((8.6, 0.12, 0, 3.7), (8.6, 0.12, 0, -3.7), (0.12, 7.5, 4.25, 0), (0.12, 7.5, -4.25, 0)):
+        obj_aus_bm("RRand", bm_box(bx, 0.05, bz, (px, 0, pz)), rahmen, parent=x)
+    linie = emission("RLinie", F("#2b5a8e"), 1.0)
+    for k in range(-3, 4):
+        obj_aus_bm("RL", bm_box(0.03, 0.03, 7.3, (k * 1.15, -0.005, 0)), linie, parent=x)
+        obj_aus_bm("RL", bm_box(8.3, 0.03, 0.03, (0, -0.005, k * 1.1)), linie, parent=x)
+    for (pts, rad, f) in (([(-4.1, 2.7), (-2.9, 2.7), (-2.9, -3.6)], 0.24, "blau"), ([(4.1, 1.9), (3.1, 1.9), (3.1, -3.6)], 0.2, "gelb"),
+                          ([(-4.1, 0.4), (4.1, 0.4)], 0.27, "gruen"), ([(-4.1, -2.6), (0.4, -2.6), (0.4, 3.6)], 0.24, "gruen"), ([(-1.7, 3.6), (-1.7, 2.6), (4.1, 2.6)], 0.16, "gelb")):
+        obj_aus_bm("RRohr", WZ.bm_rohr([Vector((px, -0.06, pz)) for px, pz in pts], rad, 16), emission("RRohr" + f, F({"blau": "#3f9be8", "gelb": "#ffc928", "gruen": "#4fc264"}[f]), 1.0), glatt=True, parent=x)
+    # Wendeschild am Eingang des Museums
+    g = A["wende"] = leer("Wendeschild")
+    obj_aus_bm("WPfosten", WZ.bm_zyl(0.05, 0.05, 2.0, 12), W.M["stahl_weiss"], parent=g, loc=(0, 0.06, 1.0))
+    obj_aus_bm("WFuss", WZ.bm_zyl(0.34, 0.3, 0.08, 24), W.M["schwarz"], parent=g, loc=(0, 0.06, 0.04))
+    d = A["wende_t"] = leer("WendeTafel", g, loc=(0, 0.0, 1.62))
+    obj_aus_bm("WTafelR", bm_box(1.75, 0.05, 0.74, (0, -0.03, 0)), W.M["rot"], parent=d)
+    obj_aus_bm("WTafelG", bm_box(1.75, 0.05, 0.74, (0, 0.03, 0)), WZ.pbr("SchildGruen", F("#2f9e4f"), 0.5), parent=d)
+    text("WText1", "GESCHLOSSEN", 0.235, W.M["weiss"], parent=d, loc=(0, -0.062, 0), rot=(math.pi / 2, 0, 0), tiefe=0.004)
+    text("WText2", "OFFEN", 0.42, W.M["weiss"], parent=d, loc=(0, 0.062, 0), rot=(math.pi / 2, 0, math.pi), tiefe=0.004)
+    A["neu"] = [A["aubergine"], A["roentgen"], A["wende"]]
 
 
 # ======================= Hilfen =======================
@@ -454,10 +528,10 @@ def wasser_tropfen(objs, t, an, p, n=None, fall=2.5):
 
 # ======================= Zustand pro Bild =======================
 def einst_index(t):
-    for i, (a, b, _) in enumerate(EINST):
+    for i, (a, b) in enumerate(PLAN):
         if a <= t < b:
             return i
-    return len(EINST) - 1
+    return len(PLAN) - 1
 
 
 def alles_aus(A):
@@ -475,7 +549,7 @@ def alles_aus(A):
         zeige(s, False)
     for h in A["hammer"]:
         zeige(h, False)
-    for o in A["tropfen"] + A["spritzer"] + A["funken"]:
+    for o in A["tropfen"] + A["spritzer"] + A["funken"] + A["fluss"]:
         SOLL[o] = True
     A["konfetti"].setze(0, (0, 0, 0), an=False)
     for tb in A["tauben"]:
@@ -505,22 +579,25 @@ def zustand(A, t):
     K, Li = A["kam"], A["licht"]
     mus, pal = A["mus"], A["pal"]
     i = einst_index(t)
-    a, b, _ = EINST[i]
+    a, b = PLAN[i]
     u = (t - a) / (b - a)
+    ph = PHASE.get(i, i)
     # Bauzustand
-    bauzeit = i <= 10
+    bauzeit = ph <= 10
     zeige(A["kranP"].g, bauzeit)
-    zeige(pal.geruest, i <= 10)
-    zeige(A["kranM"].g, i <= 16)
-    zeige(mus.bauzaun, i <= 8)
+    zeige(pal.geruest, ph <= 10)
+    zeige(A["kranM"].g, ph <= 16)
+    zeige(mus.bauzaun, ph <= 8 and i != 22)
     zeige(pal.teppich, i == 11)
+    for o in A["neu"]:
+        zeige(o, False)
     # Rohrfarbe: bis Einstellung 4 grau, in 5 wird gemalt, danach bunt
-    alle_bunt = 1.1 if (i >= 5 or i == 0) else -0.1   # Haken (Einstellung 1) zeigt schon das bunte Ergebnis
+    alle_bunt = 1.1 if (i >= 5 or i == 0) else -0.1   # Haken (Einstellung 1) zeigt schon das bunte Ergebnis (22 bis 24 auch)
     for k in W.M["rohre"]:
         W.rohr_front(W.M["rohre"][k], alle_bunt)
     for farbe, (o, m) in mus.held.items():
         W.rohr_front(m, 1.1 if (i >= 5 or i == 0) else -0.1)
-    setz(bpy.data.collections["Saal"], i not in (15, 16))
+    setz(bpy.data.collections["Saal"], i not in (15, 16, 23))
     Li.richtung((0.35, 0.65, -0.68))
 
     if i == 0:   # ---- Haken: du hängst Rohre nach außen ----
@@ -529,7 +606,9 @@ def zustand(A, t):
         zeige(lift.g, True)
         lift.g.location = (13.0, 16.2, 0)
         lift.hoehe(h)
-        du = figur(A, "du", (12.6, 16.2, h + 0.06), K, "verschmitzt" if t > 1.6 else "neutral", 0.45, haende=("faust", "faust"))
+        for o in lift.vorn:
+            zeige(o, False)
+        du = figur(A, "du", (12.6, 16.2, h + 0.06), K, "verschmitzt" if t > 1.6 else "froh", 0.45, haende=("faust", "faust"))
         greife2d(du, 1, (13.4, 16.7, h + 1.7))
         zeige(A["schluessel"], True)
         hp = hand_welt(du, 1)
@@ -569,8 +648,9 @@ def zustand(A, t):
         lift = A["lift"]
         zeige(lift.g, True)
         zeige(A["roller"], True)
-        teil = min(2, int(u * 3))
-        v = (u * 3) - teil
+        w = (TW(4, "Blau"), TW(4, "Gelb") - 0.12, TW(4, "Grün") - 0.12, b)
+        teil = 0 if t < w[1] else (1 if t < w[2] else 2)
+        v = anteil(t, a + 0.3 * (w[0] - a), w[1]) if teil == 0 else anteil(t, w[teil], w[teil + 1])
         farbe = ["blau", "gelb", "gruen"][teil]
         o, m = mus.held[farbe]
         x, yp, r = mus.rohr_pos[(farbe, {"blau": 13.6, "gelb": 15.9, "gruen": 16.9}[farbe])]
@@ -607,11 +687,17 @@ def zustand(A, t):
                 vmisch((13.0, 10.0, 2.2), (13.8, 13.0, 6.0), glatt(anteil(t, 17.5, 18.7))), 22, None)
 
     elif i == 6:   # ---- Gesicht wird lila ----
-        lila = glatt(anteil(t, 19.4, 21.2))
+        lila = glatt(anteil(t, TW(6, "lila") - 0.25, TW(6, "lila") + 0.45))
         chef = figur(A, "chef", (12.6, 8.2, 0), K, "schock" if lila < 0.5 else "wuetend", 0.1, kopf_neig=0.05 * math.sin(t * 40) * lila)
         c0, c1 = F(FG.KOPF), F("#a86ac0")
         chef.kopf_farbe(tuple(c0[k] + (c1[k] - c0[k]) * lila for k in range(3)) + (1,))
-        K.setze(vmisch((12.3, 5.4, 1.42), (12.45, 6.2, 1.38), glatt(u)), (12.6, 8.2, 1.3), 35, 2.2)
+        q = anteil(t, TW(6, "Aubergine") - 0.16, TW(6, "Aubergine") + 0.16)
+        q = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2
+        zeige(A["aubergine"], q > 0.02)
+        A["aubergine"].location = (13.36, 8.12, 1.42)
+        A["aubergine"].scale = (max(0.02, q) * 0.92,) * 3
+        A["aubergine"].rotation_euler = (0, 0.16 + 0.10 * math.sin(t * 9), 0.0)
+        K.setze(vmisch((12.7, 5.0, 1.46), (12.9, 5.9, 1.42), glatt(u)), vmisch((12.7, 8.2, 1.3), (12.98, 8.2, 1.33), glatt(anteil(u, 0.35, 0.8))), 27, 2.8)
 
     elif i == 7:   # ---- „Warum hängt mein Klo an der Fassade?!“ ----
         chef = figur(A, "chef", (12.6, 8.2, 0), K, "schreien", 0.45, mund_offen=0.6 + 0.4 * abs(math.sin(t * 14)),
@@ -713,8 +799,18 @@ def zustand(A, t):
     elif i == 15:   # ---- Wasserrohr platzt im Palast ----
         o = W.INNEN_PALAST
         saal = A["saal"]
-        w = glatt(anteil(t, 45.9, 46.6))
-        saal.setze(wasser=w, risse=1.0 if t > 45.7 else 0.0, pfuetze=glatt(anteil(t, 46.4, 49.0)))
+        w = glatt(anteil(t, TW(15, "platzt") - 0.05, TW(15, "platzt") + 0.4))
+        saal.setze(wasser=w, risse=1.0 if t > TW(15, "platzt") - 0.1 else 0.0, pfuetze=glatt(anteil(t, TW(15, "platzt") + 0.4, 49.0)))
+        for k, tr in enumerate(A["fluss"]):          # Tropfen fliegen auf Wurfbahnen aus der Wand
+            weg = saal.strahl_wege[k % 4]
+            f = ((k // 4) / 34.0 + t * 1.55 + 0.17 * (k % 4)) % 1.0
+            an_ = w > 0.05 and f < w * 1.02
+            SOLL[tr] = not an_
+            if an_:
+                g_ = f * (len(weg) - 1.001)
+                p = weg[int(g_)].lerp(weg[int(g_) + 1], g_ - int(g_))
+                tr.location = o + p + Vector((0.05 * math.sin(k * 7.3), 0.03 * math.sin(k * 3.1), 0.05 * math.cos(k * 5.7)))
+                tr.scale = (1.0 + 0.5 * math.sin(k * 2.3),) * 3
         for k, sp in enumerate(A["spritzer"]):
             if w < 0.7:
                 SOLL[sp] = True
@@ -725,7 +821,7 @@ def zustand(A, t):
             SOLL[sp] = False
             sp.location = e + Vector((math.cos(ang) * 0.6 * ph, math.sin(ang) * 0.6 * ph, 1.0 * ph - 1.0 * ph * ph))
         FG.figurlicht((1.0, 0.92, 0.82))
-        figur(A, "rivale", o + Vector((-0.1, 5.3, 0)), K, "schock" if t > 46.0 else "stolz", 0.4, arm_l=(2.1, 0.4), arm_r=(2.05, 0.4), haende=("offen", "offen"))
+        figur(A, "rivale", o + Vector((-0.1, 5.3, 0)), K, "schock" if t > TW(15, "platzt") else "stolz", 0.4, arm_l=(2.1, 0.4) if t > TW(15, "platzt") else (0.5, 1.9), arm_r=(2.05, 0.4) if t > TW(15, "platzt") else (0.5, 1.9), haende=("offen", "offen"))
         menge(A, [tuple(o + Vector(p)) for p in [(1.6, 9.0, 0), (2.6, 10.2, 0), (-1.9, 10.8, 0)]], K, t)
         K.setze(vmisch(o + Vector((0.5, -0.5, 2.8)), o + Vector((0.4, 1.2, 3.0)), ein(u)), o + Vector((0, 15.0, 4.4)), 20, 4.0)
 
@@ -739,7 +835,9 @@ def zustand(A, t):
                       huepf=0.03 * abs(math.sin(t * 50 + k)))
             h = A["hammer"][k]
             zeige(h, True)
-            h.location = o + Vector((x, 12.6, 0.0 + 0.02 * math.sin(t * 60 + k)))
+            h.location = o + Vector((x, 12.55, 0.16 + 0.03 * math.sin(t * 60 + k)))
+            for s_ in (-1, 1):
+                greife2d(f, s_, h.location + Vector((0.31 * s_, 0, 0.85)))
         figur(A, "rivale", o + Vector((-2.2, 8.7, 0)), K, "traurig", -0.3)
         schwenk = glatt(anteil(t, 49.7, 50.6))
         K.setze(vmisch(o + Vector((2.0, 6.6, 1.6)), o + Vector((-3.4, 3.3, 1.6)), schwenk),
@@ -747,8 +845,19 @@ def zustand(A, t):
 
     elif i == 17:   # ---- Bei dir platzt auch ein Rohr ----
         x, yp, r = mus.rohr_pos[("gruen", 22.3)]
-        wasser_tropfen(A["tropfen"], t, True, (x, yp - r - 0.02, 5.2), 8, 4.5)
-        K.setze(vmisch((x - 1.5, yp - 5.0, 4.0), (x - 0.6, yp - 2.8, 4.8), ein(u)), (x, yp, 5.0), 30, 2.8)
+        ws = TW(17, "also") - 0.06
+        if t < ws:
+            wasser_tropfen(A["tropfen"], t, True, (x, yp - r - 0.02, 5.2), 8, 4.5)
+            K.setze(vmisch((x - 1.5, yp - 5.0, 4.0), (x - 0.7, yp - 3.0, 4.8), ein(anteil(t, a, ws))), (x, yp, 5.0), 30, 2.8)
+        else:       # „also machst du auch dicht. Nee, Spaß!“
+            nee = TW(17, "Nee") - 0.05
+            zeige(A["wende"], True)
+            A["wende"].location = (1.1, 9.4, 0)
+            d = glatt(anteil(t, nee, nee + 0.32))
+            A["wende_t"].rotation_euler = (0, 0, math.pi * d)
+            du = figur(A, "du", (2.75, 9.55, 0), K, "traurig" if t < nee else "lachen", -0.4 if t < nee else 0.0, arm_l=(0.25, 0.3) if t < nee else (1.5, 1.7), arm_r=(1.35, 0.35), haende=("offen", "offen"),
+                       huepf=0.10 * abs(math.sin((t - nee) * 12)) if t > nee else 0.0)
+            K.setze(vmisch((1.5, 4.7, 1.45), (1.9, 5.3, 1.4), glatt(anteil(t, ws, b))), (1.95, 9.4, 1.18), 24, 2.8)
 
     elif i == 18:   # ---- Arbeiter auf der Leiter, Museum bleibt offen ----
         x, yp, r = mus.rohr_pos[("gruen", 22.3)]
@@ -763,7 +872,7 @@ def zustand(A, t):
         wasser_tropfen(A["tropfen"], t, t < 55.8, (x, yp - r - 0.02, 5.2), 6, 4.5)
         # Besucher hinter der Glasfassade (Erdgeschoss), sie gehen weiter
         menge(A, [(x - 8 + ((t * 1.1 + k * 3.1) % 14), 23.5 + (k % 3) * 1.2, 0.27) for k in range(7)], K, t)
-        K.setze(vmisch((x - 6.0, yp - 9.0, 2.0), (x - 4.5, yp - 8.0, 5.5), glatt(u)), (x - 1.0, yp + 2.0, 4.2), 24, None)
+        K.setze(vmisch((x + 1.6, yp - 9.0, 2.0), (x + 0.6, yp - 7.6, 5.0), glatt(u)), (x - 0.8, yp + 2.0, 4.2), 24, None)
 
     elif i == 19:   # ---- doppelt hoher Saal im Museum: der Wal hängt frei, Leute laufen darunter ----
         z0 = W.MUS_HALLE * W.MUS_ETAGE + 0.29
@@ -790,10 +899,47 @@ def zustand(A, t):
         chef.pose(dreh_zu=K.pos, arm_l=(1.4, 1.6))
         du.pose(dreh_zu=K.pos, arm_r=(0.5, 1.0))
 
+    elif i == 22:   # ---- die halbe Stadt zeigt dir den Vogel (Blick von deiner Hebebühne) ----
+        K.setze(vmisch((8.0, 9.6, 3.5), (8.7, 8.7, 3.1), glatt(u)), (8.3, 3.0, 1.15), 22, None)
+        lt = 0.028 * math.sin(t * 26)
+        for k, (nm, x, y, aus, bl) in enumerate((("reporterin", 7.0, 4.1, "boese", 0.25), ("arbeiter3", 9.7, 4.3, "neutral", -0.25), ("kind", 8.35, 5.0, "lachen", 0.0))):
+            f = figur(A, nm, (x, y, 0), K, aus, bl, hoch=0.35, haende=("zeigen", "faust"), kopf_neig=0.05 * math.sin(t * 5 + k))
+            update()
+            kp = f.kopf_f.matrix_world.translation.copy()
+            re_ = (f.becken.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()
+            g_ = 0.8 if nm == "kind" else 1.0
+            greife2d(f, 1, kp + re_ * (0.40 * g_ + lt) + Vector((0, 0, 0.10 * g_)))
+            tb = A["tauben"][k]
+            zeige(tb.g, True)
+            tb.setze((kp.x, kp.y, kp.z + (0.33 if nm != "kind" else 0.36) * 1.0), math.atan2(K.pos[0] - kp.x, -(K.pos[1] - kp.y)) - math.pi / 2 + 0.5 * math.sin(t * 3 + k), pick=max(0.0, math.sin(t * 8 + k * 2)) ** 4)
+        menge(A, [(5.0, 1.6, 0), (6.4, 0.9, 0), (7.7, 1.9, 0), (9.0, 1.1, 0), (10.6, 1.8, 0), (11.8, 0.7, 0), (4.0, -0.6, 0), (8.2, -0.9, 0), (10.0, -1.0, 0), (12.6, -1.4, 0), (6.0, -1.9, 0)], K, t)
+
+    elif i == 23:   # ---- Röntgenblick: im Palast stecken alle Rohre in der Wand, auch hinter dem teuersten Bild ----
+        o = W.INNEN_PALAST
+        A["saal"].setze()
+        FG.figurlicht((1.0, 0.92, 0.82))
+        ro = TW(23, "Rohre") - 0.1
+        q = glatt(anteil(t, ro, ro + 0.3)) * (1 - glatt(anteil(t, b - 0.35, b - 0.02)))
+        zeige(A["roentgen"], q > 0.02)
+        A["roentgen"].scale = (max(0.02, q), 1, max(0.02, q))
+        riv = figur(A, "rivale", o + Vector((-2.0, 6.2, 0)), K, "stolz", 0.4, arm_l=(0.5, 1.9), haende=("offen", "zeigen"))
+        update()
+        greife2d(riv, -1, riv.kopf_f.matrix_world.translation + Vector((-0.05, 0, -0.18)))
+        K.setze(vmisch(o + Vector((0.8, -0.8, 2.5)), o + Vector((0.4, 0.6, 2.8)), glatt(u)), o + Vector((0, 15.0, 4.5)), 20, None)
+
+    elif i == 24:   # ---- „sonst wird dein Chef wieder lila“ ----
+        li = TW(24, "lila")
+        lila = glatt(anteil(t, li - 0.7, li + 0.2))
+        chef = figur(A, "chef", (12.6, 8.2, 0), K, "neutral" if lila < 0.25 else "wuetend", 0.0, arm_l=(1.25, 0.5), haende=("zeigen", "faust"), kopf_neig=0.05 * math.sin(t * 40) * lila)
+        c0, c1 = F(FG.KOPF), F("#a86ac0")
+        chef.kopf_farbe(tuple(c0[k] + (c1[k] - c0[k]) * lila for k in range(3)) + (1,))
+        figur(A, "du", (14.05, 9.3, 0), K, "froh" if lila < 0.4 else "schock", -0.5, arm_l=(1.4, 1.7), arm_r=(1.3, 1.6), haende=("offen", "offen"))
+        K.setze(vmisch((12.7, 4.2, 1.42), (12.75, 5.2, 1.40), glatt(u)), (13.0, 8.4, 1.24), 25, 2.8)
+
     else:   # ---- Drohnenflug zurück ----
         chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3)
         figur(A, "du", (14.3, 9.3, 0), K, "lachen", -0.3)
-        tauben(A, [(12.4 + k * 0.6, 6.8 - (k % 2) * 0.5) for k in range(8)], t, K, flug=1.0, t0=64.8)
+        tauben(A, [((9.2, 9.9, 10.6, 11.2, 16.3, 17.0, 17.6, 18.3)[k], 6.2 - (k % 2) * 0.5) for k in range(8)], t, K, flug=1.0, t0=64.8)
         menge(A, [p for p in reihe(-30, 30, -16, 10, 48, seed=9) if (p[0] - 14.0) ** 2 + (p[1] - 3.5) ** 2 > 36.0][:40], K, t)
         K.setze(vmisch((14.2, 3.4, 2.0), (-8.0, -40.0, 34.0), ein(u)), vmisch((13.7, 9.0, 1.4), (0.0, 26.0, 12.0), ein(u)), 20, None)
 
@@ -982,10 +1128,21 @@ def main():
         SOLL.clear()
         zustand(A, ta)   # zweiter Durchlauf: Figuren und IK mit der Kamera dieses Bildes
         anwenden(A)
+        if os.environ.get("TROCKEN"):      # nur rechnen, nicht rendern: findet Programmfehler in Sekunden
+            update()
+            continue
         sc.frame_current = fr
         sc.render.filepath = ziel
         bpy.ops.render.render(write_still=True)
         print("BILD %d t=%.2f (Plan %.2f) %.1f s" % (fr, t, ta, time.time() - tz), flush=True)
+        if nur and len(bilder) <= 150:          # Probebilder: kleine JPG-Kopie für die Durchsicht
+            kl = os.path.join(AUS, "klein")
+            os.makedirs(kl, exist_ok=True)
+            im = bpy.data.images.load(ziel)
+            im.scale(540, 960)
+            im.filepath_raw, im.file_format = os.path.join(kl, "museum_%04d.jpg" % fr), 'JPEG'
+            im.save()
+            bpy.data.images.remove(im)
     print("FERTIG %.1f s" % (time.time() - t0))
 
 

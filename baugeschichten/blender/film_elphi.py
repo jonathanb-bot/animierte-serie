@@ -608,7 +608,8 @@ def bauen():
     # ---- Stecknadel ----
     nadel_set(M, gruppe("nadel", (0, 0, -900)), A)
     # ---- Saal ----
-    A["saal"] = konzertsaal(M, gruppe("saal", (10, 4, 44)))
+    A["saal"] = konzertsaal(M, gruppe("saal", (10, 4, 43.4)))
+    G["saal"].scale = (0.88,) * 3
     # ---- Badezimmer / Wandplatten ----
     wand_set(M, gruppe("wand", (0, 0, 1500)), A)
     # ---- Rolltreppe ----
@@ -810,10 +811,10 @@ def fenster_set(M, g, A):
     w = B["waage"] = leer("Waage", g, (0, 1.0, 0.6))
     wz = Netz()
     wz.zylinder(0, 0, 1.6, 0, 0.35, 40, 0, 0)
-    wz.zylinder(0, 0, 0.24, 0.35, 5.0, 16, 0)
+    wz.zylinder(0, 0, 0.24, 0.35, 5.45, 16, 0)
     wz.ob("WaageFuss", [M["silber"]], w)
-    objekt("WaageKugel", bm_mesh("WaageKugelM", bm_kugel(0.42, 20, 14), M["gelb"], True), w, (0, 0, 5.1))
-    b = B["balken"] = leer("WaageBalken", w, (0, 0, 5.0))
+    objekt("WaageKugel", bm_mesh("WaageKugelM", bm_kugel(0.42, 20, 14), M["gelb"], True), w, (0, 0, 5.55))
+    b = B["balken"] = leer("WaageBalken", w, (0, 0, 5.45))
     bz = Netz()
     bz.balken((-3.55, 0, 0), (3.55, 0, 0), 0.24, 0.3, 0)
     bz.ob("BalkenM", [M["silber"]], b)
@@ -1364,7 +1365,8 @@ def zustand(A, t):
         L_ = A["loeffel"]
         ph = (t - ho + 0.35) * 2 * math.pi / 0.62
         tief = 0.5 + 0.5 * math.cos(ph)
-        L_.location = (8 * math.sin(ph * 0.5), -10 + 9 * math.sin(ph), 26 + 34 * tief + (8 if ist_k else 0))
+        L_.location = (8 * math.sin(ph * 0.5) + 6, -1 + 5 * math.sin(ph), 26 + 34 * tief + (8 if ist_k else 0))
+        L_.scale = (0.86,) * 3
         L_.rotation_euler = (0.5 * math.sin(ph + 0.6), 0, 0.1 * math.sin(ph))
         if ist_k:
             kk = A["kuerbis"]
@@ -1426,10 +1428,10 @@ def zustand(A, t):
             zeig(B["ball"], False)
             au = W(6, "Sportwagen") - 0.1
             q = anteil(t, au - 0.35, au + 0.1)
-            kipp = 0.30 * (1 - q * q) + 0.10 * math.sin((t - au) * 6.5) * math.exp(-max(0, t - au) * 1.9) * (q >= 1)
+            kipp = 0.24 * (1 - q * q) + 0.10 * math.sin((t - au) * 6.5) * math.exp(-max(0, t - au) * 1.9) * (q >= 1)
             B["balken"].rotation_euler = (0, -kipp, 0)
             for sch, s in B["schalen"]:
-                sch.location = (3.5 * s * math.cos(kipp), 0, 5.0 + 3.5 * s * math.sin(kipp) * (1))
+                sch.location = (3.5 * s * math.cos(kipp), 0, 5.45 + 3.5 * s * math.sin(kipp))
             wagen = [o for o in B["schalen"][1][0].children if o.name.startswith("Sportwagen")][0]
             wagen.location.z = -3.6 + 7.0 * (1 - q * q)
             zeig(wagen, q > 0)
@@ -1488,7 +1490,7 @@ def zustand(A, t):
         FAHRT["nadel"].setze(K, t)
 
     elif t < S(10):   # ---------- 8/9: Saal auf Federn, das Schiff tutet, der Saal pennt ----------
-        an(A, "speicher", "krone", "saal", *(["schiff"] if t > S(9) - 0.8 else []))
+        an(A, "speicher", "krone", "saal", *(["schiff"] if t > S(9) else []))
         zu = W(8, "schwer") - 0.1
         dz = 95 * (ein(anteil(t, S(8) - 0.05, S(8) + 0.5)) - plumps(anteil(t, zu - 0.5, zu + 0.3))) if t < zu + 0.3 else 0.0
         fertig_haus(A, sued=False, dach=dz)
@@ -1528,7 +1530,7 @@ def zustand(A, t):
             o.location = (x + 0.9 * math.sin(t * 2.6), ei_y(x, 20.6) - 2.0, 20.6 - 1.5 * unten + 0.5 * math.sin(t * 1.7))
         mu = feder(anteil(t, S(9) - 0.25, S(9) + 0.15))
         zeig(Q["muetze"], mu > 0.02)
-        Q["muetze"].scale = (max(0.02, mu),) * 3
+        Q["muetze"].scale = (max(0.02, mu), max(0.02, mu), max(0.02, mu) * 0.62)
         atem = 1 + 0.018 * math.sin(t * 3.4) * schlaf
         Q["ei"].scale = (atem, atem, 2 - atem)
         for k, o in enumerate(Q["zzz"]):
@@ -1539,10 +1541,10 @@ def zustand(A, t):
             o.location = (14 + 12 * u + 2 * math.sin(u * 9), -22, 34 + 24 * u)
             o.scale = ((0.35 + 1.0 * u) * min(1, (1 - u) * 6),) * 3
             o.rotation_euler = (math.pi / 2, 0.3 * math.sin(u * 8 + k), 0)
-        if t > S(9) - 0.8:
+        if t > S(9):
             G["schiff"].location = (96 + 24 * (t - S(9)), -106, WASSER_Z)
             G["schiff"].rotation_euler = (0, 0, math.pi)
-            schallwellen(A, t, W(9, "tutet") - 0.15, 34)
+            schallwellen(A, t, W(9, "tutet") - 0.15, 24)
             wa = W(9, "Haus") - 0.1
             if t > wa:
                 s = t - wa
@@ -1719,12 +1721,12 @@ def fahrten(T):
     FAHRT["ball"] = Fahrt((W(6, "also") - 0.1, -30, -7, 13.0, (-22.3, -78.6, 3.1), 25), (S(7), -20, -6, 11.4, (-22.1, -78.6, 3.0), 25))
     FAHRT[7] = Fahrt((S(7), -56, 12, 300, (-18, -40, 40), 25), (W(7, "und"), -44, 9, 285, (-14, -46, 42), 25))
     FAHRT["nadel"] = Fahrt((W(7, "und") - 0.08, -14, 5, 9.4, (0, 0.6, -897.4), 27), (W(7, "Stecknadel"), -6, 6, 8.6, (0, 0.6, -897.5), 27), (W(7, "fallen") + 0.1, 0, 12, 7.0, (0, 0.4, -899.0), 27), (S(8), 5, 14, 6.4, (0, 0.4, -899.3), 27))
-    FAHRT[8] = Fahrt((S(8), -14, 9, 245, (6, 0, 66), 27), (W(8, "12.500"), -2, 7, 190, (8, 0, 64), 27), (W(8, "362"), 7, 3, 138, (10, 0, 57), 27), (S(9), 12, 4, 165, (10, 0, 58), 27))
-    FAHRT[9] = Fahrt((S(9), 8, 11, 268, (6, 0, 50), 27), (W(9, "dein"), 0, 8, 158, (10, 0, 64), 27), (S(10), -4, 7, 124, (10, 0, 65), 27))
+    FAHRT[8] = Fahrt((S(8), -14, 9, 245, (6, 0, 66), 27), (W(8, "12.500"), -2, 7, 178, (8, 0, 62), 27), (W(8, "362"), 7, 3, 126, (10, 0, 56), 27), (S(9), 12, 4, 148, (10, 0, 57), 27))
+    FAHRT[9] = Fahrt((S(9), 8, 11, 268, (6, 0, 50), 27), (W(9, "dein"), 0, 8, 146, (10, 0, 62), 27), (S(10), -4, 7, 112, (10, 0, 63), 27))
     FAHRT[10] = Fahrt((S(10), -18, 7, 8.2, (0.2, 0.6, 1501.9), 25), (W(10, "fräst"), -10, 8, 10.5, (0.2, 1.4, 1502.9), 25), (W(10, "und"), -4, 5, 17, (0.4, 5, 1507.2), 25), (W(10, "Muster"), -20, 3, 9.8, (0.7, 6, 1509.2), 26), (S(11), -12, 2, 11.8, (1.0, 6, 1509.4), 26))
     FAHRT[12] = Fahrt((S(12), -104, 8, 96, (-66, 0, 98), 27), (W(12, "Geplant"), -96, 5, 62, (-66, 0, 86), 27), (W(12, "Euro"), -90, 4, 60, (-66, 0, 76), 27), (W(12, "866") + 0.35, -87, 5, 62, (-66, 0, 15), 27), (S(13), -84, 6, 66, (-66, 0, 15), 27))
     FAHRT[13] = Fahrt((S(13), -76, 6, 250, (0, 0, 50), 27), (S(14), -58, 9, 268, (0, 0, 52), 27))
-    FAHRT[14] = Fahrt((S(14), -78, 3, 4.9, (-77.2, -8.3, 1.2), 25), (T.dauer, -70, 2, 3.7, (-77.0, -8.35, 1.12), 25))
+    FAHRT[14] = Fahrt((S(14), -78, 3, 5.0, (-77.1, -8.5, 1.2), 25), (T.dauer, -70, 2, 4.0, (-76.85, -8.72, 1.12), 25))
 
 
 FILM = ModellFilm("elphi", "folge04-elbphilharmonie", bauen, zustand)
