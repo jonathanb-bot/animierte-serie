@@ -10,7 +10,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 for p in (os.path.join(HIER, "..", "..", "block", "blender", "schiene"), os.path.join(HIER, "schiene")):
     if os.path.isdir(p) and p not in sys.path:
         sys.path.insert(0, p)
-from werkzeug import F, N, L, neues_mat, leer, obj_aus_bm
+from werkzeug import F, N, L, neues_mat, leer, obj_aus_bm, text
 
 K = 0.6            # Kopfdurchmesser in Metern
 TINTE = "#1a1416"  # Linienfarbe (gemessen am Vorbild)
@@ -776,3 +776,70 @@ def besetzung_marine():
     B["matrose"] = Figur2D("Matrose", oben="#f4f2ec", hose="#22408a", hut="matrose", streifen="#2f5fb8")
     B["reporterin"] = Figur2D("Reporterin", oben="#d8b27a", hose="#3a3a46", haare="bob", haarfarbe="#b8381e", kragen=True, knoepfe="#5a3a1a")
     return B
+
+
+# ======================= Gezeichnete Requisiten (gleicher Stil wie die Figuren: Fläche + fast schwarze Linie) =======================
+def mesh2d(name, teile):
+    """Ein Netz aus flachen Vielecken (x, z), teile = [(Vielecke, Material, Ebene)] – im Zeichenstil der Figuren."""
+    b = bmesh.new()
+    mats = []
+    for polys, m, eb in teile:
+        if m not in mats:
+            mats.append(m)
+        for p in polys:
+            f = b.faces.new([b.verts.new((x, -0.002 * eb, z)) for x, z in p])
+            f.material_index = mats.index(m)
+    return obj_aus_bm(name, b, mats)
+
+
+def tropfen2d(name, r):
+    """Gezeichneter Wassertropfen, Spitze oben, Ursprung im Bauch."""
+    pts = []
+    for i in range(25):
+        w = math.radians(-215 + 250 * i / 24)
+        pts.append((r * math.cos(w), r * math.sin(w)))
+    pts.append((0.0, r * 2.1))
+    o = mesh2d(name, [([pts], mat("#5cc0f5"), 0), (linie(pts, r * 0.26, True), mat(TINTE), 1),
+                       ([kreis(-r * 0.38, -r * 0.1, r * 0.17, r * 0.34, n=12)], mat("#ffffff"), 2)])
+    o.visible_shadow = False
+    return o
+
+
+def pin(name, wort, farbe, breite):
+    """Fähnchen im Zeichenstil, das über einem Haus steht (Spitze im Ursprung)."""
+    g = leer(name)
+    form_ = rundrechteck(-breite / 2, 0.42, breite / 2, 1.12, 0.12)
+    sp = [(-0.2, 0.44), (0.0, 0.0), (0.2, 0.44)]
+    o = mesh2d(name + "F", [(linie(form_, 0.09, True) + linie(sp, 0.09, True), mat(TINTE), 0), ([form_, _ccw(sp)], mat(farbe), 10)])
+    o.parent = g
+    text(name + "T", wort, 0.46, mat("#ffffff"), parent=g, loc=(0, -0.05, 0.765), rot=(math.pi / 2, 0, 0))
+    return g
+
+
+def knopf(name, wort, farbe, schrift, breite=1.9, haken=False):
+    """Knopf im Zeichenstil (Ursprung in der Mitte)."""
+    g = leer(name)
+    f_ = rundrechteck(-breite / 2, -0.32, breite / 2, 0.32, 0.16)
+    teile = [(linie(f_, 0.085, True), mat(TINTE), 0), ([f_], mat(farbe), 10)]
+    if haken:
+        teile.append((linie([(breite / 2 - 0.46, 0.0), (breite / 2 - 0.36, -0.11), (breite / 2 - 0.17, 0.13)], 0.075), mat(schrift), 12))
+    mesh2d(name + "F", teile).parent = g
+    text(name + "T", wort, 0.36, mat(schrift), parent=g, loc=(-0.17 if haken else 0.0, -0.05, 0.0), rot=(math.pi / 2, 0, 0))
+    return g
+
+
+def knopf_folgen():
+    """Der Knopf für den Schluss-Satz „folg mir“: (FOLGEN, GEFOLGT ✓)"""
+    return knopf("KnopfFolgen", "FOLGEN", "#ef2f4f", "#ffffff", 2.0), knopf("KnopfGefolgt", "GEFOLGT", "#eceef0", "#2a2a30", 2.5, haken=True)
+
+
+def knopf_setzen(zeige, paar, t, auf, druck, ort, kam_pos, gross=0.62):
+    """Springt bei auf hoch, wird bei druck gedrückt und zeigt dann GEFOLGT. zeige = Sichtbarkeits-Funktion des Films."""
+    q = max(0.0, min(1.0, (t - auf) / 0.25))
+    q = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2
+    tief = 1.0 - 0.16 * max(0.0, 1.0 - abs(t - druck) / 0.13)
+    for g, an in zip(paar, (t < druck, t >= druck)):
+        zeige(g, q > 0.02 and an)
+        g.location = ort
+        g.scale = (max(0.02, q) * tief * gross,) * 3
+        g.rotation_euler = (0, 0, math.atan2(kam_pos[0] - ort[0], -(kam_pos[1] - ort[1])))

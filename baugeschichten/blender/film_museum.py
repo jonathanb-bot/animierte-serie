@@ -327,9 +327,9 @@ def bauen():
     b = WZ.bm_lathe([(0.0, 0.0), (0.25, 0.0), (0.22, 0.08), (0.06, 0.15), (0.05, 0.45), (0.12, 0.55), (0.3, 0.9), (0.34, 1.15), (0.0, 1.15)], 32)
     obj_aus_bm("PokalK", b, W.M["gold"], glatt=True, parent=A["pokal"])
     # Tropfen (Leck) + Wasser für die Szene
-    A["tropfen"] = [tropfen2d("Tropfen%d" % i, 0.062) for i in range(90)]
-    A["fluss"] = [tropfen2d("Fluss%d" % i, 0.105) for i in range(248)]
-    A["spritzer"] = [tropfen2d("Spritzer%d" % i, 0.05) for i in range(24)]
+    A["tropfen"] = [FG.tropfen2d("Tropfen%d" % i, 0.062) for i in range(90)]
+    A["fluss"] = [FG.tropfen2d("Fluss%d" % i, 0.105) for i in range(248)]
+    A["spritzer"] = [FG.tropfen2d("Spritzer%d" % i, 0.05) for i in range(24)]
     fm = [emission("Funke1", F("#ffd23a"), 1.0), emission("Funke2", F("#ff8a1e"), 1.0)]
     A["funken"] = [obj_aus_bm("Funke%d" % i, WZ.bm_kugel(0.028, 8, 6, 0.6, 0.6, 2.2), fm[i % 2]) for i in range(24)]
     for o in A["funken"]:
@@ -370,32 +370,6 @@ def bauen():
     return sc, A
 
 
-def _mesh2d(name, teile):
-    """Ein Netz aus flachen Vielecken (x, z), teile = [(Vielecke, Material, Ebene)] – im Zeichenstil der Figuren."""
-    b = bmesh.new()
-    mats = []
-    for polys, m, eb in teile:
-        if m not in mats:
-            mats.append(m)
-        for p in polys:
-            f = b.faces.new([b.verts.new((x, -0.002 * eb, z)) for x, z in p])
-            f.material_index = mats.index(m)
-    return obj_aus_bm(name, b, mats)
-
-
-def tropfen2d(name, r):
-    """Gezeichneter Wassertropfen, Spitze oben, Ursprung im Bauch."""
-    pts = []
-    for i in range(25):
-        w = math.radians(-215 + 250 * i / 24)
-        pts.append((r * math.cos(w), r * math.sin(w)))
-    pts.append((0.0, r * 2.1))
-    o = _mesh2d(name, [([pts], FG.mat("#5cc0f5"), 0), (FG.linie(pts, r * 0.26, True), FG.mat(FG.TINTE), 1),
-                       ([FG.kreis(-r * 0.38, -r * 0.1, r * 0.17, r * 0.34, n=12)], FG.mat("#ffffff"), 2)])
-    o.visible_shadow = False
-    return o
-
-
 def schluessel2d(g):
     """Gezeichneter Schraubenschlüssel, Ursprung in der Faust (unteres Drittel)."""
     kopf = []
@@ -404,7 +378,7 @@ def schluessel2d(g):
         kopf.append((0.135 * math.cos(w), 0.50 + 0.135 * math.sin(w)))
     kopf += [(0.05, 0.60), (0.045, 0.50), (-0.045, 0.50), (-0.05, 0.60)]
     stiel = FG.rundrechteck(-0.04, -0.16, 0.04, 0.42, 0.0, 0.035)
-    o = _mesh2d("Schluessel2D", [(FG.linie(stiel, 0.026, True) + FG.linie(kopf, 0.026, True), FG.mat(FG.TINTE), 0),
+    o = FG.mesh2d("Schluessel2D", [(FG.linie(stiel, 0.026, True) + FG.linie(kopf, 0.026, True), FG.mat(FG.TINTE), 0),
                                  ([stiel, kopf], FG.mat("#c9d1d8"), 1),
                                  ([[(0.005, -0.12), (0.03, -0.12), (0.03, 0.38), (0.005, 0.38)]], FG.mat("#a7b1ba"), 2)])
     o.parent = g
@@ -418,7 +392,7 @@ def hammer2d(name):
     griff = FG.rundrechteck(-0.31, 0.93, 0.31, 1.0, 0.035)
     meissel = FG._ccw([(0.0, 0.0), (0.035, 0.07), (0.035, 0.43), (-0.035, 0.43), (-0.035, 0.07)])
     LB = 0.026
-    return _mesh2d(name, [(FG.linie(meissel, LB, True), ti, 0), ([meissel], FG.mat("#c9d1d8"), 1), (FG.linie(griff, LB, True), ti, 2), ([griff], FG.mat("#3a3a46"), 3),
+    return FG.mesh2d(name, [(FG.linie(meissel, LB, True), ti, 0), ([meissel], FG.mat("#c9d1d8"), 1), (FG.linie(griff, LB, True), ti, 2), ([griff], FG.mat("#3a3a46"), 3),
                           (FG.linie(leib, LB, True), ti, 4), ([leib], ge, 5), ([[(0.03, 0.47), (0.10, 0.53), (0.10, 0.83), (0.03, 0.88)]], FG.mat("#cf9600"), 6),
                           ([FG.kapsel((-0.07, 0.62), (0.07, 0.62), 0.012), FG.kapsel((-0.07, 0.70), (0.07, 0.70), 0.012)], ti, 7)])
 
@@ -427,7 +401,7 @@ def brocken2d(name, i):
     """Gezeichneter Marmorbrocken (Vieleck)."""
     n = 5 + i % 3
     pts = [((0.05 + 0.05 * _z(i, k)) * math.cos(2 * math.pi * k / n), (0.05 + 0.05 * _z(i, k + 9)) * math.sin(2 * math.pi * k / n)) for k in range(n)]
-    o = _mesh2d(name, [(FG.linie(pts, 0.02, True), FG.mat(FG.TINTE), 0), ([pts], FG.mat(("#f4ead8", "#e6d8bd", "#fbf6ea")[i % 3]), 1)])
+    o = FG.mesh2d(name, [(FG.linie(pts, 0.02, True), FG.mat(FG.TINTE), 0), ([pts], FG.mat(("#f4ead8", "#e6d8bd", "#fbf6ea")[i % 3]), 1)])
     o.visible_shadow = False
     return o
 
@@ -445,7 +419,7 @@ def loch2d(name, i):
             w2 = w + (_z(i * 7 + k, q) - 0.5) * 1.1
             p.append((p[-1][0] + 0.16 * math.cos(w2), p[-1][1] + 0.14 * math.sin(w2)))
         risse += FG.linie(p, 0.030 - 0.004)
-    o = _mesh2d(name, [(risse, FG.mat(FG.TINTE), 0), (FG.linie(rand, 0.03, True), FG.mat(FG.TINTE), 1), ([rand], FG.mat("#d9c9a6"), 2), ([innen], FG.mat("#4a3a2c"), 3)])
+    o = FG.mesh2d(name, [(risse, FG.mat(FG.TINTE), 0), (FG.linie(rand, 0.03, True), FG.mat(FG.TINTE), 1), ([rand], FG.mat("#d9c9a6"), 2), ([innen], FG.mat("#4a3a2c"), 3)])
     o.rotation_euler = (-math.pi / 2, 0, 0)          # Zeichenebene (x, z) auf den Boden legen, Vorderseite nach oben
     o.visible_shadow = False
     return o
@@ -463,7 +437,7 @@ def klo2d(g):
     becken = FG._ccw([(-0.37, 0.09), (0.37, 0.09), (0.33, -0.14), (0.2, -0.36), (0.15, -0.62), (0.24, -0.72), (-0.24, -0.72), (-0.15, -0.62), (-0.2, -0.36), (-0.33, -0.14)])
     sch = FG._ccw([(0.12, 0.05), (0.37, 0.09), (0.33, -0.14), (0.2, -0.36), (0.15, -0.62), (0.24, -0.72), (0.05, -0.72), (0.06, -0.4)])
     LB = 0.034
-    o = _mesh2d("Klo2D", [([kasten], w, 0), (FG.linie(kasten, LB, True), ti, 1), ([deckelk], w, 2), (FG.linie(deckelk, LB, True), ti, 3),
+    o = FG.mesh2d("Klo2D", [([kasten], w, 0), (FG.linie(kasten, LB, True), ti, 1), ([deckelk], w, 2), (FG.linie(deckelk, LB, True), ti, 3),
                           ([FG.rundrechteck(-0.06, 0.985, 0.06, 1.095, 0.03)], FG.mat("#f2c200"), 3.5), (FG.linie(FG.rundrechteck(-0.06, 0.985, 0.06, 1.095, 0.03), 0.02, True), ti, 3.8),
                           ([deckel], gr, 4), (FG.linie(deckel, LB, True), ti, 5),
                           (FG.linie(becken, LB, True), ti, 6), ([becken], w, 7), ([sch], gr, 7.4),
@@ -471,7 +445,7 @@ def klo2d(g):
     o.parent = g
     # Klopapierrolle links daneben, das Papier flattert im Wind
     A_ = leer("KloRolle", g, loc=(-0.60, 0, 0.30))
-    _r = _mesh2d("Rolle2D", [([FG.kreis(0, 0, 0.13, n=28)], w, 0), (FG.linie(FG.kreis(0, 0, 0.13, n=28), LB, True), ti, 1), ([FG.kreis(0, 0, 0.045, n=16)], FG.mat("#a98a62"), 2), (FG.linie(FG.kreis(0, 0, 0.045, n=16), 0.02, True), ti, 3)])
+    _r = FG.mesh2d("Rolle2D", [([FG.kreis(0, 0, 0.13, n=28)], w, 0), (FG.linie(FG.kreis(0, 0, 0.13, n=28), LB, True), ti, 1), ([FG.kreis(0, 0, 0.045, n=16)], FG.mat("#a98a62"), 2), (FG.linie(FG.kreis(0, 0, 0.045, n=16), 0.02, True), ti, 3)])
     _r.parent = A_
     return A_
 
@@ -517,29 +491,6 @@ def papier_setzen(o, o2, t):
         x.data.update()
 
 
-def pin(name, wort, farbe, breite):
-    """Fähnchen im Zeichenstil, das über einem Haus steht (Spitze im Ursprung)."""
-    g = leer(name)
-    form_ = FG.rundrechteck(-breite / 2, 0.42, breite / 2, 1.12, 0.12)
-    sp = [(-0.2, 0.44), (0.0, 0.0), (0.2, 0.44)]
-    o = _mesh2d(name + "F", [(FG.linie(form_, 0.09, True) + FG.linie(sp, 0.09, True), FG.mat(FG.TINTE), 0), ([form_, FG._ccw(sp)], FG.mat(farbe), 10)])
-    o.parent = g
-    text(name + "T", wort, 0.46, FG.mat("#ffffff"), parent=g, loc=(0, -0.05, 0.765), rot=(math.pi / 2, 0, 0))
-    return g
-
-
-def knopf(name, wort, farbe, schrift, breite=1.9, haken=False):
-    """Knopf im Zeichenstil (Ursprung in der Mitte)."""
-    g = leer(name)
-    f_ = FG.rundrechteck(-breite / 2, -0.32, breite / 2, 0.32, 0.16)
-    teile = [(FG.linie(f_, 0.085, True), FG.mat(FG.TINTE), 0), ([f_], FG.mat(farbe), 10)]
-    if haken:
-        teile.append((FG.linie([(breite / 2 - 0.46, 0.0), (breite / 2 - 0.36, -0.11), (breite / 2 - 0.17, 0.13)], 0.075), FG.mat(schrift), 12))
-    _mesh2d(name + "F", teile).parent = g
-    text(name + "T", wort, 0.36, FG.mat(schrift), parent=g, loc=(-0.17 if haken else 0.0, -0.05, 0.0), rot=(math.pi / 2, 0, 0))
-    return g
-
-
 def neue_requisiten(A):
     """Requisiten der Fassung 3: Aubergine, Röntgenblick in die Wand, Wendeschild GESCHLOSSEN/OFFEN, Klo an der Fassade, Fähnchen."""
     A["neu"] = []
@@ -555,10 +506,9 @@ def neue_requisiten(A):
     obj_aus_bm("SockelK", bm_box(0.72, 0.6, 0.78, (0, 0, 0.39)), W.M["weiss"], parent=so)
     obj_aus_bm("SockelS", bm_box(0.42, 0.02, 0.2, (0, -0.31, 0.5)), W.M["gold"], parent=so)
     text("SockelT", "KUNST", 0.12, W.M["schwarz"], parent=so, loc=(0, -0.325, 0.5), rot=(math.pi / 2, 0, 0))
-    A["folg1"] = knopf("KnopfFolgen", "FOLGEN", "#ef2f4f", "#ffffff", 2.0)
-    A["folg2"] = knopf("KnopfGefolgt", "GEFOLGT", "#eceef0", "#2a2a30", 2.5, haken=True)
-    A["pin1"] = pin("PinDu", "DU", "#2f9e4f", 1.15)
-    A["pin2"] = pin("PinAndere", "DIE ANDEREN", "#d8302a", 3.35)
+    A["folg1"], A["folg2"] = FG.knopf_folgen()
+    A["pin1"] = FG.pin("PinDu", "DU", "#2f9e4f", 1.15)
+    A["pin2"] = FG.pin("PinAndere", "DIE ANDEREN", "#d8302a", 3.35)
     e = A["aubergine"] = leer("Aubergine")
     prof = [(0.02, -0.46), (0.16, -0.44), (0.27, -0.34), (0.31, -0.18), (0.28, 0.0), (0.21, 0.18), (0.15, 0.32), (0.11, 0.42), (0.02, 0.45)]
     b = WZ.bm_lathe(prof, 36)
@@ -587,7 +537,7 @@ def neue_requisiten(A):
         teile += [([rund], FG.mat("#ffffff"), 0), (FG.linie(rund, FG.LW_FEIN * 1.2, True), ti, 1), ([FG.kreis(s * 0.14, 0.065, 0.034, 0.042, n=20)], ti, 2),
                   (FG.linie([(s * 0.05, 0.15), (s * 0.24, 0.245)], 0.05), ti, 3)]
     teile.append((FG.linie([(-0.065, 0.085), (0.0, 0.1), (0.065, 0.085)], FG.LW_FEIN * 1.2), ti, 1))
-    gs = _mesh2d("AubergineGes", teile)
+    gs = FG.mesh2d("AubergineGes", teile)
     gs.parent = ge
     # Röntgenblick: dunkle Tafel mit den versteckten Rohren, liegt vor der Rückwand des Palastsaals (hinter dem Bild)
     o = W.INNEN_PALAST
@@ -606,9 +556,9 @@ def neue_requisiten(A):
                 q_ = br / 2 + 0.07
                 seg = ((mx_, mz_ - q_), (mx_, mz_ + q_)) if abs(sx - qx) > abs(sz - qz) else ((mx_ - q_, mz_), (mx_ + q_, mz_))
                 teile += [([FG.kapsel(*seg, 0.075)], FG.mat(FG.TINTE), 3.4 + 3 * k), ([FG.kapsel(*seg, 0.042)], FG.mat("#e9edf0"), 3.7 + 3 * k)]
-    _mesh2d("RoentgenBild", teile).parent = x
+    FG.mesh2d("RoentgenBild", teile).parent = x
     rand = [(-4.2, -3.75), (4.2, -3.75), (4.2, 3.75), (-4.2, 3.75)]
-    _mesh2d("RoentgenRand", [(FG.linie(rand, 0.24, True), FG.mat(FG.TINTE), 22), (FG.linie(rand, 0.13, True), FG.mat("#7fd0ff"), 23)]).parent = x
+    FG.mesh2d("RoentgenRand", [(FG.linie(rand, 0.24, True), FG.mat(FG.TINTE), 22), (FG.linie(rand, 0.13, True), FG.mat("#7fd0ff"), 23)]).parent = x
     # Wendeschild am Eingang des Museums
     g = A["wende"] = leer("Wendeschild")
     obj_aus_bm("WPfosten", WZ.bm_zyl(0.05, 0.05, 2.0, 12), W.M["stahl_weiss"], parent=g, loc=(0, 0.06, 1.0))
@@ -1307,17 +1257,7 @@ def zustand(A, t):
         figur(A, "du", (13.78, 8.75, 0), K, "froh" if lila < 0.4 else "schock", -0.5, arm_l=(1.9, 0.5) if lila < 0.4 else (0.8, 2.0), arm_r=(0.2, 0.25), haende=("zeigen" if lila < 0.4 else "offen", "offen"))
         K.setze(vmisch((13.0, 3.7, 1.42), (13.05, 4.35, 1.40), glatt(u)), (13.12, 8.4, 1.30), 25, 2.8)
         # Knopf „FOLGEN“ springt auf, wird gedrückt und heißt dann „GEFOLGT“
-        q = anteil(t, fo - 0.05, fo + 0.2)
-        q = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2
-        dr_ = TW(24, "sonst") + 0.05
-        druck = 1.0 - 0.16 * max(0.0, 1.0 - abs(t - dr_) / 0.13)
-        an_ = t >= dr_
-        zeige(A["folg1"], q > 0.02 and not an_)
-        zeige(A["folg2"], q > 0.02 and an_)
-        for g_ in (A["folg1"], A["folg2"]):
-            g_.location = (13.12, 8.05, 2.28)
-            g_.scale = (max(0.02, q) * druck * 0.62,) * 3
-            g_.rotation_euler = (0, 0, math.atan2(K.pos[0] - 13.12, -(K.pos[1] - 8.05)))
+        FG.knopf_setzen(zeige, (A["folg1"], A["folg2"]), t, fo - 0.05, TW(24, "sonst") + 0.05, (13.12, 8.05, 2.28), K.pos)
 
     else:   # ---- Drohnenflug zurück ----
         chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3)

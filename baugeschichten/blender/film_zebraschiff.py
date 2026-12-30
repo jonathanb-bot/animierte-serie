@@ -52,7 +52,10 @@ def wortnummer(i, k):
     ziel = WORT.get(i, {}).get(k)
     if ziel is None:
         return k
-    ziel, n = ziel if isinstance(ziel, tuple) else (ziel, 1)
+    return wort_stelle(i, *(ziel if isinstance(ziel, tuple) else (ziel, 1)))
+
+
+def wort_stelle(i, ziel, n=1):
     for j, x in enumerate(EINST_PLAN[i][2].replace("**", "").split()):
         if x.strip("„“.,:!?").lower() == ziel.lower():
             n -= 1
@@ -103,6 +106,7 @@ def bauen():
     W.kielwasser("ZivilKiel", A["zivil"].g, 5)
     W.rauchfahne("ZivilRauch", A["zivil"].schlote, A["zivil"].g, 3)
     AKTIV["coll"] = sammlung("Requisiten")
+    A["folg"] = FG.knopf_folgen()
     A["brett"] = W.Malerbrett("Brett")
     A["brett2"] = W.Malerbrett("Brett2", (1, 0, 1, 0))
     A["roller"] = W.Roller("Roller")
@@ -222,6 +226,8 @@ def requisiten_aus(A):
         for o in A[liste]:
             zeige(getattr(o, "g", o), False)
     zeige(A["wasser_t"].g, False)
+    for g_ in A["folg"]:
+        zeige(g_, False)
     for k in ("ziel", "knall", "maske", "scheibe"):
         zeige(A[k].g, False)
     zeige(A["rauch_h"].g, False)
@@ -303,6 +309,9 @@ def zustand(A, t):
 
     def w(k):
         return FILM.wort(i, wortnummer(i, k))
+
+    def wo(wort, n=1):
+        return FILM.wort(i, wort_stelle(i, wort, n))
     fig, K, Li = A["fig"], A["kam"], A["licht"]
     meer, S_du, S_riv = A["meer"], A["du_s"], A["riv_s"]
     figuren_aus(A)
@@ -837,9 +846,11 @@ def zustand(A, t):
         p = brett_an(A, "brett2", S_riv, xl, 2.55, -1, t)
         W.front(W.M["muster_riv"], (xl + 1.05 + W.SCHIFF_L / 2) / W.SCHIFF_L)
         erwischt = s > w(12) + 0.8
-        e = glatt(anteil(s, w(12) + 0.45, d - 0.25))
+        fo = wo("folg")                                  # „Und jetzt folg mir“: da ist die Kamera schon beim Rivalen
+        e = glatt(anteil(s, w(12) + 0.35, fo + 0.2))
+        nach = anteil(s, fo - 0.2, d)                    # danach leise weiterfahren, nie stehen bleiben
         lang = glatt(anteil(s, 0.0, 3.3))
-        flug(K, (mischen(X + 1.7, X + 0.45, lang), mischen(-12.6, -11.5, lang), mischen(1.35, 1.8, lang)), (X + 0.12, -4.0, 2.0), p + Vector((-1.2, -4.35, 0.8)), p + Vector((-0.05, 0, 1.15)), e, 23, 26)
+        flug(K, (mischen(X + 1.7, X + 0.45, lang), mischen(-12.6, -11.5, lang), mischen(1.35, 1.8, lang)), (X + 0.12, -4.0, 2.0), p + Vector((-1.2 + 0.5 * nach, -4.35 + 0.55 * nach, 0.8)), p + Vector((-0.05, 0, 1.15 + 0.1 * nach)), e, 23, 26)
         rabatt = federn(s, w(10) - 0.05, 0.4, 0.3)
         froh = s > w(10)
         zuck = glatt(anteil(s, w(3) - 0.1, w(3) + 0.25)) * (1 - glatt(anteil(s, w(8) - 0.1, w(8) + 0.2)))
@@ -857,6 +868,7 @@ def zustand(A, t):
         kon = bordwand(S_riv, xl + 0.95, 2.55 + 2.75 + 1.05 + 0.4 * schw, -1, 0.1)
         riv = figur(A, "rivale", p + Vector((-0.25, 0, 0)), K, "verlegen" if erwischt else "neutral", -0.3 if erwischt else 0.55, arm_r=(0.35, 0.5) if not erwischt else (2.2, 1.9), haende=("faust", "faust" if not erwischt else "offen"))
         haelt_roller(A, riv, 1, kon, p + Vector((0.3, 0, 1.15 + 0.2 * schw)), 1, "roller2")
+        FG.knopf_setzen(zeige, A["folg"], s, fo - 0.05, wo("sonst") + 0.05, p + Vector((-0.12, -0.5, 2.38)), K.pos, 0.6)
 
 
 def titelbild(A):

@@ -24,3 +24,9 @@ Witz, kein Fakt: Motor-Kolben, Wäscheleine, Eiszapfen, Autos am Kreuz, Müsli, 
 Kolben pumpen → Kleeblatt → Wäscheleine → Filmstudio → Kern und Kreuz → „falsch rum“ (Bild steht Kopf) → erste Etage am Boden → nächste, nächste, Maler → Eiszapfen → 12.000 Autos → Frauenkirche und 100-Meter-Linie → Logo verboten, Olympia → Stofflogos und Strafzettel → Müslischüssel wird Museum → Glückwunsch → normales Haus Stein auf Stein.
 
 Zeitplan: `stimme/stimme.json` (Wortzeiten einer Aufnahme, die im Video nicht zu hören ist; so liest es sich im Sprechtempo und eine Stimme kann später ohne neues Rendern dazu). Bilder: `bilder_malen.py`. Szene: `blender/film_bmw.py`, Bausteine `blender/modellwelt.py`. Schrift: `schrift.py` (Stil „mitte“).
+
+## Text zum Posten (erst nach Freigabe)
+
+**Titel:** Dieses Hochhaus wurde von oben nach unten gebaut 🏢
+**Beschreibung:** Baugeschichte: Beim BMW-Vierzylinder in München kam wirklich zuerst die oberste Etage dran. Alle vier Türme hängen an einem Kreuz auf dem Betonkern, zusammen 16.800 Tonnen. Fertig wurde er pünktlich zu Olympia 1972, und für das heimlich aufgehängte Logo gab es über 100.000 Mark Strafe. Der Chef und die Müslischüssel sind ein Witz. Welches Bauwerk soll als Nächstes drankommen? Musik: In this town (Xoetsy)
+**Hashtags:** #architektur #münchen · **Kommentar-Frage:** Welches Bauwerk soll als Nächstes drankommen? · **13+:** ok

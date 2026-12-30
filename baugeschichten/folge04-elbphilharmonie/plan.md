@@ -25,3 +25,9 @@ Witz, kein Fakt: das Haus versinkt, Tausendfüßler mit Schuhen, Kürbis, Kartof
 Krone kracht aufs Lager, alles versinkt → Pfähle im Schnitt, Orchester landet → neue Pfähle → Tausendfüßler → Kürbis → Glaspalast → krumme Scheibe wird Chip → Waage mit Sportwagen, Fußball → Schiff tutet, Stecknadel → Saal auf Federn und Matratze → Schiff tutet, Saal schläft → Badezimmer, Wandplatten, Fingerabdruck → Rolltreppe → Kassenbon bis ins Wasser → Glückwunsch → Chef hält dir die Rechnung hin.
 
 Zeitplan: `stimme/stimme.json` (Aufnahme, die im Video nicht zu hören ist). Bilder: `bilder_malen.py`. Szene: `blender/film_elphi.py`, Bausteine `blender/modellwelt.py`. Schrift und Zahlen: `schrift.py` (Stil „gross“, Karten in `schrift.json`).
+
+## Text zum Posten (erst nach Freigabe)
+
+**Titel:** Dieses Haus steht auf 1.732 Beinen 🏛️
+**Beschreibung:** Baugeschichte: Die Elbphilharmonie in Hamburg steht wirklich auf einem ausgehöhlten Kakaolager und auf 1.732 Pfählen. Der Konzertsaal ist ein eigenes Haus im Haus und ruht auf 362 Stahlfedern, damit drinnen kein Schiff zu hören ist. Geplant waren 77 Millionen Euro, am Ende wurden es 866. Versunken ist sie natürlich nie, und die Badewanne ist erfunden. Welches Bauwerk soll als Nächstes drankommen? Musik: In this town (Xoetsy)
+**Hashtags:** #architektur #hamburg · **Kommentar-Frage:** Welches Bauwerk soll als Nächstes drankommen? · **13+:** ok

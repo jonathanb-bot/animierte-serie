@@ -7,6 +7,7 @@
 Je Folge ein Ordner mit stimme/stimme.json (Wortzeiten, auch wenn das Video ohne Stimme erscheint) und schrift.json:
     {"stil": "mitte" | "gross", "karten": [{"zeile": 1, "wort": "200.000", "bis": 1.6, "zahl": "200.000", "text": "TONNEN", "y": 0.2}, …]}
 „mitte“ = 1–3 Wörter weiß in der Bildmitte (Vorbild „Tencent Helix“), „gross“ = Großbuchstaben unten + gelbe Zahlen oben (Vorbild @stherline350).
+Dazu „knopf“: {"zeile": 16, "auf": "folg", "druck": "sonst", "y": 0.32} = Knopf FOLGEN springt beim Wort „folg“ auf und wird bei „sonst“ zu GEFOLGT.
 Farben: Der iMac schreibt BT.601 ohne Kennung; hier wird genau gelesen und als BT.709 gespeichert. Ton wird nur verpackt (#41).
 """
 from __future__ import annotations
@@ -29,7 +30,7 @@ STILE = {
 
 
 def ordner(folge):
-    if os.path.isdir(folge):
+    if os.path.exists(os.path.join(folge, "schrift.json")):
         return Path(folge)
     folge = {"elphi": "elbphilharmonie", "zebra": "zebraschiff"}.get(folge, folge)
     d = [p for p in HIER.glob("folge*-*") if p.name.endswith(folge)]
@@ -37,14 +38,30 @@ def ordner(folge):
     return d[0]
 
 
+def binden(woerter):
+    """Zahl und Einheit gehören zusammen („16.800 Tonnen“, „99 Meter 50“): zu einem Stück verbinden."""
+    out, i = [], 0
+    while i < len(woerter):
+        a, b, w = woerter[i]
+        j = i
+        if w[0].isdigit() and w[-1] not in ".,!?:;" and i + 1 < len(woerter) and len(woerter[i + 1][2]) <= 10:
+            j = i + 1
+            if w.isdigit() and woerter[j][2] == "Meter" and j + 1 < len(woerter) and woerter[j + 1][2].isdigit():
+                j += 1
+        out.append((a, woerter[j][1], " ".join(x[2] for x in woerter[i:j + 1])))
+        i = j + 1
+    return out
+
+
 def stuecke(stimme, st):
     """Untertitel: [(start, ende, text)] aus den Wortzeiten."""
     out = []
     for z in stimme["zeilen"]:
         cur = []
-        for k, (a, b, w) in enumerate(z["woerter"]):
+        W = binden(z["woerter"])
+        for k, (a, b, w) in enumerate(W):
             cur.append((z["start"] + a, z["start"] + b, w))
-            naechst = z["woerter"][k + 1][2] if k + 1 < len(z["woerter"]) else None
+            naechst = W[k + 1][2] if k + 1 < len(W) else None
             text = " ".join(x[2] for x in cur)
             ende = w[-1] in ".,!?:;" and w[-1:] != "" or naechst is None
             zu_lang = naechst is not None and (len(cur) >= st["woerter"] or len(text) + 1 + len(naechst) > st["zeichen"])
@@ -128,6 +145,30 @@ def karte_bild(k):
     return im.rotate(k.get("dreh", -2.0), expand=True, resample=Image.BICUBIC)
 
 
+def knopf_bild(wort, farbe, schriftfarbe, haken=False):
+    """Knopf für „folg mir“ (gleiches Aussehen wie in den Figuren-Folgen, figuren2d.knopf): runde Ecken, dunkler Rand, weicher Schatten."""
+    f = schrift("Poppins-Bold.ttf", 74)
+    b = int(f.getlength(wort)) + (110 if haken else 0) + 120
+    h, p, ss = 142, 34, 3
+    im = Image.new("RGBA", ((b + 2 * p) * ss, (h + 2 * p) * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    kasten = [p * ss, p * ss, (p + b) * ss, (p + h) * ss]
+    s = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(s).rounded_rectangle([kasten[0], kasten[1] + 10 * ss, kasten[2], kasten[3] + 10 * ss], 38 * ss, fill=(0, 0, 0, 120))
+    im = Image.alpha_composite(im, s.filter(ImageFilter.GaussianBlur(9 * ss)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(kasten, 38 * ss, fill=farbe, outline=(26, 20, 22, 255), width=9 * ss)
+    im = im.resize((b + 2 * p, h + 2 * p), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    d.text((p + b / 2 - (52 if haken else 0), p + h / 2 + 2), wort, font=f, fill=schriftfarbe, anchor="mm")
+    if haken:
+        x, y = p + b - 118, p + h / 2
+        d.line([(x, y), (x + 24, y + 26), (x + 66, y - 28)], fill=schriftfarbe, width=15, joint="curve")
+        for q in ((x, y), (x + 66, y - 28)):
+            d.ellipse([q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7], fill=schriftfarbe)
+    return im
+
+
 def feder(u):
     u = max(0.0, min(1.0, u))
     return 1 + 2.9 * (u - 1) ** 3 + 1.9 * (u - 1) ** 2
@@ -153,6 +194,13 @@ class Ebene:
             t1 = t0 + k["bis"]
             self.karten.append((t0, t1, karte_bild(k), k))
 
+        self.knopf = None
+        if self.plan.get("knopf"):          # {"zeile": 16, "auf": "folg", "druck": "sonst", "y": 0.32}
+            k = self.plan["knopf"]
+            z = self.stimme["zeilen"][k["zeile"] - 1]
+            t0, t1 = (next(z["start"] + a for a, b, w in z["woerter"] if w.lower().startswith(k[n].lower())) for n in ("auf", "druck"))
+            self.knopf = (t0 - 0.05, t1 + 0.05, knopf_bild("FOLGEN", (239, 47, 79, 255), (255, 255, 255, 255)), knopf_bild("GEFOLGT", (240, 242, 244, 255), (42, 42, 48, 255), True), k)
+
     def auf(self, bild, t):
         """bild: float32 (H, B, 3) 0…1, wird verändert."""
         def lege(a, cx, cy):
@@ -175,6 +223,12 @@ class Ebene:
                 w = 1.0 + 0.008 * math.sin(t * 5)
                 g = im.resize((max(2, int(im.size[0] * s * w)), max(2, int(im.size[1] * s * w))), Image.BICUBIC)
                 lege(np.asarray(g).astype(np.float32) / 255, B * k.get("x", 0.5), H * k.get("y", 0.2))
+        if self.knopf and t >= self.knopf[0]:
+            t0, t1, i1, i2, k = self.knopf
+            im = i1 if t < t1 else i2
+            s = max(0.04, feder((t - t0) / 0.24)) * (1 - 0.16 * max(0.0, 1 - abs(t - t1) / 0.13)) * k.get("gross", 1.0)
+            g = im.resize((max(2, int(im.size[0] * s)), max(2, int(im.size[1] * s))), Image.BICUBIC)
+            lege(np.asarray(g).astype(np.float32) / 255, B * k.get("x", 0.5), H * k.get("y", 0.3))
         for a, b, im, _ in self.ut:
             if a <= t < b:
                 lege(im, B / 2, H * self.st["y"])

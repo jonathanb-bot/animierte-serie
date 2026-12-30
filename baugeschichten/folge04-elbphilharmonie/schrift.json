@@ -10,4 +10,6 @@
  {"zeile": 12, "wort": "Geplant", "bis": 1.9, "zahl": "77 MIO.", "text": "GEPLANT", "y": 0.16},
  {"zeile": 12, "wort": "866", "bis": 1.35, "zahl": "866 MIO.", "text": "EURO", "y": 0.16, "dreh": 2, "groesse": 165},
  {"zeile": 13, "wort": "Elbphilharmonie", "bis": 1.6, "zahl": "ELBPHILHARMONIE", "text": "HAMBURG", "y": 0.145, "groesse": 104, "textgroesse": 76}
-]}
+],
+ "knopf": {"zeile": 14, "auf": "folg", "druck": "sonst", "y": 0.20}
+}
