@@ -172,6 +172,28 @@ def front(material, wert):
     material.node_tree.nodes["Front"].outputs[0].default_value = wert
 
 
+def nebelfaehig(material):
+    """Kopie eines Materials, die im Dunst verschwinden kann (gleiche Knoten „Nebel“/„Nebelfarbe“ wie mat_muster)."""
+    if "Nebel" in material.node_tree.nodes:
+        return material
+    m = material.copy()
+    m.name = material.name + "_N"
+    nt = m.node_tree
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    alt = out.inputs[0].links[0].from_socket
+    neb = N(nt, 'ShaderNodeEmission', Color=F("#a9b6bd"), Strength=1.0)
+    neb.name = "Nebelfarbe"
+    nv = N(nt, 'ShaderNodeValue')
+    nv.name = "Nebel"
+    nv.outputs[0].default_value = 0.0
+    ms = N(nt, 'ShaderNodeMixShader')
+    L(nt, nv.outputs[0], ms.inputs['Fac'])
+    L(nt, alt, ms.inputs[1])
+    L(nt, neb.outputs[0], ms.inputs[2])
+    L(nt, ms.outputs[0], out.inputs[0])
+    return m
+
+
 def nebel(material, wert, farbe="#a9b6bd"):
     material.node_tree.nodes["Nebel"].outputs[0].default_value = wert
     material.node_tree.nodes["Nebelfarbe"].inputs['Color'].default_value = F(farbe)
@@ -239,7 +261,7 @@ def mat_meer():
     L(nt, su.outputs[0], mr.inputs['Value'])
     c = N(nt, 'ShaderNodeMix', _data_type='RGBA')
     L(nt, mr.outputs['Result'], c.inputs['Factor'])
-    c.inputs[6].default_value, c.inputs[7].default_value = F("#1667ac"), F("#3fb2cc")
+    c.inputs[6].default_value, c.inputs[7].default_value = F("#10548e"), F("#349db8")
     # Schaumkämme
     fo = N(nt, 'ShaderNodeMapRange')
     fo.inputs['From Min'].default_value, fo.inputs['From Max'].default_value = 0.83, 0.87
@@ -259,7 +281,7 @@ def mat_meer():
     ton.inputs['Factor'].default_value = 0.0
     L(nt, cs.outputs[2], ton.inputs[6])
     ton.inputs[7].default_value = F("#8b9ca8")
-    L(nt, dunst(nt, ton.outputs[2], start=180, ende=1700, staerke=0.75, farbe="#a9d0ee"), p.inputs['Base Color'])
+    L(nt, dunst(nt, ton.outputs[2], start=180, ende=1700, staerke=0.75, farbe="#7fa8d6"), p.inputs['Base Color'])
     L(nt, p.outputs[0], out.inputs[0])
     return m
 
@@ -610,6 +632,22 @@ class Schiff:
         obj_aus_bm(name + "Lueftung", k, material, parent=g)
         self.schlote = [Vector((x - 1.05, 0, zd + 14.9)) for x in (-10.5, -3.6, 3.3)]
         self.gestrichen = [o for o in g.children if o.type == 'MESH' and o.data.materials and o.data.materials[0] == material]
+
+    def nebel_an(self):
+        """Alle Teile (auch Fenster, Masten, Boote) im Dunst verschwinden lassen können. Danach: nebel_setzen()."""
+        kopien = {}
+        for o in self.g.children:
+            if o.type == 'MESH':
+                for i, m in enumerate(o.data.materials):
+                    if m and m != self.mat:
+                        if m.name not in kopien:
+                            kopien[m.name] = nebelfaehig(m)
+                        o.data.materials[i] = kopien[m.name]
+        self.nebelteile = list(kopien.values())
+
+    def nebel_setzen(self, wert, farbe="#a9b6bd"):
+        for m in [self.mat] + self.nebelteile:
+            nebel(m, wert, farbe)
 
     def anstrich(self, material):
         if self.mat != material:
@@ -1179,7 +1217,7 @@ class Unterwasser:
         e = r.color_ramp.elements.new(0.4)
         e.color = F("#2f9fc8")
         L(nt, mr.outputs['Result'], r.inputs[0])
-        em = N(nt, 'ShaderNodeEmission', Strength=1.0)
+        em = N(nt, 'ShaderNodeEmission', Strength=0.82)
         L(nt, r.outputs[0], em.inputs[0])
         L(nt, em.outputs[0], out.inputs[0])
         d = obj_aus_bm("UWDomK", bm_kugel(110, 48, 24), m, glatt=True, parent=g)

@@ -72,6 +72,7 @@ def bauen():
     A["rauch_h"] = W.Rauch("RauchH", 80, False, 4)
     AKTIV["coll"] = sammlung("SchiffRiv")
     A["riv_s"] = W.Schiff("SchiffRiv", W.M["grau_schiff"])
+    A["riv_s"].nebel_an()
     A["bug_riv"] = W.Bugwelle("BugRiv", A["riv_s"].g)
     A["rauch_d"] = [W.Rauch("RauchD%d" % i, 70, True, 7 + i) for i in range(3)]
     AKTIV["coll"] = sammlung("Zivil")
@@ -151,7 +152,7 @@ def bauen():
         e.hide_render = True
         A["menge"].append(e)
     AKTIV["coll"] = None
-    A["licht"] = B.Licht(sc)
+    A["licht"] = B.Licht(sc, sonne=3.5, welt=0.72, himmel=0.76, toenung=(0.74, 0.88, 0.98))
     A["kam"] = B.Kamera(sc)
     return sc, A
 
@@ -286,8 +287,9 @@ def zustand(A, t):
     Li.normal()
     fig["admiral"].kopf_normal()
     fig["admiral"].muster_muetze(False)
-    W.nebel(W.M["grau_schiff"], 0.0)
     S_riv.anstrich(W.M["grau_schiff"])
+    S_riv.nebel_setzen(0.0)
+    W.front(W.M["muster"], 2.0)          # Vorgabe: fertig bemalt (Modelle im Atelier und Geleitzug nutzen dasselbe Muster)
     KAI, SEE = (0.45, 0.6, -0.66), (0.35, -0.6, -0.72)          # Licht für Blicke vom Kai aufs Meer / vom Meer auf den Kai
 
     if i == 0:   # ---- Haken: du malst das Kriegsschiff als Zebra an (Seeseite), Kamera reißt auf ----
@@ -299,7 +301,7 @@ def zustand(A, t):
         p = brett_an(A, "brett", S_du, x, 1.15, 1, t)
         schwung = math.sin(s * 5.2)
         kon = bordwand(S_du, x - 0.95, 4.75 + 0.5 * schwung, 1, 0.1)
-        flug(K, p + Vector((-1.1, 3.7, 1.45)), p + Vector((-0.2, 0, 1.2)), (66, 54, 11), (12.5, 7.3, 5.2), glatt(anteil(s, 0.55, 2.75)) * 0.965 + 0.035 * anteil(s, 0.2, d), 26, 20)
+        flug(K, p + Vector((-1.1, 3.7, 1.45)), p + Vector((-0.2, 0, 1.2)), (66, 54, 11), (12.5, 7.3, 5.2), glatt(anteil(s, 0.55, 3.0)) * 0.955 + 0.045 * anteil(s, 0.2, d), 26, 20)
         du = figur(A, "du", p + Vector((0.25, 0, 0)), K, "verschmitzt" if s < w(8) else "froh", 0.55)
         haelt_roller(A, du, 1, kon, p + Vector((-0.38, 0, 1.05 + 0.24 * schwung)), 1)
 
@@ -307,7 +309,7 @@ def zustand(A, t):
         szenen(ALLE, ("Meer", "Zivil", "Requisiten", "Figuren"))
         Li.richtung((0.45, 0.6, -0.66))
         meer.setze(t, (M0.x, M0.y + 60), 0.3)
-        A["zivil"].setze((M0.x - 22 + 3.2 * s, M0.y + 175, 0), 0.0, t, 0.15)
+        A["zivil"].setze((M0.x - 5 + 3.2 * s, M0.y + 185, 0), 0.0, t, 0.15)
         um = glatt(anteil(s, w(9) - 0.1, w(9) + 0.2))                       # „fünfzehn“: alle drehen sich zum Dampfer
         for k, (x, y, s0, spaeh) in enumerate(((0.15, 0.0, 0.25, 0.5), (-1.55, 3.4, w(5), 0.25), (1.75, 5.6, w(5) + 0.45, -0.3))):
             pe = A["peri"][k]
@@ -328,8 +330,10 @@ def zustand(A, t):
         lauf = glatt(anteil(s, w(7) - 0.45, w(7) + 0.3))
         flug(K, (X + 0.75, -11.6, 1.75), (X, -5.6, 1.95), (X - 0.35, -11.9, 1.7), (X, -5.6, 1.9), glatt(u), 24)
         blick = 0.75 * math.sin(s * 3.6) if s < w(7) - 0.3 else -0.5 * math.cos((s - w(7)) * 3.0)
-        figur(A, "admiral", (X, -6.15, 0), K, "neutral" if s < w(7) else "boese", blick, hoch=-0.5 if s < w(7) else 0.0,
-              arm_r=(0.55, 2.15 + 0.12 * math.sin(s * 11)), arm_l=(0.3, 0.4) if s < w(9) else (1.3, 1.5), haende=("zeigen", "faust"))
+        such = 1 - glatt(anteil(s, w(7) - 0.75, w(7) - 0.35))          # geht an den Eimern entlang und schaut in jeden hinein
+        figur(A, "admiral", (X + 0.78 * math.cos(s * 2.5 + 0.4) * such, -6.15, 0), K, "neutral" if s < w(7) else "boese", (-0.65 * math.sin(s * 2.5 + 0.4) if such > 0.5 else blick), hoch=-0.55 * such,
+              arm_r=(0.55, 2.15 + 0.12 * math.sin(s * 11)), arm_l=(0.3, 0.4) if s < w(9) else (1.3, 1.5), haende=("zeigen", "faust"),
+              **({k_: v_ for k_, v_ in FG.gehen(s * 2.4, 0.9 * such).items() if not k_.startswith("arm")}))
         for k, o in enumerate(A["test_eimer"]):
             an(o)
             o.location = (X - 0.72 + 0.36 * k, -7.05, 0)
@@ -397,13 +401,15 @@ def zustand(A, t):
         hafen_ruhe(A, t, -1, 2)
         meer.setze(t, (-85, 40), 0.16)
         weit = glatt(anteil(s, w(3) - 0.15, w(3) + 0.35))
-        flug(K, (-42.3, -9.0, 1.0), (-51.8, -3.2, 2.75), (-42.9, -8.6, 0.95), (-52.2, -3.2, 2.85), glatt(u), 20)
+        flug(K, (-40.6, -10.4, 1.5), (-51.2, -3.0, 3.1), (-43.5, -8.35, 0.85), (-52.4, -3.3, 2.75), glatt(u), 20)
         riv = figur(A, "rivale", (-46.6, -6.0, 0), K, "freude" if s > w(3) - 0.1 else "lachen", 0.25 - 0.6 * weit, neig=-0.05 * weit,
                     arm_l=(mischen(0.5, 1.2, weit), mischen(1.6, 0.9, weit)), arm_r=(mischen(0.5, 1.75, weit), mischen(1.6, 0.25, weit)), haende=("offen", "offen"))
         sprecher(riv, i, s)
         # Ein Zuschauer sieht das unsichtbare Schiff sehr gut
         zeigt = glatt(anteil(s, w(3) + 0.35, w(3) + 0.65))
-        figur(A, "matrose", (-50.7, -6.35, 0), K, "neutral" if zeigt < 0.5 else "schock", -0.3 + 0.5 * zeigt, arm_r=(0.3, 0.3), arm_l=(mischen(0.3, 2.15, zeigt), 0.1), haende=("zeigen", "faust"))
+        gang = anteil(s, 0.0, 1.55)
+        figur(A, "matrose", (mischen(-55.5, -50.9, gang), mischen(-7.4, -6.3, gang), 0), K, "froh" if gang < 1 else ("neutral" if zeigt < 0.5 else "schock"), 0.45, haende=("zeigen", "faust"),
+              **(FG.gehen(s * 2.6, 1.0) if gang < 1 else dict(arm_r=(0.3, 0.3), arm_l=(mischen(0.3, 2.15, zeigt), 0.1))))
         moewenschwarm(A, t, (-66, 6), 6, 16, 3)
 
     elif i == 7:   # ---- Du: Schwarz, Weiß, Orange, Blau – kreuz und quer ----
@@ -435,7 +441,8 @@ def zustand(A, t):
             if s < kreuz - 0.25:
                 sp.setze(s, p + Vector((eimer_x[farben[k]], -0.05, 0.38)), 0.75, 4.6, 1.0, t0=tz, gross=0.95, zug=(0.12 * (1 if k > 1 else -1), -0.2, 0))
             else:
-                sp.setze(s, kon + Vector((0.4 * (k - 1.5), -0.3, 0)), 5.0, 6.5, 0.8, gross=4.5, zug=(-6.0, 0, 0))
+                weit_ = (K.pos - p).length
+                sp.setze(s, kon + Vector((0.4 * (k - 1.5), -0.3, 0)), 2.0 + 0.06 * weit_, 4.5 + 0.05 * weit_, 0.8, gross=0.8 + 0.07 * max(0.0, weit_ - 4.5), zug=(-4.0, 0, 0))
         menge(A, [(-30.5, -5.0, 0), (-28.0, -6.2, 0), (-12.0, -5.0, 0), (-10.0, -6.4, 0), (-33.5, -7.5, 0), (-8.0, -4.6, 0)], K, t, 0.6)
 
     elif i == 8:   # ---- Der Admiral kommt, sein Gesicht wird lila ----
@@ -455,7 +462,7 @@ def zustand(A, t):
         sprung = max(0.0, math.sin(math.pi * anteil(s, w(7), w(7) + 0.3))) + 0.5 * max(0.0, math.sin(math.pi * anteil(s, w(7) + 0.32, w(7) + 0.55)))
         f.hut.location.z = f.hut_z + 0.42 * sprung + 0.04 * zit
         f.hut.rotation_euler = (0, 0.28 * sprung, 0)
-        flug(K, (7.4, -0.6, 1.5), (px * 0.6 + 6.2 * 0.4, -4.6, 1.25), (6.35, -2.35, 1.32), (6.2, -4.6, 1.33), glatt(anteil(s, 0.15, w(7) + 0.3)), 30, 32)
+        flug(K, (7.4, -0.6, 1.5), (px * 0.6 + 6.2 * 0.4, -4.6, 1.25), (6.35, -2.35, 1.32), (6.2, -4.6, 1.33), glatt(anteil(s, 0.15, w(7) + 0.3)), 30, 32, 2.0)
         if lila > 0.3:
             B.update()
             k_ = f.kopf.matrix_world.translation
@@ -511,7 +518,7 @@ def zustand(A, t):
         hafen_ruhe(A, t)
         meer.setze(t, (12, 40), 0.16)
         X = 3.0
-        flug(K, (X + 0.9, -9.8, 1.45), (X, -5.4, 1.35), (X + 0.18, -7.72, 1.05), (X + 0.0, -5.5, 0.98), glatt(anteil(s, 0.1, 1.5)) * 0.93 + 0.07 * anteil(s, 1.5, d), 28)
+        flug(K, (X + 0.9, -9.8, 1.45), (X, -5.4, 1.35), (X + 0.18, -7.72, 1.05), (X + 0.0, -5.5, 0.98), glatt(anteil(s, 0.1, 1.5)) * 0.84 + 0.16 * anteil(s, 1.1, d), 28, 28, 2.4)
         lacht = 0.5 + 0.5 * abs(math.sin(s * 11))
         riv = figur(A, "rivale", (X, -5.2, 0), K, "lachen", 0.0, hoch=-0.35, mund_offen=lacht, huepf=0.02 * abs(math.sin(s * 11)), kopf_neig=0.05 * math.sin(s * 5.5))
         zt = A["zeitung"].g
@@ -536,7 +543,7 @@ def zustand(A, t):
         meer.setze(t, (M0.x, M0.y - 60), 0.3, 0.9)
         W.front(W.M["grau_schiff"], 2)
         weg = glatt(anteil(s, w(6), w(8) + 0.1))
-        W.nebel(W.M["grau_schiff"], mischen(0.28, 1.0, weg), "#b0bcc3")
+        S_riv.nebel_setzen(mischen(0.28, 1.0, weg), "#abb8bf")
         xs = M0.x - 26 + 9.0 * s
         S_riv.setze((xs, M0.y + 60, 0), 0.0, t, 0.6)
         such = (22 * math.sin((s - w(8)) * 5.0) if s > w(8) else 0.0) * (1 if s < d else 0)
@@ -553,7 +560,7 @@ def zustand(A, t):
         Li.richtung(-Vector((-0.16, 1.0, 0.42)))
         himmel(Li, GRAU, GOLD, auf, sonne=mischen(0.25, 0.95, auf), welt=mischen(1.1, 0.62, auf), sonnenfarbe=(1.0, 0.8, 0.45), dunst=farbe_misch("#aebbc2", "#ffd98a", auf))
         meer.setze(t, (M0.x, M0.y + 10), 0.35, 0.9 * (1 - auf))
-        W.nebel(W.M["grau_schiff"], 0.55 * (1 - auf), "#b0bcc3")
+        S_riv.nebel_setzen(0.55 * (1 - auf), "#abb8bf")
         S_riv.setze((M0.x - 8 + 4.5 * s, M0.y + 45, 0), -0.32, t, 1.0)
         an(A["bug_riv"])
         A["bug_riv"].setze(t, 1.0, 0.35)
@@ -633,12 +640,12 @@ def zustand(A, t):
             FG.figurlicht((1.0, 0.93, 0.82))
             Li.richtung((0.3, 0.5, -0.8))
             zeigt = glatt(anteil(s, w(3) - 0.25, w(3)))
-            f = figur(A, "kapitaen", o + Vector((-0.12, 1.75, 0)), K, "schreien", mischen(0.6, -0.35, zeigt), gross=1.1, arm_r=(mischen(0.5, 1.62, zeigt), mischen(1.2, 0.0, zeigt)),
+            f = figur(A, "kapitaen", o + Vector((-0.12, 1.75, 0)), K, "schreien", mischen(0.6, -0.35, zeigt), gross=1.1, arm_r=(mischen(0.5, 2.35, zeigt), mischen(1.2, 0.0, zeigt)),
                       arm_l=(1.35, 0.4), haende=("faust", "zeigen"), neig=-0.06 * zeigt, huepf=0.04 * abs(math.sin(s * 10)))
             greife2d(f, 1, o + Vector((0.5, 1.75, 1.18)))
             sprecher(f, i, s)
             mr = A["innen"].raeder[0].matrix_world.translation
-            m2 = figur(A, "matrose", o + Vector((-1.15, 3.9, 0)), K, "schock", 0.3, arm_l=(1.2, 0.9), arm_r=(1.5 + 0.5 * math.sin(s * 14), 0.8 + 0.4 * math.cos(s * 14)), huepf=0.04 * abs(math.sin(s * 14)))
+            m2 = figur(A, "matrose", o + Vector((-1.3, 6.8, 0)), K, "schock", 0.3, arm_l=(1.2, 0.9), arm_r=(1.5 + 0.5 * math.sin(s * 14), 0.8 + 0.4 * math.cos(s * 14)), huepf=0.04 * abs(math.sin(s * 14)))
             for k, r in enumerate(A["innen"].raeder):
                 r.rotation_euler = (s * (6 if k % 2 else -7), 0, r.rotation_euler[2])
             flug(K, o + Vector((-0.55, -2.35, 1.62)), o + Vector((0.12, 2.1, 1.42)), o + Vector((-0.35, -1.75, 1.55)), o + Vector((0.08, 2.1, 1.38)), glatt(s / teil), 22)
@@ -716,7 +723,7 @@ def zustand(A, t):
             szenen(ALLE, ("Meer", "Strand", "SchiffDu", "Requisiten", "Figuren"))
             r = s - teil
             o, st = W.STRAND, A["strand"]
-            Li.richtung((0.35, -0.55, -0.72))
+            Li.richtung((-0.5, -0.5, -0.72))
             meer.setze(t, (o.x, o.y - 60), 0.22)
             W.front(W.M["muster"], 2)
             S_du.setze((o.x + 34 - 9 * r, o.y - 165, 0), math.pi, t, 0.9)          # dein Schiff fährt hinten unversehrt weiter
@@ -747,14 +754,14 @@ def zustand(A, t):
         zeige(at.pfeile["tipp"], False)
         steh = o + Vector((-0.2, -1.62, 0))
         if i == 19:
-            flug(K, o + Vector((4.2, -4.6, 2.15)), o + Vector((0.35, -0.75, 1.4)), o + Vector((3.1, -4.75, 1.85)), o + Vector((0.12, -1.05, 1.4)), glatt(u), 18.5)
+            flug(K, o + Vector((4.3, -4.7, 2.2)), o + Vector((0.4, -0.7, 1.4)), o + Vector((2.45, -4.45, 1.7)), o + Vector((0.12, -1.1, 1.4)), glatt(u), 18.5, 21)
             seh = glatt(anteil(s, w(3) - 0.2, w(3) + 0.1))
             f = figur(A, "koenig", steh, K, "froh" if s < w(3) else "neutral", mischen(-0.1, 0.8, seh), gross=1.1, neig=0.07 * seh, arm_l=(1.1, 0.75), arm_r=(0.4, 1.7), haende=("faust", "faust"))
             greife2d(f, 1, o + Vector((0.02, -1.1, 1.18)))
             figur(A, "malerin1", o + Vector((-2.75, 3.3, 0)), K, "froh", -0.5, arm_r=(1.1, 0.9 + 0.35 * math.sin(s * 6)), haende=("faust", "faust"))
             figur(A, "malerin2", o + Vector((2.6, 3.4, 0)), K, "neutral", -0.4, arm_r=(1.1, 1.4 + 0.3 * math.sin(s * 7)))
         elif i == 20:
-            flug(K, o + Vector((2.2, -4.2, 1.65)), o + Vector((-0.2, -1.1, 1.42)), o + Vector((1.5, -4.2, 1.55)), o + Vector((-0.3, -1.4, 1.42)), glatt(u), 26)
+            flug(K, o + Vector((2.2, -4.2, 1.65)), o + Vector((-0.2, -1.1, 1.42)), o + Vector((1.5, -4.2, 1.55)), o + Vector((-0.3, -1.4, 1.42)), glatt(u), 26, 26, 2.4)
             stolz = glatt(anteil(s, w(3) - 0.35, w(3) - 0.05))
             f = figur(A, "koenig", steh, K, "reden" if stolz < 0.5 else "lachen", mischen(0.75, 0.05, stolz), gross=1.1, neig=0.07 * (1 - stolz), arm_r=(mischen(0.4, 2.35, stolz), mischen(1.5, 0.25, stolz)),
                       haende=("faust", "zeigen"), huepf=0.03 * abs(math.sin(s * 8)) * stolz)
@@ -768,7 +775,7 @@ def zustand(A, t):
                 rutsch = glatt(anteil(s, 0.12, 0.4))
                 f.hut.location.z = -0.16 * rutsch
                 f.hut.rotation_euler = (0, 0.3 * rutsch, 0)
-                K.setze(o + Vector((0.95, -3.55, 1.5)), o + Vector((-0.15, -1.5, 1.42)), 32)
+                K.setze(o + Vector((0.95, -3.55, 1.5)), o + Vector((-0.15, -1.5, 1.42)), 32, 2.2)
             else:
                 m = o + at.mitte
                 r = (s - teil) / (d - teil)
@@ -784,7 +791,7 @@ def zustand(A, t):
         for (e, x, y, ph) in A["geleit"]:
             e.location = (M0.x + x + 6.0 * s, M0.y + y, W.WASSER - 0.35 + 0.15 * math.sin(t * 0.9 + ph))
             e.rotation_euler = (0.008 * math.sin(t * 0.8 + ph), 0.0012 * math.sin(t * 0.6 + ph), 0.0)
-        flug(K, M0 + Vector((38, -52, 9)), M0 + Vector((6, 6, 4)), M0 + Vector((-44, -168, 96)), M0 + Vector((22, 120, 0)), glatt(anteil(s, 0.1, d + 0.3)), 24, 21)
+        flug(K, M0 + Vector((38, -52, 9)), M0 + Vector((6, 6, 4)), M0 + Vector((-44, -168, 96)), M0 + Vector((22, 120, 0)), glatt(anteil(s, 0.0, 3.0)) * 0.93 + 0.07 * u, 24, 21)
         moewenschwarm(A, t, (M0.x + 20, M0.y - 26), 7, 11, 5)
 
     else:   # ---- Schluss: Schulterzucken, Rabatt – und der Rivale malt heimlich nach ----
@@ -800,7 +807,8 @@ def zustand(A, t):
         W.front(W.M["muster_riv"], (xl + 1.05 + W.SCHIFF_L / 2) / W.SCHIFF_L)
         erwischt = s > w(12) + 0.8
         e = glatt(anteil(s, w(12) + 0.45, d - 0.25))
-        flug(K, (X + 0.75, -11.9, 1.75), (X + 0.15, -4.0, 2.0), p + Vector((-1.2, -4.35, 0.8)), p + Vector((-0.05, 0, 1.15)), e, 23, 26)
+        lang = glatt(anteil(s, 0.0, 3.3))
+        flug(K, (mischen(X + 1.7, X + 0.45, lang), mischen(-12.6, -11.5, lang), mischen(1.35, 1.8, lang)), (X + 0.12, -4.0, 2.0), p + Vector((-1.2, -4.35, 0.8)), p + Vector((-0.05, 0, 1.15)), e, 23, 26)
         rabatt = federn(s, w(10) - 0.05, 0.4, 0.3)
         froh = s > w(10)
         zuck = glatt(anteil(s, w(3) - 0.1, w(3) + 0.25)) * (1 - glatt(anteil(s, w(8) - 0.1, w(8) + 0.2)))
@@ -820,18 +828,36 @@ def zustand(A, t):
         haelt_roller(A, riv, 1, kon, p + Vector((0.3, 0, 1.15 + 0.2 * schw)), 1, "roller2")
 
 
+def titelbild(A):
+    """Titelbild (Cover) wie bei Folge 1: lila Admiral gegen dich, dahinter das Zebra-Schiff. Schrift kommt mit baugeschichten/titelbild.py."""
+    K, t = A["kam"], 33.0
+    zustand(A, FILM.einst[9][0] + 0.1)          # Kai, Schiff bemalt
+    figuren_aus(A)
+    requisiten_aus(A)
+    A["licht"].richtung((0.3, 0.62, -0.62))
+    X, Y = -3.0, -19.0
+    K.setze((X + 0.12, Y - 3.6, 0.8), (X + 0.04, Y + 0.6, 1.8), 21.5, 4.0, 3.5)
+    f = figur(A, "admiral", (X - 0.47, Y - 0.02, 0), K, "schreien", 0.3, mund_offen=1.0, arm_l=(2.75, 0.1), arm_r=(0.12, 0.2), haende=("faust", "faust"))
+    f.kopf_farbe("#a45cc4")
+    f.hut.location.z = f.hut_z + 0.13
+    f.hut.rotation_euler = (0, -0.16, 0)
+    du = figur(A, "du", (X + 0.5, Y + 0.08, 0), K, "verschmitzt", -0.5, arm_l=(0.5, 1.75), arm_r=(0.6, 1.6), haende=("faust", "faust"))
+    h = hand_welt(du, 1)
+    an(A["pinsel"][4])
+    A["pinsel"][4].setze(h + (K.pos - h).normalized() * 0.03, (0.12, 0, 1), 0.0)
+    A["pinsel"][4].g.scale = (1.6,) * 3
+
+
 def hindernisse(A):
     """Schrift und Zeichen im Bild, die kein Untertitel verdecken darf."""
-    h = []
-    for k in ("zeitung", "rabatt"):
-        h.append(A[k].g)
-    h += [A["knall"].g, A["ziel"].jetzt, A["ziel"].gleich]
+    h = [o for o in A["zeitung"].g.children if o.type == 'FONT']          # nur die Schlagzeile, nicht das Bild darunter
+    h += [A["rabatt"].g, A["knall"].g, A["ziel"].jetzt, A["ziel"].gleich]
     if not bpy.data.collections["Hafen"].hide_render:
         h.append(A["hafen"].schild)
     return h
 
 
-FILM = B.Film("zebraschiff", EINST_PLAN, "folge02-zebraschiff", bauen, zustand, hindernisse)
+FILM = B.Film("zebraschiff", EINST_PLAN, "folge02-zebraschiff", bauen, zustand, hindernisse, titelbild)
 
 # Für rahmen_pruefen.py (gleiche Namen wie in film_museum.py)
 EINST, DAUER, DAUER_NEU = FILM.einst, FILM.dauer, FILM.dauer

@@ -6,6 +6,7 @@
 #
 # Aufruf der Folge:  Blender -b -P film_….py -- [von] [bis]    (Bilder → AUS/frames/f_0001.png …)
 #                    Blender -b -P film_….py -- untertitel     (Untertitelbilder + ffmpeg-Liste)
+#                    Blender -b -P film_….py -- titel          (Rohbild fürs Cover, Schrift mit baugeschichten/titelbild.py)
 # Umgebung: TEX (HDRI-Ordner), AUS, SKALA (Test 0.25), SAMPLES, NEU=1, NUR=1,30,60 (einzelne Bilder)
 import sys, os, math, time, json
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -61,7 +62,7 @@ class Licht:
       mit eigenen Schatten (doppelte Schatten, helle Flecken – Fund aus Folge 1).
     - farbhimmel(): gemalter Verlaufshimmel (Dunst, Abendgold) statt HDRI, stufenlos mischbar."""
 
-    def __init__(self, sc, sonne=3.9, welt=0.8, saettigung=2.1):
+    def __init__(self, sc, sonne=3.9, welt=0.8, saettigung=2.1, himmel=1.0, toenung=(0.66, 0.86, 1.25)):
         w = bpy.data.worlds.new("Welt")
         sc.world = w
         nt = w.node_tree
@@ -78,7 +79,7 @@ class Licht:
         tint = N(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY')
         tint.inputs['Factor'].default_value = 1.0
         L(nt, hsv.outputs[0], tint.inputs[6])
-        tint.inputs[7].default_value = (0.66, 0.86, 1.25, 1)
+        tint.inputs[7].default_value = tuple(toenung) + (1,)
         # gemalter Himmel: drei Farben nach der Höhe (Horizont, Mitte, oben)
         sep = N(nt, 'ShaderNodeSeparateXYZ')
         L(nt, tc.outputs['Generated'], sep.inputs[0])
@@ -91,6 +92,7 @@ class Licht:
         L(nt, tint.outputs[2], self.misch_kam.inputs[6])
         L(nt, self.rampe.outputs[0], self.misch_kam.inputs[7])
         self.bg_cam = N(nt, 'ShaderNodeBackground', Strength=1.0)
+        self.himmel = float(os.environ.get("HIMMEL", str(himmel)))        # Helligkeit des sichtbaren Himmels (0,75 ≈ Zielblau #0567bd)
         L(nt, self.misch_kam.outputs[2], self.bg_cam.inputs['Color'])
         # Licht: HDRI gekappt
         kappe = N(nt, 'ShaderNodeVectorMath', _operation='MINIMUM')
@@ -133,6 +135,7 @@ class Licht:
 
     def normal(self):
         self.misch_kam.inputs['Factor'].default_value = 0.0
+        self.bg_cam.inputs['Strength'].default_value = self.himmel
         self.misch_licht.inputs['Factor'].default_value = 0.0
         self.bg_licht.inputs['Strength'].default_value = self.welt
         self.sl.energy = self.sonnenkraft
@@ -144,6 +147,7 @@ class Licht:
         el = self.rampe.color_ramp.elements
         el[0].color, el[1].color, el[2].color = F(horizont), F(mitte), F(oben)
         self.misch_kam.inputs['Factor'].default_value = f
+        self.bg_cam.inputs['Strength'].default_value = self.himmel + (1.0 - self.himmel) * f
         self.misch_licht.inputs['Factor'].default_value = f
         self.sl.energy = self.sonnenkraft * (1 + (sonne - 1) * f)
         self.sl.color = tuple(a + (b - a) * f for a, b in zip((1.0, 0.95, 0.86), sonnenfarbe))
@@ -288,8 +292,8 @@ UT_HOEHEN = [0.70, 0.765, 0.635, 0.57, 0.50, 0.44, 0.38, 0.32, 0.26, 0.20, 0.14]
 class Film:
     """Eine Folge: Takt nach der Stimme, Bilder, Untertitel."""
 
-    def __init__(self, name, einst, folge_ordner, bauen, zustand, hindernisse=None):
-        self.name, self.bauen, self.zustand = name, bauen, zustand
+    def __init__(self, name, einst, folge_ordner, bauen, zustand, hindernisse=None, titelbild=None):
+        self.name, self.bauen, self.zustand, self.titelbild = name, bauen, zustand, titelbild
         self.hindernisse = hindernisse        # Funktion A → Liste von Objekten, die kein Untertitel verdecken darf
         self.aus = os.environ.get("AUS", os.path.join(HIER, "ausgabe_" + name))
         self.stimme = takt.stimme_laden(HIER, folge_ordner)
@@ -478,6 +482,17 @@ class Film:
             if not os.environ.get("UT_FEST"):
                 self.untertitel_hoehen()
             self.untertitel_rendern()
+            return
+        if args and args[0] == "titel":          # Rohbild für das Cover → AUS/titel_roh.png
+            sc, A = self.bauen()
+            self.titelbild(A)
+            SOLL.clear()
+            self.titelbild(A)
+            anwenden(A)
+            os.makedirs(self.aus, exist_ok=True)
+            sc.render.filepath = os.path.join(self.aus, "titel_roh.png")
+            bpy.ops.render.render(write_still=True)
+            print("BILD titel", flush=True)
             return
         von = int(args[0]) if len(args) > 0 else 1
         bis = int(args[1]) if len(args) > 1 else int(round(self.dauer * FPS))
