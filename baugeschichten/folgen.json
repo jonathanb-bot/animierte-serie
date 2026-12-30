@@ -3,7 +3,10 @@
     "id": "bau00",
     "titel": "Die Lücke in der Schiene",
     "fakt": "Schienen brauchen Dehnungslücken (oder Spannung beim Verlegen): Stahl dehnt sich bei Hitze aus, sonst verbiegt sich das Gleis (Gleisverwerfung).",
-    "quellen": ["Deutsche Bahn / DB Netz: Gleisverwerfungen bei Hitze", "Wärmeausdehnung von Stahl ca. 12 µm pro m und Kelvin"],
+    "quellen": [
+      "Deutsche Bahn / DB Netz: Gleisverwerfungen bei Hitze",
+      "Wärmeausdehnung von Stahl ca. 12 µm pro m und Kelvin"
+    ],
     "format": "kurz, 1080x1920, 30 fps, 60 s",
     "stand": "Vorversuch (29.12.): stumm, 3D-Puppen, zu dunkel – erfüllt FORMAT.md nicht",
     "code": "block/blender/schiene/",
@@ -13,10 +16,30 @@
     "id": "bau01",
     "titel": "Das Museum mit den Rohren außen",
     "fakt": "Das Centre Pompidou (Paris, eröffnet 31.01.1977) hat alle Leitungen, Aufzüge und Rolltreppen außen, damit innen jedes Stockwerk rund 7.000 m² ohne tragende Wände frei aufteilbar ist. Farbcode: Blau Luft, Gelb Strom, Grün Wasser, Rot Aufzüge/Rolltreppen. Spitznamen: Raffinerie, Notre-Dame der Rohre.",
-    "quellen": ["centrepompidou.fr: Our building / Architectural secrets (colours, pipes) / Structure et modules", "Dezeen 05.11.2019", "NPR 22.02.2017"],
+    "quellen": [
+      "centrepompidou.fr: Our building / Architectural secrets (colours, pipes) / Structure et modules",
+      "Dezeen 05.11.2019",
+      "NPR 22.02.2017"
+    ],
     "format": "kurz, 1080x1920, 30 fps, 72 s",
     "plan": "baugeschichten/folge01-museum/plan.md",
     "code": "baugeschichten/blender/",
     "stand": "Fassung 2 eingeplant (30.12.): Instagram Do 31.12. 16:37, TikTok Do 31.12. 17:04, YouTube Fr 01.01. 17:22 (am 31.12. laufen dort schon 2 Videos). Fassung 3 (schöneres Bild) angehalten, Punkte in plan.md Abschnitt 7."
+  },
+  {
+    "id": "bau02",
+    "titel": "Das Zebra-Schiff",
+    "reihe": "Militärtechnik #1 (mit Konkurrenz und neuen Stimmen, Jonathan 30.12.)",
+    "fakt": "Im Ersten Weltkrieg fuhren über 4.000 britische Handelsschiffe mit grellen „Dazzle“-Mustern, jedes mit eigenem Muster. Das Muster sollte nicht verstecken, sondern verwirren: Vom U-Boot aus ließen sich Kurs und Tempo schwer schätzen, und ein Torpedo muss dorthin zielen, wo das Schiff gleich ist. Ob es half, ist bis heute unklar; Versicherungen senkten die Prämien.",
+    "quellen": [
+      "Smithsonian Magazine: When the British Wanted to Camouflage Their Warships, They Made Them Dazzle",
+      "Wikipedia: Dazzle camouflage, Norman Wilkinson (artist)",
+      "H. Herwig: From the Thames to Helgoland (458 versenkte Schiffe im April 1917)"
+    ],
+    "erfunden": "Admiral, Rivale, Wette und Übungstorpedos mit Boxhandschuh. Überliefert („reportedly“): König Georg V. tippte am Modell auf „Süd zu West“, richtig war Ostsüdost.",
+    "format": "kurz, 1080x1920, 30 fps, 78 s",
+    "plan": "baugeschichten/folge02-zebraschiff/plan.md",
+    "code": "baugeschichten/blender/film_zebraschiff.py (Welt welt_meer.py, gemeinsame Teile buehne.py)",
+    "stand": "In Arbeit (30.12.): Stimme fertig, alle 24 Szenen gebaut, Prüfrunde 1 ausgewertet, ganzer Film rendert auf dem iMac. Wird erst gepostet, wenn Jonathan es sagt."
   }
 ]

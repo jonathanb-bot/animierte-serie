@@ -331,12 +331,12 @@ def zustand(A, t):
         flug(K, (X + 0.75, -11.6, 1.75), (X, -5.6, 1.95), (X - 0.35, -11.9, 1.7), (X, -5.6, 1.9), glatt(u), 24)
         blick = 0.75 * math.sin(s * 3.6) if s < w(7) - 0.3 else -0.5 * math.cos((s - w(7)) * 3.0)
         such = 1 - glatt(anteil(s, w(7) - 0.75, w(7) - 0.35))          # geht an den Eimern entlang und schaut in jeden hinein
-        figur(A, "admiral", (X + 0.78 * math.cos(s * 2.5 + 0.4) * such, -6.15, 0), K, "neutral" if s < w(7) else "boese", (-0.65 * math.sin(s * 2.5 + 0.4) if such > 0.5 else blick), hoch=-0.55 * such,
+        figur(A, "admiral", (X + 0.95 * math.cos(s * 2.5 + 0.4) * such, -6.15, 0), K, "neutral" if s < w(7) else "boese", (-0.65 * math.sin(s * 2.5 + 0.4) if such > 0.5 else blick), hoch=-0.55 * such,
               arm_r=(0.55, 2.15 + 0.12 * math.sin(s * 11)), arm_l=(0.3, 0.4) if s < w(9) else (1.3, 1.5), haende=("zeigen", "faust"),
               **({k_: v_ for k_, v_ in FG.gehen(s * 2.4, 0.9 * such).items() if not k_.startswith("arm")}))
         for k, o in enumerate(A["test_eimer"]):
             an(o)
-            o.location = (X - 0.72 + 0.36 * k, -7.05, 0)
+            o.location, o.scale = (X - 0.9 + 0.45 * k, -7.05, 0), (0.88, 0.88, 0.88)
         gang = FG.gehen(s * 2.6, 1.0 - anteil(s, w(7) + 0.1, w(7) + 0.3))
         figur(A, "du", (mischen(X - 3.1, X - 1.12, lauf), -5.95, 0), K, "verschmitzt", 0.45, **gang)
         figur(A, "rivale", (mischen(X + 3.2, X + 1.14, lauf), -5.95, 0), K, "stolz", -0.45, **gang)
@@ -434,7 +434,7 @@ def zustand(A, t):
         flug(K, p + Vector((-1.9, -4.3, 0.55)), p + Vector((0.2, 0, 1.3)), (-60.0, -36.5, 9.0), (-13.5, 5.7, 7.6), glatt(anteil(s, kreuz - 0.3, kreuz + 0.55)) * 0.985 + 0.015 * u, 24, 19)
         du = figur(A, "du", p + Vector((-0.1, 0, 0)), K, "freude" if s > kreuz else "lachen", 0.5, huepf=0.05 * abs(math.sin(s * 9)), arm_r=(1.4 + 0.5 * math.sin(s * 8), 0.6), haende=("faust", "offen"))
         haelt_roller(A, du, 1, kon, p + Vector((0.36, 0, 1.12 + 0.22 * math.sin(s * schnell))), farben[ff])
-        eimer_x = {1: -1.3, 0: -0.86, 3: 0.98, 2: 1.36}
+        eimer_x = {1: -1.34, 0: -0.88, 3: 0.92, 2: 1.38}
         for k, tz in enumerate(zeiten):          # zu jedem Farbwort spritzt genau diese Farbe aus ihrem Eimer
             sp = A["spritzer"][farben[k]]
             an(sp)
@@ -611,7 +611,7 @@ def zustand(A, t):
         Li.richtung((0.5, 0.55, -0.67))
         meer.setze(t, (M0.x, M0.y + 45), 0.3)
         W.front(W.M["muster"], 2)
-        weg_ = 15.0 * s
+        weg_ = 8.5 * s
         ri = -0.62
         S_du.setze((M0.x - 27 + weg_ * math.cos(ri), M0.y + 74 + weg_ * math.sin(ri), 0), ri, t, 1.0)
         an(A["bug_du"])
@@ -628,7 +628,7 @@ def zustand(A, t):
             soll = soll if soll > 0 else soll + 2 * math.pi
             pe.setze((wx, wy, W.WASSER), mischen(falsch + 0.5 * math.sin((s - s0) * 4), soll, rum), mischen(-0.5, 1.12, federn(s, s0, 0.4, 0.12)), t, meer.hoehe(wx, wy, t, 0.3))
         flug(K, MW + Vector((0.2, -4.6, 1.75)), MW + Vector((-0.2, 20, 5.5)), MW + Vector((0.4, -4.2, 1.6)), MW + Vector((0.6, 20, 4.8)), glatt(u), 22)
-        bug = S_du.punkt((29.5, 0, S_du.dh((29.5 + 36) / 72) - 0.75 + 0.05))
+        bug = S_du.punkt((33.7, 0, S_du.dh((33.7 + 36) / 72) - 0.55))          # ganz vorn, vor dem Deckgeschütz
         figur(A, "du", bug, K, "lachen", 0.2, gross=1.5, arm_l=(2.3 + 0.35 * math.sin(s * 9), 0.3), arm_r=(2.3 - 0.35 * math.sin(s * 9), 0.3), haende=("offen", "offen"))
         moewenschwarm(A, t, (M0.x + 2, M0.y + 30), 6, 8.5, 5, flucht=(s - w(2), (0.9, -0.1, 0)))
 
@@ -718,7 +718,7 @@ def zustand(A, t):
             an(A["spur"])
             A["spur"].setze(t, (q.x, q.y, W.WASSER + 0.3), math.pi / 2, 11.0)
             K.setze(q + Vector((-3.4, -8.6, 2.9)), q + Vector((2.6, 7.0, 2.1)), 21)
-            du = figur(A, "du", S_du.punkt((-31.0, 0, S_du.dh(5 / 72) - 0.7)), K, "lachen", -0.4, gross=1.35, arm_l=(2.2, 0.3), arm_r=(2.2 + 0.4 * math.sin(s * 12), 0.3), haende=("offen", "offen"))
+            du = figur(A, "du", S_du.punkt((-28.4, -2.6, S_du.dh(7.6 / 72) - 0.7)), K, "lachen", -0.4, gross=1.35, arm_l=(2.2, 0.3), arm_r=(2.2 + 0.4 * math.sin(s * 12), 0.3), haende=("offen", "offen"))
         else:
             szenen(ALLE, ("Meer", "Strand", "SchiffDu", "Requisiten", "Figuren"))
             r = s - teil
@@ -843,17 +843,21 @@ def titelbild(A):
     f.hut.rotation_euler = (0, -0.16, 0)
     du = figur(A, "du", (X + 0.5, Y + 0.08, 0), K, "verschmitzt", -0.5, arm_l=(0.5, 1.75), arm_r=(0.6, 1.6), haende=("faust", "faust"))
     h = hand_welt(du, 1)
-    an(A["pinsel"][4])
-    A["pinsel"][4].setze(h + (K.pos - h).normalized() * 0.03, (0.12, 0, 1), 0.0)
-    A["pinsel"][4].g.scale = (1.6,) * 3
+    an(A["roller"])
+    for o, da in A["roller"].setze(h + (K.pos - h).normalized() * 0.04, h + Vector((0.03, 0.0, 0.62)), 3):
+        SOLL[o] = not da
+    for o in A["hafen"].g.children:          # Wimpel würden als bunte Ecken hinter den Köpfen hervorschauen
+        if o.name.startswith("Wimpel"):
+            SOLL[o] = True
 
 
 def hindernisse(A):
     """Schrift und Zeichen im Bild, die kein Untertitel verdecken darf."""
     h = [o for o in A["zeitung"].g.children if o.type == 'FONT']          # nur die Schlagzeile, nicht das Bild darunter
-    h += [A["rabatt"].g, A["knall"].g, A["ziel"].jetzt, A["ziel"].gleich]
+    h += [o for o in A["rabatt"].g.children if "Rand" in o.name]          # nur die Tafel, nicht der Pfahl
+    h += [A["knall"].g, A["ziel"].jetzt, A["ziel"].gleich]
     if not bpy.data.collections["Hafen"].hide_render:
-        h.append(A["hafen"].schild)
+        h += [o for o in A["hafen"].schild.children if "Tafel" in o.name]
     return h
 
 

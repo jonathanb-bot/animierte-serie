@@ -414,6 +414,7 @@ def materialien():
     M["dach_h"] = pbr("DachHafen", F("#6a3a2e"), 0.8)
     M["kai"] = mat_kai()
     M["kaimauer"] = mat_ziegel("Kaimauer", "#9a917f", "#8a8272", "#6f685a", br=1.4, ho=0.6)
+    M["messing"] = pbr("Messing", F("#c8952e"), 0.35, 0.6)
     M["plane"] = pbr("Bootsplane", F("#8fa36a"), 0.9)
     M["tau"] = pbr("Tau", F("#c8a566"), 0.9)
     M["uboot"] = pbr("UBoot", F("#5d7280"), 0.45, 0.25)
@@ -557,14 +558,17 @@ class Schiff:
         _teil(b, bm_box(16, 6.6, 2.8, (0.0, 0, zd + 4.8)))
         _teil(b, bm_box(5.4, 9.6, 2.9, (8.2, 0, zd + 4.85)))          # Brücke, breiter als der Aufbau
         _teil(b, bm_box(3.6, 4.2, 1.8, (7.6, 0, zd + 7.2)))
-        for x in (-10.5, -3.6, 3.3):                                    # Schornsteine
-            _teil(b, _verschiebe(_dreh(bm_zyl(1.35, 1.25, 10.5, 24), math.radians(-6), 'Y'), (x, 0, zd + 9.4)))
+        sch = bmesh.new()
+        for x in (-10.5, -3.6, 3.3):                                    # Schornsteine (rund schattiert)
+            _teil(sch, _verschiebe(_dreh(bm_zyl(1.35, 1.25, 10.5, 24 if einfach else 56, deckel=False), math.radians(-6), 'Y'), (x, 0, zd + 9.4)))
+        obj_aus_bm(name + "Schlote", sch, material, glatt=True, parent=g)
         _teil(b, bm_box(7.0, 5.4, 1.9, (-27.0, 0, zd + 1.0)))          # Achterhaus
         _teil(b, bm_box(4.4, 4.4, 1.4, (18.5, 0, zd + 0.7)))           # Ladeluke vorn
         self.aufbau = obj_aus_bm(name + "Aufbau", b, material, parent=g)
-        s = bmesh.new()
+        s, kap, ringe = bmesh.new(), bmesh.new(), bmesh.new()
         for x in (-10.5, -3.6, 3.3):                                    # schwarze Schornsteinkappen
-            _teil(s, _verschiebe(_dreh(bm_zyl(1.34, 1.34, 1.1, 24), math.radians(-6), 'Y'), (x - 0.52, 0, zd + 14.3)))
+            _teil(kap, _verschiebe(_dreh(bm_zyl(1.34, 1.34, 1.1, 24 if einfach else 56, deckel=False), math.radians(-6), 'Y'), (x - 0.52, 0, zd + 14.3)))
+            _teil(s, _verschiebe(_dreh(bm_zyl(1.33, 1.33, 0.06, 24 if einfach else 56), math.radians(-6), 'Y'), (x - 0.57, 0, zd + 14.78)))
         for sy in (-1, 1):                                              # Fensterbänder
             for k in range(9):
                 _teil(s, bm_box(1.0, 0.1, 0.8, (-13.0 + k * 2.3, sy * 3.82, zd + 2.2)))
@@ -579,8 +583,15 @@ class Schiff:
                     x = -SCHIFF_L / 2 + SCHIFF_L * sx
                     wd, ww = halb(sx)
                     z = dh(sx) * 0.62
-                    _teil(s, _verschiebe(bm_zyl(0.27, 0.27, 0.12, 14, 'Y'), (x, sy * (wd * 0.6 + ww * 0.4 + 0.02), z)))
+                    yb = sy * (wd * 0.6 + ww * 0.4)
+                    _teil(s, _verschiebe(bm_zyl(0.25, 0.25, 0.1, 32, 'Y'), (x, yb + sy * 0.01, z)))
+                    _teil(ringe, _verschiebe(bm_torus(0.275, 0.045, 32, 8, 'Y'), (x, yb + sy * 0.03, z)))
         obj_aus_bm(name + "Fenster", s, M["scheibe"], parent=g)
+        obj_aus_bm(name + "Kappen", kap, M["scheibe"], glatt=True, parent=g)
+        if einfach:
+            ringe.free()
+        else:
+            obj_aus_bm(name + "Bullringe", ringe, M["messing"], glatt=True, parent=g)
         h = bmesh.new()                                                 # Masten, Rahen, Reling, Davits
         for x in (22.0, -21.5):
             _teil(h, _verschiebe(bm_zyl(0.26, 0.15, 17.0, 10), (x, 0, zd + 8.5)))
@@ -927,7 +938,7 @@ class Malerbrett:
         for s in (-1, 1):
             h = obj_aus_bm(name + "H", bm_box(0.1, 0.5, 0.06, (0, 0, 0)), M["eisen"], parent=self.g)
             self.haken.append((h, s))
-        self.eimer = [eimer(name + "E%d" % k, M["farbe"][farben[k]], (x, 0.0, 0.0), self.g, 0.8) for k, x in enumerate((-1.3, -0.86, 0.98, 1.36))]
+        self.eimer = [eimer(name + "E%d" % k, M["farbe"][farben[k]], (x, 0.0, 0.0), self.g, 0.8) for k, x in enumerate((-1.34, -0.88, 0.92, 1.38))]
 
     def setze(self, pos, oben, dreh=0.0, schwung=0.0, schiff_seite=1):
         """schiff_seite: +1 = Bordwand liegt in +y (Kai-Seite des Schiffs), −1 = in −y (See-Seite)."""
@@ -1432,7 +1443,7 @@ class Atelier:
             e.parent = g
             e.scale, e.location, e.rotation_euler = (0.0155,) * 3, (x, 4.3, 0.92), (0, 0, dr)
             self.modelle.append(e)
-        for k, (x, y) in enumerate(((-2.7, 1.2), (-2.35, 1.35), (2.6, 1.1), (2.95, 1.3))):
+        for k, (x, y) in enumerate(((-2.85, 1.0), (-2.3, 1.4), (2.45, 0.7), (2.95, 1.2))):
             eimer("AEimer%d" % k, M["farbe"][k], (x, y, 0.0), g, 1.0)
 
 

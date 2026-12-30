@@ -4,7 +4,7 @@
 
 **Format:** Kurzform 1080×1920, 30 fps, ca. 72–76 s, Regeln `baugeschichten/FORMAT.md`, Militär-Regeln `themen.md` (Test statt Kampf, keine Gewalt).
 **Reihe:** „Militärtechnik #1“ (Beschreibung), Musik fester Song leise (#70).
-**Stand:** Drehbuch steht, Stimmen erzeugt, Welt im Bau.
+**Stand (30.12.):** Stimme fertig, alle 24 Szenen gebaut (`blender/film_zebraschiff.py`), Prüfrunde 1 (195 Bilder) ausgewertet, ganzer Film rendert auf dem iMac. Posten erst, wenn Jonathan es sagt.
 
 ## 1. Fakten (geprüft 30.12.)
 
@@ -54,7 +54,27 @@ Erzähler Algieba (tief, trocken) · Admiral Alnilam · grauer Maler Umbriel · 
 | 23 | So fuhren im Ersten Weltkrieg über **viertausend** Schiffe. Jedes mit **eigenem** Muster. | Geleitzug: viele bunte Schiffe, alle verschieden | großer Drohnenflug |
 | 24 | Ob es half, weiß bis heute **keiner** genau. Aber die Versicherung gab **Rabatt**. | Du und der Admiral (nicht mehr lila) am Bug, Schild „−10 % VERSICHERUNG“ | Kreisfahrt, endet auf dem Schiff |
 
-## 4. Welt (`welt_meer.py`)
+## 4. Welt und Werkzeug
 
-Hafen (Kai, Lagerhäuser, Kräne, Kisten, Farbeimer), Meer mit Wellen, Schiffsklasse mit Muster-Textur (aus Code erzeugt, beliebig viele Muster),
-Rauch, U-Boot außen/innen, Torpedo mit Boxhandschuh, Periskop-Maske, Atelier, Strand. Neue Figuren: Admiral, Kapitän, König, Malerinnen.
+- `blender/welt_meer.py`: Hafen mit Stadt und Hügeln, Meer mit Wellen, Schiffsklasse mit Muster-Textur aus Code (beliebig viele Muster, scharf bis zur
+  Nahaufnahme), Anstrich mit Malfront (`front`), Nebel (`nebel_an`/`nebel_setzen`), Schaumbänder, Rauch, U-Boot außen/innen, Torpedo mit Boxhandschuh auf
+  Feder, Periskope, Blick durchs Rohr, Atelier mit Drehteller und Himmelsrichtungen, Strand, Geleitzug aus Kopien, Comic-Stern, Rabatt-Schild, Zirkusdach.
+- `blender/buehne.py` (neu, für alle weiteren Folgen): Licht mit gekappter HDRI-Sonne (keine doppelten Schatten mehr), gemalter Verlaufshimmel, Kamera,
+  Figuren-Hilfen, Untertitel, Hauptprogramm. Eine neue Folge braucht nur `EINST`, `bauen()` und `zustand(A, t)`.
+- Zeiten: eine Einstellung ist genau so lang wie ihre Zeile, `FILM.wort(i, k)` gibt den Einsatz jedes Wortes, `FILM.mund` bewegt den Mund zur Stimme.
+
+## 5. Gags, die nur im Bild passieren
+
+Periskope schauen erst neugierig herum und drehen sich dann alle gleichzeitig · Boxhandschuh-Torpedo boxt in die Luft · „unsichtbares“ Schiff steht riesig
+hinter dem Rivalen, ein Matrose zeigt darauf · rot-weißes Zirkusdach ploppt aufs Schiff · Farbtropfen fällt dem Admiral auf die Mütze · Hut des Rivalen fliegt beim
+„KLONK!“ · Torpedo landet vor dem Liegestuhl, hinten fährt dein Schiff unversehrt vorbei · Krone rutscht · am Schluss trägt der Admiral eine Zebra-Mütze und der
+Rivale malt sein graues Schiff heimlich als Zebra an (gleiche Bildidee wie im ersten Bild, dadurch läuft die Folge rund).
+
+## 6. Text zum Posten (erst nach Freigabe)
+
+**Titel:** Warum dieses Kriegsschiff wie ein Zebra aussieht 🦓 · **Titelbild:** `titelbild.jpg` („EIN ZEBRA?!“, gleicher Stil wie Folge 1)
+**Beschreibung:** Baugeschichte #2: Im Ersten Weltkrieg fuhren wirklich über 4.000 Schiffe mit solchen Mustern, jedes mit einem eigenen. Verstecken sollte das niemanden,
+nur verwirren: Vom U-Boot aus konnte man Kurs und Tempo kaum noch schätzen. Der Admiral, dein Rivale und die Übungstorpedos sind erfunden. Dass sich der König
+beim Kurs vertippt hat, ist überliefert. Welche verrückte Erfindung soll als Nächstes drankommen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.
+Musik: In this town (Xoetsy)
+**Hashtags:** #geschichte #schiffe · **Kinderprüfung:** 13+ (keine Gewalt im Bild, Übungstorpedos mit Boxhandschuh)
