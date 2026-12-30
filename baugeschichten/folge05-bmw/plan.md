@@ -21,7 +21,7 @@ Witz, kein Fakt: Motor-Kolben, Wäscheleine, Eiszapfen, Autos am Kreuz, Müsli, 
 
 ## Aufbau (16 Zeilen, rund 78 s)
 
-Kolben pumpen → Kleeblatt → Wäscheleine → Filmstudio → Kern und Kreuz → „falsch rum“ (Bild steht Kopf) → erste Etage am Boden → nächste, nächste, Maler → Eiszapfen → 12.000 Autos → Frauenkirche und 100-Meter-Linie → Logo verboten, Olympia → Stofflogos und Strafzettel → Müslischüssel wird Museum → Glückwunsch → normales Haus Stein auf Stein.
+Kolben pumpen → Kleeblatt → Wäscheleine → Filmstudio → Kern und Kreuz → „falsch rum“ (Bild steht Kopf) → erste Etage am Boden → nächste, nächste, Maler → Eiszapfen → 12.000 Autos → Frauenkirche und 100-Meter-Linie → Logo verboten, Olympia → Stofflogos und Strafzettel → Müslischüssel wird Museum → Glückwunsch, der fertige Vierzylinder springt an und pufft wie der Motor vom Anfang → normales Haus Stein auf Stein, nach GEFOLGT hebt die Mauer ab und hängt an Seilen.
 
 Zeitplan: `stimme/stimme.json` (Wortzeiten einer Aufnahme, die im Video nicht zu hören ist; so liest es sich im Sprechtempo und eine Stimme kann später ohne neues Rendern dazu). Bilder: `bilder_malen.py`. Szene: `blender/film_bmw.py`, Bausteine `blender/modellwelt.py`. Schrift: `schrift.py` (Stil „mitte“).
 

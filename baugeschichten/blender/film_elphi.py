@@ -542,6 +542,7 @@ def bauen():
              schlamm=matt("Schlamm", "#8a6a4a", 0.5, 0.35), lack=eigenfarbe("Lack", 0.45, 0.4), reifen=matt("Reifen", "#22252a"), pfahl=matt("Pfahl", "#d9d3c4"),
              pfahlneu=matt("PfahlNeu", "#f5a623", 0.55, 0.35), schall=WZ.emission("Schall", F("#ffffff"), 1.0))
     M["laub"] = laub()
+    M["glassplitter"] = matt("Glassplitter", "#dff1fb", 0.2, 0.7, leucht=0.25)
     M["wasser"] = wasser(tief="#69a9c5", hell="#8ac3d8", rau=0.42, wellen=0.0)
     M["rasen"] = fleckig("Rasen", "#a3cf83", "#b9dd98", 0.008, detail=3.0)
     M["back"] = fenster("Backstein", "#bf5f45", ("#4a3a3a", "#5d4a49"), 3.15, 5.1, 1.15, 1.2, "#e8ded0", 0, 0, streu=0.05)
@@ -612,6 +613,7 @@ def bauen():
     G["saal"].scale = (0.88,) * 3
     # ---- Badezimmer / Wandplatten ----
     wand_set(M, gruppe("wand", (0, 0, 1500)), A)
+    A["feuerwerk"] = feuerwerk_bauen(M, gruppe("feuerwerk"))
     # ---- Rolltreppe ----
     tube_set(M, gruppe("tube", (0, 0, 3000)), A)
     # ---- Rechnung ----
@@ -901,6 +903,16 @@ def fenster_set(M, g, A):
             if rnd.random() < 0.72:
                 sz.stange(strahlen[k][j], strahlen[(k + 1) % 13][j], 0.022, 5, 0)
     B["sprung"] = sz.ob("Sprung", [M["weiss"]], gs, tuple(tr))
+    B["splitter"] = []
+    for k in range(16):              # kleine Glassplitter fliegen nach vorn
+        pz3 = Netz()
+        a, g_ = rnd.uniform(0, 6.28), rnd.uniform(0.10, 0.24)
+        p3 = [(g_ * math.cos(a + q + rnd.uniform(-0.4, 0.4)), g_ * math.sin(a + q + rnd.uniform(-0.4, 0.4))) for q in (0, 2.1, 4.2)]
+        pz3.flaeche([(x, -0.015, z) for x, z in p3], 0)
+        pz3.flaeche([(x, 0.015, z) for x, z in reversed(p3)], 0)
+        o3 = pz3.ob("Splitter", [M["glassplitter"]], gs, tuple(tr))
+        B["splitter"].append((o3, rnd.uniform(-2.6, 2.6), rnd.uniform(-4.6, -1.6), rnd.uniform(0.2, 3.6), rnd.uniform(-9, 9)))
+    B["trefferpunkt"] = tr
     o.rotation_euler = (math.radians(-6), math.radians(8), 0)
 
 
@@ -1086,7 +1098,10 @@ def wand_set(M, g, A):
         for y in (-0.45, 0.45):
             fz.zylinder(x, y, 0.1, 0, 0.34, 10, 0, r1=0.16)
     fz.stange((1.95, 0, 0.0), (1.95, 0, 2.0), 0.05, 8, 0)
-    fz.stange((1.95, 0, 2.0), (1.5, 0, 2.0), 0.05, 8, 0)
+    fz.stange((1.95, 0, 2.0), (1.4, 0, 2.0), 0.05, 8, 0)
+    fz.stange((1.4, 0, 2.0), (1.4, 0, 1.86), 0.05, 8, 0)
+    fz.zylinder(1.4, 0, 0.24, 1.74, 1.80, 20, 0, 0, 0, r1=0.20)
+    fz.zylinder(1.4, 0, 0.20, 1.80, 1.88, 20, 0, 0, 0, r1=0.06)
     fz.ob("WanneF", [M["gelb"]], w)
     sb = bmesh.new()
     for _ in range(80):
@@ -1235,7 +1250,7 @@ def tube_set(M, g, A):
 
 
 # Längsschnitt: Das Rohr sitzt dafür hinter einer vorgesetzten Backsteinwand an der Südseite, Einstieg im Osten
-SCHACHT_XF, SCHACHT_D, SCHACHT_S0, SCHACHT_Z = -3.3, 7.2, 116.0, 2.4
+SCHACHT_XF, SCHACHT_D, SCHACHT_S0, SCHACHT_Z = -3.7, 7.6, 116.0, 0.85
 
 
 def schacht_lage():
@@ -1258,15 +1273,17 @@ def schacht_set(M, S, putz, A):
     def rand(s, h):
         y, z, w = weg(s)
         return y - math.sin(w) * h, z + math.cos(w) * h
-    n = 88
-    oben = [rand(-3.2 + 86.0 * k / n, 4.15) for k in range(n + 1)]
-    unten = [rand(-3.2 + 86.0 * k / n, -0.55) for k in range(n + 1)]
+    n = 82
+    ye, ze, _ = weg(82.0)
+    unt, ob_ = [rand(82.0 * k / n, -0.55) for k in range(n + 1)], [rand(82.0 * k / n, 4.15) for k in range(n + 1)]
+    oben = [(-11.0, ob_[0][1])] + ob_ + [(ye + 10.0, ob_[-1][1])]            # unten Eingangshalle, oben Plattform
+    unten = [(-11.0, unt[0][1])] + unt + [(ye + 10.0, unt[-1][1])]
     wz = Netz()
     uv = lambda q: (SCHACHT_S0 - q[0], q[1] + SCHACHT_Z)
 
     def tafel(pts, m=0):
         wz.flaeche([(XF, q[0], q[1]) for q in pts], m, [uv(q) for q in pts])
-    for k in range(n):
+    for k in range(len(oben) - 1):
         tafel([oben[k + 1], oben[k], (oben[k][0], zt), (oben[k + 1][0], zt)])
         tafel([(unten[k + 1][0], zb), (unten[k][0], zb), unten[k], unten[k + 1]])
     tafel([(oben[0][0], zt), oben[0], unten[0], (unten[0][0], zb), (y0, zb), (y0, zt)])
@@ -1289,10 +1306,13 @@ def schacht_set(M, S, putz, A):
                     wz.quader(XF - 0.62, XF - 0.4, y - 1.4, y + 1.4, z, z + 3.2, 3, 3)
     kontur = oben + list(reversed(unten))
     for a, b in zip(kontur, kontur[1:] + kontur[:1]):
-        wz.stange((XF - 0.05, *a), (XF - 0.05, *b), 0.42, 8, 4)
-    wz.ob("SchachtWand", [M["back"], M["sims"], M["back2"], M["luke"], M["weiss"]], g)
+        wz.stange((XF - 0.03, *a), (XF - 0.03, *b), 0.20, 8, 4)
+        wz.flaeche([(XF, *a), (XF, *b), (XF + 1.05, *b), (XF + 1.05, *a)], 5)                # Mauerstärke: So sieht man, dass die Wand aufgeschnitten ist
+        wz.flaeche([(XF, *b), (XF, *a), (XF + 1.05, *a), (XF + 1.05, *b)], 5)
+    wz.ob("SchachtWand", [M["back"], M["sims"], M["back2"], M["luke"], M["weiss"], M["backglatt"]], g)
     # Innenseite: Decke, runde Rückwand, Boden, Stirnseiten
-    prof = [(XF, 4.12), (0.0, 4.12)] + [(3.0 * math.cos(a), 1.6 + 2.5 * math.sin(a)) for a in [math.pi / 2 - math.pi / 2 * k / 8 for k in range(1, 9)]] + [(3.0, 0.4), (3.0, -0.52), (XF, -0.52)]
+    xi = XF + 1.0
+    prof = [(xi, 4.12), (0.0, 4.12)] + [(3.0 * math.cos(a), 1.6 + 2.5 * math.sin(a)) for a in [math.pi / 2 - math.pi / 2 * k / 8 for k in range(1, 9)]] + [(3.0, 0.4), (3.0, -0.52), (xi, -0.52)]
     iz = Netz()
 
     def innen(u, v):
@@ -1300,12 +1320,17 @@ def schacht_set(M, S, putz, A):
         i = min(len(prof) - 2, int(f))
         q = f - i
         x, h = prof[i][0] + (prof[i + 1][0] - prof[i][0]) * q, prof[i][1] + (prof[i + 1][1] - prof[i][1]) * q
-        y, z = rand(-3.2 + 86.0 * v, h)
-        return (x, y, z)
-    iz.gitter(innen, len(prof) - 1, n, 0)
-    for s in (-3.2, 82.8):
-        iz.flaeche([(x, *rand(s, h)) for x, h in prof], 0)
+        y, z, w = rahmen[min(len(rahmen) - 1, int(round(v * (len(rahmen) - 1))))]
+        return (x, y - math.sin(w) * h, z + math.cos(w) * h)
+    rahmen = [(-11.0, 0.0, 0.0), (-2.4, 0.0, 0.0)] + [weg(82.0 * k / n) for k in range(n + 1)] + [(ye + 1.2, ze, 0.0), (ye + 10.0, ze, 0.0)]
+    iz.gitter(innen, len(prof) - 1, len(rahmen) - 1, 0)
+    for y, z, w in (rahmen[0], rahmen[-1]):
+        iz.flaeche([(x, y, z + h) for x, h in prof], 0)
+        iz.flaeche([(x, y, z + h) for x, h in reversed(prof)], 0)
     iz.ob("SchachtInnen", [putz], g)
+    pm = S["gaeste"][0][0].data
+    for x, y, z, a in ((-1.6, -4.6, -0.5, 2.6), (0.7, -6.4, -0.5, 0.4), (-1.0, -8.8, -0.5, 3.6), (1.6, -9.6, -0.5, 1.2), (-1.3, ye + 4.0, ze - 0.5, 0.3), (0.6, ye + 5.6, ze - 0.5, 2.0), (-0.8, ye + 8.2, ze - 0.5, 4.4)):
+        objekt("Wartende", pm, g, (x, y, z), (0, 0, a))
 
 
 def rechnung_set(M, g, A):
@@ -1332,7 +1357,7 @@ def rechnung_set(M, g, A):
 
 
 # ======================= Zeit =======================
-ALLE = ["speicher", "krone", "haken", "schlamm", "schnitt", "fuessler", "kuerbis", "loeffel", "scheibe", "schiff", "nadel", "saal", "wand", "tube", "schacht", "rechnung", "dich"]
+ALLE = ["speicher", "krone", "haken", "schlamm", "schnitt", "fuessler", "kuerbis", "loeffel", "scheibe", "schiff", "nadel", "saal", "wand", "tube", "schacht", "rechnung", "dich", "feuerwerk"]
 
 
 def an(A, *namen):
@@ -1456,7 +1481,11 @@ def zustand(A, t):
         q = anteil(t, orch, orch + 0.42)
         zeig(A["orchester"], t > orch)
         A["orchester"].location = (0, 0, Z_BACK + 0.6 + 46 * (1 - plumps(q)))
-        zeig(A["schild"], t < orch)
+        kip = 1.5 * ein(anteil(t, orch + 0.04, orch + 0.34))          # kippt nach vorn vom Dach, wenn das Orchester kommt
+        fall = max(0.0, t - orch - 0.24)
+        A["schild"].rotation_euler = (kip, 0, 0)
+        A["schild"].location = (0, -16.2 + 16.2 * math.cos(kip) + 37.6 * math.sin(kip) - 14 * fall, 37.6 + 16.2 * math.sin(kip) - 37.6 * math.cos(kip) - 150 * fall * fall)
+        zeig(A["schild"], fall < 0.75)
         last = glatt(anteil(t, orch + 0.2, orch + 0.45)) * (1 - glatt(anteil(t, neu, neu + 0.4)))
         zit = 0.35 * math.sin(t * 48) * last
         A["lagerhaus"].location = (zit, 0, -2.4 * last)
@@ -1504,8 +1533,11 @@ def zustand(A, t):
             weg = ho - 0.05 + (5 - k) * 0.125
             u = anteil(t, weg, weg + 0.42)
             zeig(e, u < 1 and t < nu and not ist_k)
-            e.location = (0, 26 * u, 62 * u * u)
-            e.rotation_euler = (0.5 * u, 0, 0)
+            frei = ((37.5 - 6 * k) / 66.0) ** (1 / 1.2)          # so weit muss die Etage hoch, bis sie über der Mauer ist
+            v = glatt(anteil(u, frei, 1.0))
+            e.location = (0, 26 * v, 66 * u ** 1.2)
+            e.rotation_euler = (0.5 * v, 0, 0)
+            e.scale = (1 - 0.05 * anteil(u, 0, 0.15),) * 2 + (1,)
         L_ = A["loeffel"]
         ph = (t - ho + 0.35) * 2 * math.pi / 0.62
         tief = 0.5 + 0.5 * math.cos(ph)
@@ -1600,6 +1632,11 @@ def zustand(A, t):
             q = plumps(anteil(t, tr, tr + 0.10)) if nach > 0 else 0.0
             zeig(B["sprung"], nach > 0)
             B["sprung"].scale = (max(0.05, q),) * 3
+            for o3, vx, vy, vz, dr in B["splitter"]:
+                zeig(o3, nach > 0)
+                z3 = B["trefferpunkt"].z + vz * nach - 6.5 * nach * nach
+                o3.location = B["trefferpunkt"] + Vector((vx * nach, -0.1 + vy * nach, max(0.05, z3) - B["trefferpunkt"].z))
+                o3.rotation_euler = (dr * nach, dr * 0.7 * nach, 0)
             zitt = math.exp(-nach * 6.0) * (nach > 0)
             B["gestell"].rotation_euler = (0.07 * math.sin(nach * 34) * zitt, 0, 0)
             B["preisg"].rotation_euler = (math.radians(-6), math.radians(8) + (0.55 * feder(anteil(t, tr + 0.03, tr + 0.33)) if nach > 0 else 0.0), 0)
@@ -1676,7 +1713,7 @@ def zustand(A, t):
         Q["matratze"].scale = (1, 1, max(0.03, mt * (1 - ru * 0.7)))
         Q["matratze"].location = (0, 0, 0.0)
         if t > ma:
-            Q["ei"].location.z = max(5.0, 7.2 * mt * (1 - ru * 0.7))
+            Q["ei"].location.z = max(5.0, 6.3 * mt * (1 - ru * 0.7))
         schlaf = t > S(9) - 0.25
         da = q > 0                                  # erst wenn der Saal da ist, sonst schwebt sein Gesicht allein am Himmel
         for o in Q["gesicht"]:
@@ -1689,15 +1726,16 @@ def zustand(A, t):
             o.location = (x + 0.9 * math.sin(t * 2.6), ei_y(x, 20.6) - 2.0, 20.6 - 1.5 * unten + 0.5 * math.sin(t * 1.7))
         mu = feder(anteil(t, S(9) - 0.25, S(9) + 0.15))
         zeig(Q["muetze"], mu > 0.02)
-        Q["muetze"].scale = (max(0.02, mu), max(0.02, mu), max(0.02, mu) * 0.62)
+        Q["muetze"].scale = (max(0.02, mu), max(0.02, mu), max(0.02, mu) * 0.5)
         atem = 1 + 0.018 * math.sin(t * 3.4) * schlaf
-        Q["ei"].scale = (atem, atem, 2 - atem)
+        flach = 0.88 if t > S(9) else 1.0            # im Schlaf etwas flacher, sonst stößt die Mütze ans Dach
+        Q["ei"].scale = (atem, atem, (2 - atem) * flach)
         for k, o in enumerate(Q["zzz"]):
             u = ((t - W(9, "Saal") + 0.2) * 0.55 - k * 0.28)
             da = t > W(9, "Saal") - 0.2 and u > 0
             u = u % 1.0
             zeig(o, da)
-            o.location = (14 + 12 * u + 2 * math.sin(u * 9), -22, 34 + 24 * u)
+            o.location = (20 + 12 * u + 2 * math.sin(u * 9), -46, 27 + 24 * u)          # vor dem Dachrand, nicht hindurch
             o.scale = ((0.35 + 1.0 * u) * min(1, (1 - u) * 6),) * 3
             o.rotation_euler = (math.pi / 2, 0.3 * math.sin(u * 8 + k), 0)
         if t > S(9):
@@ -1814,15 +1852,17 @@ def zustand(A, t):
         an(A, "speicher", "krone")
         fertig_haus(A)
         plaza = True
-        himmel.setze(0.62, farben=("#ffe0b0", "#f9c9a0", "#8fb4dd"), sonne=3.1, welt=0.5, weltfarbe=(1.0, 0.93, 0.95), sonnenfarbe=(1.0, 0.80, 0.55), nebel="#fbdcb8")
+        himmel.setze(0.9, farben=("#ffc994", "#c795c4", "#43549b"), sonne=2.7, welt=0.46, weltfarbe=(0.96, 0.88, 1.05), sonnenfarbe=(1.0, 0.74, 0.50), nebel="#e9b9b0")          # Dämmerung, damit das Feuerwerk leuchtet
         himmel.richtung((0.75, 0.42, -0.5))
+        zeig(G["feuerwerk"], True)
+        feuerwerk_setzen(A["feuerwerk"], t - S(13))
         FAHRT[13].setze(K, t)
 
     else:             # ---------- 14: sonst musst du das alles bezahlen ----------
         an(A, "speicher", "krone", "dich")
         fertig_haus(A)
         plaza = True
-        himmel.setze(0.62, farben=("#ffe0b0", "#f9c9a0", "#8fb4dd"), sonne=3.1, welt=0.5, weltfarbe=(1.0, 0.93, 0.95), sonnenfarbe=(1.0, 0.80, 0.55), nebel="#fbdcb8")
+        himmel.setze(0.9, farben=("#ffc994", "#c795c4", "#43549b"), sonne=2.7, welt=0.46, weltfarbe=(0.96, 0.88, 1.05), sonnenfarbe=(1.0, 0.74, 0.50), nebel="#e9b9b0")          # Dämmerung, damit das Feuerwerk leuchtet
         himmel.richtung((0.75, 0.42, -0.5))
         FAHRT[14].setze(K, t)
         s = t - S(14)
@@ -1894,6 +1934,48 @@ def fertig_haus(A, sued=True, dach=0.0):
     zeig(sp["dach"], True)
     sp["dach"].location = (0, 0, 0)
     krone_stellen(A, sued=sued, dach=dach)
+
+
+def feuerwerk_bauen(M, g):
+    """Sieben Raketen: bunte Funken aus der Mitte, dahinter ein kurzer Schweif. (Ort, Zeit nach „Glückwunsch“, Größe, Farbe)"""
+    farben = ("#ffd23c", "#ff5a5a", "#4fb7ff", "#7be36b", "#ffffff", "#ff8ad8")
+    mats = [WZ.emission("Funke%d" % k, F(c), 1.0) for k, c in enumerate(farben)]
+    bm = bm_kugel(1.0, 8, 6)
+    for v in bm.verts:
+        v.co.z *= 3.2
+    netze = [bm_mesh("FunkeM%d" % k, bm.copy(), m, True) for k, m in enumerate(mats)]
+    rnd = random.Random(31)
+    out = []
+    for (x, y, z, ab, gr, f) in ((96, 34, 150, 0.10, 40, 0), (70, -64, 134, 0.50, 34, 2), (118, 76, 126, 0.85, 34, 1), (92, -20, 168, 1.20, 42, 3), (74, -86, 160, 1.60, 34, 5), (110, 62, 164, 1.90, 38, 0), (90, 10, 140, 2.30, 40, 4)):
+        funken = []
+        n = 46
+        for i in range(n):
+            h = 1 - 2 * (i + 0.5) / n
+            w = i * 2.39996 + rnd.uniform(-0.1, 0.1)
+            d = Vector((math.sqrt(1 - h * h) * math.cos(w), math.sqrt(1 - h * h) * math.sin(w), h))
+            o = objekt("Funke", netze[(f + (i % 5 == 0)) % len(netze)], g)
+            o.rotation_mode = 'QUATERNION'
+            o.rotation_quaternion = d.to_track_quat('Z', 'Y')
+            funken.append((o, d * rnd.uniform(0.86, 1.06)))
+        out.append((Vector((x, y, z)), ab, gr, funken, objekt("Rakete", netze[f], g)))
+    return out
+
+
+def feuerwerk_setzen(liste, s):
+    for ort, ab, gr, funken, rak in liste:
+        u = (s - ab) / 1.35
+        steig = (s - ab + 0.55) / 0.55                       # vorher steigt die Rakete auf
+        zeig(rak, 0 < steig < 1)
+        if 0 < steig < 1:
+            rak.location = ort + Vector((0, 0, -90 * (1 - ein(steig))))
+            rak.scale = (0.7, 0.7, 1.6)
+        for o, d in funken:
+            da = 0 < u < 1
+            zeig(o, da)
+            if da:
+                o.location = ort + d * gr * ein(min(1, u * 1.25)) + Vector((0, 0, -16 * u * u))
+                g = 1.75 * (1 - u) ** 0.5
+                o.scale = (g, g, g * (1.7 - 1.1 * u))
 
 
 FAHRT = {}

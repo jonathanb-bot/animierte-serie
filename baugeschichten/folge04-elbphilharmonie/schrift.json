@@ -9,5 +9,6 @@
  {"zeile": 11, "wort": "82", "worte": 3, "zahl": "82 METER", "text": "LANG"},
  {"zeile": 13, "wort": "Elbphilharmonie", "worte": 3, "zahl": "ELBPHILHARMONIE", "text": "IN HAMBURG", "groesse": 104}
 ],
+ "hoehen": {"12": 0.775},
  "knopf": {"zeile": 14, "auf": "folg", "druck": "bezahlen", "y": 0.2}
 }

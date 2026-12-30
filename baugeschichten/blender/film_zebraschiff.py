@@ -121,6 +121,7 @@ def bauen():
     A["klecks"] = W.Klecks()
     A["spritzer"] = [W.Tropfen("Spritz%d" % i, 26, [W.M["farbe"][i]], (0.02, 0.066), 11 + i) for i in range(4)]
     A["wasser_t"] = W.Tropfen("WasserT", 220, [W.M["gischt"], W.M["spritz"], W.M["spritz"]], (0.03, 0.17), 5)
+    A["sand_t"] = W.Tropfen("SandT", 160, [W.M["sand"], W.M["sand"], W.M["sand"]], (0.03, 0.14), 11)          # Sandfontäne, wenn der Torpedo am Strand landet
     A["dampf"] = [W.Tropfen("Dampf%d" % i, 22, [W.M["gischt"]], (0.018, 0.05), 21 + i) for i in range(2)]
     A["rabatt"] = W.Rabattschild()
     A["torpedo"] = W.Torpedo()
@@ -226,6 +227,7 @@ def requisiten_aus(A):
         for o in A[liste]:
             zeige(getattr(o, "g", o), False)
     zeige(A["wasser_t"].g, False)
+    zeige(A["sand_t"].g, False)
     for g_ in A["folg"]:
         zeige(g_, False)
     for k in ("ziel", "knall", "maske", "scheibe"):
@@ -427,7 +429,7 @@ def zustand(A, t):
         kon = bordwand(S_riv, kx, kz + 2.75, -1, 0.1)
         haelt_roller(A, riv, 1, kon, Vector((xr + 0.42, -0.95, mischen(1.0, 1.75, (kz - 1.4) / 2.3))), 0, "roller2")
         an(A["riv_eimer"])
-        A["riv_eimer"].location = (-84.9, -1.3, 0)
+        A["riv_eimer"].location = (-84.9, -0.62, 0)          # an der Bordwand, nicht vor seinen Beinen (Jury 30.12.)
 
     elif i == 6:   # ---- „Mein Schiff ist unsichtbar!“ – riesig und grau direkt hinter ihm ----
         szenen(ALLE, ("Meer", "Hafen", "SchiffDu", "SchiffRiv", "Requisiten", "Figuren"))
@@ -773,6 +775,8 @@ def zustand(A, t):
             A["torpedo"].setze(o + Vector((2.7, y, st.h(2.7, y) + 0.44)), math.pi / 2 - 0.06, t * (1 if r < 0.7 else 0), 0.105, stoss=0.55 * stoss)
             an(A["wasser_t"])
             A["wasser_t"].setze(r, o + Vector((2.7, -5.6, W.WASSER)), 3.4, 7.5, 1.1, t0=0.05, gross=0.7, zug=(0, 2.0, 0), streck=1.4)
+            an(A["sand_t"])                                                   # im trockenen Sand spritzt Sand, kein Wasser
+            A["sand_t"].setze(r, o + Vector((2.7, -1.2, st.h(2.7, -1.2) + 0.05)), 2.4, 4.6, 0.8, t0=0.30, gross=0.8, zug=(0, 1.6, 0), streck=1.0)
             st.stuhl.location = (2.7, 5.0 + 0.35 * glatt(anteil(r, 0.74, 0.95)), st.h(2.7, 5.2))
             flug(K, o + Vector((0.2, 11.6, st.h(0, 11) + 2.0)), o + Vector((2.35, 0.0, st.h(2, 2) + 1.15)), o + Vector((0.5, 10.9, st.h(0, 11) + 1.9)), o + Vector((2.3, 0.0, st.h(2, 2) + 1.2)), glatt(r / (d - teil)), 22)
             schreck = r > 0.3

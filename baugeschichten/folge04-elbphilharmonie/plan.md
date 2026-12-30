@@ -22,7 +22,7 @@ Witz, kein Fakt: das Haus versinkt, Tausendfüßler mit Schuhen, Kürbis, Kartof
 
 ## Aufbau (14 Zeilen, rund 77 s)
 
-Krone kracht aufs Lager, alles versinkt → Pfähle im Schnitt, Orchester landet → neue Pfähle → Tausendfüßler → Kürbis → Glaspalast → krumme Scheibe wird Chip → Waage mit Sportwagen, Fußball → Schiff tutet, Stecknadel → Saal auf Federn und Matratze → Schiff tutet, Saal schläft → Badezimmer, Wandplatten, Fingerabdruck → Rolltreppe → Kassenbon bis ins Wasser → Glückwunsch → Chef hält dir die Rechnung hin.
+Krone kracht aufs Lager, alles versinkt → Pfähle im Schnitt, Orchester landet → neue Pfähle → Tausendfüßler → Kürbis → Glaspalast → krumme Scheibe wird Chip → Waage mit Sportwagen, Fußball trifft die Scheibe → Schiff tutet, Stecknadel → Saal auf Federn und Matratze → Schiff tutet, Saal schläft weiter auf der Matratze → Badezimmer, Wandplatten, Fingerabdruck unter der Lupe → Rolltreppe von innen, dann als Schnitt von der Seite (82 m, krumm) → Kassenbon bis ins Wasser → Glückwunsch → Chef hält dir die Rechnung hin, nach GEFOLGT kommt der Stempel BEZAHLT.
 
 Zeitplan: `stimme/stimme.json` (Aufnahme, die im Video nicht zu hören ist). Bilder: `bilder_malen.py`. Szene: `blender/film_elphi.py`, Bausteine `blender/modellwelt.py`. Schrift und Zahlen: `schrift.py` (Stil „gross“, Karten in `schrift.json`).
 
