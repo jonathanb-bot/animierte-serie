@@ -1,0 +1,305 @@
+"""Automatische Jury (Jonathan 30.12.: „Am Ende der Videos bitte noch eine automatische Jury, die nach dem Fertigstellen alles genau kritisch hinterfragt“).
+
+    python3 baugeschichten/jury.py <video.mp4> [--folge museum] [--fakten plan.md] [--vorbild vorbild.mp4] [--ohne-stimme] [--aus ordner] [--kurz]
+
+Ablauf (rund 2–3 Minuten):
+  1. Technik misst selbst: Format, Länge, erstes Bild, Blitzbilder, Standbild, Farben, Lautheit, Spitzen, Stille.
+  2. Sechs strenge Prüfer (Gemini sieht und hört das ganze Video, 4 Bilder pro Sekunde): Zuschauer (15), Regie, Fakten, Ton/Lesbarkeit,
+     Vorbild-Vergleich, Nörgler. Jeder nennt Fehler mit Zeitpunkt, Schwere 1–3, Vorschlag, Note 0–100 und „hochladen ja/nein“.
+  3. Gegenprobe: Jeder mittlere und schwere Vorwurf wird mit den echten Bildern dieser Stelle in voller Größe noch einmal geprüft
+     (die Prüfer erfinden sonst Fehler). Nur bestätigte Punkte zählen.
+  4. Urteil: HOCHLADEN nur, wenn die Technik stimmt, kein bestätigter schwerer Fehler bleibt und die Durchschnittsnote mindestens 72 ist.
+Ergebnis: <aus>/jury.json, jury.md und stellen.jpg (Bilder aller bestätigten Stellen). Danach schaut Claude die Stellen selbst an, bessert nach
+und lässt die Jury noch einmal laufen (höchstens drei Runden). Pflicht vor jedem Schicken oder Einplanen (FORMAT.md).
+"""
+from __future__ import annotations
+import argparse
+import base64
+import concurrent.futures as cf
+import itertools
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+HIER = Path(__file__).resolve().parent
+MODELLE = os.environ.get("JURY_MODELLE", "gemini-3.6-flash,gemini-3.5-flash,gemini-3.8-flash").split(",")
+SCHL = [os.environ["GEMINI_API_KEY_%d" % n] for n in (7, 6, 5, 4, 3, 2) if os.environ.get("GEMINI_API_KEY_%d" % n)]
+_z = itertools.count()
+
+
+def frage(teile, schema, temp=0.4, versuche=10, zeit=170):
+    """Eine Anfrage an Gemini (nur Text-/Video-Verstehen, kein Sprach-Kontingent); wechselt Schlüssel und Modell bei Überlast."""
+    inhalt = {"contents": [{"parts": [t if isinstance(t, dict) else {"text": t} for t in teile]}],
+              "generationConfig": {"temperature": temp, "responseMimeType": "application/json", "responseSchema": schema}}
+    letzte = ""
+    for v in range(versuche):
+        n = next(_z)
+        k, m = SCHL[n % len(SCHL)], MODELLE[(v // 2) % len(MODELLE)]
+        try:
+            r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s" % (m, k),
+                                       data=json.dumps(inhalt).encode(), headers={"Content-Type": "application/json"})
+            d = json.load(urllib.request.urlopen(r, timeout=zeit))
+            return json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))
+        except urllib.error.HTTPError as e:
+            letzte = "%d %s" % (e.code, e.read().decode(errors="replace")[:140].replace(k, "***").replace("\n", " "))
+            time.sleep(3)
+        except Exception as e:
+            letzte = repr(e)[:140]
+            time.sleep(3)
+    raise RuntimeError(letzte)
+
+
+def lauf(*a, **kw):
+    return subprocess.run(list(a), capture_output=True, **kw)
+
+
+def klein(video, ziel, breite=540, rate="900k", dauer=None):
+    """Kleine Fassung zum Verschicken an die Prüfer."""
+    lauf("ffmpeg", "-y", "-loglevel", "error", "-i", str(video), *(["-t", str(dauer)] if dauer else []), "-vf", "scale=%d:-2" % breite, "-c:v", "libx264", "-preset", "veryfast",
+         "-b:v", rate, "-maxrate", rate, "-bufsize", "1800k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(ziel))
+    return ziel
+
+
+def video_teil(pfad, fps=4):
+    return {"inlineData": {"mimeType": "video/mp4", "data": base64.b64encode(open(pfad, "rb").read()).decode()}, "videoMetadata": {"fps": fps}}
+
+
+def bild_teil(video, t, breite=720):
+    r = lauf("ffmpeg", "-loglevel", "error", "-ss", "%.3f" % max(0, t), "-i", str(video), "-frames:v", "1", "-vf", "scale=%d:-2" % breite, "-q:v", "3", "-f", "mjpeg", "-").stdout
+    return {"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(r).decode()}}
+
+
+# ======================= 1. Technik =======================
+def technik(video, ohne_stimme=False):
+    p = json.loads(lauf("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)).stdout)
+    v = next(s for s in p["streams"] if s["codec_type"] == "video")
+    a = next((s for s in p["streams"] if s["codec_type"] == "audio"), None)
+    dauer = float(p["format"]["duration"])
+    f = []            # (ok, text, schwere)
+    f.append((v["width"] == 1080 and v["height"] == 1920, "Bildgröße %d × %d" % (v["width"], v["height"]), 3))
+    f.append((v["r_frame_rate"] in ("30/1", "30000/1001"), "Bildrate %s" % v["r_frame_rate"], 2))
+    f.append((20 <= dauer <= 120, "Länge %.1f s%s" % (dauer, " (über 89 s: für YouTube kürzen)" if dauer > 89 else ""), 3))
+    f.append((v.get("color_space") == "bt709", "Farbkennung %s" % v.get("color_space"), 1))
+    b, h, n = 90, 160, 0
+    roh = lauf("ffmpeg", "-loglevel", "error", "-i", str(video), "-vf", "scale=%d:%d" % (b, h), "-pix_fmt", "rgb24", "-f", "rawvideo", "-").stdout
+    x = np.frombuffer(roh, np.uint8)
+    n = len(x) // (b * h * 3)
+    x = x[:n * b * h * 3].reshape(n, h, b, 3).astype(np.float32) / 255
+    hell = x.mean(axis=(1, 2, 3))
+    f.append((hell[0] > 12 / 255, "erstes Bild Helligkeit %.0f/255" % (hell[0] * 255), 3))
+    f.append((float((hell < 0.03).mean()) < 0.002, "schwarze Bilder: %d" % int((hell < 0.03).sum()), 3))
+    # Blitzbild: ein einzelnes Bild weicht stark von beiden Nachbarn ab, die Nachbarn ähneln sich
+    d1 = np.abs(x[1:] - x[:-1]).mean(axis=(1, 2, 3))
+    d2 = np.abs(x[2:] - x[:-2]).mean(axis=(1, 2, 3))
+    blitz = [i + 1 for i in range(n - 2) if d1[i] > 0.05 and d1[i + 1] > 0.05 and d2[i] < 0.4 * min(d1[i], d1[i + 1])]
+    f.append((not blitz, "Blitzbilder: %s" % (", ".join("%.2f s" % (i / 30) for i in blitz[:6]) or "keine"), 3))
+    still, lauf_ = 0, 0
+    for w in d1 < 0.0004:
+        lauf_ = lauf_ + 1 if w else 0
+        still = max(still, lauf_)
+    f.append((still < 25, "längstes Standbild %.2f s" % (still / 30), 2))
+    schnitte = [i + 1 for i in range(n - 1) if d1[i] > 0.09]
+    gr = [0] + schnitte + [n]
+    lang = max((gr[i + 1] - gr[i]) / 30 for i in range(len(gr) - 1))
+    f.append((True, "harte Schnitte: %d, längste Einstellung %.1f s" % (len(schnitte), lang), 0))
+    mx, mn = x.max(axis=3), x.min(axis=3)
+    satt = float(np.where(mx > 0.02, (mx - mn) / np.maximum(mx, 1e-4), 0).mean())
+    f.append((0.40 <= float(mx.mean()) <= 0.93, "Farben: Helligkeit %.2f, Sättigung %.2f" % (float(mx.mean()), satt), 1))
+    if a:
+        o = lauf("ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128=peak=true", "-f", "null", "-", text=True).stderr
+        li = float(re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", o)[-1].replace("-inf", "-99"))
+        tp = float(re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", o)[-1].replace("-inf", "-99"))
+        f.append(((-30 <= li <= -12) if ohne_stimme else (-19 <= li <= -12), "Lautheit %.1f LUFS" % li, 2))
+        f.append((tp <= 0.3, "Spitze %.1f dBTP" % tp, 2))
+    else:
+        f.append((False, "keine Tonspur", 2))
+    return dict(dauer=dauer, punkte=[dict(ok=bool(o), text=t, schwere=s) for o, t, s in f], ok=all(o or s < 2 for o, t, s in f), schnitte=[round(i / 30, 2) for i in schnitte])
+
+
+# ======================= 2. Prüfer =======================
+PUNKT = {"type": "OBJECT", "properties": {"zeit": {"type": "NUMBER"}, "schwere": {"type": "INTEGER"}, "was": {"type": "STRING"}, "vorschlag": {"type": "STRING"}}, "required": ["zeit", "schwere", "was", "vorschlag"]}
+URTEIL = {"type": "OBJECT", "properties": {"note": {"type": "INTEGER"}, "hochladen": {"type": "BOOLEAN"}, "satz": {"type": "STRING"}, "gut": {"type": "ARRAY", "items": {"type": "STRING"}},
+                                         "punkte": {"type": "ARRAY", "items": PUNKT}}, "required": ["note", "hochladen", "satz", "gut", "punkte"]}
+REGELN = """Du bist Mitglied einer strengen Jury für kurze Hochkant-Videos (TikTok, Reels, Shorts, Zielgruppe 13 bis 35, deutsch). Das Video ist eine witzige Baugeschichte in der Du-Form im 3D-Look.
+Sei ehrlich und genau, keine Höflichkeit. Nenne nur Dinge, die du im Video wirklich siehst oder hörst, jeweils mit der Sekunde (Zahl) und einem konkreten Vorschlag. Lieber drei echte Fehler als zehn vermutete.
+schwere: 1 = Kleinigkeit, 2 = stört, 3 = so darf es nicht raus. note: 0 bis 100 (60 = mittelmäßig, 75 = gut, 90 = richtig stark, viraltauglich); nutze die ganze Skala. satz: dein Urteil in einem Satz.
+Gewollter Stil, KEIN Fehler: absurde Vergleiche und Übertreibungen, einfache schwarze Modell-Figuren oder gezeichnete Rundkopf-Figuren in 3D-Kulissen, leise Musik, sehr schnelle Untertitel mit 1 bis 3 Wörtern, kein Logo am Ende."""
+ROLLEN = {
+    "zuschauer": "Deine Rolle: ZUSCHAUER, 15 Jahre, scrollt schnell. In welcher Sekunde würdest du wegwischen und warum? Packen dich die ersten 2 Sekunden? Verstehst du ohne Vorwissen, worum es geht? Wo lachst du? Wo ist es langweilig, zu schnell oder verwirrend? Würdest du es jemandem schicken?",
+    "regie": "Deine Rolle: REGISSEUR UND CUTTER. Prüfe jede Einstellung: Steckt etwas ineinander, schwebt etwas, das nicht schweben soll, ist etwas Wichtiges abgeschnitten, verdeckt oder zu klein, ruckt oder springt die Kamera, passt das Bild genau zum gesagten oder geschriebenen Satz, sitzt das Timing, stehen Bäume, Menschen oder Gegenstände an unmöglichen Stellen, flackert etwas?",
+    "fakten": "Deine Rolle: FAKTENPRÜFER UND LEKTOR. Vergleiche jede Zahl und jede Behauptung (Untertitel, Stimme, Schrift im Bild) mit der Faktenliste. Stimmt etwas nicht oder ist es irreführend (Witze und Vergleiche ausgenommen)? Gibt es Rechtschreibfehler, falsche Trennungen oder fehlende Wörter in Untertiteln oder Schildern?",
+    "ton": "Deine Rolle: TON UND LESBARKEIT. %s Sind die Untertitel jederzeit gut lesbar (Größe, Kontrast, lange genug), verdecken sie Gesichter oder Pointen?",
+    "vergleich": "Deine Rolle: VERGLEICH MIT DEM VORBILD. Zuerst siehst du den Anfang eines Vorbild-Videos mit Millionen Aufrufen, danach unser Video. Was macht das Vorbild besser (Einstieg, Tempo, Bildideen, Klarheit, Humor, Kamera, Schönheit)? Was machen wir besser? Nenne die drei Änderungen an unserem Video, die am meisten bringen würden. Zeiten beziehen sich auf UNSER Video.",
+    "noergler": "Deine Rolle: NÖRGLER. Deine Aufgabe ist, Gründe zu finden, dieses Video NICHT hochzuladen: peinliche, unlogische oder unfertige Stellen, Bilder, die billig oder leer wirken, Witze, die nicht zünden, Wiederholungen, ein schwacher Schluss, etwas Ungeeignetes für 13-Jährige, etwas Respektloses gegenüber echten Menschen. Hinterfrage alles, aber erfinde nichts.",
+}
+
+
+def pruefer(rolle, kl, arg, texte, fakten, vorbild):
+    ton = ("Das Video hat absichtlich KEINE Stimme, nur leise Musik und Untertitel; das ist kein Fehler. Trägt die Musik? Versteht man die Geschichte allein mit den Untertiteln?" if arg.ohne_stimme else
+           "Klingt der Erzähler wie ein echter Mensch, frei erzählt, abwechslungsreich, zügig, ohne Löcher? Haben andere Personen eigene Stimmen? Sind Wörter verschluckt, falsch betont oder abgeschnitten? Ist die Musik leise genug? Passen Mund und Stimme?")
+    r = ROLLEN[rolle].replace("%s", ton)
+    t = [REGELN, r]
+    if texte:
+        t.append("Text des Videos mit Zeiten (so sollte es sein):\n" + texte)
+    if rolle == "fakten" and fakten:
+        t.append("Faktenliste mit Quellen:\n" + fakten[:9000])
+    if rolle == "vergleich":
+        if not vorbild:
+            return None
+        t += ["VORBILD:", video_teil(vorbild, 3), "UNSER VIDEO:"]
+    t.append(video_teil(kl, 4 if rolle in ("regie", "noergler") else 3))
+    return frage(t, URTEIL)
+
+
+# ======================= 3. Gegenprobe =======================
+PROBE = {"type": "OBJECT", "properties": {"stimmt": {"type": "BOOLEAN"}, "sicherheit": {"type": "INTEGER"}, "schwere": {"type": "INTEGER"}, "begruendung": {"type": "STRING"}}, "required": ["stimmt", "sicherheit", "schwere", "begruendung"]}
+
+
+def gegenprobe(video, kl, p, texte, dauer):
+    """Sieht die Stelle noch einmal in voller Größe an und hört sie (±2 s): Stimmt der Vorwurf wirklich?"""
+    z = min(max(0.0, float(p["zeit"])), dauer - 0.1)
+    aus = str(kl) + ".st%d.mp4" % abs(hash((z, p["was"])))
+    lauf("ffmpeg", "-y", "-loglevel", "error", "-ss", "%.2f" % max(0, z - 2.0), "-i", str(video), "-t", "4.2", "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", aus)
+    t = ["Ein Prüfer behauptet über ein kurzes Video bei Sekunde %.1f: „%s“ (Vorschlag: %s). Prüfe das unabhängig und skeptisch an den echten Bildern dieser Stelle und am Ausschnitt mit Ton (von %.1f bis %.1f s). "
+         "stimmt = true nur, wenn der Fehler dort wirklich zu sehen oder zu hören ist und normale Zuschauer stört. Absurde Vergleiche, einfache Modell-Figuren und sehr kurze Untertitel sind gewollter Stil. "
+         "schwere: 1 Kleinigkeit, 2 stört, 3 so darf es nicht raus. sicherheit 0 bis 100. begruendung: ein Satz, was du wirklich siehst." % (z, p["was"], p["vorschlag"], max(0, z - 2), z + 2.2)]
+    if texte:
+        t.append("Text des Videos mit Zeiten:\n" + texte)
+    t += [bild_teil(video, z - 0.4), bild_teil(video, z), bild_teil(video, z + 0.4), video_teil(aus, 6)]
+    try:
+        return dict(p, **{"probe": frage(t, PROBE, 0.2, versuche=6)})
+    except Exception as e:
+        return dict(p, probe=dict(stimmt=None, sicherheit=0, schwere=p["schwere"], begruendung="Gegenprobe ausgefallen: " + str(e)[:80]))
+    finally:
+        try:
+            os.remove(aus)
+        except OSError:
+            pass
+
+
+def zusammenlegen(P):
+    """Gleiche Vorwürfe (±1,5 s und ähnliche Wörter) nur einmal prüfen."""
+    out = []
+    w = lambda s: set(re.findall(r"[a-zäöüß]{5,}", s.lower()))
+    for p in sorted(P, key=lambda p: -p["schwere"]):
+        g = next((q for q in out if abs(q["zeit"] - p["zeit"]) < 1.5 and len(w(q["was"]) & w(p["was"])) >= 2), None)
+        if g:
+            g["von"].append(p["von"][0])
+        else:
+            out.append(p)
+    return out
+
+
+def stellen_bogen(video, P, ziel):
+    from PIL import Image, ImageDraw, ImageFont
+    import io
+    import textwrap
+    f = ImageFont.truetype(str(HIER / "schriften" / "Montserrat-ExtraBold.ttf"), 17)
+    P = P[:15]
+    if not P:
+        return
+    b, h = 300, 533
+    im = Image.new("RGB", ((b + 8) * min(5, len(P)), (h + 118) * ((len(P) + 4) // 5)), "#20232a")
+    for i, p in enumerate(P):
+        j = base64.b64decode(bild_teil(video, p["zeit"], 360)["inlineData"]["data"])
+        q = Image.open(io.BytesIO(j)).resize((b, h))
+        x, y = (i % 5) * (b + 8), (i // 5) * (h + 118)
+        im.paste(q, (x, y))
+        d = ImageDraw.Draw(im)
+        d.text((x + 4, y + h + 4), "%.1f s · Schwere %d" % (p["zeit"], p["probe"]["schwere"]), font=f, fill="#ffd33a")
+        for k, z in enumerate(textwrap.wrap(p["was"], 31)[:4]):
+            d.text((x + 4, y + h + 26 + 21 * k), z, font=f, fill="#ffffff")
+    im.save(ziel, quality=88)
+
+
+def text_mit_zeiten(folge):
+    d = [p for p in HIER.glob("folge*-*") if p.name.endswith(folge)] if folge else []
+    if not d:
+        return "", "", None
+    s = d[0] / "stimme" / "stimme.json"
+    fak = d[0] / "plan.md"
+    t = ""
+    if s.exists():
+        j = json.load(open(s))
+        if j.get("durchgehend"):
+            t = "\n".join("%.1f s: %s" % (z["start"], z["text"]) for z in j["zeilen"])
+        else:
+            t = "\n".join(z["text"] for z in j["zeilen"])
+    return t, (open(fak).read() if fak.exists() else ""), d[0]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video")
+    ap.add_argument("--folge", default="")
+    ap.add_argument("--fakten", default="")
+    ap.add_argument("--vorbild", default=os.environ.get("JURY_VORBILD", ""))
+    ap.add_argument("--ohne-stimme", action="store_true")
+    ap.add_argument("--aus", default="")
+    ap.add_argument("--kurz", action="store_true", help="nur Technik, Regie und Nörgler")
+    arg = ap.parse_args()
+    aus = Path(arg.aus or (str(arg.video)[:-4] + "_jury"))
+    aus.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    texte, fakten, _ = text_mit_zeiten(arg.folge)
+    if arg.fakten:
+        fakten = open(arg.fakten).read()
+    with cf.ThreadPoolExecutor(8) as ex:
+        fk = ex.submit(klein, arg.video, aus / "klein.mp4")
+        fv = ex.submit(klein, arg.vorbild, aus / "vorbild.mp4", 480, "700k", 40) if arg.vorbild else None
+        ft = ex.submit(technik, arg.video, arg.ohne_stimme)
+        kl, vb = fk.result(), fv.result() if fv else None
+        rollen = ["regie", "noergler"] if arg.kurz else list(ROLLEN)
+        fu = {r: ex.submit(pruefer, r, kl, arg, texte, fakten, vb) for r in rollen}
+        T = ft.result()
+        U = {}
+        for r, f in fu.items():
+            try:
+                U[r] = f.result()
+            except Exception as e:
+                print("Prüfer %s ausgefallen: %s" % (r, str(e)[:100]), flush=True)
+        U = {r: u for r, u in U.items() if u}
+        P = []
+        for r, u in U.items():
+            for p in u["punkte"]:
+                p["von"] = [r]
+                p["zeit"] = float(p["zeit"])
+                P.append(p)
+        P = zusammenlegen(P)
+        ernst = [p for p in P if p["schwere"] >= 2][:18]
+        klein_ = [p for p in P if p not in ernst]
+        ernst = list(ex.map(lambda p: gegenprobe(arg.video, kl, p, texte, T["dauer"]), ernst))
+    ja = [p for p in ernst if p["probe"]["stimmt"] and p["probe"]["sicherheit"] >= 60]
+    ja.sort(key=lambda p: (-p["probe"]["schwere"], p["zeit"]))
+    nein = [p for p in ernst if p not in ja]
+    note = sum(u["note"] for u in U.values()) / max(1, len(U))
+    schwer = [p for p in ja if p["probe"]["schwere"] >= 3]
+    gut = T["ok"] and not schwer and note >= 72 and len(U) >= (2 if arg.kurz else 5)
+    json.dump(dict(video=str(arg.video), urteil="HOCHLADEN" if gut else "NACHBESSERN", note=round(note, 1), technik=T, pruefer=U, bestaetigt=ja, verworfen=nein, kleinigkeiten=klein_),
+              open(aus / "jury.json", "w"), ensure_ascii=False, indent=1)
+    z = ["# Jury: %s" % Path(arg.video).name, "", "**%s** · Note %.0f von 100 · %d Prüfer · %.0f s" % ("HOCHLADEN" if gut else "NACHBESSERN", note, len(U), time.time() - t0), "", "## Technik", ""]
+    z += ["- %s %s" % ("ok" if p["ok"] else "**FEHLER**", p["text"]) for p in T["punkte"]]
+    z += ["", "## Prüfer", "", "| Prüfer | Note | hochladen | Urteil |", "|---|---|---|---|"] + ["| %s | %d | %s | %s |" % (r, u["note"], "ja" if u["hochladen"] else "nein", u["satz"].replace("|", "/")) for r, u in U.items()]
+    z += ["", "## Bestätigte Fehler", ""] + (["- **%.1f s** (Schwere %d, %s): %s → %s _(Gegenprobe: %s)_" % (p["zeit"], p["probe"]["schwere"], "+".join(p["von"]), p["was"], p["vorschlag"], p["probe"]["begruendung"]) for p in ja] or ["keine"])
+    z += ["", "## Kleinigkeiten", ""] + (["- %.1f s (%s): %s → %s" % (p["zeit"], "+".join(p["von"]), p["was"], p["vorschlag"]) for p in sorted(klein_, key=lambda p: p["zeit"])] or ["keine"])
+    z += ["", "## Verworfen (Gegenprobe sagt nein)", ""] + (["- %.1f s (%s): %s – %s" % (p["zeit"], "+".join(p["von"]), p["was"], p["probe"]["begruendung"]) for p in nein] or ["keine"])
+    z += ["", "## Gut", ""] + ["- %s (%s)" % (g, r) for r, u in U.items() for g in u["gut"][:3]]
+    open(aus / "jury.md", "w").write("\n".join(z) + "\n")
+    stellen_bogen(arg.video, ja, aus / "stellen.jpg")
+    print("\n".join(z))
+    for f in ("klein.mp4", "vorbild.mp4"):
+        if (aus / f).exists():
+            os.remove(aus / f)
+    return 0 if gut else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

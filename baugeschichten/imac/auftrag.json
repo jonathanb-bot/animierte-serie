@@ -1,38 +1,55 @@
 {
- "id": "zebra-v3b",
- "ordner": "zebraschiff",
- "beschreibung": "Folge 2 „Das Zebra-Schiff“: letztes Bild der Torpedo-Szene (1802) und die ganze Geleitzug-Szene (2075–2197) mit neuer Gischt, dann Video neu zusammensetzen.",
+ "id": "modell-p1",
+ "ordner": "modelle",
+ "beschreibung": "Modellvideos probe: bmw elphi",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
-  "baugeschichten/blender/figuren2d.py",
-  "baugeschichten/blender/welt_paris.py",
-  "baugeschichten/blender/welt_meer.py",
+  "baugeschichten/blender/modellwelt.py",
   "baugeschichten/blender/buehne.py",
-  "baugeschichten/blender/film_zebraschiff.py",
   "baugeschichten/blender/takt.py",
-  "baugeschichten/folge02-zebraschiff/stimme/stimme.json",
-  "baugeschichten/folge02-zebraschiff/stimme/ton_fertig.flac"
+  "baugeschichten/blender/figuren2d.py",
+  "baugeschichten/blender/film_bmw.py",
+  "baugeschichten/blender/film_elphi.py",
+  "baugeschichten/imac/bmw_stimme.json",
+  "baugeschichten/folge05-bmw/bilder/bmw_logo.png",
+  "baugeschichten/folge05-bmw/bilder/bmw_logo_stoff.png",
+  "baugeschichten/folge05-bmw/bilder/filmklappe.png",
+  "baugeschichten/folge05-bmw/bilder/strafzettel.png",
+  "baugeschichten/imac/elphi_stimme.json",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_chips.png",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_dich.png",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_finger.png",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_kakao.png",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_preis.png",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_rechnung.png"
  ],
  "schritte": [
   {
    "art": "bilder",
-   "skript": "film_zebraschiff.py",
-   "aus": "voll2",
+   "skript": "film_bmw.py",
+   "aus": "probe_bmw_modell-p1",
    "samples": 16,
    "neu": true,
-   "nur": "1802,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2116,2117,2118,2119,2120,2121,2122,2123,2124,2125,2126,2127,2128,2129,2130,2131,2132,2133,2134,2135,2136,2137,2138,2139,2140,2141,2142,2143,2144,2145,2146,2147,2148,2149,2150,2151,2152,2153,2154,2155,2156,2157,2158,2159,2160,2161,2162,2163,2164,2165,2166,2167,2168,2169,2170,2171,2172,2173,2174,2175,2176,2177,2178,2179,2180,2181,2182,2183,2184,2185,2186,2187,2188,2189,2190,2191,2192,2193,2194,2195,2196,2197"
-  },
-  {
-   "art": "video",
-   "aus": "voll2",
-   "datei": "zebra_v3b.mp4",
-   "untertitel": true,
-   "ton": "ton_fertig.flac"
+   "nur": "20,60,110,170,190,205,215,240,372,420,440,560,600,700,960,1010,1050,1140,1180,1195,1240,1260,1400,1430,1450,1490,1540,1600,1700,1730,1760,1800,1880,1910,1985,2010,2030,2100,2200,2270,2320,2340"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "zebra_v3b.mp4"
+    "probe_bmw_modell-p1/klein/*.jpg"
+   ]
+  },
+  {
+   "art": "bilder",
+   "skript": "film_elphi.py",
+   "aus": "probe_elphi_modell-p1",
+   "samples": 16,
+   "neu": true,
+   "nur": "5,60,120,135,165,365,390,410,440,540,585,600,612,625,660,690,760,850,880,920,960,1000,1020,1050,1090,1120,1150,1170,1190,1230,1280,1330,1400,1440,1470,1500,1530,1570,1600,1640,1690,1730,1780,1800,1850,1930,1970,2010,2060,2100,2130,2160,2200,2250,2280,2310"
+  },
+  {
+   "art": "hochladen",
+   "dateien": [
+    "probe_elphi_modell-p1/klein/*.jpg"
    ]
   }
  ]
