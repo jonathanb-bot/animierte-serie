@@ -21,7 +21,8 @@ import takt  # noqa: E402
 
 ABSTAND = 18.0   # LU, Stimme lauter als die Musik (Jonathan 30.12.: „aber leise“)
 
-FOLGEN = {"museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/folge01-museum")}
+FOLGEN = {"museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/folge01-museum"),
+          "zebraschiff": ("baugeschichten/blender/film_zebraschiff.py", "baugeschichten/folge02-zebraschiff")}
 
 
 def einst_laden(pfad):
@@ -78,7 +79,10 @@ def mit_musik(spur_pfad):
     bett[-rest:] *= np.linspace(1, 0, rest)[:, None]
     mix = st[:, None] + bett * g
     spitze = float(np.abs(mix).max())
-    assert spitze < 0.99, "Spitze %.2f: Musik leiser machen, nie die Stimme" % spitze
+    if spitze > 0.96:      # nur gleichmäßig leiser (ein Faktor für das ganze Video), kein Begrenzer (#41)
+        print("Spitze %.2f → ganze Mischung gleichmäßig %.1f dB leiser" % (spitze, 20 * np.log10(0.96 / spitze)))
+        mix *= 0.96 / spitze
+        spitze = 0.96
     ziel = Path(spur_pfad).with_name("ton_fertig.flac")
     sf.write(str(ziel), mix, sr, subtype="PCM_24")
     print("Mit Musik: Song %.1f LU unter der Stimme, Spitze %.2f → %s" % (lufs(np.stack([st, st], 1)) - lufs(bett * g), spitze, ziel.relative_to(WURZEL)))

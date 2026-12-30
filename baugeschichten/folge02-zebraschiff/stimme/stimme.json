@@ -1,0 +1,1197 @@
+{
+ "folge": "zebraschiff",
+ "erzaehler": "Algieba",
+ "zeilen": [
+  {
+   "einstellung": 1,
+   "stimme": "Algieba",
+   "text": "Du malst ein Kriegsschiff an wie ein Zebra. Mit Absicht.",
+   "datei": "zeile_01.flac",
+   "dauer": 3.748,
+   "woerter": [
+    [
+     0.0,
+     0.42,
+     "Du"
+    ],
+    [
+     0.42,
+     0.78,
+     "malst"
+    ],
+    [
+     0.78,
+     0.88,
+     "ein"
+    ],
+    [
+     0.88,
+     1.44,
+     "Kriegsschiff"
+    ],
+    [
+     1.44,
+     1.56,
+     "an"
+    ],
+    [
+     1.56,
+     1.66,
+     "wie"
+    ],
+    [
+     1.66,
+     1.8,
+     "ein"
+    ],
+    [
+     1.8,
+     2.2,
+     "Zebra."
+    ],
+    [
+     2.64,
+     2.8,
+     "Mit"
+    ],
+    [
+     2.8,
+     3.4,
+     "Absicht."
+    ]
+   ]
+  },
+  {
+   "einstellung": 2,
+   "stimme": "Algieba",
+   "text": "Es ist April 1917. U-Boote versenken jeden Tag rund fünfzehn Schiffe.",
+   "datei": "zeile_02.flac",
+   "dauer": 4.067,
+   "woerter": [
+    [
+     0.006,
+     0.106,
+     "Es"
+    ],
+    [
+     0.106,
+     0.246,
+     "ist"
+    ],
+    [
+     0.246,
+     0.506,
+     "April"
+    ],
+    [
+     0.506,
+     1.126,
+     "1917."
+    ],
+    [
+     1.126,
+     2.206,
+     "U-Boote"
+    ],
+    [
+     2.206,
+     2.606,
+     "versenken"
+    ],
+    [
+     2.606,
+     2.806,
+     "jeden"
+    ],
+    [
+     2.806,
+     3.066,
+     "Tag"
+    ],
+    [
+     3.066,
+     3.246,
+     "rund"
+    ],
+    [
+     3.246,
+     3.626,
+     "fünfzehn"
+    ],
+    [
+     3.626,
+     4.006,
+     "Schiffe."
+    ]
+   ]
+  },
+  {
+   "einstellung": 3,
+   "stimme": "Algieba",
+   "text": "Dein Admiral sucht die Farbe, die hilft. Zwei Maler, ein Test.",
+   "datei": "zeile_03.flac",
+   "dauer": 4.127,
+   "woerter": [
+    [
+     0.132,
+     0.332,
+     "Dein"
+    ],
+    [
+     0.332,
+     0.632,
+     "Admiral"
+    ],
+    [
+     0.632,
+     1.132,
+     "sucht"
+    ],
+    [
+     1.132,
+     1.252,
+     "die"
+    ],
+    [
+     1.252,
+     1.632,
+     "Farbe,"
+    ],
+    [
+     1.692,
+     1.732,
+     "die"
+    ],
+    [
+     1.732,
+     2.012,
+     "hilft."
+    ],
+    [
+     2.412,
+     2.712,
+     "Zwei"
+    ],
+    [
+     2.712,
+     3.052,
+     "Maler,"
+    ],
+    [
+     3.292,
+     3.432,
+     "ein"
+    ],
+    [
+     3.432,
+     3.652,
+     "Test."
+    ]
+   ]
+  },
+  {
+   "einstellung": 4,
+   "stimme": "Algieba",
+   "text": "Ein U-Boot schießt mit Übungstorpedos. Wer getroffen wird, verliert.",
+   "datei": "zeile_04.flac",
+   "dauer": 3.478,
+   "woerter": [
+    [
+     0.0,
+     0.105,
+     "Ein"
+    ],
+    [
+     0.105,
+     0.465,
+     "U-Boot"
+    ],
+    [
+     0.465,
+     0.765,
+     "schießt"
+    ],
+    [
+     0.765,
+     0.845,
+     "mit"
+    ],
+    [
+     0.845,
+     1.725,
+     "Übungstorpedos."
+    ],
+    [
+     1.725,
+     2.065,
+     "Wer"
+    ],
+    [
+     2.065,
+     2.365,
+     "getroffen"
+    ],
+    [
+     2.365,
+     2.625,
+     "wird,"
+    ],
+    [
+     2.825,
+     3.185,
+     "verliert."
+    ]
+   ]
+  },
+  {
+   "einstellung": 5,
+   "stimme": "Algieba",
+   "text": "Du bist der jüngste Maler am Hafen.",
+   "datei": "zeile_05.flac",
+   "dauer": 1.569,
+   "woerter": [
+    [
+     0.0,
+     0.105,
+     "Du"
+    ],
+    [
+     0.105,
+     0.265,
+     "bist"
+    ],
+    [
+     0.265,
+     0.385,
+     "der"
+    ],
+    [
+     0.385,
+     0.685,
+     "jüngste"
+    ],
+    [
+     0.685,
+     0.905,
+     "Maler"
+    ],
+    [
+     0.905,
+     1.085,
+     "am"
+    ],
+    [
+     1.085,
+     1.425,
+     "Hafen."
+    ]
+   ]
+  },
+  {
+   "einstellung": 6,
+   "stimme": "Algieba",
+   "text": "Dein Rivale streicht sein Schiff grau wie das Meer.",
+   "datei": "zeile_06.flac",
+   "dauer": 2.276,
+   "woerter": [
+    [
+     0.038,
+     0.158,
+     "Dein"
+    ],
+    [
+     0.158,
+     0.558,
+     "Rivale"
+    ],
+    [
+     0.558,
+     0.838,
+     "streicht"
+    ],
+    [
+     0.838,
+     0.978,
+     "sein"
+    ],
+    [
+     0.978,
+     1.178,
+     "Schiff"
+    ],
+    [
+     1.178,
+     1.478,
+     "grau"
+    ],
+    [
+     1.478,
+     1.558,
+     "wie"
+    ],
+    [
+     1.558,
+     1.698,
+     "das"
+    ],
+    [
+     1.698,
+     1.878,
+     "Meer."
+    ]
+   ]
+  },
+  {
+   "einstellung": 7,
+   "stimme": "Umbriel",
+   "text": "„Mein Schiff ist unsichtbar!“",
+   "datei": "zeile_07.flac",
+   "dauer": 2.97,
+   "woerter": [
+    [
+     0.0,
+     0.56,
+     "„Mein"
+    ],
+    [
+     0.56,
+     1.1,
+     "Schiff"
+    ],
+    [
+     1.1,
+     1.62,
+     "ist"
+    ],
+    [
+     1.62,
+     2.72,
+     "unsichtbar!“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 8,
+   "stimme": "Algieba",
+   "text": "Du nimmst Schwarz, Weiß, Orange und Blau. Kreuz und quer.",
+   "datei": "zeile_08.flac",
+   "dauer": 3.423,
+   "woerter": [
+    [
+     0.003,
+     0.103,
+     "Du"
+    ],
+    [
+     0.103,
+     0.403,
+     "nimmst"
+    ],
+    [
+     0.403,
+     0.783,
+     "Schwarz,"
+    ],
+    [
+     1.003,
+     1.203,
+     "Weiß,"
+    ],
+    [
+     1.463,
+     1.783,
+     "Orange"
+    ],
+    [
+     1.783,
+     1.943,
+     "und"
+    ],
+    [
+     1.943,
+     2.263,
+     "Blau."
+    ],
+    [
+     2.603,
+     2.903,
+     "Kreuz"
+    ],
+    [
+     2.903,
+     3.043,
+     "und"
+    ],
+    [
+     3.043,
+     3.263,
+     "quer."
+    ]
+   ]
+  },
+  {
+   "einstellung": 9,
+   "stimme": "Algieba",
+   "text": "Dann kommt dein Admiral. Sein Gesicht wird lila.",
+   "datei": "zeile_09.flac",
+   "dauer": 3.089,
+   "woerter": [
+    [
+     0.0,
+     0.5,
+     "Dann"
+    ],
+    [
+     0.5,
+     0.78,
+     "kommt"
+    ],
+    [
+     0.78,
+     0.94,
+     "dein"
+    ],
+    [
+     0.94,
+     1.26,
+     "Admiral."
+    ],
+    [
+     1.78,
+     1.92,
+     "Sein"
+    ],
+    [
+     1.92,
+     2.1,
+     "Gesicht"
+    ],
+    [
+     2.1,
+     2.38,
+     "wird"
+    ],
+    [
+     2.38,
+     2.92,
+     "lila."
+    ]
+   ]
+  },
+  {
+   "einstellung": 10,
+   "stimme": "Alnilam",
+   "text": "„Warum parkt hier ein Zirkuszelt?!“",
+   "datei": "zeile_10.flac",
+   "dauer": 2.79,
+   "woerter": [
+    [
+     0.0,
+     0.72,
+     "„Warum"
+    ],
+    [
+     0.72,
+     1.3,
+     "parkt"
+    ],
+    [
+     1.3,
+     1.42,
+     "hier"
+    ],
+    [
+     1.42,
+     1.62,
+     "ein"
+    ],
+    [
+     1.62,
+     2.6,
+     "Zirkuszelt?!“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 11,
+   "stimme": "Algieba",
+   "text": "„Man soll es ja sehen, Herr Admiral.“",
+   "datei": "zeile_11.flac",
+   "dauer": 1.431,
+   "woerter": [
+    [
+     0.0,
+     0.109,
+     "„Man"
+    ],
+    [
+     0.109,
+     0.271,
+     "soll"
+    ],
+    [
+     0.271,
+     0.369,
+     "es"
+    ],
+    [
+     0.369,
+     0.449,
+     "ja"
+    ],
+    [
+     0.449,
+     0.669,
+     "sehen,"
+    ],
+    [
+     0.729,
+     0.849,
+     "Herr"
+    ],
+    [
+     0.849,
+     1.149,
+     "Admiral.“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 12,
+   "stimme": "Algieba",
+   "text": "Die Zeitung schreibt: halb Kesselexplosion, halb Zugunglück.",
+   "datei": "zeile_12.flac",
+   "dauer": 3.519,
+   "woerter": [
+    [
+     0.341,
+     0.481,
+     "Die"
+    ],
+    [
+     0.481,
+     0.801,
+     "Zeitung"
+    ],
+    [
+     0.801,
+     1.061,
+     "schreibt:"
+    ],
+    [
+     1.061,
+     1.481,
+     "halb"
+    ],
+    [
+     1.481,
+     2.501,
+     "Kesselexplosion,"
+    ],
+    [
+     2.501,
+     2.741,
+     "halb"
+    ],
+    [
+     2.741,
+     3.341,
+     "Zugunglück."
+    ]
+   ]
+  },
+  {
+   "einstellung": 13,
+   "stimme": "Algieba",
+   "text": "Der Rivale fährt zuerst. Graues Meer, graues Schiff. Weg.",
+   "datei": "zeile_13.flac",
+   "dauer": 3.655,
+   "woerter": [
+    [
+     0.0,
+     0.095,
+     "Der"
+    ],
+    [
+     0.095,
+     0.795,
+     "Rivale"
+    ],
+    [
+     0.795,
+     0.975,
+     "fährt"
+    ],
+    [
+     0.975,
+     1.275,
+     "zuerst."
+    ],
+    [
+     1.275,
+     1.813,
+     "Graues"
+    ],
+    [
+     1.813,
+     2.198,
+     "Meer,"
+    ],
+    [
+     2.198,
+     2.736,
+     "graues"
+    ],
+    [
+     2.736,
+     3.275,
+     "Schiff."
+    ],
+    [
+     3.275,
+     3.395,
+     "Weg."
+    ]
+   ]
+  },
+  {
+   "einstellung": 14,
+   "stimme": "Algieba",
+   "text": "Dann kommt die Sonne raus. Und sein Schiff raucht.",
+   "datei": "zeile_14.flac",
+   "dauer": 2.477,
+   "woerter": [
+    [
+     0.088,
+     0.168,
+     "Dann"
+    ],
+    [
+     0.168,
+     0.348,
+     "kommt"
+    ],
+    [
+     0.348,
+     0.468,
+     "die"
+    ],
+    [
+     0.468,
+     0.688,
+     "Sonne"
+    ],
+    [
+     0.688,
+     0.888,
+     "raus."
+    ],
+    [
+     0.888,
+     1.468,
+     "Und"
+    ],
+    [
+     1.468,
+     1.648,
+     "sein"
+    ],
+    [
+     1.648,
+     1.928,
+     "Schiff"
+    ],
+    [
+     1.928,
+     2.288,
+     "raucht."
+    ]
+   ]
+  },
+  {
+   "einstellung": 15,
+   "stimme": "Algieba",
+   "text": "Klonk. Volltreffer.",
+   "datei": "zeile_15.flac",
+   "dauer": 1.346,
+   "woerter": [
+    [
+     0.0,
+     0.78,
+     "Klonk."
+    ],
+    [
+     0.78,
+     1.18,
+     "Volltreffer."
+    ]
+   ]
+  },
+  {
+   "einstellung": 16,
+   "stimme": "Algieba",
+   "text": "Jetzt du. Dich sieht jeder. Sofort.",
+   "datei": "zeile_16.flac",
+   "dauer": 2.056,
+   "woerter": [
+    [
+     0.076,
+     0.256,
+     "Jetzt"
+    ],
+    [
+     0.256,
+     0.476,
+     "du."
+    ],
+    [
+     0.836,
+     0.956,
+     "Dich"
+    ],
+    [
+     0.956,
+     1.116,
+     "sieht"
+    ],
+    [
+     1.116,
+     1.316,
+     "jeder."
+    ],
+    [
+     1.316,
+     1.816,
+     "Sofort."
+    ]
+   ]
+  },
+  {
+   "einstellung": 17,
+   "stimme": "Fenrir",
+   "text": "„Es fährt nach links! Nein, nach rechts! Nein …“",
+   "datei": "zeile_17.flac",
+   "dauer": 2.617,
+   "woerter": [
+    [
+     0.0,
+     0.44,
+     "„Es"
+    ],
+    [
+     0.44,
+     0.62,
+     "fährt"
+    ],
+    [
+     0.62,
+     0.76,
+     "nach"
+    ],
+    [
+     0.76,
+     0.94,
+     "links!"
+    ],
+    [
+     1.3,
+     1.44,
+     "Nein,"
+    ],
+    [
+     1.66,
+     1.78,
+     "nach"
+    ],
+    [
+     1.78,
+     1.96,
+     "rechts!"
+    ],
+    [
+     2.34,
+     2.44,
+     "Nein"
+    ],
+    [
+     2.44,
+     2.44,
+     "…“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 18,
+   "stimme": "Algieba",
+   "text": "Ein Torpedo ist langsam. Man muss dahin zielen, wo das Schiff gleich ist.",
+   "datei": "zeile_18.flac",
+   "dauer": 4.589,
+   "woerter": [
+    [
+     0.0,
+     0.44,
+     "Ein"
+    ],
+    [
+     0.44,
+     0.88,
+     "Torpedo"
+    ],
+    [
+     0.88,
+     0.98,
+     "ist"
+    ],
+    [
+     0.98,
+     1.22,
+     "langsam."
+    ],
+    [
+     1.88,
+     2.06,
+     "Man"
+    ],
+    [
+     2.06,
+     2.26,
+     "muss"
+    ],
+    [
+     2.26,
+     2.66,
+     "dahin"
+    ],
+    [
+     2.66,
+     3.0,
+     "zielen,"
+    ],
+    [
+     3.04,
+     3.14,
+     "wo"
+    ],
+    [
+     3.14,
+     3.3,
+     "das"
+    ],
+    [
+     3.3,
+     3.52,
+     "Schiff"
+    ],
+    [
+     3.52,
+     3.78,
+     "gleich"
+    ],
+    [
+     3.78,
+     4.12,
+     "ist."
+    ]
+   ]
+  },
+  {
+   "einstellung": 19,
+   "stimme": "Algieba",
+   "text": "Und das kann hier keiner sagen. Daneben.",
+   "datei": "zeile_19.flac",
+   "dauer": 2.139,
+   "woerter": [
+    [
+     0.111,
+     0.131,
+     "Und"
+    ],
+    [
+     0.131,
+     0.351,
+     "das"
+    ],
+    [
+     0.351,
+     0.531,
+     "kann"
+    ],
+    [
+     0.531,
+     0.691,
+     "hier"
+    ],
+    [
+     0.691,
+     0.891,
+     "keiner"
+    ],
+    [
+     0.891,
+     1.231,
+     "sagen."
+    ],
+    [
+     1.631,
+     1.971,
+     "Daneben."
+    ]
+   ]
+  },
+  {
+   "einstellung": 20,
+   "stimme": "Algieba",
+   "text": "Sogar der König schaut durchs Rohr. Er war selbst Seemann.",
+   "datei": "zeile_20.flac",
+   "dauer": 2.781,
+   "woerter": [
+    [
+     0.0,
+     0.239,
+     "Sogar"
+    ],
+    [
+     0.239,
+     0.419,
+     "der"
+    ],
+    [
+     0.419,
+     0.919,
+     "König"
+    ],
+    [
+     0.919,
+     1.099,
+     "schaut"
+    ],
+    [
+     1.099,
+     1.399,
+     "durchs"
+    ],
+    [
+     1.399,
+     1.639,
+     "Rohr."
+    ],
+    [
+     1.839,
+     1.879,
+     "Er"
+    ],
+    [
+     1.879,
+     1.999,
+     "war"
+    ],
+    [
+     1.999,
+     2.239,
+     "selbst"
+    ],
+    [
+     2.239,
+     2.619,
+     "Seemann."
+    ]
+   ]
+  },
+  {
+   "einstellung": 21,
+   "stimme": "Iapetus",
+   "text": "„Süd zu West. Ganz klar.“",
+   "datei": "zeile_21.flac",
+   "dauer": 2.64,
+   "woerter": [
+    [
+     0.0,
+     0.9,
+     "„Süd"
+    ],
+    [
+     0.9,
+     1.3,
+     "zu"
+    ],
+    [
+     1.3,
+     1.6,
+     "West."
+    ],
+    [
+     2.0,
+     2.22,
+     "Ganz"
+    ],
+    [
+     2.22,
+     2.48,
+     "klar.“"
+    ]
+   ]
+  },
+  {
+   "einstellung": 22,
+   "stimme": "Algieba",
+   "text": "Falsch. Ostsüdost.",
+   "datei": "zeile_22.flac",
+   "dauer": 1.639,
+   "woerter": [
+    [
+     0.06,
+     0.44,
+     "Falsch."
+    ],
+    [
+     0.44,
+     1.639,
+     "Ostsüdost."
+    ]
+   ]
+  },
+  {
+   "einstellung": 23,
+   "stimme": "Algieba",
+   "text": "So fuhren im Ersten Weltkrieg über viertausend Schiffe. Jedes mit eigenem Muster.",
+   "datei": "zeile_23.flac",
+   "dauer": 3.821,
+   "woerter": [
+    [
+     0.0,
+     0.12,
+     "So"
+    ],
+    [
+     0.12,
+     0.316,
+     "fuhren"
+    ],
+    [
+     0.316,
+     0.4,
+     "im"
+    ],
+    [
+     0.4,
+     0.68,
+     "Ersten"
+    ],
+    [
+     0.68,
+     1.22,
+     "Weltkrieg"
+    ],
+    [
+     1.22,
+     1.32,
+     "über"
+    ],
+    [
+     1.32,
+     1.94,
+     "viertausend"
+    ],
+    [
+     1.94,
+     2.24,
+     "Schiffe."
+    ],
+    [
+     2.58,
+     2.9,
+     "Jedes"
+    ],
+    [
+     2.9,
+     3.0,
+     "mit"
+    ],
+    [
+     3.0,
+     3.48,
+     "eigenem"
+    ],
+    [
+     3.48,
+     3.72,
+     "Muster."
+    ]
+   ]
+  },
+  {
+   "einstellung": 24,
+   "stimme": "Algieba",
+   "text": "Ob es half, weiß bis heute keiner genau. Aber die Versicherung gab Rabatt.",
+   "datei": "zeile_24.flac",
+   "dauer": 3.3,
+   "woerter": [
+    [
+     0.0,
+     0.0,
+     "Ob"
+    ],
+    [
+     0.0,
+     0.22,
+     "es"
+    ],
+    [
+     0.22,
+     0.42,
+     "half,"
+    ],
+    [
+     0.5,
+     0.64,
+     "weiß"
+    ],
+    [
+     0.64,
+     0.82,
+     "bis"
+    ],
+    [
+     0.82,
+     1.04,
+     "heute"
+    ],
+    [
+     1.04,
+     1.24,
+     "keiner"
+    ],
+    [
+     1.24,
+     1.54,
+     "genau."
+    ],
+    [
+     1.9,
+     2.04,
+     "Aber"
+    ],
+    [
+     2.04,
+     2.14,
+     "die"
+    ],
+    [
+     2.14,
+     2.56,
+     "Versicherung"
+    ],
+    [
+     2.56,
+     2.8,
+     "gab"
+    ],
+    [
+     2.8,
+     3.12,
+     "Rabatt."
+    ]
+   ]
+  }
+ ]
+}

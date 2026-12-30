@@ -16,3 +16,26 @@ mindestens zwei Quellen geprüft und in `folgen.json` eingetragen. Figuren und H
 | 8 | **Kathedrale mit „Krücken“** (gotische Strebebögen) | Stützbögen außen, alle lachen über die „Krücken“ | Rivalen-Kirche mit dicken Wänden: winzige Fenster, innen dunkel – oder Wände kippen bei großen Fenstern | Licht flutet durch riesige bunte Fenster |
 | 9 | **Römischer „schmutziger“ Hafenbeton** | Beton mit Vulkanasche und Kalkklumpen, Risse heilen sich selbst | glatter, sauberer Beton zerbröselt im Meerwasser | Riss füllt sich mit weißen Kristallen |
 | 10 | **Schiene mit Lücken** (erledigt, 29.12.) | Dehnungslücken | lückenlose Schiene verbiegt sich in der Hitze | Schiene als Schlange |
+
+---
+
+# Militärtechnik mit Konkurrenz (Jonathan 30.12.: „auch sowas wie Militärtechniken machen, auch so mit Konkurrenz, aber auch anderen Stimmen“)
+
+Gleiches Muster wie oben: **zwei Leute, ein Auftrag, zwei Lösungen. Die absurde gewinnt, die „perfekte“ blamiert sich.** Dazu feste Regeln:
+
+- Keine Gewalt im Bild, keine Verletzten, keine Verherrlichung. Der Wettkampf läuft als **Test oder Übung** (Übungstorpedo macht „Klonk“).
+- Tricks, Tarnung, Bauen, Täuschen – keine Anleitung zu Waffen. Zielgruppe Teens ab 13 (#68).
+- Fakt mit zwei Quellen; was erfunden ist (Rivale, Wette), steht in der Beschreibung. Umstrittenes ehrlich sagen.
+- Echte Personen nicht als Comicfigur mit erfundenen Sätzen; überlieferte Zitate nur als überliefert.
+- **Jede Folge neue Stimmen:** anderer Erzähler und andere Figurenstimmen als in der Folge davor.
+
+| Rang | Idee | Die absurde Lösung | Die „perfekte“ der Konkurrenz | Echter Fakt | Bilder, die tragen |
+|---|---|---|---|---|---|
+| 1 | **Das Zebra-Schiff** (1917) → Folge 2 | Kriegsschiff knallbunt mit Zacken und Streifen bemalen | unsichtbar grau: Sonne und Rauch verraten es | „Dazzle“: über 4.000 britische Handelsschiffe, jedes mit eigenem Muster; Streit Wilkinson gegen Kerr | Blick durchs Periskop: Fährt es nach links oder rechts? |
+| 2 | **Die Pfannkuchen-Burg** (Sternfestung) | platt, ohne Türme, Wälle aus Erde | höchster Turm im Land fällt beim ersten Kanonentest | niedrige Sternfestungen lösten im 16. Jh. die hohen Burgmauern ab, keine toten Winkel | erst am Schluss von oben: ein perfekter Stern |
+| 3 | **Der Panzer mit dem Teppich** (1943/44) | Panzer rollt vorne eine Stoffbahn aus | stärkster Panzer versinkt im Watt | „Bobbin“ der britischen 79. Panzerdivision, getestet in Brancaster | Teppich rollt über den Matsch |
+| 4 | **Das zweite Paris** (1918) | ein falsches Paris aus Holz und Lampen | noch größere Kanonen | Teile bei Villepinte gebaut (Fernand Jacopozzi), nie auf die Probe gestellt; er beleuchtete später den Eiffelturm | Paris-Welt aus Folge 1 wiederverwenden |
+| 5 | **Die Karotten-Lüge** (1940) | Zeitung: Piloten sehen nachts gut, weil sie Karotten essen | geheimes Radar offen erklären | britische Propaganda lenkte vom Radar ab | Karottenberge vor der Kaserne |
+| 6 | **Das Schiff aus Eis** (1942/43) | Flugzeugträger aus Eis und Sägemehl | Stahl ist knapp | Projekt Habakkuk, Testmodell am Patricia Lake (Kanada) – nie fertig gebaut | Schiff schmilzt nicht, alle frieren |
+
+Schon erzählt (Blockstadt b21): die „Geisterarmee“ mit aufblasbaren Panzern – nicht wiederholen.

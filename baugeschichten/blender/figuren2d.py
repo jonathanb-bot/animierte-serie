@@ -3,6 +3,7 @@
 # Maße nach baugeschichten/FORMAT.md Abschnitt 4 (alles in Kopfdurchmessern K, die Figur wird mit K skaliert).
 # Gleiche Zeichenart wie im Vorbild, eigene Figuren (Haare, Kleidung, Merkmale).
 import bpy, bmesh, math, os, sys
+import numpy as np
 from mathutils import Vector
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -230,7 +231,8 @@ class Figur2D:
     def __init__(self, name, oben="#3fa34d", hose="#2a4674", rumpf_b=0.56, rumpf_h=0.8, hose_h=0.3, bein=0.58,
                  haare=None, haarfarbe="#5a2e14", hut=None, hutfarbe=None, bart=None, bartfarbe="#8a8682", brille=False,
                  kragen=False, krawatte=None, fliege=None, knoepfe=None, revers=None, weste=None, guertel=True, tasche=False,
-                 bleistift=False, halstuch=None, nelke=False, kette=False, kopf=KOPF, skala=1.0, schuhe=TINTE, aermel=None):
+                 bleistift=False, halstuch=None, nelke=False, kette=False, kopf=KOPF, skala=1.0, schuhe=TINTE, aermel=None,
+                 streifen=None, schulterklappen=False, umhang=False, kleckse=False):
         self.name = name
         self.root = leer(name)
         self.skala = skala
@@ -325,6 +327,22 @@ class Figur2D:
             form(name + "Tasche", rundrechteck(w - 0.2, oz - 0.36, w - 0.07, oz - 0.24, 0.02), _dunkler(oben, 0.9), rk, 1.0, lw=LW_FEIN)
         if nelke:
             form(name + "Nelke", kreis(-0.14, oz - 0.2, 0.04, n=16), "#d8262c", rk, 2.4, lw=LW_FEIN)
+        if streifen:   # Matrosenhemd: Querstreifen
+            for z in np.arange(hose_h + 0.1, oz - 0.1, 0.13):
+                strich(name + "Streifen", [(-w + 0.02, z), (w - 0.02, z)], 0.045, rk, 0.4, farbe=streifen)
+        if schulterklappen:   # goldene Schulterstücke mit Fransen
+            for s in (-1, 1):
+                form(name + "Epaul", rundrechteck(min(s * (w - 0.2), s * (w + 0.05)), oz - 0.07, max(s * (w - 0.2), s * (w + 0.05)), oz + 0.02, 0.03), "#e8b030", rk, 2.6, lw=LW_FEIN)
+                for k in range(4):
+                    x = s * (w - 0.13 + 0.05 * k)
+                    strich(name + "Franse", [(x, oz - 0.07), (x, oz - 0.13)], 0.022, rk, 2.5, farbe="#e8b030")
+        if umhang:   # Königsumhang: weißer Kragen mit schwarzen Tupfen
+            form(name + "Hermelin", _ccw([(-w - 0.03, oz - 0.16), (-w + 0.02, oz + 0.02), (w - 0.02, oz + 0.02), (w + 0.03, oz - 0.16), (0.0, oz - 0.27)]), "#fbfaf5", rk, 2.2)
+            for (x, z) in ((-0.22, oz - 0.09), (-0.08, oz - 0.15), (0.08, oz - 0.08), (0.22, oz - 0.11), (0.0, oz - 0.2)):
+                form(name + "Tupfen", kreis(x, z, 0.018, 0.028, n=10), TINTE, rk, 2.5, lw=0.0)
+        if kleckse:   # Farbkleckse auf dem Hemd
+            for (x, z, r, c) in ((-0.13, oz - 0.3, 0.055, "#ff8a1e"), (0.1, oz - 0.45, 0.045, "#f7f6f2"), (-0.05, oz - 0.6, 0.05, "#1f6fd1"), (0.16, oz - 0.22, 0.035, "#16181d")):
+                form(name + "Klecks", kreis(x, z, r, r * 0.85, n=16), c, rk, 1.0, lw=0.0)
         if kette:
             strich(name + "Kette", bogen(-0.08, oz - 0.5, 0.09, 0.05, 180, 360, 9), 0.016, rk, 2.4, farbe="#e8b030")
         # ---- Kopf ----
@@ -525,9 +543,12 @@ class Figur2D:
                 pts = [(s * x, z) for (x, z) in [(0.01, -0.1), (0.12, -0.09), (0.18, -0.13), (0.1, -0.15), (0.01, -0.14)]]
                 form(n + "Schnurr", _ccw(pts), farbe, g, 2.6, lw=LW_FEIN)
         elif art == "voll":
-            pts = [(x, z) for (x, z) in kreis(0, -0.22, 0.42, 0.3, n=40) if z < -0.12]
-            pts = _ccw(pts + [(-0.38, -0.08), (0.38, -0.08)])
-            form(n + "Vollbart", pts, farbe, g, 2.4)
+            # Bart folgt dem Kopfrand von Ohr zu Ohr, oben leicht gewellt (Schnurrbart); der Mund liegt darüber
+            unten = [(0.475 * math.cos(math.radians(a)), 0.53 * math.sin(math.radians(a))) for a in range(-8, -173, -11)]
+            oben = [(-0.36, -0.03), (-0.24, -0.09), (-0.12, -0.055), (0.0, -0.085), (0.12, -0.055), (0.24, -0.09), (0.36, -0.03)]
+            form(n + "Vollbart", _ccw(unten + oben), farbe, g, 2.4, schatten=_dunkler(farbe, 0.85), schatten_x=0.2)
+            self.mund_g.location.y = -3.4 * EBENE
+            self.mund_g.location.z -= 0.035
 
     def _hut(self, art, farbe):
         n, g = self.name, self.hut
@@ -550,6 +571,41 @@ class Figur2D:
             form(n + "Kappe", kuppel, farbe, g, 0, schatten=_dunkler(farbe, 0.85), schatten_x=0.22)
             self.schirm = gruppe(n + "Schirm", g, (0, 0.22), ebene=0.6)
             form(n + "KappeS", rundrechteck(0.0, -0.05, 0.6, 0.03, 0.03), _dunkler(farbe, 0.85), self.schirm, 0)
+        elif art == "admiral":   # weiße Schirmmütze mit dunklem Band, Goldlaub und schwarzem Schirm (Folge 2)
+            farbe = farbe or "#f4f2ec"
+            teller = [(-0.62, 0.52), (-0.5, 0.66), (-0.2, 0.75), (0.2, 0.75), (0.5, 0.66), (0.62, 0.52), (0.46, 0.4), (-0.46, 0.4)]
+            form(n + "MuetzeO", _ccw(teller), farbe, g, 0, schatten=_dunkler(farbe, 0.87), schatten_x=0.25)
+            form(n + "MuetzeB", rundrechteck(-0.47, 0.24, 0.47, 0.42, 0.03), "#1f2b4a", g, 0.4)
+            strich(n + "MuetzeG", [(-0.44, 0.28), (0.44, 0.28)], 0.03, g, 0.7, farbe="#e8b030")
+            form(n + "Emblem", kreis(0, 0.41, 0.075, 0.08, n=20), "#e8b030", g, 1.0, lw=LW_FEIN)
+            self.schirm = gruppe(n + "Schirm", g, (0, 0.24), ebene=0.8)
+            form(n + "SchirmF", _ccw([(-0.36, 0.02), (0.36, 0.02), (0.3, -0.07), (0.0, -0.1), (-0.3, -0.07)]), "#16161c", self.schirm, 0)
+        elif art == "kapitaen":   # dunkle U-Boot-Mütze, etwas verknautscht
+            farbe = farbe or "#26314f"
+            teller = [(-0.55, 0.5), (-0.42, 0.66), (-0.05, 0.7), (0.34, 0.62), (0.56, 0.48), (0.45, 0.38), (-0.45, 0.38)]
+            form(n + "MuetzeO", _ccw(teller), farbe, g, 0, schatten=_dunkler(farbe, 0.8), schatten_x=0.2)
+            form(n + "MuetzeB", rundrechteck(-0.46, 0.24, 0.46, 0.4, 0.03), _dunkler(farbe, 0.8), g, 0.4)
+            form(n + "Emblem", kreis(0, 0.36, 0.05, 0.05, n=16), "#e8b030", g, 1.0, lw=LW_FEIN)
+            self.schirm = gruppe(n + "Schirm", g, (0, 0.24), ebene=0.8)
+            form(n + "SchirmF", _ccw([(-0.34, 0.02), (0.34, 0.02), (0.28, -0.07), (0.0, -0.09), (-0.28, -0.07)]), "#16161c", self.schirm, 0)
+        elif art == "krone":
+            farbe = farbe or "#f0b830"
+            zacken = [(-0.38, 0.32), (-0.44, 0.78), (-0.24, 0.55), (-0.13, 0.86), (0.0, 0.58), (0.13, 0.86), (0.24, 0.55), (0.44, 0.78), (0.38, 0.32)]
+            form(n + "Krone", _ccw(zacken), farbe, g, 0, schatten=_dunkler(farbe, 0.84), schatten_x=0.2)
+            form(n + "KroneB", rundrechteck(-0.4, 0.27, 0.4, 0.39, 0.03), farbe, g, 0.4, schatten=_dunkler(farbe, 0.84), schatten_x=0.2)
+            for x, c in ((-0.24, "#d8262c"), (0.0, "#2f7fe0"), (0.24, "#d8262c")):
+                form(n + "Stein", kreis(x, 0.33, 0.035, n=14), c, g, 0.9, lw=LW_FEIN * 0.8)
+            for x, z in ((-0.44, 0.8), (-0.13, 0.88), (0.13, 0.88), (0.44, 0.8)):
+                form(n + "Perle", kreis(x, z, 0.04, n=14), "#fbf6e6", g, 0.9, lw=LW_FEIN * 0.8)
+        elif art == "barett":   # schräge Malermütze
+            farbe = farbe or "#6f7f8c"
+            pk = [(-0.62, 0.5), (-0.58, 0.68), (-0.3, 0.78), (0.1, 0.72), (0.42, 0.52), (0.46, 0.32), (0.3, 0.4), (-0.2, 0.44), (-0.44, 0.38)]
+            form(n + "Barett", _ccw(pk), farbe, g, 0, schatten=_dunkler(farbe, 0.85), schatten_x=0.15)
+            strich(n + "BarettZ", [(-0.18, 0.76), (-0.2, 0.86)], 0.04, g, 0.5)
+        elif art == "matrose":   # weiße Matrosenmütze mit blauem Band
+            farbe = farbe or "#f7f6f2"
+            form(n + "MatO", _ccw([(-0.52, 0.42), (-0.46, 0.58), (0.0, 0.64), (0.46, 0.58), (0.52, 0.42), (0.42, 0.34), (-0.42, 0.34)]), farbe, g, 0, schatten=_dunkler(farbe, 0.87), schatten_x=0.2)
+            form(n + "MatB", rundrechteck(-0.44, 0.22, 0.44, 0.36, 0.03), "#22408a", g, 0.4)
         elif art == "zylinder":
             farbe = farbe or "#1e1c24"
             form(n + "Zyl", rundrechteck(-0.3, 0.32, 0.3, 0.92, 0.03), farbe, g, 0)
@@ -685,4 +741,23 @@ def besetzung():
     B["arbeiter"] = Figur2D("Arbeiter", oben="#ff8a1e", hose="#6a4a2e", hut="helm", weste=None, haare=None, tasche=True)
     B["reporterin"] = Figur2D("Reporterin", oben="#d8b27a", hose="#3a3a46", haare="bob", haarfarbe="#b8381e", kragen=True, knoepfe="#5a3a1a")
     B["kind"] = Figur2D("Kind", oben="#e8402a", hose="#2a4674", hut="kappe", hutfarbe="#2f5fa8", skala=0.78)
+    return B
+
+
+def besetzung_marine():
+    """Besetzung Folge 2 „Das Zebra-Schiff“ (30.12.): gleiche Zeichenart, neue Figuren."""
+    B = {}
+    B["du"] = Figur2D("Du", oben="#3fa34d", hose="#2a4674", haare="stachel", haarfarbe="#6b3418", bleistift=True, kleckse=True)
+    B["admiral"] = Figur2D("Admiral", oben="#22335e", hose="#e9e5da", rumpf_b=0.86, rumpf_h=0.86, bein=0.46, haare="kranz", haarfarbe="#c9c5bd", hut="admiral",
+                           bart="walross", bartfarbe="#d8d4cc", knoepfe="#e8b030", schulterklappen=True, guertel=False)
+    B["rivale"] = Figur2D("Rivale", oben="#8fa0ac", hose="#5d6b76", rumpf_b=0.5, rumpf_h=0.95, bein=0.8, haare="tolle", haarfarbe="#3a3030", hut="barett",
+                          hutfarbe="#56646f", bart="schnurr", bartfarbe="#2a2224", halstuch="#d9dfe3")
+    B["kapitaen"] = Figur2D("Kapitaen", oben="#e8e2d2", hose="#26314f", haare="kurz", haarfarbe="#8a4a22", hut="kapitaen", bart="voll", bartfarbe="#a4552a")
+    B["koenig"] = Figur2D("Koenig", oben="#b3222c", hose="#22335e", rumpf_b=0.66, hut="krone", bart="voll", bartfarbe="#8a6a48", umhang=True, knoepfe="#e8b030", guertel=False)
+    B["maler1"] = Figur2D("Maler1", oben="#f1efe6", hose="#4a5a78", hut="barett", hutfarbe="#b8382e", bart="schnurr", bartfarbe="#5a3a22", skala=1.18)
+    B["maler2"] = Figur2D("Maler2", oben="#f1efe6", hose="#5a4632", hut="barett", hutfarbe="#2f6f9e", bart="voll", bartfarbe="#7a7672", skala=1.22)
+    B["malerin1"] = Figur2D("Malerin1", oben="#e7b23c", hose="#3a3a46", haare="dutt", haarfarbe="#7a3b1a")
+    B["malerin2"] = Figur2D("Malerin2", oben="#4aa39a", hose="#4a3a5a", haare="bob", haarfarbe="#241c1c")
+    B["matrose"] = Figur2D("Matrose", oben="#f4f2ec", hose="#22408a", hut="matrose", streifen="#2f5fb8")
+    B["reporterin"] = Figur2D("Reporterin", oben="#d8b27a", hose="#3a3a46", haare="bob", haarfarbe="#b8381e", kragen=True, knoepfe="#5a3a1a")
     return B

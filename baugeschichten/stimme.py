@@ -30,9 +30,26 @@ FIGUREN = {
     "rivale": ("Rasalgethi", "ein eingebildeter, eleganter Architekt um die vierzig: spöttisch, laut lachend über die Konkurrenz, "
                              "sehr von sich überzeugt, leicht näselnd, natürlich, nicht vorgelesen, nicht übertrieben böse"),
 }
-# Folge → Datei mit EINST, Ausgabeordner, Sprecher je Einstellung (Index → Figur; sonst Erzähler)
+# Folge 2 (Jonathan 30.12.: „aber auch anderen Stimmen“): jede Folge bekommt einen neuen Erzähler und neue Figurenstimmen.
+# Hörprobe 30.12. mit dem Text der Folge: Algieba 103 Hz / 15,1 HT / 159 W/min (tief, lebendig, klar anders als Sadaltager) · Fenrir 138 / 13,0 / 154
+# · Puck 169 / 12,4 / 169 (zu nah an der alten Kinderstimme).
+MIL_STIL = ("Lies den folgenden deutschen Text als Erzähler einer schnellen, witzigen Geschichte auf TikTok: tiefe, wache Männerstimme, "
+            "sehr zügig, trocken-frech, mit viel Melodie, Sätze ohne lange Pausen aneinander, Schlüsselwörter deutlich betont, "
+            "nur vor Pointen ganz kurz innehalten, natürlich und nicht vorgelesen")
+FIGUREN.update({
+    "admiral": ("Alnilam", "ein strenger, kugelrunder Admiral um die sechzig: kräftige Kommandostimme, völlig fassungslos und empört, "
+                           "komisch laut, aber natürlich, nicht vorgelesen"),
+    "graumaler": ("Umbriel", "ein eitler, vornehmer Maler um die vierzig: stolz, langsam genießend, sehr von sich überzeugt, "
+                             "ein bisschen geheimnisvoll, natürlich, nicht vorgelesen"),
+    "kapitaen": ("Fenrir", "ein hektischer U-Boot-Kapitän um die vierzig am Periskop: erst sicher, dann immer verwirrter und schneller, "
+                           "völlig durcheinander, komisch verzweifelt, natürlich, nicht vorgelesen"),
+    "koenig": ("Iapetus", "ein würdevoller, freundlicher König um die fünfzig: ruhig, sehr sicher, leicht belehrend, natürlich, nicht vorgelesen"),
+})
+# Folge → Datei mit EINST, Ausgabeordner, Sprecher je Einstellung (Index → Figur; sonst Erzähler), Erzähler, Stil
 FOLGEN = {
-    "museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/folge01-museum/stimme", {7: "chef", 10: "rivale"}),
+    "museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/folge01-museum/stimme", {7: "chef", 10: "rivale"}, ERZAEHLER, ERZ_STIL),
+    "zebraschiff": ("baugeschichten/blender/film_zebraschiff.py", "baugeschichten/folge02-zebraschiff/stimme",
+                    {6: "graumaler", 9: "admiral", 16: "kapitaen", 20: "koenig"}, os.environ.get("BAU_ERZAEHLER", "Algieba"), MIL_STIL),
 }
 
 
@@ -57,7 +74,10 @@ def erzeugen(folge):
     G._rauschtor = lambda y, **k: y.astype(np.float32)   # #41: kein Rauschtor
     G.TONHOEHE_PRUEFEN = False                           # nur Auswahl, nie angleichen
     G.MAX_PAUSE = 0.35
-    film, ordner, sprecher = FOLGEN[folge]
+    film, ordner, sprecher, erzaehler, erz_stil = FOLGEN[folge]
+    if os.environ.get("GEMINI_NUR"):   # z. B. GEMINI_NUR=7,6,5: nur diese freien Schlüssel, damit der Tageslauf sein Kontingent behält
+        G.SCHLUESSEL = [os.environ["GEMINI_API_KEY_" + n] for n in os.environ["GEMINI_NUR"].split(",")]
+        G._aktiv = 0
     einst = einst_laden(film)
     aus = WURZEL / ordner
     aus.mkdir(parents=True, exist_ok=True)
@@ -67,11 +87,11 @@ def erzeugen(folge):
     erz = [i for i in range(len(zeilen)) if i not in sprecher]
     bloecke = [erz[k:k + 7] for k in range(0, len(erz), 7)]
     for blk in bloecke:
-        G.STIL = ("Lies den folgenden deutschen Text als " + ERZ_STIL[len("Lies den folgenden deutschen Text als "):]
+        G.STIL = ("Lies den folgenden deutschen Text als " + erz_stil[len("Lies den folgenden deutschen Text als "):]
                   + G.NORMAL + ", nach jeder Zeile eine kurze Pause. Nur den Text sprechen:\n\n")
-        gs = G.sprechen([zeilen[i] for i in blk], [0] * len(blk), stimme=ERZAEHLER, anfragen=1)
+        gs = G.sprechen([zeilen[i] for i in blk], [0] * len(blk), stimme=erzaehler, anfragen=1)
         for i, g in zip(blk, gs):
-            ergebnis[i] = (ERZAEHLER, g)
+            ergebnis[i] = (erzaehler, g)
     for i, wer in sprecher.items():
         name, beschr = FIGUREN[wer]
         G.figur_setzen(beschr)
@@ -85,7 +105,7 @@ def erzeugen(folge):
         info.append({"einstellung": i + 1, "stimme": name, "text": zeilen[i], "datei": datei.name, "dauer": round(dauer, 3),
                      "woerter": [[round(a, 3), round(b, 3), w] for (a, b, w, *_r) in g.woerter]})
         print("%2d %-12s %5.2f s  %s" % (i + 1, name, dauer, zeilen[i]), flush=True)
-    json.dump({"folge": folge, "erzaehler": ERZAEHLER, "zeilen": info}, open(aus / "stimme.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({"folge": folge, "erzaehler": erzaehler, "zeilen": info}, open(aus / "stimme.json", "w"), ensure_ascii=False, indent=1)
     return info
 
 
