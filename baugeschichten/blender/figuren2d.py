@@ -388,6 +388,8 @@ class Figur2D:
         self.ausdruck("neutral")
         self.blick(0.0)
         self.haende("faust", "faust")
+        if "muetze" in self.varianten:
+            self.muster_muetze(False)
 
     # ---------- Bauteile ----------
     def _hand_faust(self, ha, s):
@@ -577,6 +579,11 @@ class Figur2D:
             form(n + "MuetzeO", _ccw(teller), farbe, g, 0, schatten=_dunkler(farbe, 0.87), schatten_x=0.25)
             form(n + "MuetzeB", rundrechteck(-0.47, 0.24, 0.47, 0.42, 0.03), "#1f2b4a", g, 0.4)
             strich(n + "MuetzeG", [(-0.44, 0.28), (0.44, 0.28)], 0.03, g, 0.7, farbe="#e8b030")
+            # Schlussgag Folge 2: die Mütze im Zebra-Muster (sonst unsichtbar, siehe muster_muetze)
+            zeb = []
+            for x0, c in ((-0.40, "#15171c"), (-0.22, "#ff8a1e"), (-0.04, "#15171c"), (0.14, "#1f6fd1"), (0.29, "#15171c")):
+                zeb.append(mesh_aus(n + "MuetzeZ", [_ccw([(x0, 0.425), (x0 + 0.1, 0.425), (x0 + 0.17, 0.645 if x0 > 0.2 or x0 < -0.3 else 0.70), (x0 + 0.07, 0.645 if x0 > 0.2 or x0 < -0.3 else 0.70)])], mat(c), g, 0.25))
+            self.varianten["muetze"] = {True: zeb, False: []}
             form(n + "Emblem", kreis(0, 0.41, 0.075, 0.08, n=20), "#e8b030", g, 1.0, lw=LW_FEIN)
             self.schirm = gruppe(n + "Schirm", g, (0, 0.24), ebene=0.8)
             form(n + "SchirmF", _ccw([(-0.36, 0.02), (0.36, 0.02), (0.3, -0.07), (0.0, -0.1), (-0.3, -0.07)]), "#16161c", self.schirm, 0)
@@ -694,6 +701,13 @@ class Figur2D:
             h = (not an) or (not o.get("an", True))
             if o.hide_render != h:
                 o.hide_render = h
+
+    def muster_muetze(self, an):
+        """Admiralsmütze im Zebra-Muster (nur Hut „admiral“)."""
+        self._zeige(self.varianten["muetze"][True], an)
+
+    def kopf_normal(self):
+        self.kopf_farbe(self.kopffarbe)
 
     def kopf_farbe(self, farbe):
         """Kopf umfärben (z. B. lila vor Wut)."""

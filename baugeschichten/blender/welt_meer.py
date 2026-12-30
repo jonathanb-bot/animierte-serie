@@ -2,7 +2,7 @@
 # außen und innen, Torpedo mit Boxhandschuh, Periskop, Atelier mit Drehtisch, Strand. Alles aus Code (Häuser, Kran, Laternen aus welt_paris).
 import bpy, bmesh, math, random, os
 import numpy as np
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, noise
 from werkzeug import (F, N, L, neues_mat, pbr, emission, leer, obj_aus_bm, obj_aus_daten, bm_box, bm_zyl, bm_rohr, bm_kugel, bm_ico, bm_torus,
                       bm_lathe, text, coll, AKTIV, sammlung, dunst)
 import welt_paris as WP
@@ -33,9 +33,7 @@ def muster_bild(name, seed=0, palette=BUNT, w=2048, h=768, fest=None):
     """Tarnmuster nach Art der echten „Dazzle“-Schiffe: schräge Felder, jedes mit eigenen Streifen, Keilen oder Vollfläche.
     Koordinaten in Metern (Schiffslänge × Höhe), deshalb überall gleich dicke Streifen. Gibt ein Blender-Bild zurück."""
     rr = random.Random(seed)
-    X, Z = np.meshgrid(np.linspace(-SCHIFF_L / 2, SCHIFF_L / 2, w, dtype=np.float32), np.linspace(-3.0, 24.0, h, dtype=np.float32))
     farben = [_lin(c) for c in palette]
-    bild_ = np.empty((h, w, 3), dtype=np.float32)
     felder = fest or None
     if felder is None:
         felder = []
@@ -48,32 +46,43 @@ def muster_bild(name, seed=0, palette=BUNT, w=2048, h=768, fest=None):
                 art = "streifen"
             felder.append((x, rr.uniform(-1.1, 1.1), art, rr.uniform(-75, 75), rr.uniform(1.3, 2.6), a, b))
             x += br
-    bild_[:] = farben[felder[0][5]]
-    for (x0, schraeg, art, winkel, breite, a, b) in felder:
-        mask = X > x0 + schraeg * (Z - 6.0)
-        if art == "voll":
-            feld = np.zeros_like(X, dtype=bool)
-        elif art == "keil":          # Zacken: Streifen, die an einer waagrechten Linie umknicken
-            t = X * 0.75 + np.abs(Z - 6.5) * math.tan(math.radians(abs(winkel) * 0.7 + 18))
-            feld = (np.floor(t / breite) % 2) == 1
-        else:
-            wi = math.radians(winkel)
-            t = X * math.cos(wi) + Z * math.sin(wi)
-            feld = (np.floor(t / breite) % 2) == 1
-        bild_[mask] = np.where(feld[..., None], farben[b], farben[a])[mask]
-    # falsche Bugwelle: geschwungener weißer Bogen vorn mit dunkler Kante (sah auf echten Schiffen so aus, als führe es schneller)
-    d = Z - (0.6 + 0.022 * np.clip(SCHIFF_L / 2 - 1.5 - X, 0, None) ** 2)
-    vorn = X > SCHIFF_L / 2 - 17
-    bild_[vorn & (d < 0) & (d > -1.5)] = farben[0]
-    bild_[vorn & (d >= 0) & (d < 0.45)] = farben[1]
-    im = bpy.data.images.new(name, w, h, alpha=False, float_buffer=False)
-    im.colorspace_settings.name = 'sRGB'
-    srgb = np.where(bild_ <= 0.0031308, bild_ * 12.92, 1.055 * np.power(np.clip(bild_, 0, 1), 1 / 2.4) - 0.055)
-    px = np.ones((h, w, 4), dtype=np.float32)
-    px[..., :3] = srgb
-    im.pixels.foreach_set(px.ravel())
-    im.pack()
-    return im
+    bild_ = np.empty((h, w, 3), dtype=np.float32)
+    xs, zs = np.linspace(-SCHIFF_L / 2, SCHIFF_L / 2, w, dtype=np.float32), np.linspace(-3.0, 24.0, h, dtype=np.float32)
+    px = SCHIFF_L / w                  # Kantenglättung über genau einen Bildpunkt (sonst Treppen in den Nahaufnahmen)
+    for z0 in range(0, h, 256):        # in Streifen rechnen, spart Speicher
+        X, Z = np.meshgrid(xs, zs[z0:z0 + 256])
+        teil = np.empty(X.shape + (3,), dtype=np.float32)
+        teil[:] = farben[felder[0][5]]
+
+        def drauf(deckung, farbe):
+            k = np.clip(deckung, 0, 1)[..., None]
+            teil[:] = teil * (1 - k) + farbe * k
+        for (x0, schraeg, art, winkel, breite, a, b) in felder:
+            mask = 0.5 + (X - x0 - schraeg * (Z - 6.0)) / math.sqrt(1 + schraeg * schraeg) / px
+            drauf(mask, farben[a])
+            if art == "voll":
+                continue
+            if art == "keil":          # Zacken: Streifen, die an einer waagrechten Linie umknicken
+                tn = math.tan(math.radians(abs(winkel) * 0.7 + 18))
+                t = X * 0.75 + np.abs(Z - 6.5) * tn
+                steil = math.sqrt(0.75 ** 2 + tn ** 2)
+            else:
+                wi = math.radians(winkel)
+                t = X * math.cos(wi) + Z * math.sin(wi)
+                steil = 1.0
+            q = np.mod(t / breite, 2.0)
+            rand_ = np.minimum(np.abs(q - 1), np.minimum(q, 2 - q)) * breite / steil
+            drauf(np.minimum(np.clip(mask, 0, 1), np.clip(0.5 + np.where(q >= 1, rand_, -rand_) / px, 0, 1)), farben[b])
+        # falsche Bugwelle: geschwungener weißer Bogen vorn mit dunkler Kante (sah auf echten Schiffen so aus, als führe es schneller)
+        r = np.clip(SCHIFF_L / 2 - 1.5 - X, 0, None)
+        g = np.sqrt(1 + (0.044 * r) ** 2)
+        dd = (Z - (0.6 + 0.022 * r ** 2)) / g
+        vorn = np.clip(0.5 + (X - (SCHIFF_L / 2 - 17)) / px, 0, 1)
+        band = lambda u_, o_: np.minimum(vorn, np.minimum(np.clip(0.5 + (dd - u_) / px, 0, 1), np.clip(0.5 + (o_ - dd) / px, 0, 1)))
+        drauf(band(-1.5, 0.0), farben[0])
+        drauf(band(0.0, 0.45), farben[1])
+        bild_[z0:z0 + 256] = teil
+    return _bild_aus(name, bild_)
 
 
 # Hand gesetztes Hauptmuster für dein Schiff: groß, sofort lesbar, alle vier Farben (x0, Schräge, Art, Winkel, Breite, Farbe a, Farbe b)
@@ -81,8 +90,16 @@ HAUPTMUSTER = [(-44, 0.0, "streifen", 35, 2.2, 0, 1), (-24, 0.8, "keil", 40, 2.3
                (1, 0.7, "voll", 0, 1, 3, 3), (6, 0.7, "streifen", 60, 2.0, 0, 1), (17, -0.8, "keil", 55, 2.1, 2, 0), (27, 0.6, "streifen", -35, 1.8, 1, 3)]
 
 
-def mat_muster(name, im, grund="#98a4ac"):
-    """Muster seitlich aufs Schiff projiziert (Objektkoordinaten x, z). Wert-Node „Front“: bis dahin ist gemalt (−1 nichts … 2 alles)."""
+GRUND = "#a8492e"        # Mennige: rotbraune Rostschutzfarbe, so liegen beide Schiffe vor dem Test im Hafen
+
+
+# Was der Rivale am Schluss heimlich nachmalt: deutlich Zebra (Schwarz-Weiß), dazu Rot statt Orange
+RIVALENMUSTER = [(-44, 0.0, "streifen", -38, 2.3, 0, 1), (-16, 0.8, "keil", 42, 2.3, 2, 0), (-3, -0.7, "streifen", 42, 2.1, 0, 1), (19, 0.7, "keil", 50, 2.2, 0, 2), (29, -0.6, "streifen", 35, 2.0, 0, 1)]
+
+
+def mat_muster(name, im, grund=GRUND, zacken=0.013, farbe=None):
+    """Muster seitlich aufs Schiff projiziert (Objektkoordinaten x, z), farbe = einfarbiger Anstrich statt Muster.
+    Wert-Node „Front“: bis dahin ist gemalt (−1 nichts … 2 alles), „Nebel“: 0 klar … 1 im Dunst verschwunden."""
     m, nt, out = neues_mat(name)
     p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.42)
     tc = N(nt, 'ShaderNodeTexCoord')
@@ -97,18 +114,22 @@ def mat_muster(name, im, grund="#98a4ac"):
     uv = N(nt, 'ShaderNodeCombineXYZ')
     L(nt, u.outputs['Result'], uv.inputs[0])
     L(nt, v.outputs['Result'], uv.inputs[1])
-    tx = N(nt, 'ShaderNodeTexImage')
-    tx.image = im
-    tx.extension = 'EXTEND'
-    tx.interpolation = 'Linear'
-    L(nt, uv.outputs[0], tx.inputs['Vector'])
+    if farbe:
+        tx = N(nt, 'ShaderNodeRGB')
+        tx.outputs[0].default_value = F(farbe)
+    else:
+        tx = N(nt, 'ShaderNodeTexImage')
+        tx.image = im
+        tx.extension = 'EXTEND'
+        tx.interpolation = 'Linear'
+        L(nt, uv.outputs[0], tx.inputs['Vector'])
     # Malfront mit Zacken
     zz = N(nt, 'ShaderNodeMath', _operation='PINGPONG')
     L(nt, sep.outputs['Z'], zz.inputs[0])
     zz.inputs[1].default_value = 1.6
     zs = N(nt, 'ShaderNodeMath', _operation='MULTIPLY_ADD')
     L(nt, zz.outputs[0], zs.inputs[0])
-    zs.inputs[1].default_value = 0.035
+    zs.inputs[1].default_value = zacken
     L(nt, u.outputs['Result'], zs.inputs[2])
     front = N(nt, 'ShaderNodeValue')
     front.name = "Front"
@@ -119,14 +140,68 @@ def mat_muster(name, im, grund="#98a4ac"):
     mix = N(nt, 'ShaderNodeMix', _data_type='RGBA')
     L(nt, lt.outputs[0], mix.inputs['Factor'])
     mix.inputs[6].default_value = F(grund)
-    L(nt, tx.outputs['Color'], mix.inputs[7])
-    L(nt, dunst(nt, mix.outputs[2], start=150, ende=1500, staerke=0.55, farbe="#a9d0ee"), p.inputs['Base Color'])
-    L(nt, p.outputs[0], out.inputs[0])
+    L(nt, tx.outputs[0], mix.inputs[7])
+    # Stahlplatten: feine dunklere Nähte (3 m × 1,1 m), damit der Rumpf auch von nah echt aussieht
+    mt = N(nt, 'ShaderNodeCombineXYZ')
+    L(nt, sep.outputs['X'], mt.inputs[0])
+    L(nt, sep.outputs['Z'], mt.inputs[1])
+    br = N(nt, 'ShaderNodeTexBrick', _offset=0.5, _squash=1.0)
+    for k, w in (('Color1', (1, 1, 1, 1)), ('Color2', (0.96, 0.96, 0.96, 1)), ('Mortar', (0.68, 0.68, 0.70, 1)), ('Scale', 1.0), ('Mortar Size', 0.013),
+                 ('Mortar Smooth', 0.3), ('Bias', 0.0), ('Brick Width', 3.0), ('Row Height', 1.1)):
+        br.inputs[k].default_value = w
+    L(nt, mt.outputs[0], br.inputs['Vector'])
+    naht = N(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY')
+    naht.inputs['Factor'].default_value = 1.0
+    L(nt, mix.outputs[2], naht.inputs[6])
+    L(nt, br.outputs['Color'], naht.inputs[7])
+    L(nt, dunst(nt, naht.outputs[2], start=150, ende=1500, staerke=0.55, farbe="#a9d0ee"), p.inputs['Base Color'])
+    neb = N(nt, 'ShaderNodeEmission', Color=F("#a9b6bd"), Strength=1.0)
+    neb.name = "Nebelfarbe"
+    nv = N(nt, 'ShaderNodeValue')
+    nv.name = "Nebel"
+    nv.outputs[0].default_value = 0.0
+    ms = N(nt, 'ShaderNodeMixShader')
+    L(nt, nv.outputs[0], ms.inputs['Fac'])
+    L(nt, p.outputs[0], ms.inputs[1])
+    L(nt, neb.outputs[0], ms.inputs[2])
+    L(nt, ms.outputs[0], out.inputs[0])
     return m
 
 
 def front(material, wert):
     material.node_tree.nodes["Front"].outputs[0].default_value = wert
+
+
+def nebel(material, wert, farbe="#a9b6bd"):
+    material.node_tree.nodes["Nebel"].outputs[0].default_value = wert
+    material.node_tree.nodes["Nebelfarbe"].inputs['Color'].default_value = F(farbe)
+
+
+def zivil_bild(name, rumpf="#1f2a44", aufbau="#f5f1e6", schlot="#d8392b", band="#f5f1e6", w=1024, h=384):
+    """Normaler Dampfer ohne Tarnung: dunkler Rumpf mit hellem Streifen, heller Aufbau, rote Schornsteine mit Band."""
+    X, Z = np.meshgrid(np.linspace(-SCHIFF_L / 2, SCHIFF_L / 2, w, dtype=np.float32), np.linspace(-3.0, 24.0, h, dtype=np.float32))
+    s = (X + SCHIFF_L / 2) / SCHIFF_L
+    dh = 6.4 + np.where(s > 0.45, 2.6 * ((s - 0.45) / 0.55) ** 2, 1.0 * ((0.45 - s) / 0.45) ** 2)
+    b = np.empty((h, w, 3), dtype=np.float32)
+    b[:] = _lin(aufbau)
+    b[Z < dh - 0.1] = _lin(rumpf)
+    b[(Z < dh - 0.7) & (Z > dh - 1.05)] = _lin(band)
+    b[Z > 11.9] = _lin(schlot)
+    b[(Z > 15.4) & (Z < 16.9)] = _lin(band)
+    b[(Z > 11.9) & (X > 4.8)] = _lin(aufbau)
+    return _bild_aus(name, b)
+
+
+def _bild_aus(name, linear):
+    h, w = linear.shape[:2]
+    im = bpy.data.images.new(name, w, h, alpha=False, float_buffer=False)
+    im.colorspace_settings.name = 'sRGB'
+    srgb = np.where(linear <= 0.0031308, linear * 12.92, 1.055 * np.power(np.clip(linear, 0, 1), 1 / 2.4) - 0.055)
+    px = np.ones((h, w, 4), dtype=np.float32)
+    px[..., :3] = srgb
+    im.pixels.foreach_set(px.ravel())
+    im.pack()
+    return im
 
 
 # ======================= Materialien =======================
@@ -167,10 +242,16 @@ def mat_meer():
     c.inputs[6].default_value, c.inputs[7].default_value = F("#1667ac"), F("#3fb2cc")
     # Schaumkämme
     fo = N(nt, 'ShaderNodeMapRange')
-    fo.inputs['From Min'].default_value, fo.inputs['From Max'].default_value = 0.865, 0.885
+    fo.inputs['From Min'].default_value, fo.inputs['From Max'].default_value = 0.83, 0.87
     L(nt, su.outputs[0], fo.inputs['Value'])
+    fein = N(nt, 'ShaderNodeMapRange')          # feine Struktur: Schaum reißt in Streifen auf
+    fein.inputs['From Min'].default_value, fein.inputs['From Max'].default_value = 0.5, 0.62
+    L(nt, wellen(2.6, 0.9, 3.0, (1.0, 2.2, 1.0)), fein.inputs['Value'])
+    fm = N(nt, 'ShaderNodeMath', _operation='MULTIPLY')
+    L(nt, fo.outputs['Result'], fm.inputs[0])
+    L(nt, fein.outputs['Result'], fm.inputs[1])
     cs = N(nt, 'ShaderNodeMix', _data_type='RGBA')
-    L(nt, fo.outputs['Result'], cs.inputs['Factor'])
+    L(nt, fm.outputs[0], cs.inputs['Factor'])
     L(nt, c.outputs[2], cs.inputs[6])
     cs.inputs[7].default_value = F("#eaf7fb")
     ton = N(nt, 'ShaderNodeMix', _data_type='RGBA')          # „graues Meer“ für den Rivalen
@@ -183,6 +264,112 @@ def mat_meer():
     return m
 
 
+def mat_schaum(name="Schaum", fahrt=1.0):
+    """Schaumstreifen: weiße Fetzen mit Löchern, zum Rand und zum Ende hin dünner. UV: u = längs (0 Anfang … 1 Ende), v = quer.
+    Wert-Node „Lauf“ verschiebt das Muster nach hinten (Meter)."""
+    m, nt, out = neues_mat(name)
+    tc = N(nt, 'ShaderNodeTexCoord')
+    lauf = N(nt, 'ShaderNodeValue')
+    lauf.name = "Lauf"
+    lauf.outputs[0].default_value = 0.0
+    vs = N(nt, 'ShaderNodeCombineXYZ')
+    L(nt, lauf.outputs[0], vs.inputs[0])
+    ad = N(nt, 'ShaderNodeVectorMath', _operation='ADD')
+    L(nt, tc.outputs['Object'], ad.inputs[0])
+    L(nt, vs.outputs[0], ad.inputs[1])
+    mp = N(nt, 'ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (0.55, 1.0, 0.0)
+    L(nt, ad.outputs[0], mp.inputs['Vector'])
+    n1 = N(nt, 'ShaderNodeTexNoise', Scale=0.9, Detail=3.0, Roughness=0.62)
+    L(nt, mp.outputs[0], n1.inputs['Vector'])
+    vo = N(nt, 'ShaderNodeTexVoronoi', _feature='DISTANCE_TO_EDGE', Scale=1.5)
+    L(nt, mp.outputs[0], vo.inputs['Vector'])
+    zelle = N(nt, 'ShaderNodeMapRange')
+    for k, v in (('From Min', 0.02), ('From Max', 0.2), ('To Min', 0.28), ('To Max', 0.0)):
+        zelle.inputs[k].default_value = v
+    L(nt, vo.outputs['Distance'], zelle.inputs['Value'])
+    sep = N(nt, 'ShaderNodeSeparateXYZ')
+    L(nt, tc.outputs['UV'], sep.inputs[0])
+    # Rand quer: 0 außen, 1 in der Mitte; Ende längs ausdünnen
+    q = N(nt, 'ShaderNodeMath', _operation='PINGPONG')
+    L(nt, sep.outputs['Y'], q.inputs[0])
+    q.inputs[1].default_value = 0.5
+    qr = N(nt, 'ShaderNodeMapRange', _interpolation_type='SMOOTHSTEP')
+    for k, v in (('From Min', 0.0), ('From Max', 0.32), ('To Min', -0.42), ('To Max', 0.12)):
+        qr.inputs[k].default_value = v
+    L(nt, q.outputs[0], qr.inputs['Value'])
+    lr = N(nt, 'ShaderNodeMapRange')
+    for k, v in (('From Min', 0.0), ('From Max', 1.0), ('To Min', 0.14), ('To Max', -0.36)):
+        lr.inputs[k].default_value = v
+    L(nt, sep.outputs['X'], lr.inputs['Value'])
+    s1 = N(nt, 'ShaderNodeMath', _operation='ADD')
+    L(nt, n1.outputs['Fac'], s1.inputs[0])
+    L(nt, zelle.outputs['Result'], s1.inputs[1])
+    s2 = N(nt, 'ShaderNodeMath', _operation='ADD')
+    L(nt, s1.outputs[0], s2.inputs[0])
+    L(nt, qr.outputs['Result'], s2.inputs[1])
+    s3 = N(nt, 'ShaderNodeMath', _operation='ADD')
+    L(nt, s2.outputs[0], s3.inputs[0])
+    L(nt, lr.outputs['Result'], s3.inputs[1])
+    al = N(nt, 'ShaderNodeMapRange', _interpolation_type='SMOOTHSTEP')
+    al.inputs['From Min'].default_value, al.inputs['From Max'].default_value = 0.53, 0.63
+    L(nt, s3.outputs[0], al.inputs['Value'])
+    p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.7)
+    p.inputs['Base Color'].default_value = F("#f1fafc")
+    p.inputs['Emission Color'].default_value = F("#dff1f8")
+    p.inputs['Emission Strength'].default_value = 0.22
+    tr = N(nt, 'ShaderNodeBsdfTransparent')
+    mx = N(nt, 'ShaderNodeMixShader')
+    L(nt, al.outputs['Result'], mx.inputs['Fac'])
+    L(nt, tr.outputs[0], mx.inputs[1])
+    L(nt, p.outputs[0], mx.inputs[2])
+    L(nt, mx.outputs[0], out.inputs[0])
+    m.surface_render_method = 'BLENDED'
+    return m
+
+
+def streifen(name, punkte, mat, parent=None, quer=5):
+    """Band entlang der Punkte [(x, y, halbe Breite)], z = 0, mit UV (u längs, v quer)."""
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UV")
+    n = len(punkte)
+    gitter = []
+    for i, (x, y, b) in enumerate(punkte):
+        x0, y0, _ = punkte[max(0, i - 1)]
+        x1, y1, _ = punkte[min(n - 1, i + 1)]
+        d = Vector((x1 - x0, y1 - y0, 0)).normalized()
+        nq = Vector((-d.y, d.x, 0))
+        gitter.append([(bm.verts.new((x + nq.x * b * q, y + nq.y * b * q, 0)), i / (n - 1), 0.5 + 0.5 * q) for q in np.linspace(-1, 1, quer)])
+    for i in range(n - 1):
+        for j in range(quer - 1):
+            ecken = (gitter[i][j], gitter[i + 1][j], gitter[i + 1][j + 1], gitter[i][j + 1])
+            f = bm.faces.new([e[0] for e in ecken])
+            for l_, e in zip(f.loops, ecken):
+                l_[uvl].uv = (e[1], e[2])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if bm.faces and sum(f.normal.z for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    ob = obj_aus_bm(name, bm, mat, glatt=True, parent=parent)
+    ob.visible_shadow = False
+    return ob
+
+
+def schiffsschaum(name, parent, mat):
+    """Bugwellen (V) und Kielwasser als Schaumbänder in Schiffskoordinaten."""
+    teile = []
+    for sy in (-1, 1):
+        pts = []
+        for i in range(22):
+            a = i / 21
+            pts.append((SCHIFF_L / 2 + 0.4 - 46 * a, sy * (0.35 + 12.5 * a ** 0.72), 0.45 + 1.9 * a ** 0.8))
+        teile.append(streifen(name + "V", pts, mat, parent))
+        seite = [(SCHIFF_L / 2 - 1.5 - 66 * i / 30, sy * (0.6 + 5.1 * min(1.0, (i / 30) * 2.6) ** 0.7 * (1 if i < 26 else 0.9)), 0.75) for i in range(31)]
+        teile.append(streifen(name + "R", seite, mat, parent))
+    kiel = [(-SCHIFF_L / 2 + 1.5 - 78 * i / 30, 0.0, 2.6 + 3.8 * (i / 30) ** 0.8) for i in range(31)]
+    teile.append(streifen(name + "K", kiel, mat, parent, 7))
+    return teile
+
+
 def mat_gischt():
     return pbr("Gischt", F("#f4fbfd"), 0.7, emission=F("#dff1f8"), estaerke=0.25)
 
@@ -191,9 +378,11 @@ def materialien():
     WP.materialien()
     M["meer"] = mat_meer()
     M["gischt"] = mat_gischt()
-    M["muster"] = mat_muster("MusterDu", muster_bild("MusterDu", 1, BUNT, fest=HAUPTMUSTER))
+    M["muster"] = mat_muster("MusterDu", muster_bild("MusterDu", 1, BUNT, 8192, 3072, fest=HAUPTMUSTER))
     M["muster_n"] = [mat_muster("Muster%d" % i, muster_bild("Muster%d" % i, 20 + i * 7, PALETTEN[(i + 1) % len(PALETTEN)], 1024, 384)) for i in range(6)]
-    M["grau_schiff"] = pbr("GrauSchiff", F("#8597a3"), 0.6)
+    M["grau_schiff"] = mat_muster("GrauSchiff", None, zacken=0.004, farbe="#8597a3")
+    M["muster_riv"] = mat_muster("MusterRiv", muster_bild("MusterRiv", 77, PALETTEN[2], 6144, 2304, fest=RIVALENMUSTER), grund="#8597a3")      # am Ende malt der Rivale nach
+    M["zivil"] = mat_muster("Zivil", zivil_bild("Zivil"))
     M["deck"] = pbr("Deck", F("#c08a54"), 0.7)
     M["rostrot"] = pbr("Rostrot", F("#8e3322"), 0.7)
     M["scheibe"] = pbr("Scheibe", F("#22384a"), 0.08, 0.5)
@@ -203,16 +392,26 @@ def materialien():
     M["dach_h"] = pbr("DachHafen", F("#6a3a2e"), 0.8)
     M["kai"] = mat_kai()
     M["kaimauer"] = mat_ziegel("Kaimauer", "#9a917f", "#8a8272", "#6f685a", br=1.4, ho=0.6)
+    M["plane"] = pbr("Bootsplane", F("#8fa36a"), 0.9)
+    M["tau"] = pbr("Tau", F("#c8a566"), 0.9)
     M["uboot"] = pbr("UBoot", F("#5d7280"), 0.45, 0.25)
     M["uboot_d"] = pbr("UBootD", F("#33434f"), 0.5, 0.25)
     M["handschuh"] = pbr("Handschuh", F("#e0261c"), 0.35)
     M["torpedo"] = pbr("Torpedo", F("#f2c200"), 0.3, 0.3)
     M["rauch_d"] = [pbr("RauchD%d" % i, F(c), 1.0, emission=F(c), estaerke=0.12) for i, c in enumerate(("#2c2a2e", "#3a373b", "#4a464a"))]
     M["rauch_h"] = [pbr("RauchH%d" % i, F(c), 1.0, emission=F(c), estaerke=0.2) for i, c in enumerate(("#d9dde0", "#c8ced3", "#e8ebed"))]
-    M["sand"] = pbr("Sand", F("#ecd29a"), 0.95)
+    M["rauch_fern"] = pbr("RauchFern", F("#c6d1da"), 1.0, emission=F("#c6d1da"), estaerke=0.12)
+    M["sand"] = pbr("Sand", F("#d3b071"), 0.95)
     M["farbe"] = [pbr("Farbe%d" % i, F(c), 0.2) for i, c in enumerate(BUNT)]
-    M["maske"] = emission("Maske", (0.004, 0.005, 0.007, 1), 1.0)
+    M["farbe_grau"] = pbr("FarbeGrau", F("#8597a3"), 0.25)
+    M["pfeil_gruen"] = pbr("PfeilGruen", F("#38b54a"), 0.4)
+    M["zeichen_w"] = emission("ZeichenW", F("#ffffff"), 1.0)
+    M["zeichen_r"] = emission("ZeichenR", F("#ff3b2f"), 1.0)
+    M["zeichen_g"] = emission("ZeichenG", F("#ffd62e"), 1.0)
+    M["zeichen_s"] = emission("ZeichenS", F("#1a1416"), 1.0)
+    M["maske"] = emission("Maske", F("#1d3a47"), 1.0)
     M["blase"] = pbr("Blase", F("#dff6ff"), 0.05, emission=F("#bfeaff"), estaerke=0.35)
+    M["spritz"] = pbr("Spritzwasser", F("#a9dcf0"), 0.05, emission=F("#bfe9f7"), estaerke=0.25)
     M["tang"] = pbr("Tang", F("#2f8f5a"), 0.7)
     return M
 
@@ -244,7 +443,7 @@ def mat_kai():
     m.name = "KaiPflaster"
     for n in m.node_tree.nodes:
         if n.type == 'TEX_BRICK':
-            n.inputs['Color1'].default_value, n.inputs['Color2'].default_value, n.inputs['Mortar'].default_value = F("#cbb38c"), F("#bfa47a"), F("#e2d2b2")
+            n.inputs['Color1'].default_value, n.inputs['Color2'].default_value, n.inputs['Mortar'].default_value = F("#bd9d6c"), F("#ae8d5c"), F("#d6c093")
             n.inputs['Brick Width'].default_value, n.inputs['Row Height'].default_value = 0.7, 0.35
     return m
 
@@ -374,13 +573,32 @@ class Schiff:
                     _teil(h, bm_rohr(pts, 0.03, 4))
         obj_aus_bm(name + "Mast", h, M["holz"] if holz else material, parent=g)
         r = bmesh.new()                                                 # Rettungsboote
+        kante, plane = bmesh.new(), bmesh.new()
         for sy in (-1, 1):
             for x in (-13.0, -6.5):
-                k = bm_kugel(1.0, 16, 8, 2.6, 0.85, 0.75)
-                for v in k.verts:
-                    v.co.z = min(v.co.z, 0.12)
-                _teil(r, _verschiebe(k, (x, sy * 4.5, zd + 4.5)))
-        obj_aus_bm(name + "Boote", r, M["boot"], glatt=False, parent=g)
+                nb = 12
+                reihen_, oben_ = [], []
+                for q in range(nb + 1):
+                    e_ = -1 + 2 * q / nb
+                    br = 0.82 * (1 - abs(e_) ** 2.6) + 0.02
+                    ti_, sp = 0.95 * (1 - abs(e_) ** 4.0) + 0.05, 0.22 * e_ * e_
+                    bx, by, bz = x + 2.45 * e_, sy * 4.55, zd + 4.55
+                    reihen_.append([r.verts.new((bx, by + br * c_, bz + sp - ti_ * t_)) for (c_, t_) in ((-1, 0), (-0.92, 0.45), (-0.5, 0.85), (0, 1.0), (0.5, 0.85), (0.92, 0.45), (1, 0))])
+                    oben_.append((plane.verts.new((bx, by - br, bz + sp + 0.02)), plane.verts.new((bx, by, bz + sp + 0.02 + 0.28 * (1 - abs(e_) ** 3))), plane.verts.new((bx, by + br, bz + sp + 0.02))))
+                for q in range(nb):
+                    for j in range(6):
+                        r.faces.new((reihen_[q][j], reihen_[q + 1][j], reihen_[q + 1][j + 1], reihen_[q][j + 1]))
+                    for j in range(2):
+                        plane.faces.new((oben_[q][j], oben_[q][j + 1], oben_[q + 1][j + 1], oben_[q + 1][j]))
+                for c_ in (0, 6):
+                    _teil(kante, bm_rohr([reihen_[q][c_].co.copy() for q in range(nb + 1)], 0.06, 6))
+                for dx in (-1.7, 1.7):                                  # Davits
+                    _teil(kante, bm_rohr([Vector((x + dx, sy * 3.55, zd + 3.3)), Vector((x + dx, sy * 3.55, zd + 5.7)), Vector((x + dx, sy * 3.9, zd + 6.2)), Vector((x + dx, sy * 4.55, zd + 6.3))], 0.07, 8))
+                    _teil(kante, bm_rohr([Vector((x + dx, sy * 4.55, zd + 6.3)), Vector((x + dx, sy * 4.55, zd + 4.7))], 0.025, 5))
+        bmesh.ops.recalc_face_normals(r, faces=r.faces)
+        obj_aus_bm(name + "Boote", r, M["boot"], glatt=True, parent=g)
+        obj_aus_bm(name + "BootPlane", plane, M["plane"], glatt=True, parent=g)
+        obj_aus_bm(name + "Davits", kante, M["holz"], glatt=True, parent=g)
         k = bmesh.new()                                                 # Lüfter + Deckgeschütze
         for (x, y) in ((13.4, 2.6), (13.4, -2.6), (-17.5, 2.2), (-17.5, -2.2)):
             _teil(k, bm_rohr([Vector((x, y, zd)), Vector((x, y, zd + 2.2)), Vector((x + 0.35, y, zd + 2.7)), Vector((x + 0.9, y, zd + 2.75))], 0.38, 12))
@@ -391,6 +609,13 @@ class Schiff:
             _teil(k, _verschiebe(bm_zyl(0.16, 0.12, 4.2, 10, 'X'), (x + d * 2.2, 0, zz + 1.7)))
         obj_aus_bm(name + "Lueftung", k, material, parent=g)
         self.schlote = [Vector((x - 1.05, 0, zd + 14.9)) for x in (-10.5, -3.6, 3.3)]
+        self.gestrichen = [o for o in g.children if o.type == 'MESH' and o.data.materials and o.data.materials[0] == material]
+
+    def anstrich(self, material):
+        if self.mat != material:
+            for o in self.gestrichen:
+                o.data.materials[0] = material
+            self.mat = material
 
     def setze(self, pos, dreh=0.0, t=0.0, wiegen=1.0):
         """pos = Mitte auf der Wasserlinie; dreh = Kurs (0 = Bug nach +x). Leichtes Stampfen und Rollen."""
@@ -400,70 +625,107 @@ class Schiff:
     def punkt(self, p):
         return Matrix.Translation(self.g.location) @ self.g.rotation_euler.to_matrix().to_4x4() @ Vector(p)
 
+    def wand(self, x, z, seite=1):
+        """Bordwand in Schiffskoordinaten: y an der Stelle x (−36 … 36), z (0,35 … Reling)."""
+        s = min(1.0, max(0.0, (x + SCHIFF_L / 2) / SCHIFF_L))
+        wd, ww = self.halb(s)
+        wd, ww, zd = max(wd, 0.05), max(ww, 0.04), self.dh(s)
+        prof = [(0.35, ww), (zd * 0.28, ww * 0.8 + wd * 0.2), (zd * 0.62, wd * 0.6 + ww * 0.4), (zd, wd)]
+        if z <= prof[0][0]:
+            return seite * prof[0][1]
+        for (z0, y0), (z1, y1) in zip(prof[:-1], prof[1:]):
+            if z <= z1:
+                return seite * (y0 + (y1 - y0) * (z - z0) / (z1 - z0))
+        return seite * prof[-1][1]
+
 
 class Bugwelle:
-    """Schaum: zwei Bugwellen-Keile und Kielwasser, flach auf dem Wasser (weiß, bewegt)."""
+    """Schaum am fahrenden Schiff: Bänder auf der Wasseroberfläche (folgen den Wellen) und Gischt am Bug."""
     def __init__(self, name, parent):
-        self.g = leer(name, parent)
+        self.g = leer(name)          # nicht am Schiff befestigt: Das Schiff rollt und stampft, der Schaum bleibt auf dem Wasser
+        self.mat = mat_schaum(name + "Mat")
+        self.baender = schiffsschaum(name, self.g, self.mat)
+        self.grund = []
+        for o in self.baender:
+            v = np.empty(len(o.data.vertices) * 3, np.float32)
+            o.data.vertices.foreach_get("co", v)
+            self.grund.append(v.reshape(-1, 3))
+        self.schiff = parent
         self.teile = []
         rr = random.Random(3)
-        for i in range(46):
-            b = bm_ico(1.0, 2)
-            for v in b.verts:
-                v.co.z *= 0.35
-            o = obj_aus_bm(name + "S", b, M["gischt"], glatt=True, parent=self.g)
-            self.teile.append((o, rr.random(), rr.choice((-1, 1)), rr.random(), i % 3 != 0))
+        for i in range(44):
+            o = obj_aus_bm(name + "S", bm_ico(1.0, 2), M["gischt"], glatt=True, parent=self.g)
+            self.teile.append((o, rr.random(), rr.choice((-1, 1)), rr.random(), rr.random()))
 
-    def setze(self, t, tempo=1.0):
-        for (o, ph, seite, zuf, bug) in self.teile:
-            a = (t * 0.55 * tempo + ph) % 1.0
-            if bug:      # vom Bug schräg nach hinten
-                x = SCHIFF_L / 2 - 0.5 - 30 * a
-                y = seite * (0.5 + 9.5 * a ** 0.8 + 0.6 * zuf)
-                r = 0.35 + 0.9 * math.sin(math.pi * min(1, a * 1.15 + 0.08)) * (0.6 + 0.7 * zuf)
-            else:        # Kielwasser
-                x = -SCHIFF_L / 2 - 1 - 40 * a
-                y = seite * (0.8 + 3.0 * zuf + 2.5 * a)
-                r = (1.5 - 1.3 * a) * (0.6 + 0.6 * zuf)
-            o.location = (x, y, 0.35)
-            o.scale = (r * 1.7, r, r * 0.8)
+    def setze(self, t, tempo=1.0, amp=0.3):
+        """Nach Schiff.setze aufrufen (braucht die Lage des Schiffs)."""
+        self.mat.node_tree.nodes["Lauf"].outputs[0].default_value = t * 11.0 * tempo
+        ort, w = self.schiff.location, self.schiff.rotation_euler[2]
+        self.g.location, self.g.rotation_euler = ort, (0, 0, w)
+        ca, sa = math.cos(w), math.sin(w)
+        for o, v in zip(self.baender, self.grund):
+            x, y = ort[0] + ca * v[:, 0] - sa * v[:, 1], ort[1] + sa * v[:, 0] + ca * v[:, 1]
+            z = amp * (0.5 * np.sin(0.28 * x + 0.9 * t) + 0.32 * np.sin(0.37 * y - 0.6 * t + 0.21 * x) + 0.18 * np.sin(0.7 * x + 0.5 * y + 1.6 * t))
+            q = v.copy()
+            q[:, 2] = z + WASSER + 0.07 - ort[2]
+            o.data.vertices.foreach_set("co", q.ravel())
+            o.data.update()
+        for (o, ph, seite, z1, z2) in self.teile:          # Gischt, die am Bug hochspritzt und zurückfällt
+            a = (t * 1.5 * tempo + ph) % 1.0
+            alt = a * 0.9
+            o.location = (SCHIFF_L / 2 - 0.3 - 7.5 * a * tempo, seite * (0.25 + (1.2 + 2.6 * z1) * a), 0.25 + (2.2 + 2.6 * z2) * alt - 4.2 * alt * alt)
+            r = (0.12 + 0.24 * z1) * min(1.0, a * 5) * (1 - max(0.0, a - 0.65) / 0.35)
+            o.scale = (r * 1.5, r, r)
 
 
 class Rauch:
-    """Rauchfahne aus weichen Kugeln: steigt, wächst, zieht mit dem Wind weg."""
-    def __init__(self, name, n=70, dunkel=True, seed=1):
+    """Rauchfahne aus vielen verschieden großen Ballen: quillt, wächst, zieht mit dem Wind weg."""
+    def __init__(self, name, n=90, dunkel=True, seed=1):
         self.g = leer(name)
         self.p = []
         rr = random.Random(seed)
         mats = M["rauch_d"] if dunkel else M["rauch_h"]
-        for i in range(n):
-            b = bm_ico(1.0, 2)
+        formen = []
+        for k in range(5):          # fünf verschiedene Wolkenballen, danach nur noch Kopien
+            b = bm_ico(1.0, 3)
             for v in b.verts:
-                v.co *= 1 + 0.09 * math.sin(v.co.x * 5 + i) * math.cos(v.co.y * 4 - i)
-            o = obj_aus_bm(name + "P", b, mats[i % 3], glatt=True, parent=self.g)
-            self.p.append((o, i / n, rr.uniform(-1, 1), rr.uniform(-1, 1)))
+                q = v.co * 1.7 + Vector((k * 7.1, 0, 0))
+                v.co *= 0.94 + 0.16 * noise.noise(q * 0.75) + 0.05 * noise.noise(q * 1.6)
+            o = obj_aus_bm(name + "F%d" % k, b, mats[k % 3], glatt=True, parent=self.g)
+            o.hide_render = True
+            formen.append(o)
+        for i in range(n):
+            o = bpy.data.objects.new(name + "P", formen[i % 5].data)
+            coll().objects.link(o)
+            o.parent = self.g
+            o.material_slots[0].link = 'OBJECT'
+            o.material_slots[0].material = mats[rr.randrange(3)]
+            self.p.append((o, (i + rr.random()) / n, rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-1, 1), rr.choice((0.62, 0.8, 1.0, 1.0, 1.25)), rr.uniform(0, 6.28)))
+        for o in formen:
+            bpy.data.objects.remove(o)
 
-    def setze(self, t, quelle, wind=(-5.5, 1.2, 0.0), steig=5.0, dauer=6.0, r0=1.25, r1=4.8, ab=None):
+    def setze(self, t, quelle, wind=(-5.5, 1.2, 0.0), steig=5.0, dauer=6.0, r0=1.1, r1=4.8, ab=None):
         """ab: Zeitpunkt, ab dem es raucht (vorher nichts)."""
-        for (o, ph, a, b) in self.p:
+        for (o, ph, a, b, c, gr, dr) in self.p:
             u = (t / dauer + ph) % 1.0
             alt = u * dauer
             if ab is not None and t - alt < ab:
                 o.scale = (0, 0, 0)
                 continue
-            r = (r0 + (r1 - r0) * u ** 0.8) * (0.85 + 0.2 * a)
-            if u > 0.86:
-                r *= max(0.0, (1 - u) / 0.14)
-            if u < 0.04:
-                r *= u / 0.04
-            o.location = (quelle[0] + wind[0] * alt + a * (0.3 + 1.8 * u), quelle[1] + wind[1] * alt + b * (0.3 + 1.8 * u), quelle[2] + wind[2] * alt + steig * (u ** 0.75) * dauer * 0.28)
-            o.scale = (r, r, r * 0.92)
-            o.rotation_euler = (a * 3 + u, b * 3, u * 2)
+            r = (r0 * 0.8 + (r1 - r0) * u ** 0.8) * gr
+            if u > 0.82:
+                r *= max(0.0, (1 - u) / 0.18)
+            if u < 0.03:
+                r *= u / 0.03
+            streu = 0.25 + (0.85 * r1) * u
+            o.location = (quelle[0] + wind[0] * alt + a * streu, quelle[1] + wind[1] * alt + b * streu, quelle[2] + wind[2] * alt + steig * (u ** 0.75) * dauer * 0.28 + 0.6 * c * streu)
+            o.scale = (r, r, r * 0.94)
+            o.rotation_euler = (dr + 0.5 * u * a, 0.6 * u * b, dr * 0.7 + 0.8 * u)
 
 
 # ======================= Hafen =======================
-SCHIFF_DU = (0.0, 8.7)          # deins liegt am Kai (Bug nach +x)
-SCHIFF_RIV = (-92.0, 8.7)       # das graue dahinter
+SCHIFF_DU = (0.0, 6.7)          # deins liegt am Kai (Bug nach +x), Bordwand 1,3 m vor der Kaikante
+SCHIFF_RIV = (-92.0, 6.7)       # das des Rivalen dahinter
 
 
 def lagerhaus(name, x, y, br=20.0, ti=16.0, h=8.5, mat=None, tor="#2f6f9e", dreh=math.pi, parent=None):
@@ -530,8 +792,7 @@ class Hafen:
         obj_aus_bm("KaiMauer", bm_box(420, 0.8, 8.0, (10, -0.4, -4.05)), M["kaimauer"], parent=g)
         obj_aus_bm("KaiKante", bm_box(420, 0.9, 0.25, (10, -0.45, 0.06)), M["beton"], parent=g)
         rr = random.Random(5)
-        for i in range(24):
-            x = -150 + i * 13.0
+        for x in (-150, -137, -124, -111, -98, -72.5, -59.5, -37, -26, -15, 13.4, 27, 40, 53, 66, 79, 92, 105, 118):
             obj_aus_bm("Poller", bm_lathe([(0.0, 0.0), (0.32, 0.0), (0.2, 0.2), (0.18, 0.55), (0.34, 0.68), (0.34, 0.82), (0.0, 0.9)], 16), M["eisen"], glatt=True, parent=g, loc=(x, -1.4, 0.1))
         farben = ["#2f6f9e", "#3f8f5a", "#c9402e", "#e0a030"]
         for i, x in enumerate((-128, -104, -80, -56, -32, -8, 16, 40, 64, 88, 112, 136)):
@@ -542,16 +803,16 @@ class Hafen:
             else:
                 lagerhaus("Lager%d" % i, x, -46, 21.0, 16.0, 8.0 + (i % 2) * 1.5, M["ziegel"] if i % 2 else M["ziegel2"], farben[i % 4], parent=g)
         for i, x in enumerate((-66, -20, 26, 72)):
-            l = WP.laterne("HLat%d" % i, x, -8.5)
+            l = WP.laterne("HLat%d" % i, x, -13.5)
             l.parent = g
         self.kraene = []
-        for (x, d) in ((-44.0, 1.9), (52.0, 1.25)):
-            k = WP.Kran("HKran%d" % len(self.kraene), x, -17, 30, 30, d)
+        for (x, y, d) in ((-74.0, -27, 3.6), (52.0, -19, 1.25)):
+            k = WP.Kran("HKran%d" % len(self.kraene), x, y, 30, 30, d)
             k.g.scale = (0.72, 0.72, 0.72)
             k.g.parent = g
             self.kraene.append(k)
         # Kisten, Fässer, Tauwerk
-        for (x, y, n) in ((-30, -12, 5), (34, -13, 6), (-62, -10, 4), (62, -11, 5), (12, -21, 6)):
+        for (x, y, n) in ((-30, -17, 5), (34, -17, 6), (-62, -18, 4), (62, -16, 5), (12, -22, 6)):
             for k in range(n):
                 s = rr.uniform(0.9, 1.4)
                 px, py, pz = x + rr.uniform(-2.2, 2.2), y + rr.uniform(-1.6, 1.6), 0.0
@@ -560,14 +821,14 @@ class Hafen:
                 o = obj_aus_bm("Kiste", bm_box(s, s, s, (0, 0, s / 2)), M["holz"], parent=g, loc=(px, py, pz), rot=(0, 0, rr.uniform(-0.4, 0.4)))
                 for zz in (0.12, 0.88):
                     obj_aus_bm("KisteL", bm_box(s + 0.04, s + 0.04, 0.1, (0, 0, zz * s)), M["rinde"], parent=o)
-        for (x, y) in ((-26, -9), (-25.1, -9.6), (30, -9.5), (31, -9.1), (66, -8.8)):
+        for (x, y) in ((-26, -15), (-25.1, -15.6), (30, -15.5), (31, -15.1), (66, -14.8)):
             obj_aus_bm("Fass", bm_lathe([(0.0, 0.0), (0.36, 0.0), (0.45, 0.3), (0.45, 0.8), (0.36, 1.1), (0.0, 1.1)], 20), M["terracotta"], glatt=True, parent=g, loc=(x, y, 0))
-        for (x, y) in ((-14, -3.2), (18, -3.0), (-70, -3.2)):
+        for (x, y) in ((-17, -2.6), (12, -2.6), (-70, -2.6), (31, -2.6)):
             for k in range(4):
-                obj_aus_bm("Tau", bm_torus(0.62 - 0.04 * k, 0.09, 28, 8), M["torte"], glatt=True, parent=g, loc=(x, y, 0.1 + k * 0.15))
+                obj_aus_bm("Tau", bm_torus(0.62 - 0.04 * k, 0.09, 28, 8), M["tau"], glatt=True, parent=g, loc=(x, y, 0.1 + k * 0.15))
         # Wimpelkette über den Kai (Farbe im Bild)
         for (xa, xb) in ((-66, -20), (-20, 26), (26, 72)):
-            pts = [Vector((xa + (xb - xa) * u, -8.5, 4.3 - 1.5 * math.sin(math.pi * u))) for u in np.linspace(0, 1, 24)]
+            pts = [Vector((xa + (xb - xa) * u, -13.5, 4.3 - 1.3 * math.sin(math.pi * u))) for u in np.linspace(0, 1, 24)]
             obj_aus_bm("Wimpelseil", bm_rohr(pts, 0.02, 4), M["eisen"], parent=g)
             for k in range(1, 23):
                 p = pts[k]
@@ -575,6 +836,33 @@ class Hafen:
                 b.faces.new([b.verts.new(q) for q in ((p.x - 0.28, p.y, p.z), (p.x + 0.28, p.y, p.z), (p.x, p.y, p.z - 0.6))])
                 obj_aus_bm("Wimpel", b, M["konfetti"][k % 5], parent=g)
         leuchtturm(120, 62).parent = g
+        # Land hinter der Stadt: Wiese, bewaldete Hügel in zwei Schichten, Kirchturm – damit hinter den Lagerhäusern kein Meer liegt
+        wiese = WP.mat_fern("HWiese", "#86b04a", "#6f9c3c")
+        wald = [WP.mat_fern("HWald0", "#5d8f3a", "#4a7d30"), WP.mat_fern("HWald1", "#7fa86a", "#6b9569")]
+        obj_aus_bm("Land", bm_box(3200, 1500, 1.0, (0, -90 - 750.0, -0.62)), wiese, parent=g)
+        for k in range(26):
+            reihe_ = k % 2
+            x = -900 + k * 72 + rr.uniform(-20, 20)
+            b = bm_ico(1.0, 3)
+            for v in b.verts:
+                v.co *= 1 + 0.22 * noise.noise(v.co * 2.0 + Vector((k * 3.3, 0, 0)))
+            o = obj_aus_bm("Huegel", b, wald[reihe_], glatt=True, parent=g, loc=(x, -240 - 170 * reihe_ + rr.uniform(-25, 25), -8))
+            o.scale = (rr.uniform(75, 120), rr.uniform(60, 90), rr.uniform(30, 48) + 26 * reihe_)
+        for i, x in enumerate((-116, -92, -44, -20, 28, 52, 76, 124)):       # zweite Häuserreihe schaut über die Lagerhäuser
+            h = WP.haus("HHint%d" % i, 18.0, etagen=4 + i % 2, farbe=i, laden=False)
+            h.parent = g
+            h.location, h.rotation_euler = (x, -80, 0), (0, 0, math.pi)
+        kt = leer("Kirche", g, loc=(-68, -92, 0))
+        obj_aus_bm("KTurm", bm_box(8, 8, 30, (0, 0, 15)), M["fassade"][1], parent=kt)
+        obj_aus_bm("KSpitze", _verschiebe(_dreh(bm_zyl(6.4, 0.05, 15, 4), math.pi / 4), (0, 0, 37.5)), M["zink"], parent=kt)
+        for s_ in (-1, 1):
+            obj_aus_bm("KUhr", _verschiebe(bm_zyl(2.1, 2.1, 0.3, 28, 'Y'), (0, s_ * 4.05, 24)), M["weiss"], parent=kt)
+            obj_aus_bm("KUhrZ", bm_box(0.3, 0.1, 1.6, (0, s_ * 4.25, 24.7)), M["schwarz"], parent=kt)
+            obj_aus_bm("KUhrZ", bm_box(1.2, 0.1, 0.3, (0.5, s_ * 4.25, 24)), M["schwarz"], parent=kt)
+        # Fender aus Tau zwischen Schiff und Kai
+        for x in list(range(-32, 34, 11)) + [-124 + 11 * k for k in range(7)]:
+            obj_aus_bm("Fender", bm_kugel(0.42, 14, 10, 1, 1, 1.5), M["tau"], glatt=True, parent=g, loc=(x, 0.42, -0.9))
+            obj_aus_bm("FenderT", bm_zyl(0.03, 0.03, 1.0, 6), M["tau"], parent=g, loc=(x, 0.42, 0.0))
         # Schild „TARNFARBEN-TEST“
         self.schild = leer("TestSchild", g, loc=(20, -4.2, 0))
         for s in (-1, 1):
@@ -585,15 +873,32 @@ class Hafen:
 
 
 class Malerbrett:
-    """Brett an zwei Tauen vor der Bordwand, darauf Farbeimer."""
-    def __init__(self, name="Malerbrett"):
+    """Brett an zwei Tauen vor der Bordwand, darauf Farbeimer. setze(…, oben): die Taue enden genau an der Reling (Welthöhe)."""
+    def __init__(self, name="Malerbrett", farben=(1, 0, 3, 2)):
         self.g = leer(name)
-        obj_aus_bm(name + "B", bm_box(3.6, 0.55, 0.09, (0, 0, -0.045)), M["holz"], parent=self.g)
+        for k in (-1, 1):
+            obj_aus_bm(name + "B", bm_box(3.7, 0.29, 0.07, (0, k * 0.155, -0.035)), M["holz"], parent=self.g)
+        self.taue = []
         for s in (-1, 1):
-            obj_aus_bm(name + "S", bm_zyl(0.035, 0.035, 9.0, 6), M["torte"], parent=self.g, loc=(s * 1.55, 0.18, 4.5))
-            obj_aus_bm(name + "K", bm_torus(0.12, 0.04, 14, 6, 'Y'), M["torte"], parent=self.g, loc=(s * 1.55, 0.05, 0.02))
-        for k, x in enumerate((-1.25, -0.8, 0.95, 1.3)):
-            eimer(name + "E%d" % k, M["farbe"][(1, 0, 3, 2)[k]], (x, 0.02, 0.0), self.g, 0.8)
+            obj_aus_bm(name + "Q", bm_box(0.12, 0.72, 0.09, (s * 1.6, 0, -0.11)), M["rinde"], parent=self.g)
+            o = obj_aus_bm(name + "S", bm_zyl(0.026, 0.026, 1.0, 8), M["tau"], glatt=True, parent=self.g, loc=(s * 1.6, 0.0, 0.0))
+            o.data.transform(Matrix.Translation((0, 0, 0.5)))
+            self.taue.append(o)
+            obj_aus_bm(name + "K", bm_torus(0.085, 0.035, 14, 6, 'Y'), M["tau"], glatt=True, parent=self.g, loc=(s * 1.6, 0.0, 0.05))
+        self.haken = []
+        for s in (-1, 1):
+            h = obj_aus_bm(name + "H", bm_box(0.1, 0.5, 0.06, (0, 0, 0)), M["eisen"], parent=self.g)
+            self.haken.append((h, s))
+        self.eimer = [eimer(name + "E%d" % k, M["farbe"][farben[k]], (x, 0.0, 0.0), self.g, 0.8) for k, x in enumerate((-1.3, -0.86, 0.98, 1.36))]
+
+    def setze(self, pos, oben, dreh=0.0, schwung=0.0, schiff_seite=1):
+        """schiff_seite: +1 = Bordwand liegt in +y (Kai-Seite des Schiffs), −1 = in −y (See-Seite)."""
+        self.g.location, self.g.rotation_euler = pos, (0, schwung, dreh)
+        h = max(0.2, oben - pos[2])
+        for o in self.taue:
+            o.scale = (1, 1, h)
+        for (o, s) in self.haken:
+            o.location = (s * 1.6, 0.2 * schiff_seite, h)
 
 
 class Zeitung2:
@@ -645,7 +950,17 @@ class UBoot:
             v.co.x, v.co.y, v.co.z = v.co.z, v.co.y, v.co.x
         obj_aus_bm(name + "Rumpf", b, M["uboot"], glatt=True, parent=g)
         d = bmesh.new()
-        _teil(d, bm_box(34, 1.7, 0.5, (0, 0, 2.55)))
+        dn = 20
+        kanten = []
+        for i in range(dn + 1):
+            x = -19.5 + 39.0 * i / dn
+            q = abs(x) / 19.5
+            br = 0.92 * (1 - q ** 3.0) + 0.06
+            zo = 2.85 - 0.75 * q ** 3.2
+            kanten.append([d.verts.new(pt) for pt in ((x, -br, 1.6), (x, -br, zo), (x, br, zo), (x, br, 1.6))])
+        for i in range(dn):
+            for j in range(3):
+                d.faces.new((kanten[i][j], kanten[i + 1][j], kanten[i + 1][j + 1], kanten[i][j + 1]))
         t = bm_zyl(1.0, 1.0, 3.2, 28)
         for v in t.verts:
             v.co.x *= 2.9
@@ -653,7 +968,9 @@ class UBoot:
         _teil(d, _verschiebe(t, (1.5, 0, 4.2)))
         _teil(d, bm_box(0.35, 3.6, 1.4, (-21.0, 0, 0)))
         _teil(d, bm_box(1.8, 0.3, 3.4, (-21.6, 0, 0)))
+        bmesh.ops.recalc_face_normals(d, faces=d.faces)
         obj_aus_bm(name + "Turm", d, M["uboot_d"], glatt=False, parent=g)
+        obj_aus_bm(name + "Streif", _verschiebe(bm_torus(2.38, 0.09, 56, 8, 'X'), (17.0, 0, 0)), M["torpedo"], glatt=True, parent=g).scale = (1, 0.985, 0.985)
         p = bmesh.new()
         _teil(p, _verschiebe(bm_zyl(0.13, 0.13, 4.4, 12), (2.4, 0, 7.6)))
         _teil(p, _verschiebe(bm_zyl(0.17, 0.17, 0.7, 14), (2.4, 0, 9.7)))
@@ -685,23 +1002,64 @@ class Torpedo:
             obj_aus_bm(name + "Ring", _verschiebe(bm_torus(0.425, 0.035, 24, 8, 'X'), (x, 0, 0)), M["schwarz"], parent=self.innen)
         for s in (-1, 1):
             text(name + "T", "ÜBUNG", 0.5, M["schwarz"], parent=self.innen, loc=(0.1, s * 0.425, 0.0), rot=(math.pi / 2, 0, 0 if s < 0 else math.pi), tiefe=0.005)
-        obj_aus_bm(name + "Bund", _verschiebe(bm_zyl(0.36, 0.4, 0.5, 20, 'X'), (2.15, 0, 0)), M["weiss"], glatt=True, parent=self.innen)
-        h = bm_kugel(0.62, 24, 16, 1.1, 0.95, 0.95)
+        self.faust = leer(name + "Faust", self.innen)          # Handschuh, fährt auf einer Feder vor
+        obj_aus_bm(name + "Bund", _verschiebe(bm_zyl(0.36, 0.4, 0.5, 20, 'X'), (2.15, 0, 0)), M["weiss"], glatt=True, parent=self.faust)
+        for x in (2.02, 2.28):
+            obj_aus_bm(name + "BundS", _verschiebe(bm_zyl(0.402, 0.402, 0.05, 20, 'X'), (x, 0, 0)), M["handschuh"], glatt=True, parent=self.faust)
+        h = bm_kugel(0.62, 28, 18, 1.1, 0.95, 0.95)
         for v in h.verts:
             if v.co.x > 0.35:
                 v.co.x = 0.35 + (v.co.x - 0.35) * 0.55
-        obj_aus_bm(name + "Hand", _verschiebe(h, (2.85, 0, 0)), M["handschuh"], glatt=True, parent=self.innen)
-        obj_aus_bm(name + "Daumen", _verschiebe(bm_kugel(0.27, 16, 10, 1.5, 0.85, 0.85), (2.85, 0.0, 0.62)), M["handschuh"], glatt=True, parent=self.innen)
+        obj_aus_bm(name + "Hand", _verschiebe(h, (2.85, 0, 0)), M["handschuh"], glatt=True, parent=self.faust)
+        obj_aus_bm(name + "Daumen", _verschiebe(bm_kugel(0.27, 16, 10, 1.5, 0.85, 0.85), (2.85, 0.0, 0.62)), M["handschuh"], glatt=True, parent=self.faust)
+        for z_ in (-0.16, 0.04, 0.24):                       # Fingerfalten
+            obj_aus_bm(name + "Falte", bm_rohr([Vector((3.2 - 0.02 * abs(k - 4), -0.42 + 0.105 * k, z_)) for k in range(9)], 0.014, 6), M["samt"], parent=self.faust)
+        pts = [Vector((0.02 + 0.98 * k / 90, 0.2 * math.cos(k * 2 * math.pi / 15), 0.2 * math.sin(k * 2 * math.pi / 15))) for k in range(91)]
+        self.feder = obj_aus_bm(name + "Feder", bm_rohr(pts, 0.035, 8), M["stahl_weiss"], glatt=True, parent=self.innen, loc=(1.92, 0, 0))
         for w in range(4):
             o = obj_aus_bm(name + "Fl", bm_box(0.5, 0.05, 0.55, (0, 0, 0.45)), M["schwarz"], parent=self.innen, loc=(-2.25, 0, 0), rot=(w * math.pi / 2 + math.pi / 4, 0, 0))
         self.schraube = leer(name + "S", self.innen, loc=(-2.7, 0, 0))
         for k in range(3):
             obj_aus_bm(name + "Bl", bm_box(0.06, 0.16, 0.42, (0, 0, 0.22)), M["gold"], parent=self.schraube, rot=(k * 2 * math.pi / 3, 0, 0))
 
-    def setze(self, pos, dreh=0.0, t=0.0, neig=0.0):
+    def setze(self, pos, dreh=0.0, t=0.0, neig=0.0, stoss=0.0, quetsch=1.0, gross=1.0):
+        """stoss: Handschuh so viele Meter vorgeschnellt; quetsch < 1: beim Aufprall gestaucht."""
         self.g.location, self.g.rotation_euler = pos, (0, -neig, dreh)
+        self.g.scale = (gross,) * 3
         self.innen.rotation_euler = (0.12 * math.sin(t * 3), 0, 0)
+        self.faust.location = (stoss + 1.9 * (1 - quetsch), 0, 0)
+        self.faust.scale = (quetsch, 1 + 0.5 * (1 - quetsch), 1 + 0.5 * (1 - quetsch))
+        self.feder.scale = (max(0.02, stoss), 1, 1)
         self.schraube.rotation_euler = (t * 25, 0, 0)
+
+
+class Schaumspur:
+    """Schaumband hinter einem Torpedo an der Wasseroberfläche."""
+    def __init__(self, name="Schaumspur"):
+        self.mat = mat_schaum(name + "Mat")
+        self.g = leer(name)
+        self.band = streifen(name + "B", [(-1.8 - 14.0 * i / 30, 0.0, 0.32 + 0.62 * (i / 30) ** 0.7) for i in range(31)], self.mat, self.g)
+        self.v = np.empty(len(self.band.data.vertices) * 3, np.float32)
+        self.band.data.vertices.foreach_get("co", self.v)
+        self.v = self.v.reshape(-1, 3)
+        rr = random.Random(12)
+        self.p = [(obj_aus_bm(name + "S", bm_ico(1.0, 2), M["gischt"], glatt=True, parent=self.g), i / 16, rr.uniform(-1, 1), rr.random()) for i in range(16)]
+
+    def setze(self, t, pos, dreh, laenge=14.0, gross=1.0, amp=0.3, tempo=10.0):
+        """pos: Torpedomitte (x, y, egal); laenge/gross strecken das Band."""
+        self.mat.node_tree.nodes["Lauf"].outputs[0].default_value = t * tempo
+        self.g.location, self.g.rotation_euler = (pos[0], pos[1], WASSER), (0, 0, dreh)
+        ca, sa = math.cos(dreh), math.sin(dreh)
+        vx, vy = self.v[:, 0] * laenge / 14.0 * 1.0, self.v[:, 1] * gross
+        x, y = pos[0] + ca * vx - sa * vy, pos[1] + sa * vx + ca * vy
+        q = np.stack([vx, vy, amp * (0.5 * np.sin(0.28 * x + 0.9 * t) + 0.32 * np.sin(0.37 * y - 0.6 * t + 0.21 * x) + 0.18 * np.sin(0.7 * x + 0.5 * y + 1.6 * t)) + 0.08], axis=1)
+        self.band.data.vertices.foreach_set("co", q.astype(np.float32).ravel())
+        self.band.data.update()
+        for (o, ph, a, k) in self.p:          # kleine Spritzer an der Schraube
+            u = (t * 2.2 + ph) % 1.0
+            o.location = (-2.6 * gross - 1.6 * u * gross, a * 0.45 * u * gross, 0.15 + gross * (1.5 * u - 1.7 * u * u) * (0.4 + 0.6 * k))
+            r = gross * (0.05 + 0.09 * k) * min(1.0, u * 6) * (1 - max(0.0, u - 0.6) / 0.4)
+            o.scale = (r * 1.4, r, r)
 
 
 class Blasen:
@@ -743,14 +1101,14 @@ class Periskop:
             b = bm_ico(1.0, 2)
             self.schaum.append((obj_aus_bm(name + "Sch", b, M["gischt"], glatt=True, parent=g), a))
 
-    def setze(self, pos, dreh, hoch, t):
-        """hoch: Höhe des Kopfes über dem Wasser (0 = untergetaucht)."""
+    def setze(self, pos, dreh, hoch, t, welle=0.0):
+        """hoch: Höhe des Kopfes über dem Wasser (0 = untergetaucht); welle: Wasserhöhe an dieser Stelle (Meer.hoehe)."""
         self.g.location = pos
         self.rohr.location = (0, 0, hoch - 0.9)
         self.rohr.rotation_euler = (0, 0, dreh)
         for i, (o, a) in enumerate(self.schaum):
             r = 0.42 + 0.1 * math.sin(t * 3 + i * 2)
-            o.location = (math.cos(a) * r, math.sin(a) * r, 0.02)
+            o.location = (math.cos(a) * r, math.sin(a) * r, welle + 0.03)
             s = 0.13 + 0.05 * math.sin(t * 4 + i * 1.7)
             o.scale = (s * 1.3, s * 1.3, s * 0.5) if hoch > 0.05 else (0, 0, 0)
 
@@ -761,18 +1119,29 @@ def WZbevel(ob, breite):
 
 
 class PeriskopMaske:
-    """Schwarze Blende mit rundem Ausschnitt, Fadenkreuz und Skala – klebt vor der Kamera."""
+    """Blick durchs Rohr: runder Ausschnitt, Messingring mit Nieten, Fadenkreuz und Skala – klebt vor der Kamera.
+    Petrolfarben statt schwarz (Farbregel: höchstens 3 % fast schwarze Bildpunkte)."""
     def __init__(self, name="Maske"):
         g = self.g = leer(name)
         n = 96
-        b = bmesh.new()
-        innen = [b.verts.new((math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n), 0)) for i in range(n)]
-        aussen = [b.verts.new((9 * math.cos(2 * math.pi * i / n), 9 * math.sin(2 * math.pi * i / n), 0)) for i in range(n)]
-        for i in range(n):
-            b.faces.new((innen[i], innen[(i + 1) % n], aussen[(i + 1) % n], aussen[i]))
-        obj_aus_bm(name + "B", b, M["maske"], parent=g)
-        rand = emission(name + "Rand", F("#27313a"), 1.0)
-        obj_aus_bm(name + "R", bm_torus(1.0, 0.022, 96, 6), rand, parent=g)
+
+        def ring(nm, r0, r1, m, z=0.0):
+            b = bmesh.new()
+            a_, b_ = ([b.verts.new((r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z)) for i in range(n)] for r in (r0, r1))
+            for i in range(n):
+                b.faces.new((a_[i], a_[(i + 1) % n], b_[(i + 1) % n], b_[i]))
+            return obj_aus_bm(name + nm, b, m, parent=g)
+        ring("Wand", 1.0, 9.0, M["maske"])
+        ring("W2", 1.17, 1.62, emission(name + "W2", F("#234b5b"), 1.0), 0.05)
+        ring("W3", 1.62, 1.66, emission(name + "W3", F("#142b36"), 1.0), 0.09)
+        ring("Messing", 1.0, 1.1, emission(name + "Mes", F("#d9a63a"), 1.0), 0.13)
+        ring("MessingD", 1.1, 1.15, emission(name + "MesD", F("#8f6420"), 1.0), 0.13)
+        ring("MessingI", 0.975, 1.0, emission(name + "MesI", F("#5d4115"), 1.0), 0.16)
+        nieten = bmesh.new()
+        for i in range(20):
+            a = 2 * math.pi * i / 20
+            _teil(nieten, _verschiebe(bm_zyl(0.035, 0.035, 0.02, 14), (1.39 * math.cos(a), 1.39 * math.sin(a), 0.12)))
+        obj_aus_bm(name + "Nieten", nieten, emission(name + "Niet", F("#d9a63a"), 1.0), parent=g)
         li = bmesh.new()
         for (sx, sy, px, py) in ((0.78, 0.008, 0.57, 0), (0.78, 0.008, -0.57, 0), (0.008, 0.78, 0, 0.57), (0.008, 0.78, 0, -0.57)):
             _teil(li, bm_box(sx, sy, 0.002, (px, py, 0.001)))
@@ -781,16 +1150,16 @@ class PeriskopMaske:
                 _teil(li, bm_box(0.007, 0.05 if k % 2 else 0.09, 0.002, (k * 0.11, 0, 0.001)))
         for k in (-3, -2, -1, 1, 2, 3):
             _teil(li, bm_box(0.05, 0.007, 0.002, (0, k * 0.2, 0.001)))
-        obj_aus_bm(name + "L", li, emission(name + "Linie", F("#10161c"), 1.0), parent=g)
+        obj_aus_bm(name + "L", li, emission(name + "Linie", F("#14202a"), 1.0), parent=g)
         for o in g.children_recursive:
             o.visible_shadow = False
             o.visible_diffuse = o.visible_glossy = False
 
-    def setze(self, kam, anteil=0.97):
+    def setze(self, kam, anteil=0.93, versatz=(0.0, 0.10)):
+        """anteil: Durchmesser des Ausschnitts als Anteil der Bildbreite; versatz: Verschiebung in Ausschnitt-Radien (Platz für Untertitel)."""
         d = 0.16
         s = anteil * d * (24.0 * 1080 / 1920 / 2) / kam.cd.lens
-        m = kam.ob.matrix_world if False else (Matrix.Translation(kam.ob.location) @ kam.ob.rotation_euler.to_matrix().to_4x4())
-        self.g.matrix_world = m @ Matrix.Translation((0, 0, -d)) @ Matrix.Diagonal((s, s, s, 1))
+        self.g.matrix_world = kam.matrix() @ Matrix.Translation((versatz[0] * s, versatz[1] * s, -d)) @ Matrix.Diagonal((s, s, s, 1))
 
 
 # ======================= Unterwasser =======================
@@ -916,11 +1285,12 @@ class Atelier:
     """Heller Raum: Drehtisch mit Schiffsmodell vor gemaltem Meer, Periskop auf Stativ, Regale mit bunten Modellen."""
     def __init__(self, modell_coll, varianten):
         g = self.g = leer("Atelier", loc=ATELIER)
-        wand, boden = pbr("AWand", F("#e9cf9f"), 0.9), pbr("ABoden", F("#b9824c"), 0.5)
+        wand, boden = pbr("AWand", F("#e9cf9f"), 0.9), pbr("ABoden", F("#a06f40"), 0.55)
         obj_aus_bm("ABodenK", bm_box(14, 14, 0.2, (0, 0, -0.1)), boden, parent=g)
         for k in range(14):
             obj_aus_bm("ADiele", bm_box(0.03, 14, 0.01, (-6.5 + k, 0, 0.005)), M["rinde"], parent=g)
         obj_aus_bm("AWandH", bm_box(14, 0.3, 6.0, (0, 5.5, 3.0)), wand, parent=g)
+        obj_aus_bm("AWandV", bm_box(14, 0.3, 6.0, (0, -6.9, 3.0)), wand, parent=g)
         for s in (-1, 1):
             obj_aus_bm("AWandS", bm_box(0.3, 14, 6.0, (s * 6.5, 0, 3.0)), wand, parent=g)
         obj_aus_bm("ADecke", bm_box(14, 14, 0.2, (0, 0, 6.1)), pbr("ADeckeM", F("#f3ead8"), 0.9, emission=F("#f3ead8"), estaerke=0.4), parent=g)
@@ -930,38 +1300,74 @@ class Atelier:
             for (sx, sz, px, pz) in ((2.8, 0.14, 0, 1.65), (2.8, 0.14, 0, -1.65), (0.14, 3.4, -1.35, 0), (0.14, 3.4, 1.35, 0), (0.08, 3.2, 0, 0), (2.6, 0.08, 0, 0.4)):
                 obj_aus_bm("AFenR", bm_box(sx, 0.16, sz, (x + px, 5.28, 3.4 + pz)), M["rahmen"], parent=g)
         li = bpy.data.lights.new("ALicht", 'AREA')
-        li.energy, li.size, li.color, li.use_shadow = 420, 9.0, (1.0, 0.95, 0.86), False
+        li.energy, li.size, li.color, li.use_shadow = 430, 9.0, (1.0, 0.96, 0.88), False
         lo = bpy.data.objects.new("ALicht", li)
         coll().objects.link(lo)
         lo.parent = g
         lo.location = (0, -1.0, 5.8)
         li2 = bpy.data.lights.new("ALicht2", 'AREA')
-        li2.energy, li2.size, li2.color = 160, 3.0, (1.0, 0.93, 0.82)
+        li2.energy, li2.size, li2.color = 260, 2.2, (1.0, 0.94, 0.84)
         lo2 = bpy.data.objects.new("ALicht2", li2)
         coll().objects.link(lo2)
         lo2.parent = g
         lo2.location, lo2.rotation_euler = (-4.0, -4.5, 5.0), (math.radians(42), 0, math.radians(-40))
+        li3 = bpy.data.lights.new("ALicht3", 'AREA')          # hellt die Rückwand auf
+        li3.energy, li3.size, li3.color, li3.use_shadow = 520, 5.0, (1.0, 0.96, 0.9), False
+        lo3 = bpy.data.objects.new("ALicht3", li3)
+        coll().objects.link(lo3)
+        lo3.parent = g
+        lo3.location, lo3.rotation_euler = (0.0, -6.3, 3.6), (math.radians(80), 0, 0)
+        # Beistelltisch mit fertigen Modellen
+        obj_aus_bm("ABeiT", bm_box(2.6, 0.9, 0.08, (-4.35, 4.3, 0.86)), M["holz"], parent=g)
+        for (x, y) in ((-5.5, 3.95), (-3.2, 3.95), (-5.5, 4.65), (-3.2, 4.65)):
+            obj_aus_bm("ABeiB", bm_box(0.09, 0.09, 0.82, (x, y, 0.41)), M["holz"], parent=g)
         # gemaltes Meer hinter dem Drehtisch
-        obj_aus_bm("ALeinH", bm_box(4.6, 0.08, 1.7, (0, 3.6, 2.35)), pbr("ALeinHM", F("#9fd6ee"), 0.9), parent=g)
-        obj_aus_bm("ALeinM", bm_box(4.6, 0.09, 0.62, (0, 3.59, 1.5)), pbr("ALeinMM", F("#2f86bd"), 0.9), parent=g)
-        for (x, z, r_) in ((-1.5, 2.8, 0.26), (-1.15, 2.9, 0.33), (-0.8, 2.78, 0.24), (1.3, 2.62, 0.22), (1.6, 2.72, 0.3)):
-            obj_aus_bm("AWolke", _verschiebe(bm_zyl(r_, r_, 0.1, 24, 'Y'), (x, 3.57, z)), M["weiss"], parent=g)
+        obj_aus_bm("ALeinH", bm_box(4.9, 0.08, 2.3, (0, 4.1, 2.75)), pbr("ALeinHM", F("#8fd2f2"), 0.9), parent=g)
+        obj_aus_bm("ALeinM", bm_box(4.9, 0.09, 0.8, (0, 4.09, 1.45)), pbr("ALeinMM", F("#2f86bd"), 0.9), parent=g)
+        for (x, z, r_) in ((-1.5, 3.2, 0.3), (-1.1, 3.32, 0.38), (-0.68, 3.18, 0.27), (1.2, 2.72, 0.24), (1.55, 2.84, 0.34), (1.95, 2.72, 0.24)):
+            obj_aus_bm("AWolke", _verschiebe(bm_zyl(r_, r_, 0.1, 24, 'Y'), (x, 4.07, z)), M["weiss"], parent=g)
         for s in (-1, 1):
-            obj_aus_bm("ALeinP", bm_box(0.12, 0.12, 3.3, (s * 2.35, 3.62, 1.65)), M["holz"], parent=g)
+            obj_aus_bm("ALeinP", bm_box(0.12, 0.12, 4.0, (s * 2.5, 4.12, 2.0)), M["holz"], parent=g)
         # Drehtisch
-        obj_aus_bm("ATisch", bm_box(3.4, 1.7, 0.12, (0, 2.4, 1.0)), M["holz"], parent=g)
-        for (x, y) in ((-1.5, 1.7), (1.5, 1.7), (-1.5, 3.1), (1.5, 3.1)):
+        obj_aus_bm("ATisch", bm_box(3.2, 3.0, 0.12, (0, 2.1, 1.0)), M["holz"], parent=g)
+        for (x, y) in ((-1.45, 0.75), (1.45, 0.75), (-1.45, 3.45), (1.45, 3.45)):
             obj_aus_bm("ATischB", bm_box(0.12, 0.12, 0.95, (x, y, 0.48)), M["holz"], parent=g)
-        obj_aus_bm("AMeerP", _verschiebe(bm_zyl(1.05, 1.05, 0.05, 48), (0, 2.4, 1.09)), pbr("AMeerM", F("#2f86bd"), 0.25), parent=g)
-        self.dreh = leer("ADreh", g, loc=(0, 2.4, 1.115))
+        self.mitte = Vector((0, 2.1, 1.115))
+        obj_aus_bm("AMeerR", _verschiebe(bm_zyl(1.42, 1.42, 0.05, 64), (0, 2.1, 1.075)), pbr("AMessing", F("#b07f2c"), 0.6), glatt=False, parent=g)
+        obj_aus_bm("AMeerP", _verschiebe(bm_zyl(1.36, 1.36, 0.06, 64), (0, 2.1, 1.08)), pbr("AMeerM", F("#2f86bd"), 0.3), parent=g)
+        for (b_, x, y) in (("N", 0.0, 1.17), ("O", 1.17, 0.0), ("S", 0.0, -1.17), ("W", -1.17, 0.0)):       # N liegt vom Periskop weg
+            text("AKomp" + b_, b_, 0.26, M["weiss"], parent=g, loc=(x, 2.1 + y, 1.114), tiefe=0.004)
+        st = bmesh.new()
+        for k in range(16):
+            a = k * math.pi / 8
+            if k % 4:
+                b = _dreh(bm_box(0.02, 0.13 if k % 2 == 0 else 0.07, 0.004, (0, 1.24, 0)), a)
+                _teil(st, _verschiebe(b, (0, 2.1, 1.114)))
+        obj_aus_bm("AStriche", st, M["weiss"], parent=g)
+        # Pfeile auf dem Teller: roter = Tipp des Königs, grüner = wohin das Modell wirklich fährt (Winkel im Uhrzeigersinn von Nord)
+        self.pfeile = {}
+        for (nm, m_) in (("tipp", "rot"), ("echt", "pfeil_gruen")):
+            pg = leer("APfeil" + nm, g, loc=(0, 2.1, 1.122))
+            (r0, r1, r2) = (0.2, 0.72, 1.0) if nm == "tipp" else (0.55, 0.98, 1.3)
+            b = bm_box(0.1, r1 - r0 + 0.02, 0.014, (0, (r0 + r1) / 2, 0))
+            sp = bmesh.new()
+            v = [sp.verts.new(q) for q in ((-0.2, r1, 0.0), (0.2, r1, 0.0), (0, r2, 0.0))]
+            sp.faces.new(v)
+            bmesh.ops.solidify(sp, geom=sp.faces[:], thickness=0.014)
+            _teil(b, sp)
+            obj_aus_bm("APf" + nm, b, M[m_], parent=pg)
+            if nm == "tipp":
+                schrift("APfWort", "TIPP", 0.2, M["zeichen_w"], pg, loc=(0.33, 0.62, 0.02), rot=(0, 0, math.radians(191.25)), rand=0.07)
+            self.pfeile[nm] = pg
+        self.dreh = leer("ADreh", g, loc=tuple(self.mitte))
         e = bpy.data.objects.new("AModell", None)
         e.instance_type, e.instance_collection = 'COLLECTION', modell_coll
         coll().objects.link(e)
         e.parent = self.dreh
-        e.scale = (0.026, 0.026, 0.026)
+        e.scale = (0.025, 0.025, 0.025)
         self.modelle = [e]
         # Periskop auf Stativ
-        self.peri = leer("APeri", g, loc=(0.0, -0.95, 0))
+        self.peri = leer("APeri", g, loc=(0.0, -0.75, 0))
         obj_aus_bm("APeriR", _verschiebe(bm_zyl(0.07, 0.07, 0.95, 16, 'Y'), (0, 0, 1.4)), M["gold"], glatt=True, parent=self.peri)
         obj_aus_bm("APeriE", _verschiebe(bm_zyl(0.11, 0.09, 0.22, 16, 'Y'), (0, -0.52, 1.4)), M["schwarz"], glatt=True, parent=self.peri)
         obj_aus_bm("APeriV", _verschiebe(bm_zyl(0.1, 0.12, 0.2, 16, 'Y'), (0, 0.52, 1.4)), M["schwarz"], glatt=True, parent=self.peri)
@@ -980,6 +1386,13 @@ class Atelier:
             e.scale = (0.0155,) * 3
             e.location = (-5.6 if i < 6 else 5.6, 0.0 + (i % 2) * 1.6, 1.04 + 0.9 * ((i % 6) // 2))
             e.rotation_euler = (0, 0, math.pi / 2 + (0.12 if i % 2 else -0.1))
+            self.modelle.append(e)
+        for i, (x, dr) in enumerate(((-4.95, 0.25), (-3.75, -0.2))):
+            e = bpy.data.objects.new("ABei%d" % i, None)
+            e.instance_type, e.instance_collection = 'COLLECTION', varianten[(i * 2 + 1) % len(varianten)]
+            coll().objects.link(e)
+            e.parent = g
+            e.scale, e.location, e.rotation_euler = (0.0155,) * 3, (x, 4.3, 0.92), (0, 0, dr)
             self.modelle.append(e)
         for k, (x, y) in enumerate(((-2.7, 1.2), (-2.35, 1.35), (2.6, 1.1), (2.95, 1.3))):
             eimer("AEimer%d" % k, M["farbe"][k], (x, y, 0.0), g, 1.0)
@@ -1020,7 +1433,7 @@ class Strand:
             for q in range(4):
                 st.faces.new((v[q][0], v[q][1], v[q + 1][1], v[q + 1][0]))
             obj_aus_bm("LStoff", st, M["rot"] if k % 2 else M["weiss"], parent=self.stuhl)
-        self.schirm = leer("Sonnenschirm", g, loc=(4.6, 6.2, h(4.6, 6.2)))
+        self.schirm = leer("Sonnenschirm", g, loc=(9.5, 7.0, h(9.5, 7.0)))
         obj_aus_bm("SchSt", _verschiebe(bm_zyl(0.05, 0.05, 3.2, 10), (0, 0, 1.6)), M["weiss"], parent=self.schirm)
         for k in range(10):
             a0, a1 = 2 * math.pi * k / 10, 2 * math.pi * (k + 1) / 10
@@ -1050,3 +1463,304 @@ class Moewe:
         self.g.location, self.g.rotation_euler = pos, (0, 0, dreh)
         for f, s in self.fl:
             f.rotation_euler = (s * (0.25 + 0.5 * math.sin(t * 9)), 0, 0)
+
+
+# ======================= Requisiten =======================
+def schrift(name, inhalt, gr, fuell, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), rand=0.07, rand_mat=None, serif=False):
+    """Comic-Schrift: helle Füllung mit dunklem Rand (lesbar vor jedem Hintergrund). Gibt den Halter zurück."""
+    g = leer(name, parent, loc=loc, rot=rot)
+    text(name + "F", inhalt, gr, fuell, parent=g, loc=(0, 0, 0.02 * gr), serif=serif)
+    r = text(name + "R", inhalt, gr, rand_mat or M["zeichen_s"], parent=g, loc=(0, 0, 0), serif=serif)
+    r.data.offset = rand * gr
+    return g
+
+
+class Pinsel:
+    """Malerpinsel am Stiel: Griff im Ursprung, Borsten nach +z, vorn frische Farbe."""
+    def __init__(self, name, laenge, farbe_mat, breite=0.34):
+        g = self.g = leer(name)
+        self.laenge = laenge
+        obj_aus_bm(name + "St", _verschiebe(bm_zyl(0.03, 0.022, laenge, 10), (0, 0, laenge / 2)), M["holz"], glatt=True, parent=g)
+        k = breite / 0.34
+        obj_aus_bm(name + "Z", bm_box(breite, 0.09 * k, 0.16 * k, (0, 0, laenge + 0.06 * k)), M["gold"], parent=g)
+        obj_aus_bm(name + "B", bm_box(breite * 0.96, 0.08 * k, 0.28 * k, (0, 0, laenge + 0.28 * k)), M["torte"], parent=g)
+        b = bm_box(breite * 1.0, 0.1 * k, 0.2 * k, (0, 0, laenge + 0.44 * k))
+        for v in b.verts:
+            if v.co.z > laenge + 0.44 * k:
+                v.co.x *= 0.82
+                v.co.y *= 0.4
+        obj_aus_bm(name + "F", b, farbe_mat, parent=g)
+
+    def setze(self, hand, richtung=(0, 0, 1), dreh=0.0):
+        """richtung: wohin die Borsten zeigen (Weltvektor), dreh: Drehung um den Stiel."""
+        q = Vector(richtung).normalized().to_track_quat('Z', 'Y')
+        self.g.location = hand
+        self.g.rotation_euler = (q @ Matrix.Rotation(dreh, 4, 'Z').to_quaternion()).to_euler()
+
+
+class Roller:
+    """Farbroller: Stiel von der Hand bis zur Bordwand, Rolle liegt an. Vier Farben zur Wahl."""
+    def __init__(self, name="Roller", mats=None):
+        g = self.g = leer(name)
+        self.stiel = obj_aus_bm(name + "St", _verschiebe(bm_zyl(0.024, 0.024, 1.0, 10), (0, 0, 0.5)), M["holz"], glatt=True, parent=g)
+        self.kopf = leer(name + "K", g)
+        obj_aus_bm(name + "Bue", bm_rohr([Vector((0, 0, -0.16)), Vector((0.29, 0, -0.16)), Vector((0.29, 0, 0.0)), Vector((0.2, 0, 0.0))], 0.014, 8), M["stahl_weiss"], glatt=True, parent=self.kopf)
+        self.rollen = [obj_aus_bm(name + "R%d" % i, bm_zyl(0.1, 0.1, 0.46, 22, 'X'), m, glatt=True, parent=self.kopf) for i, m in enumerate(mats or M["farbe"])]
+
+    def setze(self, hand, kontakt, farbe=0):
+        d = Vector(kontakt) - Vector(hand)
+        self.g.location = hand
+        self.g.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+        self.stiel.scale = (1, 1, max(0.05, d.length - 0.14))
+        self.kopf.location = (0, 0, d.length)
+        return [(o, i == farbe % len(self.rollen)) for i, o in enumerate(self.rollen)]
+
+
+class Tropfen:
+    """Spritzer (Farbe oder Wasser): fliegen im Bogen, laufend oder als einzelner Stoß ab t0."""
+    def __init__(self, name, n, mats, r=(0.03, 0.09), seed=3):
+        self.g = leer(name)
+        rr = random.Random(seed)
+        self.p = []
+        for i in range(n):
+            b = bm_ico(1.0, 2)
+            for v in b.verts:
+                v.co.z *= 1.25
+            o = obj_aus_bm(name + "T", b, mats[i % len(mats)], glatt=True, parent=self.g)
+            self.p.append((o, rr.random(), rr.uniform(0, 2 * math.pi), rr.uniform(0.25, 1.0), rr.uniform(0.45, 1.0), rr.uniform(*r)))
+
+    def aus(self):
+        for q in self.p:
+            q[0].scale = (0, 0, 0)
+
+    def setze(self, t, quelle, weite=1.6, hoch=2.4, dauer=0.8, t0=None, zug=(0, 0, 0), gross=1.0, schwer=9.0, streck=1.0):
+        for (o, ph, w, v, vz, r) in self.p:
+            if t0 is None:
+                alt = ((t / dauer + ph) % 1.0) * dauer
+            else:
+                alt = t - t0 - 0.12 * ph
+                if alt <= 0 or alt > dauer:
+                    o.scale = (0, 0, 0)
+                    continue
+            u = alt / dauer
+            v0 = Vector((math.cos(w) * v * weite + zug[0], math.sin(w) * v * weite + zug[1], vz * hoch + zug[2]))
+            o.location = Vector(quelle) + v0 * alt - Vector((0, 0, 0.5 * schwer * alt * alt))
+            k = r * gross * min(1.0, 0.4 + 6 * u) * (1.0 if u < 0.7 else (1 - u) / 0.3)
+            fl = v0 - Vector((0, 0, schwer * alt))
+            zieh = 1.0 + min(1.6, 0.16 * fl.length) * streck
+            if fl.length > 1e-3:
+                o.rotation_euler = fl.to_track_quat('Z', 'Y').to_euler()
+            o.scale = (k / math.sqrt(zieh), k / math.sqrt(zieh), k * zieh)
+
+
+class Sonnenscheibe:
+    """Große gemalte Sonne am Himmel mit weichem Hof, schaut immer zur Kamera."""
+    def __init__(self, name="SonneBild"):
+        self.g = leer(name)
+        def scheibe(r):
+            return bm_zyl(r, r, 0.001, 72)
+        o = obj_aus_bm(name + "K", scheibe(1.0), emission(name + "K", F("#fff6cf"), 1.0), parent=self.g)
+        m, nt, out = neues_mat(name + "Hof")
+        tc = N(nt, 'ShaderNodeTexCoord')
+        le = N(nt, 'ShaderNodeVectorMath', _operation='LENGTH')
+        L(nt, tc.outputs['Object'], le.inputs[0])
+        mr = N(nt, 'ShaderNodeMapRange', _interpolation_type='SMOOTHSTEP')
+        for k, v in (('From Min', 0.95), ('From Max', 3.4), ('To Min', 0.85), ('To Max', 0.0)):
+            mr.inputs[k].default_value = v
+        L(nt, le.outputs['Value'], mr.inputs['Value'])
+        em = N(nt, 'ShaderNodeEmission', Color=F("#ffe08a"), Strength=1.0)
+        tr = N(nt, 'ShaderNodeBsdfTransparent')
+        mx = N(nt, 'ShaderNodeMixShader')
+        L(nt, mr.outputs['Result'], mx.inputs['Fac'])
+        L(nt, tr.outputs[0], mx.inputs[1])
+        L(nt, em.outputs[0], mx.inputs[2])
+        L(nt, mx.outputs[0], out.inputs[0])
+        try:
+            m.surface_render_method = 'BLENDED'
+        except Exception:
+            pass
+        h = obj_aus_bm(name + "H", scheibe(3.4), m, parent=self.g, loc=(0, 0, -0.01))
+        for q in (o, h):
+            q.visible_shadow = q.visible_diffuse = q.visible_glossy = False
+
+    def setze(self, kam, zur_sonne, r=150.0, abstand=2600.0):
+        d = Vector(zur_sonne).normalized()
+        self.g.location = Vector(kam.pos) + d * abstand
+        self.g.rotation_euler = (-d).to_track_quat('Z', 'Y').to_euler()
+        self.g.scale = (r, r, r)
+
+
+class Zielgrafik:
+    """Erklärbild von oben: gestrichelter Kurs des Schiffs, Torpedobahn, Treffpunkt mit Kreuz und die Wörter JETZT / GLEICH."""
+    def __init__(self, name="Ziel", n=30):
+        self.g = leer(name)
+        self.kurs = [obj_aus_bm(name + "K", bm_box(1.5, 4.2, 0.2), M["zeichen_w"], parent=self.g) for _ in range(n)]
+        self.bahn = [obj_aus_bm(name + "B", bm_box(1.5, 3.6, 0.2), M["zeichen_g"], parent=self.g) for _ in range(n)]
+        self.kreuz = leer(name + "X", self.g)
+        for s in (-1, 1):
+            obj_aus_bm(name + "XS", bm_box(3.4, 20, 0.3, (0, 0, -0.1)), M["zeichen_s"], parent=self.kreuz, rot=(0, 0, s * math.pi / 4))
+            obj_aus_bm(name + "XR", bm_box(2.2, 18.6, 0.3, (0, 0, 0.25)), M["zeichen_r"], parent=self.kreuz, rot=(0, 0, s * math.pi / 4))
+        for (r0, r1, m, z) in ((12.4, 1.5, "zeichen_s", -0.15), (12.4, 0.85, "zeichen_r", 0.35)):
+            obj_aus_bm(name + "XK", _flach(bm_torus(r0, r1, 72, 8), 0.12), M[m], parent=self.kreuz, loc=(0, 0, z))
+        self.geist = leer(name + "Geist", self.g)
+        hb, ub, dk, halb, dh = _rumpf(n=24)
+        for q in (hb, ub, dk):
+            q.free()
+        b = bmesh.new()
+        rand_ = []
+        for i in range(41):
+            q = i / 40
+            rand_.append(Vector((-SCHIFF_L / 2 + SCHIFF_L * q, max(halb(q)[0], 0.05), 0)))
+        ring = rand_ + [Vector((v.x, -v.y, 0)) for v in reversed(rand_)]
+        b.faces.new([b.verts.new(v) for v in ring])
+        geist_m, nt, out = neues_mat(name + "GeistM")          # durchscheinend weiß, ohne Licht der Szene
+        mx = N(nt, 'ShaderNodeMixShader')
+        mx.inputs['Fac'].default_value = 0.38
+        L(nt, N(nt, 'ShaderNodeBsdfTransparent').outputs[0], mx.inputs[1])
+        L(nt, N(nt, 'ShaderNodeEmission', Color=(1, 1, 1, 1), Strength=1.0).outputs[0], mx.inputs[2])
+        L(nt, mx.outputs[0], out.inputs[0])
+        geist_m.surface_render_method = 'BLENDED'
+        obj_aus_bm(name + "GF", b, geist_m, parent=self.geist)
+        obj_aus_bm(name + "GR", _flach(bm_rohr(ring + [ring[0]], 0.55, 6), 0.3), M["zeichen_w"], parent=self.geist, loc=(0, 0, 0.1))
+        self.jetzt = schrift(name + "Jetzt", "JETZT", 9.0, M["zeichen_w"], self.g, rand=0.075)
+        self.gleich = schrift(name + "Gleich", "GLEICH", 9.0, M["zeichen_g"], self.g, rand=0.075)
+        for o in self.g.children_recursive:
+            o.visible_shadow = False
+            o.visible_diffuse = o.visible_glossy = False
+
+    @staticmethod
+    def strecke(teile, a, b, f, abstand=6.2, versatz=0.0, z=0.0):
+        """Striche von a nach b bis zum Anteil f; versatz lässt sie wandern."""
+        a, b = Vector(a), Vector(b)
+        d = b - a
+        w = math.atan2(-d.x, d.y)
+        d.normalize()
+        l_ = (b - a).length
+        for i, o in enumerate(teile):
+            q = i * abstand + (versatz % abstand) + 2.0
+            if q > l_ * f:
+                o.scale = (0, 0, 0)
+                continue
+            p_ = a + d * q
+            o.location, o.rotation_euler, o.scale = (p_.x, p_.y, a.z + z), (0, 0, w), (1, 1, 1)
+
+
+def _flach(b, k):
+    for v in b.verts:
+        v.co.z *= k
+    return b
+
+
+class Knall:
+    """Comic-Stern mit Wort, schaut zur Kamera (für den Treffer mit dem Boxhandschuh)."""
+    def __init__(self, name, wort):
+        self.g = leer(name)
+        def stern(r0, r1, n=13, z=0.0, seed=1):
+            rr = random.Random(seed)
+            b = bmesh.new()
+            m_ = b.verts.new((0, 0, z))
+            v = []
+            for i in range(2 * n):
+                r = (r1 * rr.uniform(0.88, 1.12)) if i % 2 == 0 else r0
+                v.append(b.verts.new((r * 1.15 * math.cos(math.pi * i / n), r * math.sin(math.pi * i / n), z)))
+            for i in range(2 * n):
+                b.faces.new((m_, v[i], v[(i + 1) % (2 * n)]))
+            return b
+        obj_aus_bm(name + "S0", stern(0.78, 1.14, z=-0.03), M["zeichen_s"], parent=self.g)
+        obj_aus_bm(name + "S1", stern(0.72, 1.06, z=-0.02), M["zeichen_r"], parent=self.g)
+        obj_aus_bm(name + "S2", stern(0.56, 0.84, z=-0.01), M["zeichen_g"], parent=self.g)
+        schrift(name + "W", wort, 0.46, M["zeichen_w"], self.g, loc=(0, 0, 0.0), rand=0.08)
+        for o in self.g.children_recursive:
+            o.visible_shadow = False
+            o.visible_diffuse = o.visible_glossy = False
+
+    def setze(self, pos, kam, gross, neig=0.12):
+        d = Vector(kam.pos) - Vector(pos)
+        q = d.to_track_quat('Z', 'Y') @ Matrix.Rotation(neig, 4, 'Z').to_quaternion()
+        self.g.location, self.g.rotation_euler, self.g.scale = pos, q.to_euler(), (max(gross, 1e-4),) * 3
+
+
+class Rabattschild:
+    """Holzschild am Pfahl: VERSICHERUNG / RABATT! (ohne Zahl – die Höhe des Nachlasses ist nicht belegt)."""
+    def __init__(self, name="Rabatt"):
+        g = self.g = leer(name)
+        obj_aus_bm(name + "Pf", bm_box(0.12, 0.12, 2.5, (0, 0.09, 1.25)), M["holz"], parent=g)
+        obj_aus_bm(name + "Rand", bm_box(2.2, 0.07, 1.06, (0, 0.0, 2.35)), M["rot"], parent=g)
+        obj_aus_bm(name + "Tafel", bm_box(2.06, 0.08, 0.92, (0, -0.01, 2.35)), M["weiss"], parent=g)
+        text(name + "T1", "VERSICHERUNG", 0.2, M["tinte"], parent=g, loc=(0, -0.06, 2.63), rot=(math.pi / 2, 0, 0), tiefe=0.004)
+        text(name + "T2", "RABATT!", 0.44, M["rot"], parent=g, loc=(0, -0.06, 2.24), rot=(math.pi / 2, 0, 0), tiefe=0.006)
+
+
+def kielwasser(name, parent=None, seed=1):
+    """Schaumbänder für ferne Schiffe (feste Fläche knapp über dem Wasser)."""
+    if "schaum_fern" not in M:
+        M["schaum_fern"] = mat_schaum("SchaumFern")
+    teile = schiffsschaum(name, parent, M["schaum_fern"])
+    for o in teile:
+        o.location.z = 0.52
+    return teile
+
+
+def rauchfahne(name, schlote, parent=None, seed=1, laenge=34.0):
+    """Feste helle Rauchfahne für ferne Schiffe (ein Netz): aus dem mittleren Schornstein, unregelmäßige Ballen."""
+    rr = random.Random(seed)
+    b = bmesh.new()
+    s_ = schlote[1]
+    n = 34
+    for i in range(n):
+        u = (i + rr.random()) / n
+        k = bm_ico(1.0, 2)
+        r = (0.75 + 2.3 * u ** 0.8) * rr.uniform(0.55, 1.15) * (1 if u < 0.75 else 1 - 0.7 * (u - 0.75) / 0.25)
+        for v in k.verts:
+            v.co *= r * (0.82 + 0.42 * abs(noise.noise(v.co * 1.7 + Vector((i, seed, 0)))))
+        st = 0.3 + 2.6 * u
+        _teil(b, _verschiebe(k, (s_.x - laenge * u + rr.uniform(-1, 1) * st * 0.6, s_.y + rr.uniform(-1, 1) * st, s_.z + 0.4 + 5.5 * u ** 0.7 + rr.uniform(-1, 1) * st * 0.6)))
+    return obj_aus_bm(name, b, M["rauch_fern"], glatt=True, parent=parent)
+
+
+def modell(name, material, fahrt=False, seed=1):
+    """Schiff als eigene Sammlung für Kopien (Modelle im Atelier, Geleitzug). Gibt die Sammlung zurück."""
+    c = bpy.data.collections.new(name)
+    alt = AKTIV["coll"]
+    AKTIV["coll"] = c
+    s_ = Schiff(name, material, einfach=True)
+    if fahrt:
+        kielwasser(name + "Kiel", s_.g, seed)
+        rauchfahne(name + "Fahne", s_.schlote, s_.g, seed)
+    AKTIV["coll"] = alt
+    return c
+
+
+class Zirkusdach:
+    """Was der Admiral sieht: rot-weißes Zeltdach mit Wimpel, ploppt auf den Aufbau des Schiffs."""
+    def __init__(self, name="Zirkus", r=6.2, h=5.2, n=16):
+        g = self.g = leer(name)
+        for k in range(n):
+            a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+            b = bmesh.new()
+            prof = [(0.25, h), (r * 0.42, h * 0.5), (r * 0.78, h * 0.2), (r, 0.0)]       # durchhängende Zeltbahn
+            v = [(b.verts.new((q * math.cos(a0), q * math.sin(a0), z)), b.verts.new((q * math.cos(a1), q * math.sin(a1), z))) for (q, z) in prof]
+            for i in range(3):
+                b.faces.new((v[i][0], v[i + 1][0], v[i + 1][1], v[i][1]))
+            am = (a0 + a1) / 2                                                           # Zacken am Rand
+            u = [b.verts.new((r * math.cos(a0), r * math.sin(a0), 0)), b.verts.new((r * math.cos(a1), r * math.sin(a1), 0)), b.verts.new((r * 0.985 * math.cos(am), r * 0.985 * math.sin(am), -1.0))]
+            b.faces.new(u)
+            obj_aus_bm(name + "B", b, M["rot"] if k % 2 else M["weiss"], parent=g)
+        obj_aus_bm(name + "M", _verschiebe(bm_zyl(0.12, 0.09, 2.6, 12), (0, 0, h + 1.2)), M["gold"], glatt=True, parent=g)
+        obj_aus_bm(name + "K", _verschiebe(bm_kugel(0.24, 16, 10), (0, 0, h + 2.6)), M["gold"], glatt=True, parent=g)
+        f = bmesh.new()
+        f.faces.new([f.verts.new(p) for p in ((0, 0, h + 2.4), (0, 0, h + 1.3), (2.1, 0, h + 1.85))])
+        self.fahne = obj_aus_bm(name + "F", f, M["gelb_schrift"], parent=g)
+
+
+class Klecks:
+    """Einzelner dicker Farbtropfen, der dem Admiral auf die Mütze fällt."""
+    def __init__(self, name="Klecks", mat_=None):
+        b = bm_kugel(0.075, 18, 12)
+        for v in b.verts:
+            if v.co.z > 0:
+                v.co.z *= 1.9
+                f = 1 - (v.co.z / 0.1425) * 0.85
+                v.co.x *= f
+                v.co.y *= f
+        self.g = obj_aus_bm(name, b, mat_ or M["farbe"][3], glatt=True)
