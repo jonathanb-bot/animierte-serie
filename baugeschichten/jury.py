@@ -107,7 +107,7 @@ def lauf(*a, **kw):
 
 def klein(video, ziel, breite=540, rate="900k", dauer=None):
     """Kleine Fassung zum Verschicken an die Prüfer."""
-    lauf("ffmpeg", "-y", "-loglevel", "error", "-i", str(video), *(["-t", str(dauer)] if dauer else []), "-vf", "scale=%d:-2" % breite, "-c:v", "libx264", "-preset", "veryfast",
+    lauf("ffmpeg", "-y", "-loglevel", "error", "-i", str(video), *(["-t", str(dauer)] if dauer else []), "-vf", "scale=%d:-2,tpad=stop_mode=clone:stop_duration=0.5" % breite, "-c:v", "libx264", "-preset", "veryfast",      # letztes Bild kurz halten: sonst sehen die Prüfer dort ein zerrissenes Bild (Übertragung, nicht im Video)
          "-b:v", rate, "-maxrate", rate, "-bufsize", "1800k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(ziel))
     return ziel
 

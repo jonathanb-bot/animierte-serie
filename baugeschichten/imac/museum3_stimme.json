@@ -1,7 +1,7 @@
 {
  "durchgehend": true,
  "datei": "stimme_spur.flac",
- "dauer": 84.705,
+ "dauer": 83.975,
  "zeilen": [
   {
    "einstellung": 1,
@@ -526,41 +526,41 @@
    "einstellung": 9,
    "text": "Warum hängt mein Klo an der Fassade?!",
    "start": 22.42,
-   "dauer": 2.36,
+   "dauer": 1.96,
    "woerter": [
     [
      0.0,
-     0.44,
+     0.4,
      "Warum"
     ],
     [
-     0.44,
-     0.82,
+     0.4,
+     0.68,
      "hängt"
     ],
     [
+     0.68,
      0.82,
-     1.0,
      "mein"
     ],
     [
-     1.0,
-     1.46,
+     0.82,
+     1.22,
      "Klo"
     ],
     [
-     1.46,
-     1.64,
+     1.22,
+     1.38,
      "an"
     ],
     [
-     1.64,
-     1.76,
+     1.38,
+     1.5,
      "der"
     ],
     [
-     1.76,
-     2.36,
+     1.5,
+     1.96,
      "Fassade?!"
     ]
    ]
@@ -568,7 +568,7 @@
   {
    "einstellung": 10,
    "text": "Ganz ruhig, Chef, das ist nur das Wasser. Ist doch grün!",
-   "start": 25.15,
+   "start": 24.69,
    "dauer": 3.04,
    "woerter": [
     [
@@ -631,7 +631,7 @@
   {
    "einstellung": 11,
    "text": "Gegenüber baut die Konkurrenz nämlich einen Palast aus Marmor,",
-   "start": 28.63,
+   "start": 28.17,
    "dauer": 2.4,
    "woerter": [
     [
@@ -684,7 +684,7 @@
   {
    "einstellung": 12,
    "text": "und da sind alle Rohre schön brav in der Wand versteckt.",
-   "start": 31.03,
+   "start": 30.57,
    "dauer": 2.7,
    "woerter": [
     [
@@ -747,7 +747,7 @@
   {
    "einstellung": 13,
    "text": "Eine Ölraffinerie! Mitten in Paris!",
-   "start": 33.93,
+   "start": 33.47,
    "dauer": 4.3,
    "woerter": [
     [
@@ -780,7 +780,7 @@
   {
    "einstellung": 14,
    "text": "Und natürlich wird der Palast auch noch zuerst fertig, mit Konfetti, mit Torte, mit allem.",
-   "start": 39.11,
+   "start": 38.65,
    "dauer": 4.24,
    "woerter": [
     [
@@ -863,7 +863,7 @@
   {
    "einstellung": 15,
    "text": "Und dein Museum? Das nennt die Zeitung nur noch: die Rohrfabrik.",
-   "start": 43.87,
+   "start": 43.41,
    "dauer": 3.36,
    "woerter": [
     [
@@ -926,7 +926,7 @@
   {
    "einstellung": 16,
    "text": "Aber dann kommt die Kunst. Und die Kunst ist ein zwölf Meter langer Wal.",
-   "start": 47.49,
+   "start": 47.03,
    "dauer": 4.08,
    "woerter": [
     [
@@ -1004,7 +1004,7 @@
   {
    "einstellung": 17,
    "text": "Blöd für den Palast, denn der Wal passt nicht zwischen die Säulen.",
-   "start": 51.89,
+   "start": 51.43,
    "dauer": 2.6,
    "woerter": [
     [
@@ -1072,7 +1072,7 @@
   {
    "einstellung": 18,
    "text": "Und es kommt noch besser: Im Winter platzt da drüben ein Wasserrohr, in der Wand, genau hinter dem teuersten Bild.",
-   "start": 54.65,
+   "start": 54.19,
    "dauer": 4.94,
    "woerter": [
     [
@@ -1180,7 +1180,7 @@
   {
    "einstellung": 19,
    "text": "Also müssen sie den ganzen schönen Marmor aufstemmen und den Laden dichtmachen.",
-   "start": 59.93,
+   "start": 59.47,
    "dauer": 2.88,
    "woerter": [
     [
@@ -1248,7 +1248,7 @@
   {
    "einstellung": 20,
    "text": "Bei dir platzt auch ein Rohr, also machst du auch dicht. Nee, Spaß!",
-   "start": 63.37,
+   "start": 62.91,
    "dauer": 2.86,
    "woerter": [
     [
@@ -1321,7 +1321,7 @@
   {
    "einstellung": 21,
    "text": "Du stellst einfach eine Leiter an die Wand, schraubst kurz dran rum, und drinnen merkt es kein Mensch.",
-   "start": 66.53,
+   "start": 66.07,
    "dauer": 3.6,
    "woerter": [
     [
@@ -1419,7 +1419,7 @@
   {
    "einstellung": 22,
    "text": "Und weil innen kein einziges Rohr im Weg ist, hast du auf jeder Etage einen riesigen Saal, da passt sogar der Wal rein.",
-   "start": 70.45,
+   "start": 69.97,
    "dauer": 5.179,
    "woerter": [
     [
@@ -1542,7 +1542,7 @@
   {
    "einstellung": 23,
    "text": "Dein Chef hat plötzlich wieder eine ganz normale Farbe.",
-   "start": 75.879,
+   "start": 75.399,
    "dauer": 2.325,
    "woerter": [
     [
@@ -1595,7 +1595,7 @@
   {
    "einstellung": 24,
    "text": "Glückwunsch, du genialer Spinner: Du hast gerade das Centre Pompidou in Paris entworfen.",
-   "start": 78.454,
+   "start": 77.974,
    "dauer": 3.835,
    "woerter": [
     [
@@ -1668,7 +1668,7 @@
   {
    "einstellung": 25,
    "text": "Und jetzt folg mir, sonst wird dein Chef wieder lila.",
-   "start": 82.539,
+   "start": 82.059,
    "dauer": 1.916,
    "woerter": [
     [
@@ -1724,5 +1724,10 @@
    ]
   }
  ],
- "geschaetzt_ab": 22
+ "geschaetzt": [
+  22,
+  23,
+  24,
+  25
+ ]
 }
