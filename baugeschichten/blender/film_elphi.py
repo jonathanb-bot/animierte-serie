@@ -618,6 +618,7 @@ def bauen():
     tube_set(M, gruppe("tube", (0, 0, 3000)), A)
     # ---- Rechnung ----
     rechnung_set(M, gruppe("rechnung"), A)
+    steg_bauen(M, gruppe("steg"))
     A["T"] = FILM.T
     return sc, A
 
@@ -677,7 +678,7 @@ def schnitt(M, g, A):
     pn = pz.mesh("PfahlN", [M["pfahlneu"]])
     A["pfaehle_neu"] = []
     for i in range(25):
-        A["pfaehle_neu"].append(viele("PfaehleNeu%d" % i, pn, [(-57.6 + 4.8 * i + (j % 2) * 0.6, -18.8 + 6.4 * j, 0, 0, 1.0) for j in range(6)], parent=g))
+        A["pfaehle_neu"].append(viele("PfaehleNeu%d" % i, pn, [(-57.6 + 4.8 * i + (j % 2) * 0.6, -12.8 + 6.4 * j, 0, 0, 1.0) for j in ((0, 2, 4) if i % 2 else (0, 1, 3))], parent=g))
     # Lagerhaus im Schnitt: Rückwand, Decken, Säcke
     hz = Netz()
     hz.quader(-86, 86, -20, 23.5, -1.6, 0.0, 2, 2, 2)
@@ -1357,7 +1358,7 @@ def rechnung_set(M, g, A):
 
 
 # ======================= Zeit =======================
-ALLE = ["speicher", "krone", "haken", "schlamm", "schnitt", "fuessler", "kuerbis", "loeffel", "scheibe", "schiff", "nadel", "saal", "wand", "tube", "schacht", "rechnung", "dich", "feuerwerk"]
+ALLE = ["speicher", "krone", "haken", "schlamm", "schnitt", "fuessler", "kuerbis", "loeffel", "scheibe", "schiff", "nadel", "saal", "wand", "tube", "schacht", "rechnung", "dich", "feuerwerk", "steg"]
 
 
 def an(A, *namen):
@@ -1379,7 +1380,7 @@ def krone_stellen(A, bau=1.0, dach=0.0, sued=True, details=1.0, dach_da=True):
     zeig(k["dach"], dach_da)
 
 
-def biegen(ob, tiefe, sattel, bissen=0.0, rand=0.0):
+def biegen(ob, tiefe, sattel, bissen=0.0, rand=0.0, hoch=1.0):
     """Scheibe wölben: tiefe = Bauch nach vorn, sattel = Chips-Form (Sattelfläche), rand = 0…1: Ober- und Unterkante biegen sich mit."""
     n = 28
     co = np.empty((29 * 29, 3), np.float32)
@@ -1387,7 +1388,7 @@ def biegen(ob, tiefe, sattel, bissen=0.0, rand=0.0):
     for j in range(n + 1):
         for k in range(n + 1):
             u, v = k / n - 0.5, j / n - 0.5
-            y = -tiefe * math.cos(math.pi * u) * (rand + (1 - rand) * math.cos(math.pi * v)) + sattel * (2.6 * u * u - 2.6 * v * v)
+            y = -tiefe * math.cos(math.pi * u) * (rand + (1 - rand) * math.cos(math.pi * v)) + sattel * hoch * (2.6 * u * u - 2.6 * v * v)
             f = 1.0
             if sattel > 0:           # Ecken rund ziehen
                 r = math.hypot(u, v) / 0.5
@@ -1579,14 +1580,17 @@ def zustand(A, t):
             s2 = feder(anteil(t, ch - 0.3, ch + 0.05))
             chip = t > ch - 0.2
             wob = 0.05 * math.sin(t * 9) * (1 - bieg)
-            gi = biegen(B["Chip"] if chip else B["Glasscheibe"], (0.75 if chip else 1.35) * bieg * (1 - 0.75 * s2 * chip) + wob, 1.0 * s2 if chip else 0.0, rand=0.0 if chip else 0.72)
+            gi = biegen(B["Chip"] if chip else B["Glasscheibe"], (0.75 if chip else 1.35) * bieg * (1 - 0.75 * s2 * chip) + wob, 1.0 * s2 if chip else 0.0, rand=0.0 if chip else 0.72, hoch=1.5 if chip else 1.0)
             zeig(B["Chip"], chip)
             zeig(B["Glasscheibe"], not chip)
             zeig(B["rahmen"], not chip)
             if not chip:
                 rahmen_setzen(B["rahmen"], gi)
             B["scheibe"].location = (-0.9 * glatt(anteil(t, W(5, "wie") - 0.2, W(5, "wie") + 0.25)), 0, 4.4 + 0.12 * math.sin(t * 2.2))
-            B["scheibe"].rotation_euler = (0.05 * math.sin(t * 1.7), 0, 0.35 * math.sin((t - kr) * 1.5 + 0.4) + (0.25 if chip else 0.42 * bieg))
+            B["scheibe"].rotation_euler = (0.05 * math.sin(t * 1.7), 0, 0.35 * math.sin((t - kr) * 1.5 + 0.4) + 0.42 * bieg)
+            if chip:                       # dreht sich in die Dreiviertel-Ansicht, damit man die Chips-Form sieht
+                z = glatt(anteil(t, ch - 0.2, ch + 0.34))
+                B["scheibe"].rotation_euler = (mischen(0.0, 1.13, z), mischen(0.0, 0.20, z), mischen(0.60, 0.14, z) + 0.14 * math.sin((t - ch) * 2.2))
             q = feder(anteil(t, W(5, "wie") - 0.05, W(5, "wie") + 0.3))
             B["dose"].scale = (max(0.02, q),) * 3
             FAHRT["scheibe"].setze(K, t)
@@ -1613,7 +1617,7 @@ def zustand(A, t):
             zeig(wagen, q > 0)
             for k, o in enumerate(B["preise"]):         # rechts erst, wenn der Wagen liegt
                 f = feder(anteil(t, S(6), S(6) + 0.3) if k == 0 else anteil(t, au + 0.16, au + 0.46))
-                o.scale = (max(0.02, f),) * 3
+                o.scale = (1.45 * max(0.02, f),) * 3
                 zeig(o, f > 0.02)
             FAHRT[6].setze(K, t)
         else:
@@ -1805,14 +1809,14 @@ def zustand(A, t):
         v = 1.9
         s_t = t - S(11)
         for o, k, r in Q["stufen"]:
-            s = ((k * 0.445 + r * v * t) % 84.5) - 1.5
+            s = ((k * 0.445 + v * t) % 84.5) - 1.5
             y, z, w = Q["weg"](s)
             o.location.y, o.location.z = y, z + 0.06
         for o, r, s0 in Q["gaeste"]:
-            s = (s0 + r * v * t) % 80
+            s = (s0 + 1.55 * v * t) % 80                     # rechts gehen sie auf der fahrenden Treppe auch noch hoch
             y, z, w = Q["weg"](s)
-            o.location = (-1.41 if r > 0 else 1.41, y, z + 0.06)
-            o.rotation_euler = (0, 0, math.pi if r > 0 else 0)
+            o.location = (1.41, y, z + 0.06 + 0.05 * abs(math.sin(t * 7 + s0)))
+            o.rotation_euler = (0, 0, math.pi)
         s = 7.5 + v * s_t
         for o, ds in Q["mitfahrer"]:           # stehen vor dir auf der Treppe und fahren mit
             y, z, w = Q["weg"](s + ds - 7.5)
@@ -1829,9 +1833,9 @@ def zustand(A, t):
             FAHRT["schacht"].setze(K, t)
         else:
             if staunt:
-                k0 = s - 6.0 + 1.3 * glatt(anteil(t, t2, S(12)))
+                k0 = s - 4.9 - 0.9 * glatt(anteil(t, t2, S(12)))
             else:
-                k0 = s - 8.2 + 3.4 * glatt(anteil(t, S(11), t1))
+                k0 = s - 5.0 - 1.9 * glatt(anteil(t, S(11), t1))
             ky, kz, kw = Q["weg"](max(-3.0, k0))
             zy, zz, _ = Q["weg"](s + (14 if staunt else 9))
             K.setze((g.x - (0.85 if staunt else 0.35), g.y + ky, g.z + kz + (2.2 if staunt else 2.5)), (g.x - (0.95 if staunt else 0.75), g.y + zy, g.z + zz + (2.0 if staunt else 1.6)), 22)
@@ -1842,7 +1846,7 @@ def zustand(A, t):
         plaza = True
         Q = A["bon"]
         u1, u2 = W(12, "Rechnung") - 0.35, W(12, "866") - 0.12
-        l = 34 * ein(anteil(t, u1, u1 + 0.8)) + 12 * glatt(anteil(t, W(12, "Geplant"), W(12, "Euro"))) + 60.5 * glatt(anteil(t, u2 - 0.35, u2 + 0.4))
+        l = 47 * ein(anteil(t, u1, u1 + 1.05)) + 60.5 * glatt(anteil(t, u2 - 0.35, u2 + 0.4))
         l = max(0.4, l)
         bon_stellen(Q, l, t)
         zeig(G["rechnung"], t > u1)
@@ -1859,14 +1863,15 @@ def zustand(A, t):
         FAHRT[13].setze(K, t)
 
     else:             # ---------- 14: sonst musst du das alles bezahlen ----------
-        an(A, "speicher", "krone", "dich")
+        an(A, "speicher", "krone", "dich", "steg", "feuerwerk")
         fertig_haus(A)
         plaza = True
         himmel.setze(0.9, farben=("#ffc994", "#c795c4", "#43549b"), sonne=2.7, welt=0.46, weltfarbe=(0.96, 0.88, 1.05), sonnenfarbe=(1.0, 0.74, 0.50), nebel="#e9b9b0")          # Dämmerung, damit das Feuerwerk leuchtet
         himmel.richtung((0.75, 0.42, -0.5))
         FAHRT[14].setze(K, t)
         s = t - S(14)
-        p = Vector((-77.2, -8.0, 0.06))
+        feuerwerk_setzen(A["feuerwerk"], s + 0.25)
+        p = STEG + Vector((0, 0, 0.0))
         td = W(14, "bezahlen", ende=True) + 0.10          # hier wird FOLGEN gedrückt (schrift.json): Stempel BEZAHLT, der Chef freut sich
         gut = t > td + 0.10
         f = BU.figur(A, "chef", p, K, "lachen" if t < W(14, "sonst") or gut else "schreien", 0.0, mund_offen=0.4 + 0.5 * abs(math.sin(t * 9)),
@@ -1936,6 +1941,26 @@ def fertig_haus(A, sued=True, dach=0.0):
     krone_stellen(A, sued=sued, dach=dach)
 
 
+STEG = Vector((-330.0, -140.0, 0.0))      # Holzsteg gegenüber der Westspitze: Schlussbild mit Haus und Feuerwerk dahinter
+STEG_AZ = math.atan2(STEG.x, -STEG.y)
+
+
+def steg_bauen(M, g):
+    """Kleiner Holzsteg im Wasser, auf dem am Schluss der Chef mit der Rechnung steht."""
+    nz = Netz()
+    for k in range(34):
+        y0 = -9.0 + 0.36 * k
+        nz.quader(-4.6, 4.6, y0, y0 + 0.33, -0.14, 0.0, k % 2, k % 2)
+    for x in (-4.3, 4.3):
+        nz.quader(x - 0.16, x + 0.16, -9.0, 3.3, -0.42, -0.14, 2)
+        for y in (-8.4, -2.8, 2.7):
+            nz.zylinder(x, y, 0.21, -8, 0.95, 12, 2, 2)
+    m2 = matt("StegB", "#b98a5c", 0.85, 0.1)
+    nz.ob("Steg", [M["holz"], m2, M["holzdunkel"]], g)
+    g.location = STEG
+    g.rotation_euler = (0, 0, STEG_AZ)
+
+
 def feuerwerk_bauen(M, g):
     """Sieben Raketen: bunte Funken aus der Mitte, dahinter ein kurzer Schweif. (Ort, Zeit nach „Glückwunsch“, Größe, Farbe)"""
     farben = ("#ffd23c", "#ff5a5a", "#4fb7ff", "#7be36b", "#ffffff", "#ff8ad8")
@@ -2001,9 +2026,11 @@ def fahrten(T):
     du = lambda s, h: (o.x - math.sin(w0) * tube_weg(s)[0], o.y + math.cos(w0) * tube_weg(s)[0], o.z + tube_weg(s)[1] + h)
     t1, t2 = W(11, "82") - 0.08, W(11, "dass") - 0.06
     FAHRT["schacht"] = Fahrt((t1, 6, 4, 19, du(14, -1.5), 27), (t1 + 0.5, 16, 5, 34, du(19, -3.0), 27), (t1 + 1.35, 44, 8, 100, du(31, -10.0), 27), (t2, 47, 8, 106, du(32, -11.0), 27))
-    FAHRT[12] = Fahrt((S(12), -104, 8, 96, (-66, 0, 98), 27), (W(12, "Geplant"), -96, 5, 62, (-66, 0, 86), 27), (W(12, "Euro"), -90, 4, 60, (-66, 0, 76), 27), (W(12, "866") + 0.35, -87, 5, 62, (-66, 0, 15), 27), (S(13), -84, 6, 66, (-66, 0, 15), 27))
+    FAHRT[12] = Fahrt((S(12), -104, 8, 96, (-66, 0, 98), 27), (W(12, "Geplant") + 0.1, -96, 5, 62, (-66, 0, 73), 27), (W(12, "Euro"), -90, 4, 60, (-66, 0, 68), 27), (W(12, "866") + 0.35, -87, 5, 62, (-66, 0, 15), 27), (S(13), -84, 6, 64, (-66, 0, 12), 27))
     FAHRT[13] = Fahrt((S(13), -76, 6, 250, (0, 0, 50), 27), (S(14), -58, 9, 268, (0, 0, 52), 27))
-    FAHRT[14] = Fahrt((S(14), -78, 3, 5.0, (-77.1, -8.5, 1.2), 25), (T.dauer, -70, 2, 4.05, (-76.94, -8.48, 1.10), 25))
+    az = math.degrees(STEG_AZ)
+    zi = lambda q, h: (STEG.x + q * math.cos(STEG_AZ), STEG.y + q * math.sin(STEG_AZ), h)
+    FAHRT[14] = Fahrt((S(14), az - 5, 1.0, 5.2, zi(0.42, 1.42), 25), (T.dauer, az + 3, 0.5, 4.5, zi(0.50, 1.40), 25))
 
 
 def titelbild(A):
