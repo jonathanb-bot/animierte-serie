@@ -1,61 +1,7 @@
 {
- "id": "museum-voll3",
+ "id": "museum-voll2",
  "ordner": "museum",
- "beschreibung": "Folge 1 mit Stimme, sauberes Glas (kein Flimmern) und 16 Samples: erst jede Sekunde ein Bild als Vorabprüfung, dann der Rest (schon fertige Bilder bleiben), Untertitel, Video mit Sprechspur",
- "dateien": [
-  "block/blender/schiene/werkzeug.py",
-  "baugeschichten/blender/figuren2d.py",
-  "baugeschichten/blender/welt_paris.py",
-  "baugeschichten/blender/film_museum.py",
-  "baugeschichten/blender/takt.py",
-  "baugeschichten/folge01-museum/stimme/stimme.json",
-  "baugeschichten/folge01-museum/stimme/stimme_spur.flac"
- ],
- "schritte": [
-  {
-   "art": "bilder",
-   "skript": "film_museum.py",
-   "aus": "voll3",
-   "nur": "1,31,61,91,121,151,181,211,241,271,301,331,361,391,421,451,481,511,541,571,601,631,661,691,721,751,781,811,841,871,901,931,961,991,1021,1051,1081,1111,1141,1171,1201,1231,1261,1291,1321,1351,1381,1411,1441,1471,1501,1531,1561,1591,1621,1651,1681,1711,1741,1771,1801,1831,1861,1891,1921,1951,1981,2011,2041,2071,2101,2131,2161",
-   "samples": 16
-  },
-  {
-   "art": "bogen",
-   "aus": "voll3",
-   "jede_sekunde": true
-  },
-  {
-   "art": "hochladen",
-   "dateien": [
-    "museum-voll3_bogen_*.jpg"
-   ]
-  },
-  {
-   "art": "bilder",
-   "skript": "film_museum.py",
-   "aus": "voll3",
-   "von": 1,
-   "bis": 2167,
-   "teil": 300,
-   "samples": 16
-  },
-  {
-   "art": "untertitel",
-   "skript": "film_museum.py",
-   "aus": "voll3"
-  },
-  {
-   "art": "video",
-   "aus": "voll3",
-   "datei": "museum_v3_mit_stimme.mp4",
-   "untertitel": true,
-   "ton": "stimme_spur.flac"
-  },
-  {
-   "art": "hochladen",
-   "dateien": [
-    "museum_v3_mit_stimme.mp4"
-   ]
-  }
- ]
+ "beschreibung": "PAUSE: Die id ist schon erledigt, der Arbeiter tut also nichts. Die nächste Fassung (museum-voll3) kommt, sobald Wasserstrahlen, Halle und weitere Funde aus der Prüfung in groß behoben sind.",
+ "dateien": [],
+ "schritte": []
 }
