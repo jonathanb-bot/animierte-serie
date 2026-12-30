@@ -1762,7 +1762,7 @@ class Rabattschild:
     """Holzschild am Pfahl: VERSICHERUNG / RABATT! (ohne Zahl – die Höhe des Nachlasses ist nicht belegt)."""
     def __init__(self, name="Rabatt"):
         g = self.g = leer(name)
-        obj_aus_bm(name + "Pf", bm_box(0.12, 0.12, 2.5, (0, 0.09, 1.25)), M["holz"], parent=g)
+        obj_aus_bm(name + "Pf", bm_box(0.12, 0.12, 2.9, (0, 0.09, 1.05)), M["holz"], parent=g)
         obj_aus_bm(name + "Rand", bm_box(2.2, 0.07, 1.06, (0, 0.0, 2.35)), M["rot"], parent=g)
         obj_aus_bm(name + "Tafel", bm_box(2.06, 0.08, 0.92, (0, -0.01, 2.35)), M["weiss"], parent=g)
         text(name + "T1", "VERSICHERUNG", 0.2, M["tinte"], parent=g, loc=(0, -0.06, 2.63), rot=(math.pi / 2, 0, 0), tiefe=0.004)

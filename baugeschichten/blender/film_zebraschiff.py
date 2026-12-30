@@ -827,8 +827,8 @@ def zustand(A, t):
               haende=("daumen" if froh else "offen", "offen"), huepf=0.05 * zuck + (0.04 * abs(math.cos(s * 7)) if froh else 0), kopf_neig=-0.09 * zuck)
         if rabatt > 0:
             an(A["rabatt"])
-            A["rabatt"].g.location = (X - 0.74, -4.7, 0.3 - 3.2 * (1 - rabatt))
-            A["rabatt"].g.scale = (0.9,) * 3
+            A["rabatt"].g.location = (X - 0.74, -4.7, 0.34 * rabatt)          # ploppt aus dem Stand auf (nicht durch das Pflaster)
+            A["rabatt"].g.scale = (max(1e-3, 0.9 * rabatt),) * 3
             A["rabatt"].g.rotation_euler = (0, 0, 0.12)
         schw = 0.0 if erwischt else math.sin(s * 5.2)
         kon = bordwand(S_riv, xl + 0.95, 2.55 + 2.75 + 1.05 + 0.4 * schw, -1, 0.1)
