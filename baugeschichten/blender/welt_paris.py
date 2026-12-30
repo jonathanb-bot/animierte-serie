@@ -133,19 +133,129 @@ def mat_stein(name, farbe, rau=0.85):
     return m
 
 
-def mat_marmor(name="Marmor", farbe="#f7f4ee", ader="#d9d2c8", wellen=0.25):
+def mat_marmor(name="Marmor", farbe="#f4ead8", ader="#c4b294", platten=True, wolke="#e9dcc4", tief=0.55):
+    """Heller Marmor: weiche Wolken, dünne unregelmäßige Adern; außen als große Platten mit feinen Fugen.
+    Fugen nur auf senkrechten Flächen (u = x + y, v = z), Oberseiten bleiben glatt."""
     m, nt, out = neues_mat(name)
-    p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.18)
+    p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.32)
     tc = N(nt, 'ShaderNodeTexCoord')
-    wv = N(nt, 'ShaderNodeTexWave', Scale=wellen, Distortion=6.0, Detail=4.0)
-    L(nt, tc.outputs['Object'], wv.inputs['Vector'])
-    rmp = N(nt, 'ShaderNodeValToRGB')
-    rmp.color_ramp.elements[0].position = 0.0
-    rmp.color_ramp.elements[0].color = F(ader)
-    rmp.color_ramp.elements[1].position = 0.06
-    rmp.color_ramp.elements[1].color = F(farbe)
-    L(nt, wv.outputs['Fac'], rmp.inputs[0])
-    L(nt, dunst(nt, rmp.outputs[0], start=60, ende=500, staerke=0.3, farbe="#b9d4ec"), p.inputs['Base Color'])
+    # Wolken
+    n1 = N(nt, 'ShaderNodeTexNoise', Scale=0.35, Detail=3.0)
+    L(nt, tc.outputs['Object'], n1.inputs['Vector'])
+    m1 = N(nt, 'ShaderNodeMapRange')
+    m1.inputs['From Min'].default_value, m1.inputs['From Max'].default_value = 0.38, 0.68
+    L(nt, n1.outputs['Fac'], m1.inputs['Value'])
+    c1 = N(nt, 'ShaderNodeMix', _data_type='RGBA')
+    c1.inputs[6].default_value, c1.inputs[7].default_value = F(farbe), F(wolke)
+    L(nt, m1.outputs['Result'], c1.inputs['Factor'])
+    # Adern: Mittellinie eines verzerrten Rauschens, sehr schmal
+    n2 = N(nt, 'ShaderNodeTexNoise', Scale=0.55, Detail=6.0, Roughness=0.55, Distortion=0.9)
+    L(nt, tc.outputs['Object'], n2.inputs['Vector'])
+    ab = N(nt, 'ShaderNodeMath', _operation='SUBTRACT')
+    ab.inputs[1].default_value = 0.5
+    L(nt, n2.outputs['Fac'], ab.inputs[0])
+    be = N(nt, 'ShaderNodeMath', _operation='ABSOLUTE')
+    L(nt, ab.outputs[0], be.inputs[0])
+    m2 = N(nt, 'ShaderNodeMapRange')
+    m2.inputs['From Min'].default_value, m2.inputs['From Max'].default_value = 0.0, 0.016
+    m2.inputs['To Min'].default_value, m2.inputs['To Max'].default_value = tief, 0.0
+    L(nt, be.outputs[0], m2.inputs['Value'])
+    c2 = N(nt, 'ShaderNodeMix', _data_type='RGBA')
+    L(nt, m2.outputs['Result'], c2.inputs['Factor'])
+    L(nt, c1.outputs[2], c2.inputs[6])
+    c2.inputs[7].default_value = F(ader)
+    col = c2.outputs[2]
+    if platten:
+        sep = N(nt, 'ShaderNodeSeparateXYZ')
+        L(nt, tc.outputs['Object'], sep.inputs[0])
+        xy = N(nt, 'ShaderNodeMath', _operation='ADD')
+        L(nt, sep.outputs['X'], xy.inputs[0])
+        L(nt, sep.outputs['Y'], xy.inputs[1])
+        uv = N(nt, 'ShaderNodeCombineXYZ')
+        L(nt, xy.outputs[0], uv.inputs[0])
+        L(nt, sep.outputs['Z'], uv.inputs[1])
+        br = N(nt, 'ShaderNodeTexBrick', _offset=0.5, _squash=1.0)
+        br.inputs['Color1'].default_value = (1, 1, 1, 1)
+        br.inputs['Color2'].default_value = (0.93, 0.92, 0.90, 1)
+        br.inputs['Mortar'].default_value = (0.70, 0.66, 0.60, 1)
+        br.inputs['Scale'].default_value = 1.0
+        br.inputs['Mortar Size'].default_value = 0.022
+        br.inputs['Mortar Smooth'].default_value = 0.2
+        br.inputs['Bias'].default_value = 0.0
+        br.inputs['Brick Width'].default_value = 2.4
+        br.inputs['Row Height'].default_value = 1.2
+        L(nt, uv.outputs[0], br.inputs['Vector'])
+        geo = N(nt, 'ShaderNodeNewGeometry')
+        gs = N(nt, 'ShaderNodeSeparateXYZ')
+        L(nt, geo.outputs['Normal'], gs.inputs[0])
+        nz = N(nt, 'ShaderNodeMath', _operation='ABSOLUTE')
+        L(nt, gs.outputs['Z'], nz.inputs[0])
+        wand = N(nt, 'ShaderNodeMath', _operation='LESS_THAN')
+        L(nt, nz.outputs[0], wand.inputs[0])
+        wand.inputs[1].default_value = 0.5
+        mu = N(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY')
+        L(nt, wand.outputs[0], mu.inputs['Factor'])
+        L(nt, col, mu.inputs[6])
+        L(nt, br.outputs['Color'], mu.inputs[7])
+        col = mu.outputs[2]
+    L(nt, dunst(nt, col, start=60, ende=500, staerke=0.3, farbe="#b9d4ec"), p.inputs['Base Color'])
+    L(nt, p.outputs[0], out.inputs[0])
+    return m
+
+
+def mat_fern(name, farbe, farbe2=None):
+    """Ferne Stadt: Farbe mit starker Luftperspektive (Dunst Richtung Himmelsblau)."""
+    m, nt, out = neues_mat(name)
+    p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.9)
+    r = N(nt, 'ShaderNodeRGB')
+    r.outputs[0].default_value = F(farbe)
+    L(nt, dunst(nt, r.outputs[0], start=90, ende=620, staerke=0.82, farbe="#a9d0ee"), p.inputs['Base Color'])
+    L(nt, p.outputs[0], out.inputs[0])
+    return m
+
+
+def mat_wal():
+    """Walhaut: blauer Rücken, heller Bauch mit Kehlfurchen – die Grenze ist eine saubere Linie (aus der Höhe im Objekt)."""
+    m, nt, out = neues_mat("WalHaut")
+    p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.3)
+    tc = N(nt, 'ShaderNodeTexCoord')
+    sep = N(nt, 'ShaderNodeSeparateXYZ')
+    L(nt, tc.outputs['Object'], sep.inputs[0])
+    # Grenze leicht geschwungen: vorn höher (Kiefer), hinten tiefer
+    sn = N(nt, 'ShaderNodeMath', _operation='MULTIPLY_ADD')
+    L(nt, sep.outputs['X'], sn.inputs[0])
+    sn.inputs[1].default_value = 0.045
+    sn.inputs[2].default_value = -0.62
+    d = N(nt, 'ShaderNodeMath', _operation='SUBTRACT')
+    L(nt, sep.outputs['Z'], d.inputs[0])
+    L(nt, sn.outputs[0], d.inputs[1])
+    mr = N(nt, 'ShaderNodeMapRange')
+    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = -0.02, 0.02
+    L(nt, d.outputs[0], mr.inputs['Value'])
+    # Kehlfurchen: feine dunklere Längslinien am Bauch, nur vordere Hälfte
+    fw = N(nt, 'ShaderNodeMath', _operation='MULTIPLY')
+    L(nt, sep.outputs['Y'], fw.inputs[0])
+    fw.inputs[1].default_value = 21.0
+    fs = N(nt, 'ShaderNodeMath', _operation='SINE')
+    L(nt, fw.outputs[0], fs.inputs[0])
+    fr = N(nt, 'ShaderNodeMapRange')
+    fr.inputs['From Min'].default_value, fr.inputs['From Max'].default_value = 0.80, 0.97
+    fr.inputs['To Max'].default_value = 0.42
+    L(nt, fs.outputs[0], fr.inputs['Value'])
+    fx = N(nt, 'ShaderNodeMapRange')
+    fx.inputs['From Min'].default_value, fx.inputs['From Max'].default_value = -1.2, 0.6
+    L(nt, sep.outputs['X'], fx.inputs['Value'])
+    fm = N(nt, 'ShaderNodeMath', _operation='MULTIPLY')
+    L(nt, fr.outputs['Result'], fm.inputs[0])
+    L(nt, fx.outputs['Result'], fm.inputs[1])
+    bauch = N(nt, 'ShaderNodeMix', _data_type='RGBA')
+    bauch.inputs[6].default_value, bauch.inputs[7].default_value = F("#dcf0fa"), F("#8fb8d4")
+    L(nt, fm.outputs[0], bauch.inputs['Factor'])
+    mix = N(nt, 'ShaderNodeMix', _data_type='RGBA')
+    L(nt, mr.outputs['Result'], mix.inputs['Factor'])
+    L(nt, bauch.outputs[2], mix.inputs[6])
+    mix.inputs[7].default_value = F("#2a78d6")
+    L(nt, mix.outputs[2], p.inputs['Base Color'])
     L(nt, p.outputs[0], out.inputs[0])
     return m
 
@@ -284,8 +394,16 @@ def materialien():
     M["boden_innen"] = pbr("BodenInnen", F("#c08a54"), 0.45)
     M["rohre"] = {k: mat_rohr("Rohr_" + k, v) for k, v in ROHRFARBEN.items() if k != "grau"}
     M["rohr_innen"] = pbr("RotInnen", F("#d8261c"), 0.4)
-    M["marmor"] = mat_marmor("Marmor", "#f4e9d6", "#d9c7aa")
-    M["marmor_innen"] = mat_marmor("MarmorInnen", "#efe3cc", "#dccbb0", wellen=0.12)
+    M["marmor"] = mat_marmor("Marmor")
+    M["marmor_glatt"] = mat_marmor("MarmorGlatt", platten=False, tief=0.35)      # Säulen, Stufen, Gauben
+    M["marmor_innen"] = mat_marmor("MarmorInnen", "#efe3cc", "#cdb994", platten=False, wolke="#e6d8bc", tief=0.4)
+    M["fern_wand"] = [mat_fern("FernWand%d" % i, c) for i, c in enumerate(("#ecdcb8", "#e2cfa6", "#f0e2c4"))]
+    M["fern_dach"] = mat_fern("FernDach", "#8896a4")
+    M["fern_boden"] = mat_fern("FernBoden", "#b9ab8e")
+    M["fern_gruen"] = mat_fern("FernGruen", "#79b050")
+    M["turm"] = mat_fern("TurmEisen", "#7d5f45")
+    M["dachkies"] = pbr("DachKies", F("#aeb8bf"), 0.9)
+    M["technik"] = pbr("Technik", F("#dfe5e8"), 0.5, 0.2)
     M["saalwand"] = pbr("SaalwandRot", F("#b23c36"), 0.85)
     M["gold"] = pbr("Gold", F("#f0b830"), 0.22, 1.0)
     M["rasen"] = pbr("Rasen", F("#7cbd3f"), 0.9)
@@ -294,6 +412,7 @@ def materialien():
     M["kran"] = pbr("KranGelb", F("#f5c400"), 0.45, 0.2)
     M["holz"] = pbr("Holz", F("#a8743e"), 0.7)
     M["wal"] = pbr("Wal", F("#2a78d6"), 0.28)
+    M["wal_haut"] = mat_wal()
     M["wal_bauch"] = pbr("WalBauch", F("#d6ecf8"), 0.3)
     M["schwarz"] = pbr("Schwarz", F("#1a1a1e"), 0.4, 0.3)
     M["weiss"] = pbr("Weiss", F("#f7f5f0"), 0.5)
@@ -327,6 +446,105 @@ def boden():
     # Bordstein-Streifen vor den Häusern
     for x in (-66.0, 66.0):
         obj_aus_bm("Gehweg", bm_box(8, 170, 0.16, (x, 5, 0.05)), M["beton"])
+
+
+def stadt_fern(seed=4):
+    """Dächer von Paris bis zum Horizont (nur aus der Höhe sichtbar) und der Eiffelturm im Dunst.
+    Alles in wenigen Netzen, damit es fast nichts kostet."""
+    rr = random.Random(seed)
+    g = leer("StadtFern")
+    obj_aus_bm("FernBoden", bm_box(2600, 2600, 0.2, (0, 0, -0.45)), M["fern_boden"], parent=g)
+    wand = [([], []) for _ in M["fern_wand"]]
+    dach = ([], [])
+    laub = ([], [])
+
+    def quader(ziel, x, y, bx, by, z0, z1, dreh, schraeg=0.0):
+        v, f = ziel
+        q = len(v)
+        ca, sa = math.cos(dreh), math.sin(dreh)
+        for (z, k) in ((z0, 0.0), (z1, schraeg)):
+            for (sx, sy) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                px, py = sx * (bx / 2 - k), sy * (by / 2 - k)
+                v.append((x + px * ca - py * sa, y + px * sa + py * ca, z))
+        f.append((q + 4, q + 5, q + 6, q + 7))
+        for i in range(4):
+            f.append((q + i, q + (i + 1) % 4, q + 4 + (i + 1) % 4, q + 4 + i))
+
+    schritt = 27.0
+    n = int(620 / schritt)
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            x, y = i * schritt + rr.uniform(-2, 2), j * schritt + rr.uniform(-2, 2)
+            r = math.hypot(x, y)
+            if r > 620 or (abs(x) < 104 and -110 < y < 100):
+                continue
+            if rr.random() < 0.07:           # kleiner Park
+                for _ in range(5):
+                    a, d = rr.uniform(0, 6.28), rr.uniform(0, 9)
+                    quader(laub, x + math.cos(a) * d, y + math.sin(a) * d, 6, 6, 0, rr.uniform(7, 10), a, 1.6)
+                continue
+            dr = 0.35 * math.sin(x * 0.006) + 0.3 * math.cos(y * 0.008)
+            h = rr.uniform(15, 21)
+            for (ox, oy) in ((-5.6, 0), (5.6, 0)):     # Häuserblock aus zwei Zeilen
+                hh = h + rr.uniform(-1.5, 1.5)
+                cx, cy = x + ox * math.cos(dr), y + ox * math.sin(dr)
+                quader(wand[rr.randrange(len(wand))], cx, cy, 10.4, rr.uniform(20, 23), 0, hh, dr)
+                quader(dach, cx, cy, 10.6, 22.0, hh, hh + 3.2, dr, 2.4)
+    for k, (v, f) in enumerate(wand):
+        obj_aus_daten("FernWand%d" % k, v, f, M["fern_wand"][k], parent=g)
+    obj_aus_daten("FernDach", dach[0], dach[1], M["fern_dach"], parent=g)
+    obj_aus_daten("FernLaub", laub[0], laub[1], M["fern_gruen"], parent=g)
+    eiffelturm(g, (-14.0, 345.0), 140.0)
+    return g
+
+
+def eiffelturm(parent, ort, H):
+    """Eiffelturm als Gittersilhouette: vier geschwungene Beine, drei Plattformen, Spitze."""
+    profil = [(0.0, 0.190), (0.06, 0.158), (0.12, 0.128), (0.175, 0.106), (0.25, 0.080), (0.35, 0.056), (0.46, 0.039),
+              (0.58, 0.027), (0.70, 0.019), (0.82, 0.0125), (0.90, 0.010)]
+
+    def breite(z):
+        for (a, wa), (b, wb) in zip(profil[:-1], profil[1:]):
+            if a <= z <= b:
+                return wa + (wb - wa) * (z - a) / (b - a)
+        return profil[-1][1]
+    bm = bmesh.new()
+
+    def stab(a, b, r):
+        _teil(bm, bm_rohr([Vector(a) * H, Vector(b) * H], r * H, 4))
+    ebenen = [0.0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.39, 0.43, 0.47, 0.51, 0.55, 0.59, 0.63, 0.67, 0.71, 0.75, 0.79, 0.83, 0.87, 0.90]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for za, zb in zip(ebenen[:-1], ebenen[1:]):
+                wa, wb = breite(za), breite(zb)
+                da, db = wa * (0.36 if za < 0.35 else 1.0), wb * (0.36 if zb < 0.36 else 1.0)    # Beinbreite; oben ein Schaft
+                ea = [(wa, wa), (wa - da, wa), (wa, wa - da), (wa - da, wa - da)]
+                eb = [(wb, wb), (wb - db, wb), (wb, wb - db), (wb - db, wb - db)]
+                if za >= 0.35:
+                    ea, eb = ea[:3], eb[:3]
+                rs = 0.0042 if za < 0.35 else 0.0028
+                for (pa, pb) in zip(ea, eb):
+                    stab((sx * pa[0], sy * pa[1], za), (sx * pb[0], sy * pb[1], zb), rs)
+                for (k1, k2) in ((0, 1), (0, 2)):   # Kreuzstreben auf den Außenseiten
+                    stab((sx * ea[k1][0], sy * ea[k1][1], za), (sx * eb[k2][0], sy * eb[k2][1], zb), rs * 0.55)
+                    stab((sx * ea[k2][0], sy * ea[k2][1], za), (sx * eb[k1][0], sy * eb[k1][1], zb), rs * 0.55)
+                    stab((sx * eb[k1][0], sy * eb[k1][1], zb), (sx * eb[k2][0], sy * eb[k2][1], zb), rs * 0.6)
+    for (z, ueber, d) in ((0.175, 1.10, 0.016), (0.35, 1.16, 0.013), (0.885, 1.7, 0.010)):   # Plattformen
+        w = breite(z) * ueber * H
+        _teil(bm, bm_box(2 * w, 2 * w, d * H, (0, 0, z * H)))
+    n = 14   # Bögen zwischen den Beinen
+    for (ax, sy) in (('x', -1), ('x', 1), ('y', -1), ('y', 1)):
+        pts = []
+        for k in range(n + 1):
+            a = math.pi * k / n
+            q = math.cos(a) * 0.122
+            z = 0.035 + math.sin(a) * 0.105
+            w = breite(z) * 0.98 * sy
+            pts.append(Vector((q, w, z) if ax == 'x' else (w, q, z)) * H)
+        _teil(bm, bm_rohr(pts, 0.0045 * H, 6))
+    _teil(bm, _verschiebe(bm_zyl(0.010 * H, 0.007 * H, 0.04 * H, 8), (0, 0, 0.91 * H)))
+    _teil(bm, _verschiebe(bm_zyl(0.0028 * H, 0.0012 * H, 0.08 * H, 6), (0, 0, 0.965 * H)))
+    return obj_aus_bm("Eiffelturm", bm, M["turm"], parent=parent, loc=(ort[0], ort[1], 0.0))
 
 
 def haus(name, laenge, etagen=6, farbe=0, eh=3.3, tiefe=14.0, laden=True):
@@ -546,6 +764,22 @@ class Rohrmuseum:
             obj_aus_bm("SaalLuftrohr", bm_rohr([Vector((x0 + 0.3, yl, zl)), Vector((x1 - 0.3, yl, zl))], 0.42, 20), M["rohre"]["blau"], glatt=True, parent=g)
             for xs in MUS_SAEULEN_X[1:-1]:
                 obj_aus_bm("SaalRohrSchelle", bm_torus(0.47, 0.05, 20, 6, 'X'), M["stahl_weiss"], parent=g, loc=(xs + 1.5, yl, zl))
+        # Deckengitter über dem Saal: weiße Längsträger, dazu Wasser (grün), Strom (gelb) und Strahler – auch innen ist alles sichtbar
+        zd = (MUS_HALLE + 2) * MUS_ETAGE - 0.25
+        bmd = bmesh.new()
+        for k in range(10):
+            _teil(bmd, bm_box(L_ - 0.8, 0.14, 0.34, ((x0 + x1) / 2, y0 + 1.0 + k * 2.0, zd - 0.17)))
+        for k in range(18):
+            _teil(bmd, bm_box(0.12, y1 - y0 - 0.8, 0.2, (x0 + 1.5 + k * 3.0, (y0 + y1) / 2, zd - 0.1)))
+        obj_aus_bm("SaalDeckengitter", bmd, M["stahl_weiss"], parent=g)
+        for (yl, r_, f_, dz_) in ((35.4, 0.17, "gruen", 0.62), (34.7, 0.12, "gelb", 0.62), (28.6, 0.17, "gruen", 0.62), (27.9, 0.12, "gelb", 0.62)):
+            obj_aus_bm("SaalLeitung", bm_rohr([Vector((x0 + 0.3, yl, zd - dz_)), Vector((x1 - 0.3, yl, zd - dz_))], r_, 14), M["rohre"][f_], glatt=True, parent=g)
+        for (yl) in (31.6, 25.6):
+            obj_aus_bm("SaalSchiene", bm_box(L_ - 2.0, 0.07, 0.07, ((x0 + x1) / 2, yl, zd - 0.75)), M["schwarz"], parent=g)
+            for k in range(13):
+                xk = x0 + 3.0 + k * 4.0
+                obj_aus_bm("SaalStrahler", bm_zyl(0.13, 0.10, 0.34, 12), M["schwarz"], parent=g, loc=(xk, yl, zd - 0.98))
+                obj_aus_bm("SaalStrahlerL", bm_zyl(0.105, 0.105, 0.03, 12), M["lampe"], parent=g, loc=(xk, yl, zd - 1.17))
         # Kunst im doppelt hohen Saal (bunt, damit man sieht: hier ist ein Museum)
         z0 = MUS_HALLE * MUS_ETAGE + 0.29
         kr, kg, kb = pbr("KunstRot", F("#e0302a"), 0.5), pbr("KunstGelb", F("#f6c81e"), 0.5), pbr("KunstBlau", F("#2a5fc8"), 0.5)
@@ -663,6 +897,14 @@ class Rohrmuseum:
             for z in range(3, int(hoehe), 6):
                 obj_aus_bm("Halter", bm_box(0.12, MUS_SAEULEN_Y - yp - r, 0.12, (0, r + (MUS_SAEULEN_Y - yp - r) / 2, z)), M["stahl_weiss"], parent=o)
             self.rohre[farbe].append((o, o2))
+        # Dach: grauer Kies über der (innen leuchtenden) Decke, Rand und Lüftungskästen
+        obj_aus_bm("MusDach", bm_box(L_ - 0.8, y1 - y0 - 0.8, 0.12, ((x0 + x1) / 2, (y0 + y1) / 2, H + 0.33)), M["dachkies"], parent=g)
+        for (sx, sy, px, py) in ((L_ + 0.1, 0.35, 0, y0 + 0.1), (L_ + 0.1, 0.35, 0, y1 - 0.1), (0.35, y1 - y0, x0 + 0.1, (y0 + y1) / 2), (0.35, y1 - y0, x1 - 0.1, (y0 + y1) / 2)):
+            obj_aus_bm("MusDachRand", bm_box(sx, sy, 0.75, (px, py, H + 0.55)), M["stahl_weiss"], parent=g)
+        for (px, py, bx, by, bz) in ((-23, 26.5, 4.0, 3.0, 1.5), (-13.5, 36.0, 6.0, 4.0, 1.9), (-2.0, 36.5, 5.0, 3.4, 1.5), (9.5, 35.5, 5.0, 4.4, 2.1), (20.5, 37.0, 4.4, 3.4, 1.6), (-3.5, 25.8, 3.2, 2.6, 1.2)):
+            obj_aus_bm("DachKasten", bm_box(bx, by, bz, (px, py, H + 0.39 + bz / 2)), M["technik"], parent=g)
+            for k in range(2):
+                obj_aus_bm("DachLuefter", bm_zyl(0.55, 0.55, 0.12, 20), M["fenster"], parent=g, loc=(px - bx / 4 + k * bx / 2, py, H + 0.39 + bz + 0.05))
         # Dachaufbauten: große blaue Luftrohre, weiße Lüftungsköpfe
         for i, x in enumerate((-20, -8, 4)):
             b = bm_rohr([Vector((x, 30, H + 0.3)), Vector((x, 30, H + 3.2)), Vector((x + 0.6, 30, H + 4.2)), Vector((x + 6, 30, H + 4.4))], 1.0, 24)
@@ -750,9 +992,10 @@ class Marmorpalast:
     def __init__(self):
         g = self.g = leer("Palast")
         mm = M["marmor"]
+        mg = M["marmor_glatt"]
         # Treppe (10 Stufen) von y=PAL_Y+6 bis PAL_Y
         for i in range(10):
-            obj_aus_bm("PalStufe", bm_box(40, 6.0 - i * 0.6, 0.25, (0, PAL_Y + 3.0 - i * 0.3, 0.125 + i * 0.25)), mm, parent=g)
+            obj_aus_bm("PalStufe", bm_box(40, 6.0 - i * 0.6, 0.25, (0, PAL_Y + 3.0 - i * 0.3, 0.125 + i * 0.25)), mg, parent=g)
         obj_aus_bm("PalPodest", bm_box(46, 26, PAL_PODEST, (0, PAL_Y - 13, PAL_PODEST / 2)), mm, parent=g)
         # Roter Teppich zur Eröffnung (nur in der Eröffnungsszene sichtbar)
         self.teppich = leer("PalTeppich", g)
@@ -782,7 +1025,7 @@ class Marmorpalast:
         for k in range(8):   # Gauben im Zinkdach (vorn und hinten)
             for sy in (-1, 1):
                 gx = -17.5 + k * 5.0
-                obj_aus_bm("PalGaube", bm_box(1.6, 1.2, 1.6, (gx, PAL_Y - 15 + sy * 10.0, zd + 1.0)), mm, parent=g)
+                obj_aus_bm("PalGaube", bm_box(1.6, 1.2, 1.6, (gx, PAL_Y - 15 + sy * 10.0, zd + 1.0)), mg, parent=g)
                 obj_aus_bm("PalGaubeF", bm_box(1.0, 1.25, 1.0, (gx, PAL_Y - 15 + sy * 10.05, zd + 0.95)), M["fenster"], parent=g)
         # Säulenhalle: 8 kannelierte Säulen mit Basis und Kapitell
         self.saeulen = []
@@ -795,9 +1038,9 @@ class Marmorpalast:
                 v.co.x *= f
                 v.co.y *= f
             _verschiebe(b, (0, 0, 5.4))
-            obj_aus_bm("PalSchaft", b, mm, glatt=True, parent=sg)
-            obj_aus_bm("PalBasis", bm_box(1.8, 1.8, 0.4, (0, 0, 0.2)), mm, parent=sg)
-            obj_aus_bm("PalKapitell", bm_box(1.9, 1.9, 0.5, (0, 0, 10.6)), mm, parent=sg)
+            obj_aus_bm("PalSchaft", b, mg, glatt=True, parent=sg)
+            obj_aus_bm("PalBasis", bm_box(1.8, 1.8, 0.4, (0, 0, 0.2)), mg, parent=sg)
+            obj_aus_bm("PalKapitell", bm_box(1.9, 1.9, 0.5, (0, 0, 10.6)), mg, parent=sg)
             obj_aus_bm("PalKapGold", bm_box(1.95, 1.95, 0.12, (0, 0, 10.4)), M["gold"], parent=sg)
             self.saeulen.append(sg)
         # Gebälk + Giebel
@@ -900,9 +1143,12 @@ class Hebebuehne:
                 obj_aus_bm(name + "GelP", bm_box(0.05, 0.05, 1.05, (x, y, 0.52)), M["kran"], parent=self.plattform)
         self.arme = []
         for k in range(6):
-            for s in (-1, 1):
-                a = obj_aus_bm(name + "Arm", bm_box(2.5, 0.08, 0.12), M["schwarz"], parent=self.schere)
-                self.arme.append((a, k, s))
+            for seite in (-0.5, 0.5):
+                for s in (-1, 1):
+                    a = obj_aus_bm(name + "Arm", bm_box(2.42, 0.07, 0.12), M["schwarz"], parent=self.schere)
+                    self.arme.append((a, k, s, seite + 0.04 * s))
+                obj_aus_bm(name + "Bolzen", bm_zyl(0.07, 0.07, 0.2, 10, 'Y'), M["kran"], parent=self.schere)
+                self.arme.append((self.schere.children[-1], k, 0, seite))
 
     def hoehe(self, h):
         h = max(1.0, h)
@@ -910,8 +1156,8 @@ class Hebebuehne:
         n = 6
         seg = (h - 0.9) / n
         ang = math.asin(max(-0.99, min(0.99, seg / 2.4)))
-        for a, k, s in self.arme:
-            a.location = (0, -0.5 if s < 0 else 0.5, seg * (k + 0.5))
+        for a, k, s, y in self.arme:
+            a.location = (0, y, seg * (k + 0.5))
             a.rotation_euler = (0, s * ang, 0)
 
 
