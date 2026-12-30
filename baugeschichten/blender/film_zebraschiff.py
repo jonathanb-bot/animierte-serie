@@ -844,7 +844,7 @@ def titelbild(A):
     figuren_aus(A)
     requisiten_aus(A)
     A["licht"].richtung((0.3, 0.62, -0.62))
-    X, Y = -3.0, -19.0
+    X, Y = 5.7, -15.0          # hier liegen hinter euch die schwarz-weißen Streifen, darüber die orange Brücke
     K.setze((X + 0.12, Y - 3.6, 0.8), (X + 0.04, Y + 0.6, 1.8), 21.5, 4.0, 3.5)
     f = figur(A, "admiral", (X - 0.47, Y - 0.02, 0), K, "schreien", 0.3, mund_offen=1.0, arm_l=(2.75, 0.1), arm_r=(0.12, 0.2), haende=("faust", "faust"))
     f.kopf_farbe("#a45cc4")
@@ -853,7 +853,7 @@ def titelbild(A):
     du = figur(A, "du", (X + 0.5, Y + 0.08, 0), K, "verschmitzt", -0.5, arm_l=(0.5, 1.75), arm_r=(0.6, 1.6), haende=("faust", "faust"))
     h = hand_welt(du, 1)
     an(A["roller"])
-    for o, da in A["roller"].setze(h + (K.pos - h).normalized() * 0.04, h + Vector((0.03, 0.0, 0.62)), 3):
+    for o, da in A["roller"].setze(h + (K.pos - h).normalized() * 0.04, h + Vector((0.0, 0.0, 0.8)), 3):          # Rolle über den Haaren, damit der Bügel zu sehen ist
         SOLL[o] = not da
     for o in A["hafen"].g.children:          # Wimpel würden als bunte Ecken hinter den Köpfen hervorschauen
         if o.name.startswith("Wimpel"):
