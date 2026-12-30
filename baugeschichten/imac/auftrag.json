@@ -1,22 +1,22 @@
 {
  "id": "misch-1",
  "ordner": "modelle",
- "beschreibung": "Modellvideos film: bmw + Modellvideos probe: museum",
+ "beschreibung": "Baugeschichten: film bmw=598,599,600,601,602,603,604,605,606, + probe museum=4,8,20,29,30,36,42,48,53,54,60,72",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
   "baugeschichten/blender/buehne.py",
   "baugeschichten/blender/takt.py",
   "baugeschichten/blender/figuren2d.py",
-  "baugeschichten/blender/film_bmw.py",
-  "baugeschichten/blender/film_elphi.py",
-  "baugeschichten/blender/film_museum.py",
   "baugeschichten/blender/welt_paris.py",
+  "baugeschichten/blender/welt_meer.py",
+  "baugeschichten/blender/film_bmw.py",
   "baugeschichten/imac/bmw_stimme.json",
   "baugeschichten/folge05-bmw/bilder/bmw_logo.png",
   "baugeschichten/folge05-bmw/bilder/bmw_logo_stoff.png",
   "baugeschichten/folge05-bmw/bilder/filmklappe.png",
   "baugeschichten/folge05-bmw/bilder/strafzettel.png",
+  "baugeschichten/blender/film_elphi.py",
   "baugeschichten/imac/elphi_stimme.json",
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_chips.png",
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_dich.png",
@@ -25,7 +25,10 @@
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_preis.png",
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_rechnung.png",
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_saal.png",
-  "baugeschichten/imac/museum3_stimme.json"
+  "baugeschichten/blender/film_museum.py",
+  "baugeschichten/imac/museum3_stimme.json",
+  "baugeschichten/blender/film_zebraschiff.py",
+  "baugeschichten/imac/zebra4_stimme.json"
  ],
  "schritte": [
   {
