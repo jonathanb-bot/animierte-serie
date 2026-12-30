@@ -4,7 +4,7 @@
 
 **Format:** Kurzform 1080×1920, 30 fps, ca. 72–76 s, Regeln `baugeschichten/FORMAT.md`, Militär-Regeln `themen.md` (Test statt Kampf, keine Gewalt).
 **Reihe:** „Militärtechnik #1“ (Beschreibung), Musik fester Song leise (#70).
-**Stand (30.12.):** Fertig (Fassung 3). Drei Prüfrunden: Probe (195 Bilder, 14 Punkte), Fassung 1 und 2 komplett angesehen, danach 992 Bilder nachgebessert (Hände hinter dem Rumpf, Fender-Seile, Gischt, Fernrohr im Kompassbild). Posten erst, wenn Jonathan es sagt.
+**Stand (30.12.):** Eingeplant (Fassung 3, Jonathan: „Einplanen“): instagram 2027-01-02T16:40:00, tiktok 2027-01-02T17:17:00, youtube 2027-01-02T17:55:00. Austauschen bei einer besseren Fassung: `python taeglich/veroeffentlichen.py baugeschichte-bau02 --austauschen`.
 
 ## 1. Fakten (geprüft 30.12.)
 
@@ -78,6 +78,3 @@ nur verwirren: Vom U-Boot aus konnte man Kurs und Tempo kaum noch schätzen. Der
 beim Kurs vertippt hat, ist überliefert. Welche verrückte Erfindung soll als Nächstes drankommen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.
 Musik: In this town (Xoetsy)
 **Hashtags:** #geschichte #schiffe · **Kinderprüfung:** 13+ (keine Gewalt im Bild, Übungstorpedos mit Boxhandschuh)
-
-**Einplanen, sobald Jonathan Ja sagt:** `eintrag.json` (fertiger Eintrag) mit Datum in `taeglich/verlauf.json` übernehmen, Video mit `baugeschichten/kodieren.sh` als `ausgabe/taeglich-baugeschichte-bau02.mp4` ablegen,
-dann `python taeglich/veroeffentlichen.py baugeschichte-bau02` mit den Uhrzeiten wie bei Folge 1 (Instagram ca. 16:40, TikTok ca. 17:05, YouTube ca. 17:20). Am Samstag, 2. Januar, ist auf allen drei Kanälen Platz (dort läuft je 1 Video).

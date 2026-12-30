@@ -4021,6 +4021,55 @@
     "lufs": -15.3,
     "dauer_s": 72.23
    }
+  },
+  {
+   "id": "baugeschichte-bau02",
+   "datum": "2027-01-02",
+   "titel": "Warum dieses Kriegsschiff wie ein Zebra aussieht",
+   "emoji": "🦓",
+   "serie": "Baugeschichten (Issue #69), Reihe Militärtechnik",
+   "art": "baugeschichte",
+   "formatnummer": "Baugeschichte #2",
+   "fassung": "Fassung 3 (30.12.): 78 s, 5 neue Stimmen, wortgenaue Untertitel, fester Song leise (#70)",
+   "thema": "Militärtechnik mit Konkurrenz (Jonathan 30.12.): Dazzle-Tarnung im Ersten Weltkrieg – über 4.000 Schiffe mit grellen Mustern, die nicht verstecken, sondern verwirren. Erfunden: Admiral, Rivale, Übungstorpedos. Quellen: baugeschichten/folgen.json.",
+   "kulisse": "Hafen mit Werft und Stadt, offenes Meer, unter Wasser, U-Boot innen, Atelier des Königs, Strand (Blender)",
+   "elemente": [
+    "2D-Figuren in Blender-Welt",
+    "Rivale",
+    "Periskop-Blick",
+    "Karte von oben",
+    "Untertitel wortgenau"
+   ],
+   "beschreibung": "Baugeschichte #2: Im Ersten Weltkrieg fuhren wirklich über 4.000 Schiffe mit solchen Mustern, jedes mit einem eigenen. Verstecken sollte das niemanden, nur verwirren: Vom U-Boot aus konnte man Kurs und Tempo kaum noch schätzen. Der Admiral, dein Rivale und die Übungstorpedos sind erfunden. Dass sich der König beim Kurs vertippt hat, ist überliefert. Welche verrückte Erfindung soll als Nächstes drankommen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.\nMusik: In this town (Xoetsy)",
+   "hashtags": [
+    "#geschichte",
+    "#schiffe"
+   ],
+   "tags": [
+    "dazzle camouflage",
+    "zebra schiff",
+    "tarnung",
+    "erster weltkrieg",
+    "schiffe",
+    "geschichte",
+    "wissen",
+    "animation"
+   ],
+   "kommentar_frage": "Welche verrückte Erfindung soll als Nächstes drankommen?",
+   "ausgang": "sieg",
+   "kinderpruefung": "13+ ok",
+   "geprueft_von": "Claude (jede halbe Sekunde angesehen), Jonathan hat das Video am 30.12. bekommen und „Einplanen“ geschrieben",
+   "stimme": "Erzähler Algieba, Admiral Alnilam, Rivale Umbriel, U-Boot-Kapitän Fenrir, König Iapetus – Gemini, unbearbeitet (#41)",
+   "veroeffentlicht": {
+    "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/baugeschichte-bau02.mp4",
+    "geplant": {
+     "tiktok": "2027-01-02T17:17:00",
+     "instagram": "2027-01-02T16:40:00",
+     "youtube": "2027-01-02T17:55:00"
+    },
+    "lufs": -15.5,
+    "dauer_s": 77.77
+   }
   }
  ]
 }
