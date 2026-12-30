@@ -1924,7 +1924,16 @@ def fahrten(T):
     FAHRT[14] = Fahrt((S(14), -78, 3, 5.0, (-77.1, -8.5, 1.2), 25), (T.dauer, -70, 2, 4.05, (-76.94, -8.48, 1.10), 25))
 
 
-FILM = ModellFilm("elphi", "folge04-elbphilharmonie", bauen, zustand)
+def titelbild(A):
+    """Cover: das Lagerhaus als Tausendfüßler, ganz nah am Gesicht (Schrift „1.732 BEINE?!“ kommt mit baugeschichten/titelbild.py)."""
+    zustand(A, float(os.environ.get("TITEL_T", "17.0")))
+    K = A["K"]
+    az, el, r = math.radians(float(os.environ.get("TITEL_AZ", "-58"))), math.radians(3.0), float(os.environ.get("TITEL_R", "118"))
+    ziel = Vector((-44.0, 0.0, 40.0))
+    K.setze(ziel + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))) * r, ziel, 26)
+
+
+FILM = ModellFilm("elphi", "folge04-elbphilharmonie", bauen, zustand, titelbild)
 fahrten(FILM.T)
 
 if __name__ == "__main__":

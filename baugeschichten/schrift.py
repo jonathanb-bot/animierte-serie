@@ -8,7 +8,8 @@ Je Folge ein Ordner mit stimme/stimme.json (Wortzeiten, auch wenn das Video ohne
     {"stil": "mitte" | "gross", "karten": [{"zeile": 1, "wort": "200.000", "worte": 2, "zahl": "200.000", "text": "TONNEN"}, …]}
 Eine Karte ersetzt „worte“ Wörter im Untertitel: Das Einheiten-Wort steht genau in der Untertitel-Zeile, die Zahl groß und gelb direkt darüber
 (nie dieselben Wörter zweimal im Bild; das haben drei Jury-Prüfer bemängelt, 30.12.). Mit „y“ sitzt die Karte woanders, „bis“ = Karte zusätzlich zum Untertitel.
-„mitte“ = 1–3 Wörter weiß in der Bildmitte (Vorbild „Tencent Helix“), „gross“ = Großbuchstaben unten + gelbe Zahlen oben (Vorbild @stherline350).
+„mitte“ = 1–3 Wörter weiß im unteren Drittel (Vorbild „Tencent Helix“; genau in der Mitte verdeckten sie die Bildwitze, Jury 30.12.), „gross“ = Großbuchstaben unten + gelbe Zahlen oben (Vorbild @stherline350).
+„hoehen“: {"16": 0.5} = andere Höhe für die Untertitel einer Zeile; „ersetzen“: {"99 Meter 50": "99,50 Meter"} = Lesetext statt Sprechtext.
 Dazu „knopf“: {"zeile": 16, "auf": "folg", "druck": "bauen", "y": 0.32} = Knopf FOLGEN springt beim Wort „folg“ auf und wird nach dem Wort „druck“ zu GEFOLGT.
 Farben: Der iMac schreibt BT.601 ohne Kennung; hier wird genau gelesen und als BT.709 gespeichert. Ton wird nur verpackt (#41).
 """
@@ -26,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HIER = Path(__file__).resolve().parent
 B, H, FPS = 1080, 1920, 30
 STILE = {
-    "mitte": dict(schrift="Poppins-Bold.ttf", groesse=66, y=0.5, gross=False, rand=5, randfarbe=(20, 26, 34, 215), schatten=9, sperrung=1.5, zeichen=17, woerter=3),
+    "mitte": dict(schrift="Poppins-Bold.ttf", groesse=68, y=0.69, gross=False, rand=5, randfarbe=(20, 26, 34, 215), schatten=9, sperrung=1.5, zeichen=17, woerter=3),
     "gross": dict(schrift="Montserrat-Black.ttf", groesse=80, y=0.70, gross=True, rand=11, randfarbe=(0, 0, 0, 255), schatten=5, sperrung=0.0, zeichen=15, woerter=2),
 }
 
@@ -40,6 +41,9 @@ def ordner(folge):
     return d[0]
 
 
+FEST = {("erst", "mal"), ("noch", "mal"), ("auch", "noch"), ("so", "viel"), ("falsch", "rum")}          # diese Paare nie trennen
+
+
 def binden(woerter):
     """Zahl und Einheit gehören zusammen („16.800 Tonnen“, „99 Meter 50“): zu einem Stück verbinden."""
     out, i = [], 0
@@ -50,6 +54,8 @@ def binden(woerter):
             j = i + 1
             if w.isdigit() and woerter[j][2] == "Meter" and j + 1 < len(woerter) and woerter[j + 1][2].isdigit():
                 j += 1
+        elif i + 1 < len(woerter) and (w.lower(), woerter[i + 1][2].lower().strip(",.!?")) in FEST:
+            j = i + 1
         out.append((a, woerter[j][1], " ".join(x[2] for x in woerter[i:j + 1])))
         i = j + 1
     return out
@@ -57,7 +63,9 @@ def binden(woerter):
 
 # Mit diesen Wörtern soll kein Untertitel aufhören („Haus im / Haus“): sie gehören zum nächsten Stück
 OFFEN = set("der die das den dem des ein eine einen einem einer im in am an auf aus bei mit und oder als wie zu zum zur dass so von vom für nur nicht wegen dein deine deinen dir mir es sie er man "
-            "kein keine jede jeder also denn doch noch mal ganz gerade soll ist hat wird sind".split())
+            "kein keine jede jeder also denn doch noch mal erst ganz gerade soll ist hat wird sind zwei drei vier fünf sechs sieben acht neun zehn zwölf".split())
+# Diese Wörter fangen lieber ein neues Stück an („und nennst sie“ statt „hin und nennst“)
+VORN = set("und aber dass weil wie damit sonst bis dabei während sondern oder doch".split())
 
 
 def lesezeit(out, schieben=0.3):
@@ -113,6 +121,7 @@ def stuecke(stimme, st, ruhig=False, karten=()):
             if zahl > 1 and (len(text) > st["zeichen"] + 4 or zahl > st["woerter"] + 1):
                 return None
             k = 3.0 + (1.0 if zahl > st["woerter"] else 0.0) + (max(0, len(text) - st["zeichen"]) if zahl > 1 else 0)      # etwas länger geht, wird dann kleiner gesetzt
+            k += sum(4.0 for w in W[i + 1:j] if w[2].lower() in VORN)
             for w in W[i:j - 1]:
                 if w[2][-1] in ".!?:":
                     return None
@@ -120,7 +129,7 @@ def stuecke(stimme, st, ruhig=False, karten=()):
                     k += 9.0
             letzt = W[j - 1][2]
             if j < n and letzt[-1] not in ".,!?:;" and letzt.lower() in OFFEN:
-                k += 5.0
+                k += 6.5
             d = an[j] - an[i]
             k += (12.0 if d < 0.2 else 5.0 if d < 0.3 else 1.5 if d < 0.38 else 0.0) * (0.5 if ruhig else 1.0)      # ohne Stimme gleicht lesezeit() das aus
             if len(text) < 5 and letzt[-1] not in ".!?:" and letzt[0] != "\x01":
@@ -252,15 +261,19 @@ class Ebene:
         self.plan = json.load(open(o / "schrift.json"))
         st = self.st = dict(STILE[self.plan.get("stil", "mitte")], **self.plan.get("anders", {}))
         self.ut, self.karten, karten = [], [], self.plan.get("karten", [])
+        zy = {int(k): v for k, v in self.plan.get("hoehen", {}).items()}       # {"16": 0.5}: Zeile 16 höher, weil unten etwas Wichtiges steht
         for a, b, t in stuecke(self.stimme, st, ruhig=self.plan.get("ohne_stimme", True), karten=karten):
             if t[0] == "\x01":
                 k = karten[int(t[1:])]
                 im, unten = karte_bild(k)
                 self.karten.append((a, b, im, dict(k, mitte=k["y"] if "y" in k else st["y"] - unten / H + k.get("runter", 0.0))))
                 continue
+            for alt, neu in self.plan.get("ersetzen", {}).items():       # Lesetext statt Sprechtext („99,50 Meter“ statt „99 Meter 50“)
+                t = t.replace(alt, neu)
+            nr = max((i for i, z in enumerate(self.stimme["zeilen"]) if z["start"] <= (a + b) / 2), default=0) + 1
             s = t.upper().replace("ß", "SS") if st["gross"] else t
             im = zeile_bild(s, st["schrift"], st["groesse"], (255, 255, 255, 255), st["rand"], st["randfarbe"], st["schatten"], st["sperrung"])
-            self.ut.append((a, b, np.asarray(im).astype(np.float32) / 255, t))
+            self.ut.append((a, b, np.asarray(im).astype(np.float32) / 255, t, zy.get(nr, st["y"])))
         for k in karten:
             if k.get("worte"):
                 continue
@@ -306,9 +319,9 @@ class Ebene:
             s = max(0.04, feder((t - t0) / 0.24)) * (1 - 0.16 * max(0.0, 1 - abs(t - t1) / 0.13)) * k.get("gross", 1.0)
             g = im.resize((max(2, int(im.size[0] * s)), max(2, int(im.size[1] * s))), Image.BICUBIC)
             lege(np.asarray(g).astype(np.float32) / 255, B * k.get("x", 0.5), H * k.get("y", 0.3))
-        for a, b, im, _ in self.ut:
+        for a, b, im, _, y in self.ut:
             if a <= t < b:
-                lege(im, B / 2, H * self.st["y"])
+                lege(im, B / 2, H * y)
                 break
         return bild
 
@@ -355,7 +368,7 @@ if __name__ == "__main__":
     folge = sys.argv[1]
     if sys.argv[2] == "--liste":
         E = Ebene(folge)
-        for a, b, _, t in E.ut:
+        for a, b, _, t, _ in E.ut:
             print("%6.2f–%6.2f  %.2f s  %s" % (a, b, b - a, t))
         for t0, t1, _, k in E.karten:
             print("Karte %6.2f–%6.2f  %s %s" % (t0, t1, k.get("zahl", ""), k.get("text", "")))

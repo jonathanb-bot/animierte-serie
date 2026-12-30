@@ -42,7 +42,7 @@ def zettel(b=750, h=1050):
     mi = lambda y, t, f, c="#1d1f24": d.text((b / 2, y), t, font=f, fill=c, anchor="mm")
     mi(78, "STRAFZETTEL", fo("Montserrat-Black.ttf", 82)); mi(148, "Stadt München", fo("Montserrat-ExtraBold.ttf", 42))
     f = fo("Montserrat-ExtraBold.ttf", 44)
-    for i, (a, w) in enumerate((("Falschparker", False), ("Zu schnell", False), ("Logo am Dach", True))):
+    for i, (a, w) in enumerate((("Falschparker", False), ("Zu schnell", False), ("Logo am Haus", True))):
         y = 262 + i * 92; d.rectangle((70, y - 30, 130, y + 30), outline="#1d1f24", width=6)
         if w: d.line((76, y - 4, 98, y + 22), fill="#d4342a", width=13); d.line((96, y + 22, 148, y - 46), fill="#d4342a", width=13)
         d.text((165, y), a, font=f, fill="#1d1f24", anchor="lm")
@@ -65,9 +65,14 @@ def klappe(b=1080, h=750):
     return im
 
 
+def schild100(b=1332, h=372):
+    im = Image.new("RGB", (b, h), "#fffdf2"); d = ImageDraw.Draw(im); d.rectangle((12, 12, b - 13, h - 13), outline="#d4342a", width=20)
+    d.text((b / 2, h / 2 - 6), "100 METER", font=fo("Montserrat-Black.ttf", 196), fill="#d4342a", anchor="mm"); return im
+
+
 if __name__ == "__main__":
     os.makedirs(Z, exist_ok=True)
-    logo().save(Z + "/bmw_logo.png"); stoff().save(Z + "/bmw_logo_stoff.png"); zettel().save(Z + "/strafzettel.png"); klappe().save(Z + "/filmklappe.png")
+    logo().save(Z + "/bmw_logo.png"); stoff().save(Z + "/bmw_logo_stoff.png"); zettel().save(Z + "/strafzettel.png"); klappe().save(Z + "/filmklappe.png"); schild100().save(Z + "/schild100.png")
     b = Image.new("RGB", (1640, 420), "#8899aa"); x = 10
     for n in ("bmw_logo", "bmw_logo_stoff", "strafzettel", "filmklappe"):
         i = Image.open(Z + "/%s.png" % n); i.thumbnail((500, 400)); b.paste(i, (x, 10)); x += i.size[0] + 15

@@ -1,3 +1,5 @@
 {"stil": "mitte", "karten": [],
+ "ersetzen": {"99 Meter 50": "99,50 Meter"},
+ "hoehen": {"16": 0.5},
  "knopf": {"zeile": 16, "auf": "folg", "druck": "bauen", "y": 0.30}
 }

@@ -250,14 +250,14 @@ def frauenkirche(M, root):
 
 def olympia(M, root):
     """Olympiapark: Zeltdach über dem Stadion, Olympiaturm (291 m), Flammenschale. Mitte im Ursprung."""
-    masten = [(-92, 34, 62), (-58, 58, 70), (-14, 70, 74), (34, 64, 70), (76, 44, 60), (104, 14, 48)]
+    masten = [(-92, 34, 45), (-58, 58, 52), (-14, 70, 56), (34, 64, 52), (76, 44, 45), (104, 14, 36)]
 
     def hoehe(x, y):
         z = 9.0
         for mx, my, h in masten:
             d = math.hypot(x - mx, (y - my) * 1.15)
-            z += (h - 9) * math.exp(-d / 17.0)
-        return min(z, 76)
+            z += (h - 9) * (0.55 * math.exp(-d / 26.0) + 0.45 * math.exp(-(d / 13.0) ** 1.4))
+        return min(z, 60)
     nz = Netz()
     nu, nv = 120, 34
 
@@ -272,8 +272,12 @@ def olympia(M, root):
     nz.ob("Zelt", [M["zelt"]], root, verbinden=False)
     st = Netz()
     for mx, my, h in masten:
-        st.stange((mx * 1.06, my * 1.06, 0), (mx, my, h - 7), 0.9, 10, 0)
-        st.stange((mx, my, h - 7), (mx * 1.35, my * 1.5, 0), 0.22, 5, 0)
+        fuss, kopf = Vector((mx * 1.30, my * 1.34 + 6, 0)), Vector((mx * 1.20, my * 1.24 + 4, h + 24))
+        st.stange(fuss, kopf, 1.0, 10, 0)
+        for dx in (-9, 0, 9):                  # Seile vom Mastkopf zur Dachspitze und zu beiden Seiten
+            q = Vector((mx + dx, my, hoehe(mx + dx, my)))
+            st.stange(kopf, q, 0.24, 5, 0)
+        st.stange(kopf, (mx * 1.55, my * 1.75 + 12, 0), 0.24, 5, 0)
     # Stadion: Rasen, Laufbahn, Ränge
     ell = lambda a, b, z, n=64: [(a * math.cos(2 * math.pi * k / n), b * math.sin(2 * math.pi * k / n)) for k in range(n)]
     st.prisma(ell(58, 38, 0), 0.0, 0.5, 2, 2)
@@ -820,8 +824,13 @@ def bauen():
     hz = Netz()
     for k in range(34):
         x0 = -112 + k * 4.6
-        hz.quader(x0, x0 + 4.6, -14.4, -13.6, -0.45, 0.45, k % 2)
-    hz.ob("Hoehenlinie", [M["rot"], M["weiss"]], g)
+        hz.quader(x0, x0 + 4.6, -28.4, -27.6, 0.35, 1.25, k % 2)
+    # Schild „100 Meter“ auf der Linie, links über der Kirche
+    hz.quader(-88.0, -87.2, -28.2, -27.8, 0.3, 4.0, 2)
+    hz.quader(-52.8, -52.0, -28.2, -27.8, 0.3, 4.0, 2)
+    hz.quader(-93.0, -47.0, -28.4, -27.6, 3.6, 17.6, 2)
+    hz.flaeche([(-92.2, -28.45, 4.4), (-47.8, -28.45, 4.4), (-47.8, -28.45, 16.8), (-92.2, -28.45, 16.8)], 3, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    hz.ob("Hoehenlinie", [M["rot"], M["weiss"], M["schwarz"], bildmat("Schild100", os.path.join(BILDER, "schild100.png"), 0.8, 0.1)], g)
     # 8) Logos, Verbotsschild, Stofflogos, Strafzettel
     g = gruppe("logos", (0, 0, OBEN + 4.9))
     for (x, y, a) in LAPPEN:
@@ -850,6 +859,27 @@ def bauen():
     kz2 = Netz()
     kz2.quader(-3.6, 3.6, -1.0, 0.8, -0.15, 1.9, 0)
     kz2.ob("KlebeKlammer", [M["rot"]], g)
+    # Pfeil (Szene 6) und Auspuffwolken für den fertigen Vierzylinder (Szene 15)
+    g = gruppe("pfeil")
+    form = lambda f: [(-0.6 * f, 0.0), (9.0, -7.0 - f), (9.0, -2.9 - f), (27.0 + f, -2.9 - f), (27.0 + f, 2.9 + f), (9.0, 2.9 + f), (9.0, 7.0 + f)]
+    fz = Netz()
+    for k, (f, y0, y1) in enumerate(((0.0, -1.4, 0.0), (1.0, 0.0, 0.9))):
+        pk = form(f)
+        fz.flaeche([(x, y0, z) for x, z in pk], k)
+        for (x0, z0), (x1, z1) in zip(pk, pk[1:] + pk[:1]):
+            fz.flaeche([(x0, y0, z0), (x0, y1, z0), (x1, y1, z1), (x1, y0, z1)], k)
+        fz.flaeche([(x, y1, z) for x, z in reversed(pk)], k)
+    fz.ob("Pfeil", [M["gelb"], M["schwarz"]], g)
+    g = gruppe("auspuff")
+    rauch = wolkenmat("Rauch", "#eef2f5", "#a9b6c1")
+    A["puff2"] = []
+    for k in range(12):               # rundliche Auspuffwolken
+        rnd2 = random.Random(60 + k)
+        bm = bmesh.new()
+        for i in range(8):
+            a, h = i * 2.4 + rnd2.random(), (i % 3 - 1) * 0.30
+            bmesh.ops.create_icosphere(bm, subdivisions=3, radius=rnd2.uniform(0.36, 0.56), matrix=Matrix.Translation((0.46 * math.cos(a), 0.46 * math.sin(a), h)))
+        A["puff2"].append(objekt("PuffE%d" % k, bm_mesh("PuffEM%d" % k, bm, rauch, True), g))
     # 9) Müslischüssel → Museum
     g = gruppe("muesli", (BOWL[0], BOWL[1], 0))
     A["muesli"] = muesli(M, g)
@@ -903,6 +933,8 @@ def studio(M, g):
     for y in (-6, 18):
         for k in range(6):
             x = -45 + 18 * k
+            if abs(x) < 30:           # nicht mitten vor der Kulisse, wenn die Kamera von oben kommt
+                continue
             lz.zylinder(x, y, 1.6, 27.4, 30.4, 16, 0, 0, 1, r1=1.0)
     lz.ob("Scheinwerfer", [M["schwarz"], M["licht"]], g)
     e = S["etage"] = leer("StudioEtage", g, (0, 10, 0.45))
@@ -968,15 +1000,12 @@ def studio(M, g):
     tz = Netz()
     tz.flaeche([(-0.035, -0.135, 1.42), (0.035, -0.135, 1.42), (0.06, -0.142, 1.08), (0, -0.142, 1.0), (-0.06, -0.142, 1.08)], 0)
     tz.ob("Krawatte", [M["rot"]], b)
-    koffer = Netz()
-    koffer.quader(-0.62, -0.28, -0.08, 0.08, 0.0, 0.3, 0)
-    S["koffer"] = koffer.ob("Koffer", [M["holzdunkel"]], b)
     return S
 
 
 # ======================= Zeit =======================
 ALLE = ["tuerme", "bohrung", "klee", "leine", "studio", "kern", "kreuz", "seile", "kran", "etagen", "attika", "attika2", "boden_etage", "arbeiter", "liege", "maler", "eis", "autoturm",
-        "kirche", "linie", "logos", "verbot", "olympia", "tuecher", "zettel", "muesli", "haeuschen"]
+        "kirche", "linie", "logos", "verbot", "olympia", "tuecher", "zettel", "muesli", "haeuschen", "pfeil", "auspuff"]
 
 
 def an(A, *namen):
@@ -1039,6 +1068,8 @@ def zustand(A, t):
     A["kreuz"].location, A["kreuz"].rotation_euler = (0, 0, OBEN + 1.6), (0, 0, 0)
     A["g"]["kern"].location = (0, 0, 0)
     A["g"]["attika"].location = (0, 0, OBEN)
+    A["g"]["etagen"].location = (0, 0, 0)
+    A["g"]["logos"].location = (0, 0, OBEN + 4.9)
     A["g"]["logos"].scale = (1, 1, 1)
     for k, o in enumerate(A["kabinen"]):
         ph = (t * 0.33 + k * 0.27) % 2.0
@@ -1129,9 +1160,8 @@ def zustand(A, t):
         irre = anteil(t, S(4), W(4, "irre", ende=True))
         nein = math.sin((t - S(4)) * 11) * (0.5 if irre < 1 else 0.0)
         jubelt = t > ja - 0.05
-        huepf = abs(math.sin((t - ja) * 10)) * 0.8 if jubelt else 0          # „Ja“: Arme hoch und hüpfen, der Koffer bleibt stehen
+        huepf = abs(math.sin((t - ja) * 10)) * 0.8 if jubelt else 0          # „Ja“: Arme hoch und hüpfen
         Q["chef_m"].data = Q["chef_netze"][1 if jubelt else 0]
-        Q["koffer"].location.z = -huepf / 4.6
         Q["hut"].location.z = 0.10 * abs(math.sin((t - ja) * 10 - 0.5)) if jubelt else 0.0
         c.location = (0.5, -43.5, 0.45 + huepf)
         dreh = mischen(math.radians(6), math.radians(184), glatt(anteil(t, b0 - 0.9, b0 - 0.3)) * (1 - glatt(anteil(t, ja - 0.55, ja - 0.1))))
@@ -1161,16 +1191,16 @@ def zustand(A, t):
         r = glatt(anteil(t, fr - 0.22, fr + 0.24)) * (1 - glatt(anteil(t, fr + 0.72, fr + 1.16)))
         if r > 0:
             K.setze(K.pos.copy(), K.ziel, K.cd.lens, roll=math.pi * r)
-        # Umriss der obersten Etage blinkt gelb auf
-        ob = W(6, "oberste") - 0.15
+        # Pfeil zeigt auf den leeren Platz ganz oben: Da kommt die erste Etage hin
+        ob = fr + 1.12                 # erst wenn das Bild wieder richtig herum steht
         if t > ob:
-            zeig(A["g"]["etagen"], True)
-            for o in A["etagen"][1:] + [A["unterseite"]]:
-                zeig(o, False)
-            e = A["etagen"][0]
-            q = feder(anteil(t, ob, ob + 0.3))
-            e.location.z = etagen_z(0) + (1 - q) * 6
-            zeig(e, int((t - ob) * 6.5) % 2 == 0)
+            zeig(A["g"]["pfeil"], True)
+            q = feder(anteil(t, ob, ob + 0.32), 1.6)
+            re = (K.ziel - K.pos).cross(Vector((0, 0, 1))).normalized()
+            hin = 2.6 * abs(math.sin((t - ob) * 6.5))
+            A["g"]["pfeil"].scale = (0.78,) * 3
+            A["g"]["pfeil"].location = re * (D + R - 4.5 + hin + 60 * (1 - q)) + Vector((0, 0, etagen_z(0) + 1.8))
+            A["g"]["pfeil"].rotation_euler = (0, 0, math.atan2(K.pos.x, -K.pos.y))
 
     elif t < S(8):    # ---------- 7: erste Etage am Boden, dann am Kern hoch ----------
         an(A, "kern", "kreuz", "seile", "kran", "boden_etage", "arbeiter", "liege")
@@ -1263,11 +1293,14 @@ def zustand(A, t):
         an(A, "kern", "seile", "etagen", "attika", "attika2", *(["kirche"] if t > fk - 0.5 else []), *(["linie"] if t > W(11, "100") - 0.15 else []))
         etagen_setzen(A, fertig_turm())
         # Der Turm wächst übermütig, stößt an die Linie, federt zurück
-        u = anteil(t, S(11), W(11, "100"))
-        hoch = 5.5 * glatt(u) + (1.6 * abs(math.sin((t - W(11, "100")) * 14)) * math.exp(-(t - W(11, "100")) * 3) if t > W(11, "100") else 0)
-        hoch *= 1 - glatt(anteil(t, hoe - 0.1, hoe + 0.5))
-        A["g"]["attika"].location.z = OBEN + hoch - 0.2
-        A["g"]["linie"].scale = (glatt(anteil(t, W(11, "100") - 0.15, W(11, "100") + 0.2)) + 0.001, 1, 1)
+        hu = W(11, "100")
+        u = anteil(t, S(11), hu - 0.12)
+        hoch = 7.5 * glatt(u) * (1 - glatt(anteil(t, hu - 0.10, hu + 0.06)))              # die Linie saust herein und drückt ihn wieder herunter
+        if t > hu + 0.06:
+            hoch = -1.6 * abs(math.sin((t - hu - 0.06) * 13)) * math.exp(-(t - hu - 0.06) * 4.5)
+        A["g"]["attika"].location.z = OBEN + hoch
+        q = feder(anteil(t, hu - 0.15, hu + 0.2), 1.2)
+        A["g"]["linie"].location = (-160 * (1 - q), 0, 100.0)
         q = feder(anteil(t, fk - 0.5, fk + 0.05), 1.3)
         A["g"]["kirche"].location = (-66, 26, -100 * (1 - q))
         FAHRT[11].setze(K, t)
@@ -1314,21 +1347,44 @@ def zustand(A, t):
         A["g"]["muesli"].location = (64, -46, 90 * (1 - plumps(f)))
         w = glatt(anteil(t, mu, mu + 0.35))
         Q = A["muesli"]
+        da = t > ri - 0.35              # sonst schwebt das Müsli ohne Schüssel am Himmel
         for o in Q["essen"]:
-            zeig(o, w < 0.5)
+            zeig(o, da and w < 0.5)
         for o in Q["museum"]:
-            zeig(o, w >= 0.5)
+            zeig(o, da and w >= 0.5)
         d = feder(anteil(t, mu + 0.17, mu + 0.5))
         Q["museum"][1].location.z = 19.32 + 14 * (1 - d)
         Q["museum"][1].scale = (max(0.05, d),) * 3
         FAHRT[14].setze(K, t)
 
     elif t < S(16):   # ---------- 15: fertig ----------
-        an(A, "kern", "seile", "etagen", "attika", "logos", "muesli", "olympia")
+        an(A, "kern", "seile", "etagen", "attika", "logos", "muesli", "olympia", "auspuff")
         etagen_setzen(A, fertig_turm())
         for e in A["g"]["logos"].children:
             e.scale = (1, 1, 1)
         museum_fertig(A)
+        # „BMW-Vierzylinder“: Der Turm springt an wie der Motor vom Anfang, wackelt und pufft in Zündfolge 1-3-4-2
+        an_ = W(15, "BMW") - 0.05
+        s = t - an_
+        lauf = anteil(t, an_, an_ + 0.1) * (1 - 0.45 * glatt(anteil(s, 0.7, 1.6)))
+        ruck = Vector((1.1 * math.sin(s * 41), 0.8 * math.sin(s * 47 + 1), 0)) * lauf
+        for n in ("etagen", "attika", "logos"):
+            A["g"][n].location += ruck
+        A["g"]["attika"].location.z += 1.3 * abs(math.sin(s * 20)) * lauf
+        for e in A["g"]["logos"].children:                 # die Logos drehen sich einmal wie Räder
+            for o in e.children:
+                o.rotation_euler.y = 2 * math.pi * glatt(anteil(s, 0.0, 0.9))
+        for k, o in enumerate(A["puff2"]):
+            x, y, _ = LAPPEN[(0, 2, 3, 1)[k % 4]]
+            u = (s * 0.80 - (k % 4) * 0.25 - (k // 4) / 3.0 * 1.0) % 1.0
+            alt = s - u / 0.80                     # Zeitpunkt, an dem diese Wolke entstand
+            da = s > 0 and alt > -0.02
+            zeig(o, da)
+            if da:
+                o.location = (x + 5.0 * u * math.sin(k * 2.1), y + 5.0 * u * math.cos(k * 1.7), OBEN + 9.0 + 34 * u ** 0.8)
+                g = (3.0 + 7.0 * ein(min(1, u * 1.8))) * min(1.0, (1 - u) * 2.6)
+                o.scale = (g,) * 3
+                o.rotation_euler = (0, 0, k * 1.3 + u)
         FAHRT[15].setze(K, t)
 
     else:             # ---------- 16: „wieder ganz normal von unten“ ----------
