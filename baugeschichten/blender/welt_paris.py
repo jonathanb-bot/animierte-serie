@@ -4,6 +4,7 @@
 import bpy, bmesh, math, random, os
 import numpy as np
 from mathutils import Vector, Matrix, noise
+import werkzeug as WZ
 from werkzeug import (F, N, L, neues_mat, pbr, emission, leer, obj_aus_bm, obj_aus_daten, bm_box, bm_zyl, bm_rohr, bm_kugel,
                       bm_ico, bm_torus, bm_lathe, bevel, text, coll, AKTIV, sammlung, dunst)
 
@@ -714,6 +715,15 @@ class Taube:
             self.fluegel.append((fl, s))
         for s in (-1, 1):
             obj_aus_bm(name + "Bein", bm_zyl(0.008, 0.008, 0.1, 6), M["orange"], parent=self.koerper, loc=(0.02, s * 0.04, 0.05))
+        # angelegte Flügel (sitzende Taube): flache Tropfenform an der Seite, zwei dunkle Binden
+        self.ruhe = []
+        for s in (-1, 1):
+            r_ = leer(name + "Ruhe", self.koerper, loc=(-0.045, s * 0.088, 0.175))
+            r_.rotation_euler = (s * 0.18, 0.16, 0)
+            obj_aus_bm(name + "RuheF", bm_kugel(1.0, 16, 10, 0.165, 0.022, 0.072), M["taube"], glatt=True, parent=r_)
+            for k in range(2):
+                obj_aus_bm(name + "Binde", bm_kugel(1.0, 10, 8, 0.012, 0.0235, 0.055), M["taube_hals"], glatt=True, parent=r_, loc=(-0.055 - 0.045 * k, s * 0.001, -0.004))
+            self.ruhe.append(r_)
 
     def setze(self, pos, dreh, flug=0.0, t=0.0, pick=0.0):
         self.g.location = pos
@@ -721,6 +731,9 @@ class Taube:
         a = flug * (0.9 * math.sin(t * 2 * math.pi * 7))
         for fl, s in self.fluegel:
             fl.rotation_euler = (s * a, 0, 0)
+            fl.scale = (1, 1, 1) if flug > 0 else (0.001, 0.001, 0.001)
+        for r_ in self.ruhe:
+            r_.scale = (0.001, 0.001, 0.001) if flug > 0 else (1, 1, 1)
         self.koerper.rotation_euler = (0, 0.5 * pick, 0)
 
 
@@ -922,9 +935,14 @@ class Rohrmuseum:
             x = -30 + i * 3.1
             obj_aus_bm("Zaun", bm_box(3.0, 0.06, 2.0, (x, 15.0, 1.1)), M["weiss"], parent=self.bauzaun)
             obj_aus_bm("ZaunFuss", bm_box(0.3, 0.6, 0.15, (x - 1.5, 15.0, 0.08)), M["beton"], parent=self.bauzaun)
-        banner = obj_aus_bm("Banner", bm_box(12.0, 0.08, 1.7, (-12, 14.92, 1.15)), M["blau"], parent=self.bauzaun)
-        text("BannerT1", "WETTBEWERB", 0.46, M["weiss"], parent=self.bauzaun, loc=(-12, 14.86, 1.66), rot=(math.pi / 2, 0, 0), tiefe=0.01)
-        text("BannerT2", "NEUES MUSEUM", 0.3, M["gelb_schrift"], parent=self.bauzaun, loc=(-12, 14.86, 1.2), rot=(math.pi / 2, 0, 0), tiefe=0.01)
+        # Bannertafel auf zwei Pfosten über dem Zaun, damit die Schrift frei über den Köpfen steht
+        obj_aus_bm("Banner", bm_box(5.3, 0.08, 1.75, (-12, 14.80, 3.32)), M["blau"], parent=self.bauzaun)
+        for (bx, bz, px, pz) in ((5.5, 0.1, 0, 0.9), (5.5, 0.1, 0, -0.9), (0.1, 1.9, 2.7, 0), (0.1, 1.9, -2.7, 0)):
+            obj_aus_bm("BannerRand", bm_box(bx, 0.12, bz, (-12 + px, 14.80, 3.32 + pz)), M["stahl_weiss"], parent=self.bauzaun)
+        for s in (-1, 1):
+            obj_aus_bm("BannerPfosten", _verschiebe(bm_zyl(0.07, 0.07, 4.3, 12), (-12 + s * 2.3, 14.90, 2.15)), M["stahl_weiss"], parent=self.bauzaun)
+        text("BannerT1", "WETTBEWERB", 0.62, M["weiss"], parent=self.bauzaun, loc=(-12, 14.74, 3.66), rot=(math.pi / 2, 0, 0), tiefe=0.01)
+        text("BannerT2", "NEUES MUSEUM", 0.42, M["gelb_schrift"], parent=self.bauzaun, loc=(-12, 14.74, 2.92), rot=(math.pi / 2, 0, 0), tiefe=0.01)
 
     def _halbschale(self, ob):
         """Obere Hälfte der roten Schale wegnehmen (Ringe bleiben)."""
@@ -1283,22 +1301,53 @@ class Zeitung:
 
 
 def torte(name):
+    """Hochzeitstorte in Form des Palasts (Säulen, Dach, rosa Kuppel), im Zeichenstil: Toon-Farben mit Umriss, rosa Guss, Erdbeeren."""
     g = leer(name)
-    obj_aus_bm(name + "Tisch", bm_box(3.0, 1.4, 0.08, (0, 0, 0.9)), M["weiss"], parent=g)
+    creme, rosa, tuch = WZ.toon(name + "Creme", "#fff0d2"), WZ.toon(name + "Rosa", "#f58fb4"), WZ.toon(name + "Tuch", "#5fb4e6")
+    rot, gruen, gold = WZ.toon(name + "Erdbeer", "#e2322e"), WZ.toon(name + "Blatt", "#4ea63c"), WZ.toon(name + "Gold", "#f2c12e")
+
+    def teil(nm, b, m, loc=(0, 0, 0), u=0.022, glatt=False):
+        o = obj_aus_bm(name + nm, b, m, parent=g, loc=loc, glatt=glatt)
+        WZ.umriss(o, u)
+        return o
+
+    def guss(nm, bx, by, z, tropfen):
+        """rosa Zuckerguss: dünne Platte mit Nasen, die vorn herunterlaufen"""
+        b = bm_box(bx + 0.06, by + 0.06, 0.07, (0, 0, z))
+        for k in range(tropfen):
+            x = -bx / 2 + bx * (k + 0.5) / tropfen
+            l_ = 0.10 + 0.09 * abs(math.sin(k * 2.3 + bx))
+            _teil(b, _verschiebe(bm_zyl(0.045, 0.045, l_, 10), (x, -by / 2 - 0.005, z - l_ / 2)))
+            _teil(b, _verschiebe(bm_kugel(0.047, 10, 8), (x, -by / 2 - 0.005, z - l_)))
+        teil(nm, b, rosa)
+
+    def erdbeere(x, y, z, k):
+        teil("Erd%d" % k, bm_lathe([(0.0, -0.09), (0.05, -0.05), (0.085, 0.02), (0.07, 0.07), (0.0, 0.08)], 14), rot, loc=(x, y, z + 0.08), u=0.014, glatt=True)
+        teil("ErdB%d" % k, bm_kugel(1.0, 10, 6, 0.06, 0.06, 0.02), gruen, loc=(x, y, z + 0.165), u=0.01, glatt=True)
+
+    teil("Tisch", bm_box(3.0, 1.4, 0.08, (0, 0, 0.9)), tuch)
     for x in (-1.3, 1.3):
         for y in (-0.55, 0.55):
-            obj_aus_bm(name + "TBein", bm_zyl(0.05, 0.05, 0.9, 8), M["gold"], parent=g, loc=(x, y, 0.45))
-    obj_aus_bm(name + "Tuch", bm_box(3.05, 1.45, 0.4, (0, 0, 0.75)), M["weiss"], parent=g)
-    obj_aus_bm(name + "Stufe1", bm_box(2.0, 0.9, 0.35, (0, 0, 1.12)), M["torte"], parent=g)
-    obj_aus_bm(name + "Stufe2", bm_box(1.5, 0.7, 0.3, (0, 0, 1.45)), M["torte"], parent=g)
+            teil("TBein", bm_zyl(0.05, 0.05, 0.6, 8), gold, loc=(x, y, 0.3), u=0.012)
+    teil("Tuch", bm_box(3.05, 1.45, 0.4, (0, 0, 0.75)), tuch)
+    teil("Stufe1", bm_box(2.0, 0.9, 0.38, (0, 0, 1.13)), creme)
+    guss("Guss1", 2.0, 0.9, 1.34, 11)
+    teil("Stufe2", bm_box(1.5, 0.7, 0.32, (0, 0, 1.53)), creme)
+    guss("Guss2", 1.5, 0.7, 1.70, 8)
     for i in range(6):
-        obj_aus_bm(name + "Saeule", bm_zyl(0.05, 0.05, 0.42, 10), M["torte_rosa"], parent=g, loc=(-0.6 + i * 0.24, -0.32, 1.8))
-    obj_aus_bm(name + "Dach", bm_box(1.6, 0.75, 0.1, (0, 0, 2.05)), M["torte"], parent=g)
-    k = bm_kugel(0.42, 24, 12)
+        teil("Saeule", bm_zyl(0.05, 0.05, 0.42, 12), creme, loc=(-0.6 + i * 0.24, -0.22, 1.94), u=0.013, glatt=True)
+    teil("Kern", bm_box(1.3, 0.36, 0.42, (0, 0.1, 1.94)), creme)
+    teil("Dach", bm_box(1.62, 0.78, 0.1, (0, 0, 2.2)), creme)
+    k = bm_kugel(0.42, 28, 14)
     for v in k.verts:
         v.co.z = max(v.co.z, 0)
-    obj_aus_bm(name + "Kuppel", k, M["torte_rosa"], glatt=True, parent=g, loc=(0, 0.05, 2.1))
-    obj_aus_bm(name + "Kirsche", bm_kugel(0.08, 12, 8), M["rot"], glatt=True, parent=g, loc=(0, 0.05, 2.56))
+    teil("Kuppel", k, rosa, loc=(0, 0.02, 2.25), glatt=True)
+    teil("Kirsche", bm_kugel(0.085, 16, 10), rot, loc=(0, 0.02, 2.74), u=0.014, glatt=True)
+    n = 0
+    for (bx, by, z) in ((2.0, 0.9, 1.375), (1.5, 0.7, 1.735)):
+        for sx in (-1, 1):
+            erdbeere(sx * (bx / 2 - 0.12), -by / 2 + 0.10, z, n)
+            n += 1
     return g
 
 
@@ -1426,7 +1475,7 @@ class PalastSaal:
         self.pfuetze = obj_aus_bm("Pfuetze", bp, M["wasser"], parent=g, loc=(0, T / 2 - 3.0, 0.02))
         # Schild GESCHLOSSEN
         self.schild = leer("Geschlossen", g, loc=(-4.0, T / 2 - 6.0, 0))
-        obj_aus_bm("GPfosten", bm_zyl(0.06, 0.06, 1.6, 10), M["gold"], parent=self.schild, loc=(0, 0, 0.8))
+        obj_aus_bm("GPfosten", bm_zyl(0.06, 0.06, 1.6, 10), M["gold"], parent=self.schild, loc=(0, 0.11, 0.8))
         obj_aus_bm("GTafel", bm_box(1.9, 0.06, 0.8, (0, 0, 1.75)), M["rot"], parent=self.schild)
         text("GText", "GESCHLOSSEN", 0.24, M["weiss"], parent=self.schild, loc=(0, -0.04, 1.75), rot=(math.pi / 2, 0, 0), tiefe=0.01)
         # Marmorbrocken

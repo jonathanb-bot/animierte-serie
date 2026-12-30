@@ -144,6 +144,13 @@ def render_einstellungen(sc):
         e.ray_tracing_options.resolution_scale = '2'
     except Exception:
         pass
+    if os.environ.get("SCHNELL"):      # Vorschau nur für den Bildaufbau (Container ohne Grafikkarte)
+        for k, v in (("use_raytracing", False), ("use_fast_gi", False), ("shadow_ray_count", 1), ("shadow_step_count", 1), ("shadow_pool_size", '512'),
+                     ("shadow_resolution_scale", 0.25), ("use_volumetric_shadows", False)):
+            try:
+                setattr(e, k, v)
+            except Exception as ex:
+                print("schnell", k, ex)
     sc.view_settings.view_transform = 'Standard'
     try:
         sc.view_settings.look = 'None'
@@ -215,7 +222,7 @@ class Kamera:
         self.ob.location = pos
         self.ob.rotation_euler = blick_rot(pos, ziel)
         self.cd.lens = brennweite
-        if blende:
+        if blende and not os.environ.get("SCHNELL"):
             self.cd.dof.use_dof = True
             self.cd.dof.aperture_fstop = blende
             self.cd.dof.focus_distance = fokus if fokus else (Vector(ziel) - Vector(pos)).length
@@ -248,7 +255,7 @@ def bauen():
     A = {}
     AKTIV["coll"] = sammlung("Stadt")
     W.boden()
-    W.stadt_fern()
+    A["fern"] = W.stadt_fern()
     A["haeuser"] = [W.hausreihe("ReiheL", -60, 80, (-72, 0, 0), math.radians(90), 1),
                     W.hausreihe("ReiheR", -80, 60, (72, 0, 0), math.radians(-90), 2),
                     W.hausreihe("ReiheN", -70, 70, (0, 64, 0), 0.0, 3),
@@ -302,21 +309,16 @@ def bauen():
         obj_aus_bm("Holm", bm_box(0.08, 0.08, 7.0, (s * 0.25, 0, 3.5)), W.M["stahl_weiss"], parent=A["leiter"])
     for k in range(20):
         obj_aus_bm("Sprosse", bm_box(0.5, 0.06, 0.05, (0, 0, 0.3 + k * 0.34)), W.M["stahl_weiss"], parent=A["leiter"])
-    A["hammer"] = []
-    for i in range(2):
-        h = leer("Hammer%d" % i)
-        obj_aus_bm("HKoerper", bm_box(0.3, 0.3, 0.6, (0, 0, 0.5)), W.M["kran"], parent=h)
-        obj_aus_bm("HGriff", bm_box(0.7, 0.08, 0.08, (0, 0, 0.85)), W.M["schwarz"], parent=h)
-        obj_aus_bm("HMeissel", WZ.bm_zyl(0.03, 0.03, 0.4, 8), W.M["stahl_weiss"], parent=h, loc=(0, 0, 0.0))
-        A["hammer"].append(h)
+    A["hammer"] = [hammer2d("Hammer%d" % i) for i in range(2)]
+    A["brocken"] = [brocken2d("BrockenM%d" % i, i) for i in range(36)]
+    A["loch"] = [loch2d("Loch%d" % i, i) for i in range(2)]
     A["roller"] = leer("Roller")
     A["roller_stiel"] = obj_aus_bm("RollerStiel", WZ.bm_zyl(0.025, 0.025, 1.0, 8), W.M["holz"], parent=A["roller"], loc=(0, 0, 0))
     A["roller_stiel"].data.transform(Matrix.Translation((0, 0, 0.5)))
     A["roller_kopf"] = leer("RollerKopf", A["roller"])
     A["roller_rolle"] = obj_aus_bm("RollerRolle", WZ.bm_zyl(0.1, 0.1, 0.5, 16, 'Z'), W.M["weiss"], parent=A["roller_kopf"])
     A["schluessel"] = leer("Schluessel")
-    obj_aus_bm("SchlStiel", bm_box(0.06, 0.04, 0.6), W.M["stahl_weiss"], parent=A["schluessel"])
-    obj_aus_bm("SchlKopf", WZ.bm_torus(0.08, 0.035, 16, 6, 'Y'), W.M["stahl_weiss"], parent=A["schluessel"], loc=(0, 0, 0.32))
+    schluessel2d(A["schluessel"])
     A["seile"] = []
     for k in range(3):   # Stahlseile, an denen der Wal im Saal hängt (Länge über scale.z)
         A["seile"].append(obj_aus_bm("WalSeil", WZ.bm_zyl(0.025, 0.025, 1.0, 6), W.M["eisen"], parent=None))
@@ -325,11 +327,13 @@ def bauen():
     b = WZ.bm_lathe([(0.0, 0.0), (0.25, 0.0), (0.22, 0.08), (0.06, 0.15), (0.05, 0.45), (0.12, 0.55), (0.3, 0.9), (0.34, 1.15), (0.0, 1.15)], 32)
     obj_aus_bm("PokalK", b, W.M["gold"], glatt=True, parent=A["pokal"])
     # Tropfen (Leck) + Wasser für die Szene
-    A["tropfen"] = [obj_aus_bm("Tropfen%d" % i, WZ.bm_kugel(0.06, 10, 6, 1, 1, 1.4), W.M["wasser"], glatt=True) for i in range(10)]
-    A["fluss"] = [obj_aus_bm("Fluss%d" % i, WZ.bm_kugel(0.105, 12, 8, 1, 1, 1.35), W.M["wasser"], glatt=True) for i in range(136)]
-    A["spritzer"] = [obj_aus_bm("Spritzer%d" % i, WZ.bm_kugel(0.05, 8, 6), W.M["wasser"], glatt=True) for i in range(24)]
+    A["tropfen"] = [tropfen2d("Tropfen%d" % i, 0.062) for i in range(90)]
+    A["fluss"] = [tropfen2d("Fluss%d" % i, 0.105) for i in range(248)]
+    A["spritzer"] = [tropfen2d("Spritzer%d" % i, 0.05) for i in range(24)]
     fm = [emission("Funke1", F("#ffd23a"), 1.0), emission("Funke2", F("#ff8a1e"), 1.0)]
     A["funken"] = [obj_aus_bm("Funke%d" % i, WZ.bm_kugel(0.028, 8, 6, 0.6, 0.6, 2.2), fm[i % 2]) for i in range(24)]
+    for o in A["funken"]:
+        o.visible_shadow = False
     neue_requisiten(A)
     AKTIV["coll"] = sammlung("Saal")
     A["saal"] = W.PalastSaal()
@@ -366,9 +370,195 @@ def bauen():
     return sc, A
 
 
+def _mesh2d(name, teile):
+    """Ein Netz aus flachen Vielecken (x, z), teile = [(Vielecke, Material, Ebene)] – im Zeichenstil der Figuren."""
+    b = bmesh.new()
+    mats = []
+    for polys, m, eb in teile:
+        if m not in mats:
+            mats.append(m)
+        for p in polys:
+            f = b.faces.new([b.verts.new((x, -0.002 * eb, z)) for x, z in p])
+            f.material_index = mats.index(m)
+    return obj_aus_bm(name, b, mats)
+
+
+def tropfen2d(name, r):
+    """Gezeichneter Wassertropfen, Spitze oben, Ursprung im Bauch."""
+    pts = []
+    for i in range(25):
+        w = math.radians(-215 + 250 * i / 24)
+        pts.append((r * math.cos(w), r * math.sin(w)))
+    pts.append((0.0, r * 2.1))
+    o = _mesh2d(name, [([pts], FG.mat("#5cc0f5"), 0), (FG.linie(pts, r * 0.26, True), FG.mat(FG.TINTE), 1),
+                       ([FG.kreis(-r * 0.38, -r * 0.1, r * 0.17, r * 0.34, n=12)], FG.mat("#ffffff"), 2)])
+    o.visible_shadow = False
+    return o
+
+
+def schluessel2d(g):
+    """Gezeichneter Schraubenschlüssel, Ursprung in der Faust (unteres Drittel)."""
+    kopf = []
+    for i in range(29):                       # offenes Maul oben
+        w = math.radians(125 + 290 * i / 28)
+        kopf.append((0.135 * math.cos(w), 0.50 + 0.135 * math.sin(w)))
+    kopf += [(0.05, 0.60), (0.045, 0.50), (-0.045, 0.50), (-0.05, 0.60)]
+    stiel = FG.rundrechteck(-0.04, -0.16, 0.04, 0.42, 0.0, 0.035)
+    o = _mesh2d("Schluessel2D", [(FG.linie(stiel, 0.026, True) + FG.linie(kopf, 0.026, True), FG.mat(FG.TINTE), 0),
+                                 ([stiel, kopf], FG.mat("#c9d1d8"), 1),
+                                 ([[(0.005, -0.12), (0.03, -0.12), (0.03, 0.38), (0.005, 0.38)]], FG.mat("#a7b1ba"), 2)])
+    o.parent = g
+    return o
+
+
+def hammer2d(name):
+    """Gezeichneter Presslufthammer, Meißelspitze im Ursprung."""
+    ti, ge = FG.mat(FG.TINTE), FG.mat("#f2b400")
+    leib = FG._ccw([(-0.085, 0.42), (0.085, 0.42), (0.115, 0.52), (0.115, 0.84), (0.07, 0.92), (-0.07, 0.92), (-0.115, 0.84), (-0.115, 0.52)])
+    griff = FG.rundrechteck(-0.31, 0.93, 0.31, 1.0, 0.035)
+    meissel = FG._ccw([(0.0, 0.0), (0.035, 0.07), (0.035, 0.43), (-0.035, 0.43), (-0.035, 0.07)])
+    LB = 0.026
+    return _mesh2d(name, [(FG.linie(meissel, LB, True), ti, 0), ([meissel], FG.mat("#c9d1d8"), 1), (FG.linie(griff, LB, True), ti, 2), ([griff], FG.mat("#3a3a46"), 3),
+                          (FG.linie(leib, LB, True), ti, 4), ([leib], ge, 5), ([[(0.03, 0.47), (0.10, 0.53), (0.10, 0.83), (0.03, 0.88)]], FG.mat("#cf9600"), 6),
+                          ([FG.kapsel((-0.07, 0.62), (0.07, 0.62), 0.012), FG.kapsel((-0.07, 0.70), (0.07, 0.70), 0.012)], ti, 7)])
+
+
+def brocken2d(name, i):
+    """Gezeichneter Marmorbrocken (Vieleck)."""
+    n = 5 + i % 3
+    pts = [((0.05 + 0.05 * _z(i, k)) * math.cos(2 * math.pi * k / n), (0.05 + 0.05 * _z(i, k + 9)) * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    o = _mesh2d(name, [(FG.linie(pts, 0.02, True), FG.mat(FG.TINTE), 0), ([pts], FG.mat(("#f4ead8", "#e6d8bd", "#fbf6ea")[i % 3]), 1)])
+    o.visible_shadow = False
+    return o
+
+
+def loch2d(name, i):
+    """Aufgestemmtes Loch im Boden, liegt flach: dunkle Fläche, heller Bruchrand, Risse nach außen."""
+    rand = [((0.52 + 0.16 * _z(i + 3, k)) * math.cos(2 * math.pi * k / 13), (0.40 + 0.12 * _z(i + 3, k + 20)) * math.sin(2 * math.pi * k / 13)) for k in range(13)]
+    innen = [(x * 0.78, z * 0.74 - 0.02) for x, z in rand]
+    risse = []
+    for k in range(0, 13, 2):
+        x, z = rand[k]
+        w = math.atan2(z, x)
+        p = [(x * 0.96, z * 0.96)]
+        for q in range(1, 4):
+            w2 = w + (_z(i * 7 + k, q) - 0.5) * 1.1
+            p.append((p[-1][0] + 0.16 * math.cos(w2), p[-1][1] + 0.14 * math.sin(w2)))
+        risse += FG.linie(p, 0.030 - 0.004)
+    o = _mesh2d(name, [(risse, FG.mat(FG.TINTE), 0), (FG.linie(rand, 0.03, True), FG.mat(FG.TINTE), 1), ([rand], FG.mat("#d9c9a6"), 2), ([innen], FG.mat("#4a3a2c"), 3)])
+    o.rotation_euler = (-math.pi / 2, 0, 0)          # Zeichenebene (x, z) auf den Boden legen, Vorderseite nach oben
+    o.visible_shadow = False
+    return o
+
+
+def klo2d(g):
+    """Gezeichnetes Klo (von vorn-seitlich) mit Spülkasten, Deckel und Rolle – für „Warum hängt mein Klo an der Fassade?!“"""
+    w, gr, ti = FG.mat("#fbfaf7"), FG.mat("#d9dde2"), FG.mat(FG.TINTE)
+    kasten = FG.rundrechteck(-0.34, 0.42, 0.34, 0.98, 0.06, 0.03)
+    deckelk = FG.rundrechteck(-0.38, 0.95, 0.38, 1.05, 0.04)
+    deckel = FG._ccw([(-0.29, 0.14), (0.29, 0.14)] + [(0.31 * math.cos(math.radians(a)), 0.36 + 0.42 * math.sin(math.radians(a))) for a in range(-20, 201, 12)])
+    brille = FG.kreis(0, 0.10, 0.38, 0.135, n=40)
+    loch = FG.kreis(0, 0.105, 0.25, 0.075, n=36)
+    wasser = [(x, z) for x, z in FG.kreis(0, 0.085, 0.22, 0.05, n=30)]
+    becken = FG._ccw([(-0.37, 0.09), (0.37, 0.09), (0.33, -0.14), (0.2, -0.36), (0.15, -0.62), (0.24, -0.72), (-0.24, -0.72), (-0.15, -0.62), (-0.2, -0.36), (-0.33, -0.14)])
+    sch = FG._ccw([(0.12, 0.05), (0.37, 0.09), (0.33, -0.14), (0.2, -0.36), (0.15, -0.62), (0.24, -0.72), (0.05, -0.72), (0.06, -0.4)])
+    LB = 0.034
+    o = _mesh2d("Klo2D", [([kasten], w, 0), (FG.linie(kasten, LB, True), ti, 1), ([deckelk], w, 2), (FG.linie(deckelk, LB, True), ti, 3),
+                          ([FG.rundrechteck(-0.06, 0.985, 0.06, 1.095, 0.03)], FG.mat("#f2c200"), 3.5), (FG.linie(FG.rundrechteck(-0.06, 0.985, 0.06, 1.095, 0.03), 0.02, True), ti, 3.8),
+                          ([deckel], gr, 4), (FG.linie(deckel, LB, True), ti, 5),
+                          (FG.linie(becken, LB, True), ti, 6), ([becken], w, 7), ([sch], gr, 7.4),
+                          (FG.linie(brille, LB, True), ti, 8), ([brille], w, 9), (FG.linie(loch, 0.022, True), ti, 10), ([loch], FG.mat("#8f9aa6"), 11), ([wasser], FG.mat("#5cc0f5"), 12)])
+    o.parent = g
+    # Klopapierrolle links daneben, das Papier flattert im Wind
+    A_ = leer("KloRolle", g, loc=(-0.60, 0, 0.30))
+    _r = _mesh2d("Rolle2D", [([FG.kreis(0, 0, 0.13, n=28)], w, 0), (FG.linie(FG.kreis(0, 0, 0.13, n=28), LB, True), ti, 1), ([FG.kreis(0, 0, 0.045, n=16)], FG.mat("#a98a62"), 2), (FG.linie(FG.kreis(0, 0, 0.045, n=16), 0.02, True), ti, 3)])
+    _r.parent = A_
+    return A_
+
+
+def papierbahn(name, n=14):
+    """Flatterndes Klopapier: n Stücke, werden pro Bild neu gelegt (papier_setzen)."""
+    b = bmesh.new()
+    for i in range(n + 1):
+        for s in (-1, 1):
+            b.verts.new((s * 0.1, 0, -i * 0.09))
+    b.verts.ensure_lookup_table()
+    for i in range(n):
+        b.faces.new([b.verts[2 * i], b.verts[2 * i + 1], b.verts[2 * i + 3], b.verts[2 * i + 2]])
+    o = obj_aus_bm(name, b, FG.mat("#fbfaf7"))
+    b2 = bmesh.new()
+    for s in (-1, 1):
+        for i in range(n + 1):
+            for d in (-0.011, 0.011):
+                b2.verts.new((s * 0.1 + d, -0.003, -i * 0.09))
+    b2.verts.ensure_lookup_table()
+    for k in range(2):
+        for i in range(n):
+            q = k * 2 * (n + 1) + 2 * i
+            b2.faces.new([b2.verts[q], b2.verts[q + 1], b2.verts[q + 3], b2.verts[q + 2]])
+    o2 = obj_aus_bm(name + "L", b2, FG.mat(FG.TINTE), parent=o)
+    for x in (o, o2):
+        x["ruhe"] = [c for v in x.data.vertices for c in v.co]
+    return o, o2
+
+
+def papier_setzen(o, o2, t):
+    """Bahn weht zur Seite und schlägt Wellen."""
+    for x in (o, o2):
+        ru = x["ruhe"]
+        for i, v in enumerate(x.data.vertices):
+            rx, ry, rz = ru[3 * i:3 * i + 3]
+            q = -rz
+            w = 0.55 + 0.10 * math.sin(t * 5)
+            welle = 0.10 * q * math.sin(q * 6 - t * 9)
+            bx, bz = -math.sin(w) * q, -math.cos(w) * q
+            # quer zur Bahn: Kante bleibt senkrecht zur Laufrichtung
+            v.co = (bx + rx * math.cos(w) + welle * math.cos(w), ry, bz + rx * -math.sin(w) + welle * -math.sin(w))
+        x.data.update()
+
+
+def pin(name, wort, farbe, breite):
+    """Fähnchen im Zeichenstil, das über einem Haus steht (Spitze im Ursprung)."""
+    g = leer(name)
+    form_ = FG.rundrechteck(-breite / 2, 0.42, breite / 2, 1.12, 0.12)
+    sp = [(-0.2, 0.44), (0.0, 0.0), (0.2, 0.44)]
+    o = _mesh2d(name + "F", [(FG.linie(form_, 0.09, True) + FG.linie(sp, 0.09, True), FG.mat(FG.TINTE), 0), ([form_, FG._ccw(sp)], FG.mat(farbe), 10)])
+    o.parent = g
+    text(name + "T", wort, 0.46, FG.mat("#ffffff"), parent=g, loc=(0, -0.05, 0.765), rot=(math.pi / 2, 0, 0))
+    return g
+
+
+def knopf(name, wort, farbe, schrift, breite=1.9, haken=False):
+    """Knopf im Zeichenstil (Ursprung in der Mitte)."""
+    g = leer(name)
+    f_ = FG.rundrechteck(-breite / 2, -0.32, breite / 2, 0.32, 0.16)
+    teile = [(FG.linie(f_, 0.085, True), FG.mat(FG.TINTE), 0), ([f_], FG.mat(farbe), 10)]
+    if haken:
+        teile.append((FG.linie([(breite / 2 - 0.46, 0.0), (breite / 2 - 0.36, -0.11), (breite / 2 - 0.17, 0.13)], 0.075), FG.mat(schrift), 12))
+    _mesh2d(name + "F", teile).parent = g
+    text(name + "T", wort, 0.36, FG.mat(schrift), parent=g, loc=(-0.17 if haken else 0.0, -0.05, 0.0), rot=(math.pi / 2, 0, 0))
+    return g
+
+
 def neue_requisiten(A):
-    """Requisiten der Fassung 3: Aubergine, Röntgenblick in die Wand, Wendeschild GESCHLOSSEN/OFFEN."""
+    """Requisiten der Fassung 3: Aubergine, Röntgenblick in die Wand, Wendeschild GESCHLOSSEN/OFFEN, Klo an der Fassade, Fähnchen."""
     A["neu"] = []
+    # Klo an der Fassade: hängt mit einem grünen Bogen am grünen Wasserrohr (x 25,4)
+    kl = A["klo"] = leer("Klo", None, loc=(24.45, 17.9, 6.35))
+    A["klo_rolle"] = klo2d(kl)
+    A["papier"], A["papier2"] = papierbahn("KloPapier")
+    A["papier"].parent = A["klo_rolle"]
+    A["papier"].location = (-0.12, 0.0, 0.0)
+    A["klo_bogen"] = obj_aus_bm("KloBogen", WZ.bm_rohr([Vector((0.95, 0.75, 0.62)), Vector((0.62, 0.55, 0.62)), Vector((0.25, 0.2, 0.62))], 0.12, 14), W.M["rohre"]["gruen"], glatt=True, parent=kl)
+    # Museumssockel mit Schildchen: später steht das Klo als Kunstwerk darauf
+    so = A["sockel"] = leer("Kunstsockel")
+    obj_aus_bm("SockelK", bm_box(0.72, 0.6, 0.78, (0, 0, 0.39)), W.M["weiss"], parent=so)
+    obj_aus_bm("SockelS", bm_box(0.42, 0.02, 0.2, (0, -0.31, 0.5)), W.M["gold"], parent=so)
+    text("SockelT", "KUNST", 0.12, W.M["schwarz"], parent=so, loc=(0, -0.325, 0.5), rot=(math.pi / 2, 0, 0))
+    A["folg1"] = knopf("KnopfFolgen", "FOLGEN", "#ef2f4f", "#ffffff", 2.0)
+    A["folg2"] = knopf("KnopfGefolgt", "GEFOLGT", "#eceef0", "#2a2a30", 2.5, haken=True)
+    A["pin1"] = pin("PinDu", "DU", "#2f9e4f", 1.15)
+    A["pin2"] = pin("PinAndere", "DIE ANDEREN", "#d8302a", 3.35)
     e = A["aubergine"] = leer("Aubergine")
     prof = [(0.02, -0.46), (0.16, -0.44), (0.27, -0.34), (0.31, -0.18), (0.28, 0.0), (0.21, 0.18), (0.15, 0.32), (0.11, 0.42), (0.02, 0.45)]
     b = WZ.bm_lathe(prof, 36)
@@ -384,20 +574,41 @@ def neue_requisiten(A):
     bmesh.ops.create_cone(bk, cap_ends=True, segments=10, radius1=0.035, radius2=0.028, depth=0.2, matrix=Matrix.Translation((0.075, 0, 0.5)))
     ob = obj_aus_bm("AubergineG", bk, WZ.toon("AubergineGruen", "#5fa63c"), glatt=True, parent=e)
     WZ.umriss(ob, 0.01)
+    # Die Aubergine trägt den Schnurrbart, die Brille und die wütenden Brauen des Chefs
+    ge = leer("AubergineGesicht", e, loc=(0, -0.36, -0.1))
+    ge.scale = (0.62, 0.62, 0.62)
+    walross = [(-0.34, -0.2), (-0.3, -0.1), (-0.2, -0.05), (-0.08, -0.05), (0.0, -0.08), (0.08, -0.05), (0.2, -0.05), (0.3, -0.1), (0.34, -0.2)]
+    walross += [(0.36 - 0.72 * i / 12, -0.3 + 0.1 * math.sin(math.pi * i / 12) + 0.03 * (1 if i % 2 else 0)) for i in range(13)]
+    walross = FG._ccw(walross)
+    ti = FG.mat(FG.TINTE)
+    teile = [([walross], FG.mat("#8e8a86"), 0), (FG.linie(walross, FG.LW, True), ti, 1)]
+    for s in (-1, 1):
+        rund = FG.kreis(s * 0.15, 0.07, 0.085, n=28)
+        teile += [([rund], FG.mat("#ffffff"), 0), (FG.linie(rund, FG.LW_FEIN * 1.2, True), ti, 1), ([FG.kreis(s * 0.14, 0.065, 0.034, 0.042, n=20)], ti, 2),
+                  (FG.linie([(s * 0.05, 0.15), (s * 0.24, 0.245)], 0.05), ti, 3)]
+    teile.append((FG.linie([(-0.065, 0.085), (0.0, 0.1), (0.065, 0.085)], FG.LW_FEIN * 1.2), ti, 1))
+    gs = _mesh2d("AubergineGes", teile)
+    gs.parent = ge
     # Röntgenblick: dunkle Tafel mit den versteckten Rohren, liegt vor der Rückwand des Palastsaals (hinter dem Bild)
     o = W.INNEN_PALAST
-    x = A["roentgen"] = leer("Roentgen", None, loc=o + Vector((0, 14.72, 4.6)))
-    obj_aus_bm("RTafel", bm_box(8.4, 0.02, 7.4), emission("RTafelM", F("#16365e"), 1.0), parent=x)
-    rahmen = emission("RRahmen", F("#7fd0ff"), 1.0)
-    for (bx, bz, px, pz) in ((8.6, 0.12, 0, 3.7), (8.6, 0.12, 0, -3.7), (0.12, 7.5, 4.25, 0), (0.12, 7.5, -4.25, 0)):
-        obj_aus_bm("RRand", bm_box(bx, 0.05, bz, (px, 0, pz)), rahmen, parent=x)
-    linie = emission("RLinie", F("#2b5a8e"), 1.0)
-    for k in range(-3, 4):
-        obj_aus_bm("RL", bm_box(0.03, 0.03, 7.3, (k * 1.15, -0.005, 0)), linie, parent=x)
-        obj_aus_bm("RL", bm_box(8.3, 0.03, 0.03, (0, -0.005, k * 1.1)), linie, parent=x)
-    for (pts, rad, f) in (([(-4.1, 2.7), (-2.9, 2.7), (-2.9, -3.6)], 0.24, "blau"), ([(4.1, 1.9), (3.1, 1.9), (3.1, -3.6)], 0.2, "gelb"),
-                          ([(-4.1, 0.4), (4.1, 0.4)], 0.27, "gruen"), ([(-4.1, -2.6), (0.4, -2.6), (0.4, 3.6)], 0.24, "gruen"), ([(-1.7, 3.6), (-1.7, 2.6), (4.1, 2.6)], 0.16, "gelb")):
-        obj_aus_bm("RRohr", WZ.bm_rohr([Vector((px, -0.06, pz)) for px, pz in pts], rad, 16), emission("RRohr" + f, F({"blau": "#3f9be8", "gelb": "#ffc928", "gruen": "#4fc264"}[f]), 1.0), glatt=True, parent=x)
+    x = A["roentgen"] = leer("Roentgen", None, loc=o + Vector((0, 14.79, 4.6)))
+    rohre = ((([(-4.15, 2.55), (-2.95, 2.55), (-2.95, -3.75)]), 0.46, "#3f9be8", "#8cc8ff"), ([(4.15, 2.0), (3.1, 2.0), (3.1, -3.75)], 0.38, "#ffc928", "#ffe58a"),
+             ([(-4.15, 0.5), (4.15, 0.5)], 0.52, "#4fc264", "#9be8a8"), ([(-1.6, 3.75), (-1.6, 2.65), (4.15, 2.65)], 0.30, "#ffc928", "#ffe58a"),
+             ([(-4.15, -2.7), (0.6, -2.7), (0.6, 3.75)], 0.46, "#4fc264", "#9be8a8"), ([(-2.2, -3.75), (-2.2, -1.75), (4.15, -1.75)], 0.34, "#3f9be8", "#8cc8ff"))
+    raster = [FG.kapsel((k * 1.1, -3.65), (k * 1.1, 3.65), 0.014) for k in range(-3, 4)] + [FG.kapsel((-4.1, k * 1.1), (4.1, k * 1.1), 0.014) for k in range(-3, 4)]
+    teile = [([[(-4.2, -3.75), (4.2, -3.75), (4.2, 3.75), (-4.2, 3.75)]], FG.mat("#16365e"), 0), (raster, FG.mat("#2b5a8e"), 1)]
+    for k, (pts, br, f1, f2) in enumerate(rohre):
+        teile += [(FG.linie(pts, br + 0.12), FG.mat(FG.TINTE), 2 + 3 * k), (FG.linie(pts, br), FG.mat(f1), 3 + 3 * k),
+                  (FG.linie([(px - br * 0.22, pz + br * 0.22) for px, pz in pts], br * 0.16), FG.mat(f2), 4 + 3 * k)]
+        for (qx, qz), (sx, sz) in zip(pts[:-1], pts[1:]):      # Schellen
+            for u_ in (0.3, 0.7):
+                mx_, mz_ = qx + (sx - qx) * u_, qz + (sz - qz) * u_
+                q_ = br / 2 + 0.07
+                seg = ((mx_, mz_ - q_), (mx_, mz_ + q_)) if abs(sx - qx) > abs(sz - qz) else ((mx_ - q_, mz_), (mx_ + q_, mz_))
+                teile += [([FG.kapsel(*seg, 0.075)], FG.mat(FG.TINTE), 3.4 + 3 * k), ([FG.kapsel(*seg, 0.042)], FG.mat("#e9edf0"), 3.7 + 3 * k)]
+    _mesh2d("RoentgenBild", teile).parent = x
+    rand = [(-4.2, -3.75), (4.2, -3.75), (4.2, 3.75), (-4.2, 3.75)]
+    _mesh2d("RoentgenRand", [(FG.linie(rand, 0.24, True), FG.mat(FG.TINTE), 22), (FG.linie(rand, 0.13, True), FG.mat("#7fd0ff"), 23)]).parent = x
     # Wendeschild am Eingang des Museums
     g = A["wende"] = leer("Wendeschild")
     obj_aus_bm("WPfosten", WZ.bm_zyl(0.05, 0.05, 2.0, 12), W.M["stahl_weiss"], parent=g, loc=(0, 0.06, 1.0))
@@ -407,12 +618,25 @@ def neue_requisiten(A):
     obj_aus_bm("WTafelG", bm_box(1.75, 0.05, 0.74, (0, 0.03, 0)), WZ.pbr("SchildGruen", F("#2f9e4f"), 0.5), parent=d)
     text("WText1", "GESCHLOSSEN", 0.235, W.M["weiss"], parent=d, loc=(0, -0.062, 0), rot=(math.pi / 2, 0, 0), tiefe=0.004)
     text("WText2", "OFFEN", 0.42, W.M["weiss"], parent=d, loc=(0, 0.062, 0), rot=(math.pi / 2, 0, math.pi), tiefe=0.004)
-    A["neu"] = [A["aubergine"], A["roentgen"], A["wende"]]
+    A["neu"] = [A["aubergine"], A["roentgen"], A["wende"], A["klo"], A["sockel"], A["pin1"], A["pin2"], A["folg1"], A["folg2"]]
+
+
+WELTLICHT = float(os.environ.get("WELTLICHT", "0.80"))
 
 
 # ======================= Hilfen =======================
 def update():
     bpy.context.view_layer.update()
+
+
+def welt(ob):
+    """Weltmatrix aus der Elternkette selbst rechnen: spart je Bild mehrere Aktualisierungen der ganzen Szene (je 0,1–0,3 s)."""
+    m = ob.matrix_basis.copy()
+    p = ob.parent
+    while p is not None:
+        m = p.matrix_basis @ ob.matrix_parent_inverse @ m
+        ob, p = p, p.parent
+    return m
 
 
 def setz(ob, h):
@@ -423,9 +647,15 @@ def setz(ob, h):
 SOLL = {}   # gewünschte Sichtbarkeit der Requisiten in diesem Bild (erst am Ende anwenden, damit nichts hin und her schaltet)
 
 
+_KINDER = {}   # Unterobjekte je Gruppe (children_recursive sucht jedes Mal alle Objekte der Szene ab – das kostete fast 1 s pro Bild)
+
+
 def zeige(ob, an=True):
     SOLL[ob] = not an
-    for o in ob.children_recursive:
+    k = _KINDER.get(ob)
+    if k is None:
+        k = _KINDER[ob] = list(ob.children_recursive)
+    for o in k:
         SOLL[o] = not an
 
 
@@ -440,9 +670,8 @@ def anwenden(A):
 
 def greife2d(fig, seite, ziel, beuge_aussen=True):
     """2D-IK in der Figurenebene: Hand der Seite (+1 = Bildrechts/l, -1 = Bildlinks/r) zum Weltpunkt ziel."""
-    update()
     sp, el, ha = fig.arme[0 if seite < 0 else 1]
-    lokal = fig.becken.matrix_world.inverted() @ Vector(ziel)
+    lokal = welt(fig.becken).inverted() @ Vector(ziel)
     dx, dz = lokal.x - sp.location.x, lokal.z - sp.location.z
     l1, l2 = 0.42, 0.45
     d = max(1e-4, min(l1 + l2 - 1e-4, math.hypot(dx, dz)))
@@ -458,8 +687,7 @@ def greife2d(fig, seite, ziel, beuge_aussen=True):
 
 
 def hand_welt(fig, seite):
-    update()
-    return fig.arme[0 if seite < 0 else 1][2].matrix_world.translation.copy()
+    return welt(fig.arme[0 if seite < 0 else 1][2]).translation.copy()
 
 
 def figur(A, nm, pos, kam, ausdruck="neutral", blick=0.0, **pose):
@@ -515,15 +743,39 @@ def funken(A, t, an, p, dir=Vector((0, -1, 0)), n=24, speed=1.0):
         o.location = Vector(p) + v * u * 0.8 + Vector((0, 0, -3.0 * (u * 0.8) ** 2))
 
 
-def wasser_tropfen(objs, t, an, p, n=None, fall=2.5):
+def _z(i, k):
+    """fester Zufallswert 0…1"""
+    return (math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1.0
+
+
+def wasser_platzt(objs, t, staerke, p, kam, n=None, weite=1.0, leben=0.95, gross=1.0, boden=-1e9):
+    """Fontäne aus einem Riss: Tropfen fliegen auf Wurfbahnen nach vorn, zur Seite und nach unten. staerke 0 = aus."""
     n = n or len(objs)
+    dreh = math.atan2(kam.pos[0] - p[0], -(kam.pos[1] - p[1]))
     for i, o in enumerate(objs):
-        if not an or i >= n:
+        f = (t / leben + _z(i, 1)) % 1.0
+        if i >= n or staerke <= 0.02 or _z(i, 2) > staerke:
             SOLL[o] = True
             continue
-        u = ((t * 1.6 + i / n) % 1.0)
         SOLL[o] = False
-        o.location = Vector(p) + Vector((0.03 * math.sin(i * 7), -0.05, -fall * u * u))
+        w = (_z(i, 3) - 0.5) * 2.0                          # seitlich
+        vx, vy, vz = 1.7 * w * weite, -(0.5 + 0.9 * _z(i, 4)) * weite, (1.9 - 1.3 * abs(w)) * (0.6 + 0.6 * _z(i, 5)) * weite
+        q = f * leben
+        o.location = Vector(p) + Vector((vx * q, vy * q, vz * q - 4.2 * q * q))
+        if o.location.z < boden:
+            SOLL[o] = True
+            continue
+        k = min(1.0, f * 9.0) * (0.75 + 0.6 * _z(i, 6)) * gross
+        o.scale = (k, k, k)
+        o.rotation_euler = (0, math.atan2(-vx, -(vz - 8.4 * q)) if abs(vz - 8.4 * q) + abs(vx) > 0.05 else 0.0, dreh)
+
+
+def halte_schluessel(A, fig, seite, winkel):
+    """Schraubenschlüssel in die Faust: flach wie die Figur, dicht hinter der Hand."""
+    zeige(A["schluessel"], True)
+    d = fig.root.rotation_euler.z
+    A["schluessel"].location = hand_welt(fig, seite) + Vector((-math.sin(d), math.cos(d), 0.0)) * 0.006 + Vector((0, 0, -0.02))
+    A["schluessel"].rotation_euler = (0, winkel, d)
 
 
 # ======================= Zustand pro Bild =======================
@@ -547,7 +799,7 @@ def alles_aus(A):
         zeige(A[k], False)
     for s in A["seile"]:
         zeige(s, False)
-    for h in A["hammer"]:
+    for h in A["hammer"] + A["brocken"] + A["loch"]:
         zeige(h, False)
     for o in A["tropfen"] + A["spritzer"] + A["funken"] + A["fluss"]:
         SOLL[o] = True
@@ -555,6 +807,8 @@ def alles_aus(A):
     for tb in A["tauben"]:
         zeige(tb.g, False)
     FG.figurlicht((1, 1, 1))
+    A["fig"]["chef"].kopf_farbe(FG.KOPF)          # Lila gilt nur dort, wo es gesetzt wird
+    A["licht"].bg_licht.inputs['Strength'].default_value = WELTLICHT
 
 
 def tauben(A, plaetze, t, kam, flug=0.0, t0=0.0):
@@ -597,7 +851,9 @@ def zustand(A, t):
         W.rohr_front(W.M["rohre"][k], alle_bunt)
     for farbe, (o, m) in mus.held.items():
         W.rohr_front(m, 1.1 if (i >= 5 or i == 0) else -0.1)
-    setz(bpy.data.collections["Saal"], i not in (15, 16, 23))
+    drin = i in (15, 16, 23)                  # Palastsaal: liegt weit im Süden, dort stünden sonst die Häuser der fernen Stadt im Raum
+    setz(bpy.data.collections["Saal"], not drin)
+    zeige(A["fern"], not drin)
     Li.richtung((0.35, 0.65, -0.68))
 
     if i == 0:   # ---- Haken: du hängst Rohre nach außen ----
@@ -610,39 +866,58 @@ def zustand(A, t):
             zeige(o, False)
         du = figur(A, "du", (12.6, 16.2, h + 0.06), K, "verschmitzt" if t > 1.6 else "froh", 0.45, haende=("faust", "faust"))
         greife2d(du, 1, (13.4, 16.7, h + 1.7))
-        zeige(A["schluessel"], True)
-        hp = hand_welt(du, 1)
-        A["schluessel"].location = hp
-        A["schluessel"].rotation_euler = (0, 0.6 * math.sin(t * 9), 0)
+        halte_schluessel(A, du, 1, 0.45 + 0.35 * math.sin(t * 9))
         funken(A, t, True, (13.6, 16.9, h + 1.8), Vector((0, -1, 0)), 20)
-        K.setze(vmisch((11.2, 11.6, h - 1.2), (11.8, 12.7, h + 0.2), ein(u)), vmisch((13.0, 16.4, h + 0.6), (12.9, 16.3, h + 1.1), ein(u)), 26, 4.0)
+        # erst Paris mit deinem ganzen bunten Museum, dann ein Sturzflug bis zu dir an die Rohre (auf „Rohre“ bist du groß im Bild)
+        ro = TW(0, "Rohre")
+        w_ = anteil(t, 0.10 * ro, ro + 0.12)
+        v1, v2 = w_ * w_ * w_ * (w_ * (6 * w_ - 15) + 10), anteil(t, ro, b)
+        pw, zw = Vector((-9.5, -43.0, 35.0)), Vector((2.5, 26.0, 18.5))
+        pn, zn = Vector((11.0, 11.0, h - 0.5)), Vector((12.95, 16.4, h + 0.85))
+        pe, ze = Vector((11.8, 12.6, h + 0.3)), Vector((12.9, 16.3, h + 1.1))
+        # Abstand zum Ziel schrumpft gleichmäßig (jedes Bild um denselben Faktor), damit der Flug ruhig wirkt
+        d0, d1 = (pw - zn).length, (pn - zn).length
+        s_ = (d0 * (d1 / d0) ** v1 - d1) / (d0 - d1)
+        pos, ziel = pn.lerp(pw, s_), zn.lerp(zw, min(1.0, s_ * 1.0))
+        flug = 1.0 - s_
+        K.setze(pos.lerp(pe, v2 * v2 * (3 - 2 * v2)), ziel.lerp(ze, v2 * v2 * (3 - 2 * v2)), 20 + 6 * v1, 4.0 / max(0.05, flug ** 3) if flug > 0.5 else None)
+        if s_ > 0.02:
+            menge(A, [p for p in reihe(-30, 30, -16, 10, 48, seed=9) if (p[0] - 13.0) ** 2 + (p[1] - 12.0) ** 2 > 30.0][:40], K, t)
 
     elif i == 1:   # ---- Drohne über den Platz ----
         Li.richtung((0.5, 0.35, -0.78))
-        K.setze(vmisch((-26.0, -80.0, 50.0), (-21.0, -71.0, 45.0), glatt(u)), (2.0, 12.0, 8.0), 20, None)
+        zeige(A["kranP"].g, False)      # stünde genau zwischen Kamera und deinem Museum
+        K.setze(vmisch((-26.0, -80.0, 50.0), (-21.0, -71.0, 45.0), glatt(u)), (-1.0, 12.0, 19.0), 20, None)
+        for pn_, wo, ts in ((A["pin1"], (-2.0, 30.0, 33.0), TW(1, "Zwei")), (A["pin2"], (-14.0, -42.0, 21.7), TW(1, "Firmen"))):
+            q = anteil(t, ts - 0.05, ts + 0.22)
+            q = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2
+            zeige(pn_, q > 0.02)
+            d_ = (K.pos - Vector(wo)).length
+            pn_.location = wo
+            pn_.scale = (max(0.02, q) * d_ * 0.082,) * 3        # gleich groß im Bild
+            pn_.rotation_euler = (0, 0, math.atan2(K.pos[0] - wo[0], -(K.pos[1] - wo[1])))
         menge(A, reihe(-26, 26, -16, 12, 26, seed=2), K, t)
 
     elif i == 2:   # ---- Banner, Chef und Rivale ----
         zeige(A["pokal"], True)
-        A["pokal"].location = (-12.0, 13.9, 0)
-        A["pokal"].scale = (0.9, 0.9, 0.9)
-        chef = figur(A, "chef", (-13.25, 12.7, 0), K, "boese", 0.6, arm_r=(0.25, 0.3), arm_l=(0.2, 0.3))
-        riv = figur(A, "rivale", (-10.75, 12.5, 0), K, "stolz", -0.6, arm_l=(0.5, 1.9), haende=("offen", "faust"))
-        K.setze(vmisch((-12.5, 6.3, 1.5), (-11.6, 6.7, 1.5), glatt(u)), (-12.0, 13.4, 1.5), 20, 3.0)
+        A["pokal"].location = (-12.0, 13.3, 0)
+        A["pokal"].scale = (0.92, 0.92, 0.92)
+        chef = figur(A, "chef", (-12.98, 12.9, 0), K, "boese", 0.6, arm_r=(0.25, 0.3), arm_l=(0.9, 1.0))
+        riv = figur(A, "rivale", (-11.02, 12.8, 0), K, "stolz", -0.6, arm_l=(0.5, 1.9), arm_r=(0.9, 1.0), haende=("offen", "faust"))
+        K.setze(vmisch((-12.45, 7.7, 1.5), (-11.75, 8.3, 1.55), glatt(u)), (-12.0, 13.4, 1.95), 20, 3.2)
 
     elif i == 3:   # ---- jüngster Ingenieur ----
-        ang = mischen(-0.3, 0.3, glatt(u))
+        ang = mischen(-0.22, 0.16, glatt(u))
         mx, my = 2.0, 10.0
         du = figur(A, "du", (mx, my, 0), K, "verschmitzt", 0.0, arm_l=(1.2, 1.5), haende=("offen", "faust"))
-        figur(A, "arbeiter", (mx - 1.25, my + 0.9, 0), K, "neutral", 0.5)
-        figur(A, "arbeiter3", (mx + 1.3, my + 1.0, 0), K, "neutral", -0.5)
-        figur(A, "arbeiter2", (mx + 0.2, my + 2.2, 0), K, "froh", -0.2)
-        for f in (fig["arbeiter"], fig["arbeiter2"], fig["arbeiter3"]):
-            f.root.scale = (FG.K * 1.18, FG.K * 1.18, FG.K * 1.18)
-        zeige(A["zeitung"].g, False)
-        pos = Vector((mx + 5.2 * math.sin(ang), my - 5.2 * math.cos(ang), 1.3))
-        K.setze(pos, (mx, my + 0.6, 1.15), 22, 2.8)
-        du.pose(dreh_zu=K.pos)
+        figur(A, "arbeiter", (mx - 1.02, my + 1.0, 0), K, "neutral", 0.55, hoch=-0.5)
+        figur(A, "arbeiter3", (mx + 1.22, my + 1.0, 0), K, "neutral", -0.55, hoch=-0.5)
+        for f in (fig["arbeiter"], fig["arbeiter3"]):
+            f.root.scale = (FG.K * 1.36, FG.K * 1.36, FG.K * 1.36)
+        dk = mischen(4.7, 4.1, glatt(u))
+        pos = Vector((mx + dk * math.sin(ang), my - dk * math.cos(ang), 1.25))
+        K.setze(pos, (mx, my + 0.6, 1.42), 21, 2.8)
+        du.pose(dreh_zu=K.pos, arm_l=(1.2, 1.5))
 
     elif i == 4:   # ---- Malen: blau, gelb, grün (Teleskop-Farbroller) ----
         lift = A["lift"]
@@ -659,14 +934,22 @@ def zustand(A, t):
         h = mischen(4.0, 7.0, v)
         kontakt = Vector((x, yp - r - 0.1, h + 1.9 + 0.3 * math.sin(v * math.pi * 3)))
         W.rohr_front(m, (kontakt.z + 0.05) / o["laenge"])
-        lx = 13.0 if farbe == "blau" else 16.4
-        lift.g.location = (lx, 16.0, 0)
-        lift.hoehe(h)
-        K.setze((lx - 2.6, 11.4, h + 1.0 + 0.5 * v), (x + 0.45, yp, h + 1.6), 30, 3.2)
-        du = figur(A, "du", (lx - 0.5, 16.0, h + 0.06), K, "froh", 0.6)
-        griff = Vector((lx - 0.15, 16.3, h + 1.15))
-        greife2d(du, 1, griff)
-        hp = hand_welt(du, 1)
+        if farbe == "gruen":        # andere Seite: du rechts, das Rohr links
+            lx, sei = 18.05, -1
+            lift.g.location = (lx, 16.0, 0)
+            lift.hoehe(h)
+            K.setze((lx + 1.5, 11.2, h + 1.0 + 0.5 * v), (x + 0.42, yp, h + 1.6), 30, 3.2)
+            du = figur(A, "du", (lx + 0.1, 16.0, h + 0.06), K, "lachen", -0.6)
+            griff = Vector((lx - 0.4, 16.3, h + 1.15))
+        else:
+            lx, sei = (13.0, 1) if farbe == "blau" else (15.6, 1)
+            lift.g.location = (lx, 16.0, 0)
+            lift.hoehe(h)
+            K.setze((lx - 2.6 if farbe == "blau" else lx - 1.9, 11.4, h + 1.0 + 0.5 * v), (x + (0.45 if farbe == "blau" else -0.25), yp, h + 1.6), 30, 3.2)
+            du = figur(A, "du", (lx - (0.5 if farbe == "blau" else 0.75), 16.0, h + 0.06), K, "froh", 0.6)
+            griff = Vector((lx - (0.15 if farbe == "blau" else 0.3), 16.3, h + 1.15))
+        greife2d(du, sei, griff)
+        hp = hand_welt(du, sei)
         d = kontakt - hp
         A["roller"].location = hp
         A["roller"].rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
@@ -694,16 +977,28 @@ def zustand(A, t):
         q = anteil(t, TW(6, "Aubergine") - 0.16, TW(6, "Aubergine") + 0.16)
         q = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2
         zeige(A["aubergine"], q > 0.02)
-        A["aubergine"].location = (13.36, 8.12, 1.42)
-        A["aubergine"].scale = (max(0.02, q) * 0.92,) * 3
-        A["aubergine"].rotation_euler = (0, 0.16 + 0.10 * math.sin(t * 9), 0.0)
-        K.setze(vmisch((12.7, 5.0, 1.46), (12.9, 5.9, 1.42), glatt(u)), vmisch((12.7, 8.2, 1.3), (12.98, 8.2, 1.33), glatt(anteil(u, 0.35, 0.8))), 27, 2.8)
+        A["aubergine"].location = (13.36, 8.16, 1.30)
+        A["aubergine"].scale = (max(0.02, q) * 0.78,) * 3
+        A["aubergine"].rotation_euler = (0, 0.10 + 0.09 * math.sin(t * 9), math.atan2(K.pos[0] - 13.4, -(K.pos[1] - 8.16)))
+        K.setze(vmisch((12.7, 4.9, 1.40), (12.95, 5.25, 1.36), glatt(u)), vmisch((12.7, 8.2, 1.22), (12.94, 8.2, 1.24), glatt(anteil(t, TW(6, "Aubergine") - 0.7, TW(6, "Aubergine") + 0.1))), 27, 2.8)
 
     elif i == 7:   # ---- „Warum hängt mein Klo an der Fassade?!“ ----
         chef = figur(A, "chef", (12.6, 8.2, 0), K, "schreien", 0.45, mund_offen=0.6 + 0.4 * abs(math.sin(t * 14)),
                      arm_l=(2.5, 0.2), arm_r=(0.3, 0.6), huepf=0.04 * abs(math.sin(t * 7)))
         chef.kopf_farbe("#a86ac0")
-        K.setze(vmisch((10.4, 4.6, 0.9), (10.8, 5.0, 1.0), glatt(u)), (12.8, 8.6, 1.6), 26, 2.8)
+        kls = TW(7, "Klo") - 0.06
+        if t < kls:
+            K.setze(vmisch((10.6, 4.8, 0.95), (11.2, 5.5, 1.1), anteil(t, a, kls)), (12.75, 8.6, 1.55), 26, 2.8)
+        else:
+            chef._soll = False
+            v = anteil(t, kls, b)
+            K.setze(vmisch((23.55, 13.3, 5.75), (23.75, 14.1, 5.95), ein(v)), vmisch((24.22, 17.9, 6.45), (24.24, 17.9, 6.52), v), 30, 3.2)
+        zeige(A["klo"], True)
+        wack = 0.05 * math.sin((t - kls) * 11) * math.exp(-max(0.0, t - kls) * 1.3)
+        A["klo"].location, A["klo"].scale = (24.45, 17.9, 6.35), (1, 1, 1)
+        A["klo"].rotation_euler = (0, wack, math.atan2(K.pos[0] - 24.45, -(K.pos[1] - 17.9)) * 0.55)
+        A["klo_rolle"].rotation_euler = (0, 0, 0)
+        papier_setzen(A["papier"], A["papier2"], t)
         lift = A["lift"]
         zeige(lift.g, True)
         lift.g.location = (16.2, 16.4, 0)
@@ -714,14 +1009,16 @@ def zustand(A, t):
         zeige(lift.g, True)
         lift.g.location = (16.2, 16.4, 0)
         lift.hoehe(9.0)
-        du = figur(A, "du", (15.9, 16.4, 9.06), K, "verschmitzt" if u < 0.5 else "froh", 0.5, haende=("zeigen", "faust"))
-        greife2d(du, 1, (16.9, 16.9, 10.6))
-        K.setze(vmisch((14.2, 12.6, 12.4), (14.0, 12.9, 12.0), glatt(u)), (15.9, 16.4, 9.9), 30, 2.8)
-        du.pose(dreh_zu=K.pos)
-        greife2d(du, 1, (16.9, 16.9, 10.6))
+        gr_ = TW(8, "grün") - 0.35
+        du = figur(A, "du", (15.25, 16.45, 9.06), K, "verschmitzt" if t < gr_ else "lachen", 0.55, haende=("zeigen", "offen"))
+        K.setze(vmisch((13.9, 12.3, 11.9), (14.15, 12.75, 11.6), glatt(u)), vmisch((15.85, 16.9, 10.0), (15.95, 16.9, 10.05), glatt(u)), 29, 2.8)
+        du.pose(dreh_zu=K.pos, arm_r=(0.5, 1.7))
+        tipp = 0.05 * abs(math.sin((t - gr_) * 13)) if t > gr_ else 0.0          # tippt beim Wort „grün“ dagegen
+        greife2d(du, 1, (16.35 - tipp, 16.95, 10.42))
 
     elif i == 9:   # ---- Marmorpalast ----
         Li.richtung((-0.3, -0.6, -0.74))
+        Li.bg_licht.inputs['Strength'].default_value = 1.7
         figur(A, "arbeiter", (-2.6, -26.6, 4.12), K, "neutral", 0.3, arm_l=(1.6, 0.4), haende=("offen", "faust"))
         figur(A, "arbeiter2", (3.0, -26.6, 8.12), K, "froh", -0.3, arm_r=(1.4, 0.5))
         K.setze(vmisch((4.0, -2.0, 1.6), (2.0, -10.0, 6.0), glatt(u)), (0, -32, mischen(6, 12, glatt(u))), 22, None)
@@ -729,10 +1026,23 @@ def zustand(A, t):
     elif i == 10:   # ---- Rivale: „Ölraffinerie!“ – steht vor seiner Treppe, hinter ihm drüben das bunte Rohrmuseum ----
         riv = figur(A, "rivale", (7.6, -20.3, 0.0), K, "lachen" if u > 0.2 else "stolz", 0.3,
                     arm_l=(2.15, 0.05), arm_r=(0.5, 1.6), haende=("zeigen", "offen"), mund_offen=0.5 + 0.5 * abs(math.sin(t * 12)))
-        K.setze(vmisch((7.5, -25.2, 1.7), (7.6, -24.8, 1.75), glatt(u)), (13.0, 15.0, 8.0), 20, None)
+        mi = TW(10, "Mitten") - 0.08
+        if t < mi:
+            K.setze(vmisch((7.5, -25.2, 1.7), (7.6, -24.6, 1.75), glatt(anteil(t, a, mi))), (13.0, 15.0, 8.0), 20, None)
+        else:
+            v = anteil(t, mi, b)
+            riv = figur(A, "rivale", (8.05, -35.6, W.PAL_PODEST + 19.13), K, "schreien", 0.2, arm_l=(2.5, 0.1), arm_r=(2.45, 0.1), haende=("offen", "offen"),
+                        mund_offen=0.6 + 0.4 * abs(math.sin(t * 13)), huepf=0.05 * abs(math.sin(t * 8)))
+            zeige(A["kranM"].g, False)                    # stünde genau vor dem Eiffelturm
+            zd_ = W.PAL_PODEST + 19.1
+            for k, (tx, ty, dr_) in enumerate(((5.6, -36.9, 0.4), (6.7, -37.5, 2.6), (8.9, -37.3, 1.2), (5.9, -34.9, -0.6), (9.6, -36.2, 3.4))):      # Tauben auf dem Dach
+                zeige(A["tauben"][k].g, True)
+                A["tauben"][k].setze((tx + 0.06 * math.sin(t * 2 + k), ty, zd_), dr_ + 0.4 * math.sin(t * 1.7 + 2 * k), pick=max(0.0, math.sin(t * 5 + k * 1.9)) ** 6)
+            K.setze(vmisch((9.5, -40.2, 23.45), (9.25, -39.6, 23.35), glatt(v)), vmisch((3.6, 20.0, 21.6), (3.2, 20.0, 21.9), glatt(v)), 20, None)
 
     elif i == 11:   # ---- Eröffnung ----
         Li.richtung((-0.3, -0.6, -0.74))
+        Li.bg_licht.inputs['Strength'].default_value = 1.7
         zeige(A["band"], True)
         A["band"].location = (0, -28.35, W.PAL_PODEST)          # auf dem Podest vor den Säulen
         schnitt = anteil(t, 34.2, 34.8)
@@ -743,12 +1053,18 @@ def zustand(A, t):
         A["schere"].location = hand_welt(riv, 1)
         zeige(A["torte"], True)
         A["torte"].location = (0.9, -21.0, 0.0)                  # Tortentisch unten auf dem Platz
-        A["torte"].rotation_euler = (0, 0, 0)
+        A["torte"].rotation_euler = (0, 0, math.pi)              # Schauseite (Säulen, Guss) zur Kamera
         A["torte"].scale = (0.6, 0.6, 0.6)
         figur(A, "reporterin", (-5.2, -25.3, treppe_z(-25.3)), K, "freude", 0.3, arm_l=(2.15, 0.4), arm_r=(2.1, 0.4), haende=("offen", "offen"))
-        menge(A, reihe(-4.6, 0.9, -22.0, -20.6, 14, seed=5) + reihe(3.9, 5.6, -21.9, -21.2, 3, seed=6), K, t, huepf=1.0)
+        menge(A, [p for p in reihe(-4.6, 0.9, -22.0, -20.6, 18, seed=5) if p[0] < -0.45] + reihe(3.9, 5.6, -21.9, -21.2, 3, seed=6), K, t, huepf=1.0)
         A["konfetti"].setze(t, (0, -23, 2.5), True, 9.0, 12.0)
-        K.setze(vmisch((-0.4, -12.6, 3.9), (0.1, -14.2, 3.8), glatt(u)), (0.6, -26.5, 3.2), 24, None)
+        to = TW(11, "Torte") - 0.10
+        if t < to:
+            K.setze(vmisch((-0.4, -12.6, 3.9), (0.1, -14.6, 3.8), glatt(anteil(t, a, to))), (0.6, -26.5, 3.2), 24, None)
+        else:
+            v = anteil(t, to, b)
+            Li.bg_licht.inputs['Strength'].default_value = 1.1
+            K.setze(vmisch((0.30, -17.0, 1.72), (0.70, -17.6, 1.6), glatt(v)), vmisch((0.75, -21.0, 1.30), (0.80, -21.0, 1.26), glatt(v)), 25, 2.6)
 
     elif i == 12:   # ---- Zeitung „DIE ROHRFABRIK“ ----
         rep = figur(A, "reporterin", (17.5, 4.0, 0), K, "freude", 0.0)
@@ -767,18 +1083,19 @@ def zustand(A, t):
 
     elif i == 13:   # ---- Laster mit Wal: rollt von links ins Bild und hält, Kopf schräg zur Kamera ----
         f = min(1.0, u / 0.72)
-        x = mischen(-40.0, -14.0, 1.0 - (1.0 - f) ** 2)
+        x = mischen(-42.0, -17.4, 1.0 - (1.0 - f) ** 2)
         A["laster"].setze(x, -2.0, 0.0)
         zeige(A["laster"].g, True)
         zeige(A["wal"].g, True)
         A["wal"].g.location = (x - 2.6, -2.0, 2.62)
         A["wal"].g.rotation_euler = (0, 0, 0)
         figur(A, "kind", (-8.2, -8.4, 0), K, "schock" if t > 40.4 else "neutral", 0.6, arm_l=(2.05, 0.5), arm_r=(2.0, 0.5), haende=("offen", "offen"))
-        K.setze(vmisch((-3.8, -13.2, 1.9), (-4.4, -12.4, 2.0), glatt(u)), (-15.0, -2.0, 3.2), 20, None)
+        K.setze(vmisch((-4.2, -14.4, 1.9), (-5.0, -13.4, 2.0), glatt(u)), (-16.2, -2.0, 3.2), 20, None)
         menge(A, reihe(-30, -12, -10.5, -8.5, 7, seed=7), K, t)
 
     elif i == 14:   # ---- Wal steckt zwischen den Säulen (auf Rollwagen über die Holzrampe) ----
         Li.richtung((-0.3, -0.6, -0.74))
+        Li.bg_licht.inputs['Strength'].default_value = 1.7
         ra = A["rampe"]
         zeige(ra.g, True)
         zeige(ra.wagen, True)
@@ -791,31 +1108,29 @@ def zustand(A, t):
         ra.wagen.rotation_euler = (-ra.steigung * (1.0 if yc + 4.5 > W.PAL_Y else 0.5), 0, 0)
         A["wal"].g.location = (0.0, yc, zc + 0.6 + 1.45)
         A["wal"].g.rotation_euler = (-ra.steigung, 0, math.radians(-90))
-        figur(A, "arbeiter", (-1.7, yc + 5.6, ra.hoehe(yc + 5.6)), K, "verlegen", 0.0, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=0.15)
-        figur(A, "arbeiter3", (1.8, yc + 5.7, ra.hoehe(yc + 5.7)), K, "verlegen", 0.0, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=-0.15)
+        figur(A, "arbeiter", (-1.7, yc + 7.0, ra.hoehe(yc + 7.0)), K, "verlegen", 0.3, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=0.12)
+        figur(A, "arbeiter3", (1.8, yc + 7.1, ra.hoehe(yc + 7.1)), K, "verlegen", -0.3, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=-0.12)
         figur(A, "rivale", (3.4, -27.7, W.PAL_PODEST), K, "verlegen", -0.5, arm_r=(2.8, 1.8), haende=("faust", "offen"))
-        K.setze(vmisch((8.6, -23.4, 4.3), (8.0, -24.0, 4.6), glatt(u)), (1.4, -28.6, 4.0), 22, None)
+        kl_ = TW(14, "zwischen") - 0.1
+        if t < kl_:
+            v = glatt(anteil(t, a, kl_))
+            K.setze(vmisch((3.7, -6.2, 8.7), (3.3, -7.2, 8.5), v), vmisch((-0.45, -25.0, 3.9), (-0.45, -25.6, 4.0), v), 24, None)
+        else:
+            v = anteil(t, kl_, b)
+            K.setze(vmisch((8.6, -23.4, 4.3), (8.2, -23.8, 4.5), glatt(v)), (1.4, -28.6, 4.0), 22, None)
 
     elif i == 15:   # ---- Wasserrohr platzt im Palast ----
         o = W.INNEN_PALAST
         saal = A["saal"]
         w = glatt(anteil(t, TW(15, "platzt") - 0.05, TW(15, "platzt") + 0.4))
-        saal.setze(wasser=w, risse=1.0 if t > TW(15, "platzt") - 0.1 else 0.0, pfuetze=glatt(anteil(t, TW(15, "platzt") + 0.4, 49.0)))
-        for k, tr in enumerate(A["fluss"]):          # Tropfen fliegen auf Wurfbahnen aus der Wand
-            weg = saal.strahl_wege[k % 4]
-            f = ((k // 4) / 34.0 + t * 1.55 + 0.17 * (k % 4)) % 1.0
-            an_ = w > 0.05 and f < w * 1.02
-            SOLL[tr] = not an_
-            if an_:
-                g_ = f * (len(weg) - 1.001)
-                p = weg[int(g_)].lerp(weg[int(g_) + 1], g_ - int(g_))
-                tr.location = o + p + Vector((0.05 * math.sin(k * 7.3), 0.03 * math.sin(k * 3.1), 0.05 * math.cos(k * 5.7)))
-                tr.scale = (1.0 + 0.5 * math.sin(k * 2.3),) * 3
+        saal.setze(wasser=0.0, risse=1.0 if t > TW(15, "platzt") - 0.1 else 0.0, pfuetze=glatt(anteil(t, TW(15, "platzt") + 0.4, 49.0)))
+        for k, (sx, sz) in enumerate(((-2.5, 6.6), (2.5, 6.3), (-2.6, 3.4), (2.6, 3.7))):      # Fontänen aus den Rissen
+            wasser_platzt(A["fluss"][k * 62:(k + 1) * 62], t + 0.37 * k, w, o + Vector((sx, 14.5, sz)), K, weite=1.7, leben=1.62 if sz > 5 else 1.28, gross=1.3, boden=0.1)
         for k, sp in enumerate(A["spritzer"]):
             if w < 0.7:
                 SOLL[sp] = True
                 continue
-            e = o + saal.strahl_enden[k % 4]
+            e = o + Vector(((-2.7, 2.7, -2.4, 2.4)[k % 4] + 0.5 * math.sin(k * 1.7), 12.3 + 0.5 * math.cos(k * 2.9), 0.05))
             ph = (t * 2.2 + k * 0.37) % 1.0
             ang = k * 2.4
             SOLL[sp] = False
@@ -828,51 +1143,101 @@ def zustand(A, t):
     elif i == 16:   # ---- Marmor aufstemmen, Schild GESCHLOSSEN ----
         o = W.INNEN_PALAST
         saal = A["saal"]
-        saal.setze(wasser=0.0, risse=1.0, pfuetze=1.0, schild=True)
+        saal.setze(wasser=0.0, risse=1.0, pfuetze=0.0, schild=True)
         FG.figurlicht((1.0, 0.92, 0.82))
-        for k, (nm, x) in enumerate((("arbeiter", 0.9), ("arbeiter3", 3.4))):
-            f = figur(A, nm, o + Vector((x, 12.8, 0.0)), K, "neutral", 0.0, arm_l=(0.6, 0.6), arm_r=(0.6, 0.6),
-                      huepf=0.03 * abs(math.sin(t * 50 + k)))
+        dreh = math.atan2(K.pos[0] - (o.x + 2.1), -(K.pos[1] - (o.y + 11.4)))
+        for k, (nm, x) in enumerate((("arbeiter", 1.15), ("arbeiter3", 3.0))):
+            y_ = 11.4 + 0.15 * k
+            ruck = 0.035 * abs(math.sin(t * 50 + 2 * k))
+            f = figur(A, nm, o + Vector((x, y_ + 0.12, 0.0)), K, "schreien" if k else "neutral", 0.15 - 0.3 * k, huepf=ruck * 0.8, mund_offen=0.5 + 0.4 * abs(math.sin(t * 17)),
+                      kopf_neig=0.03 * math.sin(t * 47 + k))
             h = A["hammer"][k]
             zeige(h, True)
-            h.location = o + Vector((x, 12.55, 0.16 + 0.03 * math.sin(t * 60 + k)))
+            h.location = o + Vector((x + (0.10 if k == 0 else -0.10), y_ - 0.10, 0.02 + ruck))
+            h.rotation_euler = (0, 0, dreh)
             for s_ in (-1, 1):
-                greife2d(f, s_, h.location + Vector((0.31 * s_, 0, 0.85)))
+                greife2d(f, s_, h.location + Vector((0.27 * s_, 0, 0.99)))
+            zeige(A["loch"][k], True)
+            A["loch"][k].location = o + Vector((x, y_ - 0.12, 0.028 + 0.002 * k))
+            for m_ in range(18):                    # Brocken fliegen im Bogen weg
+                br = A["brocken"][k * 18 + m_]
+                q = (t * 1.35 + _z(m_ + 31 * k, 1)) % 1.0
+                zeige(br, True)
+                vx, vy, vz = (_z(m_ + 31 * k, 2) - 0.5) * 2.6, (_z(m_ + 31 * k, 3) - 0.75) * 1.4, 1.6 + 1.7 * _z(m_ + 31 * k, 4)
+                q2 = q * 0.74
+                br.location = o + Vector((x + vx * q2, y_ - 0.12 + vy * q2, max(0.05, 0.08 + vz * q2 - 4.4 * q2 * q2)))
+                br.rotation_euler = (0, t * (4 + 6 * _z(m_, 5)) * (1 if m_ % 2 else -1), dreh)
         figur(A, "rivale", o + Vector((-2.2, 8.7, 0)), K, "traurig", -0.3)
-        schwenk = glatt(anteil(t, 49.7, 50.6))
-        K.setze(vmisch(o + Vector((2.0, 6.6, 1.6)), o + Vector((-3.4, 3.3, 1.6)), schwenk),
-                vmisch(o + Vector((2.1, 13.0, 1.5)), o + Vector((-3.4, 9.0, 1.5)), schwenk), 22, 3.0)
+        la = TW(16, "Laden") - 0.35                     # „… und den Laden dichtmachen“: Schnitt auf Schild und Rivale
+        if t < la:
+            v = anteil(t, a, la)
+            K.setze(vmisch(o + Vector((1.7, 5.9, 1.75)), o + Vector((2.0, 6.7, 1.65)), glatt(v)), o + Vector((2.08, 11.8, 1.38)), 22, 3.0)
+        else:
+            v = anteil(t, la, b)
+            K.setze(vmisch(o + Vector((-3.4, 2.9, 1.6)), o + Vector((-3.35, 3.4, 1.55)), glatt(v)), o + Vector((-3.35, 9.0, 1.45)), 23, 3.0)
 
     elif i == 17:   # ---- Bei dir platzt auch ein Rohr ----
         x, yp, r = mus.rohr_pos[("gruen", 22.3)]
         ws = TW(17, "also") - 0.06
         if t < ws:
-            wasser_tropfen(A["tropfen"], t, True, (x, yp - r - 0.02, 5.2), 8, 4.5)
-            K.setze(vmisch((x - 1.5, yp - 5.0, 4.0), (x - 0.7, yp - 3.0, 4.8), ein(anteil(t, a, ws))), (x, yp, 5.0), 30, 2.8)
+            pl = TW(17, "platzt") - 0.04
+            st = glatt(anteil(t, pl, pl + 0.12))
+            wasser_platzt(A["tropfen"], t, st, (x, yp - r - 0.03, 5.35), K)
+            K.setze(vmisch((x - 1.3, yp - 5.2, 4.6), (x - 0.7, yp - 4.0, 4.9), ein(anteil(t, a, ws))), (x, yp, 5.2), 28, 3.4)
         else:       # „also machst du auch dicht. Nee, Spaß!“
             nee = TW(17, "Nee") - 0.05
             zeige(A["wende"], True)
-            A["wende"].location = (1.1, 9.4, 0)
+            A["wende"].location = (1.25, 9.4, 0)
             d = glatt(anteil(t, nee, nee + 0.32))
             A["wende_t"].rotation_euler = (0, 0, math.pi * d)
-            du = figur(A, "du", (2.75, 9.55, 0), K, "traurig" if t < nee else "lachen", -0.4 if t < nee else 0.0, arm_l=(0.25, 0.3) if t < nee else (1.5, 1.7), arm_r=(1.35, 0.35), haende=("offen", "offen"),
+            du = figur(A, "du", (2.72, 9.55, 0), K, "traurig" if t < nee else "lachen", -0.4 if t < nee else 0.0, arm_l=(0.25, 0.3) if t < nee else (0.9, 2.0), arm_r=(1.1, 0.4), haende=("offen", "offen"),
                        huepf=0.10 * abs(math.sin((t - nee) * 12)) if t > nee else 0.0)
-            K.setze(vmisch((1.5, 4.7, 1.45), (1.9, 5.3, 1.4), glatt(anteil(t, ws, b))), (1.95, 9.4, 1.18), 24, 2.8)
+            K.setze(vmisch((1.70, 4.0, 1.42), (1.76, 4.6, 1.40), glatt(anteil(t, ws, b))), (1.80, 9.4, 1.22), 22, 2.8)
 
     elif i == 18:   # ---- Arbeiter auf der Leiter, Museum bleibt offen ----
         x, yp, r = mus.rohr_pos[("gruen", 22.3)]
+        nw, lang, zl = math.radians(14.0), 5.35, 3.30                 # Neigung, Länge, Höhe der Füße
+        fuss = yp - r - 0.06 - lang * math.sin(nw)
         zeige(A["leiter"], True)
-        A["leiter"].location = (x - 1.0, yp - r - 1.45, 0)
-        A["leiter"].rotation_euler = (math.radians(-12), 0, 0)
-        arb = figur(A, "arbeiter", (x - 1.0, yp - r - 1.0, 3.1), K, "froh", 0.4)
-        greife2d(arb, 1, (x - 0.1, yp - r - 0.05, 5.1))
-        zeige(A["schluessel"], True)
-        A["schluessel"].location = hand_welt(arb, 1)
-        A["schluessel"].rotation_euler = (0, 0.5 * math.sin(t * 6), 0)
-        wasser_tropfen(A["tropfen"], t, t < 55.8, (x, yp - r - 0.02, 5.2), 6, 4.5)
-        # Besucher hinter der Glasfassade (Erdgeschoss), sie gehen weiter
-        menge(A, [(x - 8 + ((t * 1.1 + k * 3.1) % 14), 23.5 + (k % 3) * 1.2, 0.27) for k in range(7)], K, t)
-        K.setze(vmisch((x + 1.6, yp - 9.0, 2.0), (x + 0.6, yp - 7.6, 5.0), glatt(u)), (x - 0.8, yp + 2.0, 4.2), 24, None)
+        A["leiter"].location = (x, fuss, 0)
+        A["leiter"].rotation_euler = (-nw, 0, 0)
+        A["leiter"].scale = (1, 1, lang / 7.0)
+        dr = TW(18, "drinnen") - 0.12
+        zu = TW(18, "kurz") + 0.1                                   # ab hier ist das Rohr wieder dicht
+        arb = figur(A, "arbeiter", (x, fuss + zl * math.tan(nw) - 0.10, zl), K, "froh", 0.35)
+        greife2d(arb, 1, (x + 0.30, yp - r - 0.1, 4.95))
+        halte_schluessel(A, arb, 1, -0.55 + 0.4 * math.sin(t * 9))
+        wasser_platzt(A["tropfen"], t, 1.0 - glatt(anteil(t, zu - 0.5, zu)), (x, yp - r - 0.03, 5.62), K, weite=0.8)
+        if t < dr:
+            # Besucher hinter der Glasfassade (Erdgeschoss), sie gehen weiter
+            menge(A, [(x - 8 + ((t * 1.1 + k * 3.1) % 14), 23.5 + (k % 3) * 1.2, 0.27) for k in range(7)], K, t)
+            v = glatt(anteil(t, a, dr))
+            K.setze(vmisch((x + 1.9, yp - 8.6, 2.6), (x + 1.2, yp - 7.2, 4.4), v), vmisch((x - 0.1, yp, 3.7), (x, yp, 4.5), v), 24, None)
+        else:
+            v = anteil(t, dr, b)
+            z0 = W.MUS_HALLE * W.MUS_ETAGE + 0.29
+            lang, zl = 9.0, 6.75                                   # von innen: Arbeiter höher, damit man ihn durch die Scheibe sieht
+            fuss = yp - r - 0.06 - lang * math.sin(nw)
+            A["leiter"].location = (x, fuss, 0)
+            A["leiter"].scale = (1, 1, lang / 7.0)
+            K.setze(vmisch((13.6, 29.9, z0 + 1.55), (13.95, 29.35, z0 + 1.55), glatt(v)), vmisch((17.7, 22.0, z0 + 1.95), (17.7, 22.0, z0 + 1.95), glatt(v)), 23, None)
+            arb = figur(A, "arbeiter", (x, fuss + zl * math.tan(nw) - 0.10, zl), K, "froh", -0.3, arm_r=(0.4, 0.5))
+            greife2d(arb, 1, (x - 0.5, yp - r, zl + 1.9))
+            halte_schluessel(A, arb, 1, -0.4 + 0.4 * math.sin(t * 9))
+            for o_ in A["tropfen"]:
+                SOLL[o_] = True
+            zeige(A["sockel"], True)
+            A["sockel"].location = (15.45, 25.0, z0)
+            zeige(A["klo"], True)
+            for o_ in (A["klo_bogen"], A["papier"], A["papier2"], *_KINDER.setdefault(A["klo_rolle"], list(A["klo_rolle"].children_recursive))):
+                SOLL[o_] = True
+            A["klo"].location = (15.45, 25.0, z0 + 0.78 + 0.72 * 0.62)
+            A["klo"].scale = (0.62, 0.62, 0.62)
+            dk_ = math.atan2(K.pos[0] - 15.45, -(K.pos[1] - 25.0))
+            A["klo"].rotation_euler = (0, 0, dk_)
+            A["sockel"].rotation_euler = (0, 0, dk_)
+            figur(A, "kind", (15.95, 25.75, z0), K, "freude", 0.55, arm_l=(1.55, 0.2), arm_r=(0.3, 0.5), haende=("zeigen", "faust"))
+            figur(A, "reporterin", (17.6, 24.7, z0), K, "freude", 0.4, arm_l=(0.9, 1.9), arm_r=(0.9, 1.9), haende=("offen", "offen"))
 
     elif i == 19:   # ---- doppelt hoher Saal im Museum: der Wal hängt frei, Leute laufen darunter ----
         z0 = W.MUS_HALLE * W.MUS_ETAGE + 0.29
@@ -886,9 +1251,15 @@ def zustand(A, t):
             p = wp + Matrix.Rotation(A["wal"].g.rotation_euler.z, 3, 'Z') @ Vector(((-3.0, 0.5, 3.0)[k], 0.0, (0.92, 1.5, 1.68)[k]))
             s.location = p
             s.scale = (1, 1, decke - p.z)
-        figur(A, "kind", (-15.5, 26.0, z0), K, "freude", 0.3, arm_l=(2.2, 0.1), haende=("zeigen", "faust"), hoch=0.8)
-        menge(A, [(-12.5 + k * 1.9, 27.8 + (k % 3) * 2.0, z0) for k in range(8)], K, t)
-        K.setze(vmisch((-19.4, 22.8, z0 + 1.3), (-18.8, 23.2, z0 + 1.5), glatt(u)), (-5.0, 30.5, z0 + 3.2), 17, None)
+        figur(A, "kind", (-15.5, 26.0, z0) if t >= TW(19, "da") - 0.1 else (-15.8, 26.5, z0), K, "freude", 0.3, arm_l=(2.2, 0.1), haende=("zeigen", "faust"), hoch=0.8)
+        menge(A, [(-11.2 + k * 1.9, 28.2 + ((k * 2) % 3) * 1.7, z0) for k in range(8)], K, t)
+        sa = TW(19, "da") - 0.1
+        if t < sa:
+            v = glatt(anteil(t, a, sa))
+            K.setze(vmisch((-25.2, 24.4, z0 + 1.7), (-20.6, 23.4, z0 + 1.55), v), vmisch((-6.0, 31.5, z0 + 4.1), (-5.0, 30.5, z0 + 3.8), v), 17, None)
+        else:
+            v = glatt(anteil(t, sa, b))
+            K.setze(vmisch((-18.0, 22.9, z0 + 1.15), (-17.3, 23.4, z0 + 1.25), v), vmisch((-9.6, 31.2, z0 + 3.7), (-9.4, 31.2, z0 + 3.9), v), 18, None)
 
     elif i == 20:   # ---- Chef nicht mehr lila ----
         chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3, arm_l=(1.4, 1.6), haende=("daumen", "faust"))
@@ -900,19 +1271,19 @@ def zustand(A, t):
         du.pose(dreh_zu=K.pos, arm_r=(0.5, 1.0))
 
     elif i == 22:   # ---- die halbe Stadt zeigt dir den Vogel (Blick von deiner Hebebühne) ----
-        K.setze(vmisch((8.0, 9.6, 3.5), (8.7, 8.7, 3.1), glatt(u)), (8.3, 3.0, 1.15), 22, None)
+        Li.richtung((-0.62, 0.42, -0.66))                             # Sonne im Rücken der Kamera, damit die Häuser leuchten
+        K.setze(vmisch((-9.0, 2.45, 1.55), (-9.6, 2.5, 1.5), glatt(u)), (-20.0, 2.75, 2.25), 22, None)
         lt = 0.028 * math.sin(t * 26)
-        for k, (nm, x, y, aus, bl) in enumerate((("reporterin", 7.0, 4.1, "boese", 0.25), ("arbeiter3", 9.7, 4.3, "neutral", -0.25), ("kind", 8.35, 5.0, "lachen", 0.0))):
+        for k, (nm, x, y, aus, bl) in enumerate((("reporterin", -14.1, 1.72, "boese", 0.25), ("arbeiter3", -14.2, 3.30, "neutral", -0.25), ("kind", -13.0, 2.50, "lachen", 0.0))):
             f = figur(A, nm, (x, y, 0), K, aus, bl, hoch=0.35, haende=("zeigen", "faust"), kopf_neig=0.05 * math.sin(t * 5 + k))
-            update()
-            kp = f.kopf_f.matrix_world.translation.copy()
-            re_ = (f.becken.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()
+            kp = welt(f.kopf_f).translation.copy()
+            re_ = (welt(f.becken).to_3x3() @ Vector((1, 0, 0))).normalized()
             g_ = 0.8 if nm == "kind" else 1.0
             greife2d(f, 1, kp + re_ * (0.40 * g_ + lt) + Vector((0, 0, 0.10 * g_)))
             tb = A["tauben"][k]
             zeige(tb.g, True)
-            tb.setze((kp.x, kp.y, kp.z + (0.33 if nm != "kind" else 0.36) * 1.0), math.atan2(K.pos[0] - kp.x, -(K.pos[1] - kp.y)) - math.pi / 2 + 0.5 * math.sin(t * 3 + k), pick=max(0.0, math.sin(t * 8 + k * 2)) ** 4)
-        menge(A, [(5.0, 1.6, 0), (6.4, 0.9, 0), (7.7, 1.9, 0), (9.0, 1.1, 0), (10.6, 1.8, 0), (11.8, 0.7, 0), (4.0, -0.6, 0), (8.2, -0.9, 0), (10.0, -1.0, 0), (12.6, -1.4, 0), (6.0, -1.9, 0)], K, t)
+            tb.setze((kp.x, kp.y, kp.z + {"kind": 0.30, "reporterin": 0.31, "arbeiter3": 0.385}[nm]), math.atan2(K.pos[1] - kp.y, K.pos[0] - kp.x) + (1.15 if k != 1 else -1.15) + 0.35 * math.sin(t * 3 + k), pick=max(0.0, math.sin(t * 8 + k * 2)) ** 4)
+        menge(A, [(-17.5, -0.9, 0), (-18.6, 0.6, 0), (-21.5, 2.1, 0), (-18.9, 4.9, 0), (-17.4, 6.0, 0), (-22.0, -1.8, 0), (-22.6, 0.4, 0), (-21.8, 5.6, 0), (-23.0, 3.4, 0), (-26.0, 7.0, 0), (-26.5, -2.5, 0)], K, t)
 
     elif i == 23:   # ---- Röntgenblick: im Palast stecken alle Rohre in der Wand, auch hinter dem teuersten Bild ----
         o = W.INNEN_PALAST
@@ -922,26 +1293,38 @@ def zustand(A, t):
         q = glatt(anteil(t, ro, ro + 0.3)) * (1 - glatt(anteil(t, b - 0.35, b - 0.02)))
         zeige(A["roentgen"], q > 0.02)
         A["roentgen"].scale = (max(0.02, q), 1, max(0.02, q))
-        riv = figur(A, "rivale", o + Vector((-2.0, 6.2, 0)), K, "stolz", 0.4, arm_l=(0.5, 1.9), haende=("offen", "zeigen"))
-        update()
-        greife2d(riv, -1, riv.kopf_f.matrix_world.translation + Vector((-0.05, 0, -0.18)))
+        riv = figur(A, "rivale", o + Vector((-1.0, 6.4, 0)), K, "stolz", 0.4, arm_l=(0.5, 1.9), haende=("offen", "zeigen"))
+        greife2d(riv, -1, welt(riv.kopf_f).translation + Vector((-0.05, 0, -0.18)))
         K.setze(vmisch(o + Vector((0.8, -0.8, 2.5)), o + Vector((0.4, 0.6, 2.8)), glatt(u)), o + Vector((0, 15.0, 4.5)), 20, None)
 
     elif i == 24:   # ---- „sonst wird dein Chef wieder lila“ ----
         li = TW(24, "lila")
         lila = glatt(anteil(t, li - 0.7, li + 0.2))
-        chef = figur(A, "chef", (12.6, 8.2, 0), K, "neutral" if lila < 0.25 else "wuetend", 0.0, arm_l=(1.25, 0.5), haende=("zeigen", "faust"), kopf_neig=0.05 * math.sin(t * 40) * lila)
+        chef = figur(A, "chef", (12.5, 8.2, 0), K, "neutral" if lila < 0.25 else "wuetend", 0.0, arm_l=(0.75, 1.5), haende=("zeigen", "faust"), kopf_neig=0.05 * math.sin(t * 40) * lila)
         c0, c1 = F(FG.KOPF), F("#a86ac0")
         chef.kopf_farbe(tuple(c0[k] + (c1[k] - c0[k]) * lila for k in range(3)) + (1,))
-        figur(A, "du", (14.05, 9.3, 0), K, "froh" if lila < 0.4 else "schock", -0.5, arm_l=(1.4, 1.7), arm_r=(1.3, 1.6), haende=("offen", "offen"))
-        K.setze(vmisch((12.7, 4.2, 1.42), (12.75, 5.2, 1.40), glatt(u)), (13.0, 8.4, 1.24), 25, 2.8)
+        fo = TW(24, "folg")
+        figur(A, "du", (13.78, 8.75, 0), K, "froh" if lila < 0.4 else "schock", -0.5, arm_l=(1.9, 0.5) if lila < 0.4 else (0.8, 2.0), arm_r=(0.2, 0.25), haende=("zeigen" if lila < 0.4 else "offen", "offen"))
+        K.setze(vmisch((13.0, 3.7, 1.42), (13.05, 4.35, 1.40), glatt(u)), (13.12, 8.4, 1.30), 25, 2.8)
+        # Knopf „FOLGEN“ springt auf, wird gedrückt und heißt dann „GEFOLGT“
+        q = anteil(t, fo - 0.05, fo + 0.2)
+        q = 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2
+        dr_ = TW(24, "sonst") + 0.05
+        druck = 1.0 - 0.16 * max(0.0, 1.0 - abs(t - dr_) / 0.13)
+        an_ = t >= dr_
+        zeige(A["folg1"], q > 0.02 and not an_)
+        zeige(A["folg2"], q > 0.02 and an_)
+        for g_ in (A["folg1"], A["folg2"]):
+            g_.location = (13.12, 8.05, 2.28)
+            g_.scale = (max(0.02, q) * druck * 0.62,) * 3
+            g_.rotation_euler = (0, 0, math.atan2(K.pos[0] - 13.12, -(K.pos[1] - 8.05)))
 
     else:   # ---- Drohnenflug zurück ----
         chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3)
         figur(A, "du", (14.3, 9.3, 0), K, "lachen", -0.3)
         tauben(A, [((9.2, 9.9, 10.6, 11.2, 16.3, 17.0, 17.6, 18.3)[k], 6.2 - (k % 2) * 0.5) for k in range(8)], t, K, flug=1.0, t0=64.8)
         menge(A, [p for p in reihe(-30, 30, -16, 10, 48, seed=9) if (p[0] - 14.0) ** 2 + (p[1] - 3.5) ** 2 > 36.0][:40], K, t)
-        K.setze(vmisch((14.2, 3.4, 2.0), (-8.0, -40.0, 34.0), ein(u)), vmisch((13.7, 9.0, 1.4), (0.0, 26.0, 12.0), ein(u)), 20, None)
+        K.setze(vmisch((14.2, 3.4, 2.0), (-8.0, -40.0, 34.0), ein(u)), vmisch((13.7, 9.0, 1.4), (2.5, 26.0, 18.0), ein(u)), 20, None)
 
 
 def PAL_PODEST_Z():
@@ -977,7 +1360,7 @@ def untertitel_hoehen():
             return None
         return min(xs), max(xs), min(ys), max(ys)
 
-    hindernisse_obj = [A["zeitung"].g, A["saal"].schild] + [o for o in A["mus"].bauzaun.children if o.name.startswith("BannerT")]
+    hindernisse_obj = [A["zeitung"].g, A["saal"].schild, A["wende_t"], A["klo"], A["aubergine"], A["pin1"], A["pin2"], A["folg1"], A["folg2"]] + [o for o in A["mus"].bauzaun.children if o.name.startswith("BannerT")]
     hoehen = []
     for (a, b, stueck) in untertitel_liste():
         text_ = " ".join(w for w, g in stueck)
@@ -1101,6 +1484,101 @@ def untertitel_rendern():
     print("Untertitel fertig:", len(zeilen))
 
 
+# ======================= Bewegungsunschärfe für den Sturzflug am Anfang =======================
+def _kamera_bei(A, fr):
+    """Kamera (Drehung, Ort, Brennweite) im Bild fr – auch zwischen zwei Bildern."""
+    zustand(A, t_alt((fr - 1) / FPS))
+    SOLL.clear()
+    K = A["kam"]
+    return K.ob.rotation_euler.to_matrix(), Vector(K.ob.location), K.cd.lens
+
+
+def _auf_bild(k, p):
+    """Weltpunkt → Bildpunkt (Anteil der Bildhöhe, Mitte = 0,0; z nach oben)"""
+    q = k[0].transposed() @ (Vector(p) - k[1])
+    return q.x / -q.z * k[2] / 24.0, q.y / -q.z * k[2] / 24.0
+
+
+def bewegungsunschaerfe(A, fr, datei, verschluss=0.55, n=17, ab=0.0035):
+    """Verwischt das fertige Bild entlang der Kamerafahrt (Verschluss 0,55 Bild), wenn sie schnell ist. Gilt für die Hausfront vor der Kamera."""
+    import numpy as np
+    k0, k1 = _kamera_bei(A, max(1.0, fr - verschluss / 2)), _kamera_bei(A, fr + verschluss / 2)
+    pp = [Vector((x, 19.0, z)) for x, z in ((6.0, 4.0), (20.0, 4.0), (6.0, 18.0), (20.0, 18.0))]
+    a = np.array([_auf_bild(k0, p) for p in pp])
+    b = np.array([_auf_bild(k1, p) for p in pp])
+    ma, mb = a.mean(0), b.mean(0)
+    f = float(np.sqrt(((b - mb) ** 2).sum() / max(1e-9, ((a - ma) ** 2).sum())))
+    if abs(f - 1.0) < ab and float(np.abs(mb - ma).max()) < ab:
+        return False
+    im = bpy.data.images.load(datei)
+    im.colorspace_settings.name = 'Non-Color'
+    w, h = im.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    im.pixels.foreach_get(px)
+    bpy.data.images.remove(im)
+    bild_ = px.reshape(h, w, 4)[:, :, :3] ** 2.2            # Licht mischen, nicht Farbwerte
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    X, Y = (xx + 0.5 - w / 2) / h, (yy + 0.5 - h / 2) / h
+    summe = np.zeros_like(bild_)
+    m = (ma + mb) / 2
+    for i in range(n):
+        u = i / (n - 1) - 0.5
+        fu = f ** u
+        t_ = m + (mb - ma) * u
+        sx, sy = ((X - t_[0]) / fu + m[0]) * h + w / 2 - 0.5, ((Y - t_[1]) / fu + m[1]) * h + h / 2 - 0.5
+        sx, sy = np.clip(sx, 0, w - 1.001), np.clip(sy, 0, h - 1.001)
+        ix, iy = sx.astype(np.int32), sy.astype(np.int32)
+        gx, gy = (sx - ix)[..., None], (sy - iy)[..., None]
+        summe += (bild_[iy, ix] * (1 - gx) + bild_[iy, ix + 1] * gx) * (1 - gy) + (bild_[iy + 1, ix] * (1 - gx) + bild_[iy + 1, ix + 1] * gx) * gy
+    aus = np.ones((h, w, 4), dtype=np.float32)
+    aus[:, :, :3] = np.clip(summe / n, 0, 1) ** (1 / 2.2)
+    ne = bpy.data.images.new("Bewegung", w, h, alpha=False)
+    ne.colorspace_settings.name = 'Non-Color'
+    ne.pixels.foreach_set(aus.ravel())
+    ne.filepath_raw, ne.file_format = datei, 'PNG'
+    ne.save()
+    bpy.data.images.remove(ne)
+    return True
+
+
+def rechenzeit(sc, A, fr):
+    """Was kostet in diesem Bild die Zeit? Rendert es mehrmals und lässt je eine Sache weg."""
+    e = sc.eevee
+    ta = t_alt((fr - 1) / FPS)
+
+    def bild_(name, an=None, aus=None):
+        for _ in range(2):
+            zustand(A, ta)
+        anwenden(A)
+        if an:
+            an()
+        sc.render.filepath = os.path.join(AUS, "messung.png")
+        tz = time.time()
+        bpy.ops.render.render(write_still=True)
+        print("MESSUNG Bild %d %-22s %.1f s" % (fr, name, time.time() - tz), flush=True)
+        if aus:
+            aus()
+
+    def weg(objs):
+        def f():
+            for o in objs:
+                for x in [o] + list(o.children_recursive):
+                    x.hide_render = True
+        return f
+
+    bild_("aufwaermen")
+    bild_("normal")
+    bild_("ohne Tiefenunschärfe", lambda: setattr(A["kam"].cd.dof, "use_dof", False))
+    bild_("ohne Raytracing", lambda: setattr(e, "use_raytracing", False), lambda: setattr(e, "use_raytracing", True))
+    bild_("ohne ferne Stadt", weg([A["fern"]]))
+    bild_("ohne Menge/Figuren", lambda: [setattr(o, "hide_render", True) for o in A["menge"]])
+    bild_("ohne Glasröhre", weg([o for o in bpy.data.objects if o.name.startswith("MusRoehreGlas")]))
+    bild_("ohne Glasfassade", weg([o for o in bpy.data.objects if o.name.startswith("MusGlas")]))
+    bild_("ohne Funken/Tropfen", weg(A["funken"] + A["tropfen"] + A["fluss"] + A["spritzer"]))
+    bild_("ohne Innenlampen", weg([o for o in bpy.data.objects if o.name.startswith("MusInnen")]))
+    bild_("1 Schattenstrahl", lambda: setattr(e, "shadow_ray_count", 1), lambda: setattr(e, "shadow_ray_count", 2))
+
+
 # ======================= Hauptprogramm =======================
 def main():
     if args and args[0] == "untertitel":
@@ -1116,7 +1594,8 @@ def main():
     ordner = os.path.join(AUS, "frames")
     os.makedirs(ordner, exist_ok=True)
     nur = os.environ.get("NUR")
-    bilder = [int(x) for x in nur.split(",")] if nur else list(range(von, bis + 1))
+    messen = [int(x[1:]) for x in nur.split(",") if x.startswith("m")] if nur else []      # NUR=…,m100: Zeitmessung an Bild 100
+    bilder = [int(x) for x in nur.split(",") if not x.startswith("m")] if nur else list(range(von, bis + 1))
     for fr in bilder:
         ziel = os.path.join(ordner, "f_%04d.png" % fr)
         if os.path.exists(ziel) and not os.environ.get("NEU"):
@@ -1134,6 +1613,8 @@ def main():
         sc.frame_current = fr
         sc.render.filepath = ziel
         bpy.ops.render.render(write_still=True)
+        if ta < PLAN[0][1] and bewegungsunschaerfe(A, fr, ziel):
+            print("Bild %d: Bewegungsunschärfe" % fr)
         print("BILD %d t=%.2f (Plan %.2f) %.1f s" % (fr, t, ta, time.time() - tz), flush=True)
         if nur and len(bilder) <= 150:          # Probebilder: kleine JPG-Kopie für die Durchsicht
             kl = os.path.join(AUS, "klein")
@@ -1143,6 +1624,8 @@ def main():
             im.filepath_raw, im.file_format = os.path.join(kl, "museum_%04d.jpg" % fr), 'JPEG'
             im.save()
             bpy.data.images.remove(im)
+    for fr in messen:
+        rechenzeit(sc, A, fr)
     print("FERTIG %.1f s" % (time.time() - t0))
 
 

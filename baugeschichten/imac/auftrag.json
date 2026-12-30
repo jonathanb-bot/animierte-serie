@@ -1,7 +1,7 @@
 {
- "id": "modell-v1",
+ "id": "museum-p2",
  "ordner": "modelle",
- "beschreibung": "Modellvideos film: bmw elphi",
+ "beschreibung": "Modellvideos probe: museum",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -30,46 +30,16 @@
  "schritte": [
   {
    "art": "bilder",
-   "skript": "film_bmw.py",
-   "aus": "bmw",
+   "skript": "film_museum.py",
+   "aus": "probe_museum_museum-p2",
    "samples": 16,
    "neu": true,
-   "von": 1,
-   "bis": 2359,
-   "teil": 400
-  },
-  {
-   "art": "video",
-   "aus": "bmw",
-   "datei": "modell_bmw_modell-v1.mp4",
-   "untertitel": false
+   "nur": "4,8,20,29,30,36,42,48,53,54,60,72,78,102,127,134,154,174,181,204,227,250,257,280,302,325,332,357,383,408,415,438,461,485,508,531,538,565,592,599,622,644,667,674,699,724,749,756,780,805,830,854,861,883,904,926,933,960,986,1013,1020,1045,1069,1094,1119,1143,1168,1175,1202,1229,1257,1284,1311,1318,1343,1368,1394,1419,1426,1451,1476,1501,1526,1551,1558,1583,1609,1634,1641,1666,1692,1717,1742,1768,1793,1800,1824,1848,1872,1896,1903,1925,1947,1969,1991,1998,2026,2053,2080,2108,2115,2141,2167,2193,2219,2245,2271,2278,2301,2325,2348,2355,2378,2401,2425,2448,2471,2478,2502,2526,2550,2574,m100,m290"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "modell_bmw_modell-v1.mp4"
-   ]
-  },
-  {
-   "art": "bilder",
-   "skript": "film_elphi.py",
-   "aus": "elphi",
-   "samples": 16,
-   "neu": true,
-   "von": 1,
-   "bis": 2338,
-   "teil": 400
-  },
-  {
-   "art": "video",
-   "aus": "elphi",
-   "datei": "modell_elphi_modell-v1.mp4",
-   "untertitel": false
-  },
-  {
-   "art": "hochladen",
-   "dateien": [
-    "modell_elphi_modell-v1.mp4"
+    "probe_museum_museum-p2/klein/*.jpg"
    ]
   }
  ]

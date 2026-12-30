@@ -41,5 +41,38 @@
     "plan": "baugeschichten/folge02-zebraschiff/plan.md",
     "code": "baugeschichten/blender/film_zebraschiff.py (Welt welt_meer.py, gemeinsame Teile buehne.py)",
     "stand": "Eingeplant (30.12., Fassung 3): Instagram Sa 02.01. 16:40, TikTok Sa 02.01. 17:17, YouTube Sa 02.01. 17:55. Jonathan hat das Video gesehen und „Einplanen“ geschrieben."
+  },
+  {
+    "id": "bau04",
+    "titel": "So wurde die Elbphilharmonie gebaut",
+    "reihe": "Modellvideo ohne Stimme (Link 2, Jonathan 30.12.)",
+    "fakt": "Die Elbphilharmonie (Hamburg, eröffnet 11.01.2017) steht auf dem ausgehöhlten Kaispeicher A und auf 1.732 Pfählen (1.111 alte, 621 neue). 1.100 Fensterelemente, 595 einzeln gebogen. Der Große Saal (12.500 t) ist ein eigenes Haus im Haus auf 362 Stahlfedern, die Wände bestehen aus 10.000 einzeln gefrästen Platten. Geplant 77 Mio. €, am Ende 866 Mio. €.",
+    "quellen": [
+      "Flyer der Elbphilharmonie (elbphilharmonie.de)",
+      "hamburg.de: Großer Konzertsaal",
+      "de.wikipedia: Elbphilharmonie"
+    ],
+    "erfunden": "Versinkendes Haus, Tausendfüßler mit Schuhen, Kürbis, Kartoffelchips, schlafender Saal, Badewanne, Kassenbon.",
+    "format": "kurz, 1080x1920, 30 fps, 78 s, nur Untertitel + Musik",
+    "plan": "baugeschichten/folge04-elbphilharmonie/plan.md",
+    "code": "baugeschichten/blender/film_elphi.py (Bausteine modellwelt.py, Schrift schrift.py)",
+    "stand": "In Arbeit (30.12.)"
+  },
+  {
+    "id": "bau05",
+    "titel": "So wurde der BMW-Turm gebaut",
+    "reihe": "Modellvideo ohne Stimme (Link 3, Jonathan 30.12.)",
+    "fakt": "Beim BMW-Vierzylinder (München, 99,50 m, fertig zu Olympia 1972) hängen vier Zylinder an einem Kreuz aus Kragarmen auf dem Betonkern. Die Etagen wurden am Boden im Rohbau samt Fassade gebaut und hochgezogen, zuerst die oberste.",
+    "quellen": [
+      "auto motor und sport: 50 Jahre BMW-Hochhaus",
+      "BMW Group PressClub: 40 Jahre BMW Hochhaus",
+      "bmwgroup.com: 50 years BMW headquarters",
+      "de.wikipedia: BMW-Vierzylinder"
+    ],
+    "erfunden": "Motor-Kolben, Wäscheleine, Eiszapfen, Autos am Kreuz, Müslischüssel, „oben wird schon gestrichen“.",
+    "format": "kurz, 1080x1920, 30 fps, 79 s, nur Untertitel + Musik",
+    "plan": "baugeschichten/folge05-bmw/plan.md",
+    "code": "baugeschichten/blender/film_bmw.py (Bausteine modellwelt.py, Schrift schrift.py)",
+    "stand": "In Arbeit (30.12.)"
   }
 ]
