@@ -9,7 +9,7 @@ Je Folge ein Ordner mit stimme/stimme.json (Wortzeiten, auch wenn das Video ohne
 Eine Karte ersetzt „worte“ Wörter im Untertitel: Das Einheiten-Wort steht genau in der Untertitel-Zeile, die Zahl groß und gelb direkt darüber
 (nie dieselben Wörter zweimal im Bild; das haben drei Jury-Prüfer bemängelt, 30.12.). Mit „y“ sitzt die Karte woanders, „bis“ = Karte zusätzlich zum Untertitel.
 „mitte“ = 1–3 Wörter weiß im unteren Drittel (Vorbild „Tencent Helix“; genau in der Mitte verdeckten sie die Bildwitze, Jury 30.12.), „gross“ = Großbuchstaben unten + gelbe Zahlen oben (Vorbild @stherline350).
-„hoehen“: {"16": 0.5} = andere Höhe für die Untertitel einer Zeile; „ersetzen“: {"99 Meter 50": "99,50 Meter"} = Lesetext statt Sprechtext.
+„hoehen“: {"16": 0.5, "13:kassierst": 0.5} = andere Höhe für die Untertitel einer Zeile (oder erst ab einem Wort); „ersetzen“: {"99 Meter 50": "99,50 Meter"} = Lesetext statt Sprechtext.
 Dazu „knopf“: {"zeile": 16, "auf": "folg", "druck": "bauen", "y": 0.32} = Knopf FOLGEN springt beim Wort „folg“ auf und wird nach dem Wort „druck“ zu GEFOLGT.
 Farben: Der iMac schreibt BT.601 ohne Kennung; hier wird genau gelesen und als BT.709 gespeichert. Ton wird nur verpackt (#41).
 """
@@ -261,7 +261,11 @@ class Ebene:
         self.plan = json.load(open(o / "schrift.json"))
         st = self.st = dict(STILE[self.plan.get("stil", "mitte")], **self.plan.get("anders", {}))
         self.ut, self.karten, karten = [], [], self.plan.get("karten", [])
-        zy = {int(k): v for k, v in self.plan.get("hoehen", {}).items()}       # {"16": 0.5}: Zeile 16 höher, weil unten etwas Wichtiges steht
+        zy = []                       # {"16": 0.5, "13:kassierst": 0.5}: Zeile 16 höher, Zeile 13 erst ab dem Wort „kassierst“
+        for k, v in self.plan.get("hoehen", {}).items():
+            nr, _, wort = k.partition(":")
+            z = self.stimme["zeilen"][int(nr) - 1]
+            zy.append((int(nr), next(z["start"] + a for a, b, w in z["woerter"] if w.lower().startswith(wort.lower())) - 0.35 if wort else -1.0, v))
         for a, b, t in stuecke(self.stimme, st, ruhig=self.plan.get("ohne_stimme", True), karten=karten):
             if t[0] == "\x01":
                 k = karten[int(t[1:])]
@@ -273,7 +277,7 @@ class Ebene:
             nr = max((i for i, z in enumerate(self.stimme["zeilen"]) if z["start"] <= (a + b) / 2), default=0) + 1
             s = t.upper().replace("ß", "SS") if st["gross"] else t
             im = zeile_bild(s, st["schrift"], st["groesse"], (255, 255, 255, 255), st["rand"], st["randfarbe"], st["schatten"], st["sperrung"])
-            self.ut.append((a, b, np.asarray(im).astype(np.float32) / 255, t, zy.get(nr, st["y"])))
+            self.ut.append((a, b, np.asarray(im).astype(np.float32) / 255, t, next((v for n_, ab, v in reversed(zy) if n_ == nr and a >= ab), st["y"])))
         for k in karten:
             if k.get("worte"):
                 continue
