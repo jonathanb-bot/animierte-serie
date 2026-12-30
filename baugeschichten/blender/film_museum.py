@@ -3,7 +3,7 @@
 # Aufruf:  Blender -b -P film_museum.py -- [von] [bis]          (Bilder 1..2100 → AUS/frames/f_0001.png …)
 #          Blender -b -P film_museum.py -- untertitel           (Untertitelbilder + ffmpeg-Liste)
 # Umgebung: TEX (HDRI-Ordner), AUS, SKALA (Test 0.25), SAMPLES, NEU=1, NUR=1,30,60 (einzelne Bilder)
-import sys, os, math, time, re
+import sys, os, math, time, re, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _wz = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "block", "blender", "schiene")
 if os.path.isdir(_wz):
@@ -299,6 +299,7 @@ def bauen():
         obj_aus_bm("BandPfosten", WZ.bm_zyl(0.06, 0.06, 1.2, 10), W.M["gold"], parent=A["band"], loc=(s * 3.0, 0, 0.6))
     A["band_l"] = obj_aus_bm("BandL", bm_box(3.0, 0.03, 0.25, (1.5, 0, 0)), W.M["rot"], parent=A["band"], loc=(-3.0, 0, 1.05))
     A["band_r"] = obj_aus_bm("BandR", bm_box(3.0, 0.03, 0.25, (-1.5, 0, 0)), W.M["rot"], parent=A["band"], loc=(3.0, 0, 1.05))
+    A["band_b"] = [obj_aus_bm("BandBoden", bm_box(1.9, 0.25, 0.02), W.M["rot"], parent=A["band"], loc=(s * 1.95, -0.12, 0.02)) for s in (-1, 1)]      # abgeschnittenes Stück liegt am Boden
     A["schere"] = leer("Schere")
     for s in (-1, 1):
         b = bm_box(0.7, 0.03, 0.08, (0.35, 0, 0))
@@ -337,6 +338,7 @@ def bauen():
     neue_requisiten(A)
     AKTIV["coll"] = sammlung("Saal")
     A["saal"] = W.PalastSaal()
+    A["kordel"] = [o for o in bpy.data.objects if o.name.startswith("Kordel")]
     # ---- Figuren ----
     AKTIV["coll"] = sammlung("Figuren")
     A["fig"] = FG.besetzung()
@@ -568,7 +570,31 @@ def neue_requisiten(A):
     obj_aus_bm("WTafelG", bm_box(1.75, 0.05, 0.74, (0, 0.03, 0)), WZ.pbr("SchildGruen", F("#2f9e4f"), 0.5), parent=d)
     text("WText1", "GESCHLOSSEN", 0.235, W.M["weiss"], parent=d, loc=(0, -0.062, 0), rot=(math.pi / 2, 0, 0), tiefe=0.004)
     text("WText2", "OFFEN", 0.42, W.M["weiss"], parent=d, loc=(0, 0.062, 0), rot=(math.pi / 2, 0, math.pi), tiefe=0.004)
-    A["neu"] = [A["aubergine"], A["roentgen"], A["wende"], A["klo"], A["sockel"], A["pin1"], A["pin2"], A["folg1"], A["folg2"]]
+    # Loch in der Saalwand, da wo das Rohr geplatzt ist: Putzrand, dahinter die Rohre
+    x = A["wandloch"] = leer("Wandloch", None, loc=W.INNEN_PALAST + Vector((3.05, 14.76, 3.45)))
+    rnd = random.Random(21)
+    um = [((0.80 + 0.22 * rnd.random()) * 1.08 * math.cos(2 * math.pi * k / 15), (0.72 + 0.26 * rnd.random()) * 0.98 * math.sin(2 * math.pi * k / 15)) for k in range(15)]
+    teile = [([um], FG.mat("#33231f"), 0)]
+    for k, (pts, br, f1, f2) in enumerate(((([(-0.42, 0.72), (-0.42, -0.70)]), 0.30, "#4fc264", "#9be8a8"), ([(0.86, 0.20), (0.18, 0.20), (0.18, -0.74)], 0.24, "#3f9be8", "#8cc8ff"))):
+        teile += [(FG.linie(pts, br + 0.09), FG.mat(FG.TINTE), 2 + 3 * k), (FG.linie(pts, br), FG.mat(f1), 3 + 3 * k), (FG.linie([(a - br * 0.2, b + br * 0.2) for a, b in pts], br * 0.16), FG.mat(f2), 4 + 3 * k)]
+    teile += [(FG.linie(um, 0.30, True), FG.mat(FG.TINTE), 12), (FG.linie(um, 0.22, True), FG.mat("#efe3cd"), 13)]
+    for k in range(0, 15, 3):                       # kurze Risse nach außen
+        a = 2 * math.pi * k / 15 + 0.12
+        p = [(q * math.cos(a + 0.10 * math.sin(q * 9 + k)), q * 0.92 * math.sin(a + 0.10 * math.sin(q * 9 + k))) for q in (1.10, 1.24, 1.38, 1.50)]
+        teile.append((FG.linie(p, 0.035), FG.mat(FG.TINTE), 1))
+    FG.mesh2d("WandlochBild", teile).parent = x
+    # Vasen auf Sockeln, damit der Saal nach Museum aussieht
+    A["vasen"] = []
+    for s in (-1, 1):
+        v = leer("SaalVase", None, loc=W.INNEN_PALAST + Vector((s * 4.35, 13.2, 0)))
+        obj_aus_bm("VaseSockel", bm_box(0.72, 0.72, 1.15, (0, 0, 0.575)), W.M["marmor_innen"], parent=v)
+        obj_aus_bm("VaseSockelRand", bm_box(0.86, 0.86, 0.10, (0, 0, 1.15)), W.M["gold"], parent=v)
+        obj_aus_bm("Vase", WZ.bm_lathe([(0.0, 0.0), (0.17, 0.0), (0.2, 0.05), (0.11, 0.16), (0.2, 0.34), (0.37, 0.62), (0.39, 0.80), (0.27, 0.97), (0.15, 1.05), (0.21, 1.16), (0.0, 1.16)], 40),
+                   WZ.pbr("VaseBlau", F("#2f6fc0"), 0.25), glatt=True, parent=v, loc=(0, 0, 1.20))
+        obj_aus_bm("VaseRing", WZ.bm_torus(0.385, 0.028, 40, 8), W.M["gold"], parent=v, loc=(0, 0, 1.94))
+        A["vasen"].append(v)
+    A["saalrohre"] = [o for o in bpy.data.objects if o.name.startswith(("SaalLuftrohr", "SaalRohrSchelle", "SaalLeitung"))]
+    A["neu"] = [A["wandloch"], A["aubergine"], A["roentgen"], A["wende"], A["klo"], A["sockel"], A["pin1"], A["pin2"], A["folg1"], A["folg2"]]
 
 
 WELTLICHT = float(os.environ.get("WELTLICHT", "0.80"))
@@ -749,6 +775,8 @@ def alles_aus(A):
         zeige(A[k], False)
     for s in A["seile"]:
         zeige(s, False)
+    for o in A["saalrohre"] + A["kordel"]:
+        SOLL[o] = False
     for h in A["hammer"] + A["brocken"] + A["loch"]:
         zeige(h, False)
     for o in A["tropfen"] + A["spritzer"] + A["funken"] + A["fluss"]:
@@ -996,8 +1024,12 @@ def zustand(A, t):
         zeige(A["band"], True)
         A["band"].location = (0, -28.35, W.PAL_PODEST)          # auf dem Podest vor den Säulen
         schnitt = anteil(t, 34.2, 34.8)
-        A["band_l"].rotation_euler = (0, 1.35 * schnitt, 0)
-        A["band_r"].rotation_euler = (0, -1.35 * schnitt, 0)
+        fall = schnitt * schnitt * (3 - 2 * schnitt)
+        for o, s_ in ((A["band_l"], 1), (A["band_r"], -1)):      # hängt am Pfosten herunter und pendelt aus
+            o.scale = (1 - 0.655 * fall, 1, 1)
+            o.rotation_euler = (0, s_ * (1.52 * fall + 0.10 * math.sin((t - 34.8) * 9) * math.exp(-max(0, t - 34.8) * 2.5) * (schnitt >= 1)), 0)
+        for o in A["band_b"]:
+            SOLL[o] = schnitt < 0.95
         riv = figur(A, "rivale", (0.4, -27.7, W.PAL_PODEST), K, "lachen", 0.0, arm_l=(1.3, 0.3), arm_r=(2.4, 0.2), haende=("offen", "faust"))
         zeige(A["schere"], True)
         A["schere"].location = hand_welt(riv, 1)
@@ -1058,8 +1090,8 @@ def zustand(A, t):
         ra.wagen.rotation_euler = (-ra.steigung * (1.0 if yc + 4.5 > W.PAL_Y else 0.5), 0, 0)
         A["wal"].g.location = (0.0, yc, zc + 0.6 + 1.45)
         A["wal"].g.rotation_euler = (-ra.steigung, 0, math.radians(-90))
-        figur(A, "arbeiter", (-1.7, yc + 7.0, ra.hoehe(yc + 7.0)), K, "verlegen", 0.3, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=0.12)
-        figur(A, "arbeiter3", (1.8, yc + 7.1, ra.hoehe(yc + 7.1)), K, "verlegen", -0.3, arm_l=(1.5, 0.2), arm_r=(1.5, 0.2), neig=-0.12)
+        figur(A, "arbeiter", (-1.7, yc + 7.0, ra.hoehe(yc + 7.0)), K, "verlegen", 0.3, arm_l=(2.75, 0.3), arm_r=(2.6, 0.35), neig=0.10, haende=("offen", "offen"), huepf=0.05 * abs(math.sin(t * 11)))
+        figur(A, "arbeiter3", (1.8, yc + 7.1, ra.hoehe(yc + 7.1)), K, "verlegen", -0.3, arm_l=(2.6, 0.35), arm_r=(2.75, 0.3), neig=-0.10, haende=("offen", "offen"), huepf=0.05 * abs(math.sin(t * 11 + 1.2)))
         figur(A, "rivale", (3.4, -27.7, W.PAL_PODEST), K, "verlegen", -0.5, arm_r=(2.8, 1.8), haende=("faust", "offen"))
         kl_ = TW(14, "zwischen") - 0.1
         if t < kl_:
@@ -1094,6 +1126,10 @@ def zustand(A, t):
         o = W.INNEN_PALAST
         saal = A["saal"]
         saal.setze(wasser=0.0, risse=1.0, pfuetze=0.0, schild=True)
+        saal.risse[3].hide_render = True                # hier ist die Wand schon aufgeschlagen
+        zeige(A["wandloch"], True)
+        for x_ in A["kordel"]:                          # die Absperrkordel ging den Arbeitern quer durch die Brust
+            SOLL[x_] = True
         FG.figurlicht((1.0, 0.92, 0.82))
         dreh = math.atan2(K.pos[0] - (o.x + 2.1), -(K.pos[1] - (o.y + 11.4)))
         for k, (nm, x) in enumerate((("arbeiter", 1.15), ("arbeiter3", 3.0))):
@@ -1192,6 +1228,8 @@ def zustand(A, t):
     elif i == 19:   # ---- doppelt hoher Saal im Museum: der Wal hängt frei, Leute laufen darunter ----
         z0 = W.MUS_HALLE * W.MUS_ETAGE + 0.29
         decke = (W.MUS_HALLE + 2) * W.MUS_ETAGE - 0.25
+        for x_ in A["saalrohre"]:                       # „innen kein einziges Rohr im Weg“: dann darf auch keins an der Decke hängen
+            SOLL[x_] = True
         zeige(A["wal"].g, True)
         wp = Vector((-3.0, 32.0, z0 + 4.3))
         A["wal"].g.location = wp

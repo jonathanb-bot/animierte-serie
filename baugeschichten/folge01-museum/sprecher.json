@@ -2,7 +2,7 @@
  "film": "blender/film_museum.py",
  "ordner": "stimme3",
  "figuren": {
-  "chef": {"stimme": "Gacrux", "stil": "Say this in German, shouting, completely outraged and very fast, like an angry old boss who cannot believe his eyes, one breath, no pauses", "text": "Warum hängt mein KLO an der Fassade?!"},
+  "chef": {"stimme": "Gacrux", "stil": "Say this in German, outraged and very fast, like an angry old boss who cannot believe his eyes, loud but controlled, a normal distance to the microphone, never screaming, one breath, no pauses", "text": "Warum hängt mein KLO an der Fassade?!"},
   "rivale": {"stimme": "Rasalgethi", "stil": "Say this in German in under three seconds: an arrogant, posh architect laughing at his rival, mocking, very fast, both sentences in one breath without any pause", "text": "Eine ÖLRAFFINERIE! Mitten in Paris!"}
  },
  "bloecke": [

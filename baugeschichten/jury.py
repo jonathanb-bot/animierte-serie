@@ -8,7 +8,9 @@ Ablauf (rund 2–3 Minuten):
      Vorbild-Vergleich, Nörgler. Jeder nennt Fehler mit Zeitpunkt, Schwere 1–3, Vorschlag, Note 0–100 und „hochladen ja/nein“.
   3. Gegenprobe: Jeder mittlere und schwere Vorwurf wird mit den echten Bildern dieser Stelle in voller Größe noch einmal geprüft
      (die Prüfer erfinden sonst Fehler). Nur bestätigte Punkte zählen.
-  4. Urteil: HOCHLADEN nur, wenn die Technik stimmt, kein bestätigter schwerer Fehler bleibt und die Durchschnittsnote mindestens 72 ist.
+  4. Urteil: HOCHLADEN nur, wenn die Technik stimmt, kein bestätigter schwerer Fehler bleibt und die Noten mindestens so gut sind wie die der
+     viralen Vorbilder. Jedes Modell urteilt anders streng, deshalb die Eichung SOLL (30.12.: gemini-4-helium gab drei Vorbildern mit Millionen
+     Aufrufen nur 28 bis 58 Punkte). Neu eichen: dieselben Prüfer über neue Vorbilder laufen lassen und SOLL anpassen.
 Ergebnis: <aus>/jury.json, jury.md und stellen.jpg (Bilder aller bestätigten Stellen). Danach schaut Claude die Stellen selbst an, bessert nach
 und lässt die Jury noch einmal laufen (höchstens drei Runden). Pflicht vor jedem Schicken oder Einplanen (FORMAT.md).
 """
@@ -32,8 +34,10 @@ from pathlib import Path
 import numpy as np
 
 HIER = Path(__file__).resolve().parent
-MODELLE = os.environ.get("JURY_MODELLE", "gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-4-helium,gemini-3.7-flash,gemini-3-flash-preview").split(",")      # je Schlüssel und Modell 20 Anfragen am Tag
+MODELLE = os.environ.get("JURY_MODELLE", "gemini-4-helium,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.7-flash,gemini-3-flash-preview").split(",")      # je Schlüssel und Modell 20 Anfragen am Tag
 SCHL = [os.environ["GEMINI_API_KEY_%d" % n] for n in (7, 6, 5, 4, 3, 2) if os.environ.get("GEMINI_API_KEY_%d" % n)]
+SOLL = {("gemini-4-helium", "zuschauer"): 51, ("gemini-4-helium", "regie"): 56, ("gemini-4-helium", "noergler"): 33, ("gemini-4-helium", "ton"): 55, ("gemini-4-helium", "vergleich"): 55}
+SOLL_SONST = 72          # die milderen Flash-Modelle
 _z = itertools.count()
 _leer = set()            # (Schlüssel, Modell) mit leerem Tageskontingent: nicht noch einmal fragen
 
@@ -335,13 +339,16 @@ def main():
     ja.sort(key=lambda p: (-p["probe"]["schwere"], p["zeit"]))
     nein = [p for p in ernst if p not in ja]
     note = sum(u["note"] for u in U.values()) / max(1, len(U))
+    for r, u in U.items():
+        u["soll"] = SOLL.get((u.get("modell"), r), SOLL_SONST)
+    vorsprung = sum(u["note"] - u["soll"] for u in U.values()) / max(1, len(U))
     schwer = [p for p in ja if p["probe"]["schwere"] >= 3]
-    gut = T["ok"] and not schwer and note >= 72 and len(U) >= (1 if arg.rollen else 2 if arg.kurz else 5)
-    json.dump(dict(video=str(arg.video), urteil="HOCHLADEN" if gut else "NACHBESSERN", note=round(note, 1), technik=T, pruefer=U, bestaetigt=ja, verworfen=nein, kleinigkeiten=klein_),
+    gut = T["ok"] and not schwer and vorsprung >= -2 and len(U) >= (1 if arg.rollen else 2 if arg.kurz else 5)
+    json.dump(dict(video=str(arg.video), urteil="HOCHLADEN" if gut else "NACHBESSERN", note=round(note, 1), vorsprung=round(vorsprung, 1), technik=T, pruefer=U, bestaetigt=ja, verworfen=nein, kleinigkeiten=klein_),
               open(aus / "jury.json", "w"), ensure_ascii=False, indent=1)
-    z = ["# Jury: %s" % Path(arg.video).name, "", "**%s** · Note %.0f von 100 · %d Prüfer · %.0f s" % ("HOCHLADEN" if gut else "NACHBESSERN", note, len(U), time.time() - t0), "", "## Technik", ""]
+    z = ["# Jury: %s" % Path(arg.video).name, "", "**%s** · Note %.0f von 100 (%+.0f gegenüber dem Soll der viralen Vorbilder) · %d Prüfer · %.0f s" % ("HOCHLADEN" if gut else "NACHBESSERN", note, vorsprung, len(U), time.time() - t0), "", "## Technik", ""]
     z += ["- %s %s" % ("ok" if p["ok"] else "**FEHLER**", p["text"]) for p in T["punkte"]]
-    z += ["", "## Prüfer", "", "| Prüfer | Note | hochladen | Urteil |", "|---|---|---|---|"] + ["| %s | %d | %s | %s |" % (r, u["note"], "ja" if u["hochladen"] else "nein", u["satz"].replace("|", "/")) for r, u in U.items()]
+    z += ["", "## Prüfer", "", "| Prüfer | Note | Soll | hochladen | Urteil |", "|---|---|---|---|---|"] + ["| %s | %d | %d | %s | %s |" % (r, u["note"], u["soll"], "ja" if u["hochladen"] else "nein", u["satz"].replace("|", "/")) for r, u in U.items()]
     z += ["", "## Bestätigte Fehler", ""] + (["- **%.1f s** (Schwere %d, %s): %s → %s _(Gegenprobe: %s)_" % (p["zeit"], p["probe"]["schwere"], "+".join(p["von"]), p["was"], p["vorschlag"], p["probe"]["begruendung"]) for p in ja] or ["keine"])
     z += ["", "## Kleinigkeiten", ""] + (["- %.1f s (%s): %s → %s" % (p["zeit"], "+".join(p["von"]), p["was"], p["vorschlag"]) for p in sorted(klein_, key=lambda p: p["zeit"])] or ["keine"])
     z += ["", "## Verworfen (Gegenprobe sagt nein)", ""] + (["- %.1f s (%s): %s – %s" % (p["zeit"], "+".join(p["von"]), p["was"], p["probe"]["begruendung"]) for p in nein] or ["keine"])

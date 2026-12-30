@@ -168,6 +168,19 @@ def bewerten(datei, text):
     return gleich, round(len(text.split()) / (len(y) / 16000) * 60), p / max(1, len(still))
 
 
+def lautheit(datei):
+    """Lautheit einer Aufnahme in LUFS (nur Messung)."""
+    import soundfile as sf
+    sys.path.insert(0, str(HIER.parent / "block"))
+    import tonbib
+    y, sr = sf.read(str(datei), dtype="float64")
+    y = y if y.ndim == 1 else y.mean(1)
+    if sr != 48000:
+        from scipy.signal import resample_poly
+        y = resample_poly(y, 48000, sr)
+    return float(tonbib.Ton._lufs(np.stack([y, y], 1)))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("folge")
@@ -214,6 +227,9 @@ def main():
     wahl_datei = aus / "aufnahmen" / "wahl.json"
     wahl = json.load(open(wahl_datei)) if wahl_datei.exists() else {}
     teile, fehlt = [], []
+    # Erzähler-Pegel als Maß: Eine Figur darf höchstens rund 3 LU lauter oder leiser sein (Jury 30.12.: Chef war 6 LU lauter). Nur Auswahl, nichts wird geregelt.
+    erz = [lautheit(d) for k, b in enumerate(bl, 1) if not b[2] for d in sorted((aus / "aufnahmen").glob("b%02d_v*.flac" % k))[:1]]
+    erz = float(np.median(erz)) if erz else None
     for k, (von, bis, wer) in enumerate(bl, 1):
         ds = sorted((aus / "aufnahmen").glob("b%02d_v*.flac" % k))
         if not ds:
@@ -225,9 +241,10 @@ def main():
             m = []
             for d in ds:
                 g, wpm, pa = bewerten(d, text)
-                note = 100 * g - 60 * pa - (0 if wer else 0.12 * abs(wpm - 230))
+                ab = lautheit(d) - erz if wer and erz is not None else 0.0
+                note = 100 * g - 60 * pa - (0 if wer else 0.12 * abs(wpm - 230)) - 5 * max(0.0, abs(ab) - 3.0)
                 m.append((note, d.name))
-                print("  %s  Wortlaut %.0f %%  %d W/min  Pausen %.1f %%  → %.1f" % (d.name, 100 * g, wpm, 100 * pa, note), flush=True)
+                print("  %s  Wortlaut %.0f %%  %d W/min  Pausen %.1f %%  %s→ %.1f" % (d.name, 100 * g, wpm, 100 * pa, "%+.1f LU zum Erzähler  " % ab if wer else "", note), flush=True)
             wahl[str(k)], wahl["_%d" % k] = max(m)[1], len(ds)
         teile.append((str(aus / "aufnahmen" / wahl[str(k)]), z[von - 1:bis]))
     json.dump(wahl, open(wahl_datei, "w"), indent=1)
