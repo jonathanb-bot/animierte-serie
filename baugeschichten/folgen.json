@@ -14,9 +14,9 @@
     "titel": "Das Museum mit den Rohren außen",
     "fakt": "Das Centre Pompidou (Paris, eröffnet 31.01.1977) hat alle Leitungen, Aufzüge und Rolltreppen außen, damit innen jedes Stockwerk rund 7.000 m² ohne tragende Wände frei aufteilbar ist. Farbcode: Blau Luft, Gelb Strom, Grün Wasser, Rot Aufzüge/Rolltreppen. Spitznamen: Raffinerie, Notre-Dame der Rohre.",
     "quellen": ["centrepompidou.fr: Our building / Architectural secrets (colours, pipes) / Structure et modules", "Dezeen 05.11.2019", "NPR 22.02.2017"],
-    "format": "kurz, 1080x1920, 30 fps, 70 s",
+    "format": "kurz, 1080x1920, 30 fps, 72 s",
     "plan": "baugeschichten/folge01-museum/plan.md",
     "code": "baugeschichten/blender/",
-    "stand": "in Arbeit: Bild ohne Stimme, Prüfrunden jede Sekunde"
+    "stand": "Fassung 2 fertig (30.12.): 72,2 s, Stimme, Untertitel, Musik leise; an Jonathan geschickt. Fassung 3 (schöneres Bild) ist vorbereitet, Punkte in plan.md Abschnitt 7. Noch offen: Hintergrundgeräusche von Jonathan."
   }
 ]

@@ -296,6 +296,13 @@ def bauen(drehbuch_pfad: str, ausgabe: str | None = None, video: str | None = No
         # Jonathan 25.11.: hinter jedes normale Video (nicht Horror) genau dieser Hintergrundsound statt der erzeugten Musik.
         # Abschalten (Horror): EIGENE_MUSIK=1 oder im Drehbuch-Kopf „@musik eigen“. Die Stimme bleibt unverändert (Issue #41).
         bett_pfad = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "block", "musik", "hintergrund.wav")
+        # Jonathan 30.12.: hinter jedes Video derselbe Song („In this town“), leise. Verschlüsselt abgelegt (block/musik/song.py).
+        leiser = 0.0
+        try:
+            import sys as _sys; _sys.path.insert(0, os.path.dirname(bett_pfad)); import song as _song
+            bett_pfad = _song.song_datei(); leiser = -6.0
+        except Exception as ex:
+            log("WARNUNG: fester Song nicht verfügbar, nehme hintergrund.wav: %s" % ex)
         eigen = False   # 15.12. (Jonathan): Horror-Ausnahme entfernt – überall derselbe saubere Hintergrundsound
         if os.path.exists(bett_pfad) and not eigen:
             import soundfile as _sf
@@ -305,7 +312,7 @@ def bauen(drehbuch_pfad: str, ausgabe: str | None = None, video: str | None = No
                 from scipy.signal import resample_poly
                 b_roh = resample_poly(b_roh, A.SR, b_sr, axis=0).astype(np.float32)
             # 29.11.: gleiche Aufbereitung wie in der Blockstadt (Pegel geglättet, passender Schleifenpunkt, stereo)
-            import sys as _sys; _sys.path.insert(0, os.path.dirname(bett_pfad).rsplit(os.sep, 1)[0])
+            import sys as _sys; _sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "block"))
             from tonbib import bett_vorbereiten
             b_roh, _, _ = bett_vorbereiten(b_roh.astype(np.float64), A.SR); b_roh = b_roh.astype(np.float32)
             ueb = A.sek(1.5); bett = np.zeros((n, 2), np.float32); pos = 0
@@ -313,8 +320,8 @@ def bauen(drehbuch_pfad: str, ausgabe: str | None = None, video: str | None = No
                 y = b_roh.copy()
                 if pos: y[:ueb] *= np.linspace(0, 1, ueb)[:, None]
                 y[-ueb:] *= np.linspace(1, 0, ueb)[:, None]; e = min(n, pos + len(y)); bett[pos:e] += y[:e - pos]; pos += len(y) - ueb
-            musik = A.fade(_auf_rms(bett, stil["musik_rms"]), 0.3, 1.2)
-            log("Musik: fester Hintergrundsound (block/musik/hintergrund.wav)")
+            musik = A.fade(_auf_rms(bett, stil["musik_rms"] + leiser), 0.3, 1.2)
+            log("Musik: fester Hintergrundsound (%s)" % os.path.basename(bett_pfad))
         musik = A.ducking(musik[:n], stimme, stil["ducking"])
     else:
         sfx = sfx * 0

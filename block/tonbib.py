@@ -26,14 +26,18 @@ BETT_SAUBER = True   # 15.12.: neues Stück ohne herausgetrennten Sprecher → k
 # Jonathan 22.12.: „Musik und Erzähler jedes Mal passend zur Art des Videos wählen“ → ART in zeilen.py ("lustig" | "geschichte" | "ernst" | "herz" | "weltall").
 # herz und weltall haben noch kein eigenes Stück (ab Januar, 25 vidIQ-Credits je Stück, vorher fragen) und nehmen solange das genannte Ersatzstück.
 BETTEN = {k: os.path.join(os.path.dirname(BETT), v) for k, v in {"geschichte": "geschichte.wav", "ernst": "ernst.wav", "herz": "hintergrund.wav", "weltall": "ernst.wav", "lustig": "hintergrund.wav"}.items()}
+# Jonathan 30.12.: „Das als Hintergrundmusik, aber leise, und das auch generell für alles, was gepostet wird“ → EIN Song hinter jedem Video,
+# egal welche ART: „In this town – Spedup“ (Xoetsy), verschlüsselt abgelegt, siehe musik/song.py und musik/README.md.
+# ART/THEMA wählen seitdem nur noch den Erzähler (stimme.py). Die alten Stücke gibt es nur noch über MUSIK=lustig|geschichte|ernst (Notlösung).
+SONG_LEISER = 10 ** (-6 / 20)   # „aber leise“: Musik 6 dB leiser als bisher (Stimme rund 18 LU über der Musik statt 12), Geräusche bleiben gleich laut
+SONG_ANGLEICH = 10 ** (-0.8 / 20)   # (gemessen) Song so laut wie hintergrund.wav machen, damit der Abstand Musik–Geräusche in alten und neuen Folgen stimmt
+def song_datei():
+    import importlib.util; sp = importlib.util.spec_from_file_location("_song", os.path.join(os.path.dirname(BETT), "song.py"))
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m.song_datei()
 def bett_thema():
     t = os.environ.get("MUSIK")
-    if not t:
-        try:
-            import importlib.util; sp = importlib.util.spec_from_file_location("_zeilen_thema", os.path.join(os.getcwd(), "zeilen.py"))
-            m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); t = getattr(m, "ART", None) or getattr(m, "THEMA", None)
-        except Exception: t = None
-    p = BETTEN.get((t or "").lower())
+    if not t: return song_datei()
+    p = BETTEN.get(t.lower())
     return p if p and os.path.exists(p) else BETT
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 
@@ -133,11 +137,11 @@ class Ton:
 
     # ---------- fester Hintergrundsound (Jonathan 25.11.) ----------
     def bett(self, pfad=None):
-        """Jonathan 25.11.: hinter jedes normale Video (nicht Horror) genau dieser Hintergrundsound.
+        """Seit 30.12.: der feste Song (song_datei), leise. Davor: Jonathan 25.11.: hinter jedes normale Video genau dieser Hintergrundsound,
         Datei musik/hintergrund.wav (Musik aus dem Vorbild-TikTok, Sprecher herausgetrennt), läuft in Schleife mit
         weichem Übergang über die ganze Folge. Die Stimme wird nicht verändert (Issue #41); gepegelt wird nur das Bett in mischen()."""
         pfad = pfad or bett_thema(); print("   Hintergrundmusik:", os.path.basename(pfad)); x, sr = sf.read(pfad, dtype="float64"); x = np.stack([x, x], 1) if x.ndim == 1 else x[:, :2]
-        assert sr == SR, "hintergrund.wav muss 48 kHz haben"
+        assert sr == SR, "Hintergrundmusik muss 48 kHz haben"
         # Jonathan 29.11.: „Musik muss mehr ans Original kommen“. Drei Annäherungen (nur die Musik, nie die Stimme):
         # 1) Stereo bleibt erhalten (bisher Mono-Mischung, das Original ist stereo).
         # 2) Pegel geglättet: Durch das Heraustrennen des Sprechers schwankte das Bett sekündlich zwischen −41 und −16 dB
@@ -145,6 +149,7 @@ class Ton:
         #    wie ein durchlaufendes Musikbett im Original.
         # 3) Schleife an der Stelle geschnitten, die dem Anfang am ähnlichsten ist (kein hörbarer Sprung im Takt).
         x, schnitt, ueb = bett_vorbereiten(x)
+        if os.path.basename(pfad) == "in_this_town.wav": x = x * SONG_ANGLEICH; self.leise = SONG_LEISER   # Jonathan 30.12.: „aber leise“
         out = np.zeros((self.n, 2)); pos = 0; ein = np.linspace(0, 1, ueb)[:, None]; aus = 1 - ein
         while pos < self.n:
             y = x.copy()
@@ -309,13 +314,14 @@ class Ton:
             # Geräusch-Spitzen: kurzzeitiger Pegel (0,4 s) nie über Stimme −3 dB – seit 14.12. nur die Geräusche absenken, nicht die Musik
             w = int(0.4 * SR); ref = np.sqrt(np.mean(stimme[np.abs(stimme) > 0.02] ** 2)) * 10 ** (-3 / 20)
             kurz = np.sqrt(glatt((bett * g) ** 2, 0.4)) + 1e-9; spitzen = np.minimum(1.0, glatt(np.minimum(1.0, ref / kurz), 0.1))
-            bett = (musik + fx * spitzen) * g
+            leise = getattr(self, "leise", 1.0)   # 30.12.: der feste Song läuft 6 dB leiser, Geräusche behalten ihren Pegel
+            musik = musik * leise; bett = (musik + fx * spitzen) * g
             if hasattr(self, "bett_st"):   # Stereo: Musik in Stereo, Stimme und Geräusche mittig (Stimme unverändert)
-                mono_rest = (self.m - self.bett_st.mean(1)) * duck * g + fx * spitzen * g
-                mix = stimme[:, None] + self.bett_st * (duck * g)[:, None] + mono_rest[:, None]
+                mono_rest = (self.m - self.bett_st.mean(1)) * duck * g * leise + fx * spitzen * g
+                mix = stimme[:, None] + self.bett_st * (duck * g * leise)[:, None] + mono_rest[:, None]
             else:
                 mix = stimme + bett
-            print(f"   Abstand Stimme–Hintergrund: {self._lufs(stimme) - self._lufs(bett):.1f} LU (Ziel {abstand:.0f})")
+            ls = self._lufs(stimme); print(f"   Abstand Stimme–Musik: {ls - self._lufs(musik * g):.1f} LU (Ziel rund {abstand - 20 * np.log10(leise):.0f}), Stimme–Hintergrund mit Geräuschen: {ls - self._lufs(bett):.1f} LU")
         if np.abs(self.js).max() > 0:   # Jumpscare-Spur: so laut wie die Stimmspitzen, ungedeckelt
             js = self.js * (np.percentile(np.abs(stimme[np.abs(stimme) > 0.02]), 99.5) * 1.1); mix = mix + (js[:, None] if mix.ndim == 2 else js)
         spitze = np.abs(mix).max()

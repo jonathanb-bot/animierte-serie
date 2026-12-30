@@ -135,5 +135,5 @@ Kontingent: etwa 10 Anfragen pro Schlüssel und Tag, 5 Schlüssel ≈ 50. Die St
   im 3D-Stil sind fast alle Ich-Geschichten („In my town …“). Eine Du-Erzählung mit Kinderstimme würde nicht passen,
   und eine zweite Erzählstimme würde die Marke teilen.
 - Damit 10 Minuten Kinderstimme nicht ermüden: kurze Sätze, alle 60–90 s eine Wendung, Figurenstimmen sparsam für andere
-  Figuren (Gemini, unbearbeitet), Musik wechselt mit den Kapiteln. Stimme nie bearbeiten (Issue #41).
+  Figuren (Gemini, unbearbeitet), Musik überall derselbe Song, leise (#70). Stimme nie bearbeiten (Issue #41).
 - Die anderen Figuren gehören zu mir („mein Papa“, „mein bester Freund“), Hook in Sekunde 1 mit der verrückten Regel.

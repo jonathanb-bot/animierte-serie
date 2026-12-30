@@ -336,6 +336,13 @@ def bauen(drehbuch: str, nur_stimme=False, drone=False, stimme="edge", anfragen=
     # Jonathan 25.11. (Issue #44): hinter jedes normale Video der feste Hintergrundsound (block/musik/hintergrund.wav).
     # Horror: EIGENE_MUSIK=1 oder „@musik eigen“ im Drehbuch. Die Stimme bleibt unverändert (Issue #41).
     bett_datei = ROOT / "block" / "musik" / "hintergrund.wav"
+    # Jonathan 30.12.: hinter jedes Video derselbe Song („In this town“), leise. Verschlüsselt abgelegt (block/musik/song.py).
+    leiser = 0.0
+    try:
+        import sys as _sys; _sys.path.insert(0, str(bett_datei.parent)); import song as _song
+        bett_datei = Path(_song.song_datei()); leiser = -6.0
+    except Exception as ex:
+        log("  WARNUNG: fester Song nicht verfügbar, nehme hintergrund.wav: %s" % ex)
     if bett_datei.exists() and not os.environ.get("EIGENE_MUSIK") and "@musik eigen" not in pfad.read_text(encoding="utf-8"):
         import soundfile as _sf
         b_roh, b_sr = _sf.read(str(bett_datei), dtype="float32", always_2d=True)
@@ -345,8 +352,8 @@ def bauen(drehbuch: str, nur_stimme=False, drone=False, stimme="edge", anfragen=
             y = b_roh.copy()
             if pos: y[:ueb] *= np.linspace(0, 1, ueb)[:, None]
             y[-ueb:] *= np.linspace(1, 0, ueb)[:, None]; e2 = min(n, pos + len(y)); schleife[pos:e2] += y[:e2 - pos]; pos += len(y) - ueb
-        bett = bett + A.fade(schleife * A.db(BETT_RMS - _rms_db(schleife)), 0.3, 1.2)
-        log("  fester Hintergrundsound (block/musik/hintergrund.wav)")
+        bett = bett + A.fade(schleife * A.db(BETT_RMS + leiser - _rms_db(schleife)), 0.3, 1.2)
+        log("  fester Hintergrundsound (%s)" % bett_datei.name)
     for e in einst:
         for s in geraeusche_fuer(e):
             kw = dict(s.get("parameter", {}))

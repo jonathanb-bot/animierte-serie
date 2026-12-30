@@ -183,9 +183,11 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
   + `stimme.json` (Wortzeiten). Figuren: Chef Gacrux, Rivale Rasalgethi, du = Erzählerstimme. Stimme nie bearbeiten (#41).
 - **Takt nach der Stimme** (`baugeschichten/blender/takt.py`): jede Einstellung = Zeile + 0,06 s Vorlauf + 0,2 s Lücke
   (mind. 2 s, Schluss + 1,2 s), Animation je Einstellung gestreckt, Untertitel wortgenau; Sprechspur `baugeschichten/tonspur.py`.
-- Musik und Hintergrundgeräusche liefert Jonathan als MP3 (Folge 1); sie werden unter die unveränderte Stimme gemischt.
+- **Musik:** der feste Song für alle Videos („In this town – Spedup“, Jonathan 30.12., #70), 18 LU unter der Stimme. `baugeschichten/tonspur.py`
+  legt ihn darunter und schreibt `stimme/ton_fertig.flac`; diese Datei im iMac-Auftrag als `"ton"` eintragen (nicht mehr `stimme_spur.flac`).
+- Hintergrundgeräusche liefert Jonathan noch als MP3; sie kommen ebenfalls unter die unveränderte Stimme.
 - Figurenzeilen kurz und mit eigenen Figurenstimmen (Chef, Rivale), sparsam (2–5 Zeilen pro Kurzfolge).
-- Geräusche tragen die Physik: Klack, Pfeifen im Wind, Knarren, Hammer, Wellenrauschen. Vor der Wende Musik kurz weg.
+- Geräusche tragen die Physik: Klack, Pfeifen im Wind, Knarren, Hammer, Wellenrauschen. Vor der Wende darf die Musik kurz weg.
 
 ## 9. Längen und Technik
 

@@ -1,5 +1,19 @@
 # Hintergrundmusik
 
+**„In this town – Spedup“ (Xoetsy)** – seit 30.12.2026 der eine Song hinter **allen** Videos, leise (Jonathan 30.12.: „das als Hintergrundmusik,
+aber leise, und das auch generell für alles, was gepostet wird“, Issue #70). Blockstadt DE + EN, Querformat, Baugeschichten, jede Art.
+
+- MP3 von Jonathan, 63,4 s, 92 BPM, rein instrumental (Spracherkennung findet keinen Gesang), gleichmäßig laut.
+- **Verschlüsselt abgelegt** (`in_this_town.enc` + `song.json`), weil das Repo öffentlich ist und der Song nicht uns gehört. `song.py` öffnet ihn
+  in Jonathans Umgebung von selbst (einer der Schlüssel `GEMINI_API_KEY_2` … `_7` genügt). Die offene WAV liegt nur in `privat/` (`.gitignore`).
+  Anderer Song: `python3 block/musik/song.py --neu <mp3> "<Titel>" "<Künstler>"`.
+- **Schleife:** genau 5 × 10,435 s = 52,17 s, Naht mit 98 % Ähnlichkeit; 8 Minuten am Stück geprüft: keine Löcher, kein Sprung über 3,1 dB.
+- **Pegel:** 18 LU unter der Stimme (vorher 12), Geräusche wie bisher. Gemessen an Baugeschichte 1: Spracherkennung versteht mit Song 98 % der Wörter
+  wie ohne. Der Song liegt fast ganz im Stimmbereich (99 % zwischen 300 und 3500 Hz), deshalb nicht lauter machen.
+- **Rechte:** fremder Song. Auf YouTube kann eine Urheberrechts-Meldung kommen → prüfen und Jonathan sagen. Notlösung: `MUSIK=lustig`.
+
+Die Stücke darunter (lizenzfrei) werden seitdem nur noch mit `MUSIK=lustig|geschichte|ernst` benutzt.
+
 **`hintergrund.wav`** – seit 15.12.2026 der feste Hintergrundsound für **alle** Videos (Blockstadt, Querformat 3D, Probe-Videos, DE + EN,
 auch Horror – Jonathan 15.12.: „Hintergrundmusik ändern … ähnlich, aber clean … Horror komplett entfernen, nur das, was du für besser hältst“).
 

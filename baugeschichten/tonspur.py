@@ -1,7 +1,10 @@
-"""Sprechspur einer Baugeschichten-Folge zusammensetzen: jede Zeile (unbearbeitet, #41) an ihren Platz im Takt legen.
+"""Ton einer Baugeschichten-Folge: jede Zeile (unbearbeitet, #41) an ihren Platz im Takt, darunter leise der feste Song.
 
-    python3 baugeschichten/tonspur.py museum      # → baugeschichten/folge01-museum/stimme/stimme_spur.flac
-Musik und Geräusche (von Jonathan als MP3) kommen später dazu; die Stimme wird dabei nie verändert.
+    python3 baugeschichten/tonspur.py museum
+        → baugeschichten/folge01-museum/stimme/stimme_spur.flac   nur Stimme
+        → baugeschichten/folge01-museum/stimme/ton_fertig.flac    Stimme + Musik (das kommt ins Video)
+Musik: der feste Song für alle Videos (Jonathan 30.12.), automatisch über block/tonbib.py, 18 LU unter der Stimme.
+Hintergrundgeräusche liefert Jonathan noch als MP3. Die Stimme wird nie verändert, nur überlagert.
 """
 import ast
 import json
@@ -13,7 +16,10 @@ import soundfile as sf
 
 WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL / "baugeschichten" / "blender"))
+sys.path.insert(0, str(WURZEL / "block"))
 import takt  # noqa: E402
+
+ABSTAND = 18.0   # LU, Stimme lauter als die Musik (Jonathan 30.12.: „aber leise“)
 
 FOLGEN = {"museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/folge01-museum")}
 
@@ -49,5 +55,35 @@ def bauen(folge):
     return ziel
 
 
+def mit_musik(spur_pfad):
+    """Festen Song leise unter die Sprechspur legen: Schleife ohne hörbare Naht, am Ende 1,2 s ausblenden."""
+    import tonbib
+    st, sr = sf.read(str(spur_pfad), dtype="float64")
+    x, r = sf.read(tonbib.song_datei(), dtype="float64")
+    assert r == sr, "Song und Stimme müssen dieselbe Abtastrate haben"
+    x, _, ueb = tonbib.bett_vorbereiten(x, sr)
+    n = len(st)
+    bett, pos, ein = np.zeros((n, 2)), 0, np.linspace(0, 1, ueb)[:, None]
+    while pos < n:
+        y = x.copy()
+        if pos:
+            y[:ueb] *= ein
+        y[-ueb:] *= 1 - ein
+        e = min(n, pos + len(y))
+        bett[pos:e] += y[:e - pos]
+        pos += len(y) - ueb
+    lufs = tonbib.Ton._lufs
+    g = 10 ** ((lufs(np.stack([st, st], 1)) - ABSTAND - lufs(bett)) / 20)
+    rest = int(1.2 * sr)
+    bett[-rest:] *= np.linspace(1, 0, rest)[:, None]
+    mix = st[:, None] + bett * g
+    spitze = float(np.abs(mix).max())
+    assert spitze < 0.99, "Spitze %.2f: Musik leiser machen, nie die Stimme" % spitze
+    ziel = Path(spur_pfad).with_name("ton_fertig.flac")
+    sf.write(str(ziel), mix, sr, subtype="PCM_24")
+    print("Mit Musik: Song %.1f LU unter der Stimme, Spitze %.2f → %s" % (lufs(np.stack([st, st], 1)) - lufs(bett * g), spitze, ziel.relative_to(WURZEL)))
+    return ziel
+
+
 if __name__ == "__main__":
-    bauen(sys.argv[1] if len(sys.argv) > 1 else "museum")
+    mit_musik(bauen(sys.argv[1] if len(sys.argv) > 1 else "museum"))

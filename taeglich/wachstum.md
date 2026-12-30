@@ -56,7 +56,7 @@ Spielemarken (#42) eher als Gag als als Kern. **Jonathan:** einmal rechtlich pr�
 - **Ausgänge streuen:** in `verlauf.json` → `ausgang` eintragen (sieg / niederlage / gegner_faellt / offen / doppelte_wendung). Nie dreimal hintereinander derselbe Ausgang.
 - **Eskalation** ich → Familie → Stadt → Welt (#48) nicht jedes Mal gleich staffeln (auch mal nur Familie, oder von der Welt rückwärts).
 - **Thumbnails** innerhalb der Split-Regel (#66) jedes Mal anders aufbauen (Seiten, Farben, Gegenstände, Text).
-- **Musik:** nicht immer dasselbe Bett unter lustigen Folgen – zweites lustiges Stück nötig (vidIQ-Credits ab 1.1., **Jonathan fragen**).
+- **Musik:** *(ersetzt am 30.12., #70)* Jonathan will überall denselben Song („In this town“), leise. Abwechslung kommt aus Ausgängen, Eskalation und Thumbnails.
 - **Redaktionelle Prüfung festhalten:** `verlauf.json` → `geprueft_von` (wer Drehbuch und Endkontrolle verantwortet; „Claude + Endkontrolle“, nach Freigabe „Jonathan“). Stützt Einsprüche und erfüllt AI Act Art. 50 (v. a. Geschichtsfolgen).
 
 ## 10. Teen-Filter und Uhrzeiten

@@ -187,7 +187,7 @@ Geräusche:
 
 **Seit 29.11. (#48):** Das Bett wird mit `bett_vorbereiten` aufbereitet (Stereo, Pegel über 0,8 s geglättet, Schleifenpunkt mit größter Ähnlichkeit zum Anfang), `mischen()` schreibt dann eine Stereo-Mischung (Stimme mittig, unverändert) und duckt die Musik nur noch um −3 dB. Kodieren mit `kodieren.sh` (Filter gegen Flackern, seit 23.12. `filter.sh`: lässt schnelle Bewegung und vorbeifliegende Dinge in Ruhe, Test immer an Rohbildern).
 
-Danach `mischen()`: Der Hintergrund (Musik + Geräusche) wird automatisch so gepegelt, dass die Stimme **12 LU lauter** ist (wie im Vorbild, Jonathan 23.11.). In Sprechpausen kommt die Musik bis zu 6 dB hoch, Geräusch-Spitzen bleiben unter der Stimme. Die Ausgabe nennt den Abstand. `musik_laut=` nur noch für Folge 1.
+**Seit 30.12. (#70):** ein Song hinter allen Videos („In this town – Spedup“, `musik/song.py`), leise. Danach `mischen()`: Die Musik liegt automatisch **rund 18 LU unter der Stimme** (vorher 12), die Geräusche behalten ihren Pegel. In Sprechpausen kommt die Musik bis zu 6 dB hoch, Geräusch-Spitzen bleiben unter der Stimme. Die Ausgabe nennt den Abstand. `musik_laut=` nur noch für Folge 1.
 
 ## Stimme
 

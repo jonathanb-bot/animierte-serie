@@ -119,3 +119,23 @@ Rund 205 Wörter, ca. 70 s. Ende ohne Aufruf, keine Endkarte (#11).
 6. **Ganzes Video rendern** (2.100 Bilder + Untertitel), dann wieder jede Sekunde prüfen. Erst wenn alles passt, weiter.
 7. **Stimme zuletzt:** Erzähler mit Gemini in einer Stimme, die dem Vorbild nahekommt (männlich, warm, schnell, trocken), dazu Figurenstimmen für Chef, Rivale und dich. Stimme nie bearbeiten (#41). Untertitel neu takten.
 8. Musik und Geräusche von Jonathan (MP3) einmischen, Lautheit prüfen, Endkontrolle.
+
+## 7. Stand 30.12. und Punkte für Fassung 3
+
+**Fassung 2 ist fertig** (72,2 s, 2.167 Bilder, Stimme, Untertitel, fester Song leise #70) und an Jonathan geschickt.
+Beim Prüfen in groß (jede Sekunde) gefunden, für eine Fassung 3 (Auftrag `museum-voll3` ist angehalten, bis Jonathan Ja sagt):
+
+1. Einstellung 1: Geländer der Hebebühne läuft quer durch dein Gesicht; Funken sind weiße Würfel (sollen gelb/orange sein).
+2. Einstellung 2: Himmel am Horizont mit senkrechten Streifen (HDRI unter dem Horizont) → ferne Stadt und Dunst.
+3. Einstellung 3: Haare des Rivalen verdecken das „B“ von WETTBEWERB. Einstellung 4: ein Arbeiter steht genau hinter dir.
+4. Einstellung 5: beim grünen Rohr verdeckt dein Kopf den Farbroller.
+5. Palast: Marmoradern sehen wie Wellenlinien aus → Platten mit feinen, unregelmäßigen Adern.
+6. Einstellung 14: Führerhaus des Lasters am Ende halb aus dem Bild; Farbgrenze am Wal gezackt, Maul unterbrochen.
+7. Einstellung 16: Wasserstrahlen wirken wie Stangen → bewegte Tropfen auf Wurfbahnen. Pfütze eckig.
+8. Einstellung 17: Hände liegen nicht am Presslufthammer; ein aufgebrochenes Loch mit Rohr würde die Pointe zeigen.
+9. Einstellung 18: Tropfen kantig. Einstellung 19: Arbeiter halb vom blauen Rohr verdeckt → Kamera nach rechts.
+10. Einstellung 20: ein Kind genau hinter dem anderen; Walseile enden scheinbar in der Luft; leere Decke.
+11. Einstellung 22: Tauben fliegen durch die Gesichter.
+12. Licht: Das HDRI bringt eine **zweite Sonne** mit (EEVEE zieht sie heraus) → doppelte Schatten, helle Flecken auf dem Platz.
+    Abhilfe: Himmelswerte im Lichtzweig auf höchstens 8 begrenzen.
+13. Video-Schritt des Arbeiters schreibt die Farben ohne Kennung (BT.601) → beim Kodieren auf BT.709 umrechnen und kennzeichnen.
