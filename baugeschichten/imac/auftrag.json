@@ -1,7 +1,7 @@
 {
- "id": "modell-p2",
+ "id": "modell-p3",
  "ordner": "modelle",
- "beschreibung": "Modellvideos probe: bmw elphi",
+ "beschreibung": "Modellvideos probe: elphi bmw",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -27,22 +27,8 @@
  "schritte": [
   {
    "art": "bilder",
-   "skript": "film_bmw.py",
-   "aus": "probe_bmw_modell-p2",
-   "samples": 16,
-   "neu": true,
-   "nur": "372,990,1160,1185,1198,1350,1440,1455,1520,1590,1660,1700,1745,1860,1920,2030,2090,2190,2300"
-  },
-  {
-   "art": "hochladen",
-   "dateien": [
-    "probe_bmw_modell-p2/klein/*.jpg"
-   ]
-  },
-  {
-   "art": "bilder",
    "skript": "film_elphi.py",
-   "aus": "probe_elphi_modell-p2",
+   "aus": "probe_elphi_modell-p3",
    "samples": 16,
    "neu": true,
    "nur": "395,412,575,590,600,615,850,905,955,1000,1015,1060,1085,1110,1220,1250,1300,1345,1385,1420,1450,1475,1500,1525,1560,1600,1665,1700,1740,1765,1785,1800,1830,1900,1960,2005,2065,2110,2125,2150,2245,2270,2300"
@@ -50,7 +36,21 @@
   {
    "art": "hochladen",
    "dateien": [
-    "probe_elphi_modell-p2/klein/*.jpg"
+    "probe_elphi_modell-p3/klein/*.jpg"
+   ]
+  },
+  {
+   "art": "bilder",
+   "skript": "film_bmw.py",
+   "aus": "probe_bmw_modell-p3",
+   "samples": 16,
+   "neu": true,
+   "nur": "1405,1430,1445,1455"
+  },
+  {
+   "art": "hochladen",
+   "dateien": [
+    "probe_bmw_modell-p3/klein/*.jpg"
    ]
   }
  ]

@@ -853,7 +853,9 @@ def fenster_set(M, g, A):
         o.rotation_euler = (math.radians(-8), math.radians(-3 + 6 * k), 0)
     # Fußball
     bm = bm_ico(0.36, 5)
-    ecken = [v.co.normalized() for v in bm_ico(1.0, 1).verts]
+    ib = bm_ico(1.0, 1)
+    ecken = [v.co.normalized() for v in ib.verts]
+    ib.free()
     for f in bm.faces:
         c = f.calc_center_median().normalized()
         q = sorted((c.angle(e) for e in ecken))

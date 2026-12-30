@@ -796,20 +796,21 @@ def bauen():
     A["eis"] = eiszapfen(M, g)
     # 6) Autos statt Etagen
     g = gruppe("autoturm")
-    grob = auto_mesh("AutoGrob", [M["lack"], M["glasdunkel"], M["reifen"], M["licht"]], grob=True)
+    # Autos liegen quer (Seitenansicht mit Rädern und Fenstern), damit man sie sofort als Autos erkennt
     A["autoringe"] = []
     rnd = random.Random(9)
-    for z in range(int(N_ET * EH / 1.52)):
+    gr, lage = 1.25, 2.02
+    for z in range(int(N_ET * EH / lage)):
         orte, farben = [], []
         for (cx, cy, a) in LAPPEN:
-            m = 26
+            m = 8
             for i in range(m):
-                w = a - ALPHA + 2 * ALPHA * (i + 0.5 + 0.5 * (z % 2) * 0.6) / m
-                if w > a + ALPHA:
+                w = a - ALPHA + 2 * ALPHA * (i + 0.5 + (0.45 if z % 2 else 0.0)) / m
+                if w > a + ALPHA - 0.12:
                     continue
-                orte.append((cx + (R - 2.0) * math.cos(w), cy + (R - 2.0) * math.sin(w), 0, w + math.pi / 2 + rnd.uniform(-0.05, 0.05), 1.0))
+                orte.append((cx + (R - 1.15) * math.cos(w), cy + (R - 1.15) * math.sin(w), 0, w + (0 if rnd.random() < 0.5 else math.pi) + rnd.uniform(-0.03, 0.03), gr))
                 farben.append(rnd.choice(AUTOFARBEN))
-        o = viele("AutoRing%d" % z, grob, orte, farben=farben, parent=g)
+        o = viele("AutoRing%d" % z, am, orte, farben=farben, parent=g)
         A["autoringe"].append(o)
     # 7) Frauenkirche und Höhenlinie
     g = gruppe("kirche", (-66, 26, 0))
@@ -1237,7 +1238,7 @@ def zustand(A, t):
             o.scale.z = N_ET * EH + 3
         zeig(A["unterseite"], hs[-1] is not None)
         for z, o in enumerate(A["autoringe"]):
-            ziel_z = OBEN - 1.5 - z * (N_ET * EH - 0.4) / nr
+            ziel_z = OBEN - 2.0 - z * (N_ET * EH - 0.4) / nr
             t0 = au + (ende - au) * (z + 0.2) / nr - 0.1
             u = anteil(t, t0, t0 + 0.3)
             zeig(o, u > 0)
