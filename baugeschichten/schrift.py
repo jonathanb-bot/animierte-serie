@@ -5,9 +5,11 @@
     python3 baugeschichten/schrift.py <folge> --liste                                   (alle Untertitel mit Zeiten)
 
 Je Folge ein Ordner mit stimme/stimme.json (Wortzeiten, auch wenn das Video ohne Stimme erscheint) und schrift.json:
-    {"stil": "mitte" | "gross", "karten": [{"zeile": 1, "wort": "200.000", "bis": 1.6, "zahl": "200.000", "text": "TONNEN", "y": 0.2}, …]}
+    {"stil": "mitte" | "gross", "karten": [{"zeile": 1, "wort": "200.000", "worte": 2, "zahl": "200.000", "text": "TONNEN"}, …]}
+Eine Karte ersetzt „worte“ Wörter im Untertitel: Das Einheiten-Wort steht genau in der Untertitel-Zeile, die Zahl groß und gelb direkt darüber
+(nie dieselben Wörter zweimal im Bild; das haben drei Jury-Prüfer bemängelt, 30.12.). Mit „y“ sitzt die Karte woanders, „bis“ = Karte zusätzlich zum Untertitel.
 „mitte“ = 1–3 Wörter weiß in der Bildmitte (Vorbild „Tencent Helix“), „gross“ = Großbuchstaben unten + gelbe Zahlen oben (Vorbild @stherline350).
-Dazu „knopf“: {"zeile": 16, "auf": "folg", "druck": "sonst", "y": 0.32} = Knopf FOLGEN springt beim Wort „folg“ auf und wird bei „sonst“ zu GEFOLGT.
+Dazu „knopf“: {"zeile": 16, "auf": "folg", "druck": "bauen", "y": 0.32} = Knopf FOLGEN springt beim Wort „folg“ auf und wird nach dem Wort „druck“ zu GEFOLGT.
 Farben: Der iMac schreibt BT.601 ohne Kennung; hier wird genau gelesen und als BT.709 gespeichert. Ton wird nur verpackt (#41).
 """
 from __future__ import annotations
@@ -44,7 +46,7 @@ def binden(woerter):
     while i < len(woerter):
         a, b, w = woerter[i]
         j = i
-        if w[0].isdigit() and w[-1] not in ".,!?:;" and i + 1 < len(woerter) and len(woerter[i + 1][2]) <= 10:
+        if w[0].isdigit() and w[-1] not in ".,!?:;" and i + 1 < len(woerter) and len(woerter[i + 1][2]) <= 12:
             j = i + 1
             if w.isdigit() and woerter[j][2] == "Meter" and j + 1 < len(woerter) and woerter[j + 1][2].isdigit():
                 j += 1
@@ -53,30 +55,96 @@ def binden(woerter):
     return out
 
 
-def stuecke(stimme, st):
-    """Untertitel: [(start, ende, text)] aus den Wortzeiten."""
+# Mit diesen Wörtern soll kein Untertitel aufhören („Haus im / Haus“): sie gehören zum nächsten Stück
+OFFEN = set("der die das den dem des ein eine einen einem einer im in am an auf aus bei mit und oder als wie zu zum zur dass so von vom für nur nicht wegen dein deine deinen dir mir es sie er man "
+            "kein keine jede jeder also denn doch noch mal ganz gerade soll ist hat wird sind".split())
+
+
+def lesezeit(out, schieben=0.3):
+    """Videos ohne Stimme: Jedes Stück steht so lange, dass man es lesen kann (0,2 s + 0,026 s je Zeichen). Kurze Stücke borgen Zeit bei den
+    Nachbarn, die genug haben; kein Anfang wandert mehr als „schieben“ Sekunden vom Wort weg (das Bild bleibt also passend)."""
+    n = len(out)
+    an = [s[0] for s in out] + [out[-1][1] + 0.6]
+    t = list(an)
+    noetig = [1.0 if s[2][0] == "\x01" else min(1.0, 0.2 + 0.026 * len(s[2])) for s in out]
+    for _ in range(400):
+        for i in range(n):
+            fehlt = noetig[i] - (t[i + 1] - t[i])
+            if fehlt <= 0.002:
+                continue
+            links = (t[i] - t[i - 1]) - noetig[i - 1] if i > 0 else 0.0
+            rechts = (t[i + 2] - t[i + 1]) - noetig[i + 1] if i + 2 <= n else 0.0
+            gl, gr = max(0.02, links), max(0.02, rechts)
+            if i > 0:
+                t[i] = max(an[i] - schieben, t[i] - 0.5 * fehlt * gl / (gl + gr))
+            if i + 1 < n:
+                t[i + 1] = min(an[i + 1] + schieben, t[i + 1] + 0.5 * fehlt * gr / (gl + gr))
+    for i, s in enumerate(out):
+        ende = t[i + 1] if i + 1 < n else s[1]
+        s[0], s[1] = t[i], min(s[1] + max(0.0, t[i + 1] - an[i + 1]), ende) if i + 1 < n else s[1]
+
+
+def karten_woerter(nr, woerter, karten):
+    """Wörter, die eine Karte zeigt, werden zu einem einzigen Stück „\x01<Nummer der Karte>“."""
+    for i, k in enumerate(karten):
+        if k["zeile"] != nr + 1 or not k.get("worte"):
+            continue
+        a = next(j for j, w in enumerate(woerter) if w[2].lower().startswith(k["wort"].lower()))
+        b = a + k["worte"] - 1
+        woerter = woerter[:a] + [(woerter[a][0], woerter[b][1], "\x01%d" % i)] + woerter[b + 1:]
+    return woerter
+
+
+def stuecke(stimme, st, ruhig=False, karten=()):
+    """Untertitel: [(start, ende, text)] aus den Wortzeiten. Je Zeile die beste Aufteilung (kleinste Kosten): Satzzeichen trennen immer, Sinn bleibt
+    zusammen, kein Stück hört auf „im“, „die“, „wie“ auf, keins ist kürzer als rund 0,3 s."""
     out = []
-    for z in stimme["zeilen"]:
-        cur = []
-        W = binden(z["woerter"])
-        for k, (a, b, w) in enumerate(W):
-            cur.append((z["start"] + a, z["start"] + b, w))
-            naechst = W[k + 1][2] if k + 1 < len(W) else None
-            text = " ".join(x[2] for x in cur)
-            ende = w[-1] in ".,!?:;" and w[-1:] != "" or naechst is None
-            zu_lang = naechst is not None and (len(cur) >= st["woerter"] or len(text) + 1 + len(naechst) > st["zeichen"])
-            if ende or zu_lang:
-                out.append([cur[0][0], cur[-1][1], text])
-                cur = []
-    # sehr kurze Stücke (unter 0,2 s) mit dem nächsten Wort zusammenlegen
-    i = 0
-    while i < len(out) - 1:
-        if out[i + 1][0] - out[i][0] < 0.2 and len(out[i][2]) + len(out[i + 1][2]) + 1 <= st["zeichen"] + 5 and out[i][2][-1] not in ".!?:":
-            out[i:i + 2] = [[out[i][0], out[i + 1][1], out[i][2] + " " + out[i + 1][2]]]
-        else:
-            i += 1
+    for nr, z in enumerate(stimme["zeilen"]):
+        W = binden(karten_woerter(nr, [tuple(w) for w in z["woerter"]], karten))
+        n = len(W)
+        nach = z["start"] + W[-1][1] + 0.3
+        an = [z["start"] + w[0] for w in W] + [nach]
+
+        def kosten(i, j):          # Stück aus W[i:j]
+            text = " ".join(w[2] for w in W[i:j])
+            zahl = j - i
+            if zahl > 1 and any(w[2][0] == "\x01" for w in W[i:j]):
+                return None
+            if zahl > 1 and (len(text) > st["zeichen"] + 4 or zahl > st["woerter"] + 1):
+                return None
+            k = 3.0 + (1.0 if zahl > st["woerter"] else 0.0) + (max(0, len(text) - st["zeichen"]) if zahl > 1 else 0)      # etwas länger geht, wird dann kleiner gesetzt
+            for w in W[i:j - 1]:
+                if w[2][-1] in ".!?:":
+                    return None
+                if w[2][-1] in ",;":
+                    k += 9.0
+            letzt = W[j - 1][2]
+            if j < n and letzt[-1] not in ".,!?:;" and letzt.lower() in OFFEN:
+                k += 5.0
+            d = an[j] - an[i]
+            k += (12.0 if d < 0.2 else 5.0 if d < 0.3 else 1.5 if d < 0.38 else 0.0) * (0.5 if ruhig else 1.0)      # ohne Stimme gleicht lesezeit() das aus
+            if len(text) < 5 and letzt[-1] not in ".!?:" and letzt[0] != "\x01":
+                k += 1.5
+            return k
+        best = [0.0] + [None] * n
+        weg = [0] * (n + 1)
+        for j in range(1, n + 1):
+            for i in range(max(0, j - st["woerter"] - 1), j):
+                if best[i] is None:
+                    continue
+                k = kosten(i, j)
+                if k is not None and (best[j] is None or best[i] + k < best[j]):
+                    best[j], weg[j] = best[i] + k, i
+        teile, j = [], n
+        while j > 0:
+            teile.append((weg[j], j))
+            j = weg[j]
+        for i, j in reversed(teile):
+            out.append([z["start"] + W[i][0], z["start"] + W[j - 1][1], " ".join(w[2] for w in W[i:j])])
     for i, s in enumerate(out):
         s[0] = max(0.0, s[0] - 0.04)
+    if ruhig:
+        lesezeit(out)
     for i, s in enumerate(out):
         s[1] = min(s[1] + 0.45, out[i + 1][0]) if i + 1 < len(out) else s[1] + 0.6
     out[0][0] = 0.0                     # erstes Bild (Vorschau) schon mit Text
@@ -142,7 +210,8 @@ def karte_bild(k):
     im = Image.new("RGBA", (b, y), (0, 0, 0, 0))
     for t, yy in lagen:
         im.alpha_composite(t, ((b - t.size[0]) // 2, yy))
-    return im.rotate(k.get("dreh", -2.0), expand=True, resample=Image.BICUBIC)
+    unten = lagen[-1][1] + lagen[-1][0].size[1] / 2 - y / 2          # Abstand der untersten Zeile von der Bildmitte
+    return im.rotate(k.get("dreh", -2.0), expand=True, resample=Image.BICUBIC), unten
 
 
 def knopf_bild(wort, farbe, schriftfarbe, haken=False):
@@ -182,23 +251,30 @@ class Ebene:
         self.stimme = json.load(open(o / "stimme" / "stimme.json"))
         self.plan = json.load(open(o / "schrift.json"))
         st = self.st = dict(STILE[self.plan.get("stil", "mitte")], **self.plan.get("anders", {}))
-        self.ut = []
-        for a, b, t in stuecke(self.stimme, st):
+        self.ut, self.karten, karten = [], [], self.plan.get("karten", [])
+        for a, b, t in stuecke(self.stimme, st, ruhig=self.plan.get("ohne_stimme", True), karten=karten):
+            if t[0] == "\x01":
+                k = karten[int(t[1:])]
+                im, unten = karte_bild(k)
+                self.karten.append((a, b, im, dict(k, mitte=k["y"] if "y" in k else st["y"] - unten / H + k.get("runter", 0.0))))
+                continue
             s = t.upper().replace("ß", "SS") if st["gross"] else t
             im = zeile_bild(s, st["schrift"], st["groesse"], (255, 255, 255, 255), st["rand"], st["randfarbe"], st["schatten"], st["sperrung"])
             self.ut.append((a, b, np.asarray(im).astype(np.float32) / 255, t))
-        self.karten = []
-        for k in self.plan.get("karten", []):
+        for k in karten:
+            if k.get("worte"):
+                continue
             z = self.stimme["zeilen"][k["zeile"] - 1]
             t0 = next(z["start"] + a for a, b, w in z["woerter"] if w.lower().startswith(k["wort"].lower())) + k.get("dazu", 0.0) - 0.05
             t1 = t0 + k["bis"]
-            self.karten.append((t0, t1, karte_bild(k), k))
+            self.karten.append((t0, t1, karte_bild(k)[0], dict(k, mitte=k.get("y", 0.2))))
 
         self.knopf = None
         if self.plan.get("knopf"):          # {"zeile": 16, "auf": "folg", "druck": "sonst", "y": 0.32}
             k = self.plan["knopf"]
             z = self.stimme["zeilen"][k["zeile"] - 1]
-            t0, t1 = (next(z["start"] + a for a, b, w in z["woerter"] if w.lower().startswith(k[n].lower())) for n in ("auf", "druck"))
+            t0 = next(z["start"] + a for a, b, w in z["woerter"] if w.lower().startswith(k["auf"].lower()))
+            t1 = next(z["start"] + b for a, b, w in z["woerter"] if w.lower().startswith(k["druck"].lower())) + 0.05
             self.knopf = (t0 - 0.05, t1 + 0.05, knopf_bild("FOLGEN", (239, 47, 79, 255), (255, 255, 255, 255)), knopf_bild("GEFOLGT", (240, 242, 244, 255), (42, 42, 48, 255), True), k)
 
     def auf(self, bild, t):
@@ -217,12 +293,13 @@ class Ebene:
             z += q[..., :3] * al
         for t0, t1, im, k in self.karten:
             if t0 <= t < t1:
-                s = feder((t - t0) / 0.22) if t < t1 - 0.12 else max(0.0, (t1 - t) / 0.12)
+                aus = 0.07 if k.get("worte") else 0.12          # Karte im Untertitel macht schnell Platz für das nächste Wort
+                s = feder((t - t0) / 0.22) if t < t1 - aus else max(0.0, (t1 - t) / aus)
                 if s < 0.04:
                     continue
                 w = 1.0 + 0.008 * math.sin(t * 5)
                 g = im.resize((max(2, int(im.size[0] * s * w)), max(2, int(im.size[1] * s * w))), Image.BICUBIC)
-                lege(np.asarray(g).astype(np.float32) / 255, B * k.get("x", 0.5), H * k.get("y", 0.2))
+                lege(np.asarray(g).astype(np.float32) / 255, B * k.get("x", 0.5), H * k["mitte"])
         if self.knopf and t >= self.knopf[0]:
             t0, t1, i1, i2, k = self.knopf
             im = i1 if t < t1 else i2

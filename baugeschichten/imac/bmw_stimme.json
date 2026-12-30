@@ -2,6 +2,7 @@
  "durchgehend": true,
  "datei": "stimme_spur.flac",
  "dauer": 77.72,
+ "nachlauf": 1.3,
  "zeilen": [
   {
    "einstellung": 1,

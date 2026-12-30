@@ -32,9 +32,19 @@ from pathlib import Path
 import numpy as np
 
 HIER = Path(__file__).resolve().parent
-MODELLE = os.environ.get("JURY_MODELLE", "gemini-3.6-flash,gemini-3.5-flash,gemini-3.8-flash").split(",")
+MODELLE = os.environ.get("JURY_MODELLE", "gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-4-helium,gemini-3.7-flash,gemini-3-flash-preview").split(",")      # je Schlüssel und Modell 20 Anfragen am Tag
 SCHL = [os.environ["GEMINI_API_KEY_%d" % n] for n in (7, 6, 5, 4, 3, 2) if os.environ.get("GEMINI_API_KEY_%d" % n)]
 _z = itertools.count()
+_leer = set()            # (Schlüssel, Modell) mit leerem Tageskontingent: nicht noch einmal fragen
+
+
+def kombination(v):
+    """Nächster Schlüssel + Modell mit freiem Tageskontingent (v = Versuch: jeder Versuch beginnt bei einem anderen Modell)."""
+    for i in range(len(MODELLE) * len(SCHL)):
+        n, m = next(_z) % len(SCHL), MODELLE[(v + i // len(SCHL)) % len(MODELLE)]
+        if (n, m) not in _leer:
+            return n, m
+    raise RuntimeError("Tageskontingent bei allen Schlüsseln und Modellen leer")
 
 
 def frage(teile, schema, temp=0.4, versuche=8, zeit=170, nachschub=70, schluss=420):
@@ -45,14 +55,21 @@ def frage(teile, schema, temp=0.4, versuche=8, zeit=170, nachschub=70, schluss=4
     post = queue.Queue()
 
     def eine(v):
-        n = next(_z)
-        k, m = SCHL[n % len(SCHL)], MODELLE[v % len(MODELLE)]
+        n, m = kombination(v)
+        k = SCHL[n]
         try:
             r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s" % (m, k), data=inhalt, headers={"Content-Type": "application/json"})
             d = json.load(urllib.request.urlopen(r, timeout=zeit))
-            post.put((True, json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))))
+            x = json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))
+            x["modell"] = m
+            post.put((True, x))
         except urllib.error.HTTPError as e:
-            post.put((False, "%s %d %s" % (m, e.code, e.read().decode(errors="replace")[:140].replace(k, "***").replace("\n", " "))))
+            b = e.read().decode(errors="replace")
+            if e.code == 429 and "PerDay" in b:
+                _leer.add((n, m))
+                post.put((None, m + " Tageskontingent leer"))
+            else:
+                post.put((False, "%s %d %s" % (m, e.code, b[:140].replace(k, "***").replace("\n", " "))))
         except Exception as e:  # noqa: BLE001
             post.put((False, m + " " + repr(e)[:140]))
 
@@ -71,6 +88,9 @@ def frage(teile, schema, temp=0.4, versuche=8, zeit=170, nachschub=70, schluss=4
         if gut:
             return x
         letzte = x
+        if gut is None:          # Kontingent leer: sofort die nächste Kombination, zählt nicht als Versuch
+            versuche = min(versuche + 1, 40)
+            continue
         time.sleep(2)
         if offen == 0 and v >= versuche:
             break
@@ -274,6 +294,7 @@ def main():
     ap.add_argument("--ohne-stimme", action="store_true")
     ap.add_argument("--aus", default="")
     ap.add_argument("--kurz", action="store_true", help="nur Technik, Regie und Nörgler")
+    ap.add_argument("--rollen", default="", help="nur diese Prüfer, z. B. zuschauer,noergler (ausgefallene nachholen)")
     arg = ap.parse_args()
     aus = Path(arg.aus or (str(arg.video)[:-4] + "_jury"))
     aus.mkdir(parents=True, exist_ok=True)
@@ -286,14 +307,14 @@ def main():
         fv = ex.submit(klein, arg.vorbild, aus / "vorbild.mp4", 480, "700k", 40) if arg.vorbild else None
         ft = ex.submit(technik, arg.video, arg.ohne_stimme)
         kl, vb = fk.result(), fv.result() if fv else None
-        rollen = ["regie", "noergler"] if arg.kurz else list(ROLLEN)
+        rollen = arg.rollen.split(",") if arg.rollen else ["regie", "noergler"] if arg.kurz else list(ROLLEN)
         fu = {r: ex.submit(pruefer, r, kl, arg, texte, fakten, vb) for r in rollen}
         T = ft.result()
         U = {}
         for r, f in fu.items():
             try:
                 U[r] = f.result()
-                print("  Prüfer %-10s %s Punkte  (%.0f s)" % (r, U[r] and U[r]["note"], time.time() - t0), file=sys.stderr, flush=True)
+                print("  Prüfer %-10s %s Punkte  (%.0f s, %s)" % (r, U[r] and U[r]["note"], time.time() - t0, U[r] and U[r]["modell"]), file=sys.stderr, flush=True)
             except Exception as e:
                 print("Prüfer %s ausgefallen: %s" % (r, str(e)[:100]), flush=True)
         U = {r: u for r, u in U.items() if u}
@@ -312,7 +333,7 @@ def main():
     nein = [p for p in ernst if p not in ja]
     note = sum(u["note"] for u in U.values()) / max(1, len(U))
     schwer = [p for p in ja if p["probe"]["schwere"] >= 3]
-    gut = T["ok"] and not schwer and note >= 72 and len(U) >= (2 if arg.kurz else 5)
+    gut = T["ok"] and not schwer and note >= 72 and len(U) >= (1 if arg.rollen else 2 if arg.kurz else 5)
     json.dump(dict(video=str(arg.video), urteil="HOCHLADEN" if gut else "NACHBESSERN", note=round(note, 1), technik=T, pruefer=U, bestaetigt=ja, verworfen=nein, kleinigkeiten=klein_),
               open(aus / "jury.json", "w"), ensure_ascii=False, indent=1)
     z = ["# Jury: %s" % Path(arg.video).name, "", "**%s** · Note %.0f von 100 · %d Prüfer · %.0f s" % ("HOCHLADEN" if gut else "NACHBESSERN", note, len(U), time.time() - t0), "", "## Technik", ""]

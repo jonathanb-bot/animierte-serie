@@ -67,8 +67,16 @@ def dich(b=780, h=1050):
     mi(305, "An:", 76, FE); mi(455, "DICH", 215, SW, "#d8352a"); d.rectangle((60, 600, b - 60, 608), fill="#20232a"); mi(700, "866", 190); mi(860, "MIO. €", 125); mi(975, "Bitte in bar.", 56, FE); return im
 
 
+def stempel(b=960, h=432):
+    """Grüner Stempel BEZAHLT, innen Papierfarbe, damit er über der Summe lesbar ist."""
+    im = Image.new("RGBA", (b, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); gr = (30, 142, 68, 255)
+    d.rounded_rectangle((14, 14, b - 15, h - 15), 52, fill=(255, 253, 244, 246), outline=gr, width=30)
+    d.rounded_rectangle((60, 60, b - 61, h - 61), 28, outline=gr, width=9); d.text((b / 2, h / 2 - 4), "BEZAHLT", font=fo(SW, 176), fill=gr, anchor="mm")
+    return im
+
+
 if __name__ == "__main__":
-    os.makedirs(Z, exist_ok=True); B = {"rechnung": bon(), "preis": preis(), "chips": chips(), "finger": finger(), "dich": dich(), "kakao": kakao(), "saal": saal()}
+    os.makedirs(Z, exist_ok=True); B = {"rechnung": bon(), "preis": preis(), "chips": chips(), "finger": finger(), "dich": dich(), "kakao": kakao(), "saal": saal(), "stempel": stempel()}
     for n, i in B.items(): i.save(Z + "/elphi_%s.png" % n)
     g = Image.new("RGB", (1500, 900), "#8899aa"); x = 8
     for n, i in B.items():

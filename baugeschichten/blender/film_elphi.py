@@ -846,23 +846,15 @@ def fenster_set(M, g, A):
     # Sportwagen rechts
     sp = leer("Sportwagen", B["schalen"][1][0], (0, 0, -3.6), (0, 0, math.radians(-62)))
     objekt("SportwagenM", sportwagen(M), sp, skala=0.84)
+    B["preise"] = []
     for k, (q, s) in enumerate(B["schalen"]):       # Preisschilder
         pz2 = Netz()
         pz2.flaeche([(-0.95, 0, -0.42), (0.95, 0, -0.42), (0.95, 0, 0.42), (-0.95, 0, 0.42)], 0, [(0, 0), (1, 0), (1, 1), (0, 1)])
         pz2.flaeche([(-0.95, 0.04, -0.42), (-0.95, 0.04, 0.42), (0.95, 0.04, 0.42), (0.95, 0.04, -0.42)], 1)
         o = pz2.ob("Preis%d" % k, [M["b_preis"], M["weiss"]], q, (0.0, -1.62, -4.05))
         o.rotation_euler = (math.radians(-8), math.radians(-3 + 6 * k), 0)
-    # Fußball
-    bm = bm_ico(0.36, 5)
-    ib = bm_ico(1.0, 1)
-    ecken = [v.co.normalized() for v in ib.verts]
-    ib.free()
-    for f in bm.faces:
-        c = f.calc_center_median().normalized()
-        q = sorted((c.angle(e) for e in ecken))
-        rand = abs(q[0] - q[1]) < 0.045 and q[0] > 0.36 or abs(q[0] - 0.385) < 0.018
-        f.material_index = 1 if q[0] < 0.36 else (2 if rand else 0)
-    B["ball"] = objekt("Ball", bm_mesh("BallM", bm, [M["weiss"], M["schwarz"], M["fuge"]], True), g)
+        B["preise"].append(o)
+    B["ball"] = objekt("Ball", fussball_mesh(M, 0.36), g)
     # große Scheibe im Holzgestell (Fußball-Bild)
     gs = B["gestell"] = leer("Gestell", g, (0.6, 0, 0.6))
     nz = Netz()
@@ -884,7 +876,31 @@ def fenster_set(M, g, A):
     hz.ob("GestellHolz", [M["holz"]], gs)
     pz2 = Netz()
     pz2.flaeche([(-0.95, 0, -0.42), (0.95, 0, -0.42), (0.95, 0, 0.42), (-0.95, 0, 0.42)], 0, [(0, 0), (1, 0), (1, 1), (0, 1)])
-    o = pz2.ob("PreisG", [M["b_preis"]], gs, (1.35, -0.95, 0.95))
+    o = B["preisg"] = pz2.ob("PreisG", [M["b_preis"]], gs, (1.35, -0.95, 0.95))
+    # Sprung im Glas, sobald der Ball trifft (sternförmig, folgt der Wölbung)
+    rnd = random.Random(12)
+    tu, tv = 0.5, 0.60
+    tr = Vector(f(tu, tv))
+    sz = Netz()
+    strahlen = []
+    for k in range(13):
+        a = 2 * math.pi * (k + rnd.uniform(-0.25, 0.25)) / 13
+        l = rnd.uniform(0.75, 1.75)
+        pts = []
+        for j in range(7):
+            q = j / 6 * l
+            aa = a + (rnd.uniform(-0.10, 0.10) if j else 0)
+            u, v = klemme(tu + q * math.cos(aa) / 3.6, 0.02, 0.98), klemme(tv + q * math.sin(aa) / 4.3, 0.02, 0.98)
+            pts.append(Vector(f(u, v)) - tr + Vector((0, -0.03, 0)))
+        strahlen.append(pts)
+        for a0, b0 in zip(pts, pts[1:]):
+            if (b0 - a0).length > 1e-4:
+                sz.stange(a0, b0, 0.03, 5, 0)
+    for j in (2, 3, 4):
+        for k in range(13):
+            if rnd.random() < 0.72:
+                sz.stange(strahlen[k][j], strahlen[(k + 1) % 13][j], 0.022, 5, 0)
+    B["sprung"] = sz.ob("Sprung", [M["weiss"]], gs, tuple(tr))
     o.rotation_euler = (math.radians(-6), math.radians(8), 0)
 
 
@@ -911,6 +927,46 @@ def scheibenglas(name="Scheibenglas"):
     except Exception:
         pass
     return m
+
+
+def fussball_mesh(M, r):
+    """Klassischer Lederball: 12 schwarze Fünfecke und 20 weiße Sechsecke als leicht gewölbte Stücke, dazwischen die Naht."""
+    ib = bm_ico(1.0, 1)
+    ib.verts.ensure_lookup_table()
+    V = [v.co.normalized() for v in ib.verts]
+    nachbar = {v.index: [e.other_vert(v).index for e in v.link_edges] for v in ib.verts}
+    dreieck = [[v.index for v in f.verts] for f in ib.faces]
+    ib.free()
+    teile = []
+    for i, nb in nachbar.items():
+        n = V[i]
+        a = n.orthogonal().normalized()
+        b = n.cross(a)
+        nb = sorted(nb, key=lambda j: math.atan2((V[j] - n).dot(b), (V[j] - n).dot(a)))
+        teile.append(([V[i].lerp(V[j], 1 / 3) for j in nb], 1))
+    for (i, j, k) in dreieck:
+        teile.append(([V[i].lerp(V[j], 1 / 3), V[i].lerp(V[j], 2 / 3), V[j].lerp(V[k], 1 / 3), V[j].lerp(V[k], 2 / 3), V[k].lerp(V[i], 1 / 3), V[k].lerp(V[i], 2 / 3)], 0))
+    nz = Netz()
+    ringe, seg = 5, 5
+    for ecken, m in teile:
+        c = sum(ecken, Vector()) / len(ecken)
+        if (ecken[1] - ecken[0]).cross(ecken[2] - ecken[1]).dot(c) < 0:
+            ecken = list(reversed(ecken))
+        rand = [ecken[k].lerp(ecken[(k + 1) % len(ecken)], q / seg) for k in range(len(ecken)) for q in range(seg)]
+
+        def p(k, u):
+            x = c.lerp(rand[k % len(rand)], 0.955 * u)
+            return x.normalized() * r * (1.0 - 0.055 * u ** 7)
+        for q in range(ringe):
+            u0, u1 = (q / ringe) ** 0.7, ((q + 1) / ringe) ** 0.7
+            for k in range(len(rand)):
+                nz.flaeche([p(k, u1), p(k + 1, u1), p(k + 1, u0), p(k, u0)] if q else [p(k, u1), p(k + 1, u1), p(0, 0)], m, glatt=True)
+    bk = bm_ico(r * 0.955, 4)
+    kern = [[v.co.copy() for v in f.verts] for f in bk.faces]
+    bk.free()
+    for f in kern:
+        nz.flaeche(f, 2, glatt=True)
+    return nz.mesh("BallM", [M["weiss"], M["schwarz"], M["fuge"]], verbinden=True)
 
 
 def sportwagen(M):
@@ -1053,22 +1109,24 @@ def wand_set(M, g, A):
         nz.ob("NoteS", [M["schwarz"]], q)
         objekt("NoteK", bm_mesh("NoteKM", bm_kugel(0.17, 14, 10, 1.15, 0.6, 0.85), M["schwarz"], True), q)
         S["noten"].append(q)
-    # riesiger Finger mit Abdruck
-    f = S["finger"] = leer("Finger", g)
-    haut = matt("Haut", "#f8c6a6", 0.6, 0.3, nebel=False, leucht=0.12)
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=20, radius=1.0)
-    for v in bm.verts:
-        if v.co.z < 0:
-            v.co.z *= 9.0
-        v.co = Vector((v.co.x * 1.55, v.co.y * 1.3, v.co.z * 1.55))
-    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-90), 3, 'X'))
-    objekt("FingerM", bm_mesh("FingerMM", bm, haut, True), f)
-    na = objekt("Nagel", bm_mesh("NagelM", bm_kugel(1.0, 24, 14, 1.0, 1.25, 0.28), matt("Nagel", "#fbdcca", 0.3, 0.5, nebel=False), True), f, (0, -0.35, 1.16))
+    # riesige Lupe: Im Glas sieht man das Muster als Fingerabdruck
+    f = S["lupe"] = leer("Lupe", g)
+    objekt("LupeRing", bm_mesh("LupeRingM", bm_torus(2.18, 0.25, 80, 14, 'Y'), M["gelb"], True), f)
+    objekt("LupeRand", bm_mesh("LupeRandM", bm_torus(1.95, 0.10, 80, 10, 'Y'), M["schwarz"], True), f, (0, -0.1, 0))
+    lz = Netz()
+    ring = [(2.0 * math.cos(2 * math.pi * k / 60), 0.04, 2.0 * math.sin(2 * math.pi * k / 60)) for k in range(60)]
+    lz.flaeche(ring, 0)
+    ri = Vector((math.cos(math.radians(-52)), 0, math.sin(math.radians(-52))))
+    lz.stange(ri * 2.3, ri * 3.3, 0.21, 16, 1)
+    lz.stange(ri * 3.2, ri * 8.5, 0.36, 20, 2)
+    bogen = [Vector((1.62 * math.cos(math.radians(w)), -0.08, 1.62 * math.sin(math.radians(w)))) for w in range(112, 161, 8)]
+    for p0, p1 in zip(bogen, bogen[1:]):
+        lz.stange(p0, p1, 0.075, 8, 3)
+    lz.ob("LupeTeile", [matt("LupeGlas", "#eef6fa", 0.25, 0.4, nebel=False, leucht=0.42), M["gelb"], M["schwarz"], M["weiss"]], f)
     ab = Netz()
     ab.flaeche([(-1.75, 0, -2.2), (1.75, 0, -2.2), (1.75, 0, 2.2), (-1.75, 0, 2.2)], 0, [(0, 0), (1, 0), (1, 1), (0, 1)])
     M["b_finger2"] = bildmat("B_finger2", os.path.join(BILDER, "elphi_finger.png"), 0.8, 0.1, alpha=True)
-    S["abdruck"] = ab.ob("Abdruck", [M["b_finger2"]], g)
+    S["abdruck"] = ab.ob("Abdruck", [M["b_finger2"]], f, (0, -0.03, 0))
 
 
 def tube_weg(s):
@@ -1112,7 +1170,7 @@ def tube_set(M, g, A):
     S["rohr"] = nz.ob("Rohr", [putz], g)
     # Glitzerscheiben an den Wänden
     rnd = random.Random(7)
-    pz = Netz()
+    pzz = (Netz(), Netz())
     m_hell, m_gold = WZ.emission("Paillette1", F("#ffffff"), 1.0), WZ.emission("Paillette2", F("#ffe2a0"), 1.0)
     for k in range(1500):
         s, a = rnd.uniform(-3, 84), rnd.uniform(0.02, 0.98)
@@ -1126,6 +1184,7 @@ def tube_set(M, g, A):
             continue
         t = (q1 - q0).normalized()
         nn = Vector((t.y, -t.x))
+        pz = pzz[0 if c.x < 0 else 1]
         ra = rnd.uniform(0.05, 0.13)
         pts = []
         for j in range(9):
@@ -1135,7 +1194,8 @@ def tube_set(M, g, A):
             pts.append((cc.x, y + math.cos(w) * ss - math.sin(w) * cc.y, z + math.sin(w) * ss + math.cos(w) * cc.y))
         pz.flaeche(pts, k % 3 == 0)
         pz.flaeche(list(reversed(pts)), k % 3 == 0)
-    pz.ob("Pailletten", [m_hell, m_gold], g)
+    links = S["links"] = [pzz[0].ob("PaillettenL", [m_hell, m_gold], g), S["rohr"]]      # im Längsschnitt ausgeblendet
+    pzz[1].ob("PaillettenR", [m_hell, m_gold], g)
     # Seitenwangen, Handläufe
     for x0, x1, hh, mm in ((-2.95, -2.62, 0.95, "silber"), (-0.2, 0.2, 0.95, "silber"), (2.62, 2.95, 0.95, "silber")):
         wz = Netz()
@@ -1150,13 +1210,17 @@ def tube_set(M, g, A):
             h = prof[i][1] + (prof[i + 1][1] - prof[i][1]) * r
             return (x, y - math.sin(w) * h, z + math.cos(w) * h)
         wz.gitter(wange, 3, 90, 0, glatt=False)
-        wz.ob("Wange", [M[mm]], g)
+        o = wz.ob("Wange", [M[mm]], g)
+        if x0 < -2:
+            links.append(o)
     for x in (-2.7, -0.12, 0.12, 2.7):
         pts = []
         for k in range(89):
             y, z, w = weg(-3.0 + k)
             pts.append(Vector((x, y - math.sin(w) * 1.02, z + math.cos(w) * 1.02)))
-        objekt("Handlauf", bm_mesh("HandlaufM", bm_rohr(pts, 0.075, 8), M["schwarz"], True), g)
+        o = objekt("Handlauf", bm_mesh("HandlaufM", bm_rohr(pts, 0.075, 8), M["schwarz"], True), g)
+        if x < -2:
+            links.append(o)
     # Stufen (links hoch, rechts runter)
     st = Netz()
     st.quader(-1.16, 1.16, -0.22, 0.22, -0.42, 0.0, 1, 0)
@@ -1165,6 +1229,82 @@ def tube_set(M, g, A):
     S["stufen"] = [(objekt("Stufe", sm, g, (-1.41, 0, 0)), k, 1) for k in range(190)] + [(objekt("Stufe", sm, g, (1.41, 0, 0)), k, -1) for k in range(190)]
     pm = person_mesh("Fahrgast", M["schwarz"], None)
     S["gaeste"] = [(objekt("Fahrgast%d" % k, pm, g), r, s0) for k, (r, s0) in enumerate(((-1, 9), (-1, 15.5), (-1, 27), (-1, 38), (-1, 52), (-1, 61)))]
+    S["mitfahrer"] = [(objekt("Mitfahrer%d" % k, pm, g), s0) for k, s0 in enumerate((14.5, 19.0, 21.2, 28.5, 33.0, 40.5, 42.6, 51.0, 57.5, 63.0, 70.0))]      # vor dir auf der Treppe
+    schacht_set(M, S, putz, A)
+
+
+# Längsschnitt: Das Rohr sitzt dafür hinter einer vorgesetzten Backsteinwand an der Südseite, Einstieg im Osten
+SCHACHT_XF, SCHACHT_D, SCHACHT_S0, SCHACHT_Z = -3.3, 7.2, 116.0, 2.4
+
+
+def schacht_lage():
+    a, b = Vector(TRAPEZ[0]), Vector(TRAPEZ[1])
+    d = (b - a).normalized()
+    nn = Vector((d.y, -d.x))
+    o = a + d * SCHACHT_S0 + nn * (SCHACHT_D + SCHACHT_XF)
+    return Vector((o.x, o.y, SCHACHT_Z)), math.atan2(-nn.y, -nn.x)
+
+
+def schacht_set(M, S, putz, A):
+    """Backsteinwand mit krummem Ausschnitt über die ganzen 82 m; dahinter liegt die Rolltreppe (Gruppe tube wird dorthin gesetzt)."""
+    g = A["g"]["schacht"] = leer("Schacht", None)
+    g.location, g.rotation_euler = schacht_lage()[0], (0, 0, schacht_lage()[1])
+    weg = S["weg"]
+    XF, zb, zt = SCHACHT_XF, 0.2 - SCHACHT_Z, Z_BACK - SCHACHT_Z
+    lang = (Vector(TRAPEZ[1]) - Vector(TRAPEZ[0])).length
+    y0, y1 = SCHACHT_S0 - lang, SCHACHT_S0
+
+    def rand(s, h):
+        y, z, w = weg(s)
+        return y - math.sin(w) * h, z + math.cos(w) * h
+    n = 88
+    oben = [rand(-3.2 + 86.0 * k / n, 4.15) for k in range(n + 1)]
+    unten = [rand(-3.2 + 86.0 * k / n, -0.55) for k in range(n + 1)]
+    wz = Netz()
+    uv = lambda q: (SCHACHT_S0 - q[0], q[1] + SCHACHT_Z)
+
+    def tafel(pts, m=0):
+        wz.flaeche([(XF, q[0], q[1]) for q in pts], m, [uv(q) for q in pts])
+    for k in range(n):
+        tafel([oben[k + 1], oben[k], (oben[k][0], zt), (oben[k + 1][0], zt)])
+        tafel([(unten[k + 1][0], zb), (unten[k][0], zb), unten[k], unten[k + 1]])
+    tafel([(oben[0][0], zt), oben[0], unten[0], (unten[0][0], zb), (y0, zb), (y0, zt)])
+    tafel([(unten[-1][0], zb), unten[-1], oben[-1], (oben[-1][0], zt), (y1, zt), (y1, zb)])
+    for y in (y0, y1):               # Seiten und Oberkante
+        q = [(XF, y, zb), (XF + SCHACHT_D, y, zb), (XF + SCHACHT_D, y, zt), (XF, y, zt)]
+        wz.flaeche(q if y == y1 else list(reversed(q)), 0, [(0.0, 0.2), (SCHACHT_D, 0.2), (SCHACHT_D, Z_BACK), (0.0, Z_BACK)])
+    wz.quader(XF - 0.3, XF + SCHACHT_D, y0 - 0.3, y1 + 0.3, zt, zt + 0.9, 1, 1)
+
+    def bei(y, L):
+        return next((a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]) for a, b in zip(L, L[1:]) if a[0] <= y <= b[0]), None)
+    for s in (24, 58, 92):           # Ladeluken-Bahnen wie an der echten Wand, am Ausschnitt unterbrochen
+        y = SCHACHT_S0 - s
+        lo, hi = bei(y, unten), bei(y, oben)
+        for a, b in ([(zb, lo - 1.4), (hi + 2.0, zt + 1.6)] if lo is not None else [(zb, zt + 1.6)]):
+            wz.quader(XF - 0.5, XF + 0.1, y - 2.3, y + 2.3, a, b, 2, 2, 2)
+            for k in range(7):
+                z = 1.6 + k * 5.1 - SCHACHT_Z
+                if z > a and z + 3.2 < b:
+                    wz.quader(XF - 0.62, XF - 0.4, y - 1.4, y + 1.4, z, z + 3.2, 3, 3)
+    kontur = oben + list(reversed(unten))
+    for a, b in zip(kontur, kontur[1:] + kontur[:1]):
+        wz.stange((XF - 0.05, *a), (XF - 0.05, *b), 0.42, 8, 4)
+    wz.ob("SchachtWand", [M["back"], M["sims"], M["back2"], M["luke"], M["weiss"]], g)
+    # Innenseite: Decke, runde Rückwand, Boden, Stirnseiten
+    prof = [(XF, 4.12), (0.0, 4.12)] + [(3.0 * math.cos(a), 1.6 + 2.5 * math.sin(a)) for a in [math.pi / 2 - math.pi / 2 * k / 8 for k in range(1, 9)]] + [(3.0, 0.4), (3.0, -0.52), (XF, -0.52)]
+    iz = Netz()
+
+    def innen(u, v):
+        f = u * (len(prof) - 1)
+        i = min(len(prof) - 2, int(f))
+        q = f - i
+        x, h = prof[i][0] + (prof[i + 1][0] - prof[i][0]) * q, prof[i][1] + (prof[i + 1][1] - prof[i][1]) * q
+        y, z = rand(-3.2 + 86.0 * v, h)
+        return (x, y, z)
+    iz.gitter(innen, len(prof) - 1, n, 0)
+    for s in (-3.2, 82.8):
+        iz.flaeche([(x, *rand(s, h)) for x, h in prof], 0)
+    iz.ob("SchachtInnen", [putz], g)
 
 
 def rechnung_set(M, g, A):
@@ -1185,10 +1325,13 @@ def rechnung_set(M, g, A):
     dz = Netz()
     dz.gitter(lambda u, v: ((u - 0.5) * 1.3, -0.05 * math.sin(3 * v), (v - 0.5) * 1.75), 8, 12, 0)
     dz.ob("DichZettel", [M["b_dich"]], k)
+    st = Netz()
+    st.flaeche([(-0.60, 0, -0.27), (0.60, 0, -0.27), (0.60, 0, 0.27), (-0.60, 0, 0.27)], 0, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    S["stempel"] = st.ob("Stempel", [bildmat("B_stempel", os.path.join(BILDER, "elphi_stempel.png"), 0.8, 0.1, alpha=True)], k, (0.02, -0.10, -0.33))
 
 
 # ======================= Zeit =======================
-ALLE = ["speicher", "krone", "haken", "schlamm", "schnitt", "fuessler", "kuerbis", "loeffel", "scheibe", "schiff", "nadel", "saal", "wand", "tube", "rechnung", "dich"]
+ALLE = ["speicher", "krone", "haken", "schlamm", "schnitt", "fuessler", "kuerbis", "loeffel", "scheibe", "schiff", "nadel", "saal", "wand", "tube", "schacht", "rechnung", "dich"]
 
 
 def an(A, *namen):
@@ -1210,15 +1353,15 @@ def krone_stellen(A, bau=1.0, dach=0.0, sued=True, details=1.0, dach_da=True):
     zeig(k["dach"], dach_da)
 
 
-def biegen(ob, tiefe, sattel, bissen=0.0):
-    """Scheibe wölben: tiefe = Bauch nach vorn, sattel = Chips-Form (Sattelfläche)."""
+def biegen(ob, tiefe, sattel, bissen=0.0, rand=0.0):
+    """Scheibe wölben: tiefe = Bauch nach vorn, sattel = Chips-Form (Sattelfläche), rand = 0…1: Ober- und Unterkante biegen sich mit."""
     n = 28
     co = np.empty((29 * 29, 3), np.float32)
     i = 0
     for j in range(n + 1):
         for k in range(n + 1):
             u, v = k / n - 0.5, j / n - 0.5
-            y = -tiefe * math.cos(math.pi * u) * math.cos(math.pi * v) + sattel * (2.6 * u * u - 2.6 * v * v)
+            y = -tiefe * math.cos(math.pi * u) * (rand + (1 - rand) * math.cos(math.pi * v)) + sattel * (2.6 * u * u - 2.6 * v * v)
             f = 1.0
             if sattel > 0:           # Ecken rund ziehen
                 r = math.hypot(u, v) / 0.5
@@ -1403,14 +1546,14 @@ def zustand(A, t):
             s2 = feder(anteil(t, ch - 0.3, ch + 0.05))
             chip = t > ch - 0.2
             wob = 0.05 * math.sin(t * 9) * (1 - bieg)
-            gi = biegen(B["Chip"] if chip else B["Glasscheibe"], 0.75 * bieg * (1 - 0.75 * s2 * chip) + wob, 1.0 * s2 if chip else 0.0)
+            gi = biegen(B["Chip"] if chip else B["Glasscheibe"], (0.75 if chip else 1.35) * bieg * (1 - 0.75 * s2 * chip) + wob, 1.0 * s2 if chip else 0.0, rand=0.0 if chip else 0.72)
             zeig(B["Chip"], chip)
             zeig(B["Glasscheibe"], not chip)
             zeig(B["rahmen"], not chip)
             if not chip:
                 rahmen_setzen(B["rahmen"], gi)
             B["scheibe"].location = (-0.9 * glatt(anteil(t, W(5, "wie") - 0.2, W(5, "wie") + 0.25)), 0, 4.4 + 0.12 * math.sin(t * 2.2))
-            B["scheibe"].rotation_euler = (0.05 * math.sin(t * 1.7), 0, 0.35 * math.sin((t - kr) * 1.5 + 0.4) + (0.25 if chip else 0))
+            B["scheibe"].rotation_euler = (0.05 * math.sin(t * 1.7), 0, 0.35 * math.sin((t - kr) * 1.5 + 0.4) + (0.25 if chip else 0.42 * bieg))
             q = feder(anteil(t, W(5, "wie") - 0.05, W(5, "wie") + 0.3))
             B["dose"].scale = (max(0.02, q),) * 3
             FAHRT["scheibe"].setze(K, t)
@@ -1435,23 +1578,37 @@ def zustand(A, t):
             wagen = [o for o in B["schalen"][1][0].children if o.name.startswith("Sportwagen")][0]
             wagen.location.z = -3.6 + 7.0 * (1 - q * q)
             zeig(wagen, q > 0)
+            for k, o in enumerate(B["preise"]):         # rechts erst, wenn der Wagen liegt
+                f = feder(anteil(t, S(6), S(6) + 0.3) if k == 0 else anteil(t, au + 0.16, au + 0.46))
+                o.scale = (max(0.02, f),) * 3
+                zeig(o, f > 0.02)
             FAHRT[6].setze(K, t)
         else:
             zeig(B["waage"], False)
-            fu = W(6, "kein")
-            u = anteil(t, fu - 0.1, S(7))
+            fu, tr = W(6, "kein"), W(6, "Haus") - 0.02         # der Ball trifft genau bei „Haus!“
+            u = anteil(t, fu - 0.1, tr)
+            nach = max(0.0, t - tr)
             o = B["ball"]
-            a, b = Vector((-6.8, -8.5, 0.9)), Vector((0.2, -1.55, 3.0))
+            b = B["gestell"].location + B["sprung"].location + Vector((0, -0.52, 0))
+            a = Vector((-6.8, -8.5, 0.9))
             p = a.lerp(b, u)
-            p.z += 2.6 * math.sin(math.pi * u * 0.86)
+            p.z += 2.3 * math.sin(math.pi * u)
+            if nach > 0:                       # prallt ab und fällt
+                p = b + Vector((-1.7 * nach, -4.6 * nach, 2.2 * nach - 6.5 * nach * nach))
             o.location = p
+            q = plumps(anteil(t, tr, tr + 0.10)) if nach > 0 else 0.0
+            zeig(B["sprung"], nach > 0)
+            B["sprung"].scale = (max(0.05, q),) * 3
+            zitt = math.exp(-nach * 6.0) * (nach > 0)
+            B["gestell"].rotation_euler = (0.07 * math.sin(nach * 34) * zitt, 0, 0)
+            B["preisg"].rotation_euler = (math.radians(-6), math.radians(8) + (0.55 * feder(anteil(t, tr + 0.03, tr + 0.33)) if nach > 0 else 0.0), 0)
             o.scale = (1.35,) * 3
             o.rotation_euler = (-t * 9, t * 4, 0)
             FAHRT["ball"].setze(K, t)
             g = G["scheibe"].location
-            laeuf = anteil(t, bi, S(7))
-            f = BU.figur(A, "du", (g.x - 2.6 + 1.5 * laeuf, g.y - 1.7, 0.6), K, "schock", 0.3, mund_offen=1.0, arm_l=(2.5, 0.2), arm_r=(2.3 + 0.3 * math.sin(t * 16), 0.3), haende=("offen", "offen"),
-                         neig=-0.12, huepf=0.12 * abs(math.sin(t * 13)), gross=1.35)
+            laeuf = anteil(t, bi, tr)
+            f = BU.figur(A, "du", (g.x - 2.6 + 1.5 * laeuf, g.y - 1.7, 0.6), K, "schock", 0.3, mund_offen=1.0, arm_l=(2.5, 0.2), arm_r=(2.3 + 0.3 * math.sin(t * 16) * (t < tr), 0.3), haende=("offen", "offen"),
+                         neig=-0.12, huepf=0.12 * abs(math.sin(t * 13)) if t < tr else 0.0, gross=1.35)
 
     elif t < S(8) and t < W(7, "und") - 0.08:    # ---------- 7: Schiffe tuten ----------
         an(A, "speicher", "krone", "schiff")
@@ -1508,24 +1665,25 @@ def zustand(A, t):
         if t > ma:
             ru += 0.3 * math.sin((t - ma) * 8) * math.exp(-(t - ma) * 1.6)
         hf = 5.0 * max(0.0, fd) * (1 - ru)
-        zeig(Q["federn"], fd > 0.03 and t < ma + 0.1 or t > S(9))
+        zeig(Q["federn"], fd > 0.03 and t < ma + 0.1)
         zeig(Q["teller"], True)
         Q["federn"].scale = (1, 1, max(0.03, hf / 5.0))
         Q["ei"].location = (0, 0, zz + hf)
         zeig(Q["ei"], q > 0)
         mt = feder(anteil(t, ma, ma + 0.3))
-        zeig(Q["matratze"], ma < t < S(9))
+        zeig(Q["matratze"], t > ma)               # bleibt auch liegen, wenn das Schiff tutet
         Q["matratze"].scale = (1, 1, max(0.03, mt * (1 - ru * 0.7)))
         Q["matratze"].location = (0, 0, 0.0)
-        if ma < t < S(9):
+        if t > ma:
             Q["ei"].location.z = max(5.0, 7.2 * mt * (1 - ru * 0.7))
         schlaf = t > S(9) - 0.25
+        da = q > 0                                  # erst wenn der Saal da ist, sonst schwebt sein Gesicht allein am Himmel
         for o in Q["gesicht"]:
-            zeig(o, schlaf or o.name.startswith(("Mund", "Wange")))
+            zeig(o, da and (schlaf or o.name.startswith(("Mund", "Wange"))))
         for (o, x) in Q["wach"]:
-            zeig(o, not schlaf)
+            zeig(o, da and not schlaf)
         for (o, x) in Q["pupillen"]:
-            zeig(o, not schlaf)
+            zeig(o, da and not schlaf)
             unten = 1 - q if q < 1 else 0.0
             o.location = (x + 0.9 * math.sin(t * 2.6), ei_y(x, 20.6) - 2.0, 20.6 - 1.5 * unten + 0.5 * math.sin(t * 1.7))
         mu = feder(anteil(t, S(9) - 0.25, S(9) + 0.15))
@@ -1578,22 +1736,33 @@ def zustand(A, t):
             o.location = (-0.7 - 1.6 * u + (k % 2) * 2.6 * u, -0.2, 2.3 + 2.6 * u)
             o.scale = ((0.5 + 0.7 * u) * min(1, 6 * (1 - u)),) * 3
             o.rotation_euler = (0, 0.4 * math.sin(u * 7 + k), 0)
-        zf = Vector((1.0, 6.0, 9.45))
-        an_f = anteil(t, fi - 0.25, fi + 0.2)
-        ab_f = anteil(t, fi + 0.42, fi + 0.85)
-        zeig(Q["finger"], 0 < an_f and ab_f < 1)
-        weit = 13 * (1 - ein(an_f)) + 13 * ab_f ** 1.6 + 0.25
-        Q["finger"].rotation_euler = (0, 0, math.radians(38))
-        Q["finger"].location = (zf.x + 0.1 + math.sin(math.radians(38)) * weit, zf.y - 0.15 - math.cos(math.radians(38)) * weit, zf.z - 0.2)
-        zeig(Q["abdruck"], ab_f > 0.01)
-        Q["abdruck"].location = (zf.x, 5.98, zf.z)
+        an_f = anteil(t, fi - 0.30, fi + 0.12)      # Lupe schwingt von rechts herein
+        q = feder(an_f, 1.2)
+        zeig(Q["lupe"], an_f > 0)
+        Q["lupe"].location = (1.0 + 9.0 * (1 - q) + 0.10 * math.sin(t * 2.3), 5.45, 9.55 - 3.5 * (1 - q) + 0.08 * math.sin(t * 1.7))
+        Q["lupe"].rotation_euler = (0, 0.35 * (1 - q) + 0.03 * math.sin(t * 2.0), 0)
+        p = feder(anteil(t, fi - 0.16, fi + 0.16), 1.3)
+        zeig(Q["abdruck"], p > 0.05)
+        Q["abdruck"].scale = (0.80 * max(0.05, p),) * 3
         FAHRT[10].setze(K, t)
 
     elif t < S(12):   # ---------- 11: Rolltreppe, 82 Meter, krumm ----------
-        an(A, "tube")
-        innen = True
-        himmel.setze(1.0, farben=("#fff3d8", "#fff3d8", "#fff3d8"), sonne=0.0, welt=0.62, weltfarbe=(1.0, 0.96, 0.9))
         Q = A["tube"]
+        t1, t2 = W(11, "82") - 0.08, W(11, "dass") - 0.06
+        quer = t1 <= t < t2                    # Längsschnitt von außen: die ganze krumme Röhre
+        if quer:
+            an(A, "speicher", "krone", "tube", "schacht")
+            fertig_haus(A)
+            plaza = True
+            G["tube"].location, w0 = schacht_lage()
+        else:
+            an(A, "tube")
+            innen = True
+            himmel.setze(1.0, farben=("#fff3d8", "#fff3d8", "#fff3d8"), sonne=0.0, welt=0.62, weltfarbe=(1.0, 0.96, 0.9))
+            G["tube"].location, w0 = (0, 0, 3000), 0.0
+        G["tube"].rotation_euler = (0, 0, w0)
+        for o in Q["links"]:
+            zeig(o, not quer)
         v = 1.9
         s_t = t - S(11)
         for o, k, r in Q["stufen"]:
@@ -1606,14 +1775,27 @@ def zustand(A, t):
             o.location = (-1.41 if r > 0 else 1.41, y, z + 0.06)
             o.rotation_euler = (0, 0, math.pi if r > 0 else 0)
         s = 7.5 + v * s_t
+        for o, ds in Q["mitfahrer"]:           # stehen vor dir auf der Treppe und fahren mit
+            y, z, w = Q["weg"](s + ds - 7.5)
+            zeig(o, s + ds - 7.5 < 81)
+            o.location = (-1.41, y, z + 0.06)
+            o.rotation_euler = (0, 0, math.pi)
         y, z, w = Q["weg"](s)
-        g = G["tube"].location
-        f = BU.figur(A, "du", (g.x - 1.41, g.y + y, g.z + z + 0.06), K, "schock" if t > W(11, "Ende") - 0.2 else ("froh" if t < W(11, "82") else "neutral"), 0.4,
-                     arm_l=(0.25, 0.2), arm_r=(2.0 if t > W(11, "Ende") - 0.2 else 0.3, 1.2), haende=("offen", "offen"))
-        k0 = s - 6.6 + 1.6 * glatt(anteil(t, S(11), S(12)))
-        ky, kz, kw = Q["weg"](max(-3.0, k0))
-        zy, zz, _ = Q["weg"](s + 9)
-        K.setze((g.x - 0.35, g.y + ky, g.z + kz + 2.5), (g.x - 0.75, g.y + zy, g.z + zz + 1.6), 22)
+        g = Vector(G["tube"].location)
+        ort = g + Vector((-1.41 * math.cos(w0) - y * math.sin(w0), -1.41 * math.sin(w0) + y * math.cos(w0), z + 0.06))
+        staunt = t >= t2
+        f = BU.figur(A, "du", tuple(ort), K, "schock" if staunt else "froh", 0.4,
+                     arm_l=(0.25, 0.2), arm_r=(2.35, 1.5) if staunt else (0.3, 1.2), haende=("offen", "offen"), gross=1.35 if quer else 1.0)
+        if quer:
+            FAHRT["schacht"].setze(K, t)
+        else:
+            if staunt:
+                k0 = s - 6.0 + 1.3 * glatt(anteil(t, t2, S(12)))
+            else:
+                k0 = s - 8.2 + 3.4 * glatt(anteil(t, S(11), t1))
+            ky, kz, kw = Q["weg"](max(-3.0, k0))
+            zy, zz, _ = Q["weg"](s + (14 if staunt else 9))
+            K.setze((g.x - (0.85 if staunt else 0.35), g.y + ky, g.z + kz + (2.2 if staunt else 2.5)), (g.x - (0.95 if staunt else 0.75), g.y + zy, g.z + zz + (2.0 if staunt else 1.6)), 22)
 
     elif t < S(13):   # ---------- 12: die Rechnung ----------
         an(A, "speicher", "krone", "rechnung")
@@ -1644,7 +1826,10 @@ def zustand(A, t):
         FAHRT[14].setze(K, t)
         s = t - S(14)
         p = Vector((-77.2, -8.0, 0.06))
-        f = BU.figur(A, "chef", p, K, "lachen" if t < W(14, "sonst") else "schreien", 0.0, mund_offen=0.4 + 0.5 * abs(math.sin(t * 9)), arm_l=(1.35, 0.35), arm_r=(0.4, 1.5), haende=("offen", "faust"), gross=1.0)
+        td = W(14, "bezahlen", ende=True) + 0.10          # hier wird FOLGEN gedrückt (schrift.json): Stempel BEZAHLT, der Chef freut sich
+        gut = t > td + 0.10
+        f = BU.figur(A, "chef", p, K, "lachen" if t < W(14, "sonst") or gut else "schreien", 0.0, mund_offen=0.4 + 0.5 * abs(math.sin(t * 9)),
+                     arm_l=(1.35, 0.35), arm_r=(0.8, 1.9) if gut else (0.4, 1.5), haende=("offen", "daumen" if gut else "faust"), gross=1.0)
         u = feder(anteil(t, W(14, "sonst") - 0.25, W(14, "sonst") + 0.2), 1.4)
         e = G["dich"]
         rich = (K.pos - p).normalized()
@@ -1654,6 +1839,11 @@ def zustand(A, t):
         e.rotation_euler = (0, 0, math.atan2(rich.x, -rich.y))
         e.scale = (max(0.05, 0.25 + 0.42 * u),) * 3
         zeig(e, u > 0.05)
+        q = anteil(t, td + 0.02, td + 0.12)
+        o = A["bon"]["stempel"]
+        zeig(o, q > 0)
+        o.scale = (2.6 - 1.6 * q,) * 3
+        o.rotation_euler = (0, math.radians(14), 0)
 
     zeig(A["welt"], not innen)
     for p in A["plazaleute"].plan:
@@ -1724,9 +1914,13 @@ def fahrten(T):
     FAHRT[8] = Fahrt((S(8), -14, 9, 245, (6, 0, 66), 27), (W(8, "12.500"), -2, 7, 178, (8, 0, 62), 27), (W(8, "362"), 7, 3, 126, (10, 0, 56), 27), (S(9), 12, 4, 148, (10, 0, 57), 27))
     FAHRT[9] = Fahrt((S(9), 8, 11, 268, (6, 0, 50), 27), (W(9, "dein"), 0, 8, 146, (10, 0, 62), 27), (S(10), -4, 7, 112, (10, 0, 63), 27))
     FAHRT[10] = Fahrt((S(10), -18, 7, 8.2, (0.2, 0.6, 1501.9), 25), (W(10, "fräst"), -10, 8, 10.5, (0.2, 1.4, 1502.9), 25), (W(10, "und"), -4, 5, 17, (0.4, 5, 1507.2), 25), (W(10, "Muster"), -20, 3, 9.8, (0.7, 6, 1509.2), 26), (S(11), -12, 2, 11.8, (1.0, 6, 1509.4), 26))
+    o, w0 = schacht_lage()
+    du = lambda s, h: (o.x - math.sin(w0) * tube_weg(s)[0], o.y + math.cos(w0) * tube_weg(s)[0], o.z + tube_weg(s)[1] + h)
+    t1, t2 = W(11, "82") - 0.08, W(11, "dass") - 0.06
+    FAHRT["schacht"] = Fahrt((t1, 6, 4, 19, du(14, -1.5), 27), (t1 + 0.5, 16, 5, 34, du(19, -3.0), 27), (t1 + 1.35, 44, 8, 100, du(31, -10.0), 27), (t2, 47, 8, 106, du(32, -11.0), 27))
     FAHRT[12] = Fahrt((S(12), -104, 8, 96, (-66, 0, 98), 27), (W(12, "Geplant"), -96, 5, 62, (-66, 0, 86), 27), (W(12, "Euro"), -90, 4, 60, (-66, 0, 76), 27), (W(12, "866") + 0.35, -87, 5, 62, (-66, 0, 15), 27), (S(13), -84, 6, 66, (-66, 0, 15), 27))
     FAHRT[13] = Fahrt((S(13), -76, 6, 250, (0, 0, 50), 27), (S(14), -58, 9, 268, (0, 0, 52), 27))
-    FAHRT[14] = Fahrt((S(14), -78, 3, 5.0, (-77.1, -8.5, 1.2), 25), (T.dauer, -70, 2, 4.0, (-76.85, -8.72, 1.12), 25))
+    FAHRT[14] = Fahrt((S(14), -78, 3, 5.0, (-77.1, -8.5, 1.2), 25), (T.dauer, -70, 2, 4.05, (-76.94, -8.48, 1.10), 25))
 
 
 FILM = ModellFilm("elphi", "folge04-elbphilharmonie", bauen, zustand)
