@@ -1,7 +1,34 @@
 {
- "id": "museum-voll2",
+ "id": "museum-v2b",
  "ordner": "museum",
- "beschreibung": "PAUSE: Die id ist schon erledigt, der Arbeiter tut also nichts. Die nächste Fassung (museum-voll3) kommt, sobald Wasserstrahlen, Halle und weitere Funde aus der Prüfung in groß behoben sind.",
- "dateien": [],
- "schritte": []
+ "beschreibung": "Folge 1 Fassung 2 zum Posten: Untertitel aus der Knopf-Zone geholt (nie tiefer als 76,5 %), Video mit fertigem Ton (Stimme + fester Song). Bilder aus voll2 bleiben.",
+ "dateien": [
+  "block/blender/schiene/werkzeug.py",
+  "baugeschichten/blender/figuren2d.py",
+  "baugeschichten/blender/welt_paris.py",
+  "baugeschichten/blender/film_museum.py",
+  "baugeschichten/blender/takt.py",
+  "baugeschichten/folge01-museum/stimme/stimme.json",
+  "baugeschichten/folge01-museum/stimme/ton_fertig.flac"
+ ],
+ "schritte": [
+  {
+   "art": "untertitel",
+   "skript": "film_museum.py",
+   "aus": "voll2"
+  },
+  {
+   "art": "video",
+   "aus": "voll2",
+   "datei": "museum_v2b.mp4",
+   "untertitel": true,
+   "ton": "ton_fertig.flac"
+  },
+  {
+   "art": "hochladen",
+   "dateien": [
+    "museum_v2b.mp4"
+   ]
+  }
+ ]
 }

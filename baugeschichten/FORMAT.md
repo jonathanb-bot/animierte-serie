@@ -171,7 +171,8 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
   (ca. 12 % der Schrifthöhe) + weicher Schatten; **Schlüsselwörter gelb `#ffe14a`** (1–2 pro Satz).
 - Hochkant: Bildmitte, Grundlinie bei ca. 68–72 % der Bildhöhe, Versalhöhe ca. 2,4 % der Bildhöhe (≈ 46 px).
   **Nie über ein Gesicht oder Schrift im Bild:** `film_museum.py -- untertitel` rechnet für jede Zeile die Köpfe aller
-  Figuren (und Zeitung, Schilder, Banner) aus und nimmt die erste freie Höhe aus 70 / 76,5 / 63,5 / 83 / 57 / 89 / 50 %.
+  Figuren (und Zeitung, Schilder, Banner) aus und nimmt die erste freie Höhe aus 70 / 76,5 / 63,5 / 57 / 50 … 14 %.
+  **Nie tiefer als 76,5 %:** Das untere Fünftel verdecken TikTok und Reels mit Text und Knöpfen (30.12.).
 - 16:9: unten mittig, Grundlinie bei ca. 90 % der Höhe, Versalhöhe ca. 5 % der Bildhöhe.
 - Höchstens 8 Texttafeln im Bild zusätzlich (#22.12.), Schrift in der Welt zählt nicht.
 

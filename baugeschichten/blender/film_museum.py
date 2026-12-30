@@ -803,7 +803,9 @@ def PAL_PODEST_Z():
 
 
 # ======================= Untertitel-Bilder =======================
-UT_HOEHEN = [0.70, 0.765, 0.635, 0.83, 0.57, 0.89, 0.50]   # Mitte der Zeile, Anteil von oben; 0,70 wie im Vorbild
+# Mitte der Zeile, Anteil von oben; 0,70 wie im Vorbild. Nie tiefer als 0,765: Das untere Fünftel verdecken TikTok und Reels mit
+# Text und Knöpfen (taeglich/MASTER.md Abschnitt 5, gefunden 30.12. vor dem Posten von Folge 1).
+UT_HOEHEN = [0.70, 0.765, 0.635, 0.57, 0.50, 0.44, 0.38, 0.32, 0.26, 0.20, 0.14]
 
 
 def untertitel_hoehen():
