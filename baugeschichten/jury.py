@@ -129,7 +129,7 @@ PUNKT = {"type": "OBJECT", "properties": {"zeit": {"type": "NUMBER"}, "schwere":
 URTEIL = {"type": "OBJECT", "properties": {"note": {"type": "INTEGER"}, "hochladen": {"type": "BOOLEAN"}, "satz": {"type": "STRING"}, "gut": {"type": "ARRAY", "items": {"type": "STRING"}},
                                          "punkte": {"type": "ARRAY", "items": PUNKT}}, "required": ["note", "hochladen", "satz", "gut", "punkte"]}
 REGELN = """Du bist Mitglied einer strengen Jury für kurze Hochkant-Videos (TikTok, Reels, Shorts, Zielgruppe 13 bis 35, deutsch). Das Video ist eine witzige Baugeschichte in der Du-Form im 3D-Look.
-Sei ehrlich und genau, keine Höflichkeit. Nenne nur Dinge, die du im Video wirklich siehst oder hörst, jeweils mit der Sekunde (Zahl) und einem konkreten Vorschlag. Lieber drei echte Fehler als zehn vermutete.
+Sei ehrlich und genau, keine Höflichkeit. Nenne nur Dinge, die du im Video wirklich siehst oder hörst, jeweils mit einem konkreten Vorschlag. zeit = Sekunden ab Videobeginn als Zahl (1 Minute 13 = 73, nie 113 oder 1.13). Lieber drei echte Fehler als zehn vermutete.
 schwere: 1 = Kleinigkeit, 2 = stört, 3 = so darf es nicht raus. note: 0 bis 100 (60 = mittelmäßig, 75 = gut, 90 = richtig stark, viraltauglich); nutze die ganze Skala. satz: dein Urteil in einem Satz.
 Gewollter Stil, KEIN Fehler: absurde Vergleiche und Übertreibungen, einfache schwarze Modell-Figuren oder gezeichnete Rundkopf-Figuren in 3D-Kulissen, leise Musik, sehr schnelle Untertitel mit 1 bis 3 Wörtern, kein Logo am Ende."""
 ROLLEN = {
@@ -185,6 +185,14 @@ def gegenprobe(video, kl, p, texte, dauer):
             pass
 
 
+def sekunde(z, dauer):
+    """Manche Antworten schreiben 1:13 als 113 oder 1.13 → in Sekunden umrechnen."""
+    z = float(z)
+    if z > dauer and z % 100 < 60:
+        z = (z // 100) * 60 + z % 100
+    return min(max(0.0, z), dauer - 0.05)
+
+
 def zusammenlegen(P):
     """Gleiche Vorwürfe (±1,5 s und ähnliche Wörter) nur einmal prüfen."""
     out = []
@@ -221,6 +229,7 @@ def stellen_bogen(video, P, ziel):
 
 
 def text_mit_zeiten(folge):
+    folge = {"elphi": "elbphilharmonie", "zebra": "zebraschiff"}.get(folge, folge)
     d = [p for p in HIER.glob("folge*-*") if p.name.endswith(folge)] if folge else []
     if not d:
         return "", "", None
@@ -271,7 +280,7 @@ def main():
         for r, u in U.items():
             for p in u["punkte"]:
                 p["von"] = [r]
-                p["zeit"] = float(p["zeit"])
+                p["zeit"] = sekunde(p["zeit"], T["dauer"])
                 P.append(p)
         P = zusammenlegen(P)
         ernst = [p for p in P if p["schwere"] >= 2][:18]

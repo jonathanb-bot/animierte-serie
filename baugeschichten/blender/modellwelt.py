@@ -571,7 +571,7 @@ def person_mesh(name, mat, phase=None, sitzt=False, arme=(0.0, 0.0), helm=None):
     gr = [(0.2 * math.cos(a) * (1.0), 0.11 * math.sin(a)) for a in [2 * math.pi * k / 10 for k in range(10)]]
     og = [(x * 1.18, y * 1.05) for x, y in gr]
     nz.prisma(gr, zh - 0.04, zh + 0.6, 0, 0, 0, oben_gr=og, glatt=True)
-    for x, w in ((-0.27, arme[0] if arme[0] else -s * 0.8), (0.27, arme[1] if arme[1] else s * 0.8)):
+    for x, w in ((-0.27, -arme[0] if arme[0] else -s * 0.8), (0.27, -arme[1] if arme[1] else s * 0.8)):      # arme: nach vorn (−y) gehoben
         glied((x, 0, zh + 0.56), w, 0.56, 0.052)
     me = nz.mesh(name, [mat] + ([helm] if helm else []))
     bm = bmesh.new()

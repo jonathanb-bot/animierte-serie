@@ -7,8 +7,8 @@ fo = lambda n, g: ImageFont.truetype(os.path.join(S, n), g)
 SW, FE = "Montserrat-Black.ttf", "Montserrat-ExtraBold.ttf"
 
 
-def bon(b=850, h=5900):
-    """Verhältnis 17 × 118 m. Oben Kopf, dann Posten, ganz unten die Summe (Unterkante = v 0)."""
+def bon(b=850, h=5300):
+    """Verhältnis 17 × 106 m. Oben Kopf, dann Posten, ganz unten die Summe (Unterkante = v 0)."""
     im = Image.new("RGB", (b, h), "#fffdf4"); d = ImageDraw.Draw(im); m = b / 2
     mi = lambda y, t, g, f=SW, c="#20232a": d.text((m, y), t, font=fo(f, g), fill=c, anchor="mm")
     strich = lambda y: [d.rectangle((x, y, x + 26, y + 9), fill="#20232a") for x in range(50, b - 50, 44)]
@@ -19,8 +19,7 @@ def bon(b=850, h=5900):
         d.text((55, y), a, font=fo(FE, 66), fill="#20232a", anchor="lm"); d.text((b - 55, y), p, font=fo(SW, 66), fill="#20232a", anchor="rm"); y += 165
     strich(y); y += 190
     mi(y, "GEPLANT", 104, SW, "#3a8a4d"); mi(y + 190, "77 MIO. €", 150, SW, "#3a8a4d"); y += 420; strich(y); y += 170
-    mehr = [("Platten", "10.000x"), ("Rolltreppe", "krumm"), ("Beton", "viel"), ("noch mehr Beton", "ja"), ("Baustopp", "18 Mon."), ("Anwälte", "viele"), ("Kaffee", "sehr viel"), ("Nerven", "0 übrig"),
-            ("Neue Pläne", "ständig"), ("Und noch mal", "neu")]
+    mehr = [("Platten", "10.000x"), ("Rolltreppe", "krumm"), ("Beton", "viel"), ("noch mehr Beton", "ja"), ("Baustopp", "18 Mon."), ("Anwälte", "viele"), ("Kaffee", "sehr viel"), ("Nerven", "0 übrig")]
     k = (h - 900 - y) / len(mehr)
     for a, p in mehr:
         d.text((55, y + 20), a, font=fo(FE, 66), fill="#20232a", anchor="lm"); d.text((b - 55, y + 20), p, font=fo(SW, 66), fill="#20232a", anchor="rm"); y += k
@@ -57,6 +56,11 @@ def kakao(b=1360, h=340):
     d.rectangle((12, 12, b - 13, h - 13), outline="#ffe9c4", width=12); d.text((b / 2, h / 2 - 4), "KAKAO", font=fo(SW, 250), fill="#ffe9c4", anchor="mm"); return im
 
 
+def saal(b=1450, h=290):
+    im = Image.new("RGB", (b, h), "#fff6df"); d = ImageDraw.Draw(im); d.rounded_rectangle((10, 10, b - 11, h - 11), 30, outline="#20232a", width=12)
+    d.text((b / 2, h / 2 - 4), "KONZERTSAAL", font=fo(SW, 172), fill="#20232a", anchor="mm"); return im
+
+
 def dich(b=780, h=1050):
     im = Image.new("RGB", (b, h), "#fffdf4"); d = ImageDraw.Draw(im); mi = lambda y, t, g, f=SW, c="#20232a": d.text((b / 2, y), t, font=fo(f, g), fill=c, anchor="mm")
     d.rectangle((14, 14, b - 15, h - 15), outline="#20232a", width=9); mi(125, "RECHNUNG", 108); d.rectangle((60, 205, b - 60, 213), fill="#20232a")
@@ -64,7 +68,7 @@ def dich(b=780, h=1050):
 
 
 if __name__ == "__main__":
-    os.makedirs(Z, exist_ok=True); B = {"rechnung": bon(), "preis": preis(), "chips": chips(), "finger": finger(), "dich": dich(), "kakao": kakao()}
+    os.makedirs(Z, exist_ok=True); B = {"rechnung": bon(), "preis": preis(), "chips": chips(), "finger": finger(), "dich": dich(), "kakao": kakao(), "saal": saal()}
     for n, i in B.items(): i.save(Z + "/elphi_%s.png" % n)
     g = Image.new("RGB", (1500, 900), "#8899aa"); x = 8
     for n, i in B.items():

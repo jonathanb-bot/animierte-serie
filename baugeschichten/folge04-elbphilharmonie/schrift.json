@@ -1,0 +1,13 @@
+{"stil": "gross", "karten": [
+ {"zeile": 1, "wort": "200.000", "bis": 2.3, "zahl": "200.000", "text": "TONNEN", "y": 0.135, "groesse": 150},
+ {"zeile": 2, "wort": "1.111", "bis": 2.1, "zahl": "1.111", "text": "PFÄHLE", "y": 0.16},
+ {"zeile": 3, "wort": "621", "bis": 1.5, "zahl": "+ 621", "text": "PFÄHLE", "y": 0.16, "dreh": 2},
+ {"zeile": 5, "wort": "1.100", "bis": 1.7, "zahl": "1.100", "text": "FENSTER", "y": 0.15},
+ {"zeile": 8, "wort": "12.500", "bis": 2.0, "zahl": "12.500", "text": "TONNEN", "y": 0.15, "dreh": 2},
+ {"zeile": 8, "wort": "362", "bis": 1.8, "zahl": "362", "text": "FEDERN", "y": 0.15},
+ {"zeile": 10, "wort": "10.000", "bis": 1.5, "zahl": "10.000", "text": "PLATTEN", "y": 0.15, "dreh": 2},
+ {"zeile": 11, "wort": "82", "bis": 1.6, "zahl": "82 M", "text": "LANG", "y": 0.17},
+ {"zeile": 12, "wort": "Geplant", "bis": 1.9, "zahl": "77 MIO.", "text": "GEPLANT", "y": 0.16},
+ {"zeile": 12, "wort": "866", "bis": 1.35, "zahl": "866 MIO.", "text": "EURO", "y": 0.16, "dreh": 2, "groesse": 165},
+ {"zeile": 13, "wort": "Elbphilharmonie", "bis": 1.6, "zahl": "ELBPHILHARMONIE", "text": "HAMBURG", "y": 0.145, "groesse": 104, "textgroesse": 76}
+]}

@@ -351,7 +351,7 @@ def welt_bauen(M, A):
             bz.quader(-l * 0.1, l * 0.08, -hb * 0.45, hb * 0.45, 3.4, 5.0, 1, 1)
         o = bz.ob("Boot%d" % k, [M["rot"] if k % 3 == 0 else M["stahlblau"] if k % 3 == 1 else M["gruen"], M["weiss"], M["rot"], M["glasdunkel"]], w)
         r = 1 if k % 2 else -1
-        A["boote"].append((o, (-210, -150, -330, -115, -260, -370, 98, -180, -300)[k], r, (k * 173) % 1300, 4.5 + (k * 1.7) % 4))
+        A["boote"].append((o, (-210, -172, -330, -188, -260, -370, 98, -235, -300)[k], r, (k * 173) % 1300, 4.5 + (k * 1.7) % 4))
     # Spaziergänger am Kai und auf der Plaza
     weg = [(-72, -17, 0.05), (60, -50, 0.05), (140, -60, 0.05)]
     wn = [(-72, 17, 0.05), (60, 50, 0.05), (140, 60, 0.05)]
@@ -388,7 +388,7 @@ def schiff(M, g, cont):
     viele("Ladung", cont, orte, farben=farben, parent=g)
     ringe = []
     for k in range(6):
-        ringe.append(objekt("Schall%d" % k, bm_mesh("SchallM", bm_torus(1.0, 0.035, 64, 8, 'Y'), M["schall"], True), g, (l / 2 - 18, 0, 54)))
+        ringe.append(objekt("Schall%d" % k, bm_mesh("SchallM", bm_torus(1.0, 0.014, 72, 8, 'Y'), M["schall"], True), g, (l / 2 - 18, 0, 54)))
     return ringe
 
 
@@ -422,6 +422,16 @@ def konzertsaal(M, g):
         w = objekt("Wange", bm_mesh("WangeM", bm_kugel(1.0, 20, 12, 2.7, 0.35, 1.7), M["rosa"], True), e, (x, ei_y(x, 14.2) + 0.05, 14.2), (0, 0, 0.35 * (1 if x > 0 else -1)))
         fz.append(w)
     S["gesicht"] = fz
+    S["wach"], S["pupillen"] = [], []
+    for x in (-8.2, 8.2):
+        S["wach"].append((objekt("AugeWach", bm_mesh("AugeWachM", bm_kugel(1.0, 28, 18, 4.0, 1.5, 4.6), M["weiss"], True), e, (x, ei_y(x, 20.6) + 0.1, 20.6)), x))
+        S["pupillen"].append((objekt("PupilleWach", bm_mesh("PupilleWachM", bm_kugel(1.0, 22, 14, 1.9, 0.8, 2.2), M["schwarz"], True), e, (x, 0, 20)), x))
+    sz = Netz()                      # Schild am Bauch
+    sz.flaeche([(-14.5, -20.6, 2.6), (14.5, -20.6, 2.6), (14.5, -20.6, 8.4), (-14.5, -20.6, 8.4)], 0, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    sz.quader(-14.5, 14.5, -20.5, -19.9, 2.6, 8.4, 1)
+    for x in (-10, 10):
+        sz.quader(x - 0.4, x + 0.4, -20.0, -17.0, 4.5, 6.0, 1)
+    sz.ob("SaalSchild", [M["b_saal"], M["holzdunkel"]], e)
     # Schlafmütze
     m = S["muetze"] = leer("Muetze", e, (0, 0, 30.0))
     prof = [(0.05, 24)] + [(17.2 * (1 - (k / 12.0)) ** 0.8 + 0.1, 24 * k / 12.0) for k in range(12, -1, -1)]
@@ -522,7 +532,7 @@ def bauen():
     render_einstellungen(sc)
     A = {"sc": sc, "K": Kamera(sc), "himmel": Himmel(sc)}
     M = MAT
-    M.update(weiss=matt("Weiss", "#fdfdfb"), creme=matt("Creme", "#f4eeda"), schwarz=matt("Schwarz", "#17181c", 0.6, 0.3), rot=matt("Rot", "#dd4b36", 0.5, 0.4),
+    M.update(weiss=matt("Weiss", "#fdfdfb"), creme=matt("Creme", "#f4eeda"), schwarz=matt("Schwarz", "#17181c", 0.6, 0.3), fuge=matt("Fuge", "#b9bec4"), rot=matt("Rot", "#dd4b36", 0.5, 0.4),
              gruen=matt("Gruen", "#4d9c62", 0.6, 0.3), stahlblau=matt("Stahlblau", "#3f86c2", 0.5, 0.4), beton=matt("Beton", "#c9ccd0"), kai=matt("Kai", "#e6dfcd"),
              kaimauer=matt("Kaimauer", "#a9a595"), holz=matt("Holz", "#d9b27c"), holzdunkel=matt("HolzDunkel", "#9c7146"), glasdunkel=matt("GlasDunkel", "#3c5872", 0.12, 0.8),
              sims=matt("Sims", "#d8cfc0"), dach=matt("DachK", "#cfcbbd"), luke=matt("Luke", "#5b3a34"), sack=matt("Sack", "#e0bb86"), kupfer=matt("Kupfer", "#83bda8", 0.6, 0.3),
@@ -544,7 +554,7 @@ def bauen():
     M["dachglanz"] = glasfassade("DachGlanz", 2.4, 2.4, 0.5, 0.5, ("#e9eef0", "#f3f4ef", "#fbf9f0"), "#dfe5e6", 0.5, 0.4, 0.3)
     M["schifffenster"] = fenster("SchiffFenster", "#f6f8f9", ("#41586e", "#5f7a92"), 2.6, 3.3, 1.5, 1.2)
     M["matratze"] = streifen("MatratzeS", "#ffffff", "#7fb2e0", 5.0, 2.2)
-    for n, d in (("rechnung", "elphi_rechnung.png"), ("preis", "elphi_preis.png"), ("chips", "elphi_chips.png"), ("finger", "elphi_finger.png"), ("dich", "elphi_dich.png"), ("kakao", "elphi_kakao.png")):
+    for n, d in (("rechnung", "elphi_rechnung.png"), ("preis", "elphi_preis.png"), ("chips", "elphi_chips.png"), ("finger", "elphi_finger.png"), ("dich", "elphi_dich.png"), ("kakao", "elphi_kakao.png"), ("saal", "elphi_saal.png")):
         M["b_" + n] = bildmat("B_" + n, os.path.join(BILDER, d), 0.85, 0.08)
     welt_bauen(M, A)
     A["fig"] = FG.besetzung()
@@ -642,9 +652,7 @@ def schnitt(M, g, A):
     for k, (f, z1, z0) in enumerate(lagen):
         ms.append(fleckig("Lage%d" % k, f, WZ_hell(f), 0.09, nebel=False))
         nz.quader(-330, 330, vorn[k], 160, z0, z1, k, k)
-    nz.quader(-86, 86, 14, 130, -3.4, 0.0, 4, 4)
     ms.append(M["kai"])
-    nz.quader(-86, 86, -20, 130, -1.6, 0.0, 4, 4)
     # Steine und Muscheln in den Lagen
     rnd = random.Random(3)
     for _ in range(150):
@@ -669,6 +677,7 @@ def schnitt(M, g, A):
         A["pfaehle_neu"].append(viele("PfaehleNeu%d" % i, pn, [(-57.6 + 4.8 * i + (j % 2) * 0.6, -18.8 + 6.4 * j, 0, 0, 1.0) for j in range(6)], parent=g))
     # Lagerhaus im Schnitt: Rückwand, Decken, Säcke
     hz = Netz()
+    hz.quader(-86, 86, -20, 23.5, -1.6, 0.0, 2, 2, 2)
     hz.quader(-63, 63, 20, 22, 0, Z_BACK, 1)
     for s in (-1, 1):
         hz.quader(s * 62 - 1, s * 62 + 1, -14, 22, 0, Z_BACK, 0)
@@ -843,8 +852,14 @@ def fenster_set(M, g, A):
         o = pz2.ob("Preis%d" % k, [M["b_preis"], M["weiss"]], q, (0.0, -1.62, -4.05))
         o.rotation_euler = (math.radians(-8), math.radians(-3 + 6 * k), 0)
     # Fußball
-    bm = bm_ico(0.36, 3)
-    B["ball"] = objekt("Ball", bm_mesh("BallM", bm, ballmat(), True), g)
+    bm = bm_ico(0.36, 5)
+    ecken = [v.co.normalized() for v in bm_ico(1.0, 1).verts]
+    for f in bm.faces:
+        c = f.calc_center_median().normalized()
+        q = sorted((c.angle(e) for e in ecken))
+        rand = abs(q[0] - q[1]) < 0.045 and q[0] > 0.36 or abs(q[0] - 0.385) < 0.018
+        f.material_index = 1 if q[0] < 0.36 else (2 if rand else 0)
+    B["ball"] = objekt("Ball", bm_mesh("BallM", bm, [M["weiss"], M["schwarz"], M["fuge"]], True), g)
     # große Scheibe im Holzgestell (Fußball-Bild)
     gs = B["gestell"] = leer("Gestell", g, (0.6, 0, 0.6))
     nz = Netz()
@@ -892,18 +907,6 @@ def scheibenglas(name="Scheibenglas"):
         m.show_transparent_back = False
     except Exception:
         pass
-    return m
-
-
-def ballmat():
-    m, nt, out = neues_mat("Fussball")
-    tc = N(nt, 'ShaderNodeTexCoord')
-    v = N(nt, 'ShaderNodeTexVoronoi', Scale=3.4)
-    L(nt, tc.outputs['Object'], v.inputs['Vector'])
-    r = MW._rampe(nt, v.outputs['Distance'], [(0.30, "#1b1c20"), (0.36, "#fbfbfb")])
-    p = MW._bsdf(nt, 0.5, 0.4)
-    L(nt, r, p.inputs['Base Color'])
-    L(nt, p.outputs[0], out.inputs[0])
     return m
 
 
@@ -1049,7 +1052,7 @@ def wand_set(M, g, A):
         S["noten"].append(q)
     # riesiger Finger mit Abdruck
     f = S["finger"] = leer("Finger", g)
-    haut = matt("Haut", "#f0b48f", 0.6, 0.3, nebel=False)
+    haut = matt("Haut", "#f8c6a6", 0.6, 0.3, nebel=False, leucht=0.12)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=20, radius=1.0)
     for v in bm.verts:
@@ -1158,16 +1161,16 @@ def tube_set(M, g, A):
     sm = st.mesh("Stufe", [matt("StufeO", "#8b939c", 0.4, 0.4, nebel=False), matt("StufeS", "#5d656e", 0.5, 0.3, nebel=False), M["gelb"]])
     S["stufen"] = [(objekt("Stufe", sm, g, (-1.41, 0, 0)), k, 1) for k in range(190)] + [(objekt("Stufe", sm, g, (1.41, 0, 0)), k, -1) for k in range(190)]
     pm = person_mesh("Fahrgast", M["schwarz"], None)
-    S["gaeste"] = [(objekt("Fahrgast%d" % k, pm, g), r, s0) for k, (r, s0) in enumerate(((-1, 9), (-1, 15.5), (-1, 27), (1, 14), (1, 21), (-1, 38), (1, 33), (-1, 52), (1, 47)))]
+    S["gaeste"] = [(objekt("Fahrgast%d" % k, pm, g), r, s0) for k, (r, s0) in enumerate(((-1, 9), (-1, 15.5), (-1, 27), (-1, 38), (-1, 52), (-1, 61)))]
 
 
 def rechnung_set(M, g, A):
     """Kassenbon rollt vom Dach der Westspitze bis ins Wasser."""
     S = A["bon"] = {}
-    S["laenge"] = 118.0
+    S["laenge"] = 106.0
     nz = Netz()
     n = 118
-    nz.gitter(lambda u, v: ((u - 0.5) * 17.0, 0, -118.0 * (1 - v)), 6, n, 0, (1, 1))
+    nz.gitter(lambda u, v: ((u - 0.5) * 17.0, 0, -106.0 * (1 - v)), 6, n, 0, (1, 1))
     S["band"] = nz.ob("Bon", [M["b_rechnung"]], g)
     S["band"].modifiers.new("Dicke", 'SOLIDIFY').thickness = 0.12
     S["rolle"] = objekt("BonRolle", bm_mesh("BonRolleM", bm_zyl(1.0, 1.0, 17.2, 40, 'X'), matt("BonPapier", "#f7f3e6"), True), g)
@@ -1342,22 +1345,22 @@ def zustand(A, t):
         FAHRT[3].setze(K, t)
 
     elif t < S(5):    # ---------- 4: aushöhlen wie ein Kürbis ----------
-        auf, ho, ku, nu = W(4, "Lager"), W(4, "höhlst"), W(4, "Kürbis") - 0.42, W(4, "nur") - 0.1
+        auf, ho, ku, nu = W(4, "Lager"), W(4, "also") + 0.05, W(4, "wie") - 0.02, W(4, "nur") - 0.1
         ist_k = ku <= t < nu
         an(A, *(["kuerbis", "loeffel"] if ist_k else ["speicher"] + (["loeffel"] if ho - 0.5 < t < nu else [])))
         zeig(sp["korsett"], t >= nu and not ist_k)
-        d = ein(anteil(t, auf - 0.2, auf + 0.7))
+        d = ein(anteil(t, auf - 0.35, auf + 0.55))
         sp["dach"].location = (0, 0, 90 * d)
         zeig(sp["dach"], d < 0.97 and not ist_k)
         lz = t - (ho - 0.35)
         for k, e in enumerate(sp["etagen"]):
-            weg = ho + 0.12 + (5 - k) * 0.17
-            u = anteil(t, weg, weg + 0.45)
+            weg = ho - 0.05 + (5 - k) * 0.125
+            u = anteil(t, weg, weg + 0.42)
             zeig(e, u < 1 and t < nu and not ist_k)
             e.location = (0, 26 * u, 62 * u * u)
             e.rotation_euler = (0.5 * u, 0, 0)
         L_ = A["loeffel"]
-        ph = (t - ho + 0.35) * 2 * math.pi / 0.72
+        ph = (t - ho + 0.35) * 2 * math.pi / 0.62
         tief = 0.5 + 0.5 * math.cos(ph)
         L_.location = (8 * math.sin(ph * 0.5), -10 + 9 * math.sin(ph), 26 + 34 * tief + (8 if ist_k else 0))
         L_.rotation_euler = (0.5 * math.sin(ph + 0.6), 0, 0.1 * math.sin(ph))
@@ -1484,8 +1487,11 @@ def zustand(A, t):
 
     elif t < S(10):   # ---------- 8/9: Saal auf Federn, das Schiff tutet, der Saal pennt ----------
         an(A, "speicher", "krone", "saal", *(["schiff"] if t > S(9) - 0.8 else []))
-        fertig_haus(A, sued=False)
+        zu = W(8, "schwer") - 0.1
+        dz = 95 * (ein(anteil(t, S(8) - 0.05, S(8) + 0.5)) - plumps(anteil(t, zu - 0.5, zu + 0.3))) if t < zu + 0.3 else 0.0
+        fertig_haus(A, sued=False, dach=dz)
         plaza = False
+        himmel.richtung((0.30, 0.80, -0.50))
         Q = A["saal"]
         ei_da, fe, ma = W(8, "eigenes") - 0.2, W(8, "362") - 0.1, W(8, "Matratze") - 0.35
         q = anteil(t, S(8) + 0.35, W(8, "Haus") + 0.25)
@@ -1511,7 +1517,13 @@ def zustand(A, t):
             Q["ei"].location.z = max(5.0, 7.2 * mt * (1 - ru * 0.7))
         schlaf = t > S(9) - 0.25
         for o in Q["gesicht"]:
-            zeig(o, schlaf)
+            zeig(o, schlaf or o.name.startswith(("Mund", "Wange")))
+        for (o, x) in Q["wach"]:
+            zeig(o, not schlaf)
+        for (o, x) in Q["pupillen"]:
+            zeig(o, not schlaf)
+            unten = 1 - q if q < 1 else 0.0
+            o.location = (x + 0.9 * math.sin(t * 2.6), ei_y(x, 20.6) - 2.0, 20.6 - 1.5 * unten + 0.5 * math.sin(t * 1.7))
         mu = feder(anteil(t, S(9) - 0.25, S(9) + 0.15))
         zeig(Q["muetze"], mu > 0.02)
         Q["muetze"].scale = (max(0.02, mu),) * 3
@@ -1528,7 +1540,7 @@ def zustand(A, t):
         if t > S(9) - 0.8:
             G["schiff"].location = (96 + 24 * (t - S(9)), -106, WASSER_Z)
             G["schiff"].rotation_euler = (0, 0, math.pi)
-            schallwellen(A, t, W(9, "tutet") - 0.15)
+            schallwellen(A, t, W(9, "tutet") - 0.15, 34)
             wa = W(9, "Haus") - 0.1
             if t > wa:
                 s = t - wa
@@ -1566,7 +1578,9 @@ def zustand(A, t):
         an_f = anteil(t, fi - 0.25, fi + 0.2)
         ab_f = anteil(t, fi + 0.42, fi + 0.85)
         zeig(Q["finger"], 0 < an_f and ab_f < 1)
-        Q["finger"].location = (zf.x + 0.4, zf.y - 0.2 - 13 * (1 - ein(an_f)) - 13 * ab_f ** 1.6, zf.z - 0.2)
+        weit = 13 * (1 - ein(an_f)) + 13 * ab_f ** 1.6 + 0.25
+        Q["finger"].rotation_euler = (0, 0, math.radians(38))
+        Q["finger"].location = (zf.x + 0.1 + math.sin(math.radians(38)) * weit, zf.y - 0.15 - math.cos(math.radians(38)) * weit, zf.z - 0.2)
         zeig(Q["abdruck"], ab_f > 0.01)
         Q["abdruck"].location = (zf.x, 5.98, zf.z)
         FAHRT[10].setze(K, t)
@@ -1587,15 +1601,15 @@ def zustand(A, t):
             y, z, w = Q["weg"](s)
             o.location = (-1.41 if r > 0 else 1.41, y, z + 0.06)
             o.rotation_euler = (0, 0, math.pi if r > 0 else 0)
-        s = 5.5 + v * s_t
+        s = 7.5 + v * s_t
         y, z, w = Q["weg"](s)
         g = G["tube"].location
         f = BU.figur(A, "du", (g.x - 1.41, g.y + y, g.z + z + 0.06), K, "schock" if t > W(11, "Ende") - 0.2 else ("froh" if t < W(11, "82") else "neutral"), 0.4,
                      arm_l=(0.25, 0.2), arm_r=(2.0 if t > W(11, "Ende") - 0.2 else 0.3, 1.2), haende=("offen", "offen"))
-        k0 = s - 4.6 + 1.0 * glatt(anteil(t, S(11), S(12)))
+        k0 = s - 6.6 + 1.6 * glatt(anteil(t, S(11), S(12)))
         ky, kz, kw = Q["weg"](max(-3.0, k0))
         zy, zz, _ = Q["weg"](s + 9)
-        K.setze((g.x + 0.75, g.y + ky, g.z + kz + 2.75), (g.x - 0.55, g.y + zy, g.z + zz + 1.45), 21)
+        K.setze((g.x - 0.35, g.y + ky, g.z + kz + 2.5), (g.x - 0.75, g.y + zy, g.z + zz + 1.6), 22)
 
     elif t < S(13):   # ---------- 12: die Rechnung ----------
         an(A, "speicher", "krone", "rechnung")
@@ -1603,7 +1617,7 @@ def zustand(A, t):
         plaza = True
         Q = A["bon"]
         u1, u2 = W(12, "Rechnung") - 0.35, W(12, "866") - 0.12
-        l = 34 * ein(anteil(t, u1, u1 + 0.8)) + 15 * glatt(anteil(t, W(12, "Geplant"), W(12, "Euro"))) + 62 * glatt(anteil(t, u2 - 0.25, u2 + 0.55))
+        l = 34 * ein(anteil(t, u1, u1 + 0.8)) + 12 * glatt(anteil(t, W(12, "Geplant"), W(12, "Euro"))) + 60.5 * glatt(anteil(t, u2 - 0.35, u2 + 0.4))
         l = max(0.4, l)
         bon_stellen(Q, l, t)
         zeig(G["rechnung"], t > u1)
@@ -1630,7 +1644,8 @@ def zustand(A, t):
         u = feder(anteil(t, W(14, "sonst") - 0.25, W(14, "sonst") + 0.2), 1.4)
         e = G["dich"]
         rich = (K.pos - p).normalized()
-        q = p + Vector((0, 0, 1.12)) + rich * (0.5 + 1.1 * u) + Vector((rich.y, -rich.x, 0)) * -0.42
+        hand = BU.hand_welt(f, 1)
+        q = hand + rich * (0.12 + 0.35 * u) + Vector((-rich.y, rich.x, 0)) * 0.30 * u + Vector((0, 0, 0.10))
         e.location = q
         e.rotation_euler = (0, 0, math.atan2(rich.x, -rich.y))
         e.scale = (max(0.05, 0.25 + 0.42 * u),) * 3
@@ -1650,7 +1665,7 @@ def bon_stellen(Q, l, t):
     co = np.empty(((n + 1) * 7, 3), np.float32)
     i = 0
     for j in range(n + 1):
-        z = -118.0 * (1 - j / n)
+        z = -106.0 * (1 - j / n)
         zz = max(z, -l)
         w = 0.35 * math.sin(zz * 0.11 + t * 2.0) * min(1, -zz / 30)
         for k in range(7):
@@ -1658,32 +1673,32 @@ def bon_stellen(Q, l, t):
             i += 1
     ob.data.vertices.foreach_set('co', co.ravel())
     ob.data.update()
-    r = 0.9 + 3.4 * math.sqrt(max(0.0, 1 - l / 112.0))
+    r = 0.9 + 3.4 * math.sqrt(max(0.0, 1 - l / 107.0))
     Q["rolle"].scale = (1, r, r)
     Q["rolle"].location = (0, 0.35 * math.sin(-l * 0.11 + t * 2.0) * min(1, l / 30) - 0.2 - r * 0.6, -l - r * 0.55)
     Q["rolle"].rotation_euler = (l / max(r, 0.5), 0, 0)
-    zeig(Q["rolle"], l < 110.5)
+    zeig(Q["rolle"], l < 105.0)
 
 
-def schallwellen(A, t, ab):
+def schallwellen(A, t, ab, gross=60):
     for k, o in enumerate(A["schall"]):
         s = t - ab - 0.17 * k
         u = (s / 1.05)
         da = 0 < u < 1 and t > ab
         zeig(o, da)
         if da:
-            r = 5 + 62 * ein(u)
+            r = 5 + gross * ein(u)
             o.scale = (r, r * (1 - u) * 1.6 + 0.2, r)
 
 
-def fertig_haus(A, sued=True):
+def fertig_haus(A, sued=True, dach=0.0):
     sp = A["speicher"]
     zeig(sp["korsett"], False)
     for e in sp["etagen"]:
         zeig(e, False)
     zeig(sp["dach"], True)
     sp["dach"].location = (0, 0, 0)
-    krone_stellen(A, sued=sued)
+    krone_stellen(A, sued=sued, dach=dach)
 
 
 FAHRT = {}
@@ -1702,12 +1717,12 @@ def fahrten(T):
     FAHRT["ball"] = Fahrt((W(6, "also") - 0.1, -30, -7, 13.0, (-22.3, -78.6, 3.1), 25), (S(7), -20, -6, 11.4, (-22.1, -78.6, 3.0), 25))
     FAHRT[7] = Fahrt((S(7), -56, 12, 300, (-18, -40, 40), 25), (W(7, "und"), -44, 9, 285, (-14, -46, 42), 25))
     FAHRT["nadel"] = Fahrt((W(7, "und") - 0.08, -14, 5, 9.4, (0, 0.6, -897.4), 27), (W(7, "Stecknadel"), -6, 6, 8.6, (0, 0.6, -897.5), 27), (W(7, "fallen") + 0.1, 0, 12, 7.0, (0, 0.4, -899.0), 27), (S(8), 5, 14, 6.4, (0, 0.4, -899.3), 27))
-    FAHRT[8] = Fahrt((S(8), -14, 9, 205, (6, 0, 58), 27), (W(8, "12.500"), -2, 8, 170, (8, 0, 62), 27), (W(8, "362"), 8, 3, 105, (10, 0, 54), 27), (S(9), 16, 5, 132, (10, 0, 60), 27))
-    FAHRT[9] = Fahrt((S(9), 6, 10, 215, (8, 0, 62), 27), (W(9, "dein"), 0, 8, 150, (10, 0, 66), 27), (S(10), -4, 7, 118, (10, 0, 66), 27))
-    FAHRT[10] = Fahrt((S(10), -18, 7, 9.6, (0.2, 0.6, 1501.9), 25), (W(10, "fräst"), -8, 8, 11.5, (0.2, 1.4, 1503.0), 25), (W(10, "und"), 8, 5, 17, (0.4, 5, 1507.2), 25), (W(10, "Muster"), 26, 3, 9.5, (0.6, 6, 1509.2), 26), (S(11), 14, 2, 11.5, (1.0, 6, 1509.4), 26))
-    FAHRT[12] = Fahrt((S(12), -104, 8, 96, (-66, 0, 98), 27), (W(12, "Geplant"), -96, 5, 62, (-66, 0, 86), 27), (W(12, "Euro"), -90, 4, 60, (-66, 0, 76), 27), (W(12, "866", ende=True) - 0.2, -86, 7, 78, (-66, 0, 16), 27), (S(13), -82, 9, 92, (-66, 0, 14), 27))
+    FAHRT[8] = Fahrt((S(8), -14, 9, 245, (6, 0, 66), 27), (W(8, "12.500"), -2, 7, 190, (8, 0, 64), 27), (W(8, "362"), 7, 3, 138, (10, 0, 57), 27), (S(9), 12, 4, 165, (10, 0, 58), 27))
+    FAHRT[9] = Fahrt((S(9), 8, 11, 268, (6, 0, 50), 27), (W(9, "dein"), 0, 8, 158, (10, 0, 64), 27), (S(10), -4, 7, 124, (10, 0, 65), 27))
+    FAHRT[10] = Fahrt((S(10), -18, 7, 8.2, (0.2, 0.6, 1501.9), 25), (W(10, "fräst"), -10, 8, 10.5, (0.2, 1.4, 1502.9), 25), (W(10, "und"), -4, 5, 17, (0.4, 5, 1507.2), 25), (W(10, "Muster"), -20, 3, 9.8, (0.7, 6, 1509.2), 26), (S(11), -12, 2, 11.8, (1.0, 6, 1509.4), 26))
+    FAHRT[12] = Fahrt((S(12), -104, 8, 96, (-66, 0, 98), 27), (W(12, "Geplant"), -96, 5, 62, (-66, 0, 86), 27), (W(12, "Euro"), -90, 4, 60, (-66, 0, 76), 27), (W(12, "866") + 0.35, -87, 5, 62, (-66, 0, 15), 27), (S(13), -84, 6, 66, (-66, 0, 15), 27))
     FAHRT[13] = Fahrt((S(13), -76, 6, 250, (0, 0, 50), 27), (S(14), -58, 9, 268, (0, 0, 52), 27))
-    FAHRT[14] = Fahrt((S(14), -78, 3, 5.6, (-77.2, -8, 1.35), 24), (T.dauer, -70, 2, 4.7, (-77.3, -8.1, 1.38), 24))
+    FAHRT[14] = Fahrt((S(14), -78, 3, 4.9, (-77.2, -8.3, 1.2), 25), (T.dauer, -70, 2, 3.7, (-77.0, -8.35, 1.12), 25))
 
 
 FILM = ModellFilm("elphi", "folge04-elbphilharmonie", bauen, zustand)

@@ -31,6 +31,7 @@ STILE = {
 def ordner(folge):
     if os.path.isdir(folge):
         return Path(folge)
+    folge = {"elphi": "elbphilharmonie", "zebra": "zebraschiff"}.get(folge, folge)
     d = [p for p in HIER.glob("folge*-*") if p.name.endswith(folge)]
     assert d, "Folge nicht gefunden: " + folge
     return d[0]

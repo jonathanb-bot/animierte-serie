@@ -370,7 +370,7 @@ def muesli(M, root):
     dk = dach.ob("Museumsdach", [M["alupaneel2"]], root)
     lg = scheibe("DachLogo", M["logo"], 13.0, 0.4, M["alu"], root)
     lg.rotation_euler = (math.radians(-90), 0, 0)
-    lg.location = (0, 0, 19.6)
+    lg.location = (0, 0, 19.32)
     return dict(essen=[milch, ringe, loeffel, lb] + ern, museum=[dk, lg], schale=schale)
 
 
@@ -521,6 +521,8 @@ def bauen():
     def frei(x, y, hx, hy):
         if -150 < x < 175 and -140 < y < 185:
             return True
+        if -340 < x < 330 and -520 < y < -112:
+            return True          # freie Sicht für die Kamera
         if -900 < x < -100 and -520 < y < 560:
             return True          # Olympiapark
         if abs(y + 112) < hy + 22:
@@ -542,6 +544,8 @@ def bauen():
     def platz_ok(x, y):
         if -32 < x < 12 and -108 < y < -46:
             return False                    # freier Blick auf den Schluss-Gag
+        if any(math.hypot(x - 6 - 60 * u, y + 8 + 62 * u + 14 * math.sin(math.pi * u)) < 7 for u in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0)):
+            return False                    # Stiel des Kleeblatts
         if math.hypot(x, y) < 53 or math.hypot(x - BOWL[0], y - BOWL[1]) < 29:
             return False
         if abs(y + 112) < 18 or abs(x + 118) < 12 or abs(x - 150) < 12 or (abs(y - 150) < 11 and x > -118) or (abs(x - 60) < 12 and y < -112):
@@ -564,6 +568,12 @@ def bauen():
             continue
         if noise.noise(Vector((x * 0.011, y * 0.011, 7))) > -0.02:
             orte[rnd.randrange(4)].append((x, y, 0, rnd.random() * 6.3, rnd.uniform(0.9, 1.6)))
+    n0 = sum(map(len, orte))
+    while sum(map(len, orte)) < n0 + 150:           # lockere Bäume südlich der Ringstraße
+        x, y = rnd.uniform(-330, 320), rnd.uniform(-500, -140)
+        if abs(x - 60) < 14 or (abs(x) < 95 and y > -330):
+            continue
+        orte[rnd.randrange(4)].append((x, y, 0, rnd.random() * 6.3, rnd.uniform(0.9, 1.4)))
     # Straßenbäume entlang der Stadtblöcke
     for (cx, cy, bx, by) in A["stadt"].bloecke:
         if math.hypot(cx, cy) > 900:
@@ -593,13 +603,17 @@ def bauen():
     # Autos auf den Straßen
     am = [auto_mesh("Auto%d" % k, [M["lack"], M["glasdunkel"], M["reifen"], M["licht"]]) for k in range(1)][0]
     A["autos"] = []
-    for k in range(34):
-        spur = [(-1, -106.0, -1), (1, -118.0, 1)][k % 2]
-        o = viele("Fahrt%d" % k, am, [(0, 0, 0, 0, 1.0)], farben=[AUTOFARBEN[k % len(AUTOFARBEN)]], parent=welt)
-        A["autos"].append((o, "x", spur[1] + (2.7 if k % 4 > 1 else -2.7), spur[0], (k * 97) % 1100 - 550, 13 + (k * 7) % 5))
-    for k in range(14):
-        o = viele("FahrtN%d" % k, am, [(0, 0, 0, 0, 1.0)], farben=[AUTOFARBEN[(k * 5 + 2) % len(AUTOFARBEN)]], parent=welt)
-        A["autos"].append((o, "y", (-121.3 if k % 2 else -114.7) if k < 7 else (146.7 if k % 2 else 153.3), 1 if k % 2 else -1, (k * 83) % 700, 10 + (k * 5) % 4))
+    k = 0
+    for quer, r, v, n in ((-103.3, -1, 14, 9), (-108.7, -1, 12, 9), (-115.3, 1, 13, 9), (-120.7, 1, 15, 9)):
+        for i in range(n):
+            o = viele("Fahrt%d" % k, am, [(0, 0, 0, 0, 1.0)], farben=[AUTOFARBEN[(k * 7) % len(AUTOFARBEN)]], parent=welt)
+            A["autos"].append((o, "x", quer, r, i * 1400.0 / n + (k * 37) % 60, v))
+            k += 1
+    for quer, r, v, n in ((-121.3, -1, 11, 4), (-114.7, 1, 11, 4), (146.7, -1, 12, 4), (153.3, 1, 12, 4)):
+        for i in range(n):
+            o = viele("FahrtN%d" % k, am, [(0, 0, 0, 0, 1.0)], farben=[AUTOFARBEN[(k * 5 + 2) % len(AUTOFARBEN)]], parent=welt)
+            A["autos"].append((o, "y", quer, r, i * 800.0 / n + (k * 41) % 70, v))
+            k += 1
     # Spaziergänger
     A["draussen"] = [o for o in welt.children if o.name.startswith(("Baeume", "Fahrt"))]
     A["leute"] = Leute("Mensch", M["schwarz"], [([(44, 6, 0.1), (90, 18, 0.1), (143, 20, 0.1)], 1.3, k / 7, 1.0) for k in range(7)]
@@ -770,11 +784,13 @@ def bauen():
         ez.stange((4.3, -12.5 + 0.2 * h, 0.4 * h), (4.9, -12.5 + 0.2 * h, 0.4 * h), 0.04, 5, 3)
     ez.ob("Eimer", [M["alu"], M["farbe"], M["weiss"], M["holz"]], g)
     A["maler"] = objekt("Maler", person_mesh("MalerM", M["schwarz"], None, arme=(0.4, 2.35), helm=M["gelb"]), g)
-    A["maler2"] = objekt("Maler2", person_mesh("MalerM2", M["schwarz"], None, arme=(2.2, 0.5), helm=M["gelb"]), g, (2.4, -13.6, 0), (0, 0, math.radians(200)))
+    A["maler2"] = objekt("Maler2", person_mesh("MalerM2", M["schwarz"], None, arme=(2.2, 0.5), helm=M["gelb"]), g, (2.9, -12.9, 0), (0, 0, math.radians(205)))
     rz = Netz()
-    rz.stange((0, 0, 0), (0, 0.9, 0.95), 0.03, 6, 1)
-    rz.stange((-0.35, 0.95, 1.0), (0.35, 0.95, 1.0), 0.13, 12, 0)
-    A["rolle"] = rz.ob("Farbrolle", [M["farbe"], M["alu"]], g)
+    rz.stange((-0.4, 0, 0), (0.4, 0, 0), 0.14, 14, 0)
+    A["rolle"] = rz.ob("Farbrolle", [M["farbe"]], g)
+    rz = Netz()
+    rz.stange((0, 0, 0), (0, 0, 1), 0.03, 8, 0)
+    A["rollstange"] = rz.ob("Rollstange", [M["holz"]], g)
     # 5) Eiszapfen
     g = gruppe("eis", (54, 6, 0))
     A["eis"] = eiszapfen(M, g)
@@ -831,7 +847,7 @@ def bauen():
     zz2.gitter(lambda u, v: ((u - 0.5) * 15, -0.35 - 1.1 * (1 - v) ** 2 - 0.5 * math.sin(3 * u), (v - 1) * 21), 16, 16, 0)
     zz2.ob("Strafzettel", [M["zettel"]], g)
     kz2 = Netz()
-    kz2.quader(-4.2, 4.2, -1.2, 0.8, -1.0, 1.4, 0)
+    kz2.quader(-3.6, 3.6, -1.0, 0.8, -0.15, 1.9, 0)
     kz2.ob("KlebeKlammer", [M["rot"]], g)
     # 9) Müslischüssel → Museum
     g = gruppe("muesli", (BOWL[0], BOWL[1], 0))
@@ -1181,9 +1197,15 @@ def zustand(A, t):
             x = -5.6 + 7.6 * s
             A["malfarbe"].scale = (x + 7.5 + 0.3, 1, 1)
             hub = 0.5 + 0.5 * math.sin((t - ge) * 11)
-            A["maler"].location = (x - 0.1, -12.0, 0)
+            A["maler"].location = (x - 0.55, -12.35, 0)
             A["maler"].rotation_euler = (0, 0, math.pi)
-            A["rolle"].location = (x + 0.28, -11.65, 0.35 + 1.25 * hub)
+            A["maler"].scale = (1.12,) * 3
+            hand = Vector((x - 0.55 - 0.27 * 1.12, -12.35 + 0.40 * 1.12, 1.81 * 1.12))
+            kont = Vector((x, -10.82, 0.65 + 2.45 * hub))
+            A["rolle"].location = kont
+            d = kont - hand
+            A["rollstange"].location, A["rollstange"].scale = hand, (1, 1, d.length)
+            A["rollstange"].rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
             FAHRT["maler"].setze(K, t)
         A["arbeiter"].setze(t)
 
@@ -1206,7 +1228,7 @@ def zustand(A, t):
         an(A, "kern", "kreuz", "seile", "etagen", "autoturm")
         nr = len(A["autoringe"])
         hs = fertig_turm()
-        ende = W(10, "Autos") + 0.1
+        ende = W(10, "Autos") - 0.05
         for j in range(N_ET):
             if t > au + (ende - au) * (j + 0.4) / N_ET:
                 hs[j] = None
@@ -1286,7 +1308,7 @@ def zustand(A, t):
         for o in Q["museum"]:
             zeig(o, w >= 0.5)
         d = feder(anteil(t, mu + 0.17, mu + 0.5))
-        Q["museum"][1].location.z = 19.6 + 14 * (1 - d)
+        Q["museum"][1].location.z = 19.32 + 14 * (1 - d)
         Q["museum"][1].scale = (max(0.05, d),) * 3
         FAHRT[14].setze(K, t)
 
@@ -1329,7 +1351,7 @@ def museum_fertig(A):
         zeig(o, False)
     for o in A["muesli"]["museum"]:
         zeig(o, True)
-    A["muesli"]["museum"][1].location.z = 19.6
+    A["muesli"]["museum"][1].location.z = 19.32
     A["muesli"]["museum"][1].scale = (1, 1, 1)
 
 
@@ -1350,12 +1372,12 @@ def fahrten(T):
     FAHRT[6] = Fahrt((S(6), 58, 26, 165, (0, 0, 78), 27), (S(7), 74, 16, 200, (0, 0, 56), 27))
     FAHRT[7] = Fahrt((S(7), -14, 24, 138, (0, -5, 9), 26), (W(7, "ziehst") - 0.05, 6, 23, 130, (0, -3, 12), 26), (W(7, "oben", ende=True), 26, 10, 142, (0, 0, 76), 26), (S(8), 28, 9, 146, (0, 0, 77), 26))
     FAHRT[8] = Fahrt((S(8), -30, 14, 215, (0, 0, 50), 27), (W(8, "wird"), -8, 10, 200, (0, 0, 54), 27))
-    FAHRT["maler"] = Fahrt((W(8, "wird") - 0.12, -13, 7, 14.5, (-0.6, -11, 86.3), 25), (S(9), 2, 5, 12.6, (0.4, -11, 86.2), 25))
+    FAHRT["maler"] = Fahrt((W(8, "wird") - 0.12, -20, 4, 9.6, (-1.9, -11.2, 86.35), 25), (S(9), -4, 3, 8.6, (0.6, -11.2, 86.3), 25))
     FAHRT[9] = Fahrt((S(9), 6, 5, 262, (26, 0, 54), 27), (S(10), 16, 9, 250, (26, 0, 54), 27))
-    FAHRT[10] = Fahrt((S(10), -40, 1.6, 118, (0, 0, 34), 24), (W(10, "Luft"), -26, 4, 150, (0, 0, 44), 25), (W(10, "Autos"), 4, 12, 182, (0, 0, 52), 27), (S(11), 22, 14, 170, (0, 0, 54), 27))
+    FAHRT[10] = Fahrt((S(10), -40, 1.6, 118, (0, 0, 34), 24), (W(10, "Luft"), -26, 4, 150, (0, 0, 44), 25), (W(10, "12.000"), 2, 12, 178, (0, 0, 52), 27), (S(11), 14, 9, 78, (2, -10, 50), 27))
     FAHRT[11] = Fahrt((S(11), 2, 8, 170, (0, 0, 72), 27), (W(11, "Frauenkirche"), -10, 4, 285, (-36, 0, 60), 27), (S(12), -4, 3, 272, (-37, 0, 62), 27))
     FAHRT[12] = Fahrt((S(12), -8, 4, 84, (0, 0, 88), 28), (W(12, "dabei"), 3, 3, 76, (0, 0, 90), 28))
-    FAHRT["olympia"] = Fahrt((W(12, "dabei") - 0.1, 62, 17, 330, (-300, -30, 42), 26), (S(13), 48, 13, 300, (-350, -30, 52), 26))
+    FAHRT["olympia"] = Fahrt((W(12, "dabei") - 0.1, -20, 13, 372, (-408, 10, 82), 25), (S(13), -9, 9, 335, (-408, 10, 86), 25))
     FAHRT[13] = Fahrt((S(13), 26, 12, 120, (0, 0, 84), 27), (W(13, "nennst"), 14, 8, 92, (0, 0, 86), 27), (W(13, "kassierst"), 6, 4, 118, (0, 0, 72), 27), (S(14), 0, 3, 108, (1, 0, 66), 27))
     FAHRT[14] = Fahrt((S(14), 8, 15, 235, (30, -20, 40), 27), (W(14, "riesige"), 14, 20, 170, (50, -36, 20), 27), (W(14, "nennst"), 24, 34, 120, (60, -42, 14), 27), (S(15), 34, 40, 118, (60, -42, 14), 27))
     FAHRT[15] = Fahrt((S(15), 40, 24, 262, (20, -14, 38), 27), (W(15, "München"), 14, 11, 268, (24, -12, 46), 27), (S(16), 2, 6, 256, (25, -10, 48), 27))

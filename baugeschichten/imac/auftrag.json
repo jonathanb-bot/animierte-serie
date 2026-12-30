@@ -1,5 +1,5 @@
 {
- "id": "modell-p1",
+ "id": "modell-p2",
  "ordner": "modelle",
  "beschreibung": "Modellvideos probe: bmw elphi",
  "dateien": [
@@ -21,35 +21,36 @@
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_finger.png",
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_kakao.png",
   "baugeschichten/folge04-elbphilharmonie/bilder/elphi_preis.png",
-  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_rechnung.png"
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_rechnung.png",
+  "baugeschichten/folge04-elbphilharmonie/bilder/elphi_saal.png"
  ],
  "schritte": [
   {
    "art": "bilder",
    "skript": "film_bmw.py",
-   "aus": "probe_bmw_modell-p1",
+   "aus": "probe_bmw_modell-p2",
    "samples": 16,
    "neu": true,
-   "nur": "20,60,110,170,190,205,215,240,372,420,440,560,600,700,960,1010,1050,1140,1180,1195,1240,1260,1400,1430,1450,1490,1540,1600,1700,1730,1760,1800,1880,1910,1985,2010,2030,2100,2200,2270,2320,2340"
+   "nur": "372,990,1160,1185,1198,1350,1440,1455,1520,1590,1660,1700,1745,1860,1920,2030,2090,2190,2300"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "probe_bmw_modell-p1/klein/*.jpg"
+    "probe_bmw_modell-p2/klein/*.jpg"
    ]
   },
   {
    "art": "bilder",
    "skript": "film_elphi.py",
-   "aus": "probe_elphi_modell-p1",
+   "aus": "probe_elphi_modell-p2",
    "samples": 16,
    "neu": true,
-   "nur": "5,60,120,135,165,365,390,410,440,540,585,600,612,625,660,690,760,850,880,920,960,1000,1020,1050,1090,1120,1150,1170,1190,1230,1280,1330,1400,1440,1470,1500,1530,1570,1600,1640,1690,1730,1780,1800,1850,1930,1970,2010,2060,2100,2130,2160,2200,2250,2280,2310"
+   "nur": "395,412,575,590,600,615,850,905,955,1000,1015,1060,1085,1110,1220,1250,1300,1345,1385,1420,1450,1475,1500,1525,1560,1600,1665,1700,1740,1765,1785,1800,1830,1900,1960,2005,2065,2110,2125,2150,2245,2270,2300"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "probe_elphi_modell-p1/klein/*.jpg"
+    "probe_elphi_modell-p2/klein/*.jpg"
    ]
   }
  ]

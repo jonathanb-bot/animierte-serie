@@ -30,6 +30,10 @@ def schnitte(einst, stimme):
         return [(a, b, a + 0.12) for (a, b, _) in einst]
     zeilen = stimme["zeilen"]
     assert len(zeilen) == len(einst), "stimme.json passt nicht zu EINST"
+    if stimme.get("durchgehend"):       # am Stück gesprochen (ausrichten.py): Schnitt genau vor dem ersten Wort jeder Zeile
+        ende = stimme["dauer"] + stimme.get("nachlauf", ENDE_HALTEN)
+        an = [0.0] + [round(z["start"] - VORLAUF, 4) for z in zeilen[1:]] + [round(ende, 4)]
+        return [(an[k], an[k + 1], z["start"]) for k, z in enumerate(zeilen)]
     out, t = [], 0.0
     for k, z in enumerate(zeilen):
         d = VORLAUF + z["dauer"] + (ENDE_HALTEN if k == len(zeilen) - 1 else LUECKE)
@@ -37,6 +41,27 @@ def schnitte(einst, stimme):
         out.append((round(t, 4), round(t + d, 4), round(t + VORLAUF, 4)))
         t += d
     return out
+
+
+def t_wort(k, wort, einst, stimme, sch, n=1, ende=False):
+    """Zeit im Animationsplan, in der in Zeile k (ab 1) das Wort beginnt – damit ein Bildereignis genau auf dem Wort liegt.
+    Ohne Stimme: gleichmäßig nach der Stelle im Satz geschätzt."""
+    a0, b0, txt = einst[k - 1]
+    if not stimme:
+        ws = txt.replace("**", "").split()
+        i = next(i for i, w in enumerate(ws) if w.lower().strip("„“").startswith(wort.lower()))
+        return a0 + (b0 - a0) * (i + (1 if ende else 0)) / len(ws)
+    a, b, zs = sch[k - 1]
+    for (w0, w1, w) in stimme["zeilen"][k - 1]["woerter"]:
+        if w.lower().strip("„“").startswith(wort.lower()):
+            n -= 1
+            if n == 0:
+                return a0 + klemme01((zs + (w1 if ende else w0) - a) / (b - a)) * (b0 - a0)
+    raise KeyError("%s nicht in Zeile %d" % (wort, k))
+
+
+def klemme01(u):
+    return max(0.0, min(0.9999, u))
 
 
 def t_alt(t, einst, sch):
