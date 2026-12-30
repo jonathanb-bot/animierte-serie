@@ -274,3 +274,17 @@ und `blender/film_elphi.py` (Stil @stherline350), Bausteine `blender/modellwelt.
   damit eine Stimme später ohne neuen Schnitt dazukann.
 - **Farbwerte wie im Vorbild:** Helligkeit 0,69–0,87, Sättigung 0,20–0,35 (heller und zarter als die Figuren-Geschichten; `farbcheck.py` meldet dort „NICHT OK“, das gilt hier nicht).
 - **Arbeitsweise:** `TROCKEN=1` rechnet alle Szenen ohne Rendern durch (findet Programmfehler), danach Probebilder auf dem iMac (rund 1 s je Bild), dann ganz.
+
+## 12. Was Figuren-Folgen lebendiger macht (gelernt beim Museum, Fassung 3, 30.12.)
+
+- **Einstieg:** erstes Bild = das ganze Bauwerk mit seinem Ort (Paris mit Eiffelturm), dann ein Sturzflug bis zu dir; auf dem ersten Schlüsselwort bist du groß im Bild.
+  Bewegungsunschärfe nur bei solchen schnellen Flügen (`film_museum.bewegungsunschaerfe`).
+- **Ein Satz, zwei Bilder:** Wird ein Satz länger als etwa 3,5 s, wird auf einem Wort geschnitten („Klo“, „Torte“, „Mitten in Paris“, „drinnen“). Schnitt 0,06–0,1 s vor dem Wort.
+- **Bildwitz wörtlich nehmen:** Was der Text vergleicht oder schimpft, steht als Gegenstand im Bild und bekommt eine Eigenheit: die Aubergine trägt den Schnurrbart vom Chef,
+  das „Klo an der Fassade“ hängt wirklich da und steht später als „KUNST“ auf dem Sockel (Rückkehr eines Witzes).
+- **Orientierung in Totalen:** Fähnchen „DU“ und „DIE ANDEREN“ (`figuren2d.pin`), immer gleich groß im Bild.
+- **Gezeichnet statt 3D:** kleine Dinge nah an Figuren (Werkzeug, Tropfen, Brocken, Schilder) als flache Zeichnung mit dunkler Linie (`figuren2d.mesh2d`, `tropfen2d`); 3D-Kugeln und
+  Kästen daneben sehen fremd aus.
+- **Schluss:** Knopf FOLGEN springt auf „folg“ hoch und wird zu GEFOLGT ✓ (`figuren2d.knopf_folgen` / `knopf_setzen`; in Modellvideos `schrift.json` → „knopf“).
+- **Vorschau ohne iMac:** `SCHNELL=1 SKALA=0.25 SAMPLES=2` rendert im Container rund 13 s je Bild (sonst fast 3 min), reicht für Bildaufbau und Anschnitte.
+- **Wasserrohr, Explosion, Lärm:** immer mit Wurfbahnen (viele Teile, Zufall je Teil), nie eine Reihe gleicher Tropfen.

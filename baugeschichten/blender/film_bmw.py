@@ -953,7 +953,8 @@ def studio(M, g):
     # Chef mit Hut und roter Krawatte
     b = S["chef"] = leer("Chef", g, (0, -44, 0.45), (0, 0, math.pi))
     b.scale = (4.6,) * 3
-    objekt("ChefM", person_mesh("ChefMesh", M["schwarz"], None), b)
+    S["chef_m"] = objekt("ChefM", person_mesh("ChefMesh", M["schwarz"], None), b)
+    S["chef_netze"] = (S["chef_m"].data, person_mesh("ChefJubel", M["schwarz"], None, arme=(2.7, 2.7)))      # ruhig, Arme hoch
     hz = Netz()
     hz.zylinder(0, 0, 0.27, 1.76, 1.79, 20, 0, 0, 0)
     hz.zylinder(0, 0, 0.16, 1.79, 2.1, 20, 0, 0)
@@ -964,7 +965,7 @@ def studio(M, g):
     tz.ob("Krawatte", [M["rot"]], b)
     koffer = Netz()
     koffer.quader(-0.62, -0.28, -0.08, 0.08, 0.0, 0.3, 0)
-    koffer.ob("Koffer", [M["holzdunkel"]], b)
+    S["koffer"] = koffer.ob("Koffer", [M["holzdunkel"]], b)
     return S
 
 
@@ -1036,7 +1037,7 @@ def zustand(A, t):
     A["g"]["logos"].scale = (1, 1, 1)
     for k, o in enumerate(A["kabinen"]):
         ph = (t * 0.33 + k * 0.27) % 2.0
-        o.location.z = 1.5 + 86 * glatt(ph if ph < 1 else 2 - ph)
+        o.location.z = 1.5 + 86 * glatt(ph if ph < 1 else 2 - ph) if not S(7) <= t < S(10) else -90.0      # beim Hochziehen der Etagen keine Kabinen im Weg
     for k, (o, s) in enumerate(A["flammen"]):
         o.scale = (s * (1 + 0.07 * math.sin(t * 13 + k)), s * (1 + 0.07 * math.sin(t * 11 + 2 * k)), s * (1 + 0.16 * math.sin(t * 17 + k * 1.7) + 0.06 * math.sin(t * 29)))
     farbe_dach(0.0)
@@ -1122,7 +1123,11 @@ def zustand(A, t):
         c = Q["chef"]
         irre = anteil(t, S(4), W(4, "irre", ende=True))
         nein = math.sin((t - S(4)) * 11) * (0.5 if irre < 1 else 0.0)
-        huepf = abs(math.sin((t - ja) * 9)) * 1.6 if t > ja - 0.05 else 0
+        jubelt = t > ja - 0.05
+        huepf = abs(math.sin((t - ja) * 10)) * 0.8 if jubelt else 0          # „Ja“: Arme hoch und hüpfen, der Koffer bleibt stehen
+        Q["chef_m"].data = Q["chef_netze"][1 if jubelt else 0]
+        Q["koffer"].location.z = -huepf / 4.6
+        Q["hut"].location.z = 0.10 * abs(math.sin((t - ja) * 10 - 0.5)) if jubelt else 0.0
         c.location = (0.5, -43.5, 0.45 + huepf)
         dreh = mischen(math.radians(6), math.radians(184), glatt(anteil(t, b0 - 0.9, b0 - 0.3)) * (1 - glatt(anteil(t, ja - 0.55, ja - 0.1))))
         c.rotation_euler = (0, 0, dreh + (nein * 0.6 if irre < 1 else 0))

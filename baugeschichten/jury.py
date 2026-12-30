@@ -19,9 +19,11 @@ import concurrent.futures as cf
 import itertools
 import json
 import os
+import queue
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -35,25 +37,43 @@ SCHL = [os.environ["GEMINI_API_KEY_%d" % n] for n in (7, 6, 5, 4, 3, 2) if os.en
 _z = itertools.count()
 
 
-def frage(teile, schema, temp=0.4, versuche=10, zeit=170):
-    """Eine Anfrage an Gemini (nur Text-/Video-Verstehen, kein Sprach-Kontingent); wechselt Schlüssel und Modell bei Überlast."""
-    inhalt = {"contents": [{"parts": [t if isinstance(t, dict) else {"text": t} for t in teile]}],
-              "generationConfig": {"temperature": temp, "responseMimeType": "application/json", "responseSchema": schema}}
-    letzte = ""
-    for v in range(versuche):
+def frage(teile, schema, temp=0.4, versuche=8, zeit=170, nachschub=70, schluss=420):
+    """Eine Anfrage an Gemini (nur Text-/Video-Verstehen, kein Sprach-Kontingent). Kommt nach „nachschub“ Sekunden keine Antwort, geht dieselbe
+    Frage zusätzlich an einen anderen Schlüssel und ein anderes Modell; die erste Antwort zählt (30.12.: Google ließ einzelne Anfragen minutenlang hängen)."""
+    inhalt = json.dumps({"contents": [{"parts": [t if isinstance(t, dict) else {"text": t} for t in teile]}],
+                         "generationConfig": {"temperature": temp, "responseMimeType": "application/json", "responseSchema": schema}}).encode()
+    post = queue.Queue()
+
+    def eine(v):
         n = next(_z)
-        k, m = SCHL[n % len(SCHL)], MODELLE[(v // 2) % len(MODELLE)]
+        k, m = SCHL[n % len(SCHL)], MODELLE[v % len(MODELLE)]
         try:
-            r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s" % (m, k),
-                                       data=json.dumps(inhalt).encode(), headers={"Content-Type": "application/json"})
+            r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s" % (m, k), data=inhalt, headers={"Content-Type": "application/json"})
             d = json.load(urllib.request.urlopen(r, timeout=zeit))
-            return json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))
+            post.put((True, json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))))
         except urllib.error.HTTPError as e:
-            letzte = "%d %s" % (e.code, e.read().decode(errors="replace")[:140].replace(k, "***").replace("\n", " "))
-            time.sleep(3)
-        except Exception as e:
-            letzte = repr(e)[:140]
-            time.sleep(3)
+            post.put((False, "%s %d %s" % (m, e.code, e.read().decode(errors="replace")[:140].replace(k, "***").replace("\n", " "))))
+        except Exception as e:  # noqa: BLE001
+            post.put((False, m + " " + repr(e)[:140]))
+
+    t0, offen, v, letzte = time.time(), 0, 0, "keine Antwort"
+    while time.time() - t0 < schluss:
+        if v < versuche and (offen == 0 or time.time() - start > nachschub):
+            threading.Thread(target=eine, args=(v,), daemon=True).start()
+            start, offen, v = time.time(), offen + 1, v + 1
+        try:
+            gut, x = post.get(timeout=2)
+        except queue.Empty:
+            if offen == 0 and v >= versuche:
+                break
+            continue
+        offen -= 1
+        if gut:
+            return x
+        letzte = x
+        time.sleep(2)
+        if offen == 0 and v >= versuche:
+            break
     raise RuntimeError(letzte)
 
 
@@ -175,7 +195,7 @@ def gegenprobe(video, kl, p, texte, dauer):
         t.append("Text des Videos mit Zeiten:\n" + texte)
     t += [bild_teil(video, z - 0.4), bild_teil(video, z), bild_teil(video, z + 0.4), video_teil(aus, 6)]
     try:
-        return dict(p, **{"probe": frage(t, PROBE, 0.2, versuche=6)})
+        return dict(p, **{"probe": frage(t, PROBE, 0.2, versuche=5, zeit=100, nachschub=35, schluss=200)})
     except Exception as e:
         return dict(p, probe=dict(stimmt=None, sicherheit=0, schwere=p["schwere"], begruendung="Gegenprobe ausgefallen: " + str(e)[:80]))
     finally:
@@ -273,6 +293,7 @@ def main():
         for r, f in fu.items():
             try:
                 U[r] = f.result()
+                print("  Prüfer %-10s %s Punkte  (%.0f s)" % (r, U[r] and U[r]["note"], time.time() - t0), file=sys.stderr, flush=True)
             except Exception as e:
                 print("Prüfer %s ausgefallen: %s" % (r, str(e)[:100]), flush=True)
         U = {r: u for r, u in U.items() if u}
