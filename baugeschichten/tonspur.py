@@ -20,6 +20,7 @@ sys.path.insert(0, str(WURZEL / "block"))
 import takt  # noqa: E402
 
 ABSTAND = 18.0   # LU, Stimme lauter als die Musik (Jonathan 30.12.: „aber leise“)
+SPITZE_MAX = 10 ** (-0.5 / 20)   # höchste echte Spitze −0,5 dBTP, damit beim Packen (AAC) nichts übersteuert
 
 FOLGEN = {"museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/folge01-museum"),
           "zebraschiff": ("baugeschichten/blender/film_zebraschiff.py", "baugeschichten/folge02-zebraschiff")}
@@ -28,7 +29,7 @@ FOLGEN = {"museum": ("baugeschichten/blender/film_museum.py", "baugeschichten/fo
 def einst_laden(pfad):
     baum = ast.parse(open(WURZEL / pfad).read())
     for k in baum.body:
-        if isinstance(k, ast.Assign) and getattr(k.targets[0], "id", "") == "EINST":
+        if isinstance(k, ast.Assign) and getattr(k.targets[0], "id", "") in ("EINST", "EINST_PLAN"):
             return ast.literal_eval(k.value)
     raise RuntimeError("EINST nicht gefunden")
 
@@ -78,11 +79,12 @@ def mit_musik(spur_pfad):
     rest = int(1.2 * sr)
     bett[-rest:] *= np.linspace(1, 0, rest)[:, None]
     mix = st[:, None] + bett * g
-    spitze = float(np.abs(mix).max())
-    if spitze > 0.96:      # nur gleichmäßig leiser (ein Faktor für das ganze Video), kein Begrenzer (#41)
-        print("Spitze %.2f → ganze Mischung gleichmäßig %.1f dB leiser" % (spitze, 20 * np.log10(0.96 / spitze)))
-        mix *= 0.96 / spitze
-        spitze = 0.96
+    from scipy.signal import resample_poly
+    spitze = float(np.abs(resample_poly(mix, 4, 1, axis=0)).max())          # echte Spitze zwischen den Abtastwerten (True Peak)
+    if spitze > SPITZE_MAX:      # nur gleichmäßig leiser (ein Faktor für das ganze Video), kein Begrenzer (#41)
+        print("Spitze %.2f → ganze Mischung gleichmäßig %.1f dB leiser" % (spitze, 20 * np.log10(SPITZE_MAX / spitze)))
+        mix *= SPITZE_MAX / spitze
+        spitze = SPITZE_MAX
     ziel = Path(spur_pfad).with_name("ton_fertig.flac")
     sf.write(str(ziel), mix, sr, subtype="PCM_24")
     print("Mit Musik: Song %.1f LU unter der Stimme, Spitze %.2f → %s" % (lufs(np.stack([st, st], 1)) - lufs(bett * g), spitze, ziel.relative_to(WURZEL)))
