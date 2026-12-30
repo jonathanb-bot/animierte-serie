@@ -17,6 +17,18 @@ mindestens zwei Quellen geprüft und in `folgen.json` eingetragen. Figuren und H
 | 9 | **Römischer „schmutziger“ Hafenbeton** | Beton mit Vulkanasche und Kalkklumpen, Risse heilen sich selbst | glatter, sauberer Beton zerbröselt im Meerwasser | Riss füllt sich mit weißen Kristallen |
 | 10 | **Schiene mit Lücken** (erledigt, 29.12.) | Dehnungslücken | lückenlose Schiene verbiegt sich in der Hitze | Schiene als Schlange |
 
+## Nächste Kandidaten (Fakten geprüft 30.12.)
+
+**A. Der schiefe Turm von Pisa** (passt für beide Macharten; Kette „Doch … Also …“ schreibt sich von selbst)
+- Baubeginn 1173, ab 1178 sackt er ab: zu flaches Fundament, weicher Boden. Krieg (u. a. gegen Genua), fast 100 Jahre Baustopp – in der Zeit wurde der Boden fester.
+- Danach bauten sie die oberen Etagen auf einer Seite höher, damit es gerade aussieht: Der Turm ist deshalb krumm wie eine Banane. Das Extra-Gewicht ließ ihn noch weiter kippen.
+- 1990 gesperrt (5,5°). 600 Tonnen Blei auf die hohe Seite, dann 38 m³ Erde unter der hohen Seite herausgeholt: 45 cm zurück, heute 3,97°.
+- Quellen: [Wikipedia](https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa), [History.com](https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean), [NOVA/PBS](https://www.pbs.org/wgbh/nova/pisa/interventions.html). Höhe beim ersten Stopp: Quellen schwanken (zweite bis vierte Etage) → „nach ein paar Etagen“ sagen.
+- Vergleichs-Bilder: Banane, Hochzeitstorte auf Pudding, Bierdeckel unterm Tischbein, Bleibarren wie Hanteln. Schluss: „Glückwunsch, du hast gerade den berühmtesten Baufehler der Welt entworfen.“
+
+**B. Sagrada Família** (Barcelona, aktuell: am 20.02.2026 kam das Kreuz auf den Hauptturm, 172,5 m, höchste Kirche der Welt; Segnung am 10.06.2026, innen bis 2028, weiter gebaut wird noch rund zehn Jahre)
+- Quellen: [Vatican News](https://www.vaticannews.va/en/church/news/2026-02/basilica-sagrada-familia-cross-completed-tower-of-jesus-christ.print.html), [Domus](https://www.domusweb.it/en/news/gallery/2026/03/02/sagrada-familia-completed-world-tallest-church.amp.html). Das Hängemodell (Schnüre mit Säckchen, auf dem Kopf) noch mit zwei Quellen belegen, bevor es in den Text kommt.
+
 ---
 
 # Militärtechnik mit Konkurrenz (Jonathan 30.12.: „auch sowas wie Militärtechniken machen, auch so mit Konkurrenz, aber auch anderen Stimmen“)
@@ -27,7 +39,7 @@ Gleiches Muster wie oben: **zwei Leute, ein Auftrag, zwei Lösungen. Die absurde
 - Tricks, Tarnung, Bauen, Täuschen – keine Anleitung zu Waffen. Zielgruppe Teens ab 13 (#68).
 - Fakt mit zwei Quellen; was erfunden ist (Rivale, Wette), steht in der Beschreibung. Umstrittenes ehrlich sagen.
 - Echte Personen nicht als Comicfigur mit erfundenen Sätzen; überlieferte Zitate nur als überliefert.
-- **Jede Folge neue Stimmen:** anderer Erzähler und andere Figurenstimmen als in der Folge davor.
+- **Stimmen (geändert 30.12.):** Erzähler ist immer Stimme 2 „Kumpel“, jede andere Person bekommt eine eigene Stimme (`sprechweise.md`).
 
 | Rang | Idee | Die absurde Lösung | Die „perfekte“ der Konkurrenz | Echter Fakt | Bilder, die tragen |
 |---|---|---|---|---|---|
