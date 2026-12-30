@@ -4,7 +4,7 @@ import bpy, bmesh, math, random, os
 import numpy as np
 from mathutils import Vector, Matrix, noise
 from werkzeug import (F, N, L, neues_mat, pbr, emission, leer, obj_aus_bm, obj_aus_daten, bm_box, bm_zyl, bm_rohr, bm_kugel, bm_ico, bm_torus,
-                      bm_lathe, text, coll, AKTIV, sammlung, dunst)
+                      bm_lathe, text, coll, AKTIV, sammlung, dunst, DUNST)
 import welt_paris as WP
 from welt_paris import _teil, _verschiebe, _dreh
 
@@ -282,7 +282,23 @@ def mat_meer():
     L(nt, cs.outputs[2], ton.inputs[6])
     ton.inputs[7].default_value = F("#8b9ca8")
     L(nt, dunst(nt, ton.outputs[2], start=180, ende=1700, staerke=0.75, farbe="#7fa8d6"), p.inputs['Base Color'])
-    L(nt, p.outputs[0], out.inputs[0])
+    # Ferne: Wasser geht weich in eine feste Horizontfarbe über. Sonst spiegelt es dort fast weiß und der Horizont wirkt wie eine helle Kante.
+    cam = N(nt, 'ShaderNodeCameraData')
+    fern = N(nt, 'ShaderNodeMapRange', _interpolation_type='SMOOTHSTEP')
+    for k, v in (('From Min', 260.0), ('From Max', 2400.0), ('To Min', 0.0), ('To Max', 0.9)):
+        fern.inputs[k].default_value = v
+    L(nt, cam.outputs['View Distance'], fern.inputs['Value'])
+    hf = N(nt, 'ShaderNodeMix', _data_type='RGBA')          # Farbe in Eingang 7: wird mit dem Himmel umgestellt (DUNST)
+    hf.inputs['Factor'].default_value = 1.0
+    hf.inputs[7].default_value = F("#6f9bd2")
+    DUNST.append(hf)
+    he = N(nt, 'ShaderNodeEmission', Strength=1.0)
+    L(nt, hf.outputs[2], he.inputs[0])
+    hm = N(nt, 'ShaderNodeMixShader')
+    L(nt, fern.outputs['Result'], hm.inputs['Fac'])
+    L(nt, p.outputs[0], hm.inputs[1])
+    L(nt, he.outputs[0], hm.inputs[2])
+    L(nt, hm.outputs[0], out.inputs[0])
     return m
 
 
