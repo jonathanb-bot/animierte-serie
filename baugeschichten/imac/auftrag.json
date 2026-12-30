@@ -1,7 +1,7 @@
 {
- "id": "zebra-voll2",
+ "id": "zebra-v2b",
  "ordner": "zebraschiff",
- "beschreibung": "Folge 2 „Das Zebra-Schiff“ Fassung 2: alle Funde aus der Detailkontrolle (runde Schornsteine, Bullaugen, Muster rast bis zum Bug, Untertitel-Höhen), ganzer Film, Untertitel, Video, Kontaktbögen.",
+ "beschreibung": "Folge 2 „Das Zebra-Schiff“ Fassung 2: Untertitel mit den neuen Höhen und Video neu zusammensetzen (Bilder aus voll2 bleiben).",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/figuren2d.py",
@@ -15,15 +15,6 @@
  ],
  "schritte": [
   {
-   "art": "bilder",
-   "skript": "film_zebraschiff.py",
-   "aus": "voll2",
-   "samples": 16,
-   "von": 1,
-   "bis": 2333,
-   "teil": 300
-  },
-  {
    "art": "untertitel",
    "skript": "film_zebraschiff.py",
    "aus": "voll2"
@@ -31,20 +22,14 @@
   {
    "art": "video",
    "aus": "voll2",
-   "datei": "zebra_v2.mp4",
+   "datei": "zebra_v2b.mp4",
    "untertitel": true,
    "ton": "ton_fertig.flac"
   },
   {
-   "art": "bogen",
-   "aus": "voll2",
-   "jede_sekunde": true
-  },
-  {
    "art": "hochladen",
    "dateien": [
-    "zebra_v2.mp4",
-    "zebra-voll2_bogen_*.jpg"
+    "zebra_v2b.mp4"
    ]
   }
  ]
