@@ -367,7 +367,7 @@ class Film:
             boxen = []
             n = max(2, int((b - a) / 0.2) + 1)
             for k in range(n):
-                self.stelle(A, a + (b - a) * k / (n - 1) - (0.001 if k == n - 1 else 0.0))
+                self.stelle(A, a + (b - a) * k / (n - 1) - (min(0.05, (b - a) / 3) if k == n - 1 else 0.0))          # letzte 0,05 s nicht: dort ist oft schon der nächste Schnitt
                 update()
                 for f in A["fig"].values():
                     if getattr(f, "_soll", False):

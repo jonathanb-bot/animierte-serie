@@ -866,6 +866,9 @@ def hindernisse(A):
     h += [A["knall"].g, A["ziel"].jetzt, A["ziel"].gleich]
     if not bpy.data.collections["Hafen"].hide_render:
         h += [o for o in A["hafen"].schild.children if "Tafel" in o.name]
+    at = A["atelier"]
+    if not bpy.data.collections["Atelier"].hide_render and any(not o.hide_render for o in at.pfeile["echt"].children):
+        h += [o for o in at.g.children if o.name.startswith("AMeerP")]          # Blick von oben: der ganze Drehteller bleibt frei
     return h
 
 
