@@ -1271,6 +1271,21 @@ def PAL_PODEST_Z():
     return W.PAL_PODEST
 
 
+def titelbild(A):
+    """Titelbild (Cover): lila Chef gegen dich, dazwischen hängt das Klo am Rohr. Schrift kommt mit baugeschichten/titelbild.py („MEIN KLO?!“)."""
+    zustand(A, PLAN[20][0] + 0.1)
+    K = A["kam"]
+    K.setze((13.60, 5.15, 1.02), (13.60, 9.1, 1.62), 21.5, 4.5, 4.0)
+    chef = figur(A, "chef", (12.96, 9.0, 0), K, "schreien", 0.35, mund_offen=1.0, arm_l=(2.75, 0.05), arm_r=(0.25, 0.35), haende=("zeigen", "faust"))
+    chef.kopf_farbe("#a86ac0")
+    figur(A, "du", (14.26, 9.1, 0), K, "verschmitzt", -0.35, arm_r=(0.45, 1.5), arm_l=(0.25, 0.35), haende=("faust", "offen"))
+    zeige(A["klo"], True)
+    A["klo"].location, A["klo"].scale = (13.62, 10.4, 2.48), (0.68, 0.68, 0.68)
+    A["klo"].rotation_euler = (0, 0.10, 0)
+    SOLL[A["klo_bogen"]] = True
+    papier_setzen(A["papier"], A["papier2"], 0.35)
+
+
 # ======================= Untertitel-Bilder =======================
 # Mitte der Zeile, Anteil von oben; 0,70 wie im Vorbild. Nie tiefer als 0,765: Das untere Fünftel verdecken TikTok und Reels mit
 # Text und Knöpfen (taeglich/MASTER.md Abschnitt 5, gefunden 30.12. vor dem Posten von Folge 1).
@@ -1525,6 +1540,17 @@ def main():
         if not os.environ.get("UT_FEST"):
             untertitel_hoehen()
         untertitel_rendern()
+        return
+    if args and args[0] == "titel":          # Rohbild für das Cover → AUS/titel_roh.png
+        sc, A = bauen()
+        titelbild(A)
+        SOLL.clear()
+        titelbild(A)
+        anwenden(A)
+        os.makedirs(AUS, exist_ok=True)
+        sc.render.filepath = os.path.join(AUS, "titel_roh.png")
+        bpy.ops.render.render(write_still=True)
+        print("BILD titel", flush=True)
         return
     von = int(args[0]) if len(args) > 0 else 1
     bis = int(args[1]) if len(args) > 1 else int(round(DAUER_NEU * FPS))
