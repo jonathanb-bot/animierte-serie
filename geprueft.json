@@ -2766,6 +2766,12 @@
    "bild_s": 72.23,
    "ton_s": 72.23,
    "lufs": -15.3
+  },
+  "taeglich/baugeschichte-bau02.mp4": {
+   "ok": true,
+   "bild_s": 77.77,
+   "ton_s": 77.76,
+   "lufs": -15.5
   }
  },
  "serien": {
@@ -3342,6 +3348,10 @@
   "baugeschichte-bau01": {
    "titel": "Warum dieses Museum alle Rohre außen trägt",
    "datei": "taeglich/baugeschichte-bau01.mp4"
+  },
+  "baugeschichte-bau02": {
+   "titel": "Warum dieses Kriegsschiff wie ein Zebra aussieht",
+   "datei": "taeglich/baugeschichte-bau02.mp4"
   }
  },
  "taeglich_staffeln": {
