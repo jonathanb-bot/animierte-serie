@@ -1,7 +1,7 @@
 {
- "id": "zebra-voll1",
+ "id": "zebra-voll2",
  "ordner": "zebraschiff",
- "beschreibung": "Folge 2 „Das Zebra-Schiff“: ganzer Film (2333 Bilder, 16 Samples), Untertitel, Video mit fertigem Ton (Stimme + fester Song), Kontaktbögen jede Sekunde.",
+ "beschreibung": "Folge 2 „Das Zebra-Schiff“ Fassung 2: alle Funde aus der Detailkontrolle (runde Schornsteine, Bullaugen, Muster rast bis zum Bug, Untertitel-Höhen), ganzer Film, Untertitel, Video, Kontaktbögen.",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/figuren2d.py",
@@ -17,7 +17,7 @@
   {
    "art": "bilder",
    "skript": "film_zebraschiff.py",
-   "aus": "voll1",
+   "aus": "voll2",
    "samples": 16,
    "von": 1,
    "bis": 2333,
@@ -26,25 +26,25 @@
   {
    "art": "untertitel",
    "skript": "film_zebraschiff.py",
-   "aus": "voll1"
+   "aus": "voll2"
   },
   {
    "art": "video",
-   "aus": "voll1",
-   "datei": "zebra_v1.mp4",
+   "aus": "voll2",
+   "datei": "zebra_v2.mp4",
    "untertitel": true,
    "ton": "ton_fertig.flac"
   },
   {
    "art": "bogen",
-   "aus": "voll1",
+   "aus": "voll2",
    "jede_sekunde": true
   },
   {
    "art": "hochladen",
    "dateien": [
-    "zebra_v1.mp4",
-    "zebra-voll1_bogen_*.jpg"
+    "zebra_v2.mp4",
+    "zebra-voll2_bogen_*.jpg"
    ]
   }
  ]

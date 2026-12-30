@@ -66,6 +66,7 @@ def bauen():
     A["meer"] = W.Meer()
     AKTIV["coll"] = sammlung("Hafen")
     A["hafen"] = W.Hafen()
+    A["wimpel"] = [(o, sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)) for o in A["hafen"].g.children if o.name.startswith("Wimpel")]
     AKTIV["coll"] = sammlung("SchiffDu")
     A["du_s"] = W.Schiff("SchiffDu", W.M["muster"])
     A["bug_du"] = W.Bugwelle("BugDu", A["du_s"].g)
@@ -208,6 +209,8 @@ def requisiten_aus(A):
     zeige(A["bug_riv"].g, False)
     zeige(A["uw"].g, True)
     zeige(A["blasen"].g, True)
+    for o, _ in A["wimpel"]:
+        SOLL[o] = False
 
 
 def an(x):
@@ -417,10 +420,10 @@ def zustand(A, t):
         Li.richtung(KAI)
         kreuz = w(7)
         meer.setze(t, (10, 40), 0.16)
-        zug = glatt(anteil(s, kreuz - 0.1, d + 0.15))
+        zug = anteil(s, kreuz - 0.08, d - 0.12)          # das Brett saust am Rumpf entlang, das Muster hinterher bis zum Bug
         x0 = mischen(-0.6, 5.2, anteil(s, 0.0, kreuz))
-        x = mischen(x0, 27.5, zug ** 1.15)
-        hafen_ruhe(A, t, (x + 1.05 + W.SCHIFF_L / 2) / W.SCHIFF_L, 2)
+        x = mischen(x0, 31.0, zug ** 1.25)
+        hafen_ruhe(A, t, (x + 1.05 + W.SCHIFF_L / 2) / W.SCHIFF_L + 0.1 * zug ** 4, 2)
         p = brett_an(A, "brett", S_du, x, 1.05, -1, t)
         farben = [1, 0, 3, 2]
         zeiten = [w(2), w(3), w(4), w(6)]
@@ -431,7 +434,7 @@ def zustand(A, t):
         schnell = 5.0 if s < kreuz else 13.0
         kz = 2.42 + 0.62 * math.sin(s * schnell)
         kon = bordwand(S_du, x + 0.95, kz + 2.75, -1, 0.1)
-        flug(K, p + Vector((-1.9, -4.3, 0.55)), p + Vector((0.2, 0, 1.3)), (-60.0, -36.5, 9.0), (-13.5, 5.7, 7.6), glatt(anteil(s, kreuz - 0.3, kreuz + 0.55)) * 0.985 + 0.015 * u, 24, 19)
+        flug(K, p + Vector((-1.9, -4.3, 0.55)), p + Vector((0.2, 0, 1.3)), (49.5, -25.5, 5.6), (17.5, 5.0, 6.6), glatt(anteil(s, kreuz - 0.3, kreuz + 0.55)) * 0.985 + 0.015 * u, 24, 19)
         du = figur(A, "du", p + Vector((-0.1, 0, 0)), K, "freude" if s > kreuz else "lachen", 0.5, huepf=0.05 * abs(math.sin(s * 9)), arm_r=(1.4 + 0.5 * math.sin(s * 8), 0.6), haende=("faust", "offen"))
         haelt_roller(A, du, 1, kon, p + Vector((0.36, 0, 1.12 + 0.22 * math.sin(s * schnell))), farben[ff])
         eimer_x = {1: -1.34, 0: -0.88, 3: 0.92, 2: 1.38}
@@ -443,7 +446,10 @@ def zustand(A, t):
             else:
                 weit_ = (K.pos - p).length
                 sp.setze(s, kon + Vector((0.4 * (k - 1.5), -0.3, 0)), 2.0 + 0.06 * weit_, 4.5 + 0.05 * weit_, 0.8, gross=0.8 + 0.07 * max(0.0, weit_ - 4.5), zug=(-4.0, 0, 0))
-        menge(A, [(-30.5, -5.0, 0), (-28.0, -6.2, 0), (-12.0, -5.0, 0), (-10.0, -6.4, 0), (-33.5, -7.5, 0), (-8.0, -4.6, 0)], K, t, 0.6)
+        for o, m_ in A["wimpel"]:          # Kamera fliegt durch die Wimpelkette: nahe Wimpel aus, sonst blitzt ein Dreieck auf
+            if (m_ - K.pos).length < 9.0:
+                SOLL[o] = True
+        menge(A, [(30.5, -5.0, 0), (28.0, -6.2, 0), (14.0, -5.0, 0), (16.0, -6.4, 0), (33.5, -7.5, 0), (40.0, -4.6, 0), (42.0, -6.0, 0)], K, t, 0.6)
 
     elif i == 8:   # ---- Der Admiral kommt, sein Gesicht wird lila ----
         szenen(ALLE, ("Meer", "Hafen", "Requisiten", "Menge", "Figuren"))
@@ -598,7 +604,8 @@ def zustand(A, t):
             gr = federn(s, t0, 0.22, 0.5) * (1 - glatt(anteil(s, 1.35, 1.6)))
             if gr > 0:
                 an(A["knall"])
-                A["knall"].setze(treff + Vector((-1.15, -2.0, 2.9)), K, 1.55 * gr)
+                stern = treff + Vector((-1.15, -2.0, 2.9))
+                A["knall"].setze(K.pos.lerp(stern, 0.42), K, 1.55 * 0.42 * gr)          # nah an der Kamera, damit kein Tropfen davor fliegt
         xr = xl + 0.9
         deck = S_riv.punkt((xr, S_riv.wand(xr, 5.6, -1) + 0.8, S_riv.dh((xr + 36) / 72) - 0.55))
         nass = s > 0.75

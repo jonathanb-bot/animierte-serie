@@ -855,7 +855,7 @@ class Hafen:
             l = WP.laterne("HLat%d" % i, x, -13.5)
             l.parent = g
         self.kraene = []
-        for (x, y, d) in ((-74.0, -27, 3.6), (52.0, -19, 1.25)):
+        for (x, y, d) in ((-74.0, -27, 3.6), (84.0, -24, 1.25)):
             k = WP.Kran("HKran%d" % len(self.kraene), x, y, 30, 30, d)
             k.g.scale = (0.72, 0.72, 0.72)
             k.g.parent = g
