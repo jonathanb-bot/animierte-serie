@@ -274,7 +274,13 @@ und `blender/film_elphi.py` (Stil @stherline350), Bausteine `blender/modellwelt.
 - **Ohne Stimme:** Untertitel laufen im Sprechtempo, der Song leise allein (−23 LUFS, `tonspur.py musik <sekunden> <ziel>`). Die Wortzeiten kommen aus einer Probeaufnahme,
   damit eine Stimme später ohne neuen Schnitt dazukann.
 - **Farbwerte wie im Vorbild:** Helligkeit 0,69–0,87, Sättigung 0,20–0,35 (heller und zarter als die Figuren-Geschichten; `farbcheck.py` meldet dort „NICHT OK“, das gilt hier nicht).
-- **Arbeitsweise:** `TROCKEN=1` rechnet alle Szenen ohne Rendern durch (findet Programmfehler), danach Probebilder auf dem iMac (rund 1 s je Bild), dann ganz.
+- **Arbeitsweise:** `TROCKEN=1` rechnet alle Szenen ohne Rendern durch (findet Programmfehler), danach Probebilder im Container (`werkzeug/probe.sh film_bmw <ordner> 0.4 8 1,30,60`)
+  oder auf dem iMac (rund 1,7 s je Bild), dann ganz. Fertigstellen in einem Schritt: `werkzeug/fertig.sh bmw <auftrags-id>` (holen, Schrift, leiser Song, Prüfbögen). Einzelne Stellen
+  ansehen: `werkzeug/bogen.py <video> <ziel> 6 330 24 12.9,13.4,…`.
+- **Gelernt aus der Jury (30.12.):** Eine Zahl bekommt ein Messgerät im Bild (Hängewaage schlägt auf 16.800 Tonnen aus und bleibt beim Vergleich stehen). Dreht sich etwas um, dreht sich das
+  Ding, nie die Kamera (Kopfstand macht schwindelig). Menschen ohne Gesicht zeigen Gefühle mit großen Gesten (Finger an der Schläfe + Spirale). Mengen ordentlich aufreihen (Parkdecks), sonst
+  sieht es nach Pixelsalat aus. Schlussbild nie vor leerer Wand: Das fertige Bauwerk steht dahinter. „Hoch“ heißt: von der Kamera weg nach oben fahren. Jahr oder Ort als Banner im Bild, wenn
+  man es nicht sofort erkennt („OLYMPIA 1972“).
 
 ## 12. Was Figuren-Folgen lebendiger macht (gelernt beim Museum, Fassung 3, 30.12.)
 

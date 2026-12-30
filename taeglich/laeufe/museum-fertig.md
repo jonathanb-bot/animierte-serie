@@ -19,3 +19,11 @@ Sprache Deutsch, einfache Wörter für Jonathan. Keine Rückfragen. Vorher `CLAU
 9. **Festhalten:** `folgen.json` bei `bau01` auf „Fassung 3 ausgetauscht (31.12.)“ setzen, committen, pushen.
 
 Danach, wenn noch Kontingent auf Schlüssel 7 da ist: **Zebra-Schiff Fassung 4** aufnehmen (`python3 baugeschichten/aufnahme.py folge02-zebraschiff`, 5 Erzähler-Blöcke), iMac-Auftrag `film zebra`, `tonspur.py zebraschiff`, `verpacken.sh`, Jury, Jonathan schicken. Tauschen erst nach seinem Ja und vor Sa 02.01. 16:40 Uhr; sonst bleibt Fassung 3 eingeplant.
+
+## Danach: Elbphilharmonie, letzte Fassung (Auftrag `elphi-4`)
+
+Der iMac rechnet sie in der Nacht direkt nach dem Museum (`status-elphi-4.txt` muss „FERTIG“ sagen; steht dort nichts, den Auftrag erst nach `museum-f3b` neu pushen: `python3 baugeschichten/imac/auftrag_modell.py elphi-4 film elphi`). Steht in `baugeschichten/folgen.json` bei `bau04` schon „Fassung 4 geschickt“, ist es erledigt.
+
+1. `bash baugeschichten/werkzeug/fertig.sh elphi elphi-4` (rund 4 Minuten; Schrift, leiser Song, Prüfbögen in `ausgabe/elphi/`).
+2. Neue Stellen ansehen: 12,5–14,9 s (weiße und orange Pfähle), 28,6–34,6 s (Chip, größere Preisschilder, helle Finger), 53–57 s, 60,3–66,5 s (Rolltreppe fährt nach oben von der Kamera weg), 66,6–72 s („77 Mio. €“ steht über dem Untertitel), 74,9–78,3 s (Chef auf dem Steg, dahinter Haus und Feuerwerk, Knopf verdeckt das Dach nicht).
+3. Jury mit `--folge elphi --ohne-stimme`, dann Jonathan schicken. Eingeplant wird nur nach seinem Ja (Vorschlag: Elbphilharmonie So 03.01. TikTok + Instagram, YouTube Mo 04.01.; BMW Di 05.01.).

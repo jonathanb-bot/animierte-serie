@@ -56,7 +56,7 @@
   "format": "kurz, 1080x1920, 30 fps, 78 s, nur Untertitel + Musik",
   "plan": "baugeschichten/folge04-elbphilharmonie/plan.md",
   "code": "baugeschichten/blender/film_elphi.py (Bausteine modellwelt.py, Schrift schrift.py)",
-  "stand": "Fertig (30.12.): Video und Titelbild an Jonathan geschickt, wartet auf seine Freigabe."
+  "stand": "Fassung 3 (mit Feuerwerk, Jury 83) am 30.12. an Jonathan geschickt, wartet auf seine Freigabe. Letzte Kleinigkeiten (Schlussbild auf dem Steg mit Haus und Feuerwerk, Chips-Form, Rolltreppe fährt hoch, weiße Pfähle bleiben, Finger hell) rechnet der iMac in der Nacht als Auftrag elphi-4; danach „bash baugeschichten/werkzeug/fertig.sh elphi elphi-4“, ansehen, Jury, schicken. Beim Einplanen immer die neueste Fassung nehmen."
  },
  {
   "id": "bau05",
@@ -73,6 +73,6 @@
   "format": "kurz, 1080x1920, 30 fps, 79 s, nur Untertitel + Musik",
   "plan": "baugeschichten/folge05-bmw/plan.md",
   "code": "baugeschichten/blender/film_bmw.py (Bausteine modellwelt.py, Schrift schrift.py)",
-  "stand": "Fertig (30.12.): Video und Titelbild an Jonathan geschickt, wartet auf seine Freigabe."
+  "stand": "Fassung 4 (Auftrag bmw-4: Waage, Chef zeigt den Vogel, Kern dreht sich um, Olympia-Banner, gelbe Zahlen; Jury 82) am 30.12. an Jonathan geschickt, wartet auf seine Freigabe. Datei neu erzeugen: „bash baugeschichten/werkzeug/fertig.sh bmw bmw-4“."
  }
 ]
