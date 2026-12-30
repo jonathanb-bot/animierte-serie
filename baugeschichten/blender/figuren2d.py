@@ -17,6 +17,7 @@ TINTE = "#1a1416"  # Linienfarbe (gemessen am Vorbild)
 LW = 0.036         # Linienbreite in K (3,6 %)
 LW_FEIN = 0.024    # feine Linien (Kleidungsdetails, Ohr)
 EBENE = 0.004      # Abstand der Zeichenebenen (in K)
+ARM_HINTEN = 0.5   # Arm-Ebene hinter dem Rumpf (Rumpf = 4). Die Hand braucht darüber noch 2,6 Ebenen (Daumen, Knöchel), sonst scheint der Daumen durch die Hose.
 HAUT_HAND = "#e9d2b1"
 HAUT_OHR = "#f6d2b1"
 KOPF = "#ecebe8"
@@ -261,7 +262,7 @@ class Figur2D:
         # ---- Arme (Schulter knapp innerhalb des Rumpfrands, Arme hinter dem Rumpf) ----
         self.arme = []
         for s in (-1, 1):
-            sp = gruppe(name + "Schulter", self.becken, (s * (w - 0.07), oben_z - 0.12), ebene=2)
+            sp = gruppe(name + "Schulter", self.becken, (s * (w - 0.07), oben_z - 0.12), ebene=ARM_HINTEN)
             strich(name + "OA", [(0, 0), (0, -0.42)], 0.04, sp, 0)
             el = gruppe(name + "Ellbogen", sp, (0, -0.42))
             if aermel:   # kurzer Ärmelstummel in Oberteilfarbe am Oberarm
@@ -691,7 +692,7 @@ class Figur2D:
         for (sp, el, ha), (a, e), vorn, s in zip(self.arme, (arm_r, arm_l), (arm_vorn[1], arm_vorn[0]), (-1, 1)):
             sp.rotation_euler = (0, -s * a, 0)
             el.rotation_euler = (0, -s * e, 0)
-            sp.location.y = -(8 if vorn else 2) * EBENE
+            sp.location.y = -(8 if vorn else ARM_HINTEN) * EBENE
         for (hp, kn, fu), (a, k), s in zip(self.beine, (bein_r, bein_l), (-1, 1)):
             hp.rotation_euler = (0, -s * a, 0)
             kn.rotation_euler = (0, s * k, 0)

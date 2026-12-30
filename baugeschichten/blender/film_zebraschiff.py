@@ -371,7 +371,7 @@ def zustand(A, t):
         K.setze(m + Vector((5.7 * math.sin(ang), -5.7 * math.cos(ang), 0.9)), m + Vector((0, 0.5, 1.6)), 20, None)
         for k, (nm, x) in enumerate((("maler1", -1.02), ("maler2", 1.02))):
             seite = -1 if x < 0 else 1
-            arme = dict(arm_r=(0.45, 1.6), arm_l=(0.2, 0.3)) if seite < 0 else dict(arm_l=(0.45, 1.6), arm_r=(0.2, 0.3))
+            arme = dict(arm_r=(0.45, 1.6), arm_l=(0.2, 0.3)) if seite < 0 else dict(arm_l=(0.45, 1.6), arm_r=(-0.12, 0.0))          # maler2: Hand hinter dem Rücken, sonst liegt sie genau auf deiner Pinselhand
             f = figur(A, nm, m + Vector((x, 0.5, 0)), K, ("neutral", "stolz")[k], -0.6 * seite, hoch=-0.6, gross=1.28, neig=-0.09 * seite * glatt(anteil(s, 0.25, 0.8)), **arme)
             h = hand_welt(f, seite)
             an(A["pinsel"][k])
@@ -760,6 +760,7 @@ def zustand(A, t):
         zeige(at.pfeile["echt"], False)
         zeige(at.pfeile["tipp"], False)
         zeige(at.lampe, not (i == 21 and s >= w(1) - 0.06))          # beim Blick von oben hinge sie im Bild
+        zeige(at.peri, not (i == 21 and s >= w(1) - 0.06))           # … und das Fernrohr ragte als dunkler Fleck von unten herein
         steh = o + Vector((-0.2, -1.62, 0))
         if i == 19:
             flug(K, o + Vector((4.3, -4.7, 2.2)), o + Vector((0.4, -0.7, 1.4)), o + Vector((2.45, -4.45, 1.7)), o + Vector((0.12, -1.1, 1.4)), glatt(u), 18.5, 21)

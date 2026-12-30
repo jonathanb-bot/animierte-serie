@@ -402,9 +402,18 @@ def mat_schaum(name="Schaum", fahrt=1.0):
     al.inputs['From Min'].default_value, al.inputs['From Max'].default_value = 0.53, 0.63
     L(nt, s3.outputs[0], al.inputs['Value'])
     p = N(nt, 'ShaderNodeBsdfPrincipled', Roughness=0.7)
-    p.inputs['Base Color'].default_value = F("#f1fafc")
-    p.inputs['Emission Color'].default_value = F("#dff1f8")
-    p.inputs['Emission Strength'].default_value = 0.22
+    # Zwei Töne: weiße Kämme, dazwischen bläuliche Mulden – sonst liegt breiter Schaum wie Papier auf dem Wasser
+    n2 = N(nt, 'ShaderNodeTexNoise', Scale=2.6, Detail=3.0, Roughness=0.6)
+    L(nt, mp.outputs[0], n2.inputs['Vector'])
+    kamm = N(nt, 'ShaderNodeMapRange', _interpolation_type='SMOOTHSTEP')
+    kamm.inputs['From Min'].default_value, kamm.inputs['From Max'].default_value = 0.42, 0.56
+    L(nt, n2.outputs['Fac'], kamm.inputs['Value'])
+    ton = N(nt, 'ShaderNodeMix', _data_type='RGBA')
+    ton.inputs[6].default_value, ton.inputs[7].default_value = F("#a9d3e6"), F("#f4fbfd")
+    L(nt, kamm.outputs['Result'], ton.inputs['Factor'])
+    L(nt, ton.outputs[2], p.inputs['Base Color'])
+    L(nt, ton.outputs[2], p.inputs['Emission Color'])
+    p.inputs['Emission Strength'].default_value = 0.2
     tr = N(nt, 'ShaderNodeBsdfTransparent')
     mx = N(nt, 'ShaderNodeMixShader')
     L(nt, al.outputs['Result'], mx.inputs['Fac'])
@@ -998,7 +1007,9 @@ class Hafen:
         # Fender aus Tau zwischen Schiff und Kai
         for x in list(range(-32, 34, 11)) + [-124 + 11 * k for k in range(7)]:
             obj_aus_bm("Fender", bm_kugel(0.42, 14, 10, 1, 1, 1.5), M["tau"], glatt=True, parent=g, loc=(x, 0.42, -0.9))
-            obj_aus_bm("FenderT", bm_zyl(0.03, 0.03, 1.0, 6), M["tau"], parent=g, loc=(x, 0.42, 0.0))
+            # Seil über die Kaikante bis zu einem Eisenring (gerade nach oben sah es wie ein Stock aus)
+            obj_aus_bm("FenderT", bm_rohr([Vector((0, 0.42, -0.34)), Vector((0, 0.36, -0.12)), Vector((0, 0.16, 0.13)), Vector((0, 0.0, 0.205)), Vector((0, -0.2, 0.215)), Vector((0, -0.5, 0.215))], 0.03, 6), M["tau"], glatt=True, parent=g, loc=(x, 0, 0))
+            obj_aus_bm("FenderR", bm_torus(0.085, 0.022, 16, 6), M["eisen"], glatt=True, parent=g, loc=(x, -0.57, 0.205))
         # Schild „TARNFARBEN-TEST“
         self.schild = leer("TestSchild", g, loc=(20, -4.2, 0))
         for s in (-1, 1):
