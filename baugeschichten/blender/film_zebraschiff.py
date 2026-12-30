@@ -847,6 +847,7 @@ def zustand(A, t):
         W.front(W.M["muster_riv"], (xl + 1.05 + W.SCHIFF_L / 2) / W.SCHIFF_L)
         erwischt = s > w(12) + 0.8
         fo = wo("folg")                                  # „Und jetzt folg mir“: da ist die Kamera schon beim Rivalen
+        ge = FILM.wort(i, wort_stelle(i, "grau"), ende=True) + 0.12          # gedrückt wird erst nach dem Satz
         e = glatt(anteil(s, w(12) + 0.35, fo + 0.2))
         nach = anteil(s, fo - 0.2, d)                    # danach leise weiterfahren, nie stehen bleiben
         lang = glatt(anteil(s, 0.0, 3.3))
@@ -866,9 +867,9 @@ def zustand(A, t):
             A["rabatt"].g.rotation_euler = (0, 0, 0.12)
         schw = 0.0 if erwischt else math.sin(s * 5.2)
         kon = bordwand(S_riv, xl + 0.95, 2.55 + 2.75 + 1.05 + 0.4 * schw, -1, 0.1)
-        riv = figur(A, "rivale", p + Vector((-0.25, 0, 0)), K, "verlegen" if erwischt else "neutral", -0.3 if erwischt else 0.55, arm_r=(0.35, 0.5) if not erwischt else (2.2, 1.9), haende=("faust", "faust" if not erwischt else "offen"))
+        riv = figur(A, "rivale", p + Vector((-0.25, 0, 0)), K, "froh" if s > ge + 0.06 else "verlegen" if erwischt else "neutral", -0.3 if erwischt else 0.55, arm_r=(0.35, 0.5) if not erwischt else (2.2, 1.9), haende=("faust", "faust" if not erwischt else "offen"))
         haelt_roller(A, riv, 1, kon, p + Vector((0.3, 0, 1.15 + 0.2 * schw)), 1, "roller2")
-        FG.knopf_setzen(zeige, A["folg"], s, fo - 0.05, wo("sonst") + 0.05, p + Vector((-0.12, -0.5, 2.38)), K.pos, 0.6)
+        FG.knopf_setzen(zeige, A["folg"], s, fo - 0.05, ge, p + Vector((-0.12, -0.5, 2.38)), K.pos, 0.6)
 
 
 def titelbild(A):

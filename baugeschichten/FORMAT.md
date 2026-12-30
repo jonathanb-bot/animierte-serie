@@ -269,7 +269,8 @@ und `blender/film_elphi.py` (Stil @stherline350), Bausteine `blender/modellwelt.
 - **Aussehen:** weiche helle Farben, Verlaufshimmel, Dunst in der Ferne, keine Fototexturen. Raster (Fenster, Glas) als kantengeglättetes Rechenmuster
   (`fenster`, `glasfassade`), nie als Bild, sonst flimmert es. Leute als kleine schwarze Modellfiguren, unsere 2D-Figuren nur in Nahaufnahmen.
 - **Kamera:** ruhige Kreisfahrt (`Fahrt`, Stützpunkte auf Wörtern), nie stehen bleiben; harte Schnitte nur, wenn der Ort wechselt.
-- **Schrift** kommt erst in `schrift.py` dazu: Stil „mitte“ (1–3 Wörter weiß in der Bildmitte) oder „gross“ (Großbuchstaben unten, gelbe Zahlen oben, `schrift.json`).
+- **Schrift** kommt erst in `schrift.py` dazu: Stil „mitte“ (1–3 Wörter weiß in der Bildmitte) oder „gross“ (Großbuchstaben unten, `schrift.json`). Zahlen stehen groß und gelb
+  **in der Untertitel-Zeile selbst** („worte“), nie dieselben Wörter zweimal im Bild. Ohne Stimme steht jedes Stück so lange, dass man es lesen kann (`lesezeit`).
 - **Ohne Stimme:** Untertitel laufen im Sprechtempo, der Song leise allein (−23 LUFS, `tonspur.py musik <sekunden> <ziel>`). Die Wortzeiten kommen aus einer Probeaufnahme,
   damit eine Stimme später ohne neuen Schnitt dazukann.
 - **Farbwerte wie im Vorbild:** Helligkeit 0,69–0,87, Sättigung 0,20–0,35 (heller und zarter als die Figuren-Geschichten; `farbcheck.py` meldet dort „NICHT OK“, das gilt hier nicht).
@@ -285,6 +286,10 @@ und `blender/film_elphi.py` (Stil @stherline350), Bausteine `blender/modellwelt.
 - **Orientierung in Totalen:** Fähnchen „DU“ und „DIE ANDEREN“ (`figuren2d.pin`), immer gleich groß im Bild.
 - **Gezeichnet statt 3D:** kleine Dinge nah an Figuren (Werkzeug, Tropfen, Brocken, Schilder) als flache Zeichnung mit dunkler Linie (`figuren2d.mesh2d`, `tropfen2d`); 3D-Kugeln und
   Kästen daneben sehen fremd aus.
-- **Schluss:** Knopf FOLGEN springt auf „folg“ hoch und wird zu GEFOLGT ✓ (`figuren2d.knopf_folgen` / `knopf_setzen`; in Modellvideos `schrift.json` → „knopf“).
+- **Schluss:** Knopf FOLGEN springt auf „folg“ hoch und wird **erst nach dem letzten Wort** gedrückt (GEFOLGT ✓), dann folgt sofort die Belohnung im Bild: Der Chef freut sich, auf der
+  Rechnung landet der Stempel BEZAHLT. „Gefolgt und trotzdem Ärger“ fand die Jury unlogisch. Dafür 1,2–1,3 s Nachlauf (`figuren2d.knopf_folgen` / `knopf_setzen`; in Modellvideos
+  `schrift.json` → „knopf“, „druck“ = letztes Wort).
+- **Jeder Bildwitz braucht seinen Treffer:** Fliegt ein Ball auf die Scheibe, muss er im selben Bild treffen (Riss, Preisschild kippt). Ein Gegenstand, der im Bild liegt, verschwindet nicht
+  im nächsten Schnitt (Matratze). Eine Zahl im Text („82 Meter und krumm“) bekommt ein Bild, das sie zeigt: Längsschnitt durch das Haus statt nur Innenansicht.
 - **Vorschau ohne iMac:** `SCHNELL=1 SKALA=0.25 SAMPLES=2` rendert im Container rund 13 s je Bild (sonst fast 3 min), reicht für Bildaufbau und Anschnitte.
 - **Wasserrohr, Explosion, Lärm:** immer mit Wurfbahnen (viele Teile, Zufall je Teil), nie eine Reihe gleicher Tropfen.

@@ -873,6 +873,11 @@ def bauen():
     pf.ob("Fundament", [M["beton"]], g)
     A["maurer"] = objekt("Maurer", person_mesh("MaurerM", M["schwarz"], None, arme=(0.9, 1.3), helm=M["gelb"]), g, (-2.4, -6.6, 0), (0, 0, math.pi), 1.7)
     A["maurerstein"] = objekt("SteinInHand", sm, A["maurer"], (0, 0.0, 0), skala=0.35)
+    A["maurer2"] = objekt("MaurerJubel", person_mesh("MaurerJubelM", M["schwarz"], None, arme=(2.75, 2.75), helm=M["gelb"]), g, (-2.4, -6.6, 0), (0, 0, math.pi), 1.7)
+    sz = Netz()                      # Seile von ganz oben: Am Ende hängt auch diese Mauer
+    for (x, y) in ((-4.4, -3.2), (5.0, -3.2), (5.2, 2.7)):
+        sz.stange((x, y, 2.6), (x, y, 60), 0.055, 7, 0)
+    A["mauerseile"] = sz.ob("MauerSeile", [M["schwarz"]], g)
 
     A["T"] = FILM.T
     return sc, A
@@ -1330,7 +1335,10 @@ def zustand(A, t):
         an(A, "kern", "seile", "etagen", "attika", "logos", "muesli", "olympia", "haeuschen")
         etagen_setzen(A, fertig_turm())
         museum_fertig(A)
-        t0, t1 = S(16) + 0.2, W(16, "bauen", ende=True) + 0.3
+        td = W(16, "bauen", ende=True) + 0.10            # hier wird FOLGEN gedrückt (schrift.json): Zur Belohnung hebt die Mauer ab und hängt
+        t0, t1 = S(16) + 0.2, td - 0.12
+        zeig(A["mauerseile"], t > td)
+        A["mauerseile"].location.z = 26 * (1 - glatt(anteil(t, td, td + 0.16)))
         n = len(A["steine"])
         for i, o in enumerate(A["steine"]):
             u = anteil(t, t0 + (t1 - t0) * i / n * 0.92, t0 + (t1 - t0) * i / n * 0.92 + 0.16)
@@ -1340,6 +1348,11 @@ def zustand(A, t):
                 o["z0"] = o.location.z
             if u > 0:
                 o.location.z = o["z0"] + 3.0 * (1 - ein(u))
+            if t > td:
+                o.location.z = o["z0"] + 2.9 * feder(anteil(t, td + 0.12, td + 0.62), 1.4) + 0.05 * math.sin((t - td) * 7 + o["z0"]) * anteil(t, td + 0.4, td + 0.7)
+        zeig(A["maurer"], t <= td + 0.15)
+        zeig(A["maurer2"], t > td + 0.15)
+        A["maurer2"].location.z = 0.55 * abs(math.sin((t - td) * 9.5))
         A["maurer"].location.z = 0.12 * abs(math.sin(t * 12))
         A["maurerstein"].location = (0.0, -0.62, 1.25 + 0.15 * math.sin(t * 12))
         FAHRT[16].setze(K, t)

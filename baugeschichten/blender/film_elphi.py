@@ -1196,7 +1196,8 @@ def tube_set(M, g, A):
         pz.flaeche(list(reversed(pts)), k % 3 == 0)
     links = S["links"] = [pzz[0].ob("PaillettenL", [m_hell, m_gold], g), S["rohr"]]      # im Längsschnitt ausgeblendet
     pzz[1].ob("PaillettenR", [m_hell, m_gold], g)
-    # Seitenwangen, Handläufe
+    # Seitenwangen, Handläufe (matt: im blanken Metall spiegelten sich die Stufen als Wellenmuster)
+    m_wange = matt("RolltreppeWange", "#cfd6dc", 0.75, 0.12, nebel=False)
     for x0, x1, hh, mm in ((-2.95, -2.62, 0.95, "silber"), (-0.2, 0.2, 0.95, "silber"), (2.62, 2.95, 0.95, "silber")):
         wz = Netz()
 
@@ -1210,7 +1211,7 @@ def tube_set(M, g, A):
             h = prof[i][1] + (prof[i + 1][1] - prof[i][1]) * r
             return (x, y - math.sin(w) * h, z + math.cos(w) * h)
         wz.gitter(wange, 3, 90, 0, glatt=False)
-        o = wz.ob("Wange", [M[mm]], g)
+        o = wz.ob("Wange", [m_wange if mm == "silber" else M[mm]], g)
         if x0 < -2:
             links.append(o)
     for x in (-2.7, -0.12, 0.12, 2.7):

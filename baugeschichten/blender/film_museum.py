@@ -1249,15 +1249,19 @@ def zustand(A, t):
 
     elif i == 24:   # ---- „sonst wird dein Chef wieder lila“ ----
         li = TW(24, "lila")
-        lila = glatt(anteil(t, li - 0.7, li + 0.2))
-        chef = figur(A, "chef", (12.5, 8.2, 0), K, "neutral" if lila < 0.25 else "wuetend", 0.0, arm_l=(0.75, 1.5), haende=("zeigen", "faust"), kopf_neig=0.05 * math.sin(t * 40) * lila)
+        ge = TW(24, "lila", ende=True) + 0.12           # erst nach dem Satz wird gedrückt: Dann ist alles gut (Jury 30.12.: sonst ist „GEFOLGT“ und trotzdem wütend unlogisch)
+        gut = t > ge + 0.06
+        lila = glatt(anteil(t, li - 0.7, li + 0.2)) * (1 - glatt(anteil(t, ge + 0.04, ge + 0.34)))
+        chef = figur(A, "chef", (12.5, 8.2, 0), K, "lachen" if gut else "neutral" if lila < 0.25 else "wuetend", 0.0, arm_l=(1.9, 0.6) if gut else (0.75, 1.5), haende=("offen" if gut else "zeigen", "faust"),
+                     kopf_neig=0.05 * math.sin(t * 40) * lila * (not gut), huepf=0.05 * abs(math.sin((t - ge) * 11)) * gut)
         c0, c1 = F(FG.KOPF), F("#a86ac0")
         chef.kopf_farbe(tuple(c0[k] + (c1[k] - c0[k]) * lila for k in range(3)) + (1,))
         fo = TW(24, "folg")
-        figur(A, "du", (13.78, 8.75, 0), K, "froh" if lila < 0.4 else "schock", -0.5, arm_l=(1.9, 0.5) if lila < 0.4 else (0.8, 2.0), arm_r=(0.2, 0.25), haende=("zeigen" if lila < 0.4 else "offen", "offen"))
+        ruhig = lila < 0.4 or gut
+        figur(A, "du", (13.78, 8.75, 0), K, "lachen" if gut else "froh" if ruhig else "schock", -0.5, arm_l=(1.9, 0.5) if ruhig else (0.8, 2.0), arm_r=(0.2, 0.25), haende=("zeigen" if ruhig else "offen", "offen"))
         K.setze(vmisch((13.0, 3.7, 1.42), (13.05, 4.35, 1.40), glatt(u)), (13.12, 8.4, 1.30), 25, 2.8)
-        # Knopf „FOLGEN“ springt auf, wird gedrückt und heißt dann „GEFOLGT“
-        FG.knopf_setzen(zeige, (A["folg1"], A["folg2"]), t, fo - 0.05, TW(24, "sonst") + 0.05, (13.12, 8.05, 2.28), K.pos)
+        # Knopf „FOLGEN“ springt auf, wird am Satzende gedrückt und heißt dann „GEFOLGT“
+        FG.knopf_setzen(zeige, (A["folg1"], A["folg2"]), t, fo - 0.05, ge, (13.12, 8.05, 2.28), K.pos)
 
     else:   # ---- Drohnenflug zurück ----
         chef = figur(A, "chef", (13.0, 9.0, 0), K, "lachen", 0.3)

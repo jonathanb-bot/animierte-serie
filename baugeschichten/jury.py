@@ -172,6 +172,8 @@ REGELN = """Du bist Mitglied einer strengen Jury für kurze Hochkant-Videos (Tik
 Sei ehrlich und genau, keine Höflichkeit. Nenne nur Dinge, die du im Video wirklich siehst oder hörst, jeweils mit einem konkreten Vorschlag. zeit = Sekunden ab Videobeginn als Zahl (1 Minute 13 = 73, nie 113 oder 1.13). Lieber drei echte Fehler als zehn vermutete.
 schwere: 1 = Kleinigkeit, 2 = stört, 3 = so darf es nicht raus. note: 0 bis 100 (60 = mittelmäßig, 75 = gut, 90 = richtig stark, viraltauglich); nutze die ganze Skala. satz: dein Urteil in einem Satz.
 Gewollter Stil, KEIN Fehler: absurde Vergleiche und Übertreibungen, einfache schwarze Modell-Figuren oder gezeichnete Rundkopf-Figuren in 3D-Kulissen, leise Musik, sehr schnelle Untertitel mit 1 bis 3 Wörtern, kein Logo am Ende."""
+OHNE = """ WICHTIG: Dieses Video ist absichtlich ein stummes Untertitel-Video: keine Sprecherstimme, keine Geräusche, nur leise Musik. Das hat der Auftraggeber so bestellt.
+Nenne das nicht als Fehler und ziehe dafür keine Punkte ab; bewerte Bilder, Witz, Tempo, Verständlichkeit und Untertitel."""
 ROLLEN = {
     "zuschauer": "Deine Rolle: ZUSCHAUER, 15 Jahre, scrollt schnell. In welcher Sekunde würdest du wegwischen und warum? Packen dich die ersten 2 Sekunden? Verstehst du ohne Vorwissen, worum es geht? Wo lachst du? Wo ist es langweilig, zu schnell oder verwirrend? Würdest du es jemandem schicken?",
     "regie": "Deine Rolle: REGISSEUR UND CUTTER. Prüfe jede Einstellung: Steckt etwas ineinander, schwebt etwas, das nicht schweben soll, ist etwas Wichtiges abgeschnitten, verdeckt oder zu klein, ruckt oder springt die Kamera, passt das Bild genau zum gesagten oder geschriebenen Satz, sitzt das Timing, stehen Bäume, Menschen oder Gegenstände an unmöglichen Stellen, flackert etwas?",
@@ -186,7 +188,7 @@ def pruefer(rolle, kl, arg, texte, fakten, vorbild):
     ton = ("Das Video hat absichtlich KEINE Stimme, nur leise Musik und Untertitel; das ist kein Fehler. Trägt die Musik? Versteht man die Geschichte allein mit den Untertiteln?" if arg.ohne_stimme else
            "Klingt der Erzähler wie ein echter Mensch, frei erzählt, abwechslungsreich, zügig, ohne Löcher? Haben andere Personen eigene Stimmen? Sind Wörter verschluckt, falsch betont oder abgeschnitten? Ist die Musik leise genug? Passen Mund und Stimme?")
     r = ROLLEN[rolle].replace("%s", ton)
-    t = [REGELN, r]
+    t = [REGELN + (OHNE if arg.ohne_stimme else "") + (" HINWEIS: " + arg.hinweis if arg.hinweis else ""), r]
     if texte:
         t.append("Text des Videos mit Zeiten (so sollte es sein):\n" + texte)
     if rolle == "fakten" and fakten:
@@ -203,14 +205,14 @@ def pruefer(rolle, kl, arg, texte, fakten, vorbild):
 PROBE = {"type": "OBJECT", "properties": {"stimmt": {"type": "BOOLEAN"}, "sicherheit": {"type": "INTEGER"}, "schwere": {"type": "INTEGER"}, "begruendung": {"type": "STRING"}}, "required": ["stimmt", "sicherheit", "schwere", "begruendung"]}
 
 
-def gegenprobe(video, kl, p, texte, dauer):
+def gegenprobe(video, kl, p, texte, dauer, zusatz=""):
     """Sieht die Stelle noch einmal in voller Größe an und hört sie (±2 s): Stimmt der Vorwurf wirklich?"""
     z = min(max(0.0, float(p["zeit"])), dauer - 0.1)
     aus = str(kl) + ".st%d.mp4" % abs(hash((z, p["was"])))
     lauf("ffmpeg", "-y", "-loglevel", "error", "-ss", "%.2f" % max(0, z - 2.0), "-i", str(video), "-t", "4.2", "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", aus)
     t = ["Ein Prüfer behauptet über ein kurzes Video bei Sekunde %.1f: „%s“ (Vorschlag: %s). Prüfe das unabhängig und skeptisch an den echten Bildern dieser Stelle und am Ausschnitt mit Ton (von %.1f bis %.1f s). "
          "stimmt = true nur, wenn der Fehler dort wirklich zu sehen oder zu hören ist und normale Zuschauer stört. Absurde Vergleiche, einfache Modell-Figuren und sehr kurze Untertitel sind gewollter Stil. "
-         "schwere: 1 Kleinigkeit, 2 stört, 3 so darf es nicht raus. sicherheit 0 bis 100. begruendung: ein Satz, was du wirklich siehst." % (z, p["was"], p["vorschlag"], max(0, z - 2), z + 2.2)]
+         "schwere: 1 Kleinigkeit, 2 stört, 3 so darf es nicht raus. sicherheit 0 bis 100. begruendung: ein Satz, was du wirklich siehst." % (z, p["was"], p["vorschlag"], max(0, z - 2), z + 2.2) + zusatz]
     if texte:
         t.append("Text des Videos mit Zeiten:\n" + texte)
     t += [bild_teil(video, z - 0.4), bild_teil(video, z), bild_teil(video, z + 0.4), video_teil(aus, 6)]
@@ -294,6 +296,7 @@ def main():
     ap.add_argument("--ohne-stimme", action="store_true")
     ap.add_argument("--aus", default="")
     ap.add_argument("--kurz", action="store_true", help="nur Technik, Regie und Nörgler")
+    ap.add_argument("--hinweis", default="", help="Zusatz für alle Prüfer, z. B. „Vorab-Film aus Standbildern, Ruckeln ist kein Fehler“")
     ap.add_argument("--rollen", default="", help="nur diese Prüfer, z. B. zuschauer,noergler (ausgefallene nachholen)")
     arg = ap.parse_args()
     aus = Path(arg.aus or (str(arg.video)[:-4] + "_jury"))
@@ -327,7 +330,7 @@ def main():
         P = zusammenlegen(P)
         ernst = [p for p in P if p["schwere"] >= 2][:18]
         klein_ = [p for p in P if p not in ernst]
-        ernst = list(ex.map(lambda p: gegenprobe(arg.video, kl, p, texte, T["dauer"]), ernst))
+        ernst = list(ex.map(lambda p: gegenprobe(arg.video, kl, p, texte, T["dauer"], (OHNE if arg.ohne_stimme else "") + (" HINWEIS: " + arg.hinweis if arg.hinweis else "")), ernst))
     ja = [p for p in ernst if p["probe"]["stimmt"] and p["probe"]["sicherheit"] >= 60]
     ja.sort(key=lambda p: (-p["probe"]["schwere"], p["zeit"]))
     nein = [p for p in ernst if p not in ja]
