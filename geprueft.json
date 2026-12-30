@@ -2760,6 +2760,12 @@
    "bild_s": 71.73,
    "ton_s": 71.72,
    "lufs": -15.1
+  },
+  "taeglich/baugeschichte-bau01.mp4": {
+   "ok": true,
+   "bild_s": 72.23,
+   "ton_s": 72.23,
+   "lufs": -15.3
   }
  },
  "serien": {
@@ -3332,6 +3338,10 @@
   "block-b32-en": {
    "titel": "In my town, everyone has to copy the newest meme",
    "datei": "taeglich/block-b32-en.mp4"
+  },
+  "baugeschichte-bau01": {
+   "titel": "Warum dieses Museum alle Rohre außen trägt",
+   "datei": "taeglich/baugeschichte-bau01.mp4"
   }
  },
  "taeglich_staffeln": {
