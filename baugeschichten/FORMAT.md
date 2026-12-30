@@ -204,7 +204,7 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
 - **Neue Folgen auf der gemeinsamen Bühne bauen (30.12.):** `baugeschichten/blender/buehne.py` liefert Licht, Himmel, Kamera, Figuren-Hilfen, Untertitel
   und Hauptprogramm. Eine Folge braucht nur `EINST` (Text), `bauen()` und `zustand(A, t)`, Vorlage `film_zebraschiff.py`. Zeiten sind echte Sekunden im fertigen
   Video, `FILM.wort(i, k)` legt jede Aktion auf das passende Wort. Titelbild: `film_….py -- titel` + `baugeschichten/titelbild.py`.
-- **Fallen, die Folge 2 gezeigt hat (30.12.):** (1) Muster-Texturen groß genug und mit geglätteten Kanten rechnen, sonst Treppen in Nahaufnahmen (8192 px auf 72 m).
+- **Fallen, die Folge 2 gezeigt hat (30.12.):** (1) Muster auf großen Flächen als Rechenknoten im Material bauen (`welt_meer.muster_knoten`), nicht als Bild: selbst 8192 px auf 72 m zeigen ganz nah Treppen.
   (2) Schaum nie aus flachen Kugeln (von nah wie Papier), sondern als Band mit Löchern, das den Wellen folgt. (3) Dünne Lagen vor der Kamera mindestens 0,03 Einheiten
   auseinander, sonst zerreißen sie. (4) Im Nebel müssen auch Fenster, Masten und Kappen verschwinden. (5) Eimer, Geschütze, Pfähle: nach dem Bauen prüfen, ob sich
   etwas berührt. (6) Schwarze Rahmen (Fernrohr, Maske) in Petrol statt Schwarz, sonst reißt die Schwarz-Grenze.

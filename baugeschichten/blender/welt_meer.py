@@ -97,7 +97,54 @@ GRUND = "#a8492e"        # Mennige: rotbraune Rostschutzfarbe, so liegen beide S
 RIVALENMUSTER = [(-44, 0.0, "streifen", -38, 2.3, 0, 1), (-16, 0.8, "keil", 42, 2.3, 2, 0), (-3, -0.7, "streifen", 42, 2.1, 0, 1), (19, 0.7, "keil", 50, 2.2, 0, 2), (29, -0.6, "streifen", 35, 2.0, 0, 1)]
 
 
-def mat_muster(name, im, grund=GRUND, zacken=0.013, farbe=None):
+def muster_knoten(nt, X, Z, felder, palette):
+    """Dasselbe Muster wie muster_bild, aber als Rechenknoten: gestochen scharf aus jeder Nähe und ohne große Textur."""
+    farben = [F(c) for c in palette]
+
+    def rechne(op, a, b=None, c=None):
+        n = N(nt, 'ShaderNodeMath', _operation=op)
+        for k, w in enumerate((a, b, c)):
+            if w is None:
+                continue
+            if isinstance(w, (int, float)):
+                n.inputs[k].default_value = w
+            else:
+                L(nt, w, n.inputs[k])
+        return n.outputs[0]
+
+    def mische(faktor, a, b):
+        n = N(nt, 'ShaderNodeMix', _data_type='RGBA')
+        L(nt, faktor, n.inputs['Factor'])
+        for k, w in ((6, a), (7, b)):
+            if isinstance(w, tuple):
+                n.inputs[k].default_value = w
+            else:
+                L(nt, w, n.inputs[k])
+        return n.outputs[2]
+    farbe = farben[felder[0][5]]
+    for (x0, schraeg, art, winkel, breite, a, b) in felder:
+        maske = rechne('GREATER_THAN', rechne('MULTIPLY_ADD', Z, -schraeg, X), x0 - 6.0 * schraeg)
+        if art == "voll":
+            feld = farben[a]
+        else:
+            if art == "keil":
+                tn = math.tan(math.radians(abs(winkel) * 0.7 + 18))
+                t = rechne('MULTIPLY_ADD', rechne('ABSOLUTE', rechne('SUBTRACT', Z, 6.5)), tn / (2 * breite), rechne('MULTIPLY', X, 0.75 / (2 * breite)))
+            else:
+                wi = math.radians(winkel)
+                t = rechne('MULTIPLY_ADD', Z, math.sin(wi) / (2 * breite), rechne('MULTIPLY', X, math.cos(wi) / (2 * breite)))
+            feld = mische(rechne('GREATER_THAN', rechne('FRACT', t), 0.5), farben[a], farben[b])
+        farbe = mische(maske, farbe, feld)
+    # falsche Bugwelle
+    r = rechne('MAXIMUM', rechne('SUBTRACT', SCHIFF_L / 2 - 1.5, X), 0.0)
+    r2 = rechne('MULTIPLY', r, r)
+    d = rechne('DIVIDE', rechne('SUBTRACT', Z, rechne('MULTIPLY_ADD', r2, 0.022, 0.6)), rechne('SQRT', rechne('MULTIPLY_ADD', r2, 0.044 ** 2, 1.0)))
+    vorn = rechne('GREATER_THAN', X, SCHIFF_L / 2 - 17)
+    farbe = mische(rechne('MULTIPLY', vorn, rechne('COMPARE', d, -0.75, 0.75)), farbe, farben[0])
+    return mische(rechne('MULTIPLY', vorn, rechne('COMPARE', d, 0.225, 0.225)), farbe, farben[1])
+
+
+def mat_muster(name, im, grund=GRUND, zacken=0.013, farbe=None, felder=None, palette=BUNT):
     """Muster seitlich aufs Schiff projiziert (Objektkoordinaten x, z), farbe = einfarbiger Anstrich statt Muster.
     Wert-Node „Front“: bis dahin ist gemalt (−1 nichts … 2 alles), „Nebel“: 0 klar … 1 im Dunst verschwunden."""
     m, nt, out = neues_mat(name)
@@ -117,6 +164,8 @@ def mat_muster(name, im, grund=GRUND, zacken=0.013, farbe=None):
     if farbe:
         tx = N(nt, 'ShaderNodeRGB')
         tx.outputs[0].default_value = F(farbe)
+    elif felder:
+        tx = None
     else:
         tx = N(nt, 'ShaderNodeTexImage')
         tx.image = im
@@ -140,7 +189,7 @@ def mat_muster(name, im, grund=GRUND, zacken=0.013, farbe=None):
     mix = N(nt, 'ShaderNodeMix', _data_type='RGBA')
     L(nt, lt.outputs[0], mix.inputs['Factor'])
     mix.inputs[6].default_value = F(grund)
-    L(nt, tx.outputs[0], mix.inputs[7])
+    L(nt, tx.outputs[0] if tx else muster_knoten(nt, sep.outputs['X'], sep.outputs['Z'], felder, palette), mix.inputs[7])
     # Stahlplatten: feine dunklere Nähte (3 m × 1,1 m), damit der Rumpf auch von nah echt aussieht
     mt = N(nt, 'ShaderNodeCombineXYZ')
     L(nt, sep.outputs['X'], mt.inputs[0])
@@ -416,10 +465,10 @@ def materialien():
     WP.materialien()
     M["meer"] = mat_meer()
     M["gischt"] = mat_gischt()
-    M["muster"] = mat_muster("MusterDu", muster_bild("MusterDu", 1, BUNT, 8192, 3072, fest=HAUPTMUSTER))
+    M["muster"] = mat_muster("MusterDu", None, felder=HAUPTMUSTER)
     M["muster_n"] = [mat_muster("Muster%d" % i, muster_bild("Muster%d" % i, 20 + i * 7, PALETTEN[(i + 1) % len(PALETTEN)], 1024, 384)) for i in range(6)]
     M["grau_schiff"] = mat_muster("GrauSchiff", None, zacken=0.004, farbe="#8597a3")
-    M["muster_riv"] = mat_muster("MusterRiv", muster_bild("MusterRiv", 77, PALETTEN[2], 6144, 2304, fest=RIVALENMUSTER), grund="#8597a3")      # am Ende malt der Rivale nach
+    M["muster_riv"] = mat_muster("MusterRiv", None, grund="#8597a3", felder=RIVALENMUSTER, palette=PALETTEN[2])      # am Ende malt der Rivale nach
     M["zivil"] = mat_muster("Zivil", zivil_bild("Zivil"))
     M["deck"] = pbr("Deck", F("#c08a54"), 0.7)
     M["rostrot"] = pbr("Rostrot", F("#8e3322"), 0.7)
@@ -558,6 +607,20 @@ def _rumpf(L_=SCHIFF_L, B_=SCHIFF_B, n=48):
     return hb, ub, dk, halb, deckhoehe
 
 
+def _rohr_xz(punkte, r, seg):
+    """Rohr entlang eines Bogens in der x-z-Ebene ohne Verdrehung (bm_rohr knickt, wenn der Bogen von senkrecht nach waagrecht geht)."""
+    bm, ringe, n = bmesh.new(), [], len(punkte)
+    u = Vector((0, 1, 0))
+    for i, p in enumerate(punkte):
+        v = (punkte[min(i + 1, n - 1)] - punkte[max(i - 1, 0)]).normalized().cross(u)
+        ringe.append([bm.verts.new(p + (u * math.cos(2 * math.pi * j / seg) + v * math.sin(2 * math.pi * j / seg)) * r) for j in range(seg)])
+    for i in range(n - 1):
+        for j in range(seg):
+            bm.faces.new((ringe[i][j], ringe[i + 1][j], ringe[i + 1][(j + 1) % seg], ringe[i][(j + 1) % seg]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 class Schiff:
     """Dampfer um 1917, 72 m: Rumpf, Aufbau mit Brücke, drei Schornsteine, Masten, Rettungsboote, Lüfter, Bullaugen, zwei kleine Deckgeschütze."""
     def __init__(self, name, material, einfach=False, holz=True):
@@ -649,8 +712,16 @@ class Schiff:
         obj_aus_bm(name + "BootPlane", plane, M["plane"], glatt=True, parent=g)
         obj_aus_bm(name + "Davits", kante, M["holz"], glatt=True, parent=g)
         k = bmesh.new()                                                 # Lüfter + Deckgeschütze
+        lu, li = bmesh.new(), bmesh.new()          # Lüfter: glattes Rohr mit Trichter, innen rot
         for (x, y) in ((13.4, 2.6), (13.4, -2.6), (-17.5, 2.2), (-17.5, -2.2)):
-            _teil(k, bm_rohr([Vector((x, y, zd)), Vector((x, y, zd + 2.2)), Vector((x + 0.35, y, zd + 2.7)), Vector((x + 0.9, y, zd + 2.75))], 0.38, 12))
+            bogen_ = [Vector((x, y, zd)), Vector((x, y, zd + 1.7))] + [Vector((x + 0.62 - 0.62 * math.cos(q), y, zd + 1.7 + 0.72 * math.sin(q))) for q in np.linspace(0.15, math.pi / 2, 10)]
+            _teil(lu, _rohr_xz(bogen_, 0.3, 12 if einfach else 24))
+            tr = bm_zyl(0.3, 0.62, 0.55, 14 if einfach else 32, 'X', deckel=False)
+            _teil(lu, _verschiebe(tr, (x + 0.88, y, zd + 2.42)))
+            _teil(li, _verschiebe(bm_zyl(0.29, 0.585, 0.5, 14 if einfach else 32, 'X', deckel=False), (x + 0.9, y, zd + 2.42)))
+            _teil(li, _verschiebe(bm_zyl(0.29, 0.29, 0.02, 14 if einfach else 32, 'X'), (x + 0.66, y, zd + 2.42)))
+        obj_aus_bm(name + "Luefter", lu, material, glatt=True, parent=g)
+        obj_aus_bm(name + "LuefterI", li, M["rot"], glatt=True, parent=g)
         for (x, d) in ((28.0, 1), (-32.0, -1)):
             zz = dh((x + SCHIFF_L / 2) / SCHIFF_L) - 0.75
             _teil(k, _verschiebe(bm_zyl(0.9, 0.7, 0.9, 16), (x, 0, zz + 0.45)))
