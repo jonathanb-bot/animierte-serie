@@ -404,14 +404,14 @@ class Figur2D:
         g = gruppe(self.name + "HandOffen", ha)
         teile = []
         teile += form(self.name + "Handfl", kreis(0, -0.05, 0.07, 0.065, n=24), HAUT_HAND, g, 1)
-        for i, a in enumerate((-35, -12, 10, 32)):
+        for i, a in enumerate((-42, -14, 13, 40)):
             ar = math.radians(a - 90)
             p0 = (0.04 * math.cos(ar), -0.05 + 0.04 * math.sin(ar))
-            p1 = (0.13 * math.cos(ar), -0.05 + 0.13 * math.sin(ar))
-            pts = kapsel(p0, p1, 0.024, 6)
-            teile += form(self.name + "Finger", pts, HAUT_HAND, g, 0)
-        pts = kapsel((-s * 0.04, -0.03), (-s * 0.1, 0.0), 0.024, 6)
-        teile += form(self.name + "DaumenO", pts, HAUT_HAND, g, 0.2)
+            p1 = (0.142 * math.cos(ar), -0.05 + 0.142 * math.sin(ar))
+            pts = kapsel(p0, p1, 0.031, 8)          # breiter und feiner umrandet, sonst wirken die Finger klein wie dunkle Zacken (Jury 30.12.)
+            teile += form(self.name + "Finger", pts, HAUT_HAND, g, 0, lw=LW_FEIN * 0.8)
+        pts = kapsel((-s * 0.04, -0.03), (-s * 0.108, 0.004), 0.031, 8)
+        teile += form(self.name + "DaumenO", pts, HAUT_HAND, g, 0.2, lw=LW_FEIN * 0.8)
         return [x for x in teile if x]
 
     def _hand_zeigen(self, ha, s):
