@@ -43,7 +43,7 @@ Der Unterschied war nie das Sprechtempo, sondern die Pausen: Jede Zeile war einz
 8. Frech, aber für 13-Jährige: „du genialer Spinner“, „Mist“, „verdammt“; die harten Schimpfwörter der Vorbilder übernehmen wir nicht (#68).
 9. Kontingent: rund 10 Aufnahmen am Tag je Schlüssel, neue ab 9:00 Uhr. „Kumpel“ hängt an Schlüssel 7, also zuerst die besten Texte aufnehmen und Schlüssel 7 nicht für Proben verbrauchen.
 
-Werkzeuge: `ausrichten.py` (Blöcke auf Einstellungen verteilen, Wortzeiten), `blender/takt.py` (Schnitt vor dem ersten Wort, `t_wort` legt Bildereignisse auf Wörter), `jury.py` (Ton-Prüfer).
+Werkzeuge: **`aufnahme.py <folgen-ordner>`** (nimmt nach `sprecher.json` alle Blöcke auf, wählt die flüssigste mit richtigem Wortlaut, setzt sie zusammen), `ausrichten.py` (Blöcke auf Einstellungen verteilen, Wortzeiten), `blender/takt.py` (Schnitt vor dem ersten Wort, `t_wort` legt Bildereignisse auf Wörter), `jury.py` (Ton-Prüfer).
 
 ## 4. Runden
 

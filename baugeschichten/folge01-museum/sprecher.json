@@ -1,0 +1,18 @@
+{
+ "film": "blender/film_museum.py",
+ "ordner": "stimme3",
+ "figuren": {
+  "chef": {"stimme": "Gacrux", "stil": "Say this in German, shouting, completely outraged and very fast, like an angry old boss who cannot believe his eyes, one breath, no pauses", "text": "Warum hängt mein KLO an der Fassade?!"},
+  "rivale": {"stimme": "Rasalgethi", "stil": "Say this in German in under three seconds: an arrogant, posh architect laughing at his rival, mocking, very fast, both sentences in one breath without any pause", "text": "Eine ÖLRAFFINERIE! Mitten in Paris!"}
+ },
+ "bloecke": [
+  {"zeilen": [1, 8]},
+  {"zeilen": [9, 9], "wer": "chef"},
+  {"zeilen": [10, 12]},
+  {"zeilen": [13, 13], "wer": "rivale"},
+  {"zeilen": [14, 17]},
+  {"zeilen": [18, 21]},
+  {"zeilen": [22, 25]}
+ ],
+ "abstand": {"8": 0.02, "9": 0.05, "12": 0.0, "13": 0.05}
+}
