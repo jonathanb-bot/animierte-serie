@@ -4,7 +4,7 @@
 
 **Format:** Kurzform 1080×1920, 30 fps, ca. 72–76 s, Regeln `baugeschichten/FORMAT.md`, Militär-Regeln `themen.md` (Test statt Kampf, keine Gewalt).
 **Reihe:** „Militärtechnik #1“ (Beschreibung), Musik fester Song leise (#70).
-**Stand (30.12.):** Stimme fertig, alle 24 Szenen gebaut (`blender/film_zebraschiff.py`), Prüfrunde 1 (195 Bilder) ausgewertet, ganzer Film rendert auf dem iMac. Posten erst, wenn Jonathan es sagt.
+**Stand (30.12.):** Fertig (Fassung 3). Drei Prüfrunden: Probe (195 Bilder, 14 Punkte), Fassung 1 und 2 komplett angesehen, danach 992 Bilder nachgebessert (Hände hinter dem Rumpf, Fender-Seile, Gischt, Fernrohr im Kompassbild). Posten erst, wenn Jonathan es sagt.
 
 ## 1. Fakten (geprüft 30.12.)
 
