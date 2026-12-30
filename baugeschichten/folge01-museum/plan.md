@@ -139,3 +139,4 @@ Beim Prüfen in groß (jede Sekunde) gefunden, für eine Fassung 3 (Auftrag `mus
 12. Licht: Das HDRI bringt eine **zweite Sonne** mit (EEVEE zieht sie heraus) → doppelte Schatten, helle Flecken auf dem Platz.
     Abhilfe: Himmelswerte im Lichtzweig auf höchstens 8 begrenzen.
 13. Video-Schritt des Arbeiters schreibt die Farben ohne Kennung (BT.601) → beim Kodieren auf BT.709 umrechnen und kennzeichnen.
+14. Einstellung 6 (15,8–16,5 s): beim Hereinlaufen des Chefs scheint der Daumen als heller Punkt durch die Hose → in `figuren2d.py` behoben (30.12.), wirkt mit dem nächsten Rendern.

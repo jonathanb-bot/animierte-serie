@@ -208,9 +208,13 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
   (2) Schaum nie aus flachen Kugeln (von nah wie Papier), sondern als Band mit Löchern, das den Wellen folgt. (3) Dünne Lagen vor der Kamera mindestens 0,03 Einheiten
   auseinander, sonst zerreißen sie. (4) Im Nebel müssen auch Fenster, Masten und Kappen verschwinden. (5) Eimer, Geschütze, Pfähle: nach dem Bauen prüfen, ob sich
   etwas berührt. (6) Schwarze Rahmen (Fernrohr, Maske) in Petrol statt Schwarz, sonst reißt die Schwarz-Grenze.
+  (7) Schwingt eine Hand hinter den Körper, darf nichts davon durchscheinen: Arme liegen auf Ebene `ARM_HINTEN` (0,5), die Hand braucht darüber 2,6 Ebenen, der Rumpf liegt auf 4.
+  (8) Seile laufen über Kanten bis zu ihrem Ring; ein gerades Stück nach oben sieht wie ein Stock aus. (9) Breiter Schaum braucht zwei Töne (weiße Kämme, bläuliche Mulden).
+  (10) Bei jedem Blickwechsel innerhalb einer Einstellung prüfen, ob Requisiten aus dem ersten Teil (Lampe, Fernrohr) noch am Bildrand hängen.
 - **Ansicht „Standard“** (nicht AgX), damit die Figurenfarben genau den Hex-Werten entsprechen.
 - **iMac-Arbeiter** (`baugeschichten/imac/`): rendert Aufträge aus dem Repo ohne weitere Freigaben, Ergebnisse im Release
-  `baugeschichten-arbeit`.
+  `baugeschichten-arbeit`. Einzelne Bilder nachbessern: Schritt `bilder` mit `"nur": "296,297,…"` und `"neu": true` in denselben Ausgabeordner, dann nur `video`.
+- **Zum Schicken und Posten immer kodieren:** `baugeschichten/kodieren.sh <vom iMac.mp4> <ziel.mp4>` (Farben genau auf BT.709 mit Kennung, Ton nur kopiert).
 - **Rahmenprüfung ohne Rendern** (`baugeschichten/blender/rahmen_pruefen.py`, bpy-Modul im Container, ca. 1 min für die
   ganze Folge): meldet für jede Sekunde und jeden Einstellungswechsel angeschnittene Köpfe, seitlich abgeschnittene Figuren,
   halbe Köpfe aus der Menge am Bildrand, zu kleine Figuren und halb sichtbare Requisiten. Vor jedem Prüf-Render laufen
