@@ -178,12 +178,13 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
 
 ## 8. Ton
 
-- Erzähler in Du-Form, **schnell und trocken-witzig** (DE ca. 170–190 Wörter pro Minute, Kurzform ca. 180–210 Wörter).
-  **Stimme wie im Vorbild** (Jonathan 29.12.: „ähnlich klingen wie das davor“): Gemini **Sadaltager** (Hörprobe 29.12.:
-  147 Hz / 15,6 HT, am nächsten am Vorbild 151 Hz / 14–16 HT), Werkzeug `baugeschichten/stimme.py` → Zeilen je Einstellung
-  + `stimme.json` (Wortzeiten). Figuren: Chef Gacrux, Rivale Rasalgethi, du = Erzählerstimme. Stimme nie bearbeiten (#41).
-- **Takt nach der Stimme** (`baugeschichten/blender/takt.py`): jede Einstellung = Zeile + 0,06 s Vorlauf + 0,2 s Lücke
-  (mind. 2 s, Schluss + 1,2 s), Animation je Einstellung gestreckt, Untertitel wortgenau; Sprechspur `baugeschichten/tonspur.py`.
+- **Verbindlich seit 30.12.: `sprechweise.md`** (Messwerte der viralsten Videos, Regeln für Text, Regie und Aufnahme).
+  Erzähler ist immer **Stimme 2 „Kumpel“** (von Jonathan gewählt), jede andere Person bekommt eine eigene Stimme.
+  210–245 Wörter pro Minute, höchstens 6 % Pausen, am Stück in Blöcken aufgenommen, Sätze verkettet („Blöd nur … Also …“).
+  Stimme nie bearbeiten (#41). Folge 2 behält ihren Erzähler Algieba.
+- **Takt nach der Stimme:** `ausrichten.py` verteilt die Blöcke auf die Einstellungen (`stimme.json`, `"durchgehend": true`), `blender/takt.py`
+  schneidet genau vor dem ersten Wort jeder Zeile und legt mit `t_wort` Bildereignisse auf ein Wort. Untertitel wortgenau.
+  (Alte Folgen: Zeile für Zeile mit 0,2 s Lücke, daher die hörbaren Pausen.)
 - **Musik:** der feste Song für alle Videos („In this town – Spedup“, Jonathan 30.12., #70), 18 LU unter der Stimme. `baugeschichten/tonspur.py`
   legt ihn darunter und schreibt `stimme/ton_fertig.flac`; diese Datei im iMac-Auftrag als `"ton"` eintragen (nicht mehr `stimme_spur.flac`).
 - Hintergrundgeräusche liefert Jonathan noch als MP3; sie kommen ebenfalls unter die unveränderte Stimme.
@@ -244,6 +245,10 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
 
 ## 10. Abnahme vor dem Veröffentlichen
 
+- [ ] **Automatische Jury** (Jonathan 30.12., Pflicht): `python3 baugeschichten/jury.py <video> --folge <name> --vorbild <vorbild.mp4> [--ohne-stimme]` sagt
+      „HOCHLADEN“. Sechs strenge Prüfer (Zuschauer, Regie, Fakten, Ton, Vorbild-Vergleich, Nörgler) sehen das ganze Video, jeder ernste Vorwurf wird an den
+      echten Bildern gegengeprüft. Bestätigte Stellen selbst groß ansehen, ausbessern, neu prüfen (höchstens drei Runden). Note und Befund kurz an Jonathan.
+
 - [ ] Fakt geprüft und Quelle in `folgen.json`
 - [ ] Bauplan-Takte 1–10 erfüllt, erster Satz = verrückte Tat, letzter Satz = echter Fakt
 - [ ] `farbcheck.py`: Helligkeit 0,58–0,68, Sättigung 0,37–0,52
@@ -253,3 +258,19 @@ Mund nach Stimme, Hände greifen wirklich (#22.12.). Nichts steckt ineinander (#
 - [ ] Stimme unbearbeitet, Lautheit geprüft
 - [ ] Fertiges Video komplett angesehen: Standbild alle ~1,5 s (#47, #49), nichts steckt ineinander, erstes Bild nicht schwarz
 - [ ] `taeglich/MASTER.md` Abschnitt 9 abgehakt, Kinderprüfung und KI-Label nach #68
+
+## 11. Modellvideos (Jonathan 30.12., Links 2 und 3: „genauso ein Video wie das“)
+
+Zweite Machart des Formats: **ein helles Architekturmodell, das sich Satz für Satz verwandelt.** Muster: `blender/film_bmw.py` (Stil „Tencent Helix“)
+und `blender/film_elphi.py` (Stil @stherline350), Bausteine `blender/modellwelt.py`, Pläne in `folge04-elbphilharmonie/` und `folge05-bmw/`.
+
+- **Ein Bauwerk, viele Verwandlungen:** Jeder Satz verändert das Modell sichtbar (schieben, aufhängen, aushöhlen, versinken lassen). Dazu je Video vier bis sechs
+  **Vergleichs-Objekte in Bauwerksgröße** (Kürbis, Matratze, Müslischüssel, Eiszapfen, Wäscheleine): daran erinnern sich die Leute.
+- **Aussehen:** weiche helle Farben, Verlaufshimmel, Dunst in der Ferne, keine Fototexturen. Raster (Fenster, Glas) als kantengeglättetes Rechenmuster
+  (`fenster`, `glasfassade`), nie als Bild, sonst flimmert es. Leute als kleine schwarze Modellfiguren, unsere 2D-Figuren nur in Nahaufnahmen.
+- **Kamera:** ruhige Kreisfahrt (`Fahrt`, Stützpunkte auf Wörtern), nie stehen bleiben; harte Schnitte nur, wenn der Ort wechselt.
+- **Schrift** kommt erst in `schrift.py` dazu: Stil „mitte“ (1–3 Wörter weiß in der Bildmitte) oder „gross“ (Großbuchstaben unten, gelbe Zahlen oben, `schrift.json`).
+- **Ohne Stimme:** Untertitel laufen im Sprechtempo, der Song leise allein (−23 LUFS, `tonspur.py musik <sekunden> <ziel>`). Die Wortzeiten kommen aus einer Probeaufnahme,
+  damit eine Stimme später ohne neuen Schnitt dazukann.
+- **Farbwerte wie im Vorbild:** Helligkeit 0,69–0,87, Sättigung 0,20–0,35 (heller und zarter als die Figuren-Geschichten; `farbcheck.py` meldet dort „NICHT OK“, das gilt hier nicht).
+- **Arbeitsweise:** `TROCKEN=1` rechnet alle Szenen ohne Rendern durch (findet Programmfehler), danach Probebilder auf dem iMac (rund 1 s je Bild), dann ganz.
