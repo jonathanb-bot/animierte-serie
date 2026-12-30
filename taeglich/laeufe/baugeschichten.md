@@ -4,6 +4,8 @@
 
 Zuerst lesen: `CLAUDE.md`, offene Issues mit Label `dringlich` und #69/#71, `baugeschichten/FORMAT.md`, `baugeschichten/sprechweise.md`, `baugeschichten/vorbilder.md`, `baugeschichten/themen.md`, `baugeschichten/folgen.json`. Sprache: Deutsch, einfache Wörter für Jonathan. Keine Rückfragen; wenn etwas Jonathans Entscheidung braucht, eine sinnvolle Voreinstellung nehmen, es im Abschlussbericht nennen und weiterarbeiten.
 
+**Zuerst prüfen:** Steht in `baugeschichten/runde.json` ein `gesperrt_bis`, das heute oder später ist, oder ist der letzte iMac-Auftrag noch nicht „FERTIG“ (Release `baugeschichten-arbeit`, `status-<id>.txt` zur `id` in `baugeschichten/imac/auftrag.json`): nichts anfassen, das in einem Satz melden und aufhören.
+
 ## Der Kreislauf (jeder Lauf nimmt den nächsten offenen Schritt; steht in `baugeschichten/runde.json`)
 
 1. **Zahlen** (nur wenn ein Video älter als 72 h ist): Aufrufe, Haltedauer, Abbruchstelle, Follows je 1.000 Aufrufe holen (Skill `serien-analytics`, Zernio), in `folgen.json` → `zahlen` eintragen. Eine Lehre in einem Satz nach `sprechweise.md` → „Runden“.
