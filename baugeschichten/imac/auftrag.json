@@ -1,7 +1,7 @@
 {
- "id": "angleich-1",
+ "id": "angleich-2",
  "ordner": "modelle",
- "beschreibung": "Angleichung ans Vorbild Runde 1: Struktur auf allen Flächen (Probe museum 130,390,1700)",
+ "beschreibung": "Angleichung ans Vorbild Runde 2: goldene Sonne + weniger Fülllicht (Probe museum 130,390,1700)",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -39,7 +39,7 @@
   {
    "art": "bilder",
    "skript": "probe_struktur.py",
-   "aus": "probe_museum_angleich-1",
+   "aus": "probe_museum_angleich-2",
    "samples": 16,
    "neu": true,
    "nur": "130,390,1700"
@@ -47,7 +47,7 @@
   {
    "art": "hochladen",
    "dateien": [
-    "probe_museum_angleich-1/klein/*.jpg"
+    "probe_museum_angleich-2/klein/*.jpg"
    ]
   }
  ]

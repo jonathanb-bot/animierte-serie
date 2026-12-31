@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector, Matrix, Euler
 from werkzeug import *
-import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0"))   # fertige Folge ohne Struktur (31.12.), damit nachgerenderte Bilder zu den alten passen
+import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0"))   # fertige Folge ohne Struktur/Farblook (31.12.), damit nachgerenderte Bilder zu den alten passen
 import welt as W
 from welt import OK, TEIL, LUECKE, GLEIS_A_Y, GLEIS_B_Y, SCHIENE_Y, BAHNHOF, SALON
 import figuren as FG

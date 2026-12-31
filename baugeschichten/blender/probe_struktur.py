@@ -2,6 +2,7 @@
 # ohne die Folge selbst zu ändern. Aufruf wie die Folge: Blender -b -P probe_struktur.py -- …   FILM=film_museum.py (Standard)
 import os, sys
 os.environ["STRUKTUR"] = os.environ.get("STRUKTUR_PROBE", "1")
+os.environ["FARBLOOK"] = os.environ.get("FARBLOOK_PROBE", "1")
 _ziel = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("FILM", "film_museum.py"))
 __file__ = _ziel
 exec(compile(open(_ziel).read(), _ziel, "exec"))

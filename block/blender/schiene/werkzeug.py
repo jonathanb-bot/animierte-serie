@@ -182,13 +182,73 @@ def strukturieren_alle():
         print("Struktur auf %d Flächen" % n)
 
 
+# Farblook wie im Vorbild (Angleichung Runde 2, 31.12.): gemessen ist das Vorbild wärmer (R−B +0,09 statt ±0,0), satter (0,49 statt 0,39)
+# und hat tiefere Schatten (10 % dunkle Bildpunkte statt 4 %). Goldene Sonne (nur die 3D-Welt, Figuren bleiben bei ihren Farben),
+# nach dem Rendern tiefere, leicht kühle Schatten und ein Hauch mehr Sättigung. Für jede Folge gleich. FARBLOOK=0 schaltet ab.
+FARBLOOK = float(os.environ.get("FARBLOOK", "1.0"))
+
+
+def farblook(sc, k=None):
+    """Nur Mittel, die allein die 3D-Welt treffen (die Figuren leuchten selbst und behalten ihre gemessenen Farben):
+    goldene Sonne (+12 %) und weniger flaches Umgebungslicht (−22 %) → wärmer, satter, tiefere Schatten.
+    (Ein Farbschritt nach dem Rendern wurde getestet und verworfen: er färbte auch die Figuren, Bart dunkelrot.)"""
+    k = FARBLOOK if k is None else k
+    if k <= 0:
+        return
+    warme_sonne(k)
+    weniger_fuelllicht(k)
+
+
+def weniger_fuelllicht(k=1.0):
+    """Senkt nur das Licht aus dem Himmel (Zweig „nicht Kamera“ hinter Light Path → Is Camera Ray), der sichtbare Himmel bleibt gleich."""
+    for w in bpy.data.worlds:
+        nt = getattr(w, "node_tree", None)
+        if not nt:
+            continue
+        for mx in nt.nodes:
+            if mx.type != 'MIX_SHADER' or not mx.inputs['Fac'].is_linked:
+                continue
+            q = mx.inputs['Fac'].links[0]
+            if q.from_node.type != 'LIGHT_PATH' or q.from_socket.name != 'Is Camera Ray' or not mx.inputs[1].is_linked:
+                continue
+            bg = mx.inputs[1].links[0].from_node
+            if bg.type != 'BACKGROUND':
+                continue
+            st = bg.inputs['Strength']
+            if bg.get('wl_gesetzt') is not None and abs(bg['wl_gesetzt'] - st.default_value) < 1e-6:
+                continue
+            st.default_value = st.default_value * (1 - 0.22 * k)
+            bg['wl_gesetzt'] = st.default_value
+
+
+WARM = (1.0, 0.86, 0.66)   # Faktor auf die Sonnenfarbe: goldenes Licht (trifft nur die 3D-Welt, die Figuren leuchten selbst)
+
+
+def warme_sonne(k=1.0):
+    """Macht jede Sonne golden und etwas kräftiger. Setzt die Folge ihre Sonne selbst neu (Tageszeit), wird von dort aus neu gerechnet,
+    sonst bleibt der einmal gesetzte Wert (nichts schaukelt sich auf)."""
+    for l in bpy.data.lights:
+        if l.type != 'SUN':
+            continue
+        jetzt = tuple(round(x, 5) for x in l.color) + (round(l.energy, 4),)
+        if l.get('wl_gesetzt') and tuple(l['wl_gesetzt']) == jetzt:
+            continue
+        c = [l.color[i] * (1 - k + k * WARM[i]) for i in range(3)]
+        hell = max(1e-6, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / max(1e-6, 0.2126 * l.color[0] + 0.7152 * l.color[1] + 0.0722 * l.color[2])
+        l.color = c
+        l.energy = l.energy * (1 + 0.12 * k) / hell          # gleiche Helligkeit wie vorher, nur wärmer, plus 12 %
+        l['wl_gesetzt'] = tuple(round(x, 5) for x in l.color) + (round(l.energy, 4),)
+
+
 @bpy.app.handlers.persistent      # überlebt read_factory_settings/neue Datei am Anfang der Filme
-def _vor_dem_rendern(*_):
+def _vor_dem_rendern(sc=None, *_):
     if STRUKTUR > 0:
         strukturieren_alle()
+    if FARBLOOK > 0:
+        farblook(sc if isinstance(sc, bpy.types.Scene) else bpy.context.scene)
 
 
-if STRUKTUR > 0 and _vor_dem_rendern.__name__ not in [h.__name__ for h in bpy.app.handlers.render_pre]:
+if (STRUKTUR > 0 or FARBLOOK > 0) and _vor_dem_rendern.__name__ not in [h.__name__ for h in bpy.app.handlers.render_pre]:
     bpy.app.handlers.render_pre.append(_vor_dem_rendern)
 
 
