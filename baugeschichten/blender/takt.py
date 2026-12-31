@@ -11,6 +11,10 @@ VORLAUF = 0.06      # s vom Schnitt bis zum ersten Laut
 LUECKE = 0.20       # s nach dem letzten Laut bis zum nächsten Schnitt
 MIN_EINST = 2.0     # kürzeste Einstellung (Format: Kamera alle 2–4 s)
 ENDE_HALTEN = 1.2   # letzte Einstellung steht nach dem letzten Wort noch so lange
+# Untertitel (Angleichung Runde 6, 31.12.): im Vorbild meist 1–2 Wörter je Einblendung („He sawed“, „so deep“, „bottom.“),
+# bei uns bis 3 („Museum baust und“; Jury: „Textblöcke zu lang“). Neue Folgen: höchstens 2 Wörter und zusammen höchstens 13 Zeichen.
+# Fertige Folgen setzen UT_WOERTER=3 (alte Regel: 3 Wörter, 2 Wörter bis 16 Zeichen).
+WOERTER = int(os.environ.get("UT_WOERTER", "2"))
 
 
 def stimme_laden(hier, folge_ordner, unter="stimme", datei="stimme.json"):
@@ -97,7 +101,8 @@ def untertitel(einst, stimme, sch):
             cur.append((w, g))
             cur_i.append(j)
             ende = w[-1] in ".,!?:“" or w.endswith("?!“")
-            if len(cur) >= 3 or ende or (len(cur) == 2 and len(cur[0][0]) + len(w) > 16):
+            grenze = 16 if WOERTER >= 3 else 13
+            if len(cur) >= WOERTER or ende or (len(cur) == 2 and len(cur[0][0]) + len(w) > grenze):
                 stuecke.append(cur)
                 idx.append(cur_i)
                 cur, cur_i = [], []

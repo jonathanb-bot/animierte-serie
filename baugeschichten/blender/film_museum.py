@@ -12,7 +12,7 @@ import bpy, bmesh
 from mathutils import Vector, Matrix, Euler
 import werkzeug as WZ
 from werkzeug import F, N, L, AKTIV, sammlung, blick_rot, vmisch, glatt, ein, anteil, mischen, klemme, bild, text, emission, obj_aus_bm, bm_box, leer, DUNST
-import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0")); _WZS.TIEFE = float(os.environ.get("TIEFE", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff/Tiefe (31.12.), damit nachgerenderte Bilder zu den alten passen
+import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0")); _WZS.TIEFE = float(os.environ.get("TIEFE", "0")); import takt as _TK; _TK.WOERTER = int(os.environ.get("UT_WOERTER", "3"))   # fertige Folge ohne Struktur/Farblook/Stoff/Tiefe, alte Untertitel (31.12.), damit nachgerenderte Bilder zu den alten passen
 import welt_paris as W
 import figuren2d as FG
 
