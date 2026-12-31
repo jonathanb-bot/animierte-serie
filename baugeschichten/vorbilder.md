@@ -79,3 +79,16 @@ Dächer `#a5531f`, Beton `#bcc0c2`, Kirche `#eeede2`, Viadukt `#ddd1b5`.
 | Welt | voll belebt, viele Requisiten | viel leerer Sand | Hintergrundfiguren, Fahrzeuge, Vögel, Gag-Requisiten |
 | Licht | Leuchten, Dunst, Unschärfe | flacher | Glare, Dunst, mehr Tiefenunschärfe |
 | Objekte | fein modelliert | sichtbare Kästen | mehr Fasen, Details |
+
+## Angleichung ans Vorbild (Schleife ab 31.12., Jonathan: „weiter perfektionieren, bis es wirklich ans Original rankommt“)
+
+Jede Runde genau eine Lücke: Vorbild-Standbilder neben unsere neueste Folge legen, die größte sichtbare Lücke beheben (zentral in der
+Bibliothek), Probebilder auf dem iMac, nur behalten, wenn es näher am Original ist. Bilder in `baugeschichten/angleichung/`.
+
+| Runde | Lücke | Änderung | Ergebnis |
+|---|---|---|---|
+| 1 (31.12.) | Flächen glatt und einfarbig wie Plastik; im Vorbild hat jede Fläche Struktur (Fels, Holz, Schotter, Rost) | `werkzeug.strukturieren_alle()`: jedes Principled-Material bekommt beim Rendern grobe (±16 %) und feine (±11 %) Farbflecken, Rauheits-Unterschiede (±15 %) und leichte Unebenheit, Koordinaten am Objekt (nichts schwimmt). Ausgenommen: Figuren, Umrisse, Schrift, Glas, Leuchtflächen. Neue Folgen automatisch; fertige Folgen (museum, zebra, bmw, elphi, schiene) bleiben ohne (`STRUKTUR=0` oben im Film), Probe mit `probe_struktur.py`. | behalten – Rohr lackiert/gehämmert, Putzwand, Fliesen ungleich (`angleichung/runde1_struktur.jpg`: alt · neu · alt · neu · Vorbild). iMac 4–28 s je Bild. |
+
+**Nächste Lücken (nach Größe):** 1. Licht: Vorbild warm-golden, kräftige Sonne mit langen Schatten, satte Farben, bei uns neutral und kühl.
+2. Figuren-Kleidung: Vorbild mit Stoffzeichnung (Nähte, Knöpfe, Kette, Schattierung), bei uns flache Farbflächen.
+3. Kamera: Vorbild fast immer nah, Figuren groß (Köpfe 30–50 % der Bildhöhe), bei uns oft klein in der Totalen.
