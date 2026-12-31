@@ -7,7 +7,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from modellwelt import *
 import modellwelt as MW
-import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff (31.12.), damit nachgerenderte Bilder zu den alten passen
+import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0")); _WZS.TIEFE = float(os.environ.get("TIEFE", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff/Tiefe (31.12.), damit nachgerenderte Bilder zu den alten passen
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 BILDER = HIER if os.path.exists(os.path.join(HIER, "bmw_logo.png")) else os.path.join(HIER, "..", "folge05-bmw", "bilder")

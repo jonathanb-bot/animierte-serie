@@ -240,15 +240,48 @@ def warme_sonne(k=1.0):
         l['wl_gesetzt'] = tuple(round(x, 5) for x in l.color) + (round(l.energy, 4),)
 
 
+# Tiefenunschärfe wie im Vorbild (Angleichung Runde 4, 31.12.): dort ist bei Nahaufnahmen der Hintergrund deutlich weich, Totalen bleiben scharf;
+# bei uns kaum sichtbar (Blende 2,8–3,2 bei 20–30 mm Weitwinkel). Setzt die Folge eine Blende, wird sie ×0,55 geöffnet; sonst scharf auf den
+# Zielpunkt der Kamera: nah (≤ 4 m) Blende 2,0, bis 16 m sanft schließend, darüber aus. TIEFE=0 schaltet ab.
+TIEFE = float(os.environ.get("TIEFE", "1.0"))
+
+
+def tiefenschaerfe(sc, k=None):
+    k = TIEFE if k is None else k
+    cam = sc.camera if sc else None
+    if k <= 0 or not cam or cam.type != 'CAMERA' or os.environ.get("SCHNELL"):
+        return
+    d = cam.get("ziel_abstand")
+    bf = cam.get("blende_film")
+    dof = cam.data.dof
+    if os.environ.get("TIEFE_MELDEN"):
+        print("Tiefe: Abstand", d, "Blende Folge", bf, "Brennweite", cam.data.lens)
+    if bf:                                   # Folge setzt selbst eine Blende: offener (Vorbild ist deutlich weicher im Hintergrund)
+        dof.use_dof = True
+        dof.aperture_fstop = bf * (1 - 0.45 * k)
+        return
+    if not d:
+        return
+    if d > 16.0:
+        dof.use_dof = False
+        return
+    dof.use_dof = True
+    dof.focus_distance = d
+    dof.aperture_fstop = (2.0 + 4.0 * max(0.0, (d - 4.0) / 12.0)) / k
+
+
 @bpy.app.handlers.persistent      # überlebt read_factory_settings/neue Datei am Anfang der Filme
 def _vor_dem_rendern(sc=None, *_):
     if STRUKTUR > 0:
         strukturieren_alle()
+    szene = sc if isinstance(sc, bpy.types.Scene) else bpy.context.scene
     if FARBLOOK > 0:
-        farblook(sc if isinstance(sc, bpy.types.Scene) else bpy.context.scene)
+        farblook(szene)
+    if TIEFE > 0:
+        tiefenschaerfe(szene)
 
 
-if (STRUKTUR > 0 or FARBLOOK > 0) and _vor_dem_rendern.__name__ not in [h.__name__ for h in bpy.app.handlers.render_pre]:
+if (STRUKTUR > 0 or FARBLOOK > 0 or TIEFE > 0) and _vor_dem_rendern.__name__ not in [h.__name__ for h in bpy.app.handlers.render_pre]:
     bpy.app.handlers.render_pre.append(_vor_dem_rendern)
 
 

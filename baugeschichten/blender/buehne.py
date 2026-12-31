@@ -177,6 +177,8 @@ class Kamera:
             r = (r.to_matrix() @ Matrix.Rotation(roll, 3, 'Z')).to_euler()
         self.ob.rotation_euler = r
         self.cd.lens = brennweite
+        self.ob["ziel_abstand"] = float((Vector(fokus) - Vector(pos)).length if isinstance(fokus, (tuple, list, Vector)) else (fokus or (Vector(ziel) - Vector(pos)).length))   # für die automatische Tiefenunschärfe (werkzeug)
+        self.ob["blende_film"] = float(blende or 0)
         if blende:
             self.cd.dof.use_dof = True
             self.cd.dof.aperture_fstop = blende

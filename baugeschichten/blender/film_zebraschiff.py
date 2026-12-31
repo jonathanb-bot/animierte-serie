@@ -9,7 +9,7 @@ from buehne import SOLL, setz, zeige, anwenden, szenen, greife2d, hand_welt, fig
 import bpy
 from mathutils import Vector, Matrix
 from werkzeug import F, AKTIV, sammlung, leer, vmisch, glatt, ein, anteil, mischen, klemme
-import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff (31.12.), damit nachgerenderte Bilder zu den alten passen
+import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0")); _WZS.TIEFE = float(os.environ.get("TIEFE", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff/Tiefe (31.12.), damit nachgerenderte Bilder zu den alten passen
 import welt_meer as W
 
 # ======================= Einstellungen: (geplant von, bis, Text mit **Schlüsselwort**) =======================

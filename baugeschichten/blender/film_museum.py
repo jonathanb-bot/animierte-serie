@@ -12,7 +12,7 @@ import bpy, bmesh
 from mathutils import Vector, Matrix, Euler
 import werkzeug as WZ
 from werkzeug import F, N, L, AKTIV, sammlung, blick_rot, vmisch, glatt, ein, anteil, mischen, klemme, bild, text, emission, obj_aus_bm, bm_box, leer, DUNST
-import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff (31.12.), damit nachgerenderte Bilder zu den alten passen
+import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0")); _WZS.FARBLOOK = float(os.environ.get("FARBLOOK", "0")); import figuren2d as _FG2; _FG2.STOFF = float(os.environ.get("STOFF", "0")); _WZS.TIEFE = float(os.environ.get("TIEFE", "0"))   # fertige Folge ohne Struktur/Farblook/Stoff/Tiefe (31.12.), damit nachgerenderte Bilder zu den alten passen
 import welt_paris as W
 import figuren2d as FG
 
@@ -223,6 +223,8 @@ class Kamera:
         self.ob.location = pos
         self.ob.rotation_euler = blick_rot(pos, ziel)
         self.cd.lens = brennweite
+        self.ob["ziel_abstand"] = float((Vector(fokus) - Vector(pos)).length if isinstance(fokus, (tuple, list, Vector)) else (fokus or (Vector(ziel) - Vector(pos)).length))   # für die automatische Tiefenunschärfe (werkzeug)
+        self.ob["blende_film"] = float(blende or 0)
         if blende and not os.environ.get("SCHNELL"):
             self.cd.dof.use_dof = True
             self.cd.dof.aperture_fstop = blende

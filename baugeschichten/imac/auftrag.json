@@ -1,7 +1,7 @@
 {
- "id": "angleich-3",
+ "id": "angleich-4",
  "ordner": "modelle",
- "beschreibung": "Angleichung ans Vorbild Runde 3: Stoffzeichnung (Nähte, weiche Schattierung) an den Figuren (Probe museum 130,390,2480)",
+ "beschreibung": "Angleichung ans Vorbild Runde 4: stärkere Tiefenunschärfe (Probe museum 130,390,1700)",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -39,15 +39,15 @@
   {
    "art": "bilder",
    "skript": "probe_struktur.py",
-   "aus": "probe_museum_angleich-3",
+   "aus": "probe_museum_angleich-4",
    "samples": 16,
    "neu": true,
-   "nur": "130,390,2480"
+   "nur": "130,390,1700"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "probe_museum_angleich-3/klein/*.jpg"
+    "probe_museum_angleich-4/klein/*.jpg"
    ]
   }
  ]
