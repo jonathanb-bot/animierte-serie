@@ -3982,7 +3982,7 @@
    "serie": "Baugeschichten (neues Format, Issue #69)",
    "art": "baugeschichte",
    "formatnummer": "Baugeschichte #1",
-   "fassung": "Fassung 2 (30.12.): 72 s, Stimme, Untertitel aus der Knopf-Zone, fester Song leise (#70)",
+   "fassung": "Fassung 3 (31.12.) fertig, Austausch noch offen: 86 s, Erzähler Stimme 2 Kumpel, neuer Text, 25 neue Einstellungen, fester Song leise (#70)",
    "thema": "Echte Technik als Geschichte: Centre Pompidou (Paris, 1977), alle Rohre, Treppen und Leitungen außen, bunt nach Aufgabe, damit innen jede Etage frei ist. Erfunden: Chef, Wette mit dem Palast, Wal, Rohrbrüche. Quellen: baugeschichten/folgen.json.",
    "kulisse": "Paris: Platz, Rohrmuseum, Marmorpalast, Galeriesaal, Museumshalle (Blender)",
    "elemente": [
@@ -4010,7 +4010,7 @@
    "ausgang": "sieg",
    "kinderpruefung": "13+ ok",
    "geprueft_von": "Claude (jede Sekunde angesehen), Jonathan hat das Video vor dem Einplanen gesehen",
-   "stimme": "Erzähler Sadaltager, Chef Gacrux, Rivale Rasalgethi – Gemini, unbearbeitet (#41)",
+   "stimme": "Erzähler Stimme 2 Kumpel (voice_z73fblbn2v43), Figurenstimmen eigene – unbearbeitet (#41)",
    "veroeffentlicht": {
     "video": "https://raw.githubusercontent.com/jonathanb-bot/animierte-serie/youtube-upload/taeglich/baugeschichte-bau01.mp4",
     "geplant": {
