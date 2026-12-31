@@ -27,6 +27,12 @@
 > **Lauf Di 29.12.: q07 FERTIG und eingeplant** – Release geprüft (481,1 s Bild = Ton, Versatz 0, Blitzer nur echte Bewegung, „13“ an Sekunde 11/209/279 per Spracherkennung),
 > Zernio `6b3418a633d36aae3a08aba3` für **Do 31.12. 11:16** (Log ✓). **Mi 30.12. = Reserve: nichts offen → sofort aufhören.**
 > **Nächster Lauf Do 31.12.:** q08 für **So 03.01.** beginnen (`quer/themenplan.md`: „jeder so groß wie sein Kontostand – mein Opa ist 2 cm“; 3D-Blockfiguren #67, Absprung-Analyse 3b, 3 Ideen + Beat-Sheet, Stimme), Fr 01.01. Szenen/Rendern/Einplanen.
+> **Lauf Do 31.12.: q08 Geschichte + Stimme FERTIG** – „Zwei Zentimeter Opa“ (`block/quer-q08/plan.md`, `zeilen.py`, 102 Zeilen, Stimme 8:19 =
+> 499 s, alle Erzähler-Abschnitte 121–140 Hz, Spracherkennung je Zeile ok; neue Figurenstimmen Bling = Fenrir, Kalle = Umbriel – vor dem Schnitt anhören).
+> Eintrag in `quer/folgen.json` (Titel, Beschreibung mit Kommentar-Frage, `kinderpruefung`, Thumbnail-Text). vidIQ hatte nur 4 Credits → keine neue Kurve.
+> **Nächster Lauf Fr 01.01.:** q08 Szenen (`block/quer-q08/szene.js`, 3D-Blockfiguren `B.neuerLook({ figuren: "3d" })`, Riesen Papa/Opa/Bling über der Stadt,
+> Opas Werkstatt mit Streichholzschachtel neu bauen, Pflicht-Einstellungen Z0/Z8 + Z31 = Thumbnail), Kontaktbogen, `tonspur.py`, Ton, Rendern, Einplanen
+> `--tag 2027-01-03`. Thumbnail: `quer/thumbnails/q08.jpg` → `block/quer-q08/thumbnail.jpg`. Schafft der Freitag es nicht: Sa 02.01. Reserve, sonst Do 07.01.
 > `folgen.json` q07 hat schon `kinderpruefung`, KI-Satz; „Weiterschauen“ hängt das Skript selbst an.
 > Neu in q07: Rathausplatz-Kulisse (Losrad statt Brunnen, Rathaus mit Säulen/Fahnenmast/Dach-Leinwand, roter Teppich), hohler Bus „RAUS“ (man sieht Fahrer und Fahrgäste),
 > Feuerwerk (reine Funktion von t), Leinwand mit gezeichnetem Gesicht (`F2.zeichneFigur`, die Live-Kamera zeigt keine 2D-Figuren!), Toast-Flug, Goldkette (Gold leicht leuchtend, sonst schwarz bei Nacht).

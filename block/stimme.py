@@ -131,6 +131,11 @@ FIGUREN = {
     # q07 (24.12.): Herr Stempel vom Amt für alles (STARS.stempel) – pingeliger Beamter, knapp und förmlich, natürlich (keine Effekte, #41)
     "stempel": ("Rasalgethi", "ein pingeliger Beamter um die 55 vom Amt: förmliche, knappe, etwas näselnde Stimme, sehr korrekt und von sich überzeugt, natürlich, nicht vorgelesen, nicht übertrieben böse",
                 "a fussy official around fifty-five: formal, clipped, slightly nasal voice, very correct and self-assured, natural, not reading aloud, not cartoonishly evil"),
+    # q08 (31.12.): Baron Bling (STARS.bling, Gegner) und Kiosk-Kalle (STARS.kalle) – noch nicht gehört, Zeilen nach dem Erzeugen anhören (#41: nur Auswahl)
+    "bling": ("Fenrir", "ein protziger, reicher Angeber um die 45: laute, selbstverliebte, gut gelaunte Männerstimme, großspurig und schnell, natürlich, nicht vorgelesen, nicht übertrieben böse",
+              "a flashy rich show-off around forty-five: loud, self-loving, cheerful male voice, boastful and quick, natural, not reading aloud, not cartoonishly evil"),
+    "kalle": ("Umbriel", "ein gemütlicher Kioskbesitzer um die 50: entspannte, freundliche, etwas schlitzohrige Männerstimme, wie ein echter Verkäufer, natürlich, nicht vorgelesen",
+              "a laid-back kiosk owner around fifty: relaxed, friendly, slightly sly male voice, like a real shopkeeper, natural, not reading aloud"),
     "toni": ("Leda", "ein kleiner, fröhlicher Toaster wie ein aufgewecktes Kind: helle, quirlige Stimme, begeistert, natürlich, nicht vorgelesen",
              "a small cheerful toaster like a lively kid: bright, bubbly voice, excited, natural, not reading aloud"),
 }

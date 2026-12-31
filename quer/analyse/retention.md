@@ -84,3 +84,10 @@ Relativ zu gleich langen Videos: 0,37–0,48 (unter Durchschnitt), **am schwäch
   **q06 nur 211 nach 2,7 Tagen** (erstes langes Video mit 2D-Figuren/neuem Look, Mi 23.12. 17:12 vor Heiligabend). Erst nach 14 Tagen (6.1.) beurteilen (#63).
 - vidIQ weiter 4 Credits → keine Kurven. **Ab 1.1. zuerst q05 und q06** (je 5 Credits) holen und hier eintragen.
 - Neu aus den Shorts (gilt auch hier, Muster 0 bestätigt): b24 verlor nach einer Rückblende direkt nach dem Hook 9 Punkte in 2 s → nie zurückspringen.
+
+## Stand 31.12.2026 (Lauf q08)
+- vidIQ weiter 4 Credits (Reset 01.01. ca. 18 Uhr UTC) → keine neuen Kurven; Zernio-Zahlen in `posten/analyse.json` noch vom 26.12. (nichts Neues).
+- q08-Beat-Sheet (`block/quer-q08/plan.md`) setzt die Muster 0–8 um: Drohung 0:41, Like/Abo 0:49, Action 1:18–1:40 (vor dem 1:15/1:20-Abfall),
+  „Wie bitte?!“ Papa 10 km 2:19–2:45, Gegner-Zug statt Aufzählung 3:10–3:30, Kippen + Sturz 3:58–4:25, zweites Bild ca. 5:20, Tiefpunkt ca. 5:50.
+  Schluss nach der Auflösung ca. 30 s (Preis muss gezeigt werden) – bei der Kurve von q08 prüfen, ob dort viele gehen.
+- **Nächster Lauf mit Credits (ab 01.01. abends):** Kurven von q05, q06, w01 (je 5 Credits) holen und hier eintragen.
