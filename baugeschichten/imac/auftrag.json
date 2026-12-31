@@ -1,7 +1,7 @@
 {
- "id": "museum-f3b",
+ "id": "zebra-f4",
  "ordner": "modelle",
- "beschreibung": "Baugeschichten: film museum=2098-9999",
+ "beschreibung": "Baugeschichten: film zebra",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -37,29 +37,29 @@
  "schritte": [
   {
    "art": "bilder",
-   "skript": "film_museum.py",
-   "aus": "museum",
+   "skript": "film_zebraschiff.py",
+   "aus": "zebra",
    "samples": 16,
    "neu": true,
-   "von": 2098,
-   "bis": 2586,
+   "von": 1,
+   "bis": 2628,
    "teil": 400
   },
   {
    "art": "untertitel",
-   "skript": "film_museum.py",
-   "aus": "museum"
+   "skript": "film_zebraschiff.py",
+   "aus": "zebra"
   },
   {
    "art": "video",
-   "aus": "museum",
-   "datei": "modell_museum_museum-f3b.mp4",
+   "aus": "zebra",
+   "datei": "modell_zebra_zebra-f4.mp4",
    "untertitel": true
   },
   {
    "art": "hochladen",
    "dateien": [
-    "modell_museum_museum-f3b.mp4"
+    "modell_zebra_zebra-f4.mp4"
    ]
   }
  ]
