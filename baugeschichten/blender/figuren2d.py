@@ -22,17 +22,22 @@ HAUT_HAND = "#e9d2b1"
 HAUT_OHR = "#f6d2b1"
 KOPF = "#ecebe8"
 
+# Stoffzeichnung (Angleichung ans Vorbild Runde 3, 31.12.): Im Vorbild hat die Kleidung gestrichelte Nähte und eine weiche
+# Schattierung (oben links heller, unten rechts dunkler) zusätzlich zur harten Schattenkante; bei uns waren es flache Farbflächen.
+# STOFF=0 schaltet es ab (fertige Folgen setzen das oben im Film, damit nachgerenderte Bilder zu den alten passen).
+STOFF = float(os.environ.get("STOFF", "1.0"))
+
 _MAT = {}
 LICHT = []   # RGB-Nodes aller Figurenmaterialien (Nacht/innen einfärben)
 
 
-def mat(farbe, schatten=None, schatten_x=None, verlauf=None, eigen=None):
+def mat(farbe, schatten=None, schatten_x=None, verlauf=None, eigen=None, weich=False):
     """Flache Farbe (Emission, unabhängig vom Szenenlicht). schatten/schatten_x: harte Schattenkante rechts von x;
-    verlauf: weicher Verlauf zur Schattenfarbe nach unten rechts (Kopf)."""
-    key = (farbe, schatten, schatten_x, verlauf, eigen)
+    verlauf: weicher Verlauf zur Schattenfarbe nach unten rechts (Kopf). weich: Stoff-Schattierung, oben links +2 %, unten rechts −9 %."""
+    key = (farbe, schatten, schatten_x, verlauf, eigen) + ((True,) if weich else ())
     if key in _MAT:
         return _MAT[key]
-    m, nt, out = neues_mat("Fig%s_%s_%s_%s_%s" % key)
+    m, nt, out = neues_mat("Fig%s_%s_%s_%s_%s" % key[:5] + ("_w" if weich else ""))
     c = N(nt, 'ShaderNodeRGB')
     c.outputs[0].default_value = F(farbe)
     col = c.outputs[0]
@@ -59,6 +64,22 @@ def mat(farbe, schatten=None, schatten_x=None, verlauf=None, eigen=None):
         L(nt, col, mx.inputs[6])
         mx.inputs[7].default_value = F(dunkel)
         col = mx.outputs[2]
+    if weich:
+        tc2 = N(nt, 'ShaderNodeTexCoord')
+        sp2 = N(nt, 'ShaderNodeSeparateXYZ')
+        L(nt, tc2.outputs['Generated'], sp2.inputs[0])
+        fz = N(nt, 'ShaderNodeMath', _operation='MULTIPLY_ADD')       # 0,93 + 0,09·Höhe
+        L(nt, sp2.outputs['Z'], fz.inputs[0]); fz.inputs[1].default_value = 0.09; fz.inputs[2].default_value = 0.93
+        fx = N(nt, 'ShaderNodeMath', _operation='MULTIPLY_ADD')       # − 0,04·nach rechts
+        L(nt, sp2.outputs['X'], fx.inputs[0]); fx.inputs[1].default_value = -0.04
+        L(nt, fz.outputs[0], fx.inputs[2])
+        gw = N(nt, 'ShaderNodeCombineColor')
+        for i in range(3):
+            L(nt, fx.outputs[0], gw.inputs[i])
+        mw = N(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY')
+        mw.inputs['Factor'].default_value = 1.0
+        L(nt, col, mw.inputs[6]); L(nt, gw.outputs[0], mw.inputs[7])
+        col = mw.outputs[2]
     licht = N(nt, 'ShaderNodeRGB')
     licht.outputs[0].default_value = (1, 1, 1, 1)
     licht.label = "FigurLicht"
@@ -207,6 +228,66 @@ def gruppe(name, parent, loc=(0, 0), ebene=0.0):
     return leer(name, parent, loc=(loc[0], -ebene * EBENE, loc[1]))
 
 
+def einruecken(pts, d):
+    """Polygon (gegen den Uhrzeigersinn) um d nach innen versetzen (für Nähte)."""
+    n = len(pts)
+    out = []
+    for i in range(n):
+        p0, p1, p2 = pts[i - 1], pts[i], pts[(i + 1) % n]
+        def nor(a, b):
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            l = math.hypot(dx, dz) or 1.0
+            return (-dz / l, dx / l)
+        n1, n2 = nor(p0, p1), nor(p1, p2)
+        mx, mz = n1[0] + n2[0], n1[1] + n2[1]
+        lm = math.hypot(mx, mz)
+        if lm < 1e-6:
+            mx, mz, lm = n1[0], n1[1], 1.0
+        cosh = max(0.35, (mx * n1[0] + mz * n1[1]) / lm)
+        out.append((p1[0] + mx / lm * d / cosh, p1[1] + mz / lm * d / cosh))
+    return out
+
+
+def gestrichelt(pts, breite, zu=True, strich_l=0.042, luecke=0.03):
+    """Nahtlinie: kurze Striche entlang eines Linienzugs, als Polygone für mesh_aus."""
+    seq = list(pts) + ([pts[0]] if zu else [])
+    polys, rest, an = [], 0.0, True
+    for a, b in zip(seq[:-1], seq[1:]):
+        l = math.hypot(b[0] - a[0], b[1] - a[1])
+        t = 0.0
+        while t < l - 1e-9:
+            soll = (strich_l if an else luecke) - rest
+            schritt = min(soll, l - t)
+            if an:
+                u0, u1 = t / l, (t + schritt) / l
+                p0 = (a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0)
+                p1 = (a[0] + (b[0] - a[0]) * u1, a[1] + (b[1] - a[1]) * u1)
+                if schritt > 0.004:
+                    polys.append(kapsel(p0, p1, breite / 2, n=4))
+            t += schritt
+            rest += schritt
+            if rest >= (strich_l if an else luecke) - 1e-9:
+                rest, an = 0.0, not an
+    return polys
+
+
+def naht(name, pts, stoff, parent, ebene, d=0.042, zu=True):
+    """Gestrichelte Naht in dunklerer Stofffarbe, um d nach innen versetzt."""
+    if STOFF <= 0:
+        return None
+    innen = einruecken(_ccw(pts), d) if zu else pts
+    h = stoff.lstrip('#')
+    hell = (0.2126 * int(h[0:2], 16) + 0.7152 * int(h[2:4], 16) + 0.0722 * int(h[4:6], 16)) / 255
+    farbe = _dunkler(stoff, 0.66) if hell > 0.22 else _heller(stoff, 0.38)      # auf dunklem Stoff hellere Naht
+    return mesh_aus(name, gestrichelt(innen, 0.011 * min(1.5, STOFF), zu), mat(farbe), parent, ebene)
+
+
+def _heller(h, f):
+    h = h.lstrip('#')
+    c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02x%02x%02x" % tuple(int(x + (255 - x) * f) for x in c)
+
+
 # ======================= Figur =======================
 AUSDRUCK = {
     # augen, brauen (Wut-Winkel: + = innen tief, - = besorgt), brauen_hoehe, mund, wangen, schweiss
@@ -282,9 +363,12 @@ class Figur2D:
         gesamt = rundrechteck(-w, -0.02, w, oben_z, 0.2, 0.12)
         mesh_aus(name + "RumpfL", linie(gesamt, LW, True), mat(TINTE), rk, 0.6)
         unten = rundrechteck(-w, -0.02, w, hose_h + 0.02, 0.0, 0.12)
-        mesh_aus(name + "Hose", [unten], mat(hose, schatten=_dunkler(hose, 0.82), schatten_x=w * 0.45), rk, 0)
+        wk = STOFF > 0
+        mesh_aus(name + "Hose", [unten], mat(hose, schatten=_dunkler(hose, 0.82), schatten_x=w * 0.45, weich=wk), rk, 0)
         ob = rundrechteck(-w, hose_h, w, oben_z, 0.2, 0.0)
-        mesh_aus(name + "Oberteil", [ob], mat(oben, schatten=_dunkler(oben, 0.84), schatten_x=w * 0.45), rk, 0.1)
+        mesh_aus(name + "Oberteil", [ob], mat(oben, schatten=_dunkler(oben, 0.84), schatten_x=w * 0.45, weich=wk), rk, 0.1)
+        naht(name + "NahtOben", ob, oben, rk, 0.15)
+        naht(name + "NahtHose", unten, hose, rk, 0.05, d=0.036)
         if guertel:
             strich(name + "Guertel", [(-w + 0.01, hose_h + 0.01), (w - 0.01, hose_h + 0.01)], LW_FEIN, rk, 0.7)
             strich(name + "Hosennaht", [(0.0, hose_h * 0.25), (0.0, hose_h)], LW_FEIN * 0.8, rk, 0.7)
@@ -294,7 +378,8 @@ class Figur2D:
                 pk = [(0, oz - 0.32), (s * (w - 0.005), oz - 0.12), (s * (w - 0.005), hose_h + 0.02), (s * 0.02, hose_h + 0.02), (s * 0.02, oz - 0.32)]
                 if s < 0:
                     pk = list(reversed(pk))
-                form(name + "Weste", pk, weste, rk, 0.8, lw=LW_FEIN, schatten=_dunkler(weste, 0.84), schatten_x=w * 0.45)
+                form(name + "Weste", pk, weste, rk, 0.8, lw=LW_FEIN, schatten=_dunkler(weste, 0.84), schatten_x=w * 0.45, weich=STOFF > 0)
+                naht(name + "NahtWeste", pk, weste, rk, 0.85, d=0.034)
         if revers:
             for s in (-1, 1):
                 pk = [(s * 0.03, oz - 0.02), (s * 0.2, oz - 0.02), (s * 0.06, oz - 0.38)]

@@ -1,7 +1,7 @@
 {
- "id": "angleich-2",
+ "id": "angleich-3",
  "ordner": "modelle",
- "beschreibung": "Angleichung ans Vorbild Runde 2: goldene Sonne + weniger Fülllicht (Probe museum 130,390,1700)",
+ "beschreibung": "Angleichung ans Vorbild Runde 3: Stoffzeichnung (Nähte, weiche Schattierung) an den Figuren (Probe museum 130,390,2480)",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -39,15 +39,15 @@
   {
    "art": "bilder",
    "skript": "probe_struktur.py",
-   "aus": "probe_museum_angleich-2",
+   "aus": "probe_museum_angleich-3",
    "samples": 16,
    "neu": true,
-   "nur": "130,390,1700"
+   "nur": "130,390,2480"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "probe_museum_angleich-2/klein/*.jpg"
+    "probe_museum_angleich-3/klein/*.jpg"
    ]
   }
  ]

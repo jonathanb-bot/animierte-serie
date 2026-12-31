@@ -3,6 +3,7 @@
 import os, sys
 os.environ["STRUKTUR"] = os.environ.get("STRUKTUR_PROBE", "1")
 os.environ["FARBLOOK"] = os.environ.get("FARBLOOK_PROBE", "1")
+os.environ["STOFF"] = os.environ.get("STOFF_PROBE", "1")
 _ziel = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("FILM", "film_museum.py"))
 __file__ = _ziel
 exec(compile(open(_ziel).read(), _ziel, "exec"))
