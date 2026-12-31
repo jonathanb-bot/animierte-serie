@@ -1,7 +1,7 @@
 {
- "id": "angleich-4",
+ "id": "angleich-5",
  "ordner": "modelle",
- "beschreibung": "Angleichung ans Vorbild Runde 4: stärkere Tiefenunschärfe (Probe museum 130,390,1700)",
+ "beschreibung": "Angleichung Runde 5: 12-s-Testabschnitt Museum mit allem Neuen (Struktur, Licht, Stoff, Tiefe) für die Jury",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -39,15 +39,28 @@
   {
    "art": "bilder",
    "skript": "probe_struktur.py",
-   "aus": "probe_museum_angleich-4",
+   "aus": "probe_museum_angleich-5",
    "samples": 16,
    "neu": true,
-   "nur": "130,390,1700"
+   "von": 1,
+   "bis": 360,
+   "teil": 360
+  },
+  {
+   "art": "untertitel",
+   "skript": "probe_struktur.py",
+   "aus": "probe_museum_angleich-5"
+  },
+  {
+   "art": "video",
+   "aus": "probe_museum_angleich-5",
+   "datei": "modell_museum_angleich-5.mp4",
+   "untertitel": true
   },
   {
    "art": "hochladen",
    "dateien": [
-    "probe_museum_angleich-4/klein/*.jpg"
+    "modell_museum_angleich-5.mp4"
    ]
   }
  ]
