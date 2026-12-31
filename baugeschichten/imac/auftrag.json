@@ -1,7 +1,7 @@
 {
- "id": "zebra-f4",
+ "id": "angleich-1",
  "ordner": "modelle",
- "beschreibung": "Baugeschichten: film zebra",
+ "beschreibung": "Angleichung ans Vorbild Runde 1: Struktur auf allen Flächen (Probe museum 130,390,1700)",
  "dateien": [
   "block/blender/schiene/werkzeug.py",
   "baugeschichten/blender/modellwelt.py",
@@ -32,34 +32,22 @@
   "baugeschichten/blender/film_museum.py",
   "baugeschichten/imac/museum3_stimme.json",
   "baugeschichten/blender/film_zebraschiff.py",
-  "baugeschichten/imac/zebra4_stimme.json"
+  "baugeschichten/imac/zebra4_stimme.json",
+  "baugeschichten/blender/probe_struktur.py"
  ],
  "schritte": [
   {
    "art": "bilder",
-   "skript": "film_zebraschiff.py",
-   "aus": "zebra",
+   "skript": "probe_struktur.py",
+   "aus": "probe_museum_angleich-1",
    "samples": 16,
    "neu": true,
-   "von": 1,
-   "bis": 2628,
-   "teil": 400
-  },
-  {
-   "art": "untertitel",
-   "skript": "film_zebraschiff.py",
-   "aus": "zebra"
-  },
-  {
-   "art": "video",
-   "aus": "zebra",
-   "datei": "modell_zebra_zebra-f4.mp4",
-   "untertitel": true
+   "nur": "130,390,1700"
   },
   {
    "art": "hochladen",
    "dateien": [
-    "modell_zebra_zebra-f4.mp4"
+    "probe_museum_angleich-1/klein/*.jpg"
    ]
   }
  ]

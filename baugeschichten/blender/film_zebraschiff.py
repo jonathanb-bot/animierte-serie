@@ -9,6 +9,7 @@ from buehne import SOLL, setz, zeige, anwenden, szenen, greife2d, hand_welt, fig
 import bpy
 from mathutils import Vector, Matrix
 from werkzeug import F, AKTIV, sammlung, leer, vmisch, glatt, ein, anteil, mischen, klemme
+import werkzeug as _WZS; _WZS.STRUKTUR = float(os.environ.get("STRUKTUR", "0"))   # fertige Folge ohne Struktur (31.12.), damit nachgerenderte Bilder zu den alten passen
 import welt_meer as W
 
 # ======================= Einstellungen: (geplant von, bis, Text mit **Schlüsselwort**) =======================

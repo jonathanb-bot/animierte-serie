@@ -104,11 +104,101 @@ def dunst(nt, farbe_out, start=60, ende=900, staerke=0.7, farbe="#a9b4e0"):
 DUNST = []   # alle Dunst-Mischungen (Farbe wird je nach Tageszeit umgestellt)
 
 
-def pbr(name, farbe, rau=0.6, metall=0.0, emission=None, estaerke=0.0, alpha=1.0, dunst_an=False):
+# Struktur auf jeder Fläche (Angleichung ans Vorbild, 31.12.): Im Vorbild hat jede Fläche feine Farbunterschiede, Flecken und eine leichte
+# Oberflächenrauheit (Fels, Holz, Metall, Putz), bei uns waren alle pbr-Flächen glatt und einfarbig („Plastik“).
+# STRUKTUR=0 schaltet es ab (alte Folgen pixelgleich), Werte > 1 verstärken. Koordinaten am Objekt → nichts „schwimmt“ bei Bewegung.
+STRUKTUR = float(os.environ.get("STRUKTUR", "1.0"))
+
+
+def struktur(nt, p, staerke=None, skala=1.0):
+    """Hängt Farbflecken (grob + fein), Rauheits-Unterschiede und leichte Unebenheit an den Principled-Knoten p.
+    Ist Base Color schon verbunden (Bild, Attribut, Mischung), wird die Struktur dahinter eingefügt."""
+    k = STRUKTUR if staerke is None else staerke
+    if k <= 0:
+        return
+    tc = N(nt, 'ShaderNodeTexCoord')
+    fein = N(nt, 'ShaderNodeTexNoise', Scale=6.0 * skala, Detail=8.0, Roughness=0.62)
+    grob = N(nt, 'ShaderNodeTexNoise', Scale=0.9 * skala, Detail=3.0, Roughness=0.5)
+    huegel = N(nt, 'ShaderNodeTexNoise', Scale=38.0 * skala, Detail=4.0, Roughness=0.7)
+    for n in (fein, grob, huegel):
+        L(nt, tc.outputs['Object'], n.inputs['Vector'])
+    # Helligkeit: grob ±16 %, fein ±11 % (Faktor um 1)
+    mg = N(nt, 'ShaderNodeMapRange')
+    mg.inputs['To Min'].default_value, mg.inputs['To Max'].default_value = 1 - 0.16 * k, 1 + 0.16 * k
+    L(nt, grob.outputs['Fac'], mg.inputs['Value'])
+    mf = N(nt, 'ShaderNodeMapRange')
+    mf.inputs['To Min'].default_value, mf.inputs['To Max'].default_value = 1 - 0.11 * k, 1 + 0.11 * k
+    L(nt, fein.outputs['Fac'], mf.inputs['Value'])
+    f2 = N(nt, 'ShaderNodeMath', _operation='MULTIPLY')
+    L(nt, mg.outputs['Result'], f2.inputs[0]); L(nt, mf.outputs['Result'], f2.inputs[1])
+    mul = N(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY')
+    mul.inputs['Factor'].default_value = 1.0
+    bc = p.inputs['Base Color']
+    if bc.is_linked:
+        quelle = bc.links[0].from_socket
+        nt.links.remove(bc.links[0])
+        L(nt, quelle, mul.inputs[6])
+    else:
+        mul.inputs[6].default_value = bc.default_value
+    gr = N(nt, 'ShaderNodeCombineColor')
+    for i in range(3):
+        L(nt, f2.outputs[0], gr.inputs[i])
+    L(nt, gr.outputs[0], mul.inputs[7])
+    L(nt, mul.outputs[2], bc)
+    # Rauheit ±15 %
+    ri = p.inputs['Roughness']
+    if not ri.is_linked:
+        rau = ri.default_value
+        mr = N(nt, 'ShaderNodeMapRange')
+        mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = max(0.0, rau * (1 - 0.15 * k)), min(1.0, rau * (1 + 0.15 * k))
+        L(nt, fein.outputs['Fac'], mr.inputs['Value'])
+        L(nt, mr.outputs['Result'], ri)
+    # leichte Unebenheit
+    if not p.inputs['Normal'].is_linked:
+        bu = N(nt, 'ShaderNodeBump', Strength=0.22 * k, Distance=0.03)
+        L(nt, huegel.outputs['Fac'], bu.inputs['Height'])
+        L(nt, bu.outputs['Normal'], p.inputs['Normal'])
+
+
+AUSNAHMEN = ("Fig", "Umriss", "Text", "UT", "Untertitel", "Schrift", "Himmel", "Glas", "Wasser", "Fenster", "Licht", "Lampe")
+
+
+def strukturieren_alle():
+    """Gibt jedem Principled-Material der Szene Struktur (einmal je Material). Figuren (Emission), Umrisse, Schrift, Glas,
+    durchsichtige und leuchtende Flächen bleiben unberührt."""
+    n = 0
+    for m in bpy.data.materials:
+        if m.get("struktur") or not getattr(m, "node_tree", None) or m.name.startswith(AUSNAHMEN):
+            continue
+        m["struktur"] = 1
+        for p in [x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED']:
+            if p.inputs['Alpha'].is_linked or p.inputs['Alpha'].default_value < 0.999 or p.inputs['Transmission Weight'].default_value > 0.1:
+                continue
+            if p.inputs['Emission Strength'].default_value > 2 and max(p.inputs['Emission Color'].default_value[:3]) > 0.05:
+                continue
+            struktur(m.node_tree, p)
+            n += 1
+    if n:
+        print("Struktur auf %d Flächen" % n)
+
+
+@bpy.app.handlers.persistent      # überlebt read_factory_settings/neue Datei am Anfang der Filme
+def _vor_dem_rendern(*_):
+    if STRUKTUR > 0:
+        strukturieren_alle()
+
+
+if STRUKTUR > 0 and _vor_dem_rendern.__name__ not in [h.__name__ for h in bpy.app.handlers.render_pre]:
+    bpy.app.handlers.render_pre.append(_vor_dem_rendern)
+
+
+def pbr(name, farbe, rau=0.6, metall=0.0, emission=None, estaerke=0.0, alpha=1.0, dunst_an=False, glatt_lassen=False, struktur_skala=1.0):
     m, nt, out = neues_mat(name)
     p = N(nt, 'ShaderNodeBsdfPrincipled')
     p.inputs['Base Color'].default_value = farbe
     p.inputs['Roughness'].default_value = rau
+    if glatt_lassen:
+        m["struktur"] = 1        # bewusst glatt (strukturieren_alle lässt es aus)
     p.inputs['Metallic'].default_value = metall
     if emission:
         p.inputs['Emission Color'].default_value = emission
