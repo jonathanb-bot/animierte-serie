@@ -100,7 +100,8 @@ def s502(z):
     z.cam(0, LEP + Vector((-3.0, -6.1, 1.5)), LEP + Vector((-1.2, 0, 4.1)), LEP + Vector((-2.5, -5.7, 1.7)), LEP + Vector((-1.0, 0, 4.2)), linse=23)
     z.cam(b, (-7.4, 0.2, 4.9), (-.5, -6.5, 4.0), (-6.4, .4, 4.9), (.6, -6.5, 4.0), linse=30)
     nah(z, c, LEP, -.22, x=-1.0, r=5.4, h=4.8, linse=32)
-    z.cam(e, (-8.0, -3.2, 3.6), (-10.0, 3.6, 4.3), (-8.3, -2.2, 3.8), (-10.0, 3.6, 4.35), linse=34); return pose
+    z.cam(e, (-8.0, -3.2, 3.6), (-10.0, 3.6, 4.3), (-8.3, -2.2, 3.8), (-10.0, 3.6, 4.35), linse=34)
+    z.cam(z.bei('betreten') - .1, (-4.5, -24, 8.2), (1.0, 6, 6.0), (-3.0, -21.5, 7.6), (1.2, 6, 5.9), linse=30); return pose
 
 
 @szene(503)
@@ -238,7 +239,7 @@ def s511(z):
     h = zu_zweit(z); m, k = h['m'], h['k']; M_, dm, dk = h['M'], h['dm'], h['dk']; e = z.sprich + .02
 
     def pose(t):
-        h['ruhe'](t); leb(k, t, P['taschen'], kopf=(0, .05, 0)); schau(k, M_ + Vector((0, 0, 4.5)), .7); k.mimik(bl(k, t, 'muede') if t < z.sprich * .8 else 'zu', z.mund(t, 'laecheln', ruhig=True)); schau(m, KP + Vector((0, 0, 4.6)), .85); m.mimik('leer' if t % .5 > .09 else 'zu', 'klein')
+        h['ruhe'](t); leb(k, t, P['taschen'], kopf=(0, .05, 0)); schau(k, M_ + Vector((0, 0, 4.5)), .7); k.mimik(bl(k, t, 'muede') if t < z.sprich * .8 else 'zu', z.mund(t, 'laecheln', ruhig=True)); schau(m, KP + Vector((0, 0, 4.6)), .85); m.mimik('zu' if .12 < t - e < .20 else 'leer', 'klein')
     nah(z, 0, KP, dk, x=-.9, r=5.0, linse=40, vor=.3, w=.6)
     nah(z, e, M_, dm, x=1.0, r=4.5, h=4.43, linse=42, vor=.1, w=.4); return pose
 
@@ -247,7 +248,7 @@ def s511(z):
 def s512(z):
     """Kapuze auf, vier Silhouetten gehen ins Blau."""
     h = hof(z, tafel='schief', tasche_bei='kael', gruppen_licht=.0, lehrer_licht=0); k, l, m, f = h['k'], h['l'], h['m'], h['f']; a = z.d * .36; zu_ = a * .55; licht3(KP + Vector((0, 0, 4.4)), .95, pi, abstand=8)
-    h['le'].grund.update(ort=(8.6, 5.4, .35), drehung=-pi / 2 - .9); SO = [(o, o.data.energy) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type == 'SUN']; B = ((l, -2.6, 1.5, -.9, 0.), (m, 2.5, .5, .8, .42), (f, -3.0, -1.4, -.6, .95), (k, 2.9, -3.3, .5, 1.45)); v = 6.2
+    h['le'].grund.update(ort=(8.6, 5.4, .35), drehung=-pi / 2 - .9); SO = [(o, o.data.energy) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type == 'SUN']; B = ((l, -2.6, 1.5, -.9, 0.), (m, 2.5, .5, .8, .42), (f, -3.0, -1.4, -.6, .95), (k, 2.3, -3.0, .5, 1.45)); v = 6.2
 
     def pose(t):
         h['ruhe'](t, hell=1. if t < a else 1.0 + .03 * S(t * 20)); u = t - a; welt(1 if u < 0 else .42)
@@ -273,7 +274,7 @@ def grotte(z, rot=0., wer='lmfk', portal=True, licht_=1., tor=False, dicht=1.):
     for x in wer: g[x] = fn[x](); grund(g[x], ort=O[x], drehung=pi, **P[ha[x]])
     if 'k' in wer: tasche(g['k']); g['hy'], g['hl'] = handy(None, gr=1.05, bild='spiel'); g['hl'].data.energy = 26
     f_ = ROT if rot > .5 else dict(warm=(1, .80, .60), kalt=(.30, .62, 1))
-    if licht_: g['gl'] = [licht3(O[x] + Vector((0, 0, 4.0)), dict(l=.38, m=.24, f=.58, k=.75)[x] * licht_, pi, abstand=7, **f_) for x in wer]
+    if licht_: g['gl'] = [licht3(O[x] + Vector((0, 0, 4.0)), dict(l=.30, m=.07, f=.42, k=.42)[x] * licht_, pi, abstand=7, **f_) for x in wer]
 
     def ruhe(t, ro=rot, hell=1., po=0. if rot > .5 else 1.):
         h['rot'](ro, hell); h['staub'].location = (.3 * S(t * .4), .2 * t, .2 * S(t * .5))
@@ -335,7 +336,7 @@ def s514(z):
     def flieg(F, s_, von, nach, ab, an, t): x = rampe(t, ab, an); F.location = Vector(von).lerp(Vector(nach), x); s_(0 if t < ab - .18 or t >= an else weich(t, ab - .18, ab) * (1 + .1 * S(t * 40)))
 
     def pose(t):
-        g['ruhe'](t, hell=.9); i = sum(t >= a for a in A) - 1; c = t - A[i]; [p.pose(t) for p in X]; RI(t)
+        g['ruhe'](t, hell=.9); i = sum(t >= a for a in A) - 1; c = t - A[i]; [p.pose(t if e_ == i else -9) for p, e_ in zip(X, (1, 1, 2, 2, 5, 6, 6))]; RI(t)
         for o in (l, m, f, k): o.wurzel.location = WEG
         for o in M: o.eis(False); o.wurzel.rotation_euler = (0, 0, 0); o.pose(t, ort=WEG)
         for o, ab in za: o.scale = (max(.001, raus(t, ab, ab + .12)),) * 3; o.hide_render = not (i == 2 and t >= ab)
@@ -354,7 +355,7 @@ def s514(z):
         elif i == 2:
             x = raus(t, te - .42, te - .25); leb(m, t, P['wirft'], ort=OM, drehung=pi, wind=.9); greif(m, 'R', rel(OM, pi, -.7, -2, misch(4.6, 3.3, x))); m.hand('R', 'offen'); m.mimik('ernst', 'strich'); G1(OM, pi)
             for o, zi, ab in ((M[2], Z1, te), (M[3], Z2, te + .12)):
-                x = t - ab; fest = x >= 0; hh = 2.0 if not fest else max(0., 2.0 - 9 * max(0, x - .12) ** 2); o.pose(ab if fest else t, huepf=0, ort=zi + Vector((0, 7 * max(0, -x), (hh + 2.5 * max(0, -x) * (1 - 2.5 * max(0, -x))) if not fest else hh)), drehung=.1); o.eis(fest); o.wurzel.rotation_euler = (.16 if fest else 0, .05, .1)
+                x = t - ab; fest = x >= 0; hh = 2.0 if not fest else max(0., 2.0 - 9 * max(0, x - .12) ** 2); o.pose(ab if fest else t, huepf=0, ort=zi + Vector((0 if o is M[2] else 5 * min(0, x), (7 if o is M[2] else 1.5) * max(0, -x), (hh + 2.5 * max(0, -x) * (1 - 2.5 * max(0, -x))) if not fest else hh)), drehung=.1); o.eis(fest); o.wurzel.rotation_euler = (.16 if fest else 0, .05, .1)
         elif i == 3:
             y = -19.6 + 4.3 * c; qx = math.exp(-((y + 15.3) / 1.9) ** 2); O = Vector((-.2 + 3.0 * qx, y, 0)); lebe(k, t, **{**k.gehen(t, 1.1, .45), **{n: P['handy'][n] for n in ('armR', 'ellR', 'kopf')}}, ort=O, drehung=pi - 1.0 * 2 * (-(y + 15.3) / 1.9 ** 2) * qx * .55); handy_an(); G1(O, pi, 1.1)
             mo = Vector((-.3, -15.2, 0)); d_ = zu(mo, O); d_ = d_ if d_ > -2.8 else d_ + 2 * pi; o = M[1]; o.pose(t, huepf=.35 if y < -16.5 else .05, ort=mo, drehung=d_, tempo=3.2); ML.location = (-2, -9, 7)
@@ -409,7 +410,7 @@ def beben(t, a=0., st=.14): return Vector((S(t * 47), S(t * 39 + 1), S(t * 55 + 
 @szene(516)
 def s516(z):
     """Beben, das Portal fällt in sich zusammen, die Kristalle werden rot."""
-    g = grotte(z, licht_=0); l, m, f, k = (g[x] for x in 'lmfk'); G = [Gestell(.55 if i else .42, 7, warm=(1, .80, .60), kalt=(.30, .62, 1)) for i in range(4)]; D = z.d; b, c, e = D * .27, D * .52, D * .76; zu_ = b + (c - b) * .78; rnd = random.Random(4); T = [E.Teilchen((rnd.uniform(-6, 6), rnd.uniform(-16, 4), 17), 16, .05 + .22 * i, 2.0, 'brocken', groesse=.20, richtung=(0, 0, -1), mats=[mat('Steinchen', (.05, .06, .09), rau=.9)], dauer=1.9, saat=i) for i in range(5)]; B = E.druckring((0, -25.5, 6.2), zu_, 7, .4, (.4, .75, 1), 3, (0, 0, 0))
+    g = grotte(z, licht_=0); l, m, f, k = (g[x] for x in 'lmfk'); G = [Gestell((.34, .16, .42, .42)[i], 7, warm=(1, .80, .60), kalt=(.30, .62, 1)) for i in range(4)]; D = z.d; b, c, e = D * .27, D * .52, D * .76; zu_ = b + (c - b) * .78; rnd = random.Random(4); T = [E.Teilchen((rnd.uniform(-6, 6), rnd.uniform(-16, 4), 17), 16, .05 + .22 * i, 2.0, 'brocken', groesse=.20, richtung=(0, 0, -1), mats=[mat('Steinchen', (.05, .06, .09), rau=.9)], dauer=1.9, saat=i) for i in range(5)]; B = E.druckring((0, -25.5, 6.2), zu_, 7, .4, (.4, .75, 1), 3, (0, 0, 0))
 
     def pose(t):
         ro = weich(t, c + .08, c + .36); fl = .35 if t < c + .12 and S(t * 50) > .5 and t > b else 1.; warn = 1 if t < e else .62 + .55 * abs(S((t - e) * 7)); x = 1 if t < b else 1 - weich(t, b + .1, zu_) ** 1.5; x = x + .12 * S(t * 38) * (b < t < zu_ - .1); g['ruhe'](t, ro, fl * warn, max(0., x) if t < zu_ else 0.); [o.pose(t) for o in T]; B(t); w = beben(t, 0, .05)
@@ -434,13 +435,15 @@ def warnung(t): return .62 + .5 * abs(S(t * 4.2))
 
 @szene(517)
 def s517(z):
-    g = grotte(z, 1.); a = z.s[1] - .05; f = Fenster([('WARNUNG', 1.05, 'titel'), ('UNBEKANNTE', .50, 'm'), ('DUNGEON-MUTATION', .70, 'titel'), ('ERKANNT', .50, 'm')], 'rot', 4.9, kopf='SYSTEM'); O = Vector((0, .5, 6.4)); f.wurzel.location = O
+    g = grotte(z, 1.); a = z.s[1] - .05; e = z.bei('erkannt') + .1; f = Fenster([('WARNUNG', 1.05, 'titel'), ('UNBEKANNTE', .50, 'm'), ('DUNGEON-MUTATION', .70, 'titel'), ('ERKANNT', .50, 'm')], 'rot', 4.9, kopf='SYSTEM'); O = Vector((0, .5, 6.4)); f.wurzel.location = O
 
     def pose(t):
-        g['ruhe'](t, hell=warnung(t)); f.pose(t, -.05, .05, tempo=48, flackern=.05); f.wurzel.scale = (1.5 + .018 * S(t * 26),) * 3
+        g['ruhe'](t, hell=warnung(t)); tip = .0 if t < .16 else t - .16 if t < a else a - .16; f.pose(t, -.2, tip, tempo=46, flackern=.05 if t > .4 else 0); f.wurzel.scale = (1.5 + .018 * S(t * 26),) * 3
         for x in 'lmf': schau(g[x], O, .9)
+        g['m'].wurzel.location.z = -90 if a <= t < e else 0; g['m'].mimik('weit', 'klein')
     z.cam(0, (-2.2, -16.5, 7.6), (0, 0, 5.0), (-1.6, -15.9, 7.5), (0, 0, 5.1), linse=29)
-    z.cam(a, O + Vector((.9, -13.2, -.5)), O, O + Vector((.3, -12.2, -.2)), O, linse=35); return pose
+    z.cam(a, O + Vector((.9, -13.2, -.5)), O, O + Vector((.3, -12.2, -.2)), O, linse=35)
+    nah(z, e, MH, pi, x=-.8, r=4.9, h=4.43, linse=38, vor=.5); return pose
 
 
 @szene(518)
@@ -468,7 +471,7 @@ def s519(z):
     g = grotte(z, 1., 'lfk'); f = Fenster([('FLUCHT', .78, 'titel'), ('NICHT MÖGLICH', .78, 'titel'), ('ÜBERLEBENSWAHRSCHEINLICHKEIT', .42, 'm'), ('0,00 PROZENT', .95, 'titel')], 'rot', 4.9, kopf='SYSTEM'); O = Vector((0, .5, 6.4)); f.wurzel.location = O; f.wurzel.scale = (1.5,) * 3; a = z.d * .66; e = z.d * .60
 
     def pose(t):
-        g['ruhe'](t, hell=warnung(t)); x = weich(t, .35, e); w = 87.3 * (1 - x) ** 1.6; f.zahl(3, ('%05.2f' % w if w >= 10 else '%.2f' % w).replace('.', ',') + ' PROZENT'); f.pose(t, .0, -9, flackern=.04)
+        g['ruhe'](t, hell=warnung(t)); x = weich(t, .35, e); w = 87.3 * (1 - x) ** 1.6; f.zahl(3, ('%05.2f' % w if w >= 10 else '%.2f' % w).replace('.', ',') + ' PROZENT'); f.pose(t, -.3, -9, flackern=.04 if t > .3 else 0)
         for q in 'lf': schau(g[q], O, .9)
     z.cam(0, O + Vector((1.2, -13.6, -.7)), O, O + Vector((.6, -12.6, -.3)), O, linse=35)
     z.cam(a, O + Vector((-.5, -6.6, -1.2)), O + Vector((0, 0, -1.05)), O + Vector((-.3, -5.9, -1.3)), O + Vector((0, 0, -1.15)), linse=32); return pose
@@ -476,7 +479,7 @@ def s519(z):
 
 @szene(520)
 def s520(z):
-    g = grotte(z, 1., licht_=1.25); f = g['f']; tr = Traenen(f); a = z.bei('alle') - .1
+    g = grotte(z, 1., licht_=1.5); f = g['f']; tr = Traenen(f); a = z.bei('alle') - .1
 
     def pose(t):
         g['ruhe'](t, hell=warnung(t)); w = .04 * S(t * 44); lebe(f, t, kopf=(-.05, w, 1.2 * w), rumpf=(.06, w, 0)); greif(f, 'R', rel(FH, pi, -.98, -.10, 4.12)); greif(f, 'L', rel(FH, pi, .98, -.10, 4.12)); f.mimik('angst' if t < a else 'kneif', z.mund(t, 'welle', laut_=True)); tr.pose(t, 1)
@@ -502,12 +505,12 @@ def s521(z):
 @szene(522)
 def s522(z):
     """Kael sucht Netz."""
-    g = grotte(z, 1., licht_=1.45); k = g['k']; g['hy'].location = (0, 0, -90); hy, hl = handy(None, gr=1.25, bild='kein_netz'); hl.data.energy = 9; a = z.bei('kein') - .05
+    g = grotte(z, 1., licht_=2.1); k = g['k']; g['hy'].location = (0, 0, -90); hy, hl = handy(None, gr=1.25, bild='kein_netz'); hl.data.energy = 9; a = z.bei('Empfang') - .04
 
     def pose(t):
-        g['ruhe'](t, hell=warnung(t)); g['hy'].location = (0, 0, -90); q = .55 * S(t * 3.4) if t < a else .1 * S(t * 2); ab = weich(t, z.sprich + .25, z.d - .1); p = rel(KH, pi, -1.0 + q, misch(-1.35, -1.45, ab), misch(5.35, 3.7, ab)); leb(k, t, P['locker']); greif(k, 'R', p); ins_gesicht(k, hy, hoch=.68 if t < a else .46); schau(k, hy.location, .85)
+        g['ruhe'](t, hell=warnung(t)); g['hy'].location = (0, 0, -90); q = .22 * S(t * 4.5) if t < a else .1 * S(t * 2); ab = weich(t, z.sprich + .25, z.d - .1); p = rel(KH, pi, -1.0 + q, misch(-1.35, -1.45, ab), misch(5.35, 3.7, ab)); leb(k, t, P['locker']); greif(k, 'R', p); ins_gesicht(k, hy, hoch=.68 if t < a else .46); schau(k, hy.location, .85)
         if t < a: hy.rotation_euler = (rel(KH, pi, .5, 1.5, 7.1) - hy.location).to_track_quat('-Y', 'Z').to_euler()
         k.mimik(bl(k, t, 'genervt') if t < z.sprich + .2 else 'muede', z.mund(t, 'schief', ruhig=True))
         for x in 'lmf': schau(g[x], (0, 10, 6), .5)
-    z.cam(0, rel(KH, pi, .5, 1.5, 7.1), rel(KH, pi, -.85, -1.4, 5.6), rel(KH, pi, .4, 1.2, 7.0), rel(KH, pi, -.85, -1.4, 5.6), linse=36, blende=2.5, fokus=rel(KH, pi, -1, -1.4, 5.6))
+    z.cam(0, rel(KH, pi, .5, 1.5, 7.1), rel(KH, pi, -.95, -1.4, 5.95), rel(KH, pi, .4, 1.2, 7.0), rel(KH, pi, -.95, -1.4, 5.95), linse=50, blende=2.5, fokus=rel(KH, pi, -1, -1.4, 5.6))
     nah(z, a, KH, pi, x=.9, r=6.0, h=5.0, linse=35, vor=.3, w=.6); return pose

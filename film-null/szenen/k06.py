@@ -64,7 +64,7 @@ def hieb(m, ks, t, x):
     """Malzar bei M1: x = 0 Schwert hoch über dem Kopf, 1 = Klinge zwischen Kaels Fingern."""
     a = dict(beinL=-.15, knieL=.15, beinR=.15, knieR=.10, huefte=(0, 0, -.03), rumpf=(-.14, 0, .10)); b = dict(beinL=-.5, knieL=.5, beinR=.35, knieR=.3, huefte=(0, 0, -.15), rumpf=(.36, 0, -.15))
     lebe(m, t, **mixp(a, b, x), armR=(-2.1, .1, .25), ellR=.25, armL=(-.5, -.5, -.5), ellL=.9, wind=.25 + .5 * x * (1 - x) * 4)
-    f0, f1 = V((-2.9, -25.2, 13.9)), V((-1.5, -29.5, 11.0)); greif(m, 'R', f0.lerp(f1, x)); o = handort(m, 'R'); d1 = (FING - f1).normalized(); w = misch(-.45, math.atan2(-d1.y, d1.z), x); r = d1.x * x + .10 * (1 - x); d = V((r, -S(w) * (1 - r * r) ** .5, C(w) * (1 - r * r) ** .5)); klinge(ks, m, o + d * 20)
+    f0, f1 = V((-2.9, -25.2, 13.9)), V((-3.8, -28.3, 8.3)); greif(m, 'R', f0.lerp(f1, x)); o = handort(m, 'R'); d1 = (FING - f1).normalized(); w = misch(-.45, math.atan2(-d1.y, d1.z), x); r = d1.x * x + .10 * (1 - x); d = V((r, -S(w) * (1 - r * r) ** .5, C(w) * (1 - r * r) ** .5)); klinge(ks, m, o + d * 20)
 
 
 def haelt(k, t, wind=0., **p):
@@ -263,14 +263,14 @@ def s611(z):
 def s612(z):
     s = saal(420); m, ks = koenig(s); malzlicht((0, 1, 12), 0, .6); ki = Kinder(); l = ki.L; zg = krater(); d = z.d; sn = d * .20; a = d * .27; im = d * .56; b = d * .46; wa = V((31.25, -42, 5.3)); kinderlicht(LW, -pi / 2, .9, 5, 9); F1 = E.Teilchen((31.2, -42, 8.8), 46, im, 13, 'brocken', groesse=.5, richtung=(-1, 0, .2), streu=.8, schwer=14, dauer=2.2, mats=[mat('KraterB', (.075, .068, .095), rau=.85)]); R = E.Rauch([(30 - i % 3, -42 + 2.3 * (i - 3), 5 + (i * 2.7) % 6, 6.5) for i in range(7)], 'WandStaub', farbe=(.12, .11, .15), glut=(.16, .14, .20), deckung=.75); D = E.druckring((-1, -30, 7), sn + .02, 7, .35, (.66, .30, 1), 1.2, (0, 0, 0)); D2 = E.druckring((31.5, -42, 8.6), im, 5, .3, (.85, .75, 1), .9, (0, 0, pi / 2))
     def pose(t):
-        s['flackern'](t); sitzen(m, ks, t, 0, 1.3); x = weich(t, 0, sn - .05); y = raus(t, sn, sn + .09); greif(m, 'L', misch((2.9, -3.0, 13.2), (3.7, -4.6, 13.7), y), x=x); m.hand('L', 'zeige' if t > sn else 'faust'); ki.pose(t, .9 * max(0, 1 - abs(t - a) / .5), 'L'); D(t); D2(t); F1.pose(t); R.pose((16, -50, 6), rampe(t, im, im + .12) * (1 - .55 * weich(t, im + .2, d)), .6 + .6 * raus(t, im, d)); zg(t >= im)
+        s['flackern'](t); sitzen(m, ks, t, 0, 1.3); x = weich(t, 0, sn - .05); y = raus(t, sn, sn + .09); greif(m, 'L', misch((4.9, -.9, 15.3), (4.3, -3.0, 14.6), y), x=x, pol=(.6, 0, -1)); m.hand('L', 'zeige' if t > sn - .25 else 'faust'); ki.pose(t, .9 * max(0, 1 - abs(t - a) / .5), 'L'); D(t); D2(t); F1.pose(t); R.pose((16, -50, 6), rampe(t, im, im + .12) * (1 - .55 * weich(t, im + .2, d)), .6 + .6 * raus(t, im, d)); zg(t >= im)
         if t < im:
             u = rampe(t, a + .08, im) ** 1.15; lebe(l, t, .9, armR=(-1.5, .3, .2), armL=(-1.6, -.3, -.2), ellR=.2, ellL=.2, beinR=-1.0, beinL=-.8, knieR=.3, knieL=.5, rumpf=(.35, 0, 0)) if u > 0 else lebe(l, t, .1, **P['locker']); l.wurzel.location = fliegen(LE0, (26, -33.5, 10), wa, u); l.wurzel.rotation_euler = (-.5 * S(u * pi), .6 * S(u * pi), misch(pi, 3 * pi / 2, weich(u, 0, .5))); l.mimik('schock', 'schrei')
         else:
             y = weich(t, im + .30, min(d - .15, im + .85)); lebe(l, t, 0, **mixp(dict(armR=(-.3, 1.3, .2), armL=(-.3, -1.3, -.2), ellR=.3, ellL=.3, beinR=-.2, beinL=-.3, knieR=.2, knieL=.3, kopf=(-.15, 0, 0)), BEWUSSTLOS, y)); l.wurzel.location = wa.lerp(LW, y); l.wurzel.rotation_euler = (0, 0, -pi / 2); l.mimik('kneif' if t < im + .3 else 'zu', 'zaehne' if t < im + .3 else 'klein')
-    z.cam(0, (5.3, -11.0, 13.2), (1.6, -1.4, 13.9), (5.0, -10.5, 13.2), (1.7, -1.4, 13.9), linse=35, blende=2.6)
+    z.cam(0, (4.6, -12.0, 13.6), (2.3, -1.0, 14.5), (4.4, -11.4, 13.6), (2.3, -1.0, 14.5), linse=35, blende=2.6)
     z.cam(a, (0, 0, 0), (0, 0, 1), linse=23, schnell=True, w=2, bahn=lambda x, t: ((-10, -49, 5.2), fliegen(LE0 + V((0, 0, 4)), (24, -34, 11), (29, -40, 9), .15 + .75 * x), .06))
-    z.cam(b, (0, 0, 0), (0, 0, 1), linse=27, w=1.5, bahn=erschuettert((18.6, -51.6, 6.4), (31, -42.3, 7.0), (19.4, -51.0, 5.0), (30.4, -42.3, 4.2), im, .55)); return pose
+    z.cam(b, (0, 0, 0), (0, 0, 1), linse=27, w=1.5, bahn=erschuettert((20.0, -52.0, 6.4), (30.6, -42.3, 7.0), (20.8, -51.6, 5.0), (30.4, -42.3, 4.2), im, .55)); return pose
 
 
 @szene(613)
@@ -299,7 +299,7 @@ def s614(z):
     z.cam(0, rel(MI, pi, 1.7, -9.0, 2.2), rel(MI, pi, 0, 0, 7.0), rel(MI, pi, 1.4, -10.4, 2.0), rel(MI, pi, 0, 0, 7.8), linse=22)
     z.cam(a, (.3, -59.5, 7.0), (.2, -14, 8.6), (.3, -56.5, 6.6), (.2, -14, 9.2), linse=24, w=2, schnell=True)
     z.cam(b, (-9.5, -24, 6.5), (.2, -5, 12.8), (-8.0, -22.5, 6.2), (.2, -5, 13.6), linse=25, w=2)
-    z.cam(c, (3.6, -14.5, 14.0), (0, -1.4, 17.0), (2.8, -12.9, 14.0), (0, -1.4, 17.4), linse=31, blende=3)
+    z.cam(c, (2.9, -9.6, 14.6), (0, -1.6, 16.8), (2.3, -8.9, 14.7), (0, -1.6, 17.0), linse=23, blende=3)
     z.cam(e_, *gesicht(MI, pi, -1.1, 5.2, 4.43), *gesicht(MI, pi, -.9, 4.5, 4.43), linse=36, blende=1.6); return pose
 
 
@@ -342,7 +342,7 @@ def s616(z):
         s['flackern'](t); hieb(m, ks, t, 1 + .01 * math.exp(-4 * t) * S(t * 70)); m.mimik(1.6, .35 if t > c else .1); haelt(k, t, .7 * math.exp(-1.6 * t)); schau(k, MI + V((-2.5, 0, 4.4)), .55 * weich(t, e_ - .1, e_ + .4)); k.mimik(bl(k, t, 'genervt'), 'strich'); F.pose(t); F2.pose(t); D(t); li.data.energy = 3500 * math.exp(-9 * max(0, t - .08)) * (t >= .08)
         lebe(mi, t, .7 * math.exp(-2 * t), **ANGST); schau(mi, FING, .5 * weich(t, a + .2, b)); o = t - a; mi.mimik('kneif' if o < .22 else ('zu' if .34 < o < .42 else 'weit'), 'welle' if o < .3 else 'o'); lebe(fi, t, .3, **dict(armR=(-1.3, .2, .6), armL=(-1.3, -.2, -.6), ellR=1.4, ellL=1.4)); fi.mimik('schock', 'o')
     z.nachher = lambda t: dict(schwarz=1. if t < .07 else 0., blitz=max(0, 1 - max(0, t - .07) / .20) if t >= .07 else 0.)
-    z.cam(0, FING + V((-6.0, 6.0, 3.6)), FING + V((-.9, 5.0, 2.75)), FING + V((-5.7, 5.8, 3.6)), FING + V((-.9, 4.7, 2.6)), linse=34, w=4)
+    z.cam(0, FING + V((-8.0, 7.6, 3.0)), FING + V((-2.4, 6.6, 1.6)), FING + V((-7.6, 7.4, 2.9)), FING + V((-2.4, 6.3, 1.5)), linse=34, w=4)
     z.cam(a, *gesicht(MI, pi + .2, .6, 4.2, 3.48), *gesicht(MI, pi + .2, .5, 3.9, 3.48), linse=38, blende=1.5, w=.5)
     z.cam(b, rel(K_, pi, 2.3, -5.0, .75), rel(K_, pi, 0, 0, .55), rel(K_, pi, 1.7, -4.9, .75), rel(K_, pi, 0, 0, .6), linse=34, blende=2, w=.4)
     z.cam(c, FING + V((-3.7, 2.1, .5)), FING + V((.05, -.25, -.1)), FING + V((-3.5, 2.0, .45)), FING + V((.05, -.25, -.1)), linse=40, blende=2, w=.4)
