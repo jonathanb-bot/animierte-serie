@@ -294,7 +294,7 @@ def s146(z):
     a, b = z.s[1], z.s[2]; ka = nachtkammer(); n = nilo(laterne=False); wa = z.bei('meine Laterne') - .15; f = licht('AREA', (-.1, .2, 4.6), 0, (1, .62, .30), 1.0, ziel=(-2.9, 3.9, 3.0)); gv = ka['gustav']; gv.location = (1.75, -3.3, 0); gv.rotation_euler = (0, 0, .62); licht('AREA', (3.3, -7.1, 2.2), 120, (1, .74, .48), 1.2, ziel=(1.75, -3.3, .9)); licht('POINT', tuple(LATERNE + Vector((0, 0, .34))), 3.5, (1, .66, .34), .05); L_ = LATERNE
 
     def pose(t):
-        x = .55 + .45 * weich(t, 0, wa); ka['leuchte'](x, t); ka['schlaf'](t); f.data.energy = 190 * x * (1 + .07 * S(t * 11) + .05 * S(t * 19)); liegt(n, t=t); auf = t > wa - 1.0; n.kopf.rotation_euler = (.42, 0, .55 * weich(t, wa - .75, wa - .2)); n.mimik('zu' if not auf or abs(t - wa + .55) < .07 else 'offen', 'strich' if t < wa else 'o')
+        x = .55 + .45 * weich(t, 0, wa); ka['leuchte'](x, t); ka['schlaf'](t); f.data.energy = 190 * x * (1 + .07 * S(t * 11) + .05 * S(t * 19)); liegt(n, t=t); auf = t > wa - 1.0; n.kopf.rotation_euler = (.36, 0, .20 * weich(t, wa - .75, wa - .2)); n.mimik('zu' if not auf or abs(t - wa + .55) < .07 else 'offen', 'strich' if t < wa else 'o')
     z.cam(0, (-1.0, .9, 6.0), (-2.8, 3.5, 3.0), (-1.2, 1.15, 5.7), (-2.85, 3.6, 3.0), linse=36, blende=.9)
     z.cam(wa, (2.9, 2.2, 5.4), (-.3, -2.8, 2.3), (2.5, 1.5, 4.9), (-.25, -2.8, 2.3), linse=29, blende=1.6)
     z.cam(a, (L_.x + 1.5, L_.y + 2.9, 2.35), (L_.x, L_.y, 1.95), (L_.x + 1.1, L_.y + 2.3, 2.1), (L_.x, L_.y, 1.88), linse=48, blende=.6)
