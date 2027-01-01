@@ -96,7 +96,7 @@ def s106(z):
             y = misch(BP.y, BJ.y, u ** .9); stell(bi, (0, y, misch(0, BJ.z, u) + 5.0 * S(pi * u)), rx=.10 * C(pi * u) * (1 if 0 < u < 1 else 0)); bi.leben(t, 1.2)
             if u <= 0: bi.verbeug(.45 * weich(t, 0, .25), t); bi.kiefer.rotation_euler = (.5, 0, 0)
             elif u < 1: bi.sprung(min(1, u * 4), .95)
-            else: v = weich(t, tz + .05, tz + .16); bi.steh(t, .95 * (1 - v) + .03, kopf=(.45 * v - .1, .12 * feder(t, tz + .1, 1, 2, 3), 0), hals=(.62 * v, 0, 0))
+            else: v = weich(t, tz + .05, tz + .16); v2 = weich(t, tz + .42, tz + .80); bi.steh(t, .95 * (1 - v) + .03, kopf=(.45 * v - .1 - .25 * v2, .12 * feder(t, tz + .1, 1, 2, 3), .55 * v2 * S((t - tz) * 5)), hals=(.62 * v - .50 * v2, 0, .2 * v2 * S((t - tz) * 5)))
             weg1 = t >= tz; grund(n, ort=NP + (weg_ if weg1 else Vector((0, 0, 0))), drehung=0); lebe(n, t, wind=.35 + .4 * u, **P['locker']); schau(n, (0, -20, 14), .7); n.mimik('offen', 'strich'); na(True); n.wurzel.scale = (1, 1, 1); wo.pose(t + 1, NP + Vector((0, 0, 2.5)), 1.0 * weich(t, tz - .05, tz + .2) * (1 - weich(t, tz + .5, tz + 1.1)), 3.2, .9, (0, .2, .5), 1.3, .9)
         elif t < b:
             stell(bi, (0, -4.0, 1.9)); q = t - a; bi.steh(t, .05, kopf=(.18, .10 * S(q * 5), .45 * S(q * 5.5)), hals=(.46, 0, .25 * S(q * 5.5))); bi.leben(t, .25); grund(n, ort=HR, drehung=.30); lebe(n, t, wind=.15, **P['verschraenkt']); schau(n, (.9, -40, 3.6), .8); n.mimik('genervt', 'strich'); na(False); erscheint(n, t, a + .05); wo.pose(0, weg_, 0)
@@ -105,8 +105,8 @@ def s106(z):
         else: stell(bi, (0, 0, -120)); grund(n, ort=weg_, drehung=0); lebe(n, t); wo.pose(0, weg_, 0)
         zu_ = 1 - abs(C(pi * min(1, max(0, (t - z.d + .62) / .2))))
         for e, x, r, v in augen: o = raus(t, c + .12 + (x + 14) * .034 + r * .07 + v, c + .22 + (x + 14) * .034 + r * .07 + v); e.scale = (1, 1, max(.02, o * (1 - .95 * zu_))); e.hide_render = t < c or o < .03
-    z.cam(0, 0, 0, linse=24, schnell=True, bahn=lambda x, t: (Vector(misch((1.3, 7.6, 9.9), (1.2, 6.2, 9.3), x)) + wackel(t, .32, .16), (misch(-.5, -.2, x), -14, misch(8.6, 8.8, x)), .04))
-    z.cam(p0, 0, 0, linse=25, bahn=lambda x, t: (Vector(misch((9.8, 7.8, 12.0), (9.0, 7.6, 11.6), x)) + wackel(t, tz + .06, .5), misch((0, -3.0, 8.0), (.2, -1.2, 7.0), x), 0.))
+    z.cam(0, 0, 0, linse=24, schnell=True, bahn=lambda x, t: (Vector(misch((1.3, 7.6, 9.9), (1.2, 6.2, 9.3), x)) + wackel(t, .32, .16), (misch(-.5, -.2, x), -14, misch(8.8, 12.2, x)), .04))
+    z.cam(p0, 0, 0, linse=25, bahn=lambda x, t: (Vector(misch((9.8, 7.8, 12.0), (11.0, 9.0, 12.4), x)) + wackel(t, tz + .06, .5), misch((0, -3.0, 8.0), (0, -2.6, 8.8), x), 0.))
     z.cam(a, (1.5, -34.0, 4.5), (.1, -20, 8.3), (1.0, -33.9, 4.5), (.1, -20, 8.5), linse=19)
     z.cam(b, (4.8, 11.5, 21.8), (.3, -3, 22.6), (4.1, 9.8, 22.2), (.4, -3, 22.8), linse=28)
     z.cam(c, (-15, -22.2, .95), (-11.5, -14, 1.25), (4.5, -23.4, 1.05), (4.0, -14, 1.75), linse=25)
@@ -151,7 +151,7 @@ def schnipphand(m, ort, dreh=(0, 0, 0), gr=1.0):
 
 @szene(107)
 def s107(z):
-    w = z.bei('ausgeknipst') + .28; a, b = w - .50, w + .30; k = arena(rot=.9, himmel=True); bi = Biest(2.4); stell(bi, BP); n = nilo(); grund(n, ort=NP, drehung=0); fe = Feuer(); MO = Vector((700, 0, 10)); hm = n.haende['R']['faust'][0].data.materials[0]; sh, setz = schnipphand(hm, MO, (0, 0, .95)); hf = Feuer(130, 9); nw = kasten('NachtWand', (60, .1, 60), 0, ort=MO + Vector((14, 18, 0)), dreh=(0, 0, -.65), mats=[E.nachthaut('NachtTief', hell=12, grund=(.002, .005, .03), nebel=(.05, .10, .42), rand=0)])
+    w = min(z.bei('ausgeknipst') + .08, z.d - 1.15); a, b = w - .46, w + .26; k = arena(rot=.9, himmel=True); bi = Biest(2.4); stell(bi, BP); n = nilo(); grund(n, ort=NP, drehung=0); fe = Feuer(); MO = Vector((700, 0, 10)); hm = n.haende['R']['faust'][0].data.materials[0]; sh, setz = schnipphand(hm, MO, (0, 0, .95)); hf = Feuer(130, 9); nw = kasten('NachtWand', (60, .1, 60), 0, ort=MO + Vector((14, 18, 0)), dreh=(0, 0, -.65), mats=[E.nachthaut('NachtTief', hell=12, grund=(.002, .005, .03), nebel=(.05, .10, .42), rand=0)])
     fl = licht('AREA', (0, -9, 9), 0, (1, .36, .06), 8, ziel=NP + Vector((0, 0, 3))); f2 = licht('AREA', (0, -20, 20), 0, (1, .36, .06), 14, ziel=(0, 4, 2)); fl.visible_camera = f2.visible_camera = False; hl = [licht('AREA', MO + Vector(v), 0, c_, 2, ziel=MO + Vector((0, 0, .2))) for v, c_ in (((-4, -2, 2), (1, .42, .10)), ((3, 3, 3), (1, .42, .10)), ((-3, -4, 1), (.80, .88, 1)), ((3, 3, 2.5), (.36, .60, 1)))]; [setattr(l, 'visible_camera', False) for l in hl]; fk = E.Teilchen(MO + Vector((-.3, -.45, .5)), 46, w, 4.5, 'funken', (.70, .86, 1), 20, .05, (0, -.3, .6), 1.0, 3, 6, dauer=.55); dr = E.druckring(MO + Vector((-.3, -.45, .5)), w, 2.6, .35, (.62, .80, 1), 6, achse=(0, 0, -.7)); kl = licht3(NP + Vector((0, 0, 4)), .6, pi, warm=(.62, .78, 1), abstand=7); rl = licht('AREA', (-4, -12, 18), 0, (.42, .60, 1), 6, ziel=(0, -22, 12))
 
     def pose(t):
