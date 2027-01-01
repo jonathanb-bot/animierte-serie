@@ -3,6 +3,7 @@ python zeitplan.py   zeigt Kapitel, Sätze und Startzeiten."""
 import json, os, re, sys
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 import drehtext
+FPS = 24      # Jeder Satz dauert eine ganze Zahl Bilder, damit Bild und Ton genau zusammenbleiben und Sätze einzeln neu gerendert werden können
 
 
 def satzzeiten(text, dauer):
@@ -15,10 +16,10 @@ def satzzeiten(text, dauer):
 def zeitplan():
     """Liste (nr, von, bis, Sprechbeginn, Teilsatzstarts). Nimmt ton/zeiten.json, wenn es die Stimme schon gibt."""
     p = os.path.join(HIER, 'ton', 'zeiten.json'); z = json.load(open(p)) if os.path.exists(p) else {}
-    t, plan = 0.0, []
+    t, plan = 0, []
     for nr, (text, pause) in drehtext.T.items():
         e = z.get(str(nr)); d = e['dauer'] if e else drehtext.schaetzung(text); s = e['saetze'] if e else satzzeiten(text, d)
-        plan.append(dict(nr=nr, von=t, bis=t + d + pause, sprich=d, saetze=s, text=text, worte=(e or {}).get('worte'))); t += d + pause
+        n = round((d + pause) * FPS); plan.append(dict(nr=nr, von=t / FPS, bis=(t + n) / FPS, bilder=n, sprich=d, saetze=s, text=text, worte=(e or {}).get('worte'))); t += n
     return plan
 
 

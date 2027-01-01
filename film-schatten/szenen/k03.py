@@ -63,7 +63,7 @@ def kinderschar(mitte, r=2.9, n=5, saat=60, spanne=2.4):
 
 @szene(31)
 def s31(z):
-    O.speisesaal(False); a = z.s[1]; m = (1.5, 34, 0); unter_lampe(m, 9.6, 420); s = sonntag(); licht('AREA', (-2, 22, 11), 1500, (1, .84, .62), 7, ziel=(1, 35, 2)); grund(s, ort=m, drehung=0); pub = saal_leute(9, ohne=(2,)); F = kinderschar((1.5, 33.6), 2.8, 5); licht3((1.5, 34, 4), .8, .1, abstand=9)
+    O.speisesaal(False); a = z.s[1]; m = (1.5, 34, 0); unter_lampe(m, 9.6, 190); s = sonntag(); licht('AREA', (-2, 22, 11), 760, (1, .84, .62), 7, ziel=(1, 35, 2)); grund(s, ort=m, drehung=0); pub = saal_leute(9, ohne=(2,)); F = kinderschar((1.5, 33.6), 2.8, 5); licht3((1.5, 34, 4), .5, .1, abstand=9)
 
     def pose(t):
         pub.pose(t); lebe(s, t, wind=.12); q = .5 + .5 * S(t * 2); greif(s, 'R', (-.9, 32.6, 3.7 + .1 * q)); greif(s, 'L', (3.9, 32.7, 3.7 + .1 * (1 - q))); schau(s, (-1, 28, 4.6) if t < a + .7 else (4, 28, 4.4), .6); s.mimik('froh' if t > a else bl(s, t), 'laecheln')
