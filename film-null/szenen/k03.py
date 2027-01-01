@@ -340,7 +340,7 @@ def s312(z):
 def s313(z):
     o = streit(True, haltungen=STAUNT, ll=0, lk=.36); k, l, m = o.k, o.l, o.m; licht3(N_ + Vector((0, 0, 4.4)), .22, -.5, abstand=7); d = z.d; a, b = .42 * d, .70 * d; e = Eis(M_ + Vector((.9, .2, 0)), N_ + Vector((-.3, -.1, 0)), .06 * d, .45 * d, (N_, F0, F1)); F = Frost(); at = atemwolke(); KA = (-4.0, 4.3, 5.0)
     def pose(t):
-        o.grund(t, t * .3); lo = weich(t, b + .12, b + .34); packt(o, t, 1 - lo, 1 - lo); k.wurzel.location = k.wurzel.location.lerp(K2, lo); schau(l, misch(tuple(kopfort(k)), (-3.5, 4.2, 2.6), weich(t, a + .05, a + .35)), .9); l.mimik('wuetend' if t < a else 'schock', 'zaehne' if t < a + .1 else 'e'); schau(k, (3, 45, 13), .6); ruhig(k, t)
+        o.grund(t, t * .3); lo = weich(t, b - .04, b + .18); packt(o, t, 1 - lo, 1 - lo); k.wurzel.location = k.wurzel.location.lerp(K2, lo); schau(l, misch(tuple(kopfort(k)), (-3.5, 4.2, 2.6), weich(t, a + .05, a + .35)), .9); l.mimik('wuetend' if t < a else 'schock', 'zaehne' if t < a + .1 else 'e'); schau(k, (3, 45, 13), .6); ruhig(k, t)
         m.hand('R', 'offen'); lebe(m, t, wind=.6, ort=M_); greif(m, 'R', M_ + Vector((1.3, -.9, 2.6))); m.mimik('ernst', 'strich'); e.pose(t); F.pose(handort(m, 'R'), t); atme(at, l, KA, t, .9, weich(t, a, b))
         for f in o.f: schau(f, tuple(f.wurzel.location + Vector((0, -1, 0))), weich(t, a, a + .3)); f.mimik('schock', 'welle')
     def kriecht(x, t): p = (M_ + Vector((.9, .2, 0))).lerp(N_, e.front(t)); return (p.x - 2.4, p.y - 4.2, 1.5), (p.x + .5, p.y + .2, .75), .04
