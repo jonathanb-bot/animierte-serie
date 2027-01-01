@@ -92,11 +92,25 @@ def ablauf(a, plan):
 
 
 def messen(a, plan):
-    regie = szenen_laden(); import tempfile; z = []; d = tempfile.mkdtemp()
+    """Rendert fünf kurze Proben, schätzt die Dauer und legt Probebilder nach raus/probe/."""
+    regie = szenen_laden(); import bpy, tempfile; z = []; d = tempfile.mkdtemp(); pr = os.path.join(H, 'raus', 'probe'); os.makedirs(pr, exist_ok=True)
     for nr in [n for n in (4, 37, 64, 78, 95) if n in regie.SZENEN]:
-        e = next(x for x in plan if x['nr'] == nr); zeiten = []; t0 = time.time(); regie.satz_rendern(e, d, a.breite, a.proben, a.geraet, a.wisch, lambda e, k, n, s: zeiten.append(s), nur=range(8, 13)); bau = time.time() - t0 - sum(zeiten); z.append((sum(zeiten[1:]) / 4, bau)); print('Satz %d: Aufbau %.0f s, %.1f s pro Bild' % (nr, bau, z[-1][0]), flush=True)
-    shutil.rmtree(d); import bpy; s = sum(x for x, _ in z) / len(z); b = sum(x for _, x in z) / len(z); n = sum(e['bilder'] for e in plan)
-    print('Gerät: %s, %d x %d, %d Proben. Ganzer Film (%d Bilder): ca. %s' % (bpy.context.scene.cycles.device, a.breite, a.breite * 9 // 16, a.proben, n, dauer(s * n + b * len(plan))))
+        e = next(x for x in plan if x['nr'] == nr); zeiten = []; t0 = time.time(); regie.satz_rendern(e, d, a.breite, a.proben, a.geraet, a.wisch, lambda e, k, n, s: zeiten.append(s), nur=range(8, 13)); bau = time.time() - t0 - sum(zeiten); z.append((sum(zeiten[1:]) / 4, bau))
+        shutil.copy(os.path.join(d, '%03d' % nr, '0012.jpg'), os.path.join(pr, '%03d.jpg' % nr)); print('Satz %d: Aufbau %.0f s, %.1f s pro Bild' % (nr, bau, z[-1][0]), flush=True)
+    shutil.rmtree(d); m = dict(breite=a.breite, proben=a.proben, bild=sum(x for x, _ in z) / len(z), bau=sum(x for _, x in z) / len(z), geraet=bpy.context.scene.cycles.device, blender=bpy.app.version_string); n = sum(e['bilder'] for e in plan)
+    json.dump(m, open(os.path.join(H, 'raus', 'messung.json'), 'w')); print('Gerät: %s, Blender %s, %d x %d, %d Proben. Ganzer Film (%d Bilder): ca. %s' % (m['geraet'], m['blender'], a.breite, a.breite * 9 // 16, a.proben, n, dauer(stunden(m, a.breite, plan) * 3600)))
+
+
+def stunden(m, b, plan):
+    """Geschätzte Dauer bei Breite b: rund 0,5 s pro Bild hängen nicht an der Auflösung, der Rest wächst mit der Bildfläche."""
+    fest = min(m['bild'], .5); return ((fest + (m['bild'] - fest) * (b / m['breite']) ** 2) * sum(e['bilder'] for e in plan) + m['bau'] * len(plan)) / 3600
+
+
+def passende_breite(max_h):
+    """Größte Auflösung, die laut letzter Messung in max_h Stunden fertig wird. Die Wahl bleibt danach fest, damit alle Bilder gleich groß sind."""
+    p = os.path.join(H, 'raus', 'messung.json'); m = json.load(open(p))
+    if 'wahl' not in m: m['wahl'] = next((b for b in (1920, 1600) if stunden(m, b, zeitplan()) <= max_h), 1280); json.dump(m, open(p, 'w'))
+    print('Auflösung: %d x %d, geschätzt %s' % (m['wahl'], m['wahl'] * 9 // 16, dauer(stunden(m, m['wahl'], zeitplan()) * 3600)), flush=True); return m['wahl']
 
 
 def ffmpeg():
@@ -121,7 +135,7 @@ def schnitt(a, plan):
 
 if __name__ == '__main__':
     q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q.add_argument('was', choices=('stand', 'messen', 'ablauf', 'rendern', 'schnitt', 'alles')); q.add_argument('saetze', nargs='?')
-    for n, art, std in (('breite', int, 1280), ('proben', int, 24), ('prozesse', int, 1), ('wisch', int, 6), ('crf', int, 16), ('gross', int, 0), ('takt', int, 6)): q.add_argument('--' + n, type=art, default=std)
+    for n, art, std in (('breite', int, 1280), ('proben', int, 24), ('prozesse', int, 1), ('wisch', int, 6), ('crf', int, 16), ('gross', int, 0), ('takt', int, 6), ('max-stunden', float, 14)): q.add_argument('--' + n, type=art, default=std)
     for n, std in (('geraet', 'AUTO'), ('ordner', STANDARD), ('teil', ''), ('neu', ''), ('ziel', '')): q.add_argument('--' + n, default=std)
     for n in ('tonlos', 'kind'): q.add_argument('--' + n, action='store_true')
     a = q.parse_args(); plan = zeitplan()
@@ -133,5 +147,6 @@ if __name__ == '__main__':
         da = sum(fertig(a.ordner, e) for e in plan); n = sum(e['bilder'] for e in plan); print('%d von %d Bildern fertig (%.1f %%), Filmlänge %s' % (da, n, 100 * da / n, dauer(n / FPS))); sys.exit(0)
     if a.was == 'messen': sys.exit(messen(a, plan))
     if a.was == 'ablauf': sys.exit(ablauf(a, plan))
+    if a.was in ('rendern', 'alles') and not a.breite: a.breite = passende_breite(a.max_stunden)   # --breite 0 wählt selbst
     c = rendern(a, plan) if a.was in ('rendern', 'alles') else 0
     sys.exit(c or (schnitt(a, plan) if a.was in ('schnitt', 'alles') else 0))
