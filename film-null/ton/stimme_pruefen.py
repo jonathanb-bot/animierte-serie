@@ -129,12 +129,19 @@ if __name__ == '__main__':
     W = {}                                       # Mitte jeder Figur, getrennt nach ruhigen und starken Zeilen
     for w in {(u['wer'], R.get(u['nr'], 'ruhig')) for u in U.values()}:
         x = [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w and u['gleich'] > .8] or [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w]; W[w] = dict(tempo=np.median([u['tempo'] for u in x]), hoehe=np.median([u['hoehe'] for u in x]), laut=np.median([u['laut'] for u in x]), farbe=np.median([u['farbe'] for u in x], 0))
+    for w, h in {('malzar', 'laut'): 125, ('malzar', 'zorn'): 125, ('kael', 'ruhig'): 130}.items():
+        if w in W: W[w]['hoehe'] = h              # feste Zielhöhe, damit die Figur in jeder Zeile derselbe Mensch bleibt
     def strafe(u):
         m_ = W[u['wer'], R.get(u['nr'], 'ruhig')]; f = np.sqrt(((np.array(u['farbe']) - m_['farbe']) ** 2).mean())
         return (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / m_['tempo'] - 1) - .3) * 1.5 + max(0, u['tempo'] - 16.5) * .12 + max(0, abs(np.log2(max(50, u['hoehe']) / max(50, m_['hoehe']))) - .2) * 3 + max(0, abs(u['laut'] - m_['laut']) - 3) * .12 + max(0, u['pause'] - 1.0) + .06 * f + max(0, u['grund'] + 50) * .03 + (3 if u['spitze'] > .995 else 0) + max(0, -27 - u['laut']) * .1 + max(0, u['spitze'] - .72) * 5
     beste = {}
     for k, u in U.items():
         if u['nr'] not in beste or strafe(u) < strafe(U[beste[u['nr']]]): beste[u['nr']] = k
+    fest = os.path.join(H, 'ton', 'zeiten.json')          # Zeiten sind eingefroren: andere Aufnahme nur, wenn sie hörbar besser und praktisch gleich lang ist
+    if '--fest' in sys.argv and os.path.exists(fest):
+        alt = json.load(open(fest))
+        for n in list(beste):
+            a = alt[str(n)]; x = [k for k, u in U.items() if u['nr'] == n and abs(u['dauer'] - a['dauer']) <= .15]; b = min(x, key=lambda k: strafe(U[k])); beste[n] = b if strafe(U[b]) < strafe(U[a['aufnahme']]) - .1 else a['aufnahme']
     wahl = os.path.join(H, 'ton', 'wahl.json')          # von Hand festgelegte Aufnahmen {nr: Saat}
     if os.path.exists(wahl): beste.update({int(n): '%03d_s%d' % (int(n), s) for n, s in json.load(open(wahl)).items() if '%03d_s%d' % (int(n), s) in U})
     sprech = [n for n in T if T[n][0]]
