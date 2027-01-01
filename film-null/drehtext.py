@@ -122,7 +122,7 @@ T = {
 615: ('', 5.0, None, 'er steht plötzlich vor Mira, hebt das Schwert, sie schließt die Augen, es saust herab'),
 616: ('', 3.2, None, 'metallischer Schlag, Stille, Kael hält das Schwert mit zwei Fingern'),
 617: ('K-Kael?', .4, M, 'ungläubig, zitternd'),
-618: ('Kannst du kurz meine Tasche halten?', .9, K, 'höflich, beiläufig'),
+618: ('Kannst du kurz meine Tasche halten?', .71, K, 'höflich, beiläufig'),
 # ------------------------------------------------ 7 Die wahre Kraft
 701: ('', 4.4, None, 'Malzar zieht, mit einer Hand, mit beiden, nichts bewegt sich'),
 702: ('Unmöglich! Du besitzt nicht einmal magische Energie!', .15, MA, 'angestrengt, fassungslos'),

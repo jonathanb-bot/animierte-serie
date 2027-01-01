@@ -107,7 +107,7 @@ def mischen(u, von=None, bis=None, ordner=None, stimme_db=None, ohne=(), laut=pr
     versatz = lv - BEZUG      # Bezug ist immer die ganze Stimme, damit Ausschnitte genauso klingen wie der Film
     laut('Stimme: fester Wert %+.1f dB für alle Sätze' % stimme_db); laut('Stimme: %d Sätze (%s), %.1f LUFS, Spitze %.1f dBFS' % (len(S), ', '.join('%d %s' % (list(art.values()).count(k), k) for k in sorted(set(art.values()))), lv, 20 * np.log10(np.abs(V).max())))
     with ProcessPoolExecutor(os.cpu_count()) as pool: M = musikspur(u, a, b, pool); laut('Musik fertig nach %.0f s' % (time.time() - t0)); G = geraeuschspur(u, a, b, pool); laut('Geräusche fertig nach %.0f s' % (time.time() - t0))
-    M *= db(versatz); G *= db(versatz - 1.5); m = n * CR // SR + 1
+    M *= db(versatz + 2); G *= db(versatz + .5); m = n * CR // SR + 1
     ev = energie(V, m); aktiv = (ev > max(1e-9, np.percentile(ev[ev > 1e-8], 60) * 10 ** -2.6)).astype(float) if ev.max() > 0 else np.zeros(m)
     w = int(.45 * CR) | 1; aktiv = minimum_filter1d(maximum_filter1d(aktiv, w), w); aktiv = glaetten(maximum_filter1d(aktiv, int(.24 * CR) | 1), .34)
     still = np.ones(m)

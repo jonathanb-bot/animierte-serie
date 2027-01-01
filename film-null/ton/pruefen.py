@@ -17,7 +17,8 @@ def bericht(r, u):
         i, j = (int((u.am(*q) - a + d) * SR) for q, d in ((x, .05), (y, -.05)))
         if 0 <= i < j <= n: s = 20 * np.log10(max(1e-7, np.sqrt(((M + G)[:, i:j] ** 2).mean()))); zeile(s < -70, 'Stille %s %s: %.2f s, Musik+Geräusche %.0f dBFS' % (x[0], x[1], u.am(*y) - u.am(*x), s))
     # Klicks: sehr kurze Ausreißer in den höchsten Höhen der Musik
-    h = np.abs(hoch(M, 14000, 4)).max(0); w = 48; k = len(h) // w; h = h[:k * w].reshape(k, w).max(1); um = sg.medfilt(h, 41) + 2e-4; z = np.nonzero((h > um * 14) & (h > .004))[0]; zeile(len(z) < 3, 'Klicks in der Musik: %d %s' % (len(z), [round(float(a + q * .001), 2) for q in z[:8]])); zeile(np.isfinite(X).all() and abs(X.mean()) < 1e-3, 'kein Gleichanteil, keine Fehlwerte')
+    h = np.abs(hoch(M, 14000, 4)).max(0); w = 48; k = len(h) // w; h = h[:k * w].reshape(k, w).max(1); um = sg.medfilt(h, 41) + 2e-4; z = np.nonzero((h > um * 14) & (h > .004))[0]; holz = [(q.a, q.b + 1) for q in noten.stuecke(u) if q.name in ('ticken', 'fuenf_sekunden', 'gelaechter')]; z = np.array([q for q in z if not any(x <= a + q * .001 <= y for x, y in holz)])      # Holzblock und Xylofon klicken mit Absicht
+    zeile(len(z) < 3, 'Klicks in der Musik: %d %s' % (len(z), [round(float(a + q * .001), 2) for q in z[:8]])); zeile(np.isfinite(X).all() and abs(X.mean()) < 1e-3, 'kein Gleichanteil, keine Fehlwerte')
     # Löcher: Stellen ohne Stimme, an denen gar nichts klingt, obwohl keine Stille geplant ist
     s = glaetten(em + eg, .3) + ev; leer = 10 * np.log10(s + 1e-12) < -62; L = []; i = 0
     while i < m:
