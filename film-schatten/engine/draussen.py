@@ -222,7 +222,7 @@ def treppe(stufen=150, r=11):
 
 def eisberg(tiefe=230):
     """Querschnitt: kleiner Turm oben auf der Klippe, darunter riesig viel Turm. Blick nach +Y auf die Schnittfläche."""
-    himmel('sturm'); DUNST.update(farbe=(.04, .07, .12), dichte=.0008, start=150); meer(-16, (.02, .04, .055), 2500, mitte=(0, 1300)); rnd = random.Random(3); B = messing(); W = stein('SchachtStein', (.050, .090, .120), (.080, .128, .165), (.015, .025, .04), .22); T = leuchtturm((0, 20, 0), 34, 4.6, .5)
+    himmel('sturm'); DUNST.update(farbe=(.04, .07, .12), dichte=.0008, start=150); meer(-16, (.02, .04, .055), 2500, mitte=(0, 1300)); rnd = random.Random(3); B = messing(); W = stein('EisStein', (.050, .090, .120), (.080, .128, .165), (.015, .025, .04), .22); T = leuchtturm((0, 20, 0), 34, 4.6, .5)
 
     def schicht(N, L, P, tc):
         n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .035; n.inputs['Detail'].default_value = 7; L(tc.outputs['Object'], n.inputs['Vector']); w = N('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = .035; w.inputs['Distortion'].default_value = 9; w.inputs['Detail'].default_value = 5; w.inputs['Detail Scale'].default_value = .5; L(tc.outputs['Object'], w.inputs['Vector'])
