@@ -294,6 +294,10 @@ def knuspern(s=.9, saat=0):
     def biss(i):
         d = .16; x = koerner(d, 300, moden(.02, ((r.uniform(1500, 2300), .0022, 1), (r.uniform(2900, 4200), .0014, .9), (r.uniform(600, 900), .003, .8)), .0001), 'kb', saat, i, huell=np.exp(-zeit(d) / (.05 if i == 0 else .032))); return (x + stereo(band(rausch(d, 'kc', saat, i), 900, 5200) * np.exp(-zeit(d) / .014) * .45)) * (1, .5, .42, .3, .22)[i]
     return sanft(folge(s, z, biss), .0005, .05)
+def chip_faellt(s=.9):
+    """110: ein einzelner Chip fällt aufs Autoblech, das leiseste Geräusch des Films."""
+    return folge(s, (0, .17, .27, .33), lambda i: (moden(.3, ((610, .035, .8), (1430, .022, .6), (3050, .008, 1), (5200, .004, .6)), .0002) + .12 * hoch(rausch(.3, 'cf', i), 2500) * np.exp(-zeit(.3) / .004)) * (1, .42, .22, .12)[i])
+def buchstabe(s=1.6, tief_=1.): return sanft(stoss(120 * tief_, 38 * tief_, s, .25, .03) * 1.3 + tief(rausch(s, 'bu2'), 900) * np.exp(-zeit(s) / .03) + .25 * moden(s, ((392 * tief_, .2, 1), (554 * tief_, .16, .8), (1170 * tief_, .06, .4))), .0008, .4)
 def kauen(s=1.6, saat=0): return tief(folge(s, np.arange(0, s - .2, .31), lambda i: koerner(.14, 150, moden(.02, ((1100, .003, 1), (2100, .002, .6)), .0002), 'ka', saat, i, huell=np.exp(-zeit(.14) / .04))), 2600)
 def strahl(s=4.):
     """Energiestrahl: tiefes Dröhnen, zerrissenes Rauschen, singende Obertöne."""
@@ -356,9 +360,9 @@ def viech(s=.7, saat=0):
     """Kleines Monster: freches Quäken."""
     r = zufall('vi', saat); d = s; t = zeit(d); q = t / d; x = saege(r.uniform(330, 520) * (1 + .5 * np.sin(np.pi * q ** .6) - .4 * q) * (1 + .12 * np.sin(TAU * r.uniform(24, 40) * t))) + .3 * rausch(d, 'vi', saat); return sanft(reso(x, 900 * r.uniform(.8, 1.3), 300) + .8 * reso(x, 2100 * r.uniform(.8, 1.2), 420), .015, .12)
 def beben(s=4.): t = zeit(s); return sanft(np.stack([2.4 * tief(rausch(s, 'bb', k), 75, 3) * (.5 + wandern(s, 11, 'bb', k)) + .5 * tief(rausch(s, 'bc', k), 300) * wandern(s, 17, 'bc', k) ** 2 for k in (0, 1)]) + truemmer(s, .7, 5) * .4, .15, .7)
-def steintuer(s=3.4):
+def steintuer(s=3.4, schlag=1):
     """Tonnen von Stein schieben sich über Stein, am Schluss ein Schlag."""
-    t = zeit(s); e = s - 1.; m = np.clip(t / .3, 0, 1) * (t < e) * np.clip((e - t) / .08, 0, 1); x = np.stack([(1.6 * tief(rausch(s, 'sx', k), 160) + .8 * band(rausch(s, 'sy2', k), 180, 1100) * wandern(s, 38, 'sy', k) ** 1.5) * m for k in (0, 1)]); k_ = knarren(max(.5, e), .28, 9); x[:, :len(k_)] += k_ * .8; y = tiefschlag(1.); i = n_(e); x[:, i:i + len(y)] += 1.5 * y[:x.shape[1] - i]; return sanft(x, .05, .4)
+    t = zeit(s); e = s - (1. if schlag else .15); m = np.clip(t / .3, 0, 1) * (t < e) * np.clip((e - t) / .08, 0, 1); x = np.stack([(1.6 * tief(rausch(s, 'sx', k), 160) + .8 * band(rausch(s, 'sy2', k), 180, 1100) * wandern(s, 38, 'sy', k) ** 1.5) * m for k in (0, 1)]); k_ = knarren(max(.5, e), .28, 9); x[:, :len(k_)] += k_ * .8; y = tiefschlag(1.); i = n_(e); x[:, i:i + len(y)] += 1.5 * schlag * y[:x.shape[1] - i]; return sanft(x, .05, .4)
 def schwarzfeuer(s=8.): x = brand(s); return sanft(np.stack([tief(x[k], 420) * 1.3 + .5 * formen(rausch(s, 'sq', k), glocke(lambda t: 150 + 80 * np.sin(TAU * .6 * t + k), .25)) for k in (0, 1)]), .5, .7)
 def schnippen(s=.4): w = rausch(s, 'sni'); t = zeit(s); return sanft((reso(w, 2100, 480) * 2.4 + .8 * reso(w, 3700, 900)) * np.exp(-t / .012) + .6 * moden(s, ((1120, .014, 1), (2260, .01, .8)), .0004), .0005, .05)
 def aufprall(s=2.4): return sanft(stereo(stoss(150, 38, s, .2, .03) * 1.5 + tief(rausch(s, 'ap'), 700) * np.exp(-zeit(s) / .06) * 1.2) + truemmer(s, 1.3, 7) * .7, .0008, .6)
@@ -392,7 +396,7 @@ def ketten(s=2., saat=0):
     r = zufall('kt', saat); z = np.arange(0, s - .25, .035) ; return sanft(folge(s, z, lambda i: klinge(.22, r.uniform(700, 1500), .8, i % 11) * r.uniform(.25, .8) * np.array([[r.uniform(.3, 1)], [r.uniform(.3, 1)]], np.float32)), .01, .2)
 def kette_bricht(s=3.2): r = zufall('kz'); return sanft(stereo(stoss(170, 36, s, .3, .03) * 1.6) + klinge(s, 246.9, 1.6, 21) * .8 + folge(s, [.12 + .09 * i + r.uniform(0, .05) for i in range(16)], lambda i: klinge(.6, r.uniform(500, 1300), .8, i) * .5 * .88 ** i), .0004, .8)
 def aufloesung(s=4.): h = np.clip(zeit(s) / .5, 0, 1) * np.clip((s - zeit(s)) / (s * .7), 0, 1); return sanft(np.stack([formen(rausch(s, 'au', k), glocke(lambda t: 700 * 7 ** np.clip(t / s, 0, 1), .5)) for k in (0, 1)]) * h * .9 + glitzern(s - 1.2, 14, .5, .5)[:, :n_(s)] * .5, .2, .8)
-def splitter_faellt(s=1.6): return folge(s, (0, .21, .36, .46, .53), lambda i: (moden(.5, ((2637 + 90 * i, .07, 1), (4980, .04, .6), (7300, .02, .35), (880, .012, .7)), .0003) + .5 * stoss(260, 120, .5, .012)) * (1, .5, .32, .2, .12)[i])
+def splitter_faellt(s=1.6): return folge(s, (0, .48, .76, .84, .89), lambda i: (moden(.5, ((2637 + 90 * i, .07, 1), (4980, .04, .6), (7300, .02, .35), (880, .012, .7)), .0003) + .5 * stoss(260, 120, .5, .012)) * (1, .55, .34, .14, .08)[i])
 def handy(s=.9): return sanft(tief(np.sign(np.sin(TAU * 155 * zeit(s))) * .4 + np.sin(TAU * 155 * zeit(s)), 700) * (.6 + .4 * np.sin(TAU * 21 * zeit(s))), .02, .05)
 def reissverschluss(s=.6): return sanft(band(rausch(s, 'rv'), 1500, 6000) * (.5 + .5 * np.sign(np.sin(TAU * np.cumsum(90 + 120 * zeit(s) / s) / SR))) * np.sin(np.pi * zeit(s) / s), .01, .04)
 def blitz_weiss(s=2.): return sanft(helligkeit(.5)[:, :n_(.5)] if s < .5 else np.pad(einsaugen(.5), ((0, 0), (0, n_(s) - n_(.5)))) * .5 + np.pad(np.stack([tief(rausch(s - .5, 'bw', k), 5200) for k in (0, 1)]) * np.exp(-zeit(s - .5) / .22) + .6 * stoss(140, 40, s - .5, .3), ((0, 0), (n_(.5), 0)))[:, :n_(s)], .01, .4)

@@ -17,7 +17,7 @@ pi, S, C = math.pi, math.sin, math.cos
 HIMMEL = {   # Verlauf vom Horizont nach oben, Stärke, Wolkenstärke
     'rot': ([(0, (1.25, .22, .045)), (.16, (.72, .050, .022)), (.45, (.26, .012, .016)), (1, (.055, .004, .012))], .9, .85), 'tag': ([(0, (.66, .80, .95)), (.25, (.26, .52, .92)), (1, (.06, .22, .70))], .55, .55),
     'morgen': ([(0, (1.15, .70, .40)), (.18, (.92, .58, .50)), (.5, (.38, .50, .80)), (1, (.10, .20, .55))], .52, .6), 'abend': ([(0, (1.1, .36, .12)), (.2, (.62, .20, .26)), (.5, (.20, .12, .32)), (1, (.05, .05, .18))], .7, .6),
-    'weiss': ([(0, (.95, .97, 1)), (.3, (.60, .76, 1.0)), (1, (.24, .46, .95))], .60, .35), 'hoehle': ([(0, (.010, .018, .040)), (1, (.004, .006, .014))], .7, .2), 'schwarz': ([(0, (0, 0, 0)), (1, (0, 0, 0))], .0, .0),
+    'weiss': ([(0, (1.0, .90, .74)), (.12, (.70, .84, 1.0)), (.35, (.26, .52, 1.0)), (1, (.05, .17, .72))], .72, .45), 'hoehle': ([(0, (.010, .018, .040)), (1, (.004, .006, .014))], .7, .2), 'schwarz': ([(0, (0, 0, 0)), (1, (0, 0, 0))], .0, .0),
 }
 
 
@@ -56,7 +56,7 @@ def boden(name, farbe=(.05, .05, .055), hell=(.10, .10, .11), gr=.18, rau=.8, na
 
 
 # ------------------------------------------------------------ 1 Zerstörte Stadt
-def fassade(name, beton=(.085, .060, .058), feuer=.035, st=1.6, gr=(3.2, 4.0)):
+def fassade(name, beton=(.085, .060, .058), feuer=.035, st=.85, gr=(3.2, 4.0)):
     """Hochhauswand: Fensterraster, einzelne Fenster glühen vom Feuer."""
     def f(N, L, P, tc):
         def M(op, *w):
@@ -378,15 +378,15 @@ def himmelsraum(goetter=True, radius=50., gr=4.2):
     from .wesen import Gott
     from .menge import HALTUNG
     from .system import Risse
-    DUNST.update(farbe=(.62, .76, .98), dichte=.0026, start=40.); himmel('weiss'); M = boden('GoetterMarmor', (.40, .46, .58), (.58, .64, .74), .07, .18, .1); G = mat('GoetterGold', (1, .64, .20), rau=.2, metall=1); walze('GoBoden', radius + 17, 1.2, n=120, ort=(0, 0, -.6), mats=[M]); [sockelring('GoRing', r, r + d, .05, .0, [G], n=120) for r, d in ((9, .3), (10, .12), (24, .25), (radius + 12, .5))]
+    DUNST.update(farbe=(.42, .62, .98), dichte=.0019, start=45.); himmel('weiss'); M = boden('GoetterMarmor', (.40, .46, .58), (.58, .64, .74), .07, .18, .1); G = mat('GoetterGold', (1, .64, .20), rau=.2, metall=1); walze('GoBoden', radius + 17, 1.2, n=120, ort=(0, 0, -.6), mats=[M]); [sockelring('GoRing', r, r + d, .05, .0, [G], n=120) for r, d in ((9, .3), (10, .12), (24, .25), (radius + 12, .5))]
     for i in range(12): a = i * pi / 6; kasten('GoStr', (.35, 13.5, .05), 0, ort=(S(a) * 17.2, C(a) * 17.2, .02), dreh=(0, 0, -a), mats=[G if i else mat('GoSchwarz', (.01, .01, .012), rau=.3)])
     wolkenmeer(-26, 700); A = []; n12 = Vector((0, radius, 0)); z0 = .62 * gr
     for i in range(12):
         a = i * pi / 6; o = Vector((S(a) * radius, C(a) * radius, z0)); d = -a; thron(o, d, gr, (.48, .53, .64) if i else (.022, .022, .028), (1, .64, .20) if i else (.16, .15, .17), dunkel=not i)
         if i and goetter: g = Gott(i - 1); g.wurzel.scale = (gr,) * 3; h = dict(HALTUNG['sitzt']); h.update(armR=(-.75, .15, .22), armL=(-.75, -.15, -.22), ellR=.75, ellL=.75, huefte=(0, 0, -.58)); g.grund = dict(ort=o, drehung=d, **h); g.pose(**g.grund); g.stoff(i, 0, 0, .2); A.append((g, o, d))
     me_m = mat('Kette', (.014, .013, .018), rau=.35, metall=.9, korn=.25, korngroesse=6); q = gr; B = [[(x0 * q, radius - 1.05 * q, z0 + za * q), (.0, radius - 1.35 * q, z0 + (za + zb) / 2 * q - .0), (x1 * q, radius - 1.05 * q, z0 + zb * q)] for x0, x1, za, zb in ((-2.0, 2.0, 1.2, 5.2), (2.0, -2.0, 1.2, 5.2), (-2.0, 2.0, 3.1, 3.1), (-2.0, 2.0, 5.9, 2.3))]; B += [[(s * 2.0 * q, radius - .9 * q, z0 + 5.0 * q), (s * 3.3 * q, radius - 1.6 * q, z0 + 1.6 * q), (s * 4.0 * q, radius - 2.0 * q, z0 - .6 * q)] for s in (-1, 1)]; KE = [Kette(b, r=.92, d=.27, m=me_m) for b in B]
-    T_ = mat('Inschrift', (.03, .03, .036), rau=.3, metall=.8); IL, ihell = leuchtregler('InschriftL', (.92, .95, 1), .0); I = [kasten('InPl', (6.4, .3, 4.0), .12, ort=(0, radius + 1.28 * q, z0 + 3.55 * q), mats=[T_])] + [schrift(t, g, TITEL, .03, ort=(0, radius + 1.28 * q - .18, z0 + 3.55 * q + z), dreh=(pi / 2, 0, 0), mats=[IL]) for t, g, z in (('KAEL', 1.5, 1.0), ('DER GOTT DER REALITÄT', .44, -.25), ('ADMINISTRATOR NULL', .50, -1.1))]
-    licht('SUN', (0, 0, 90), 2.4, (1, .90, .74), .08, ziel=(-40, 46, 0)); licht('SUN', (0, 0, 90), .9, (.62, .78, 1), .5, ziel=(40, -20, 20)); st = staub((0, 0, 14), (80, 80, 26), 260, .035, (1, .70, .25), 1.5)
+    T_ = mat('Inschrift', (.03, .03, .036), rau=.3, metall=.8); IL, ihell = leuchtregler('InschriftL', (.92, .95, 1), .0); I = [kasten('InPl', (6.4, .3, 4.0), .12, ort=(0, radius + 1.28 * q, z0 + 3.55 * q), mats=[T_])] + [schrift(t, g, TITEL, .03, ort=(0, radius + 1.28 * q - .18, z0 + 3.55 * q + z), dreh=(pi / 2, 0, 0), mats=[IL]) for t, g, z in (('KAEL', 1.45, 1.0), ('DER GOTT DER REALITÄT', .44, -.25), ('ADMINISTRATOR NULL', .50, -1.1))]; I[1].location.x = .62; no = (-2.15, radius + 1.28 * q - .2, z0 + 3.55 * q + 1.0); ri = ring('InNull', .46, .075, n=48, ort=no, mats=[IL]); ri.scale = (.82, 1, 1.15); I += [ri, kasten('InNullS', (.11, .05, 1.5), .0, ort=no, dreh=(0, .62, 0), mats=[IL])]
+    licht('SUN', (0, 0, 90), 3.1, (1, .82, .56), .08, ziel=(-40, 46, 0)); licht('SUN', (0, 0, 90), .9, (.62, .78, 1), .5, ziel=(40, -20, 20)); st = staub((0, 0, 14), (80, 80, 26), 260, .035, (1, .70, .25), 1.5)
     return dict(goetter=A, thron12=Vector((0, radius, z0)), ketten=KE, kettenbahn=B, inschrift=I, inschrift_hell=ihell, riss=Risse((0, radius - 1.52 * q, z0 + 3.1 * q), 3.2, 7, 5, (.70, .86, 1), 3, .05), staub=st)
 
 
