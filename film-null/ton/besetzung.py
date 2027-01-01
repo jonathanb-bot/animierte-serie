@@ -46,8 +46,8 @@ R = {107: 'laut', 111: 'laut', 206: 'laut', 210: 'laut', 212: 'laut', 213: 'laut
      702: 'laut', 705: 'laut', 708: 'laut', 713: 'laut', 716: 'laut', 808: 'laut', 809: 'ernst', 810: 'ernst',
      722: 'demut', 724: 'demut', 725: 'demut', 801: 'demut', 802: 'demut', 804: 'demut', 813: 'demut', 814: 'demut'}
 # Lautschrift nur für die Sprachausgabe, drehtext.py bleibt. Reihenfolge zählt.
-LAUT = [('Ranges SSS', 'Ranges Ess-Ess-Ess'), ('SS-Rang', 'Ess-Ess-Rang'), ('S-Rang', 'Ess-Rang'), ('F-Rang', 'Eff-Rang'), ('Rang F', 'Rang Eff'), ('Rang S', 'Rang Ess'), ('Dungeon', 'Dandschen'), ('Kael', 'Kaël')]
-LAUT_NR = {}       # Ausnahmen für einzelne Zeilen: ganzer Text
+LAUT = [('Ranges SSS', 'Ranges Ess-Ess-Ess'), ('SS-Rang', 'Ess-Ess-Rang'), ('S-Rang', 'Ess-Rang'), ('F-Rang', 'Eff-Rang'), ('Rang F', 'Rang Eff'), ('Rang S', 'Rang Ess'), ('Dungeon', 'Dandschen'), ('Kael', 'Kah-el')]
+LAUT_NR = {112: 'Offiziell? … Rang Eff.'}       # Ausnahmen für einzelne Zeilen: ganzer Text
 
 
 def lautschrift(nr, t):
