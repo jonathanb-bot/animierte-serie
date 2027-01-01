@@ -20,4 +20,4 @@ Python-Pakete: numpy, scipy, soundfile (matplotlib nur für `pruefen.py`). Mac z
 ## Dateien
 - `noten.py` Partitur, Stück für Stück · `musik.py` Spieltechnik, Thema, Akkorde · `plan.py` welches Geräusch wann wo · `geraeusche.py` die Klänge · `mischen.py` Ausweichen unter der Stimme, Abstand pro Satz, Stille, Spitzenschutz · `klang.py` Werkzeuge und Anker.
 - Nichts hängt an festen Filmsekunden: neue `ton/zeiten.json` oder geänderter Text -> einfach `mischen.py` neu starten. Fehlt ein Wort, an dem etwas hängt, nennt die Fehlermeldung Satz und Wort.
-- Ist die gelieferte Stimme insgesamt zu leise für −16 LUFS, sagt `pruefen.py`, welcher eine feste Wert (`--stimme-db`) fehlt. Ohne diese Angabe bleibt die Stimme genau, wie sie ist.
+- Die Stimme bekommt nur einen festen Gesamtwert, den `mischen.py` selbst bestimmt (so laut wie ohne Übersteuern möglich). Jonathan hat entschieden: kein Begrenzer, auch wenn der Film damit leiser als −16 LUFS bleibt.
