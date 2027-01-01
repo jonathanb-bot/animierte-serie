@@ -169,8 +169,8 @@ def s9(z):
 
 @szene(10)
 def s10(z):
-    kasten('Kommode', (16, 6, .5), .1, ort=(0, 0, -.25), mats=[K.holz()]); [kasten('WandH', (18, .4, 24), 0, ort=(x, .6, 8), mats=[K.stein()]) for x in (-11.7, 11.7)]; kasten('WandH', (6, .4, 20), 0, ort=(0, .6, 14.4), mats=[K.stein()]); bl_ = leer('Bild', ort=(0, 0, 2.5)); bl_.rotation_euler = (-.10, 0, .0); foto(bl_, None, 5.2, 3.9); kasten('Rueck', (9, .1, 7), 0, eltern=bl_, ort=(0, 3.6, 0), mats=[leuchtmat('FotoHimmel', (1, .62, .28), .55)])
-    i, n = ida(), klein(); m = leer('FotoM', bl_, (0, .75, -3.15))
+    kasten('Kommode', (16, 6, .5), .1, ort=(0, 0, -.25), mats=[K.holz()]); [kasten('WandH', (18, .4, 24), 0, ort=(x, .6, 8), mats=[K.stein()]) for x in (-11.7, 11.7)]; kasten('WandH', (6, .4, 20), 0, ort=(0, .63, 14.4), mats=[K.stein()]); kasten('WandH', (6, .3, .36), 0, ort=(0, .58, .18), mats=[K.stein()]); bl_ = leer('Bild', ort=(0, 0, 2.5)); bl_.rotation_euler = (-.10, 0, .0); foto(bl_, None, 5.2, 3.9); kasten('Rueck', (9, .1, 7), 0, eltern=bl_, ort=(0, 3.6, 0), mats=[leuchtmat('FotoHimmel', (1, .62, .28), .55)])
+    i, n = ida(), klein(); m = leer('FotoM', bl_, (0, 1.05, -3.15))
     for f, x, d in ((i, -.75, .12), (n, 1.30, -.22)): f.wurzel.parent = m; grund(f, ort=(x, .9 if f is i else .5, 0 if f is i else .75), drehung=d); f.wurzel.scale = (.92,) * 3 if f is i else (.74,) * 3
     i.pose(armL=(-.35, -1.15, -.3), ellL=.3, **i.grund); n.pose(armL=(-.1, -.25, -.4), ellL=.4, **n.grund); i.mimik('froh', 'grins'); n.mimik('froh', 'grins'); i.haarwind(0); n.haarwind(0); HM = i.haar.data.materials[0]
     for v in (-1, 1):      # Zöpfe deutlich neben dem Kragen wie im Finale (k12, altes_foto): daran erkennt man in 97 und 148 den Schatten

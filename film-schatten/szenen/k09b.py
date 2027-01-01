@@ -22,26 +22,31 @@ def formlicht(ziel, dreh=0., st=1.0, r=6.):
     return o
 
 
-def geist(teile, f=None):
-    """Blendet Teile durchsichtig. Hinter der vordersten Haut verschwindet das Innere, sonst sieht man Schädel und Kragen wie im Röntgenbild. Gibt setze(x) zurück."""
-    alt, reg = {}, []
+def geist(teile, f=None, weiss=False):
+    """Blendet Teile durchsichtig. Hinter der vordersten Haut verschwindet das Innere, sonst sieht man Schädel und Kragen wie im Röntgenbild. weiss=True mischt das Weiß des Hintergrunds direkt bei: sieht gleich aus, rauscht aber nicht. Gibt setze(x) zurück."""
+    alt, reg, hof = {}, [], []
     for o in teile:
         if o.type not in ('MESH', 'CURVE', 'FONT'): continue
         for i, m in enumerate(o.data.materials):
             if m is None: continue
             if m.name not in alt:
                 k = m.copy(); nt = k.node_tree; N, L = nt.nodes.new, nt.links.new; aus = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); von = aus.inputs[0].links[0].from_socket
-                v = N('ShaderNodeValue'); lp = N('ShaderNodeLightPath'); mx = N('ShaderNodeMixShader'); tr = N('ShaderNodeBsdfTransparent')
+                v = N('ShaderNodeValue'); lp = N('ShaderNodeLightPath'); mx = N('ShaderNodeMixShader'); v.outputs[0].default_value = 0; alt[m.name] = k; reg.append(v)
+                if weiss:
+                    em = N('ShaderNodeEmission'); em.inputs[0].default_value = (1, 1, 1, 1); hell = N('ShaderNodeMapRange'); hell.inputs[3].default_value = .50; hell.inputs[4].default_value = 1.06; L(lp.outputs['Is Camera Ray'], hell.inputs[0]); L(hell.outputs[0], em.inputs[1]); hof.append(hell); k.cycles.emission_sampling = 'NONE'
+                    L(v.outputs[0], mx.inputs[0]); L(von, mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0]); o.data.materials[i] = k; continue
+                tr = N('ShaderNodeBsdfTransparent')
                 g1, g2, mu, ma = (N('ShaderNodeMath') for _ in range(4)); g1.operation = g2.operation = 'GREATER_THAN'; mu.operation = 'MULTIPLY'; ma.operation = 'MAXIMUM'; g1.inputs[1].default_value = .5; g2.inputs[1].default_value = .004
-                L(lp.outputs['Transparent Depth'], g1.inputs[0]); L(v.outputs[0], g2.inputs[0]); L(g1.outputs[0], mu.inputs[0]); L(g2.outputs[0], mu.inputs[1]); L(mu.outputs[0], ma.inputs[0]); L(v.outputs[0], ma.inputs[1]); L(ma.outputs[0], mx.inputs[0]); L(von, mx.inputs[1]); L(tr.outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0]); v.outputs[0].default_value = 0; alt[m.name] = k; reg.append(v)
+                L(lp.outputs['Transparent Depth'], g1.inputs[0]); L(v.outputs[0], g2.inputs[0]); L(g1.outputs[0], mu.inputs[0]); L(g2.outputs[0], mu.inputs[1]); L(mu.outputs[0], ma.inputs[0]); L(v.outputs[0], ma.inputs[1]); L(ma.outputs[0], mx.inputs[0]); L(von, mx.inputs[1]); L(tr.outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0])
             o.data.materials[i] = alt[m.name]
     if f: f.hautmat = alt.get(f.hautmat.name, f.hautmat)
-    def setze(x):
+    def setze(x, hell=1.):
         for v in reg: v.outputs[0].default_value = float(x)
+        for h in hof: h.inputs[3].default_value = .50 * hell; h.inputs[4].default_value = 1.06 * hell
     return setze
 
 
-def blass(f): return geist(f.wurzel.children_recursive, f)
+def blass(f): return geist(f.wurzel.children_recursive, f, weiss=True)
 
 
 def nilo_w():
@@ -228,7 +233,7 @@ def s118(z):
     ende = z.d - 1.06; v = max(.2, z.bei('zugemacht') - .45); zu_ = min(v + .80, ende - .45); w = weisse_welt(z, nachher=lambda t: dict(schwarz=1. if t >= ende else weich(t, zu_ + .12, ende))); n = nilo_w(); li = lider(n); grund(n, ort=(0, 0, 0), drehung=0); L_ = formlicht((0, 0, 4.4), 0, .85); E0 = [l.data.energy for l in L_]; g = blass(n)
 
     def pose(t):
-        x = weich(t, zu_ - .05, ende - .1); g(.54 * (1 - x)); w(1 - weich(t, zu_ - .05, ende - .25), 1 - .7 * x); lampe(n, 0, t); lebe(n, t, unruhe=.3, **P['locker']); schau(n, (.05, -8, 4.5 - .5 * x), .9); n.mimik(li(weich(t, v, zu_)), 'laecheln')
+        x = weich(t, zu_ - .05, ende - .1); hw = 1 - weich(t, zu_ - .05, ende - .25); g(.54 * (1 - x), hw); w(hw, 1 - .7 * x); lampe(n, 0, t); lebe(n, t, unruhe=.3, **P['locker']); schau(n, (.05, -8, 4.5 - .5 * x), .9); n.mimik(li(weich(t, v, zu_)), 'laecheln')
         for l, e in zip(L_, E0): l.data.energy = e * (1 - .7 * x)
     z.cam(0, (.08, -2.75, 4.68), (0, 0, 4.63), (.04, -2.35, 4.68), (0, 0, 4.65), linse=42, blende=1.8)
     return pose
