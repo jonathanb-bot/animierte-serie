@@ -225,8 +225,8 @@ def eisberg(tiefe=230):
     himmel('sturm'); DUNST.update(farbe=(.04, .07, .12), dichte=.0008, start=150); meer(-16, (.02, .04, .055), 2500, mitte=(0, 1300)); rnd = random.Random(3); B = messing(); W = stein('EisStein', (.050, .090, .120), (.080, .128, .165), (.015, .025, .04), .22); T = leuchtturm((0, 20, 0), 34, 4.6, .5)
 
     def schicht(N, L, P, tc):
-        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .035; n.inputs['Detail'].default_value = 7; L(tc.outputs['Object'], n.inputs['Vector']); w = N('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = .035; w.inputs['Distortion'].default_value = 9; w.inputs['Detail'].default_value = 5; w.inputs['Detail Scale'].default_value = .5; L(tc.outputs['Object'], w.inputs['Vector'])
-        r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (.016, .024, .036, 1); r.color_ramp.elements[1].color = (.085, .100, .118, 1); L(w.outputs[0], r.inputs[0]); mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'OVERLAY'; mx.inputs[0].default_value = .8; L(r.outputs[0], mx.inputs[6]); L(n.outputs[0], mx.inputs[7]); L(mx.outputs[2], P.inputs['Base Color'])
+        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .035; n.inputs['Detail'].default_value = 7; L(tc.outputs['Object'], n.inputs['Vector']); w = N('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = .035; w.inputs['Distortion'].default_value = 15; w.inputs['Detail'].default_value = 8; w.inputs['Detail Scale'].default_value = .8; L(tc.outputs['Object'], w.inputs['Vector'])
+        r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (.024, .022, .024, 1); r.color_ramp.elements[1].color = (.125, .104, .088, 1); L(w.outputs[0], r.inputs[0]); mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'OVERLAY'; mx.inputs[0].default_value = .8; L(r.outputs[0], mx.inputs[6]); L(n.outputs[0], mx.inputs[7]); L(mx.outputs[2], P.inputs['Base Color'])
         b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = .9; b.inputs['Distance'].default_value = 2.5; L(w.outputs[0], b.inputs['Height']); L(b.outputs[0], P.inputs['Normal'])
     F = _knoten('FelsSchnitt', schicht, rau=.95); RB = 21; nx, nz = 80, 150
     innen = lambda q: RB + 3 * noise.noise(Vector((q * 9, 1, 2))) * 0 + 30 * weich(q, .80, .84) * (1 - weich(q, .965, .985)) - (RB + 1) * weich(q, .965, .985) * 0
@@ -242,8 +242,8 @@ def eisberg(tiefe=230):
     for s in (-1, 1): kasten('Seite', (1.6, 26, -zk), .2, ort=(s * RB, 19, zk / 2), mats=[W])
     for k in range(n):
         z = -2 - k * je; kasten('Decke', (RB * 2, 26, 1.6), .2, ort=(0, 19, z), mats=[W]); kasten('DeckeM', (RB * 2, .5, .5), .1, ort=(0, 6, z), mats=[B]); s = 1 if k % 2 else -1
-        for x in (-13, 0, 13): kugel('EL', 1.0, ort=(x, 16, z - 4), n=16, mats=[leuchtmat('EisLampe', (1, .62, .28), 11)]); rohr('ELk', [(x, 16, z), (x, 16, z - 3.4)], .12, mats=[B])
-        licht('AREA', (0, 9, z - 4), 5200, (1, .66, .34), 16, ziel=(0, 30, z - 12))
+        for x in (-13, 0, 13): kugel('EL', 1.0, ort=(x, 16, z - 4), n=16, mats=[leuchtmat('EisLampe', (1, .50, .16), 5)]); rohr('ELk', [(x, 16, z), (x, 16, z - 3.4)], .12, mats=[B])
+        licht('AREA', (0, 9, z - 4), 15000, (1, .66, .34), 16, ziel=(0, 30, z - 12))
         for i in range(17): kasten('St', (1.9, 7, .9), .1, seg=2, ort=(s * (-15 + i * 1.9), 24, z - 1.3 - i * 1.16), mats=[Hz])
         rohr('Gel', [(s * (-15 + i * 1.9), 20.6, z + 1.8 - i * 1.16) for i in range(0, 17, 4)], .22, mats=[B]); u = z - je + .8
         if k % 3 == 0: [fass((s * (-14 + j * 3.6), 13 + (j % 2) * 3, u), 1.5) for j in range(4)]

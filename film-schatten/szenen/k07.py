@@ -41,7 +41,7 @@ def schlafsaal():
 
 @szene(84)
 def s84(z):
-    a, c = z.s[1], z.s[2]; (e, ki, de), st, l = schlafsaal(); n = nilo(); m = Maus(.62); ma = ki.matrix_basis.translation; M0 = Vector((.1, 1.3 + 2.35, 1.98)); de.rotation_euler = (de.rotation_euler.x, de.rotation_euler.y, .45); de.location = de.location + Vector((1.1, -.5, -.05)); grund(n, ort=(-1.5, -5.6, 0), drehung=pi); licht('AREA', (-4, -6, 6.5), 120, (1, .72, .44), 2.5, ziel=(0, 3, 2)); tr = [kugel('MTr', .05, n=10, mats=[leuchtmat('Traene', (.55, .80, 1), 1.1)]) for _ in range(2)]
+    a, c = z.s[1], z.s[2]; (e, ki, de), st, l = schlafsaal(); n = nilo(); m = Maus(.62); ma = ki.matrix_basis.translation; M0 = Vector((.1, 1.3 + 2.35, 1.98)); de.rotation_euler = (de.rotation_euler.x, de.rotation_euler.y, .45); de.location = de.location + Vector((1.1, -.5, -.05)); grund(n, ort=(-1.5, -5.6, 0), drehung=pi); licht('AREA', (-4, -6, 6.5), 120, (1, .72, .44), 2.5, ziel=(0, 3, 2)); tr = [kugel('MTr', .026, skal=(1, 1, 1.35), n=12, mats=[mat('TraeneM', (.30, .58, .90), rau=.05, lack=1, leucht=.35, leuchtfarbe=(.45, .75, 1))]) for _ in range(2)]
 
     def pose(t):
         f = 1 if (t * 2.1) % 1 > .18 or (t * 9) % 1 > .5 else .25; f *= .8 + .2 * S(t * 31); st(9 * f); l.data.energy = 300 * f
@@ -81,7 +81,7 @@ def s87(z):
         u = weich(t, b + .15, b + .75); y = misch(-6.4, -1.2, u ** 1.2) if t >= b else -4.3; q = weich(y, -4.9, -3.9) if t >= b else 0; m.lauf(t, 6 if t >= b else 0); m.wurzel.location = (.2 if t >= b else -1.3, y if t >= b else -4.6, .012); m.wurzel.rotation_euler = (0, 0, pi if t >= b else .9); m.wurzel.scale = (.75 * (1 + 1.1 * q), .75 * (1 + .9 * q), .75 * (1 - .93 * q))
         k = weich(t, c + .12, c + .62); v = weich(t, c + .55, c + 1.45); g.pose(ort=(1.1, -6.2, 0 if weg_ and k < .99 else -90), drehung=pi, **P['kniet']); g.wurzel.scale = (1 + .25 * k, 1 + .25 * k, 1 - .96 * k); wo.pose(t, (1.1, -6.1, .22), 0 if not weg_ else max(.02, k), 5.6, .40, (-.05, 1, -.03), .20, .55)
         ss.hide_render = not weg_; ss.location = (0, 3.0 * v, -.9 * v); ss.scale = (1, 1, 1 - .8 * v)
-    z.cam(0, (-5.0, -10.2, 1.5), (.9, -5.0, 1.8), (-4.4, -9.4, 1.2), (.9, -4.8, 1.5), linse=30, blende=1.4)
+    z.cam(0, (-5.8, -11.4, 1.5), (.7, -5.0, 2.5), (-5.2, -10.6, 1.2), (.7, -4.8, 2.3), linse=29, blende=1.4)
     z.cam(a, (1.5, -3.0, 3.1), (1.15, -6.3, 3.55), (1.45, -3.3, 3.15), (1.15, -6.3, 3.6), linse=33, blende=.7)
     z.cam(b, (2.5, -7.6, .8), (.1, -3.3, .35), (2.1, -6.9, .6), (.1, -3.3, .25), linse=33, blende=.8)
     z.cam(c, (-3.9, -12.0, 4.9), (.7, -4.6, .9), (-3.0, -10.4, 3.6), (.7, -3.9, .5), linse=31)

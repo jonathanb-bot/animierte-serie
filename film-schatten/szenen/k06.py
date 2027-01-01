@@ -247,7 +247,7 @@ def s75(z):
         lebe(n, t, wind=.05, haar=.35 * (1 - weich(t, a, a + .4)), **P['locker']); greif(n, 'R', rel(NP, pi - .15, .25, -1.25, 2.35)); schau(n, (.5, 26, 9), .6); n.mimik('zu', 'o' if .08 < t < .08 + (z.sprich - .1) * .75 else 'strich'); na(True); ss.location = (0, 0, .25 * min(t, a))
         f['nl'].data.energy = 260 if t < a else 1500
     z.cam(0, rel(NP, pi - .15, .35, -3.9, BZ + 3.3), rel(NP, pi - .15, 0, 0, 4.58), rel(NP, pi - .15, .25, -3.4, BZ + 3.3), rel(NP, pi - .15, 0, 0, 4.6), linse=42, blende=.6)
-    z.cam(a, (63, 10, 33), (0, 2, 13.5), (58, 11, 30.5), (0, 2.5, 13.5), linse=27, kurve='lin')
+    z.cam(a, (78, 2, 34), (0, -5, 18.5), (72, 3, 32), (0, -4, 18.5), linse=26, kurve='lin')
     return pose
 
 
@@ -269,7 +269,7 @@ def wellenmat():
 def welle(breite=64, hoehe=17, nx=90, nv=64):
     """Stehende Welle mit Überschlag nach +Y und Gischt aus Tropfen."""
     import bmesh
-    bm = bmesh.new(); G = []
+    bm = bmesh.new(); la = bm.verts.layers.float.new('schaum'); G = []
     for i in range(nx + 1):
         x = (i / nx - .5) * breite; h = hoehe * (.38 + .62 * math.exp(-(x / (breite * .27)) ** 2)) * (1 + .08 * S(x * .5)); r = h * .30; L_ = []
         for j in range(nv + 1):
@@ -280,7 +280,7 @@ def welle(breite=64, hoehe=17, nx=90, nv=64):
         G.append(L_)
     for A_, B_ in zip(G, G[1:]):
         for j in range(nv): bm.faces.new((A_[j], B_[j], B_[j + 1], A_[j + 1]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); la = bm.verts.layers.float.new('schaum'); [v.__setitem__(la, weich(j / nv, .50, .80)) for L_ in G for j, v in enumerate(L_)]
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); [v.__setitem__(la, weich(j / nv, .50, .80)) for L_ in G for j, v in enumerate(L_)]
     e = leer('Welle'); o = objekt('WelleN', B._fertig(bm, 'WelleN'), eltern=e, mats=[wellenmat()]); so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .5
     rnd = random.Random(5); bm = bmesh.new()
     for _ in range(900):
