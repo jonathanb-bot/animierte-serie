@@ -619,7 +619,7 @@ sh(DAUER + 1, (t, q) => { draussen(t); werkstatt(true); const tb = W_("baron", 1
   fahrt(eio(anteil(t, tb, E[101] + 1)), Q(-5.4, 1.2, 26.6), Q(-5.8, 0.9, 26.0), Q(-8.4, 0.5, 25.0), Q(-8.0, 0.55, 24.9), 44); });
 // Nur für das Thumbnail (nach dem Videoende): links ich weinend mit Opa auf der Hand, rechts Papa riesig, zwinkernd, Daumen hoch
 sh(DAUER + 6, (t, q) => { drinnen(t); schachtelAuf(); ichThumb(); const m = hand(ich).lerp(kopf(ich), 0.5); fahrt(0, m.clone().add(V(-5.0, 0.1, -0.5)), m.clone().add(V(-5.0, 0.1, -0.5)), m, m, 44); });
-sh(DAUER + 11, (t, q) => { draussen(t, { nebel: 0.0006 }); papaRiese(t, 22, { ges: "zwinkern", armR: Math.PI / 2, armRz: 0.4 }); daumen(papaR, true); fahrt(0, Q(-1.5, 3, -200), Q(-1.5, 3, -200), Q(34, 78, 0), Q(34, 78, 0), 50); });
+sh(DAUER + 11, (t, q) => { draussen(t, { nebel: 0.0006 }); papaRiese(t, 22, { ges: "zwinkern", armR: Math.PI / 2, armRz: 0.35, kopfNeig: 0.5, kopfDreh: -0.3 }); daumen(papaR, true); fahrt(0, Q(-4, 2, -70), Q(-4, 2, -70), Q(36, 82, -2), Q(36, 82, -2), 60); });
 
 // ---------- Ende ----------
 const TEILE = [SCHACHTEL, SCHRAUBER, BRIEF, BRIEF2, RECHNUNG, UNTERSCHRIFT, RUBBEL, FLAKES, KAFFEE, BLOCK, KLAPP, KEHR, BAGGER, LATERNE, KRAN, HUT, WANNE, GUERTEL, HANDY, HUEGEL, LOCH_P, LOCH_B, ZWERG, HALT, LAT2, TAUBEN, OEL, PSCHILD, HAMMER, BANK, ...AUTOS];
