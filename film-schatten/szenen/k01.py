@@ -49,7 +49,7 @@ def s2(z):
         lebe(n, t, wind=.9 * (1 - weich(t, s - .2, s + .3)), haar=.85 * (1 - weich(t, s - .1, s + .3))); greif(n, 'R', (-1.75, 28.75, 4.2 + .25 * weich(t, s - .5, s - .2) - .45 * raus(t, s, s + .12)), x=weich(t, .25, .7)); n.mimik('genervt' if t < s + .8 else 'offen', 'o' if s < t < s + .28 else 'strich'); dr(t)
     z.cam(0, (5.4, 26.9, 4.7), (0, 28.3, 4.5), (4.9, 27.0, 4.7), (0, 28.7, 4.55), linse=30, blende=.8, w=2)
     z.cam(s - .03, 0, 0, linse=23, w=1, bahn=erschuettert((-5.5, 33.6, 1.6), (1.0, 25.4, 4.1), (-5.2, 33.0, 1.7), (.9, 25.4, 4.0), s + .3, .30))
-    z.cam(s + 1.15, (1.5, 25.6, 4.9), (0, 30, 4.75), (1.2, 26.2, 4.9), (0, 30, 4.8), linse=45, blende=.5)
+    z.cam(min(s + 1.15, z.d - .85), (1.5, 25.6, 4.9), (0, 30, 4.75), (1.2, 26.2, 4.9), (0, 30, 4.8), linse=45, blende=.5)
     return pose
 
 
