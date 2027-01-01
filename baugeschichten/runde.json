@@ -10,6 +10,7 @@
   "Taipei 101: Eine 660-Tonnen-Kugel hält das Hochhaus ruhig",
   "Rotterdam: Die Würfelhäuser stehen auf der Spitze"
  ],
- "gesperrt_bis": "2026-12-31",
- "hinweis_sperre": "Bis einschließlich diesem Tag arbeitet noch die Sitzung vom 30.12. an Museum Fassung 3 und den Modellvideos; ein Lauf an diesen Tagen hört sofort auf."
+ "gesperrt_bis": null,
+ "hinweis_sperre": "Bis einschließlich diesem Tag arbeitet noch die Sitzung vom 30.12. an Museum Fassung 3 und den Modellvideos; ein Lauf an diesen Tagen hört sofort auf.",
+ "letzter_lauf": "2027-01-01: Sperre abgelaufen, iMac frei (angleich-5 FERTIG). Schritt 1 nicht möglich (Folge 1 erst ab 03.01. 72 h alt). Schritt 2: Websuche fand keine neuen Vorbilder, YouTube-Kanalseiten per yt-dlp nicht erreichbar (404). Nichts gebaut. Nächster Lauf (Mo 04.01.): Zahlen Folge 1 + 2, dann Vorbilder (Links ggf. von Jonathan), dann Pisa bauen."
 }
