@@ -70,11 +70,6 @@ class Lampenherz:
         return s.o + p
 
 
-def hinterkopf(f):
-    """Der Dutt-Frisur fehlen hinten Haare: dunkle Kappe in Haarfarbe."""
-    walze('HKappe', .652, 1.0, rund=.24, n=48, eltern=f.kopf, ort=(0, .036, .84), mats=[f.haar.data.materials[0]]); return f
-
-
 def felsbrocken(g, rnd, M, ort=(0, 0, 0)):
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=g); w = Vector((rnd.uniform(0, 99), rnd.uniform(0, 99), 0))
     for v in bm.verts: v.co = v.co * (1 + .42 * noise.noise(v.co / g * 1.1 + w)) ; v.co.z *= .8
@@ -118,7 +113,7 @@ class Mine:
 
 def maedchen():
     """Frau Sonntag mit sieben: gelbes Kleid, brauner Dutt."""
-    f = Figur('SonntagKlein', 'sonntag', haar=('dutt', (.17, .070, .026)), saat=7, haut=(1.0, .66, .50)); f.wurzel.scale = (.70,) * 3; return hinterkopf(f)
+    f = Figur('SonntagKlein', 'sonntag', haar=('dutt', (.17, .070, .026)), saat=7, haut=(1.0, .66, .50)); f.wurzel.scale = (.70,) * 3; return f
 
 
 def nachtkind():
@@ -150,19 +145,21 @@ def kratzer(ort, eltern=None, gr=1.0):
 
 def auf_dem_steg(x=0.0, projektor=1.0, kind=False, **kw):
     """Kino, Steg und Frau Sonntag vor der großen Lampe, dazu weiches Licht von vorn auf ihr Gesicht."""
-    k = D.kino(.9, projektor, .9) if not kind else kino_voll(leinwand=.9, projektor=projektor, licht_=.9, tiere=False, **kw); s, so = oben_am_projektor(k, x); hinterkopf(s)
+    k = D.kino(.9, projektor, .9) if not kind else kino_voll(leinwand=.9, projektor=projektor, licht_=.9, tiere=False, **kw); s, so = oben_am_projektor(k, x)
     k['vorn'] = licht('AREA', (x - 3.2, 22.5, 16.5), 420, (1, .84, .66), 3, ziel=(x, 30.4, 14)); return k, s, so
 
 
 # ------------------------------------------------------------ Szenen
 @szene(96)
 def s96(z):
-    a = z.s[1]; k, s, so = auf_dem_steg(3.2, .55, kind=True, ohne=((8, 7),)); n = nilo(); NP = (-1.5, 22.8, 8.05); grund(n, ort=NP, drehung=pi); h = Lampenherz(); licht('AREA', (-7, 17, 13), 260, (.46, .64, 1), 3, ziel=(NP[0], NP[1], 12)); st = K.staub((0, 27, 15), (20, 12, 14), 200, r=.035, st=2.2)
+    a = z.s[1]; k, s, so = auf_dem_steg(3.2, .55, kind=True, ohne=((8, 7),)); n = nilo(); NP = (-2.0, 22.8, 8.05); grund(n, ort=NP, drehung=pi); h = Lampenherz(); licht('AREA', (-7, 17, 13), 260, (.46, .64, 1), 3, ziel=(NP[0], NP[1], 12)); st = K.staub((0, 27, 15), (20, 12, 14), 200, r=.035, st=2.2)
 
     def pose(t):
         k['pose'](t); lebe(n, t, wind=.18, **P['locker']); schau(n, (0, 34, 18), .9); lebe(s, t, **P['locker']); schau(s, (NP[0], NP[1], 12.4), .8); s.mimik('froh', 'laecheln'); h.pose(t, 1.0, .62); st.location = (.2 * S(t * .5), 0, .15 * t)
-    z.cam(0, (1.5, 13.2, 9.4), (.9, 33, 14.4), (1.6, 15.6, 10.1), (.9, 33, 15.4), linse=24)
-    z.cam(a, 0, 0, linse=27, linse2=33, bahn=lambda x, t: ((600 + .9 * (1 - x) * S(x * 3 + 1), -24.5 + 17.5 * weich(x, -.15, .92), .7 * (1 - x)), (600, 0, 0), .5 * (1 - weich(x))), kurve='lin')
+    z.cam(0, (.1, 14.6, 9.6), (.9, 33, 14.6), (.3, 17.4, 10.3), (.9, 33, 15.4), linse=24)
+    b = z.bei('flog') - .12
+    z.cam(a, 0, 0, linse=27, bahn=lambda x, t: ((600 + .9 * (1 - x) * S(x * 3 + 1), -24.5 + 16.5 * (.55 * x + .45 * weich(x)), .7 * (1 - x)), (600, 0, 0), .5 * (1 - weich(x))), kurve='lin')
+    z.cam(b, (600 - 2.6, -6.6, .9), (600, 0, .05), (600 - 1.9, -5.9, .6), (600, 0, .05), linse=33)
     return pose
 
 
@@ -172,14 +169,19 @@ def s97(z):
     with Ort((4000, 0, 0)):
         kasten('Hint', (60, .5, 40), 0, ort=(0, 16, 6), mats=[mat('KinoWand', (.085, .018, .024), rau=.9, korn=.3, korngroesse=3, fleck=.2)]); [kugel('Hl', .55, ort=(x, 14.5, q), n=16, mats=[leuchtmat('BokehL', (1, .30, .10), 1.5)]) for x, q in ((-7.5, 6.3), (-3.4, 7.6), (3.9, 6.6), (8.2, 7.4))]; n = nilo(); m = Maus(.62)
         licht('AREA', (2.6, -7, 6.2), 105, (1, .78, .46), 1.6, ziel=(0, 0, 4.5)); licht('AREA', (-5, 1, 6), 260, (.44, .62, 1), 2.4, ziel=(0, 0, 4.4)); licht('AREA', (5, 4, 7), 300, (1, .52, .26), 2, ziel=(0, 0, 4.6))
+    q0 = z.bei('seit') - .05; BX = Vector((5000, 0, 0))
+    with Ort(BX):
+        kasten('SB', (18, 18, .3), 0, ort=(0, 0, -.15), mats=[K.holz('Dielen', (.045, .022, .012), (.10, .050, .024), rau=.35, richtung=(2.2, .25, 2))]); W_ = K.stein('SteinGang', (.030, .064, .092), (.044, .088, .122)); kasten('SW', (18, .5, 10), 0, ort=(0, 5, 5), mats=[W_]); kasten('SW', (.5, 18, 10), 0, ort=(-6.5, 0, 5), mats=[W_]); be = bett((0, 1, 0), (.42, .12, .07)); be[2].location.z = 2.35; be[2].scale.z = 2.2; K.bullauge((3.9, 4.7, 5.4), 1.4, 0, hell=1.6, farbe=(1, .72, .44)); licht('AREA', (-4, -3, 7), 520, (.50, .62, 1), 3, ziel=(0, 2, 2)); schl = licht('SPOT', (4.5, 1.0, 8.5), 0, (1, .80, .50), .4, ziel=(0, 3, 2), kegel=.5); schl.data.spot_blend = .8
+    sf = Figur('Schlaef', 'pyjama', mantel=((.10, .24, .48), (.80, .90, 1), (.9, .42, .08)), haar=('bob', (.45, .20, .06)), haut=(1, .66, .48), saat=77); sf.wurzel.scale = (.80,) * 3
     N0 = (4000, 0, 0); grund(n, ort=N0, drehung=0); m.wurzel.parent = n.rumpf; m.wurzel.location = (1.40, -.10, 2.0); gl = [kugel('GlanzA', .036, eltern=n.kopf, n=12, mats=[leuchtmat('AugPunkt', (1, .50, .12), 4)]) for _ in range(2)]; T_ = Traenen(n, 1)
 
     def pose(t):
-        dr.rotation_euler = (0, 0, t * .30); w = 1 if t < a else .12; welt(w); [setattr(o.data, 'energy', e * (1 if t < a else 0)) for o, e in zip(so, e0)]
+        dr.rotation_euler = (0, 0, t * .42); sf.pose(ort=(5000, -.55, 2.15), drehung=0, armR=(0, .04, .2), armL=(0, -.04, -.2), ellR=.1, ellL=.1); sf.wurzel.rotation_euler = (-pi / 2 + .16, 0, 0); sf.mimik('zu', 'laecheln'); sf.kopf.rotation_euler = (0, 0, -.22); sf.atmen(t, 2.5); u = t - q0; schl.data.energy = 2600; schl.rotation_euler = (Vector((5000 + misch(-5.5, 5.5, u / max(.5, a - q0)), 3.0, 2)) - schl.location).to_track_quat('-Z', 'Y').to_euler(); w = 1 if t < q0 else .35 if t < a else .12; welt(w); [setattr(o.data, 'energy', e * (1 if t < q0 else 0)) for o, e in zip(so, e0)]
         h.pose(t, 1.0, .8); lebe(n, t, **P['locker']); n.kopf.rotation_euler = (-.10, .03, .06); n.mimik('offen', 'strich' if t < b + .25 else 'traurig'); m.pose(t, 0, .7, kopf=(-.2, 0, .5))
         for o, x in zip(gl, (-.235, .235)): o.location = (x + .035 + .02 * S(t * 2.3), -.645, .775 + .015 * S(t * 3.1))
         T_.pose(t, weich(t, b + .2, b + .6))
-    z.cam(0, (208, -98, 26), (52, 0, 62), (186, -88, 30), (46, 0, 64), linse=27)
+    z.cam(0, (212, -100, 24), (52, 0, 60), (182, -86, 32), (46, 0, 66), linse=27)
+    z.cam(q0, (5001.9, -1.9, 5.9), (5000, 2.7, 2.5), (5001.3, -1.0, 5.5), (5000, 2.8, 2.6), linse=34, blende=1.2)
     z.cam(a, (3000 - 1.9, -10.2, .3), (3000 + 1.3, 0, .05), (3000 - 2.1, -9.0, .2), (3000 + 1.5, 0, .1), linse=30, kurve='weich')
     z.cam(b, (4000.35, -4.0, 4.85), (4000, 0, 4.70), (4000.2, -3.0, 4.8), (4000, 0, 4.72), linse=42, blende=.5)
     return pose
@@ -268,7 +270,7 @@ def s101(z):
     a = z.bei('umgelegt') + .12; k, s, so = auf_dem_steg(0.6, .3); HO = Vector((-1.75, 29.85, 9.95)); e = hebel(tuple(HO), 0, 2.3); pr = k['projektor']; h = Lampenherz(600); k0 = a - .42; fu = E.Teilchen(tuple(HO + Vector((0, -.5, 1.6))), 60, k0 + .10, 7, 'funken', (1, .62, .20), 20, .12, (0, -.3, 1), .7, saat=3, dauer=1.0); fl = licht('POINT', tuple(HO + Vector((0, -1.0, 2))), 0, (1, .66, .3), .3); li = licht('AREA', (-5, 23, 14), 260, (1, .82, .60), 2.4, ziel=tuple(HO + Vector((0, 0, 2)))); bo = E.Teilchen((600, -.4, 0), 40, a + .30, 5, 'funken', (1, .80, .45), 22, .10, (0, -.4, .3), 1.0, schwer=2, saat=6, dauer=1.0)
 
     def pose(t):
-        w = misch(-.50, .50, raus(t, k0, k0 + .13)) + .05 * S((t - k0) * 60) * math.exp(-9 * max(0, t - k0)) * (t > k0); e.rotation_euler = (-w, 0, 0); b = HO + Vector((0, S(w) * 2.3, 1.3 + C(w) * 2.3)); lebe(s, t, wind=.5 * (t > k0), **P['locker'], rumpf=(.10 - .12 * weich(t, k0, k0 + .15), 0, -.28)); greif(s, 'R', b + Vector((.0, .06, .12))); schau(s, tuple(b) if t < k0 else (0, 20, 12), .8); s.mimik('offen' if t < k0 else 'froh', 'strich'); T = max(0, t - k0 - .05); fl.data.energy = 110 * math.exp(-7 * T) * (t > k0 + .05) * (.6 + .4 * S(t * 70)); fu.pose(t); pr.setze(.3 + .3 * weich(t, k0 + .1, a), .7)
+        w = misch(-.50 + .14 * weich(t, .1, .5) - .20 * weich(t, k0 - .35, k0 - .05), .50, raus(t, k0, k0 + .13)) + .05 * S((t - k0) * 60) * math.exp(-9 * max(0, t - k0)) * (t > k0); e.rotation_euler = (-w, 0, 0); b = HO + Vector((0, S(w) * 2.3, 1.3 + C(w) * 2.3)); lebe(s, t, wind=.5 * (t > k0), **P['locker'], rumpf=(.10 - .12 * weich(t, k0, k0 + .15), 0, -.28)); greif(s, 'R', b + Vector((.0, .06, .12))); schau(s, tuple(b) if t < k0 else (0, 20, 12), .8); s.mimik('offen' if t < k0 else 'froh', 'strich'); T = max(0, t - k0 - .05); fl.data.energy = 110 * math.exp(-7 * T) * (t > k0 + .05) * (.6 + .4 * S(t * 70)); fu.pose(t); pr.setze(.3 + .3 * weich(t, k0 + .1, a), .7)
         q = weich(t, a + .12, a + .6); h.pose(t, .7 + 1.3 * q, .6, kruemm=q); bo.pose(t)
     z.cam(0, tuple(HO + Vector((-1.9, -5.9, 5.0))), tuple(HO + Vector((.85, .2, 3.75))), tuple(HO + Vector((-1.5, -5.0, 4.8))), tuple(HO + Vector((.8, .2, 3.8))), linse=32, blende=1.3)
     z.cam(a, 0, 0, linse=34, bahn=lambda x, t: (Vector((600.7 - .4 * x, -7.4 + 1.6 * x, .5)) + wackel(t, a + .2, .16), (600, 0, .05), 0))
@@ -311,8 +313,8 @@ def s102(z):
         k['pose'](t); v = t >= a; o.hide_render = not v; [setattr(x, 'hide_render', v) for x in strahl_]; k['lw'].hide_render = v; k['leinwand'](.85); sl.data.energy, sl2.data.energy, rot.data.energy = (2600, 900, 200) if v else (0, 0, 0); l0.data.energy *= .05 if v else 1
         q = weich(t, m - 1.2, a + .1)
         for i, (f, r, w, g, p, s_) in enumerate(L_): w_ = w + t * (.55 + 2.0 * q * (1 - r * .5)) ; R_ = r * misch(1, .42, q); f.wurzel.location = (C(w_) * R_ * 13.2, -34.28 + .012 * i, 13 + S(w_) * R_ * 6.9); f.wurzel.scale = (s_ * g * misch(1, 1.25, q), g, g * misch(1, 1.25, q)); f.wurzel.rotation_euler = (0, .25 * S(t * 3 + p) + q * 2.2 * S(p * 7 + t * 1.2), 0); f.pose(t + p); f.wurzel.location.z -= 90 if v else 0
-        u = t - a; st('atem', .6 * weich(u, 0, .5) + .15 * S(u * 6)); st('pfoteR', raus(u, .25, .75) + .05 * S(u * 9)); st('pfoteL', raus(u, .62, 1.10) + .05 * S(u * 8 + 1)); st('kopf', raus(u, .95, 1.6) * .98 + .04 * S(u * 11))
-    z.cam(0, (3.5, -1.5, 7.2), (0, -34, 12.2), (1.5, -7.5, 8.4), (0, -34, 12.8), linse=27)
+        u = t - a; st('atem', .6 * weich(u, 0, .5) + .15 * S(u * 6)); st('pfoteR', raus(u, .25, .75) + .05 * S(u * 9) + .22 * raus(u, 1.75, 1.95)); st('pfoteL', raus(u, .62, 1.10) + .05 * S(u * 8 + 1)); st('kopf', raus(u, .95, 1.6) * .92 + .05 * S(u * 11) + .30 * raus(u, 1.75, 1.95))
+    z.cam(0, (3.0, -2.5, 8.3), (0, -34, 12.2), (1.5, -7.5, 8.4), (0, -34, 12.8), linse=27)
     z.cam(a, (9.5, -12.5, 8.6), (-.3, -34, 12.6), (6.5, -14.5, 9.2), (0, -34, 13.2), linse=28, kurve='weich')
     return pose
 
@@ -331,7 +333,10 @@ class Weinen:
 
 @szene(103)
 def s103(z):
-    a, b = z.bei('Flügel') - .30, z.bei('Maul') - .32; c, d = z.s[1] - .05, z.s[2] - .05; e = d + .88; k = kino_voll(leinwand=1.0, projektor=.5, tiere=False, strahlen=False, licht_=.9); B = Biest(2.4); B0 = Vector((0, -27, 0)); w_ = Weinen(B); [setattr(x.inputs['Strength'], 'default_value', .85) for x in B.augenm.node_tree.nodes if 'Strength' in x.inputs and not x.inputs['Strength'].is_linked]; [setattr(q[0], 'location', q[0].location + Vector((.42 * (1 if q[0].location.x > 0 else -1) * (abs(q[0].location.y + 2.25) > .01), -.35 * (abs(q[0].location.y + 2.25) < .01), 0))) for q in B.viele]; n = nilo(); NP = Vector((-.4, -5.0, 2.3)); grund(n, ort=NP, drehung=0); rk = licht('AREA', (-20, -18, 24), 5200, (.42, .46, 1), 7, ziel=(0, -26, 9)); rw = licht('AREA', (19, -14, 7), 2600, (1, .46, .26), 6, ziel=(0, -24, 9)); vo = licht('AREA', (4, -6, 17), 0, (.80, .84, 1), 4, ziel=(0, -20, 12)); ge = licht('AREA', (NP.x, NP.y + 5, 9), 120, (.5, .66, 1), 3, ziel=tuple(NP + Vector((0, 0, 3)))); W = B.wurzel
+    a, b = z.bei('Flügel') - .30, z.bei('Maul') - .32; c, d = z.s[1] - .05, z.s[2] - .05; e = d + .88; k = kino_voll(leinwand=1.0, projektor=.5, tiere=False, strahlen=False, licht_=.9, ohne=((8, 7), (6, 8), (5, 7))); B = Biest(2.4); B0 = Vector((0, -27, 0)); w_ = Weinen(B); [setattr(x.inputs['Strength'], 'default_value', .85) for x in B.augenm.node_tree.nodes if 'Strength' in x.inputs and not x.inputs['Strength'].is_linked]; [setattr(q[0], 'location', q[0].location + Vector((.42 * (1 if q[0].location.x > 0 else -1) * (abs(q[0].location.y + 2.25) > .01), -.35 * (abs(q[0].location.y + 2.25) < .01), 0))) for q in B.viele]; n = nilo(); NP = Vector((-.4, -5.0, 2.3)); grund(n, ort=NP, drehung=0); rk = licht('AREA', (-20, -18, 24), 5200, (.42, .46, 1), 7, ziel=(0, -26, 9)); rw = licht('AREA', (19, -14, 7), 2600, (1, .46, .26), 6, ziel=(0, -24, 9)); vo = licht('AREA', (4, -6, 17), 0, (.80, .84, 1), 4, ziel=(0, -20, 12)); ge = licht('AREA', (NP.x, NP.y + 5, 9), 120, (.5, .66, 1), 3, ziel=tuple(NP + Vector((0, 0, 3)))); W = B.wurzel
+
+    for o in bpy.context.scene.objects:
+        if o.name.startswith('BAu'): m_ = o.modifiers.new('rund', 'SUBSURF'); m_.levels = 0; m_.render_levels = 1
 
     def pose(t):
         k['pose'](t); x = weich(t, -.3, a + .1); W.location = B0 + Vector((0, -5.5 * (1 - x), -5.5 * (1 - x))); W.rotation_euler = (.30 * (1 - x), 0, pi + .06 * S(t * .9)); fl = weich(t, a, a + .5); m_ = weich(t, b + .15, b + .55) if t < c else .12
@@ -356,7 +361,7 @@ def s103(z):
 def s126(z):
     a, b = z.s[1] - .08, z.s[2] + .75; D.himmel('nacht'); DUNST.update(farbe=(.014, .026, .080), dichte=.006, start=14); M = Mine(verschuettet=True); W = M.x; g, nk, hp, HP = haendchen(M); M.fertig(); licht('AREA', (W - 2.5, -6, 3.0), 70, (1, .80, .62), 1.5, ziel=(W - 1, 0, 2.2)); licht('AREA', (W - 4.5, -7, 5), 150, (.50, .64, 1), 3, ziel=(W, 0, 1.6)); licht('AREA', (W + 2.5, 3.6, 5.5), 110, (.36, .54, 1), 2, ziel=(W, 0, 2)); licht('POINT', (W + 1.1, -1.6, 2.6), 10, (.45, .62, 1), .5); ss = K.staub((W + .4, -.2, 2.9), (6, 3.5, 4.6), 150, r=.020, farbe=(.72, .86, 1), st=7, saat=6, name='SternS')
     H = K.holz('HolzDunkel', (.022, .012, .008), (.055, .028, .014), rau=.75); kasten('Steg', (40, 9, .5), .08, ort=(0, 1.5, -.25), mats=[H]); pr = GrosseLampe((0, 7.5, 7), 6.2, 0, hell=.02, licht_st=0); [rohr('SprL', [(C(w) * .6, 6.4, 7 + S(w) * .6), (C(w + .12) * 2.6, 6.4, 7 + S(w + .12) * 2.6), (C(w - .05) * 5.4, 6.4, 7 + S(w - .05) * 5.4)], .035, mats=[leuchtmat('SprungL', (.40, .60, 1), .35)]) for w in (.3, 1.2, 2.3, 3.1, 4.0, 5.1)]
-    kasten('Rueck', (80, .5, 50), 0, ort=(0, 14, 10), mats=[mat('KinoWandN', (.030, .026, .060), rau=.9, korn=.3, korngroesse=3, fleck=.2)]); n, s = nilo(), sonntag(); hinterkopf(s); A, B_ = (-1.45, 0, 0), (1.50, .05, 0); grund(n, ort=A, drehung=.16, **P['boden']); grund(s, ort=B_, drehung=-.16, **P['boden']); H0 = Vector((.02, -.95, .62)); T_ = Traenen(s, 2, (.66, .84, 1)); licht('AREA', (-4.5, -7, 7), 300, (.56, .72, 1), 3, ziel=(0, 0, 2.6)); licht('AREA', (5, 3.5, 7), 380, (.42, .60, 1), 3, ziel=(0, 0, 3)); licht('AREA', (3.4, -6, 3.0), 90, (1, .80, .62), 2, ziel=(1, 0, 3)); oben = licht('AREA', (1.5, -4.5, 9), 130, (.70, .84, 1), 2, ziel=(1.5, 0, 3.2))
+    kasten('Rueck', (80, .5, 50), 0, ort=(0, 14, 10), mats=[mat('KinoWandN', (.030, .026, .060), rau=.9, korn=.3, korngroesse=3, fleck=.2)]); n, s = nilo(), sonntag(); A, B_ = (-1.45, 0, 0), (1.50, .05, 0); grund(n, ort=A, drehung=.16, **P['boden']); grund(s, ort=B_, drehung=-.16, **P['boden']); H0 = Vector((.02, -.95, .62)); T_ = Traenen(s, 2, (.66, .84, 1)); licht('AREA', (-4.5, -7, 7), 300, (.56, .72, 1), 3, ziel=(0, 0, 2.6)); licht('AREA', (5, 3.5, 7), 380, (.42, .60, 1), 3, ziel=(0, 0, 3)); licht('AREA', (3.4, -6, 3.0), 90, (1, .80, .62), 2, ziel=(1, 0, 3)); oben = licht('AREA', (1.5, -4.5, 9), 130, (.70, .84, 1), 2, ziel=(1.5, 0, 3.2))
 
     def pose(t):
         welt(.5 if a <= t < b else 1); lebe(n, t); lebe(s, t); greif(s, 'R', H0, pol=(-.9, .4, .6)); greif(n, 'L', H0 + Vector((-.06, .0, .34)), pol=(.9, .4, .6)); n.hand_offen('L', True); schau(n, kopfort(s), .85); n.mimik(bl(n, t, 'offen'), spr(n, t, .04, z.bei('habe') - .15, 'laecheln', 'o')); u = weich(t, b + .45, b + 1.35)
