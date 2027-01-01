@@ -8,7 +8,7 @@ python film.py alles                                rendern und danach schneiden
 python film.py ablauf 64-70 [--takt 6] [--prozesse 3]   Bewegungsprüfung: kleine Bildstreifen nach raus/ablauf/NNN.jpg
 
 Bilder liegen in raus/bilder/NNN/0000.jpg (ein Ordner pro Satz), der Ton kommt aus ton/film.wav (python ton/mischen.py)."""
-import argparse, glob, importlib, json, os, shutil, subprocess, sys, time
+import argparse, glob, importlib, json, os, shutil, signal, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from zeitplan import zeitplan, FPS
 STANDARD = os.path.join(H, 'raus', 'bilder')
@@ -53,8 +53,13 @@ def rendern(a, plan):
     if a.prozesse > 1:
         bef = [sys.executable, os.path.abspath(__file__), 'rendern', a.saetze or '1-999', '--breite', str(a.breite), '--proben', str(a.proben), '--geraet', a.geraet, '--ordner', a.ordner, '--wisch', str(a.wisch), '--kind'] + (['--teil', a.teil] if a.teil else [])
         L = []
+        def halt(*_):   # Anhalten beendet auch die Helfer
+            for p in L: p.terminate()
+            sys.exit(1)
+        signal.signal(signal.SIGTERM, halt)
         for _ in range(a.prozesse): L.append(subprocess.Popen(bef)); time.sleep(2)
-        return max(p.wait() for p in L)
+        try: return max(p.wait() for p in L)
+        except KeyboardInterrupt: halt()
     regie = szenen_laden(); gesamt = sum(e['bilder'] for e in plan); t0 = time.time(); vorher = sum(fertig(a.ordner, e) for e in plan); schlecht = []; fehlt = [e['nr'] for e in plan if e['nr'] not in regie.SZENEN]
     if fehlt: print('Ohne Szene:', fehlt, flush=True)
 
