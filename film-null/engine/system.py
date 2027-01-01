@@ -8,8 +8,8 @@ from .basis import _fertig, Knoten
 TX = os.path.join(os.path.dirname(__file__), '..', 'texturen')
 TECH, FETT, TITEL = (os.path.join(TX, n + '.ttf') for n in ('Tech', 'TechFett', 'Titel'))
 STIL = {   # Grund, Deckung, Rahmen, Schrift, Stärke
-    'blau': ((.010, .055, .16), .62, (.16, .62, 1.0), (.78, .93, 1.0), 2.6), 'gold': ((.10, .055, .008), .62, (1.0, .62, .14), (1.0, .93, .74), 2.6),
-    'rot': ((.13, .004, .008), .72, (1.0, .07, .05), (1.0, .76, .70), 3.2), 'schwarz': ((.001, .001, .003), .94, (.86, .88, .95), (1, 1, 1), 2.4), 'lila': ((.05, .008, .11), .74, (.66, .20, 1.0), (.95, .86, 1.0), 2.8),
+    'blau': ((.010, .055, .16), .62, (.16, .62, 1.0), (.78, .93, 1.0), 1.7), 'gold': ((.10, .055, .008), .62, (1.0, .62, .14), (1.0, .93, .74), 1.6),
+    'rot': ((.13, .004, .008), .72, (1.0, .07, .05), (1.0, .80, .76), 1.9), 'schwarz': ((.001, .001, .003), .94, (.86, .88, .95), (1, 1, 1), 1.7), 'lila': ((.05, .008, .11), .74, (.66, .20, 1.0), (.95, .86, 1.0), 1.8),
 }
 
 
@@ -83,8 +83,8 @@ def paare(z, gr=.30): return [(x, gr, 'paar') for x in z]
 
 class Risse:
     """Risse in der Wirklichkeit: leuchtende Zweige wachsen aus einem Punkt. r.pose(x) mit x = 0..1. Liegt in der XZ-Ebene."""
-    def __init__(s, ort=(0, 0, 0), gr=10., n=9, saat=3, farbe=(1, 1, 1), st=14, dick=.035, dreh=(0, 0, 0), eltern=None):
-        rnd = random.Random(saat); s.wurzel = leer('Risse', eltern, ort); s.wurzel.rotation_euler = dreh; m = leuchtmat('Riss%.1f%.1f%.0f' % (farbe[0], farbe[2], st), farbe, st); s.l = []
+    def __init__(s, ort=(0, 0, 0), gr=10., n=9, saat=3, farbe=(1, 1, 1), st=3, dick=.035, dreh=(0, 0, 0), eltern=None):
+        rnd = random.Random(saat); s.wurzel = leer('Risse', eltern, ort); s.wurzel.rotation_euler = dreh; m = leuchtmat('Riss%.1f%.1f%.1f' % (farbe[0], farbe[2], st), farbe, st); s.l = []
 
         def zweig(p, w, lang, d, ab, tiefe):
             pk = [p]; n_ = max(3, int(lang / gr * 9))
@@ -107,8 +107,8 @@ class Kristall:
         gl, s._glut = q.regler('glut', 1.); sw, s._schwarz = q.regler('schwarz', 0.)
         b = q.neu('ShaderNodeBsdfPrincipled'); b.inputs['Roughness'].default_value = .08; b.inputs['Metallic'].default_value = .25; b.inputs['Coat Weight'].default_value = .8
         mx = q.neu('ShaderNodeMix'); mx.data_type = 'RGBA'; q.L(sw, mx.inputs[0]); mx.inputs[6].default_value = (1, .56, .10, 1); mx.inputs[7].default_value = (.002, .001, .004, 1); q.L(mx.outputs[2], b.inputs['Base Color'])
-        fa = q.neu('ShaderNodeMix'); fa.data_type = 'RGBA'; q.L(sw, fa.inputs[0]); q.L(q.rampe(no, [(.3, (.9, .32, .02)), (.55, (1, .62, .12)), (.72, (1, .95, .6))]), fa.inputs[6]); fa.inputs[7].default_value = (.5, .0, .9, 1); q.L(fa.outputs[2], b.inputs['Emission Color'])
-        q.L(q.M('MULTIPLY', q.M('MULTIPLY', q.M('ADD', q.M('POWER', no, 2.5), q.M('MULTIPLY', ge.outputs['Facing'], .20)), 5.5), q.M('MULTIPLY', gl, q.M('SUBTRACT', 1, q.M('MULTIPLY', sw, .93)))), b.inputs['Emission Strength']); q.L(b.outputs[0], q.aus.inputs[0])
+        fa = q.neu('ShaderNodeMix'); fa.data_type = 'RGBA'; q.L(sw, fa.inputs[0]); q.L(q.rampe(no, [(.3, (.9, .28, .01)), (.55, (1, .52, .06)), (.75, (1, .85, .40))]), fa.inputs[6]); fa.inputs[7].default_value = (.5, .0, .9, 1); q.L(fa.outputs[2], b.inputs['Emission Color'])
+        q.L(q.M('MULTIPLY', q.M('MULTIPLY', q.M('ADD', q.M('POWER', no, 2.5), q.M('MULTIPLY', ge.outputs['Facing'], .20)), 2.0), q.M('MULTIPLY', gl, q.M('SUBTRACT', 1, q.M('MULTIPLY', sw, .93)))), b.inputs['Emission Strength']); q.L(b.outputs[0], q.aus.inputs[0])
 
         def koerper(name, r, h1, h2, n, e, o_):
             bm = bmesh.new(); o = bm.verts.new((0, 0, h1)); u = bm.verts.new((0, 0, -h2)); K = [[bm.verts.new((math.cos(2 * math.pi * i / n) * r * f, math.sin(2 * math.pi * i / n) * r * f, z)) for i in range(n)] for f, z in ((1, h1 * .28), (.92, -h2 * .18))]
@@ -116,7 +116,7 @@ class Kristall:
             bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.035 * r, segments=1, affect='EDGES'); return objekt(name, _fertig(bm, name, False), eltern=e, ort=o_, mats=[q.m])
         koerper('KrH', gr * .62, gr * 1.65, gr * 1.75, 6, s.wurzel, (0, 0, 0)); s.klein = []
         for i in range(6): e = leer('KrU', s.wurzel); e.rotation_euler = (0, 0, i * math.pi / 3); koerper('KrK', gr * .13, gr * .38, gr * .38, 5, e, (gr * 1.25, 0, gr * .35 * math.sin(i * 2.1))); s.klein.append(e)
-        G = mat('RingGold', (1, .58, .16), rau=.2, metall=1, leucht=.25); s.ringe = [ring('KrR', gr * f, gr * .028, n=90, eltern=s.wurzel, mats=[G]) for f in (1.05, 1.5)]; s.li = licht('POINT', (0, 0, 0), 2600 * (gr / 2.4) ** 2, (1, .70, .28), gr * .7, eltern=s.wurzel); s.le = s.li.data.energy
+        G = mat('RingGold', (1, .58, .16), rau=.2, metall=1, leucht=.25); s.ringe = [ring('KrR', gr * f, gr * .028, n=90, eltern=s.wurzel, mats=[G]) for f in (1.05, 1.5)]; s.li = licht('POINT', (0, 0, 0), 1500 * (gr / 2.4) ** 2, (1, .70, .28), gr * .7, eltern=s.wurzel); s.le = s.li.data.energy
 
     def pose(s, t, glut=1., schwarz=0., schweb=.18):
         s._glut(glut); s._schwarz(schwarz); s.li.data.energy = s.le * glut * (1 - schwarz * .98); s.wurzel.location = s.ort + Vector((0, 0, schweb * math.sin(t * 1.3))); s.wurzel.rotation_euler = (0, 0, t * .25)

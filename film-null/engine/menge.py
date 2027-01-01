@@ -45,7 +45,7 @@ class Besetzung:
         s.vorlagen = []
         for i in range(anzahl):
             h = haltungen[i % len(haltungen)]; f = (schueler if art == 'schueler' else kaempfer)('Statist%d_%d' % (saat, i), i * 5 + saat); f.pose(**HALTUNG[h]); f.mimik(*MIMIK[h]); f.stoff(i * .7); bpy.context.view_layer.update()
-            kopf = next(o for o in f.kopf.children if o.name.startswith('Schaedel')); km, kmat = kopf.matrix_world.copy(), kopf.data.copy(); kopf.hide_render = True
+            kopf = next(o for o in f.kopf.children if o.name.startswith('Schaedel')); km, kmat = kopf.matrix_world.copy(), bpy.data.meshes.new_from_object(kopf.evaluated_get(bpy.context.evaluated_depsgraph_get())); kmat.transform(km); kopf.hide_render = True
             s.vorlagen.append((h, verschmelzen('Koerper%d_%d' % (saat, i), f.wurzel), kmat, km))
 
 
@@ -71,7 +71,7 @@ class Publikum:
             if liegen: p = Matrix.Translation((x, y, z + .62 * g)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Rotation(rnd.choice((-1, 1)) * (math.pi / 2 - .03), 4, 'X') @ Matrix.Rotation(rnd.uniform(-.15, .15), 4, 'Y') @ Matrix.Scale(g, 4)
             G[rnd.randrange(anzahl)].append(p)
         for i, (h, k, kopf, km) in enumerate(b.vorlagen):
-            if G[i]: s.g.append(vielfach('Pub%d_%d' % (saat, i), [(k, None), (kopf, km)], G[i]))
+            if G[i]: s.g.append(vielfach('Pub%d_%d' % (saat, i), [(k, None), (kopf, None)], G[i]))
 
     def pose(s, t, huepf=.0, tempo=2.2):
         """huepf = Sprunghöhe beim Jubeln (.3 kräftig), sonst nur leichtes Atmen."""

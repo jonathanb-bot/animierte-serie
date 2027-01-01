@@ -119,7 +119,7 @@ def idas_zeichen(t, t0=0.0, takt=.34):
 from .basis import Knoten, zeitknoten, blatt
 
 
-def flammenmat(name='Feuer', stufen=((.0, (.9, .05, .005)), (.45, (1, .26, .02)), (1, (1, .80, .30))), st=5.0, tempo=1.0):
+def flammenmat(name='Feuer', stufen=((.0, (.9, .03, .002)), (.40, (1, .16, .008)), (.75, (1, .45, .04)), (1, (1, .80, .25))), st=2.0, tempo=1.0):
     m = bpy.data.materials.get(name)
     if m: return m
     q = Knoten(name); u = q.xyz('UV'); t = zeitknoten(q.nt); oi = q.neu('ShaderNodeObjectInfo'); ph = q.M('MULTIPLY', oi.outputs['Random'], 37.)
@@ -169,9 +169,9 @@ class Rauch:
 
 class Energiestrahl:
     """Gewaltiger Strahl von a nach b. e.pose(t, laenge 0..1, dicke 0..1). kern/saum = Farben."""
-    def __init__(s, a, b, r=2.2, kern=(1, .86, .74), saum=(1, .10, .04), st=9, name='Strahl'):
+    def __init__(s, a, b, r=2.2, kern=(1, .80, .62), saum=(1, .05, .012), st=5, name='Strahl'):
         s.a, s.b = Vector(a), Vector(b); d = s.b - s.a; s.l = d.length; s.wurzel = leer('Estrahl', ort=a); s.wurzel.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); s.r = r; s.h = []
-        for i, (f, farbe, sta, de) in enumerate(((.42, kern, st, 1.), (.72, tuple((k + q) / 2 for k, q in zip(kern, saum)), st * .55, .75), (1.0, saum, st * .40, .55))):
+        for i, (f, farbe, sta, de) in enumerate(((.42, kern, st, 1.), (.72, tuple((k + q) / 2 for k, q in zip(kern, saum)), st * .40, .75), (1.0, saum, st * .30, .55))):
             q = Knoten('%s%d' % (name, i)); X = q.xyz(); t = zeitknoten(q.nt); w = q.M('ARCTAN2', X[1], X[0]); no = q.rausch(q.vek(q.M('MULTIPLY', w, 1.1), q.M('SUBTRACT', q.M('MULTIPLY', X[2], 2.0), q.M('MULTIPLY', t, 26.)), i * 7.), 1.5, 4, .8); lw = q.neu('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; innen = q.M('SUBTRACT', 1, lw.outputs['Facing'])
             m = q.leuchten(farbe, q.M('MULTIPLY', q.M('ADD', .35, q.M('MULTIPLY', no, 1.3)), sta)) if not i else q.leuchten(farbe, sta, q.M('MULTIPLY', q.M('MULTIPLY', q.M('POWER', innen, 1.4), q.M('MULTIPLY', q.M('SUBTRACT', no, .22), 2.4, klemme=True)), de, klemme=True))
             o = walze('EsW', 1, 1, n=36, mitte=(0, 0, .5), eltern=s.wurzel, mats=[m]); o.visible_shadow = False; s.h.append((o, f))
@@ -182,7 +182,7 @@ class Energiestrahl:
         for i, l in enumerate(s.li): l.location = (0, 0, s.l * laenge * (i + .5) / 5); l.data.energy = licht_st * min(1, dicke) * (laenge > .002)
 
 
-def energiekugel(name='Ekugel', kern=(1, .9, .6), saum=(1, .35, .04), st=7, r=1., licht_st=0, dunkel=False, eltern=None, ort=(0, 0, 0)):
+def energiekugel(name='Ekugel', kern=(1, .9, .6), saum=(1, .20, .01), st=2.6, r=1., licht_st=0, dunkel=False, eltern=None, ort=(0, 0, 0)):
     """Brodelnde Kugel (Feuerball, kleine Sonne, schwarze Energiekugel). Gibt (Leerobjekt, setze(x)) zurück, x = Größe 0..1."""
     e = leer(name, eltern, ort); q = Knoten(name + 'M'); X = q.xyz('Object'); t = zeitknoten(q.nt); no = q.rausch(q.vek(X[0], X[1], q.M('SUBTRACT', X[2], q.M('MULTIPLY', t, 1.2))), 1.9, 6, 1.6); lw = q.neu('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .4
     if dunkel: m = q.leuchten(q.rampe(q.M('ADD', q.M('MULTIPLY', lw.outputs['Facing'], .75), q.M('MULTIPLY', q.M('SUBTRACT', no, .5), .9), klemme=True), [(0, (.0, .0, .0)), (.45, (.01, .0, .02)), (.75, saum), (1, kern)]), st)
@@ -197,7 +197,7 @@ def energiekugel(name='Ekugel', kern=(1, .9, .6), saum=(1, .35, .04), st=7, r=1.
     setze(1); return e, setze
 
 
-def portalmat(name='PortalM', a=(.01, .06, .35), b=(.10, .55, 1.0), c=(.80, .96, 1.0), st=2.2):
+def portalmat(name='PortalM', a=(.01, .06, .35), b=(.10, .55, 1.0), c=(.80, .96, 1.0), st=.95):
     q = Knoten(name); X = q.xyz(); t = zeitknoten(q.nt); r = q.M('SQRT', q.M('ADD', q.M('MULTIPLY', X[0], X[0]), q.M('MULTIPLY', X[2], X[2]))); w = q.M('ARCTAN2', X[2], X[0]); dr = q.M('ADD', w, q.M('SUBTRACT', q.M('MULTIPLY', q.M('LOGARITHM', q.M('ADD', r, .08), 2.718), 1.8), q.M('MULTIPLY', t, .9)))
     no = q.rausch(q.vek(q.M('MULTIPLY', q.M('COSINE', dr), 1.1), q.M('MULTIPLY', q.M('SINE', dr), 1.1), q.M('ADD', q.M('MULTIPLY', r, 1.1), q.M('MULTIPLY', t, .5))), 2.4, 6, .7); x = q.M('ADD', no, q.M('SUBTRACT', q.M('MULTIPLY', q.M('POWER', r, 3.), .45), q.M('MULTIPLY', q.M('SUBTRACT', 1, r, klemme=True), .06)))
     return q.leuchten(q.rampe(x, [(.30, a), (.52, b), (.74, c)]), st)
@@ -206,9 +206,9 @@ def portalmat(name='PortalM', a=(.01, .06, .35), b=(.10, .55, 1.0), c=(.80, .96,
 class Portal:
     """Stehendes Portal (XZ-Ebene, Vorderseite -Y), Mitte im Ursprung, Radius r. p.pose(t, x) mit x = 0..1 offen."""
     def __init__(s, ort, r=5.5, farbe='blau', eltern=None, licht_st=5200, dreh_z=0.):
-        F = {'blau': ((.01, .06, .35), (.10, .55, 1.0), (.80, .96, 1.0)), 'rot': ((.16, .0, .0), (1., .10, .04), (1, .75, .5)), 'gold': ((.3, .12, .0), (1, .55, .1), (1, .95, .7))}[farbe]; s.wurzel = leer('Portal', eltern, ort); s.wurzel.rotation_euler = (0, 0, dreh_z); s.r = r; n = 72
-        s.o = flaeche('PoS', [(math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n)) for i in range(n)], 0, eltern=s.wurzel, mats=[portalmat('Portal_' + farbe, *F)]); s.o.visible_shadow = False; s.ri = [ring('PoR', 1.0 + .02 * i, .022 - .006 * i, n=90, eltern=s.wurzel, mats=[leuchtmat('PoR_' + farbe, F[2], 7)]) for i in range(2)]
-        rnd = random.Random(4); m = leuchtmat('PoF_' + farbe, F[1], 9); s.f = [(kugel('PoF', .07 * rnd.uniform(.5, 1.5), n=8, eltern=s.wurzel, mats=[m]), rnd.random(), rnd.uniform(0, 6.28), rnd.uniform(.5, 1.4)) for _ in range(46)]; s.li = licht('AREA', (0, -.4, 0), licht_st, F[1], r * 1.5, ziel=(0, -9, -1), eltern=s.wurzel); s.l2 = licht('AREA', (0, .4, 0), licht_st * .6, F[1], r * 1.5, ziel=(0, 9, 0), eltern=s.wurzel); s.le = licht_st
+        F = {'blau': ((.01, .06, .35), (.04, .34, 1.0), (.55, .86, 1.0)), 'rot': ((.16, .0, .0), (1., .10, .04), (1, .75, .5)), 'gold': ((.3, .12, .0), (1, .55, .1), (1, .95, .7))}[farbe]; s.wurzel = leer('Portal', eltern, ort); s.wurzel.rotation_euler = (0, 0, dreh_z); s.r = r; n = 72
+        s.o = flaeche('PoS', [(math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n)) for i in range(n)], 0, eltern=s.wurzel, mats=[portalmat('Portal_' + farbe, *F)]); s.o.visible_shadow = False; s.ri = [ring('PoR', 1.0 + .02 * i, .022 - .006 * i, n=90, eltern=s.wurzel, mats=[leuchtmat('PoR_' + farbe, tuple((a + b) / 2 for a, b in zip(F[1], F[2])), 2.4)]) for i in range(2)]
+        rnd = random.Random(4); m = leuchtmat('PoF_' + farbe, F[1], 3); s.f = [(kugel('PoF', .07 * rnd.uniform(.5, 1.5), n=8, eltern=s.wurzel, mats=[m]), rnd.random(), rnd.uniform(0, 6.28), rnd.uniform(.5, 1.4)) for _ in range(46)]; s.li = licht('AREA', (0, -.4, 0), licht_st, F[1], r * 1.5, ziel=(0, -9, -1), eltern=s.wurzel); s.l2 = licht('AREA', (0, .4, 0), licht_st * .6, F[1], r * 1.5, ziel=(0, 9, 0), eltern=s.wurzel); s.le = licht_st
 
     def pose(s, t, x=1.):
         g = max(.0005, s.r * x); s.o.scale = (g, 1, g); s.o.hide_render = x <= .003; s.li.data.energy = s.le * x ** 2; s.l2.data.energy = s.le * .6 * x ** 2

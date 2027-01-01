@@ -117,3 +117,58 @@ def p18(z):
     h = W.himmelsraum()
     def pose(t): h['riss'].pose(.8); h['inschrift_hell'](2.); [lebe(g, t, unruhe=.2) for g, o, d in h['goetter']]
     z.cam(0, (0, -95, 60), (0, 5, 4), linse=24); z.cam(.5, (4, -8, 6), (0, 40, 16), linse=26); z.cam(1, (0, 10, 15), (20, -40, 16), linse=26); return pose
+
+
+@szene(7)
+def p7(z):
+    studio(); l = leon(); grund(l, drehung=0, **P['stolz']); m = mira(); grund(m, ort=(6, 0, 0), drehung=0, **P['locker']); pu = Publikum([(14 + 2.4 * (i % 5), 3 * (i // 5), 0, pi) for i in range(10)], ('steht', 'tuschelt'), 10, 3, 1); licht3((3, 0, 4), 1, 0, abstand=10)
+    def pose(t): lebe(l, t); lebe(m, t)
+    z.cam(0, (1.6, -6, 5.2), (0, 0, 4.8), linse=46); z.cam(.3, (4, 5.5, 5.6), (0, 0, 4.9), linse=46); z.cam(.6, (8, 5.5, 5.2), (6, 0, 3.9), linse=40); z.cam(.9, (18, -9, 8), (18, 1, 3.6), linse=34); return pose
+
+
+@szene(8)
+def p8(z):
+    studio(); pu = Publikum([(2.6 * i, 0, 0, pi) for i in range(10)], ('steht', 'tuschelt'), 10, 3, 1); F = [schueler('T%d' % i, i * 5 + 3) for i in range(10)]
+    for i, f in enumerate(F): grund(f, ort=(2.6 * i, 5, 2), drehung=pi, **P['locker'])
+    licht('AREA', (13, -16, 14), 9000, (1, 1, 1), 14, ziel=(13, 2, 3)); z.cam(0, (13, -20, 7), (13, 3, 4.6), linse=34)
+
+
+@szene(9)
+def p9(z):
+    h = W.himmelsraum(); z.cam(0, (4, -2, 12), (0, 34, 1), linse=26); z.cam(1, (0, 0, 30), (22, -34, 0), linse=26)
+
+
+# ------------------------------------------------------------ Vorschau: vier Schlüsselbilder
+@szene(21)
+def v1(z):
+    """Kael telefoniert, hinter ihm dreht sich das Monster um."""
+    w = W.stadt(); m = Monster(4.5); k = kael(); ao = w['auto_ort']; O_ = w['sitz'] + Vector((0, 0, -.42)); d = pi - .35; grund(k, ort=O_, drehung=d, **P['sitzt']); tu = chipstuete(k.unterarm['L'], (0, -.42, -1.15), .95); tu.rotation_euler = (pi / 2 - .6, 0, 0); hy, l = handy(k.unterarm['R'], (.12, -.12, -1.12), (pi / 2, 0, 0), .9, 'anruf'); licht3(O_ + Vector((0, 0, 3.4)), .55, d, abstand=7, warm=(1, .45, .2), kalt=(1, .25, .12))
+    def pose(t):
+        m.pose(t, ort=(-3, 0, 0), drehung=pi - .25, kopf=(.30, 0, .1), maul=.35, augen=1.3); w['glut'].pose(t); w['flackern'](t); w['rauch'].pose((9, 76, 6)); lebe(k, t, armR=(-1.9, .25, .25), ellR=2.05, armL=(-.55, -.1, -.1), ellL=1.25, kopf=(0, -.12, .30)); k.mimik('genervt', 'e')
+    z.cam(0, rel(O_, d, 2.3, -7.4, 3.2), rel(O_, d, -2.6, 0, 6.3), linse=23); return pose
+
+
+@szene(22)
+def v2(z):
+    """Das Schwert zwischen zwei Fingern."""
+    s = W.thronsaal(500); K_ = Vector((0, -42, 0)); mi = mira(); grund(mi, ort=K_ + Vector((1.5, 3.9, 0)), drehung=-.25); k = kael(True); grund(k, ort=K_, drehung=pi, **P['taschen']); m = Malzar(); M_ = K_ + Vector((1.6, 12.6, 0)); mi.wurzel.location = K_ + Vector((1.0, -4.4, 0)); grund(mi, ort=K_ + Vector((1.3, -3.6, 0)), drehung=pi - .1, **P['kniet']); grund(m, ort=M_, drehung=.12, beinL=-.5, knieL=.5, beinR=.35, knieR=.3, huefte=(0, 0, -.15), rumpf=(.40, 0, 0)); ks = Koenigsschwert(); halte(m, 'R', ks.wurzel, (0, -.02, -1.04), (0, 0, 0)); licht3(K_ + Vector((0, 0, 4.4)), .8, pi + .5, abstand=8); spot(K_ + Vector((-9, 2, 22)), K_ + Vector((0, 4, 5)), 9000, (.7, .6, 1), .7, 2); F = E.Teilchen(K_ + Vector((-.9, 1.6, 6.5)), 40, .3, 14, groesse=.10, st=4)
+    def pose(t):
+        s['flackern'](t); s['schwerter'].pose(t); lebe(m, t, armR=(-1.25, .1, .25), ellR=.10, armL=(-.5, -.5, -.5), ellL=.9); m.mimik(1.6, .5); lebe(k, t, wind=.5); k.hand('R', 'zwei'); greif(k, 'R', K_ + Vector((-.9, .9, 6.2))); k.mimik('genervt', 'strich'); lebe(mi, t, wind=.6, armR=(-1.6, .3, .5), armL=(-1.5, -.3, -.5), ellR=1.2, ellL=1.2); mi.mimik('weit', 'o'); F.pose(t); schau(k, K_ + Vector((3, -4, 4.5)), .6)
+    z.cam(0, K_ + Vector((-8.2, -5.6, 3.4)), K_ + Vector((.6, 3.0, 6.1)), linse=24); return pose
+
+
+@szene(23)
+def v3(z):
+    """Alle Schwerter stehen still, eine Spitze vor Kaels Auge."""
+    s = W.thronsaal(700); K_ = s['kinder'] + Vector((0, 4, 0)); k = kael(); d = pi; grund(k, ort=K_, drehung=d, **P['taschen']); licht3(K_ + Vector((0, 0, 4.4)), .75, d, abstand=7); nah = objekt('Nah', schwertnetz('NahS', 4.4, .34)); nah.rotation_euler = (pi / 2 - .06, 0, .05)
+    def pose(t):
+        s['flackern'](t); s['schwerter'].pose(t, 1, 1, K_ + Vector((0, 0, 4.6)), 2.0, 12.); lebe(k, t); k.mimik('genervt', 'strich'); nah.location = K_ + Vector((-.22, .76, 4.74))
+    z.cam(0, rel(K_, d, 2.9, -5.2, 4.0), rel(K_, d, -.15, 0, 4.75), linse=31, blende=1.6, fokus=rel(K_, d, 0, -.6, 4.7)); return pose
+
+
+@szene(24)
+def v4(z):
+    """Rang S: Leon und die Lichtsäule."""
+    a = W.arena(haltungen=('jubelt', 'staunt', 'klatscht', 'faust')); l = leon(); B_ = a['buehne']; grund(l, ort=B_, drehung=pi - .5, **P['stolz']); ls = W.lichtsaeule((0, 1.5, 1.5), 3.0); W.DUNST; le = lehrer(); grund(le, ort=a['lehrer'] + Vector((-.5, -1, 0)), drehung=-pi / 2 - .3, **P['locker']); licht3(B_ + Vector((0, 0, 4)), .6, .35, abstand=8); a['sonne'].data.energy = 1.2; welt(.5)
+    def pose(t): a['kristall'].pose(t, 1.5); a['publikum'].pose(t, .3); ls(t, 1, 1, 9000); lebe(l, t, wind=.8, drehung=.35); l.mimik('froh', 'smirk'); lebe(le, t, wind=.8, armR=(-2.3, .2, .6), armL=(-.3, -.2, -.6), ellR=1); le.mimik('schock', 'schrei')
+    z.cam(0, B_ + Vector((-3.0, -8.4, 1.3)), B_ + Vector((.6, 2, 6.0)), linse=22); return pose

@@ -15,9 +15,9 @@ pi, S, C = math.pi, math.sin, math.cos
 
 # ------------------------------------------------------------ Himmel
 HIMMEL = {   # Verlauf vom Horizont nach oben, Stärke, Wolkenstärke
-    'rot': ([(0, (1.25, .22, .045)), (.16, (.72, .050, .022)), (.45, (.26, .012, .016)), (1, (.055, .004, .012))], .9, .85), 'tag': ([(0, (.80, .88, .96)), (.25, (.42, .66, .95)), (1, (.10, .30, .78))], .85, .55),
-    'morgen': ([(0, (1.15, .70, .40)), (.18, (.92, .58, .50)), (.5, (.38, .50, .80)), (1, (.12, .24, .58))], .75, .6), 'abend': ([(0, (1.1, .36, .12)), (.2, (.62, .20, .26)), (.5, (.20, .12, .32)), (1, (.05, .05, .18))], .7, .6),
-    'weiss': ([(0, (1, 1, 1)), (.3, (.86, .92, 1.0)), (1, (.55, .72, 1.0))], 1.0, .25), 'hoehle': ([(0, (.010, .018, .040)), (1, (.004, .006, .014))], .7, .2), 'schwarz': ([(0, (0, 0, 0)), (1, (0, 0, 0))], .0, .0),
+    'rot': ([(0, (1.25, .22, .045)), (.16, (.72, .050, .022)), (.45, (.26, .012, .016)), (1, (.055, .004, .012))], .9, .85), 'tag': ([(0, (.66, .80, .95)), (.25, (.26, .52, .92)), (1, (.06, .22, .70))], .55, .55),
+    'morgen': ([(0, (1.15, .70, .40)), (.18, (.92, .58, .50)), (.5, (.38, .50, .80)), (1, (.10, .20, .55))], .52, .6), 'abend': ([(0, (1.1, .36, .12)), (.2, (.62, .20, .26)), (.5, (.20, .12, .32)), (1, (.05, .05, .18))], .7, .6),
+    'weiss': ([(0, (.95, .97, 1)), (.3, (.60, .76, 1.0)), (1, (.24, .46, .95))], .60, .35), 'hoehle': ([(0, (.010, .018, .040)), (1, (.004, .006, .014))], .7, .2), 'schwarz': ([(0, (0, 0, 0)), (1, (0, 0, 0))], .0, .0),
 }
 
 
@@ -56,7 +56,7 @@ def boden(name, farbe=(.05, .05, .055), hell=(.10, .10, .11), gr=.18, rau=.8, na
 
 
 # ------------------------------------------------------------ 1 Zerstörte Stadt
-def fassade(name, beton=(.085, .060, .058), feuer=.10, st=5., gr=(3.2, 4.0)):
+def fassade(name, beton=(.085, .060, .058), feuer=.035, st=1.6, gr=(3.2, 4.0)):
     """Hochhauswand: Fensterraster, einzelne Fenster glühen vom Feuer."""
     def f(N, L, P, tc):
         def M(op, *w):
@@ -122,7 +122,7 @@ def stadt(feuer=True, rauch=True, haeuser=True, monster_y=0.):
 
 class Glut:
     """Glühende Flocken, die aufsteigen und treiben (ein Netz in drei Lagen). g.pose(t)."""
-    def __init__(s, mitte, groesse, n=300, farbe=(1, .32, .06), st=12, r=.05, saat=2, steigen=1.6):
+    def __init__(s, mitte, groesse, n=300, farbe=(1, .22, .02), st=4, r=.05, saat=2, steigen=1.6):
         s.g, s.v, s.l = groesse, steigen, []
         for k in range(3): s.l.append([staub(mitte, groesse, n // 3, r * (1 + .5 * k), farbe, st, saat + k, 'Glut') for _ in range(2)]); s.l[-1][1].location.z = -groesse[2]
     def pose(s, t):
@@ -136,7 +136,7 @@ def arena(publikum=True, zeit='tag', kristall=True, reihen=9, voll=.95, haltunge
     """Runde Erweckungsarena unter freiem Himmel. Mitte (0,0), Bühne Radius 8, Höhe 1.5, der Kristall schwebt bei (0, 1.5, 7.6), davor Platz für die Figur bei buehne = (0, -2.6, 1.5) mit Blick +Y (drehung=pi).
     Eingang im Süden (−Y), Zuschauer ringsum. platz(reihe 0..8, winkel) gibt (Ort, Drehung) für einen Sitzplatz (P['sitzt']), winkel 0 = Norden hinter dem Kristall, pi = Süden."""
     from .menge import Publikum
-    DUNST.update(farbe=(.55, .62, .74), dichte=.0026, start=30.); himmel(zeit); M = boden('Marmor', (.46, .42, .36), (.72, .68, .60), .22, .34, .2, .5); MD = boden('MarmorD', (.050, .060, .11), (.085, .10, .17), .25, .30, .15, .4); G = mat('ArenaGold', (1, .60, .17), rau=.25, metall=1); ST = mat('ArenaStufe', (.50, .46, .40), rau=.7, korn=.3, korngroesse=4, fleck=.12); BL = mat('ArenaBlau', (.018, .045, .16), rau=.85, samt=.4)
+    DUNST.update(farbe=(.40, .52, .72), dichte=.0018, start=30.); himmel(zeit); M = boden('Marmor', (.34, .30, .25), (.50, .46, .39), .22, .34, .2); MD = boden('MarmorD', (.050, .060, .11), (.085, .10, .17), .25, .30, .15); G = mat('ArenaGold', (1, .60, .17), rau=.25, metall=1); ST = mat('ArenaStufe', (.50, .46, .40), rau=.7, korn=.3, korngroesse=4, fleck=.12); BL = mat('ArenaBlau', (.018, .045, .16), rau=.85, samt=.4)
     walze('ArBoden', 30, .4, n=96, ort=(0, 0, -.2), mats=[M]); [sockelring('ArRing', r, r + d, .03, .0, [m], n=96) for r, d, m in ((11, .35, G), (13, 2.2, MD), (17, .25, G), (24, 1.6, MD), (28, .3, G))]
     for i in range(12): a = i * pi / 6; kasten('ArStrahl', (.5, 9.5, .03), 0, ort=(S(a) * 19.5, C(a) * 19.5, .012), dreh=(0, 0, -a), mats=[G if i % 3 == 0 else MD])
     for i, (r, h) in enumerate(((10.4, .5), (9.2, 1.0), (8.0, 1.5))): walze('ArBuehne', r, h, n=72, ort=(0, 0, h / 2), mats=[M if i != 1 else MD]); ring('ArBk', r, .06, n=90, ort=(0, 0, h), dreh=(pi / 2, 0, 0), mats=[G])
@@ -152,13 +152,13 @@ def arena(publikum=True, zeit='tag', kristall=True, reihen=9, voll=.95, haltunge
         if i % 2 and i < n: b = leer('Banner', ort=(C(a) * (rr + 3.1), S(a) * (rr + 3.1), zo + 14)); b.rotation_euler = (0, 0, a - pi / 2); stoff = flaeche('BaT', [(-1.7, 0), (1.7, 0), (1.7, -8.6), (0, -10), (-1.7, -8.6)], .05, eltern=b, mats=[BL]); ring('BaR', .85, .09, n=32, eltern=b, ort=(0, -.08, -4.2), mats=[G]); flaeche('BaS', [(0, 1.1), (.28, 0), (0, -1.1), (-.28, 0)], .04, eltern=b, ort=(0, -.08, -4.2), mats=[G]); kasten('BaL', (3.8, .2, .2), .05, eltern=b, mats=[G])
     sockelring('ArGebaelk', rr + 3.3, rr + 5.8, 2.2, zo + 15.6, [M], a0 - .03, a1 + .03, 96); sockelring('ArGeb2', rr + 3.1, rr + 6., .4, zo + 17.8, [G], a0 - .03, a1 + .03, 96)
     for s in (-1, 1): kasten('ArTor', (3.4, 34, zo), .2, ort=(s * 8.3, -R0 - 15.5, zo / 2), mats=[M]); walze('ArTurm', 4.2, zo + 24, n=32, ort=(s * 11, -rr - 4, zo / 2 + 12), mats=[M]); walze('ArTurmD', 5.0, 7, r2=.1, n=32, ort=(s * 11, -rr - 4, zo + 27.5), mats=[mat('ArDach', (.03, .07, .20), rau=.5, metall=.3)])
-    kasten('ArWeg', (12, 40, .05), 0, ort=(0, -32, .03), mats=[mat('ArTeppich', (.20, .012, .020), rau=.95, samt=.4)]); so = licht('SUN', (0, 0, 60), 3.6, (1, .90, .74), .03, ziel=(-26, 34, 0)); licht('SUN', (0, 0, 60), .9, (.55, .72, 1), .4, ziel=(30, -18, 10))
+    kasten('ArWeg', (12, 40, .05), 0, ort=(0, -32, .03), mats=[mat('ArTeppich', (.20, .012, .020), rau=.95, samt=.4)]); so = licht('SUN', (0, 0, 60), 2.7, (1, .86, .66), .03, ziel=(-26, 34, 0)); licht('SUN', (0, 0, 60), .9, (.55, .72, 1), .4, ziel=(30, -18, 10))
     pub = Publikum([p[:4] for p in P], haltungen, anzahl, 1, voll) if publikum else None
     def platz(reihe, winkel): a = pi / 2 - winkel; r = R0 + reihe * TI + 1.95; return Vector((C(a) * r, S(a) * r, 2.2 + reihe * HO)), a - pi / 2
     return dict(kristall=Kristall((0, 1.5, 7.6), 2.2) if kristall else None, buehne=Vector((0, -2.6, 1.5)), publikum=pub, platz=platz, sonne=so, lehrer=Vector((5.2, .6, 1.5)), oben=zo)
 
 
-def lichtsaeule(ort, r=3.2, h=140, farbe=(1, .66, .18), st=5):
+def lichtsaeule(ort, r=3.2, h=140, farbe=(1, .50, .06), st=3.2):
     """Säule aus Licht, die nach oben schießt. Gibt pose(t, hoehe 0..1, dicke 0..1) zurück."""
     s = E.Energiestrahl(ort, (ort[0], ort[1], ort[2] + h), r, (1, .95, .75), farbe, st, 'Saeule'); ri = [E.druckring((ort[0], ort[1], ort[2] + .2 + i), 0, r * 5, .9, farbe, 6) for i in range(3)]
     def pose(t, hoehe=1., dicke=1., licht_st=16000): s.pose(t, hoehe, dicke, licht_st); [p((t + i * .3) % .9 if hoehe > .02 and dicke > .05 else -1) for i, p in enumerate(ri)]
@@ -177,7 +177,7 @@ def schulhof(publikum=True, gruppen=14, saat=4):
     """Großer Hof der Akademie am Vormittag. Das Hauptgebäude steht bei y = 46, der gepflasterte Weg läuft entlang Y (x −6…6 frei) auf die MENSA-Tür (0, 45) zu, Brunnen bei (−21, 16), Bänke, Bäume, Schülergruppen an den Seiten.
     dict: mensa (Ort der Tür), gruppen (Publikum, .pose(t)), blueten (schwebende Blätter .pose(t))"""
     from .menge import Publikum
-    DUNST.update(farbe=(.52, .66, .84), dichte=.0032, start=34.); himmel('tag'); PF = K.fliesen('HofPflaster', (.30, .27, .24), (.40, .37, .33), 1.6); PF.node_tree.nodes['P'].inputs['Coat Weight'].default_value = 0; GR = boden('Rasen', (.045, .14, .018), (.10, .25, .035), .5, .95); kasten('HofRasen', (260, 260, .4), 0, ort=(0, 10, -.25), mats=[GR]); kasten('HofWeg', (15, 150, .3), .05, ort=(0, -20, -.10), mats=[PF]); walze('HofPlatz', 30, .3, n=80, ort=(0, 16, -.11), mats=[PF]); W = mat('Putz', (.66, .60, .50), rau=.85, korn=.15, korngroesse=6, fleck=.08); ZI = mat('Ziegel', (.30, .075, .045), rau=.8, korn=.3, korngroesse=5, fleck=.25); G = mat('ArenaGold', (1, .60, .17), rau=.25, metall=1); SO = stein('HofSockel', (.20, .18, .16), (.28, .25, .22), (.09, .08, .07), .5); GL = mat('HofGlas', (.10, .22, .36), rau=.06, lack=1, metall=.3); RA = mat('HofRahmen', (.80, .78, .74), rau=.5)
+    DUNST.update(farbe=(.40, .56, .82), dichte=.0018, start=34.); himmel('tag'); PF = K.fliesen('HofPflaster', (.30, .27, .24), (.40, .37, .33), 1.6); PF.node_tree.nodes['P'].inputs['Coat Weight'].default_value = 0; GR = boden('Rasen', (.045, .14, .018), (.10, .25, .035), .5, .95); kasten('HofRasen', (260, 260, .4), 0, ort=(0, 10, -.25), mats=[GR]); kasten('HofWeg', (15, 150, .3), .05, ort=(0, -20, -.10), mats=[PF]); walze('HofPlatz', 30, .3, n=80, ort=(0, 16, -.11), mats=[PF]); W = mat('Putz', (.66, .60, .50), rau=.85, korn=.15, korngroesse=6, fleck=.08); ZI = mat('Ziegel', (.30, .075, .045), rau=.8, korn=.3, korngroesse=5, fleck=.25); G = mat('ArenaGold', (1, .60, .17), rau=.25, metall=1); SO = stein('HofSockel', (.20, .18, .16), (.28, .25, .22), (.09, .08, .07), .5); GL = mat('HofGlas', (.10, .22, .36), rau=.06, lack=1, metall=.3); RA = mat('HofRahmen', (.80, .78, .74), rau=.5)
     kasten('Haus', (110, 18, 30), .2, ort=(0, 56, 15), mats=[W]); kasten('HausS', (110.6, 18.6, 3), .1, ort=(0, 56, 1.5), mats=[SO]); kasten('HausG', (112, 20, 1.2), .2, ort=(0, 56, 30.4), mats=[RA]); kasten('HausD', (106, 15, 5), 2.2, ort=(0, 56, 33), mats=[ZI]); kasten('Mittel', (26, 6, 36), .2, ort=(0, 46.5 + 2.6, 18), mats=[W]); flaeche('Giebel', [(-14, 0), (14, 0), (0, 8)], 6.5, ort=(0, 45.9, 36), mats=[ZI]); kasten('GiebelG', (28.5, 7.4, .9), .15, ort=(0, 49, 36), mats=[RA]); ue, stelle = wanduhr((0, 45.75, 29.5), 2.5); stelle(12.95)
     for x in range(-50, 51, 7):
         if abs(x) < 15: continue
@@ -196,7 +196,7 @@ def schulhof(publikum=True, gruppen=14, saat=4):
             s = 1 if i % 2 else -1; y = -32 + 64 * i / gruppen; x = s * rnd.uniform(9.5, 15); k = rnd.choice((2, 3, 3))
             if x < 0 and abs(y - 16) < 8 or any(math.hypot(x - a, y - q) < 3.4 for a, q in ((-15, -2), (15, -4), (-16, -34), (17, -36), (11, 8), (-10.5, -14), (11, -22), (-9, 4), (9, -14), (-9, -28), (9, 22), (-15, 27))): x += s * 6.5
             for j in range(k): a = 2 * pi * j / k + i; px, py = x + C(a) * 1.9, y + S(a) * 1.9; P.append((px, py, 0, math.atan2(-px, py - (-8 + 10 * (i % 3))) + rnd.uniform(-.3, .3)))
-    pub = Publikum(P, ('tuschelt', 'zeigt', 'lacht', 'steht', 'arme', 'lacht'), 9, saat, 1.) if P else None; licht('SUN', (0, 0, 60), 3.7, (1, .93, .80), .03, ziel=(-30, 40, 0)); licht('SUN', (0, 0, 60), .9, (.5, .7, 1), .4, ziel=(25, -25, 12)); bl = Glut((0, 5, 7), (50, 70, 14), 130, (.95, .42, .52), 1.0, .07, 5, -.7)
+    pub = Publikum(P, ('tuschelt', 'zeigt', 'lacht', 'steht', 'arme', 'lacht'), 9, saat, 1.) if P else None; licht('SUN', (0, 0, 60), 2.9, (1, .88, .70), .03, ziel=(-30, 40, 0)); licht('SUN', (0, 0, 60), .9, (.5, .7, 1), .4, ziel=(25, -25, 12)); bl = Glut((0, 5, 7), (50, 70, 14), 130, (.95, .42, .52), 1.0, .07, 5, -.7)
     return dict(mensa=Vector((0, 45, 0)), gruppen=pub, blueten=bl, uhr=stelle)
 
 
@@ -213,10 +213,10 @@ def zimmer(zeit='abend'):
     for i in range(34): h = rnd.uniform(6, 26); kasten('Skyline', (rnd.uniform(4, 8), 4, h), 0, ort=(-50 + 4.2 * i, 78 + rnd.uniform(-14, 14), h / 2 - 11), mats=[stadtlichter()])
     # Schreibtisch und Rechner
     T = (-4.0, 5.9); kasten('Tisch', (6.6, 2.7, .22), .05, ort=(T[0], T[1], 2.75), mats=[HB]); [kasten('TiB', (.25, 2.4, 2.7), .03, ort=(T[0] + x, T[1], 1.35), mats=[D]) for x in (-3.1, 3.1)]
-    sm, bild = leuchtregler('ZiSchirm', (.20, .46, 1.), 1.7)
+    sm, bild = leuchtregler('ZiSchirm', (.10, .30, 1.), .9)
     for x, a in ((-1.25, .16), (1.45, -.16)): e = leer('Moni', ort=(T[0] + x, T[1] + .55, 2.86)); e.rotation_euler = (0, 0, a); kasten('MoG', (2.55, .14, 1.6), .05, eltern=e, ort=(0, 0, 1.45), mats=[D]); kasten('MoS', (2.38, .02, 1.42), 0, eltern=e, ort=(0, -.08, 1.45), mats=[sm]); kasten('MoF', (.2, .2, .7), .03, eltern=e, ort=(0, .1, .35), mats=[D]); kasten('MoF2', (.9, .6, .06), .02, eltern=e, ort=(0, .05, .03), mats=[D])
     kasten('Tast', (1.9, .62, .09), .03, ort=(T[0] - .2, T[1] - .75, 2.92), mats=[D]); [kasten('Tas', (1.8 / 14 * .8, .09, .03), .0, ort=(T[0] - .2 - .84 + i * .129, T[1] - .95 + j * .13, 2.975), mats=[leuchtmat('TasL%d' % (i * 6 // 14), [(1, .1, .3), (1, .5, .1), (.7, 1, .1), (.1, 1, .5), (.1, .6, 1), (.6, .2, 1)][i * 6 // 14], 1.1)]) for i in range(14) for j in range(4)]; ma = kugel('Maus', .16, ort=(T[0] + 1.25, T[1] - .75, 2.95), skal=(.7, 1.15, .6), mats=[D])
-    pc = leer('PC', ort=(-7.55, 5.9, .05)); kasten('PcK', (1.2, 2.3, 2.5), .07, eltern=pc, ort=(0, 0, 1.25), mats=[D]); [ring('PcR', .42, .035, n=32, eltern=pc, ort=(.0, -1.17, .65 + i * 1.15), mats=[leuchtmat('PcR%d' % i, [(1, .1, .5), (.2, .5, 1)][i], 7)]) for i in range(2)]; L.append(licht('POINT', (-7.0, 4.2, 1.4), 26, (.8, .2, 1), .4)); hs = leer('Kopfhoerer', ort=(T[0] + 2.7, T[1] - .2, 3.25)); ring('KhB', .34, .05, n=30, eltern=hs, mats=[D]); [kugel('KhM', .17, eltern=hs, ort=(x * .34, 0, -.12), skal=(.55, 1, 1), mats=[D]) for x in (-1, 1)]; los += [hs, ma]
+    pc = leer('PC', ort=(-7.55, 5.9, .05)); kasten('PcK', (1.2, 2.3, 2.5), .07, eltern=pc, ort=(0, 0, 1.25), mats=[D]); [ring('PcR', .42, .035, n=32, eltern=pc, ort=(.0, -1.17, .65 + i * 1.15), mats=[leuchtmat('PcR%d' % i, [(1, .1, .5), (.2, .5, 1)][i], 2)]) for i in range(2)]; L.append(licht('POINT', (-7.0, 4.2, 1.4), 26, (.8, .2, 1), .4)); hs = leer('Kopfhoerer', ort=(T[0] + 2.7, T[1] - .2, 3.25)); ring('KhB', .34, .05, n=30, eltern=hs, mats=[D]); [kugel('KhM', .17, eltern=hs, ort=(x * .34, 0, -.12), skal=(.55, 1, 1), mats=[D]) for x in (-1, 1)]; los += [hs, ma]
     for i, (x, y, dr, f) in enumerate(((-1.55, 5.0, (0, 0, .4), (.05, .40, .85)), (-6.6, 4.95, (0, 0, 2), (.75, .05, .04)), (-5.95, 5.1, (0, 0, 1), (.10, .55, .15)), (-1.1, 5.5, (pi / 2, 0, .6), (.75, .05, .04)))): los.append(dose((x, y, 2.87 + (.17 if i == 3 else 0)), dr, f))
     for i, (x, y, r, f) in enumerate(((-1.4, 1.7, .5, (.05, .40, .85)), (-6.5, 1.5, 2.1, (.75, .05, .04)), (1.2, 3.9, 1.2, (.10, .55, .15)))): los.append(dose((x, y, .18), (pi / 2, 0, r), f))
     for i in range(5): b = kasten('Buch', (.9, 1.25, .17), .02, ort=(T[0] - 2.5 + .05 * i, T[1] - .15, 2.96 + .18 * i), dreh=(0, 0, .12 * ((-1) ** i)), mats=[mat('Buch%d' % i, [(.45, .05, .04), (.05, .15, .35), (.5, .35, .08), (.08, .28, .14), (.3, .1, .35)][i], rau=.7)]); los.append(b)
@@ -227,8 +227,8 @@ def zimmer(zeit='abend'):
     # Wand
     for x, z, t1, t2, f in ((-7.0, 6.9, 'GALAXY', 'RAID', (.10, .02, .22)), (.1, 7.0, 'KEINE', 'LUST', (.45, .08, .03))): e = leer('Poster', ort=(x, 7.44, z)); kasten('PoB', (2.0, .03, 2.7), 0, eltern=e, mats=[mat('Poster_%.2f' % f[0], f, rau=.6)]); schrift(t1, .42, TITEL, 0, eltern=e, ort=(0, -.03, .9), dreh=(pi / 2, 0, 0), mats=[W]); schrift(t2, .42, TITEL, 0, eltern=e, ort=(0, -.03, -.95), dreh=(pi / 2, 0, 0), mats=[W]); ring('PoK', .48, .06, n=36, eltern=e, ort=(0, -.03, 0), mats=[mat('PoG', (1, .6, .1), rau=.5)])
     ue, stelle = wanduhr((-3.6, 7.42, 7.6), .85); kasten('Regal', (.9, 3.6, .14), .03, ort=(-8.1, 2.0, 6.0), mats=[HB]); [kasten('ReB', (.7, .24, 1.0 + .12 * (i % 3)), .02, ort=(-8.1, .6 + .27 * i, 6.6), mats=[mat('Buch%d' % (i % 5), (.3, .1, .1), rau=.7)]) for i in range(8)]; kasten('Teppich', (6, 5, .06), .02, ort=(-.6, .2, .03), mats=[mat('ZiTepp', (.16, .05, .07), rau=1., samt=.5, korn=.6, korngroesse=12)]); tu = kasten('ZiTuer', (.12, 3.4, 7.4), .04, ort=(-8.46, -3.6, 3.7), mats=[HB]); kugel('ZiKl', .14, ort=(-8.32, -2.3, 3.6), mats=[mat('BaM', (.6, .6, .62), rau=.25, metall=1)]); ho = brocken('Socke', (.9, .5, .25), .4, 3, .3, ort=(1.6, -1.0, .15), mats=[mat('Socke', (.5, .5, .5), rau=1)]); los.append(ho)
-    L += [licht('AREA', (-4.0, 4.9, 4.7), 120, (.34, .58, 1), 2.6, ziel=(-4, 1.5, 3.4)), licht('AREA', (4.0, 7.2, 5.8), 200, (1, .46, .26) if zeit == 'abend' else (.36, .50, 1), 4, ziel=(2.0, -1, 1)), licht('AREA', (-1, -6.5, 9.0), 210, (1, .74, .48) if zeit == 'abend' else (.40, .50, .95), 5, ziel=(0, 2, 1.5)), licht('POINT', (7.3, 6.5, 3.2), 34 if zeit == 'abend' else 6, (1, .62, .28), .4)]; kugel('NaLa', .36, ort=(7.5, 6.5, 3.0), mats=[leuchtmat('NaLa', (1, .66, .34), 2.4 if zeit == 'abend' else .3)]); kasten('NaTi', (1.4, 1.3, 2.6), .08, ort=(7.6, 6.5, 1.3), mats=[HB]); en = [l.data.energy for l in L]; ruh = [(o, o.location.copy(), o.rotation_euler.copy(), random.Random(i).uniform(1.2, 4.2), random.Random(i * 3).uniform(-.5, .5)) for i, o in enumerate(los)]
-    def lampen(x): [setattr(l.data, 'energy', e * x) for l, e in zip(L, en)]; bild(1.7 * x); [setattr(n.inputs['Strength'], 'default_value', x * n.get('s0', n.inputs['Strength'].default_value)) for n in ()]
+    L += [licht('AREA', (-4.0, 4.9, 4.7), 190, (.34, .58, 1), 2.6, ziel=(-4, 1.5, 3.4)), licht('AREA', (4.0, 7.2, 5.8), 330, (1, .46, .26) if zeit == 'abend' else (.36, .50, 1), 4, ziel=(2.0, -1, 1)), licht('AREA', (-1, -6.5, 9.0), 420, (1, .74, .48) if zeit == 'abend' else (.40, .50, .95), 5, ziel=(0, 2, 1.5)), licht('POINT', (7.3, 6.5, 3.2), 34 if zeit == 'abend' else 6, (1, .62, .28), .4)]; kugel('NaLa', .36, ort=(7.5, 6.5, 3.0), mats=[leuchtmat('NaLa', (1, .66, .34), 2.4 if zeit == 'abend' else .3)]); kasten('NaTi', (1.4, 1.3, 2.6), .08, ort=(7.6, 6.5, 1.3), mats=[HB]); en = [l.data.energy for l in L]; ruh = [(o, o.location.copy(), o.rotation_euler.copy(), random.Random(i).uniform(1.2, 4.2), random.Random(i * 3).uniform(-.5, .5)) for i, o in enumerate(los)]
+    def lampen(x): [setattr(l.data, 'energy', e * x) for l, e in zip(L, en)]; bild(.9 * x); [setattr(n.inputs['Strength'], 'default_value', x * n.get('s0', n.inputs['Strength'].default_value)) for n in ()]
     def schweben(t, x, tempo=1.0):
         """x = 0 liegt, 1 schwebt. Alles treibt langsam und dreht sich."""
         for i, (o, p, r, h, d) in enumerate(ruh): o.location = p + Vector((.25 * S(t * .7 * tempo + i), d - .35 * (p.y > 4) + .2 * C(t * .6 * tempo + i * 2), h * .75 + .18 * S(t * 1.1 * tempo + i * 1.3))) * x; o.rotation_euler = (r.x + x * (.9 * S(i * 2.3) + .25 * t * tempo), r.y + x * .5 * S(t * .5 * tempo + i), r.z + x * .4 * t * tempo * (1 if i % 2 else -1))
@@ -242,8 +242,8 @@ def stadtlichter(name='Stadtlichter', st=2.2): return fassade(name, (.020, .024,
 def portalplatz(zeit='morgen', zelt=True, farbe='blau', portal=True):
     """Gesicherter Platz im Wald: das Portal (Radius 6.2, Mitte (0, 10, 6.6)) in einem Steinring auf einer Plattform, Klasse davor bei y ≈ −6…−20, der Lehrer bei (6, 2.5, 0). Vorderseite −Y.
     dict: portal (.pose(t, x)), vor (Punkt direkt vor dem Portal), lehrer"""
-    DUNST.update(farbe=(.60, .50, .50) if zeit == 'morgen' else (.50, .58, .70), dichte=.0060, start=26.); himmel(zeit); GR = boden('WaldBoden', (.055, .075, .022), (.13, .13, .05), .4, .95); kasten('PlBoden', (320, 320, .4), 0, ort=(0, 0, -.25), mats=[GR]); PF = boden('PlStein', (.20, .18, .17), (.34, .31, .28), .25, .8, .0, .9); walze('PlPlatz', 27, .3, n=72, ort=(0, -4, -.11), mats=[PF]); SO = stein('PlRuine', (.15, .14, .16), (.23, .21, .22), (.06, .06, .07), .38); [walze('PlStufe', r, h, n=60, ort=(0, 10, h / 2), mats=[SO]) for r, h in ((11, .35), (9.6, .70))]
-    M = mat('PlRing', (.13, .125, .15), rau=.7, korn=.5, korngroesse=2.5, fleck=.25); R = leuchtmat('PlRune', (.25, .70, 1) if farbe == 'blau' else (1, .25, .1), 5)
+    DUNST.update(farbe=(.46, .36, .38) if zeit == 'morgen' else (.36, .48, .66), dichte=.0042, start=26.); himmel(zeit); GR = boden('WaldBoden', (.055, .075, .022), (.13, .13, .05), .4, .95); kasten('PlBoden', (320, 320, .4), 0, ort=(0, 0, -.25), mats=[GR]); PF = boden('PlStein', (.20, .18, .17), (.34, .31, .28), .25, .8, .0, .9); walze('PlPlatz', 27, .3, n=72, ort=(0, -4, -.11), mats=[PF]); SO = stein('PlRuine', (.15, .14, .16), (.23, .21, .22), (.06, .06, .07), .38); [walze('PlStufe', r, h, n=60, ort=(0, 10, h / 2), mats=[SO]) for r, h in ((11, .35), (9.6, .70))]
+    M = mat('PlRing', (.13, .125, .15), rau=.7, korn=.5, korngroesse=2.5, fleck=.25); R = leuchtmat('PlRune', (.10, .50, 1) if farbe == 'blau' else (1, .15, .04), 1.8)
     for i in range(20):
         a = 2 * pi * (i + .5) / 20; e = leer('RiS', ort=(S(a) * 7.05, 10, 6.9 - C(a) * 7.05)); e.rotation_euler = (0, a, 0)
         kasten('RiB', (2.30, 1.7, 1.45), .14, eltern=e, mats=[M]); flaeche('RiR', [[(-.3, -.35), (.3, 0), (-.3, .35), (-.1, 0)], [(-.3, -.3), (.3, -.3), (0, .4)], [(-.35, 0), (0, .4), (.35, 0), (0, -.4)], [(-.1, -.4), (.1, -.4), (.1, .4), (-.1, .4)]][i % 4], .03, eltern=e, ort=(0, -.88, 0), mats=[R])
@@ -274,9 +274,9 @@ def tanne(ort, gr=1., art=0):
 
 
 # ------------------------------------------------------------ 5b Kristallhöhle
-def kristallmat(name='HoehleKristall', a=(.03, .30, 1.0), b=(1.0, .03, .025)):
+def kristallmat(name='HoehleKristall', a=(.02, .24, 1.0), b=(1.0, .015, .012)):
     """Leuchtende Höhlenkristalle. Gibt (Material, setze(x)): x = 0 blau, 1 rot."""
-    q = Knoten(name); x, setze = q.regler('rot', 0.); h, hell = q.regler('hell', 1.); lw = q.neu('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .4; tc = q.neu('ShaderNodeTexCoord').outputs['Object']; no = q.rausch(tc, 1.5, 4); mx = q.neu('ShaderNodeMix'); mx.data_type = 'RGBA'; q.L(x, mx.inputs[0]); mx.inputs[6].default_value = (*a, 1); mx.inputs[7].default_value = (*b, 1); p = q.neu('ShaderNodeBsdfPrincipled'); p.inputs['Roughness'].default_value = .1; p.inputs['Coat Weight'].default_value = .8; q.L(mx.outputs[2], p.inputs['Base Color']); q.L(mx.outputs[2], p.inputs['Emission Color']); q.L(q.M('MULTIPLY', h, q.M('ADD', q.M('MULTIPLY', q.M('POWER', no, 2.2), 6.), q.M('MULTIPLY', lw.outputs['Facing'], 1.3))), p.inputs['Emission Strength']); schluss(q.m, p.outputs[0]); return q.m, lambda v, he=1.: (setze(v), hell(he))
+    q = Knoten(name); x, setze = q.regler('rot', 0.); h, hell = q.regler('hell', 1.); lw = q.neu('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .4; tc = q.neu('ShaderNodeTexCoord').outputs['Object']; no = q.rausch(tc, 1.5, 4); mx = q.neu('ShaderNodeMix'); mx.data_type = 'RGBA'; q.L(x, mx.inputs[0]); mx.inputs[6].default_value = (*a, 1); mx.inputs[7].default_value = (*b, 1); p = q.neu('ShaderNodeBsdfPrincipled'); p.inputs['Roughness'].default_value = .1; p.inputs['Coat Weight'].default_value = .8; q.L(mx.outputs[2], p.inputs['Base Color']); q.L(mx.outputs[2], p.inputs['Emission Color']); q.L(q.M('MULTIPLY', h, q.M('ADD', q.M('MULTIPLY', q.M('POWER', no, 2.2), 2.2), q.M('MULTIPLY', lw.outputs['Facing'], .5))), p.inputs['Emission Strength']); schluss(q.m, p.outputs[0]); return q.m, lambda v, he=1.: (setze(v), hell(he))
 
 
 def hoehle(portal=True, tuer=True, dicht=1.0):
@@ -308,7 +308,7 @@ def hoehle(portal=True, tuer=True, dicht=1.0):
 
 def steintor(ort, b=11., h=30., dreh_z=0., licht_st=5000):
     """Gigantische zweiflügelige Steintür (jeder Flügel b breit, h hoch), Vorderseite −Y. Gibt oeffne(x) zurück (x = 0..1, schwingt nach hinten auf)."""
-    e = leer('Steintor', ort=ort); e.rotation_euler = (0, 0, dreh_z); M = mat('TorStein', (.060, .058, .075), rau=.75, korn=.6, korngroesse=1.4, fleck=.3); G = mat('TorGold', (.52, .32, .10), rau=.4, metall=1, korn=.3, korngroesse=5); R, ru = leuchtregler('TorRune', (.60, .12, 1), .6); FL = []
+    e = leer('Steintor', ort=ort); e.rotation_euler = (0, 0, dreh_z); M = mat('TorStein', (.060, .058, .075), rau=.75, korn=.6, korngroesse=1.4, fleck=.3); G = mat('TorGold', (.52, .32, .10), rau=.4, metall=1, korn=.3, korngroesse=5); R, ru = leuchtregler('TorRune', (.48, .07, 1), .4); FL = []
     for s in (-1, 1): kasten('ToPf', (5, 5, h + 7), .3, eltern=e, ort=(s * (b + 2.4), .5, h / 2 + 2), mats=[M]); [kasten('ToPfR', (5.6, 5.6, .8), .12, eltern=e, ort=(s * (b + 2.4), .5, z), mats=[G]) for z in (1.2, h * .5, h + 3)]
     kasten('ToSt', (b * 2 + 11, 5.5, 6.5), .3, eltern=e, ort=(0, .5, h + 3.4), mats=[M]); kasten('ToWand', (70, 2, 60), 0, eltern=e, ort=(-35 - b - 2, 2.5, 25), mats=[M]); kasten('ToWand', (70, 2, 60), 0, eltern=e, ort=(35 + b + 2, 2.5, 25), mats=[M]); kasten('ToWandO', (60, 2, 30), 0, eltern=e, ort=(0, 2.5, h + 20), mats=[M]); schaed = kugel('ToKopf', 2.0, eltern=e, ort=(0, -2.6, h + 3.6), skal=(1, .7, 1.1), mats=[G]); [kugel('ToAug', .42, eltern=e, ort=(x * .75, -3.9, h + 3.9), mats=[R]) for x in (-1, 1)]; flaeche('ToNase', [(-.3, 0), (0, .7), (.3, 0)], .4, eltern=e, ort=(0, -4.2, h + 2.9), mats=[mat('MDunkel', (.0015, .001, .002), rau=.9)])
     for s in (-1, 1):
@@ -318,7 +318,7 @@ def steintor(ort, b=11., h=30., dreh_z=0., licht_st=5000):
     l = licht('AREA', (0, 9, h * .45), licht_st, (.62, .25, 1), b * 1.6, ziel=(0, -20, 2), eltern=e); st = strahl('tor', (ort[0], ort[1] + 6, h * .5), (ort[0], ort[1] - 34, 1), b * .7, b * 1.9, (.60, .28, 1), .30); stm = bpy.data.materials['Strahl_tor']; em = next(n for n in stm.node_tree.nodes if n.type == 'MATH' and n.operation == 'MULTIPLY' and not n.inputs[1].is_linked and abs(n.inputs[1].default_value - .30) < 1e-4)
     def oeffne(x):
         for f, s in FL: f.rotation_euler = (0, 0, -s * 1.42 * x)
-        l.data.energy = licht_st * min(1, x * 1.6); em.inputs[1].default_value = .30 * min(1, x * 1.8); ru(.6 + 9 * min(1, x * 5))
+        l.data.energy = licht_st * min(1, x * 1.6); em.inputs[1].default_value = .30 * min(1, x * 1.8); ru(.4 + 2.4 * min(1, x * 5))
     oeffne(0); return oeffne
 
 
@@ -372,27 +372,27 @@ def thronsaal(schwerter=900, tor=True, flammen=True, frei_=()):
 
 
 # ------------------------------------------------------------ 9 Raum der Götter
-def himmelsraum(goetter=True, radius=40., gr=4.2):
-    """Endloser weißer Raum über den Wolken. Zwölf Throne im Kreis (Radius 40, Größe 4.2, Blick zur Mitte), elf Gestalten, der zwölfte Thron (winkel 0 = Norden, bei (0, 40)) ist dunkel, leer und mit schwarzen Ketten gefesselt.
+def himmelsraum(goetter=True, radius=50., gr=4.2):
+    """Endloser weißer Raum über den Wolken. Zwölf Throne im Kreis (Radius 50, Größe 4.2, Blick zur Mitte), elf Gestalten, der zwölfte Thron (winkel 0 = Norden, bei (0, 50)) ist dunkel, leer und mit schwarzen Ketten gefesselt.
     dict: goetter = [(Gott, Ort, Drehung)] in der Reihenfolge ab Thron 1 (im Uhrzeigersinn neben dem leeren), thron12 (Ort), ketten (Liste Kette), kettenbahn (Liste Punkte), inschrift (Objekte), riss (Risse auf der mittleren Kette: .pose(x))"""
     from .wesen import Gott
     from .menge import HALTUNG
     from .system import Risse
-    DUNST.update(farbe=(.86, .92, 1.0), dichte=.0030, start=40.); himmel('weiss'); M = boden('GoetterMarmor', (.62, .66, .74), (.84, .87, .92), .07, .18, .1, .25); G = mat('GoetterGold', (1, .64, .20), rau=.2, metall=1); walze('GoBoden', radius + 17, 1.2, n=120, ort=(0, 0, -.6), mats=[M]); [sockelring('GoRing', r, r + d, .05, .0, [G], n=120) for r, d in ((9, .3), (10, .12), (24, .25), (radius + 12, .5))]
-    for i in range(12): a = i * pi / 6; kasten('GoStr', (.35, 13.5, .05), 0, ort=(S(a) * 17, C(a) * 17, .02), dreh=(0, 0, -a), mats=[G if i else mat('GoSchwarz', (.01, .01, .012), rau=.3)])
+    DUNST.update(farbe=(.62, .76, .98), dichte=.0026, start=40.); himmel('weiss'); M = boden('GoetterMarmor', (.40, .46, .58), (.58, .64, .74), .07, .18, .1); G = mat('GoetterGold', (1, .64, .20), rau=.2, metall=1); walze('GoBoden', radius + 17, 1.2, n=120, ort=(0, 0, -.6), mats=[M]); [sockelring('GoRing', r, r + d, .05, .0, [G], n=120) for r, d in ((9, .3), (10, .12), (24, .25), (radius + 12, .5))]
+    for i in range(12): a = i * pi / 6; kasten('GoStr', (.35, 13.5, .05), 0, ort=(S(a) * 17.2, C(a) * 17.2, .02), dreh=(0, 0, -a), mats=[G if i else mat('GoSchwarz', (.01, .01, .012), rau=.3)])
     wolkenmeer(-26, 700); A = []; n12 = Vector((0, radius, 0)); z0 = .62 * gr
     for i in range(12):
-        a = i * pi / 6; o = Vector((S(a) * radius, C(a) * radius, z0)); d = -a; thron(o, d, gr, (.66, .69, .76) if i else (.022, .022, .028), (1, .64, .20) if i else (.16, .15, .17), dunkel=not i)
+        a = i * pi / 6; o = Vector((S(a) * radius, C(a) * radius, z0)); d = -a; thron(o, d, gr, (.48, .53, .64) if i else (.022, .022, .028), (1, .64, .20) if i else (.16, .15, .17), dunkel=not i)
         if i and goetter: g = Gott(i - 1); g.wurzel.scale = (gr,) * 3; h = dict(HALTUNG['sitzt']); h.update(armR=(-.75, .15, .22), armL=(-.75, -.15, -.22), ellR=.75, ellL=.75, huefte=(0, 0, -.58)); g.grund = dict(ort=o, drehung=d, **h); g.pose(**g.grund); g.stoff(i, 0, 0, .2); A.append((g, o, d))
     me_m = mat('Kette', (.014, .013, .018), rau=.35, metall=.9, korn=.25, korngroesse=6); q = gr; B = [[(x0 * q, radius - 1.05 * q, z0 + za * q), (.0, radius - 1.35 * q, z0 + (za + zb) / 2 * q - .0), (x1 * q, radius - 1.05 * q, z0 + zb * q)] for x0, x1, za, zb in ((-2.0, 2.0, 1.2, 5.2), (2.0, -2.0, 1.2, 5.2), (-2.0, 2.0, 3.1, 3.1), (-2.0, 2.0, 5.9, 2.3))]; B += [[(s * 2.0 * q, radius - .9 * q, z0 + 5.0 * q), (s * 3.3 * q, radius - 1.6 * q, z0 + 1.6 * q), (s * 4.0 * q, radius - 2.0 * q, z0 - .6 * q)] for s in (-1, 1)]; KE = [Kette(b, r=.92, d=.27, m=me_m) for b in B]
     T_ = mat('Inschrift', (.03, .03, .036), rau=.3, metall=.8); IL, ihell = leuchtregler('InschriftL', (.92, .95, 1), .0); I = [kasten('InPl', (6.4, .3, 4.0), .12, ort=(0, radius + 1.28 * q, z0 + 3.55 * q), mats=[T_])] + [schrift(t, g, TITEL, .03, ort=(0, radius + 1.28 * q - .18, z0 + 3.55 * q + z), dreh=(pi / 2, 0, 0), mats=[IL]) for t, g, z in (('KAEL', 1.5, 1.0), ('DER GOTT DER REALITÄT', .44, -.25), ('ADMINISTRATOR NULL', .50, -1.1))]
-    licht('SUN', (0, 0, 90), 2.6, (1, .95, .86), .08, ziel=(-40, 46, 0)); licht('SUN', (0, 0, 90), .9, (.62, .78, 1), .5, ziel=(40, -20, 20)); st = staub((0, 0, 14), (80, 80, 26), 260, .05, (1, .85, .5), 3.)
-    return dict(goetter=A, thron12=Vector((0, radius, z0)), ketten=KE, kettenbahn=B, inschrift=I, inschrift_hell=ihell, riss=Risse((0, radius - 1.52 * q, z0 + 3.1 * q), 3.2, 7, 5, (.75, .88, 1), 16, .07), staub=st)
+    licht('SUN', (0, 0, 90), 2.4, (1, .90, .74), .08, ziel=(-40, 46, 0)); licht('SUN', (0, 0, 90), .9, (.62, .78, 1), .5, ziel=(40, -20, 20)); st = staub((0, 0, 14), (80, 80, 26), 260, .05, (1, .85, .5), 3.)
+    return dict(goetter=A, thron12=Vector((0, radius, z0)), ketten=KE, kettenbahn=B, inschrift=I, inschrift_hell=ihell, riss=Risse((0, radius - 1.52 * q, z0 + 3.1 * q), 3.2, 7, 5, (.70, .86, 1), 3, .05), staub=st)
 
 
 def wolkenmeer(z=-20, gr=600, saat=2):
     """Weiße Wolkendecke aus Kugelhaufen, von oben gesehen endlos."""
-    rnd = random.Random(saat); m = mat('Wolke', (.92, .94, .98), rau=1, leucht=.18, leuchtfarbe=(.8, .88, 1)); kasten('WoB', (gr * 2, gr * 2, 1), 0, ort=(0, 0, z - 8), mats=[m]); N = []
+    rnd = random.Random(saat); m = mat('Wolke', (.92, .94, .98), rau=1, leucht=.08, leuchtfarbe=(.8, .88, 1)); kasten('WoB', (gr * 2, gr * 2, 1), 0, ort=(0, 0, z - 8), mats=[m]); N = []
     for i in range(4): o = brocken('WoN', (1, 1, .62), .48, i, .32, mats=[m]); su = o.modifiers.new('s', 'SUBSURF'); su.levels = 1; N.append(bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))); bpy.data.objects.remove(o)
     P = [[] for _ in N]
     for _ in range(620): a, r = rnd.uniform(0, 6.28), gr * rnd.random() ** .8 * .8 + 30; g = rnd.uniform(22, 60) * (.6 + r / gr); P[rnd.randrange(4)].append(Matrix.Translation((C(a) * r, S(a) * r, z - 6 + rnd.uniform(-4, 5))) @ Matrix.Rotation(rnd.uniform(0, 6.28), 4, 'Z') @ Matrix.Scale(g, 4))
