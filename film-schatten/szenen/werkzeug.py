@@ -29,6 +29,7 @@ def klein(name='NiloKlein', laterne=False, gr=.74):
 
 def ida(stern=True):
     f = Figur('Ida', 'ida', mantel=((.92, .46, .035), (1, .93, .72), (.50, .16, .02)), haar=('zopf', (.26, .075, .018)), saat=2)
+    for v in (-1, 1): kugel('Schleife', .185, eltern=f.haarhalter, ort=(v * .72, .01, .09), skal=(.75, 1, 1), n=14, mats=[mat('Schleife', (.75, .06, .05), rau=.5)])
     if stern:
         a = abzeichen('stern', f.rumpf, 1, mat('IdaGold', (1, .62, .12), rau=.25, metall=.9, leucht=.5), mat('AbzGrund', (.01, .012, .02), rau=.4)); a.location = (.62, -.60, 1.46); a.rotation_euler = (0, 0, 0); a.scale = (.72,) * 3
     return f

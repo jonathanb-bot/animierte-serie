@@ -123,11 +123,11 @@ def haare(art, farbe, eltern, saat=1):
             z = (.24 + rnd.uniform(-.02, .03)) if pony else unten + rnd.uniform(-.06, .05)
             r = .70 if pony else .76
             straehne(bm, rund(w, .07, .79), rund(w, .52, .84), rund(w, r + .03, .40), rund(w + rnd.uniform(-.04, .04), r - (.0 if pony else .03), z), rnd.uniform(.075, .11), .032, n=8, spitze=.25)
-        if art == 'zopf':
+        if art == 'zopf':      # geflochten: seitlich heraus, über den Kragen und vor der Schulter herunter
+            W = [(.66, .02, .10), (.84, -.02, .04), (1.00, -.08, -.08), (1.08, -.17, -.25), (1.08, -.30, -.42), (1.03, -.46, -.58), (.97, -.61, -.74), (.92, -.70, -.92), (.89, -.74, -1.10)]
             for s in (-1, 1):
-                for j in range(5):
-                    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=.17 - .018 * j, matrix=Matrix.Translation((s * (.72 + .03 * j), .05, -.18 - .22 * j)))
-                straehne(bm, V((s * .84, .05, -1.05)), V((s * .86, .05, -1.15)), V((s * .87, .05, -1.25)), V((s * .88, .05, -1.38)), .10, .08)
+                for j, (x, y, z) in enumerate(W): bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=.165 - .007 * j, matrix=Matrix.Translation((s * x, y, z)))
+                x, y, z = W[-1]; bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=6, radius=.085, matrix=Matrix.Translation((s * x, y, z - .13))); straehne(bm, V((s * x, y, z - .12)), V((s * x, y, z - .22)), V((s * (x - .01), y, z - .32)), V((s * (x - .02), y, z - .44)), .12, .09)
     elif art == 'dutt':
         for k in range(80):
             w = rnd.uniform(-math.pi, math.pi); z = .26 if abs(w) < 1 else -.22
