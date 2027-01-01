@@ -5,7 +5,8 @@ python ton/mischen.py --von 64 --bis 83     nur diese Sätze, nach ton/ausschnit
     --ziel datei.wav    andere Zieldatei          --spuren         Stimme, Musik, Geräusche zusätzlich einzeln (ton/spur-*.wav)
     --ohne stimme,musik,geraeusche                einzelne Spuren weglassen
     --platzhalter ordner    Ersatzstimme NNN.wav, solange ton/stimme/NNN.flac fehlt (sonst ein leises Summen)
-    --stimme-db 2.5     ein einziger fester Wert für alle Sätze, falls die Stimme insgesamt zu leise geliefert wird (normal: 0, Stimme bleibt unberührt)
+    --stimme-db 2.5     der eine feste Wert, um den alle Sätze gemeinsam lauter werden. Ohne Angabe: so viel wie für −16 LUFS nötig, höchstens bis die lauteste
+                        Stelle der Stimme an −1,9 dBTP stößt (sonst würde sie übersteuern, und begrenzt wird die Stimme nie)
 
 Die Stimme wird nur an ihre Stelle gelegt (und von 24 auf 48 kHz umgerechnet). Alles andere richtet sich nach ihr: Musik und Geräusche weichen aus,
 der Abstand wird pro Satz nachgemessen, und wo es zu laut würde, gehen nur Musik und Geräusche zurück."""
@@ -18,7 +19,7 @@ import soundfile as sf
 BEZUG = -16.        # für diese Stimmlautheit (LUFS) sind alle Pegel in plan.py und noten.py gedacht
 AUSWEICHEN = (8., 3.)       # dB, um die Musik / Geräusche unter der Stimme zurückgehen
 ABSTAND = (14., 12.)        # dB, die Musik / Geräusche in jedem Satz unter der Stimme liegen sollen. Was lauter wäre, wird zu 80 % zurückgenommen, so bleiben große Stellen größer
-DECKEL = db(-1.6)
+DECKEL = db(-1.15)
 CR = 100            # Regelkurven: Werte pro Sekunde
 
 
@@ -35,6 +36,11 @@ def stimme(u, ordner=None, nummern=None):
         else:
             s = e['sprich']; t = zeit(s); x = tief(geraeusche.saege(118 + 9 * np.sin(2.1 * t) + 6 * np.sin(5 * t)), 900) * (.35 + .65 * np.clip(np.sin(TAU * 4.3 * t), 0, 1)); S[nr] = sanft(x, .03, .06) * db(-17 - lufs(x)); art[nr] = 'summen'
     return S, art
+
+
+def fester_wert(S):
+    """Der eine Wert für alle Sätze: bis −16 LUFS, aber nie in die Übersteuerung."""
+    l = lufs(np.concatenate(list(S.values()))) + 3.01; s = 20 * np.log10(max(np.abs(sg.resample_poly(x, 4, 1)).max() for x in S.values())); return round(float(min(-16 - l, -1.9 - s)), 1)
 
 
 # ------------------------------------------------------------ Geräusche
@@ -73,7 +79,7 @@ def geraeuschspur(u, a, b, pool):
     for nr, an, dt, name, pegel, ort, raum, kw in plan.G:
         x = u.am(nr, an, dt); kw = dict(kw)
         if kw.pop('im_satz', 0) and x > u.am(nr, 'ende', .05): continue
-        if isinstance(kw.get('s'), tuple): kw['s'] = round(max(.2, u.am(*kw['s']) - x), 2)
+        kw = {k: round(max(.2, u.am(*v) - x), 2) if isinstance(v, tuple) else v for k, v in kw.items()}
         if a - 9 < x < b: A.append((x, pegel, ort, raum, (name, kw, None)))
     R = {}
     for (t, _, _, raum, _), x in zip(A, pool.map(_fertig, [(q[4], q[1], q[2]) for q in A], chunksize=6)): R.setdefault(raum, np.zeros((2, n_(b - a) + SR), np.float32)); legen(R[raum], x, t - a)
@@ -95,11 +101,11 @@ def auf_ton(k, n): return np.interp(np.arange(n) / SR, np.arange(len(k)) / CR, k
 def energie(x, n): e = (kgewicht(np.atleast_2d(x)) ** 2).sum(0); w = SR // CR; e = np.pad(e, (0, max(0, n * w - len(e))))[:n * w]; return e.reshape(n, w).mean(1)
 
 
-def mischen(u, von=None, bis=None, ordner=None, stimme_db=0., ohne=(), laut=print):
-    nummern = [e['nr'] for e in u.plan if (von or 0) <= e['nr'] <= (bis or 999)]; a = u.am(nummern[0]); b = u.am(nummern[-1], 'bis') + (1.2 if nummern[-1] == u.plan[-1]['nr'] and bis is None else 0); n = n_(b - a); t0 = time.time(); S, art = stimme(u, ordner); lv = lufs(np.concatenate(list(S.values()))) + 3.01 + stimme_db; S = {k: S[k] for k in nummern}; art = {k: art[k] for k in nummern}; V = np.zeros((2, n), np.float32)
+def mischen(u, von=None, bis=None, ordner=None, stimme_db=None, ohne=(), laut=print):
+    nummern = [e['nr'] for e in u.plan if (von or 0) <= e['nr'] <= (bis or 999)]; a = u.am(nummern[0]); b = u.am(nummern[-1], 'bis') + (1.2 if nummern[-1] == u.plan[-1]['nr'] and bis is None else 0); n = n_(b - a); t0 = time.time(); S, art = stimme(u, ordner); stimme_db = fester_wert(S) if stimme_db is None else stimme_db; lv = lufs(np.concatenate(list(S.values()))) + 3.01 + stimme_db; S = {k: S[k] for k in nummern}; art = {k: art[k] for k in nummern}; V = np.zeros((2, n), np.float32)
     for nr, x in S.items(): legen(V, np.stack([x, x]) * db(stimme_db) , u.am(nr) - a)
     versatz = lv - BEZUG      # Bezug ist immer die ganze Stimme, damit Ausschnitte genauso klingen wie der Film
-    laut('Stimme: %d Sätze (%s), %.1f LUFS, Spitze %.1f dBFS' % (len(S), ', '.join('%d %s' % (list(art.values()).count(k), k) for k in sorted(set(art.values()))), lv, 20 * np.log10(np.abs(V).max())))
+    laut('Stimme: fester Wert %+.1f dB für alle Sätze' % stimme_db); laut('Stimme: %d Sätze (%s), %.1f LUFS, Spitze %.1f dBFS' % (len(S), ', '.join('%d %s' % (list(art.values()).count(k), k) for k in sorted(set(art.values()))), lv, 20 * np.log10(np.abs(V).max())))
     with ProcessPoolExecutor(os.cpu_count()) as pool: M = musikspur(u, a, b, pool); laut('Musik fertig nach %.0f s' % (time.time() - t0)); G = geraeuschspur(u, a, b, pool); laut('Geräusche fertig nach %.0f s' % (time.time() - t0))
     M *= db(versatz); G *= db(versatz - 1.5); m = n * CR // SR + 1
     ev = energie(V, m); aktiv = (ev > max(1e-9, np.percentile(ev[ev > 1e-8], 60) * 10 ** -2.6)).astype(float) if ev.max() > 0 else np.zeros(m)
@@ -130,6 +136,6 @@ def aufraeumen(tage=14):
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('--von', type=int); p.add_argument('--bis', type=int); p.add_argument('--ziel'); p.add_argument('--spuren', action='store_true'); p.add_argument('--ohne', default=''); p.add_argument('--platzhalter'); p.add_argument('--stimme-db', type=float, default=0.); q = p.parse_args(); u = Uhr()
+    p = argparse.ArgumentParser(); p.add_argument('--von', type=int); p.add_argument('--bis', type=int); p.add_argument('--ziel'); p.add_argument('--spuren', action='store_true'); p.add_argument('--ohne', default=''); p.add_argument('--platzhalter'); p.add_argument('--stimme-db', type=float); q = p.parse_args(); u = Uhr()
     r = mischen(u, q.von, q.bis, q.platzhalter, q.stimme_db, q.ohne.split(',')); ziel = q.ziel or os.path.join(HIER, 'ausschnitt.wav' if q.von or q.bis else 'film.wav'); sf.write(ziel, r['ton'].T, SR, subtype='PCM_24'); print('%s  %.1f s' % (ziel, r['ton'].shape[1] / SR)); aufraeumen()
     if q.spuren: [sf.write(os.path.join(HIER, 'spur-%s.wav' % k), r[k].T, SR, subtype='PCM_24') for k in ('stimme', 'musik', 'geraeusche')]

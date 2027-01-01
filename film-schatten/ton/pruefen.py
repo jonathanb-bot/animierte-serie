@@ -8,7 +8,7 @@ def bericht(r, u):
     V, M, G, X, a = r['stimme'], r['musik'], r['geraeusche'], r['ton'], r['a']; n = X.shape[1]; m = n * CR // SR + 1; ok = True
     def zeile(gut, s): nonlocal ok; ok &= bool(gut); print(('ok     ' if gut else 'FEHLER ') + s)
     l = lufs(X); fein = max(np.abs(sg.resample_poly(X[:, i:i + 20 * SR], 4, 1, axis=1)).max() for i in range(0, n, 20 * SR)); zeile(20 * np.log10(fein) < -1, 'Spitze %.2f dBTP' % (20 * np.log10(fein))); zeile(abs(l + 16) < 1.5, 'Lautheit %.1f LUFS (Ziel −16), Stimme allein %.1f' % (l, lufs(V)))
-    if abs(l + 16) >= 1.5: print('       Die Stimme selbst liegt daneben. Ein fester Wert für alle Sätze würde es lösen: --stimme-db %.1f' % (-16 - l))
+    if abs(l + 16) >= 1.5: print('       Es fehlen %.1f dB. Mehr fester Wert geht nicht, ohne dass die lautesten Sätze der Stimme übersteuern' % (-16 - l))
     ev, em, eg = (energie(x, m) for x in (V, M, G)); D = []
     for e in u.plan:
         if e['nr'] in r['nummern']: i, j = int((e['von'] - a) * CR), int((e['von'] + e['sprich'] - a) * CR); D.append((e['nr'], *(10 * np.log10(max(1e-12, ev[i:j].mean()) / max(1e-12, x[i:j].mean())) for x in (em, eg, em + eg))))
@@ -49,4 +49,4 @@ def bilder(r, u, zeilen=6):
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('--von', type=int); p.add_argument('--bis', type=int); p.add_argument('--platzhalter'); p.add_argument('--stimme-db', type=float, default=0.); q = p.parse_args(); u = Uhr(); r = mischen(u, q.von, q.bis, q.platzhalter, q.stimme_db); ok, D = bericht(r, u); bilder(r, u); print('Bilder in ton/pruefung/'); sys.exit(0 if ok else 1)
+    p = argparse.ArgumentParser(); p.add_argument('--von', type=int); p.add_argument('--bis', type=int); p.add_argument('--platzhalter'); p.add_argument('--stimme-db', type=float); q = p.parse_args(); u = Uhr(); r = mischen(u, q.von, q.bis, q.platzhalter, q.stimme_db); ok, D = bericht(r, u); bilder(r, u); print('Bilder in ton/pruefung/'); sys.exit(0 if ok else 1)

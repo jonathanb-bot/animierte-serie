@@ -233,7 +233,7 @@ def s99(z):
     mu = [kugel('GlM', .032, eltern=g.kopf, ort=(x + .045, -.655, .80), n=10, mats=[leuchtmat('AugGlanzK', (.75, .88, 1), 6)]) for x in (-.235, .235)]
 
     def pose(t):
-        lebe(s, t, **P['locker']); s.kopf.rotation_euler = (.04, .05, -.06); s.mimik('offen', spr(s, t, .03, a - .2, 'strich', 'o')); welt(1 if t < a else .0); x = weich(t, b + .25, b + .85); hp(t, x); w = weich(t, c, c + .4)
+        lebe(s, t, **P['locker']); s.kopf.rotation_euler = (.04, .05, -.06); s.mimik('offen', spr(s, t, .03, a - .2, 'strich', 'o')); welt(1 if t < a else .0); x = weich(t, b + .08, b + .50); hp(t, x); w = weich(t, c, c + .4)
         l1.data.energy = 0 if t < b else 70; l2.data.energy = 0 if t < a else (34 if t < b else 40 + 90 * (t >= c)); l3.data.energy = 0 if t < c else 110; l5.data.energy = 0 if t < b else 45; l4.data.energy = 0 if t < b else 9 * x; n.wurzel.location.z = n.grund['ort'][2] - (90 if t < b else 0)
         if t < b: lebe(g, t, rumpf=(.35, 0, 0), kopf=(.45, 0, 0))
         else: schau(g, tuple(HP) if t < c + .55 else kopfort(n), .75 if t < c + .55 else .8); schau(n, kopfort(g), .8)
@@ -267,13 +267,13 @@ def s100(z):
 
 @szene(101)
 def s101(z):
-    a = z.bei('umgelegt') + .12; k, s, so = auf_dem_steg(0.6, .3); HO = Vector((-1.75, 29.85, 9.95)); e = hebel(tuple(HO), 0, 2.3); pr = k['projektor']; h = Lampenherz(600); k0 = a - .42; fu = E.Teilchen(tuple(HO + Vector((0, -.5, 1.6))), 60, k0 + .10, 7, 'funken', (1, .62, .20), 20, .12, (0, -.3, 1), .7, saat=3, dauer=1.0); fl = licht('POINT', tuple(HO + Vector((0, -1.0, 2))), 0, (1, .66, .3), .3); li = licht('AREA', (-5, 23, 14), 260, (1, .82, .60), 2.4, ziel=tuple(HO + Vector((0, 0, 2)))); bo = E.Teilchen((600, -.4, 0), 40, a + .30, 5, 'funken', (1, .80, .45), 22, .10, (0, -.4, .3), 1.0, schwer=2, saat=6, dauer=1.0)
+    a = min(z.bei('umgelegt') + .12, z.d - .80); k, s, so = auf_dem_steg(0.6, .3); HO = Vector((-1.75, 29.85, 9.95)); e = hebel(tuple(HO), 0, 2.3); pr = k['projektor']; h = Lampenherz(600); k0 = a - .42; fu = E.Teilchen(tuple(HO + Vector((0, -.5, 1.6))), 60, k0 + .10, 7, 'funken', (1, .62, .20), 20, .12, (0, -.3, 1), .7, saat=3, dauer=1.0); fl = licht('POINT', tuple(HO + Vector((0, -1.0, 2))), 0, (1, .66, .3), .3); li = licht('AREA', (-5, 23, 14), 260, (1, .82, .60), 2.4, ziel=tuple(HO + Vector((0, 0, 2)))); bo = E.Teilchen((600, -.4, 0), 40, a + .16, 5, 'funken', (1, .80, .45), 22, .10, (0, -.4, .3), 1.0, schwer=2, saat=6, dauer=1.0)
 
     def pose(t):
         w = misch(-.50 + .14 * weich(t, .1, .5) - .20 * weich(t, k0 - .35, k0 - .05), .50, raus(t, k0, k0 + .13)) + .05 * S((t - k0) * 60) * math.exp(-9 * max(0, t - k0)) * (t > k0); e.rotation_euler = (-w, 0, 0); b = HO + Vector((0, S(w) * 2.3, 1.3 + C(w) * 2.3)); lebe(s, t, wind=.5 * (t > k0), **P['locker'], rumpf=(.10 - .12 * weich(t, k0, k0 + .15), 0, -.28)); greif(s, 'R', b + Vector((.0, .06, .12))); schau(s, tuple(b) if t < k0 else (0, 20, 12), .8); s.mimik('offen' if t < k0 else 'froh', 'strich'); T = max(0, t - k0 - .05); fl.data.energy = 110 * math.exp(-7 * T) * (t > k0 + .05) * (.6 + .4 * S(t * 70)); fu.pose(t); pr.setze(.3 + .3 * weich(t, k0 + .1, a), .7)
-        q = weich(t, a + .12, a + .6); h.pose(t, .7 + 1.3 * q, .6, kruemm=q); bo.pose(t)
+        q = weich(t, a + .05, a + .38); h.pose(t, .7 + 1.3 * q, .6, kruemm=q); bo.pose(t)
     z.cam(0, tuple(HO + Vector((-1.9, -5.9, 5.0))), tuple(HO + Vector((.85, .2, 3.75))), tuple(HO + Vector((-1.5, -5.0, 4.8))), tuple(HO + Vector((.8, .2, 3.8))), linse=32, blende=1.3)
-    z.cam(a, 0, 0, linse=34, bahn=lambda x, t: (Vector((600.7 - .4 * x, -7.4 + 1.6 * x, .5)) + wackel(t, a + .2, .16), (600, 0, .05), 0))
+    z.cam(a, 0, 0, linse=34, bahn=lambda x, t: (Vector((600.7 - .4 * x, -7.4 + 1.6 * x, .5)) + wackel(t, a + .10, .16), (600, 0, .05), 0))
     return pose
 
 
@@ -315,6 +315,7 @@ def s102(z):
         for i, (f, r, w, g, p, s_) in enumerate(L_): w_ = w + t * (.55 + 2.0 * q * (1 - r * .5)) ; R_ = r * misch(1, .42, q); f.wurzel.location = (C(w_) * R_ * 13.2, -34.28 + .012 * i, 13 + S(w_) * R_ * 6.9); f.wurzel.scale = (s_ * g * misch(1, 1.25, q), g, g * misch(1, 1.25, q)); f.wurzel.rotation_euler = (0, .25 * S(t * 3 + p) + q * 2.2 * S(p * 7 + t * 1.2), 0); f.pose(t + p); f.wurzel.location.z -= 90 if v else 0
         u = t - a; st('atem', .6 * weich(u, 0, .5) + .15 * S(u * 6)); st('pfoteR', raus(u, .25, .75) + .05 * S(u * 9) + .22 * raus(u, 1.75, 1.95)); st('pfoteL', raus(u, .62, 1.10) + .05 * S(u * 8 + 1)); st('kopf', raus(u, .95, 1.6) * .92 + .05 * S(u * 11) + .30 * raus(u, 1.75, 1.95))
     z.cam(0, (3.0, -2.5, 8.3), (0, -34, 12.2), (1.5, -7.5, 8.4), (0, -34, 12.8), linse=27)
+    if a - m > 1.3: z.cam(m - .05, (-8.5, -14.5, 7.4), (-.5, -34, 12.6), (-6.0, -17.5, 8.0), (-.3, -34, 12.9), linse=29)
     z.cam(a, (9.5, -12.5, 8.6), (-.3, -34, 12.6), (6.5, -14.5, 9.2), (0, -34, 13.2), linse=28, kurve='weich')
     return pose
 
