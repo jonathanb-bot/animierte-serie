@@ -152,18 +152,18 @@ def v1(z):
 @szene(22)
 def v2(z):
     """Das Schwert zwischen zwei Fingern."""
-    K_ = Vector((0, -42, 0)); s = W.thronsaal(500, frei_=[(-9, -46, 9, 12)]); mi = mira(); mo = K_ + Vector((2.9, -4.4, 0)); grund(mi, ort=mo, drehung=pi + .2, **P['kniet']); k = kael(True); grund(k, ort=K_, drehung=pi + .25, **P['locker']); m = Malzar(); M_ = K_ + Vector((2.0, 17.5, 0)); grund(m, ort=M_, drehung=.1, beinL=-.5, knieL=.5, beinR=.35, knieR=.3, huefte=(0, 0, -.15), rumpf=(.36, 0, -.15)); ks = Koenigsschwert(); Fi = K_ + Vector((-1.0, 1.15, 6.9)); licht3(K_ + Vector((0, 0, 4.4)), .8, pi + .9, abstand=8); spot(K_ + Vector((-10, 4, 24)), K_ + Vector((1, 8, 7)), 16000, (.75, .62, 1), .8, 2); F = E.Teilchen(Fi, 46, .3, 13, groesse=.09, st=3)
+    K_ = Vector((0, -42, 0)); s = W.thronsaal(500, frei_=[(-9, -46, 9, 12)]); mi = mira(); mo = K_ + Vector((2.9, -4.4, 0)); grund(mi, ort=mo, drehung=pi + .2, **P['kniet']); k = kael(True); grund(k, ort=K_, drehung=pi + .25, **P['locker']); m = Malzar(); M_ = K_ + Vector((2.0, 17.5, 0)); grund(m, ort=M_, drehung=.1, beinL=-.5, knieL=.5, beinR=.35, knieR=.3, huefte=(0, 0, -.15), rumpf=(.36, 0, -.15)); ks = Koenigsschwert(); Fi = K_ + Vector((-1.95, .95, 5.75)); licht3(K_ + Vector((0, 0, 4.4)), .8, pi + .9, abstand=8); spot(K_ + Vector((-10, 4, 24)), K_ + Vector((1, 8, 7)), 16000, (.75, .62, 1), .8, 2); F = E.Teilchen(Fi, 46, .3, 13, groesse=.09, st=3)
     def pose(t):
-        s['flackern'](t); s['schwerter'].pose(t); lebe(m, t, armR=(-2.1, .1, .25), ellR=.25, armL=(-.5, -.5, -.5), ellL=.9); greif(m, 'R', K_ + Vector((-.6, 12.4, 12.4))); schwert_zu(ks, m, Fi + Vector((.0, -.35, -.06))); m.mimik(1.6, .5); lebe(k, t, wind=.5); k.hand('R', 'zwei'); greif(k, 'R', Fi + Vector((0, .05, -.5))); schau(k, mo + Vector((-3.5, 0, 4.5)), .75); k.mimik('genervt', 'strich'); lebe(mi, t, wind=.6, armR=(-1.2, .3, .5), armL=(-1.1, -.3, -.5), ellR=1.2, ellL=1.2); mi.mimik('weit', 'o'); F.pose(t)
+        s['flackern'](t); s['schwerter'].pose(t); lebe(m, t, armR=(-2.1, .1, .25), ellR=.25, armL=(-.5, -.5, -.5), ellL=.9); greif(m, 'R', K_ + Vector((-.6, 12.4, 12.4))); schwert_zu(ks, m, Fi); m.mimik(1.6, .5); lebe(k, t, wind=.5); k.hand('L', 'zwei'); greif(k, 'L', Fi + Vector((.02, -.06, -.52))); schau(k, mo + Vector((-5.5, 0, 4.5)), .8); k.mimik('genervt', 'strich'); lebe(mi, t, wind=.6, armR=(-1.2, .3, .5), armL=(-1.1, -.3, -.5), ellR=1.2, ellL=1.2); mi.mimik('weit', 'o'); F.pose(t)
     z.cam(0, K_ + Vector((-10.5, -6.0, 3.6)), K_ + Vector((.6, 4.4, 7.3)), linse=23); return pose
 
 
 @szene(23)
 def v3(z):
     """Alle Schwerter stehen still, eine Spitze vor Kaels Auge."""
-    s = W.thronsaal(700); K_ = s['kinder'] + Vector((0, 4, 0)); k = kael(); d = pi; grund(k, ort=K_, drehung=d, **P['taschen']); licht3(K_ + Vector((0, 0, 4.4)), .75, d, abstand=7); nah = objekt('Nah', schwertnetz('NahS', 4.4, .34)); nah.rotation_euler = (pi / 2 - .06, 0, .05)
+    s = W.thronsaal(700); K_ = s['kinder'] + Vector((0, 4, 0)); k = kael(); d = pi; grund(k, ort=K_, drehung=d, **P['taschen']); licht3(K_ + Vector((0, 0, 4.4)), .75, d, abstand=7); nah = objekt('Nah', schwertnetz('NahS', 4.4, .34)); nah.rotation_euler = (-pi / 2 + .10, 0, .10)
     def pose(t):
-        s['flackern'](t); s['schwerter'].pose(t, 1, 1, K_ + Vector((0, 0, 4.6)), 2.0, 12.); lebe(k, t); k.mimik('genervt', 'strich'); nah.location = K_ + Vector((-.22, .76, 4.74))
+        s['flackern'](t); s['schwerter'].pose(t, 1, 1, K_ + Vector((0, 0, 4.6)), 2.0, 12.); lebe(k, t); k.mimik('genervt', 'strich'); nah.location = K_ + Vector((.215, .74, 4.72))
     z.cam(0, rel(K_, d, 2.9, -5.2, 4.0), rel(K_, d, -.15, 0, 4.75), linse=31, blende=1.6, fokus=rel(K_, d, 0, -.6, 4.7)); return pose
 
 

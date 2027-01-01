@@ -1,0 +1,57 @@
+name: Film „NULL“ rendern (Bilder)
+
+# Startet, sobald sich film-null/hilfe/actions.json auf dem Film-Branch ändert (Auftrag: Sätze, Auflösung, Proben).
+# 18 Rechner gleichzeitig, 2 bleiben für die Posts frei. Ergebnis: Bilder als Artefakte bilder-0, bilder-1, …
+on:
+  push:
+    branches: [claude/film-null]
+    paths: [film-null/hilfe/actions.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      teile: ${{ steps.p.outputs.teile }}
+      anzahl: ${{ steps.p.outputs.anzahl }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: film-null
+      - id: p
+        run: cd film-null && python3 hilfe/aktion.py plan | tee -a "$GITHUB_OUTPUT"
+
+  bilder:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: film-null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender einrichten
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libxrandr2 libxinerama1 libxcursor1 libxt6 libgomp1 libgl1 libegl1 libice6
+          bash film-null/hilfe/einrichten.sh
+          ~/.film-schatten/bin/python -c "import bpy; print(bpy.app.version_string)"
+      - name: Rendern
+        run: cd film-null && ~/.film-schatten/bin/python hilfe/aktion.py ${{ matrix.teil }} ${{ needs.plan.outputs.anzahl }} 2>&1 | grep -vE "Saved:|WARNING|Fra:"; exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder-${{ matrix.teil }}
+          path: film-null/raus/bilder
+          retention-days: 14
