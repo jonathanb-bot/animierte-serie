@@ -133,6 +133,18 @@ def satz_rendern(e, ordner, breite=1280, proben=24, geraet='AUTO', wisch=6, meld
     return len(fehlt)
 
 
+def ablauf(e, ordner, takt=6, breite=320, proben=3, geraet='CPU', spalten=8):
+    """Bewegungsprüfung: jedes takt-te Bild eines Satzes klein gerendert und als Streifen gespeichert. Rote Linie = Schnitt, dazu die Zeit im Satz und das gesprochene Wort."""
+    from PIL import Image, ImageDraw
+    os.makedirs(ordner, exist_ok=True); z, pose = baue(e, breite=breite, hoehe=breite * 9 // 16, proben=proben, geraet=geraet); h = breite * 9 // 16; zeiten = sorted({i / FPS for i in range(0, e['bilder'], takt)} | {min(e['bilder'] - 1, math.ceil(ab * FPS)) / FPS for ab in z.schnitte()} | {(e['bilder'] - 1) / FPS})
+    im = Image.new('RGB', (spalten * breite, (len(zeiten) + spalten - 1) // spalten * (h + 16))); d = ImageDraw.Draw(im); k0 = -1; w = e['text'].split(); ws = e['worte'] or [0.] * len(w); tmp = os.path.join(ordner, 'tmp%d.png' % os.getpid())
+    for i, t in enumerate(zeiten):
+        _ein(z, pose, t, tmp, bild=i); p = (i % spalten * breite, i // spalten * (h + 16)); im.paste(Image.open(tmp), p); k = z.aktiv(t); wort = next((w[j] for j in range(len(w) - 1, -1, -1) if ws[j] <= t + .01), '') if e['worte'] and t <= e['sprich'] else ''
+        d.text((p[0] + 4, p[1] + h + 2), '%03d  %.2f s  E%d  %s' % (e['nr'], t, k, wort), fill=(255, 220, 90))
+        if k != k0: d.rectangle([p[0], p[1], p[0] + 3, p[1] + h], fill=(255, 40, 40)); k0 = k
+    os.remove(tmp); ziel = os.path.join(ordner, '%03d.jpg' % e['nr']); im.save(ziel, quality=88); return ziel
+
+
 def kontaktbogen(ordner, ziel, muster=None, spalten=4, breite=480):
     from PIL import Image, ImageDraw
     n = sorted(x for x in os.listdir(ordner) if x.endswith('.png') and (muster is None or muster(x))); h = breite * 9 // 16

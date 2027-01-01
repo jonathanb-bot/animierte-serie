@@ -5,6 +5,7 @@ python film.py messen [--breite 1920]               rendert ein paar Bilder und 
 python film.py rendern [1-149] [--breite 1280] [--proben 24] [--prozesse 2] [--teil 2/5] [--neu 64,70-72]
 python film.py schnitt [1-149] [--ziel raus/film.mp4] [--tonlos]
 python film.py alles                                rendern und danach schneiden
+python film.py ablauf 64-70 [--takt 6] [--prozesse 3]   Bewegungsprüfung: kleine Bildstreifen nach raus/ablauf/NNN.jpg
 
 Bilder liegen in raus/bilder/NNN/0000.jpg (ein Ordner pro Satz), der Ton kommt aus ton/film.wav (python ton/mischen.py)."""
 import argparse, glob, importlib, json, os, shutil, subprocess, sys, time
@@ -71,6 +72,20 @@ def rendern(a, plan):
     return 1 if schlecht else 0
 
 
+def ablauf(a, plan):
+    """Kleine Bildstreifen pro Satz, mehrere Sätze gleichzeitig."""
+    ziel = a.ordner if a.ordner != STANDARD else os.path.join(H, 'raus', 'ablauf')
+    if a.prozesse > 1:
+        L = [subprocess.Popen([sys.executable, os.path.abspath(__file__), 'ablauf', ','.join(str(e['nr']) for e in plan[i::a.prozesse]), '--takt', str(a.takt), '--breite', str(a.breite), '--proben', str(a.proben), '--ordner', ziel]) for i in range(a.prozesse) if plan[i::a.prozesse]]; return max(p.wait() for p in L)
+    regie = szenen_laden(); c = 0
+    for e in plan:
+        if e['nr'] not in regie.SZENEN: print('Satz %d hat noch keine Szene' % e['nr']); continue
+        t0 = time.time()
+        try: p = regie.ablauf(e, ziel, a.takt, min(a.breite, 480), min(a.proben, 8)); print('%s  %.0f s' % (p, time.time() - t0), flush=True)
+        except Exception: import traceback; c = 1; print('FEHLER in Satz %d: %s' % (e['nr'], traceback.format_exc()[-900:]), flush=True)
+    return c
+
+
 def messen(a, plan):
     regie = szenen_laden(); import tempfile; z = []; d = tempfile.mkdtemp()
     for nr in [n for n in (4, 37, 64, 78, 95) if n in regie.SZENEN]:
@@ -100,15 +115,18 @@ def schnitt(a, plan):
 
 
 if __name__ == '__main__':
-    q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q.add_argument('was', choices=('stand', 'messen', 'rendern', 'schnitt', 'alles')); q.add_argument('saetze', nargs='?')
-    for n, art, std in (('breite', int, 1280), ('proben', int, 24), ('prozesse', int, 1), ('wisch', int, 6), ('crf', int, 16), ('gross', int, 0)): q.add_argument('--' + n, type=art, default=std)
+    q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q.add_argument('was', choices=('stand', 'messen', 'ablauf', 'rendern', 'schnitt', 'alles')); q.add_argument('saetze', nargs='?')
+    for n, art, std in (('breite', int, 1280), ('proben', int, 24), ('prozesse', int, 1), ('wisch', int, 6), ('crf', int, 16), ('gross', int, 0), ('takt', int, 6)): q.add_argument('--' + n, type=art, default=std)
     for n, std in (('geraet', 'AUTO'), ('ordner', STANDARD), ('teil', ''), ('neu', ''), ('ziel', '')): q.add_argument('--' + n, default=std)
     for n in ('tonlos', 'kind'): q.add_argument('--' + n, action='store_true')
     a = q.parse_args(); plan = zeitplan()
+    if a.was == 'ablauf' and '--breite' not in sys.argv: a.breite = 320
+    if a.was == 'ablauf' and '--proben' not in sys.argv: a.proben = 3
     if a.saetze: w = set(nummern(a.saetze)); plan = [e for e in plan if e['nr'] in w]
     if a.teil: plan = teil(plan, a.teil)
     if a.was == 'stand':
         da = sum(fertig(a.ordner, e) for e in plan); n = sum(e['bilder'] for e in plan); print('%d von %d Bildern fertig (%.1f %%), Filmlänge %s' % (da, n, 100 * da / n, dauer(n / FPS))); sys.exit(0)
     if a.was == 'messen': sys.exit(messen(a, plan))
+    if a.was == 'ablauf': sys.exit(ablauf(a, plan))
     c = rendern(a, plan) if a.was in ('rendern', 'alles') else 0
     sys.exit(c or (schnitt(a, plan) if a.was in ('schnitt', 'alles') else 0))
