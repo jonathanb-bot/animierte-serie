@@ -11,7 +11,7 @@ from math import gcd
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, H)
 from drehtext import T
 
-ZAHL = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn', '11': 'elf', '12': 'zwölf', '31': 'einunddreißig', '147': 'hundertsiebenundvierzig', '4000': 'viertausend', '100': 'hundert', '600': 'sechshundert', '16': 'sechzehn', '12': 'zwölf', '20': 'zwanzig', '13': 'dreizehn', '30': 'dreißig', '1000': 'tausend', '2000': 'zweitausend'}
+ZAHL = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn', '11': 'elf', '12': 'zwölf', '31': 'einunddreißig', '147': 'hundertsiebenundvierzig', '4000': 'viertausend', '100': 'hundert', '600': 'sechshundert', '16': 'sechzehn', '3000': 'dreitausend', '10000': 'zehntausend', '16en': 'sechzehnten', '12': 'zwölf', '20': 'zwanzig', '13': 'dreizehn', '30': 'dreißig', '1000': 'tausend', '2000': 'zweitausend'}
 
 
 def norm(w):
@@ -90,12 +90,12 @@ def huelle(a, sr, bezug, rate=24):
 
 
 # Was die Lautschrift oder die Spracherkennung anders schreibt als der Drehtext
-GLEICH = [('ranges sss', 'ranges s'), ('essessess', 's'), ('sss', 's'), ('ssrang', 'srang'), ('essrang', 'srang'), ('effrang', 'frang'), ('f rang', 'frang'), ('s rang', 'srang'), ('rang eff', 'rang f'), ('rang ess', 'rang s'), ('dandschen', 'dungeon'), ('danschen', 'dungeon'), ('dangen', 'dungeon'), ('kaël', 'kael'), ('kaell', 'kael'), ('marcht', 'macht')]
+GLEICH = [('ranges sss', 'ranges s'), ('essessess', 's'), ('sss', 's'), ('ssrang', 'srang'), ('essrang', 'srang'), ('effrang', 'frang'), ('f rang', 'frang'), ('s rang', 'srang'), ('rang eff', 'rang f'), ('rang ess', 'rang s'), ('dandschen', 'dungeon'), ('danschen', 'dungeon'), ('dangen', 'dungeon'), ('kaël', 'kael'), ('kaell', 'kael'), ('marcht', 'macht'), ('sechzehn geburtstag', 'sechzehnten geburtstag'), ('nr sieben', 'nummer sieben'), ('ss rang', 'srang'), ('essrank', 'srang'), ('ssrang', 'srang')]
 
 
 def vergleich(t):
     t = re.sub(r'\b([A-Za-zÄÖÜäöü])-(?=\1)', '', t); t = ' '.join(norm(w) for w in t.replace('…', ' ').split())
-    t = re.sub(r'\b(kl|ka el|kah el|kahel|kaehl)\b', 'kael', t)
+    t = re.sub(r'\bk l\b', 'kl', t); t = re.sub(r'\b(kl|ka el|kah el|kahel|kaehl)\b', 'kael', t)
     for a, b in GLEICH: t = t.replace(a, b)
     return t.replace(' ', '')
 
