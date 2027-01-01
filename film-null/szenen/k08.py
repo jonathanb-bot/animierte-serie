@@ -197,7 +197,7 @@ def s806(z):
     z.nachher = lambda t: dict(blitz=.35 * max(0, 1 - abs(t - a) / .08), toenung=((1, .25, .2), .06 if t > a else 0))
     z.cam(0, (1.9, -21.4, 7.9), (0, -15.6, 8.5), (1.7, -20.8, 8.0), (0, -15.6, 8.6), linse=38, blende=2.4)
     z.cam(a, (0, 0, 0), (0, 0, 1), linse=20, w=2, schnell=True, bahn=erschuettert((-10.5, -35.5, 4.6), (.5, -15, 8.6), (-9.0, -33.5, 4.4), (.5, -15, 8.4), a, .5))
-    z.cam(b, *gesicht(KA, pi, -.9, 4.9), *gesicht(KA, pi, -.7, 4.3), linse=37, blende=1.5, w=1.5)
+    z.cam(b, *gesicht(KA, pi, -.9, 3.9), *gesicht(KA, pi, -.7, 3.5), linse=31, blende=1.5, w=1.5)
     z.cam(c, (4.6, -24.8, 5.2), (0, -14.8, 7.9), (4.0, -23.6, 5.4), (0, -14.8, 8.0), linse=27, w=2.5); return pose
 
 
@@ -265,7 +265,7 @@ def s812(z):
         hk = hk0 if t < b else hk1; zi = V((.030 * S(t * 47), .018 * S(t * 39 + 1), .030 * S(t * 53 + 2))); x = weich(t, 0, .5); h.pose(t, .35, 1.1, zug=.8, alarm=.7, m_=ringen(t, .6), k_=dict(rumpf=(.05, 0, 0))); greif(h.k, 'R', KA + V((.9, 1.5, 3.5)).lerp(hk, x) + zi, pol=(-1, .2, -.8)); h.k.hand('R', 'offen'); u = h.k.unterarm['R']; schau(h.k, KA + hk + V((0, 0, .5)), .9); h.k.mimik('weit' if t < b + .6 else 'angst', 'klein')
     z.nachher = lambda t: dict(saettigung=.85, toenung=((1, .25, .2), .06))
     z.cam(0, KA + V((-2.9, .1, 5.4)), KA + V((.1, 1.85, 4.2)), KA + V((-2.6, .2, 5.3)), KA + V((.1, 1.85, 4.25)), linse=34, blende=1.8, w=.6)
-    z.cam(b, rel(KA, pi, 1.2, -5.8, 4.9), rel(KA, pi, -.05, 0, 4.2), rel(KA, pi, .9, -5.0, 4.9), rel(KA, pi, -.05, 0, 4.25), linse=35, blende=1.3, w=.6, fokus=lambda x, t: (KA + hk1 + V((0, 0, .3))).lerp(KA + V((0, .6, 4.66)), weich(x, .25, .6))); return pose
+    z.cam(b, rel(KA, pi, 1.2, -4.4, 4.8), rel(KA, pi, -.05, 0, 4.2), rel(KA, pi, .9, -4.0, 4.8), rel(KA, pi, -.05, 0, 4.25), linse=28, blende=1.3, w=.6, fokus=lambda x, t: (KA + hk1 + V((0, 0, .3))).lerp(KA + V((0, .6, 4.66)), weich(x, .25, .6))); return pose
 
 
 # ------------------------------------------------------------ 813–816 Abschied
