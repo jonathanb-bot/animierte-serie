@@ -102,7 +102,7 @@ def stuecke(u):
         for b, d, x in ((0, 1.9, 79), (2, .9, 77), (3, 1.9, 75), (5, .9, 74), (6, .9, 75), (7, .9, 77), (8, .9, 79), (9, 2.8, 84), (12, 1.9, 80), (14, .9, 79), (15, 1.9, 77), (17, .9, 74), (18, 2.8, 75), (21, 2.8, 71)): s.n('o', k * 3 + b, d, x + 12, 68); s.n('v', k * 3 + b, d * 1.02, x, 50)
 
     s = st('unter_der_lampe', (33, 's1', -.05), (35, 0), 76, lufs=-26, hall=.42, raum='halle'); s.spur('c', 'celesta', 90, .2); s.spur('t', 'tremolo', 72); s.spur('k', 'kontrabass', 90)
-    a = u.am(33, 's1'); d = (u.am(33, 'ende') - a + .25) / 3; [s.ns('c', a + i * d - s.a, .8, (x, x + 6), 66 + 6 * i) for i, x in enumerate((75, 76, 77))]; s.n('t', 0, s.beat(34, 'ausgemacht', .1), (63, 64), 48); s.n('k', s.beat(33, 'Lampe'), 3, 27, 74)
+    a = u.am(33, 's1'); d = (u.am(33, 'bis') - a) / 3; [s.ns('c', a + i * d - s.a, .8, (x, x + 6), 66 + 6 * i) for i, x in enumerate((75, 76, 77))]; s.n('t', 0, s.beat(34, 'ausgemacht', .1), (63, 64), 48); s.n('k', s.beat(33, 'Lampe'), 3, 27, 74)
 
     s = st('pruefung', (35, 0), (37, 'nichts', -.06), 112, lufs=-22, hall=.34, raum='halle', hart=True)    # Zirkus der Erwartung, bricht vor „nichts“ ab
     h = 'F C/E Dm B Gm C C C'.split(); s.spur('b', 'tuba', 92, .2); s.spur('k', 'kontrabass', 100); s.spur('h', 'horn', 88, -.25); s.spur('t', 'trompete', 74, .25); s.spur('z', 'zupf', 96, -.2); s.spur('w', 'schlag', 90, .1); s.spur('s', 'tremolo', 90)

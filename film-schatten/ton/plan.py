@@ -6,6 +6,7 @@ Pegel ist die lauteste Zehntelsekunde in dB (die Stimme liegt dort bei etwa −1
 A = lambda nr, anker=0, dt=0.: (nr, anker, dt)
 
 # Zeitpunkte, die die Szenen selbst ausrechnen (gleiche Formeln wie in szenen/k09a.py, k11a.py, k12.py)
+HEBEL = ('min', ('umgelegt', .12), ('bis', -.80))                    # 101 Lampe flammt auf, der Hebel ruckt .42 s davor
 SCHNIPP = ('min', ('ausgeknipst', .08), ('bis', -1.15))             # 107 Fingerschnipp
 LECK = ('max', (0, 0), (('min', ('quer', -.93), ('bis', -3.10)), 0))      # 131 die Zunge setzt an
 BRICHT = ('max', (.45, 0), (('min', ('abgebrochen', .12), ('s1', -.80)), 0))      # 135 erstes Streichholz
@@ -32,7 +33,7 @@ GRUND = [
     (A(84), A(86), 'scheibenregen', -32, 'zimmer', {}), (A(84), A(86), 'summen', -42, 'zimmer', {}), (A(86), A(87, 's2'), 'regen', -24, 'aussen', dict(dicht=1.2)), (A(86), A(87, 's2'), 'wind', -31, 'aussen', dict(hoehe=480)), (A(87, 's3'), A(88), 'wind', -40, 'weite', dict(hoehe=220)),
     (A(88), A(90), 'raumton', -36, 'mine', dict(f=160)), (A(90, 'Kino', -.1), A(96), 'projektor', -38, 'kino', {}), (A(91), A(95), 'kinderschlaf', -40, 'kino', {}),
     # 8 Das Licht, das nie ausgeht
-    (A(96), A(98), 'projektor', -36, 'kino', {}), (A(96), A(97, 'war meine'), 'summen', -33, 'kino', dict(hell=.8)), (A(98, 's1'), A(99, 's2'), 'raumton', -36, 'mine', dict(f=130)), (A(100), A(101), 'projektor', -36, 'kino', {}), (A(101, 'umgelegt', -.3), A(104), 'projektor', -29, 'kino', dict(rate=30)), (A(101, 'umgelegt', -.3), A(104), 'grollen', -25, 'kino', dict(dunkel=90)),
+    (A(96), A(98), 'projektor', -36, 'kino', {}), (A(96), A(97, 'war meine'), 'summen', -33, 'kino', dict(hell=.8)), (A(98, 's1'), A(99, 's2'), 'raumton', -36, 'mine', dict(f=130)), (A(100), A(101), 'projektor', -36, 'kino', {}), (A(101, HEBEL, -.42), A(104), 'projektor', -29, 'kino', dict(rate=30)), (A(101, HEBEL, -.42), A(104), 'grollen', -25, 'kino', dict(dunkel=90)),
     # 9 Elf Sekunden
     (A(105), A(107), 'wind', -28, 'weite', dict(hoehe=300)), (A(107, SCHNIPP, .12), A(109, 's1'), 'wind', -34, 'weite', dict(hoehe=260)), 
     # 10 Die Nacht
@@ -106,7 +107,7 @@ G = [
     (96, 0, .1, 'grollen', -24, 0, 'kino', dict(s=3.)), (96, 's1', .0, 'wischer', -22, 0, 'kino', dict(s=1.6, tief_=160, hoch_=1200)), *[(96, 'Glühwürmchen', .2 + i * .5, 'klick', -27, .2 - .2 * i, 'nah', dict(f=1.9, im_satz=1)) for i in range(4)], (96, 'Glühwürmchen', 0, 'glitzern', -26, .1, 'nah', dict(s=1.2, dichte=9)), (97, 'war meine', -.12, 'tiefschlag', -17, 0, 'weite', dict(hoehe=.8)), (97, 'war meine', .6, 'klick', -29, 0, 'nah', dict(f=1.9)),
     (98, 's1', -.1, 'eimer', -32, .2, 'mine', dict(hoehe=1.5)), (98, 's1', -0.05, 'knarren', -19, 0, 'mine', dict(s=.5, tief_=.5)), (98, 's1', 0.2, 'donner', -11, 0, 'mine', dict(s=4., nah=.8)), *[(98, 's1', 0.25 + i * .19, 'holzstoss', -17 - i, (-.6, .5, -.2, .7, 0, -.8)[i], 'mine', dict(schwer=1.3)) for i in range(6)], *[(98, 's2', .2 + i * .22, 'kreide', -26, 0, 'mine', dict(s=.2)) for i in range(5)], (98, 's3', .1, 'einsaugen', -22, 0, 'mine', dict(s=.8)),
     (99, 0, .5, 'plopp', -27, .5, 'mine', dict(f=480)), (99, 's1', -.3, 'plopp', -29, -.5, 'mine', dict(f=430)), (99, 'mir die', .2, 'glitzern', -30, 0, 'weite', dict(s=1.2, dichte=7)), (100, 0, .2, 'atem', -29, 0, 'nah', {}), (100, 's1', 0, 'helligkeit', -25, 0, 'kino', dict(s=2.6)), (100, 's2', .2, 'flamme', -28, 0, 'nah', dict(s=1.6)), (100, 'Der größte', 0, 'tiefschlag', -18, 0, 'kino', dict(hoehe=.8)),
-    (101, 'umgelegt', -.32, 'hebel', -11, .1, 'kino', {}), (101, 'umgelegt', -.2, 'stromstoss', -17, 0, 'kino', {}), (101, 'umgelegt', -.1, 'zahnraeder', -20, .2, 'kino', dict(s=3., rate=6, ab=14)), (101, 'umgelegt', .12, 'lampe_an', -16, 0, 'kino', {}),
+    (101, HEBEL, -.42, 'hebel', -11, .1, 'kino', {}), (101, HEBEL, -.32, 'stromstoss', -17, 0, 'kino', {}), (101, HEBEL, -.22, 'zahnraeder', -20, .2, 'kino', dict(s=3., rate=6, ab=14)), (101, HEBEL, .0, 'lampe_an', -16, 0, 'kino', {}),
     (102, 0, .1, 'knurren', -24, -.5, 'kino', dict(s=1.2, f=70)), (102, 0, .5, 'kraehe', -27, .6, 'kino', dict(hoehe=.8, rufe=2)), (102, 0, .9, 'wal', -25, 0, 'kino', dict(s=2.5)), (102, 0, 1.4, 'baer', -22, .3, 'kino', {}), (102, 's1', .0, 'wachsen', -16, 0, 'kino', dict(s=1.6, tiefe=1.6)), (102, 's1', .3, 'knarren', -18, 0, 'kino', dict(s=1.6, tief_=.45)), (102, 's1', .8, 'stoff', -20, 0, 'kino', dict(s=1.)),
     (103, 0, -.05, 'tiefschlag', -12, 0, 'kino', dict(hoehe=.7)), (103, 0, 0, 'biest', -12, 0, 'kino', dict(s=2.8)), (103, 'Geweih', .1, 'geweih', -21, -.3, 'kino', {}), (103, 'Flügel', .1, 'luftstoss', -14, .2, 'kino', {}), (103, 'Flügel', .1, 'fluegel', -20, .3, 'kino', dict(s=1.4, rate=3)), (103, 'Maul', .1, 'bruellen', -14, 0, 'kino', dict(s=1.5, f=62, gross=2.)), *[(103, 's1', .2 + i * .13, 'plopp', -27, (-.7, .6, -.2, .8, -.5, .1, .4, -.9)[i], 'kino', dict(f=260 + 40 * (i % 3))) for i in range(8)], (103, 's2', .2, 'winseln', -23, -.3, 'kino', dict(s=1.1)), (103, 's2', .8, 'plopp', -23, .2, 'kino', dict(f=520)), (103, 's2', 1.1, 'winseln', -26, .3, 'kino', dict(s=.9)),
     # =================================================== 9 Elf Sekunden
