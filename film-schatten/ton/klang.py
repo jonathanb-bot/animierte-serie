@@ -123,13 +123,15 @@ import zeitplan as Z
 
 
 class Uhr:
-    """Filmsekunden aus dem Zeitplan. am(nr, anker, dt): anker = Wort im Satz ('Wolf', 'Ein#1' = zweites Vorkommen), 's2' = dritter Teilsatz, 'ende' = Sprechende, 'bis' = Satzende mit Pause, Zahl = Sekunde im Satz."""
+    """Filmsekunden aus dem Zeitplan. am(nr, anker, dt): anker = Wort im Satz ('Wolf', 'Ein#1' = zweites Vorkommen), 's2' = dritter Teilsatz, 'ende' = Sprechende, 'bis' = Satzende mit Pause, Zahl = Sekunde im Satz. Für Szenen, die mitrechnen: ('teil', .2) = Anteil der Satzlänge, ('min' | 'max', (anker, dt), (anker, dt) …) = frühester / spätester davon."""
     def __init__(u):
         u.plan = Z.zeitplan(); u.e = {e['nr']: e for e in u.plan}; u.laenge = u.plan[-1]['bis']
 
     def am(u, nr, anker=0, dt=0.):
         e = u.e[nr]
-        if isinstance(anker, (int, float)): x = anker
+        if isinstance(anker, tuple) and anker[0] == 'teil': x = anker[1] * (e['bis'] - e['von'])
+        elif isinstance(anker, tuple): x = (min if anker[0] == 'min' else max)(u.am(nr, *q) for q in anker[1:]) - e['von']
+        elif isinstance(anker, (int, float)): x = anker
         elif anker == 'ende': x = e['sprich']
         elif anker == 'bis': x = e['bis'] - e['von']
         elif anker[0] == 's' and anker[1:].isdigit(): i = int(anker[1:]); x = e['saetze'][i] if i < len(e['saetze']) else e['sprich']
