@@ -1,3 +1,80 @@
 Verbundene Konten: tiktok:storys4you.de1, instagram:sto.rys4you, tiktok:storys4you_eng (2. Zernio-Konto), youtube:storys4youytube (2. Zernio-Konto), youtube:storys4you_eng (3. Zernio-Konto), instagram:sory4you_eng (3. Zernio-Konto)
-quer-yt-q05: HTTP 200 {"success":true,"message":"Video metadata updated on youtube successfully","updatedFields":["thumbnailUrl"]}
-quer-yt-q06: HTTP 200 {"success":true,"message":"Video metadata updated on youtube successfully","updatedFields":["thumbnailUrl"]}
+alien-yt-kurz-07-2 (2026-11-04T02:30:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+mann-yt-kurz-05 (2026-11-05T00:30:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+mann-yt-kurz-06 (2026-11-05T02:30:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+taeglich-yt-s06-f01 (2026-11-18T19:49:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+taeglich-yt-s06-f10 (2026-11-19T19:37:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+taeglich-yt-s07-f09 (2026-11-21T16:44:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+taeglich-yt-s07-f10 (2026-11-21T18:25:00): {"status":"failed","plattform":"failed","fehler":"YouTube upload session initialization failed: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n"}
+taeglich-tiktok-b20 (2026-12-20T18:53:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7721446015219272999"}
+taeglich-yt-b20 (2026-12-20T17:21:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=5n0RklLSr_I"}
+taeglich-tiktok-en-b20 (2026-12-21T03:51:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7721584317952003361"}
+taeglich-insta-en-b20 (2026-12-20T19:14:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhLhefYh00j/"}
+taeglich-yt-en-b20 (2026-12-20T20:41:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=AGvD5RhOmTU"}
+quer-yt-q06 (2026-12-23T17:12:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=GeMzvXAEWko"}
+taeglich-tiktok-b21 (2026-12-22T18:40:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7722184829722184999"}
+taeglich-insta-b21 (2026-12-22T12:19:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhP7kGmiaiF/"}
+taeglich-yt-b21 (2026-12-22T13:59:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=2mcjzT_B_0c"}
+taeglich-tiktok-en-b21 (2026-12-23T03:17:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7722318027991059745"}
+taeglich-insta-en-b21 (2026-12-22T19:02:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhQp9IdOx1F/"}
+taeglich-yt-en-b21 (2026-12-22T20:00:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=rZhJbyiQjBI"}
+taeglich-tiktok-en-b22 (2026-12-24T03:53:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7722698242319732001"}
+taeglich-insta-en-b22 (2026-12-23T18:52:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhTNVHXtNIb/"}
+taeglich-yt-en-b22 (2026-12-23T20:08:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=dFKAUGx6Z5g"}
+taeglich-tiktok-b23 (2026-12-24T18:35:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7722925704458800423"}
+taeglich-insta-b23 (2026-12-24T12:04:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhVDb9yhhFd/"}
+taeglich-yt-b23 (2026-12-24T13:55:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=3DuYjggR7ZY"}
+taeglich-tiktok-b22 (2026-12-23T19:10:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7722563628028661025"}
+taeglich-insta-b22 (2026-12-23T11:53:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhSdYyuBEsP/"}
+taeglich-yt-b22 (2026-12-23T13:20:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=y99k6ABS-aw"}
+taeglich-tiktok-en-b23 (2026-12-25T03:15:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7723059636831604001"}
+taeglich-insta-en-b23 (2026-12-24T19:09:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhV0E3tt696/"}
+taeglich-yt-en-b23 (2026-12-24T20:23:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=LpF-OMR5SXg"}
+taeglich-tiktok-b24 (2026-12-25T18:33:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7723296273931013415"}
+taeglich-insta-b24 (2026-12-25T11:35:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhXk61YpPMz/"}
+taeglich-yt-b24 (2026-12-25T13:08:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=SvvCOWci0wY"}
+taeglich-tiktok-en-b24 (2026-12-26T03:07:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7723428659092131105"}
+taeglich-insta-en-b24 (2026-12-25T19:17:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhYZzIuBnsE/"}
+taeglich-yt-en-b24 (2026-12-25T20:39:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=rjzU6j9ZdIw"}
+taeglich-tiktok-b25 (2026-12-26T18:52:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7723672261034642727"}
+taeglich-insta-b25 (2026-12-26T12:11:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhaN05NOQOM/"}
+taeglich-yt-b25 (2026-12-26T11:03:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=jmZIWuWGaj8"}
+taeglich-tiktok-en-b25 (2026-12-27T03:10:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7723800563812437287"}
+taeglich-insta-en-b25 (2026-12-26T18:44:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/Dha60c9NVJJ/"}
+taeglich-yt-en-b25 (2026-12-26T20:42:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=18AcOh-gwvU"}
+taeglich-tiktok-b26 (2026-12-27T19:02:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7724046183097699617"}
+taeglich-insta-b26 (2026-12-27T12:26:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/Dhc0VrByjTa/"}
+taeglich-yt-b26 (2026-12-27T13:01:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=ordaINhzpMA"}
+taeglich-tiktok-b27 (2026-12-28T18:50:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7724413901454019879"}
+taeglich-insta-b27 (2026-12-28T11:50:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhfVBRGh8xz/"}
+taeglich-yt-b27 (2026-12-28T13:12:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=82rCo6FOaA0"}
+taeglich-tiktok-en-b27 (2026-12-29T03:50:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7724552973010980135"}
+taeglich-insta-en-b27 (2026-12-28T19:17:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhgILNuM7H4/"}
+taeglich-yt-en-b27 (2026-12-28T20:37:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=VDjt-xao4yg"}
+taeglich-tiktok-en-b26 (2026-12-28T03:03:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7724169862829837601"}
+taeglich-insta-en-b26 (2026-12-27T18:35:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/Dhdel10zqlQ/"}
+taeglich-yt-en-b26 (2026-12-27T20:52:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=ca5T97i80e0"}
+taeglich-tiktok-b28 (2026-12-29T18:55:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7724786277219912993"}
+taeglich-insta-b28 (2026-12-29T12:27:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/Dhh-DBlIOlC/"}
+taeglich-yt-b28 (2026-12-29T13:53:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=astcgIbnA1k"}
+taeglich-tiktok-en-b28 (2026-12-30T03:19:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7724916124508343585"}
+taeglich-insta-en-b28 (2026-12-29T18:35:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhioKOty_pV/"}
+taeglich-yt-en-b28 (2026-12-29T20:16:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=P_Ggrw2fUho"}
+taeglich-tiktok-b29 (2026-12-30T18:57:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7725157893556833569"}
+taeglich-insta-b29 (2026-12-30T11:49:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhkegY2NJqz/"}
+taeglich-yt-b29 (2026-12-30T13:42:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=Vrjt4VtWfQQ"}
+taeglich-tiktok-en-b29 (2026-12-31T03:07:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7725284085421116705"}
+taeglich-insta-en-b29 (2026-12-30T18:55:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhlPUweh64s/"}
+taeglich-yt-en-b29 (2026-12-30T20:35:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=LmTstnieDeg"}
+quer-yt-w01 (2026-12-27T09:30:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=QDuxtUaHbAI"}
+taeglich-tiktok-b30 (2026-12-31T19:24:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7725535934657203489"}
+taeglich-insta-b30 (2026-12-31T12:17:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhnGfw2hNnL/"}
+taeglich-yt-b30 (2026-12-31T13:57:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=RMoFnZiRP8Q"}
+taeglich-tiktok-en-b30 (2027-01-01T03:48:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you_eng/video/7725665776157461793"}
+taeglich-insta-en-b30 (2026-12-31T19:29:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/Dhn4A7Khb2r/"}
+taeglich-yt-en-b30 (2026-12-31T20:07:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=RKgiIOrr59E"}
+taeglich-insta-b31 (2027-01-01T11:37:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhpmvTBJtRP/"}
+taeglich-yt-b31 (2027-01-01T13:50:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=Q_NTq8GMIJI"}
+quer-yt-q07 (2026-12-31T11:16:00): {"status":"published","plattform":"published","url":"https://www.youtube.com/watch?v=YlP78iJ5JAo"}
+taeglich-tiktok-bau01 (2026-12-31T17:04:00): {"status":"published","plattform":"published","url":"https://www.tiktok.com/@storys4you.de1/video/7725499868579499303"}
+taeglich-insta-bau01 (2026-12-31T16:37:00): {"status":"published","plattform":"published","url":"https://www.instagram.com/reel/DhnkRmDPBlA/"}

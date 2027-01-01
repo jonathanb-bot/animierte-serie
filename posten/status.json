@@ -14043,7 +14043,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-20T07:14:02.076Z"
+  "am": "2026-12-20T07:14:02.076Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7721446015219272999"
+  }
  },
  "taeglich-insta-b20": {
   "ok": true,
@@ -14068,7 +14073,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-20T07:14:07.218Z"
+  "am": "2026-12-20T07:14:07.218Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=5n0RklLSr_I"
+  }
  },
  "taeglich-tiktok-en-b20": {
   "ok": true,
@@ -14078,7 +14088,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-20T07:35:50.469Z"
+  "am": "2026-12-20T07:35:50.469Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7721584317952003361"
+  }
  },
  "taeglich-insta-en-b20": {
   "ok": true,
@@ -14088,7 +14103,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-20T07:35:52.938Z"
+  "am": "2026-12-20T07:35:52.938Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhLhefYh00j/"
+  }
  },
  "taeglich-yt-en-b20": {
   "ok": true,
@@ -14098,7 +14118,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-20T07:35:55.379Z"
+  "am": "2026-12-20T07:35:55.379Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=AGvD5RhOmTU"
+  }
  },
  "quer-yt-q05": {
   "ok": true,
@@ -14124,7 +14149,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-22T07:28:50.783Z"
+  "am": "2026-12-22T07:28:50.783Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7722184829722184999"
+  }
  },
  "taeglich-insta-b21": {
   "ok": true,
@@ -14134,7 +14164,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-22T07:28:53.006Z"
+  "am": "2026-12-22T07:28:53.006Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhP7kGmiaiF/"
+  }
  },
  "taeglich-yt-b21": {
   "ok": true,
@@ -14144,7 +14179,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-22T07:28:55.285Z"
+  "am": "2026-12-22T07:28:55.285Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=2mcjzT_B_0c"
+  }
  },
  "taeglich-tiktok-en-b21": {
   "ok": true,
@@ -14154,7 +14194,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-22T07:38:51.988Z"
+  "am": "2026-12-22T07:38:51.988Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7722318027991059745"
+  }
  },
  "taeglich-insta-en-b21": {
   "ok": true,
@@ -14164,7 +14209,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-22T07:38:55.590Z"
+  "am": "2026-12-22T07:38:55.590Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhQp9IdOx1F/"
+  }
  },
  "taeglich-yt-en-b21": {
   "ok": true,
@@ -14174,7 +14224,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-22T07:39:01.712Z"
+  "am": "2026-12-22T07:39:01.712Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=rZhJbyiQjBI"
+  }
  },
  "taeglich-tiktok-en-b22": {
   "ok": true,
@@ -14185,7 +14240,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:35:12.376Z"
+  "am": "2026-12-23T03:35:12.376Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7722698242319732001"
+  }
  },
  "taeglich-insta-en-b22": {
   "ok": true,
@@ -14196,7 +14256,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:35:16.696Z"
+  "am": "2026-12-23T03:35:16.696Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhTNVHXtNIb/"
+  }
  },
  "taeglich-yt-en-b22": {
   "ok": true,
@@ -14207,7 +14272,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:35:19.401Z"
+  "am": "2026-12-23T03:35:19.401Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=dFKAUGx6Z5g"
+  }
  },
  "taeglich-tiktok-b23": {
   "ok": true,
@@ -14218,7 +14288,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T03:35:24.473Z"
+  "am": "2026-12-23T03:35:24.473Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7722925704458800423"
+  }
  },
  "taeglich-insta-b23": {
   "ok": true,
@@ -14229,7 +14304,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T03:35:27.161Z"
+  "am": "2026-12-23T03:35:27.161Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhVDb9yhhFd/"
+  }
  },
  "taeglich-yt-b23": {
   "ok": true,
@@ -14240,7 +14320,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T03:35:30.328Z"
+  "am": "2026-12-23T03:35:30.328Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=3DuYjggR7ZY"
+  }
  },
  "taeglich-tiktok-b22": {
   "ok": true,
@@ -14251,7 +14336,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T03:35:34.764Z"
+  "am": "2026-12-23T03:35:34.764Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7722563628028661025"
+  }
  },
  "taeglich-insta-b22": {
   "ok": true,
@@ -14262,7 +14352,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T03:35:37.978Z"
+  "am": "2026-12-23T03:35:37.978Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhSdYyuBEsP/"
+  }
  },
  "taeglich-yt-b22": {
   "ok": true,
@@ -14273,7 +14368,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T03:35:40.716Z"
+  "am": "2026-12-23T03:35:40.716Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=y99k6ABS-aw"
+  }
  },
  "taeglich-tiktok-en-b23": {
   "ok": true,
@@ -14283,7 +14383,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:35:45.682Z"
+  "am": "2026-12-23T03:35:45.682Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7723059636831604001"
+  }
  },
  "taeglich-insta-en-b23": {
   "ok": true,
@@ -14293,7 +14398,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:35:48.287Z"
+  "am": "2026-12-23T03:35:48.287Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhV0E3tt696/"
+  }
  },
  "taeglich-yt-en-b23": {
   "ok": true,
@@ -14303,7 +14413,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:35:52.222Z"
+  "am": "2026-12-23T03:35:52.222Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=LpF-OMR5SXg"
+  }
  },
  "taeglich-tiktok-b24": {
   "ok": true,
@@ -14313,7 +14428,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T03:35:56.709Z"
+  "am": "2026-12-23T03:35:56.709Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7723296273931013415"
+  }
  },
  "taeglich-insta-b24": {
   "ok": true,
@@ -14323,7 +14443,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T03:35:59.139Z"
+  "am": "2026-12-23T03:35:59.139Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhXk61YpPMz/"
+  }
  },
  "taeglich-yt-b24": {
   "ok": true,
@@ -14333,7 +14458,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T03:36:03.233Z"
+  "am": "2026-12-23T03:36:03.233Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=SvvCOWci0wY"
+  }
  },
  "taeglich-tiktok-en-b24": {
   "ok": true,
@@ -14343,7 +14473,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:36:07.723Z"
+  "am": "2026-12-23T03:36:07.723Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7723428659092131105"
+  }
  },
  "taeglich-insta-en-b24": {
   "ok": true,
@@ -14353,7 +14488,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:36:10.240Z"
+  "am": "2026-12-23T03:36:10.240Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhYZzIuBnsE/"
+  }
  },
  "taeglich-yt-en-b24": {
   "ok": true,
@@ -14363,7 +14503,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:36:12.607Z"
+  "am": "2026-12-23T03:36:12.607Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=rjzU6j9ZdIw"
+  }
  },
  "taeglich-tiktok-b25": {
   "ok": true,
@@ -14373,7 +14518,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T03:36:17.540Z"
+  "am": "2026-12-23T03:36:17.540Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7723672261034642727"
+  }
  },
  "taeglich-insta-b25": {
   "ok": true,
@@ -14383,7 +14533,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T03:36:20.089Z"
+  "am": "2026-12-23T03:36:20.089Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhaN05NOQOM/"
+  }
  },
  "taeglich-yt-b25": {
   "ok": true,
@@ -14393,7 +14548,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T03:36:22.913Z"
+  "am": "2026-12-23T03:36:22.913Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=jmZIWuWGaj8"
+  }
  },
  "taeglich-tiktok-en-b25": {
   "ok": true,
@@ -14403,7 +14563,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:36:28.044Z"
+  "am": "2026-12-23T03:36:28.044Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7723800563812437287"
+  }
  },
  "taeglich-insta-en-b25": {
   "ok": true,
@@ -14413,7 +14578,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:36:30.716Z"
+  "am": "2026-12-23T03:36:30.716Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/Dha60c9NVJJ/"
+  }
  },
  "taeglich-yt-en-b25": {
   "ok": true,
@@ -14423,7 +14593,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T03:36:33.622Z"
+  "am": "2026-12-23T03:36:33.622Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=18AcOh-gwvU"
+  }
  },
  "quer-yt-q06": {
   "ok": true,
@@ -14435,7 +14610,12 @@
   "konto": "storys4youytube",
   "http": 201,
   "am": "2026-12-23T04:57:09.550Z",
-  "thumbnailGesetzt": "2026-12-23T16:29:30.853Z"
+  "thumbnailGesetzt": "2026-12-23T16:29:30.853Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=GeMzvXAEWko"
+  }
  },
  "taeglich-tiktok-b26": {
   "ok": true,
@@ -14445,7 +14625,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T09:51:25.401Z"
+  "am": "2026-12-23T09:51:25.401Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7724046183097699617"
+  }
  },
  "taeglich-insta-b26": {
   "ok": true,
@@ -14455,7 +14640,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T09:51:28.969Z"
+  "am": "2026-12-23T09:51:28.969Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/Dhc0VrByjTa/"
+  }
  },
  "taeglich-yt-b26": {
   "ok": true,
@@ -14465,7 +14655,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T09:51:31.218Z"
+  "am": "2026-12-23T09:51:31.218Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=ordaINhzpMA"
+  }
  },
  "taeglich-tiktok-en-b27": {
   "ok": true,
@@ -14475,7 +14670,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:00:08.826Z"
+  "am": "2026-12-23T10:00:08.826Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7724552973010980135"
+  }
  },
  "taeglich-insta-en-b27": {
   "ok": true,
@@ -14485,7 +14685,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:00:15.726Z"
+  "am": "2026-12-23T10:00:15.726Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhgILNuM7H4/"
+  }
  },
  "taeglich-yt-en-b27": {
   "ok": true,
@@ -14495,7 +14700,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:00:19.234Z"
+  "am": "2026-12-23T10:00:19.234Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=VDjt-xao4yg"
+  }
  },
  "taeglich-tiktok-en-b26": {
   "ok": true,
@@ -14505,7 +14715,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:03:28.625Z"
+  "am": "2026-12-23T10:03:28.625Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7724169862829837601"
+  }
  },
  "taeglich-insta-en-b26": {
   "ok": true,
@@ -14515,7 +14730,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:03:32.649Z"
+  "am": "2026-12-23T10:03:32.649Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/Dhdel10zqlQ/"
+  }
  },
  "taeglich-yt-en-b26": {
   "ok": true,
@@ -14525,7 +14745,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:03:34.898Z"
+  "am": "2026-12-23T10:03:34.898Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=ca5T97i80e0"
+  }
  },
  "taeglich-tiktok-en-b28": {
   "ok": true,
@@ -14535,7 +14760,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:29:12.580Z"
+  "am": "2026-12-23T10:29:12.580Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7724916124508343585"
+  }
  },
  "taeglich-insta-en-b28": {
   "ok": true,
@@ -14545,7 +14775,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:29:14.713Z"
+  "am": "2026-12-23T10:29:14.713Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhioKOty_pV/"
+  }
  },
  "taeglich-yt-en-b28": {
   "ok": true,
@@ -14555,7 +14790,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-23T10:29:16.896Z"
+  "am": "2026-12-23T10:29:16.896Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=P_Ggrw2fUho"
+  }
  },
  "taeglich-tiktok-b27": {
   "ok": true,
@@ -14566,7 +14806,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T12:09:47.267Z"
+  "am": "2026-12-23T12:09:47.267Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7724413901454019879"
+  }
  },
  "taeglich-insta-b27": {
   "ok": true,
@@ -14577,7 +14822,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T12:09:49.868Z"
+  "am": "2026-12-23T12:09:49.868Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhfVBRGh8xz/"
+  }
  },
  "taeglich-yt-b27": {
   "ok": true,
@@ -14588,7 +14838,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T12:09:52.449Z"
+  "am": "2026-12-23T12:09:52.449Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=82rCo6FOaA0"
+  }
  },
  "taeglich-tiktok-b28": {
   "ok": true,
@@ -14599,7 +14854,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-23T12:09:57.599Z"
+  "am": "2026-12-23T12:09:57.599Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7724786277219912993"
+  }
  },
  "taeglich-insta-b28": {
   "ok": true,
@@ -14610,7 +14870,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-23T12:10:00.077Z"
+  "am": "2026-12-23T12:10:00.077Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/Dhh-DBlIOlC/"
+  }
  },
  "taeglich-yt-b28": {
   "ok": true,
@@ -14621,7 +14886,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-23T12:10:03.375Z"
+  "am": "2026-12-23T12:10:03.375Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=astcgIbnA1k"
+  }
  },
  "taeglich-tiktok-b29": {
   "ok": true,
@@ -14631,7 +14901,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-24T09:25:46.774Z"
+  "am": "2026-12-24T09:25:46.774Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7725157893556833569"
+  }
  },
  "taeglich-insta-b29": {
   "ok": true,
@@ -14641,7 +14916,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-24T09:25:49.036Z"
+  "am": "2026-12-24T09:25:49.036Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhkegY2NJqz/"
+  }
  },
  "taeglich-yt-b29": {
   "ok": true,
@@ -14651,7 +14931,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-24T09:25:51.315Z"
+  "am": "2026-12-24T09:25:51.315Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=Vrjt4VtWfQQ"
+  }
  },
  "taeglich-tiktok-en-b29": {
   "ok": true,
@@ -14661,7 +14946,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-24T09:25:56.762Z"
+  "am": "2026-12-24T09:25:56.762Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7725284085421116705"
+  }
  },
  "taeglich-insta-en-b29": {
   "ok": true,
@@ -14671,7 +14961,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-24T09:25:59.103Z"
+  "am": "2026-12-24T09:25:59.103Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhlPUweh64s/"
+  }
  },
  "taeglich-yt-en-b29": {
   "ok": true,
@@ -14681,7 +14976,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-24T09:26:01.767Z"
+  "am": "2026-12-24T09:26:01.767Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=LmTstnieDeg"
+  }
  },
  "quer-yt-w01": {
   "ok": true,
@@ -14691,7 +14991,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-24T15:33:25.367Z"
+  "am": "2026-12-24T15:33:25.367Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=QDuxtUaHbAI"
+  }
  },
  "taeglich-tiktok-b30": {
   "ok": true,
@@ -14701,7 +15006,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-25T09:09:10.375Z"
+  "am": "2026-12-25T09:09:10.375Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7725535934657203489"
+  }
  },
  "taeglich-insta-b30": {
   "ok": true,
@@ -14711,7 +15021,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-25T09:09:12.637Z"
+  "am": "2026-12-25T09:09:12.637Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhnGfw2hNnL/"
+  }
  },
  "taeglich-yt-b30": {
   "ok": true,
@@ -14721,7 +15036,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-25T09:09:14.877Z"
+  "am": "2026-12-25T09:09:14.877Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=RMoFnZiRP8Q"
+  }
  },
  "taeglich-tiktok-en-b30": {
   "ok": true,
@@ -14731,7 +15051,12 @@
   "k": 1,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-25T09:10:45.965Z"
+  "am": "2026-12-25T09:10:45.965Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you_eng/video/7725665776157461793"
+  }
  },
  "taeglich-insta-en-b30": {
   "ok": true,
@@ -14741,7 +15066,12 @@
   "k": 2,
   "konto": "sory4you_eng",
   "http": 201,
-  "am": "2026-12-25T09:10:48.336Z"
+  "am": "2026-12-25T09:10:48.336Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/Dhn4A7Khb2r/"
+  }
  },
  "taeglich-yt-en-b30": {
   "ok": true,
@@ -14751,7 +15081,12 @@
   "k": 2,
   "konto": "storys4you_eng",
   "http": 201,
-  "am": "2026-12-25T09:10:58.722Z"
+  "am": "2026-12-25T09:10:58.722Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=RKgiIOrr59E"
+  }
  },
  "taeglich-tiktok-b31": {
   "ok": true,
@@ -14771,7 +15106,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-26T09:03:57.538Z"
+  "am": "2026-12-26T09:03:57.538Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhpmvTBJtRP/"
+  }
  },
  "taeglich-yt-b31": {
   "ok": true,
@@ -14781,7 +15121,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-26T09:03:59.943Z"
+  "am": "2026-12-26T09:03:59.943Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=Q_NTq8GMIJI"
+  }
  },
  "taeglich-tiktok-en-b31": {
   "ok": true,
@@ -14881,7 +15226,12 @@
   "k": 1,
   "konto": "storys4youytube",
   "http": 201,
-  "am": "2026-12-29T20:31:35.902Z"
+  "am": "2026-12-29T20:31:35.902Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.youtube.com/watch?v=YlP78iJ5JAo"
+  }
  },
  "taeglich-tiktok-bau01": {
   "ok": true,
@@ -14891,7 +15241,12 @@
   "k": 0,
   "konto": "storys4you.de1",
   "http": 201,
-  "am": "2026-12-30T01:31:23.029Z"
+  "am": "2026-12-30T01:31:23.029Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.tiktok.com/@storys4you.de1/video/7725499868579499303"
+  }
  },
  "taeglich-insta-bau01": {
   "ok": true,
@@ -14901,7 +15256,12 @@
   "k": 0,
   "konto": "sto.rys4you",
   "http": 201,
-  "am": "2026-12-30T01:31:25.439Z"
+  "am": "2026-12-30T01:31:25.439Z",
+  "ergebnis": {
+   "status": "published",
+   "plattform": "published",
+   "url": "https://www.instagram.com/reel/DhnkRmDPBlA/"
+  }
  },
  "taeglich-tiktok-bau02": {
   "ok": true,
