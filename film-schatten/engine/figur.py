@@ -361,4 +361,4 @@ class Figur:
                     huefte=(0, 0, abs(math.cos(p)) * .10 - .05), rumpf=(.05, 0, a * .06))
 
     def blinzeln(s, t):
-        return 'zu' if (t * .37 + hash(s.name) % 7 * .13) % 1 < .045 else 'offen'
+        return 'zu' if (t * .37 + sum(map(ord, s.name)) % 7 * .13) % 1 < .045 else 'offen'
