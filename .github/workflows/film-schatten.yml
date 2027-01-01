@@ -1,7 +1,7 @@
 name: Film „Ich habe KEINEN Schatten“ rendern (Bilder)
 
 # Startet, sobald sich film-schatten/hilfe/actions.json auf dem Film-Branch ändert (Auftrag: Sätze, Auflösung, Proben).
-# 16 Rechner gleichzeitig, damit für die Posts immer Rechner frei bleiben. Ergebnis: Bilder als Artefakte bilder-0 … bilder-15.
+# 18 Rechner gleichzeitig, 2 bleiben für die Posts frei. Ergebnis: Bilder als Artefakte bilder-0, bilder-1, …
 on:
   push:
     branches: [claude/dreamy-euler-wfn7hg]
@@ -11,14 +11,28 @@ permissions:
   contents: read
 
 jobs:
-  bilder:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    outputs:
+      teile: ${{ steps.p.outputs.teile }}
+      anzahl: ${{ steps.p.outputs.anzahl }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: film-schatten
+      - id: p
+        run: cd film-schatten && python3 hilfe/aktion.py plan | tee -a "$GITHUB_OUTPUT"
+
+  bilder:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 18
       matrix:
-        teil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        teil: ${{ fromJSON(needs.plan.outputs.teile) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,10 +48,10 @@ jobs:
           bash film-schatten/hilfe/einrichten.sh
           ~/.film-schatten/bin/python -c "import bpy; print(bpy.app.version_string)"
       - name: Rendern
-        run: cd film-schatten && ~/.film-schatten/bin/python hilfe/aktion.py ${{ matrix.teil }} 16 2>&1 | grep -vE "Saved:|WARNING|Fra:"; exit ${PIPESTATUS[0]}
+        run: cd film-schatten && ~/.film-schatten/bin/python hilfe/aktion.py ${{ matrix.teil }} ${{ needs.plan.outputs.anzahl }} 2>&1 | grep -vE "Saved:|WARNING|Fra:"; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bilder-${{ matrix.teil }}
           path: film-schatten/raus/bilder
-          retention-days: 7
+          retention-days: 14

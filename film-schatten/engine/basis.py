@@ -25,12 +25,13 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     c = sc.cycles
     c.samples = proben
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.03
+    c.adaptive_threshold = 0.05
+    c.light_sampling_threshold = 0.05
     c.use_denoising = True
-    c.denoiser = 'OPENIMAGEDENOISE'
+    c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'
     try: c.denoising_use_gpu = geraet != 'CPU'
     except AttributeError: pass
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 5, 2, 3
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 3, 1, 2   # gemessen 1.1.2027: kein sichtbarer Unterschied, fast halbe Rechenzeit
     c.transparent_max_bounces, c.transmission_bounces = 64, 3
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 4
