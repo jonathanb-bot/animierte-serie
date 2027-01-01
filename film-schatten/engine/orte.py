@@ -96,7 +96,7 @@ def speisesaal(nacht=True, lebendig=(), hell=None):
     for r in range(2):
         for i in range(16 - r):
             o = (-hb + .22, -2.6 + i * 4.0 + r * 2.0, 4.9 + r * 3.9); tier = seq[(i * (1 + 2 * r) + r * 3) % 16] if not (r == 0 and i in (3, 4, 5)) else ('wal', 'hirsch', 'drache')[i - 3]
-            e, f = rahmen(o, 3.0, 3.0, math.pi / 2, tier, lebendig=(r, i) in lebendig or lebendig == 'alle', hell=.10 if nacht else .04); bilder.append((e, f, o))
+            e, f = rahmen(o, 3.0, 3.0, math.pi / 2, tier, lebendig=lebendig == 'alle' or (r, i) in lebendig, hell=.10 if nacht else .04); bilder.append((e, f, o))
     for k in range(5): tisch((3.6, 4 + k * 12, 0), 8.5, 2.6).rotation_euler = (0, 0, math.pi / 2)
     for k in range(6):
         y = 1 + k * 11; schiffslaterne((1.5, y, 10.6), 1.2, licht_an=not nacht, st=300)

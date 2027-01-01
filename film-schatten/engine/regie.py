@@ -1,6 +1,6 @@
 """Regie: Zeitplan nach der Stimme, Kameraeinstellungen mit Schnitten, Rendern Bild für Bild."""
 import json, math, os, sys, time, traceback
-import bpy
+import bpy, numpy as np
 from mathutils import Vector
 from .basis import *
 from . import basis as B, nach
@@ -21,7 +21,7 @@ def szene(*nummern, **opt):
 
 
 # ------------------------------------------------------------ Zeitplan
-from zeitplan import zeitplan, satzzeiten, bei as _bei
+from zeitplan import zeitplan, satzzeiten, bei as _bei, FPS
 
 
 class Satz:
@@ -73,11 +73,24 @@ def frei(ka):
     return w
 
 
-def _ein(z, pose, t, ziel, roh=None):
-    """Ein Bild ohne Bewegungsunschärfe."""
+def _roh(z, pose, t, roh):
+    """Ein Rohbild in 16 Bit rendern und als Zahlenfeld zurückgeben."""
     sc = bpy.context.scene; pose(t); z.stelle(t); sc.camera = z.einst[z.aktiv(t)]['ka']
-    roh = roh or ziel + '.roh.png'; sc.render.filepath = roh; bpy.ops.render.render(write_still=True)
-    nach.nachbearbeiten(roh, ziel, **(z.nachher(t) if z.nachher else {})); os.remove(roh)
+    sc.render.filepath = roh; bpy.ops.render.render(write_still=True); a = nach.laden(roh); os.remove(roh); return a
+
+
+def _ein(z, pose, t, ziel, roh=None, bild=0, wisch=0):
+    """Ein fertiges Bild. wisch = Zahl der Teilbilder für Bewegungsunschärfe (nur schnelle Einstellungen), sonst 0."""
+    sc = bpy.context.scene; roh = roh or ziel + '.roh.png'; k = z.aktiv(t); c = sc.cycles; c.seed = SAAT(bild)
+    if wisch and z.einst[k]['schnell']:
+        ende = (z.einst[k + 1]['ab'] if k + 1 < len(z.einst) else z.d) - 1e-4; alt = c.samples; c.samples = max(4, round(alt * 1.5 / wisch)); su = 0
+        for j in range(wisch): c.seed = SAAT(bild) + j; su = su + np.clip(_roh(z, pose, min(ende, t + j / wisch * .5 / FPS), roh), 0, 1) ** 2.2
+        a = (su / wisch) ** (1 / 2.2); c.samples = alt
+    else: a = _roh(z, pose, t, roh)
+    nach.nachbearbeiten(a, ziel, saat=bild, **(z.nachher(t) if z.nachher else {}))
+
+
+SAAT = lambda bild: bild   # Rauschmuster pro Bild
 
 
 def standbilder(nummern, ordner, anteile=(.45,), breite=640, proben=8, geraet='AUTO'):
@@ -97,28 +110,27 @@ def standbilder(nummern, ordner, anteile=(.45,), breite=640, proben=8, geraet='A
         except Exception: print('FEHLER', nr, traceback.format_exc()[-900:], flush=True)
 
 
-def rendern(nummern, ordner, breite=1280, proben=24, geraet='AUTO', fps=24, endung='.png'):
-    """Rendert alle Bilder der Sätze. Vorhandene Bilder bleiben, ein Abbruch kostet also nichts."""
-    os.makedirs(ordner, exist_ok=True); B.FPS = fps
-    for e in zeitplan():
-        if e['nr'] not in nummern or e['nr'] not in SZENEN: continue
-        bilder = range(math.ceil(e['von'] * fps - 1e-6), math.ceil(e['bis'] * fps - 1e-6)); pfad = lambda f: os.path.join(ordner, '%06d%s' % (f, endung))
-        offen = [f for f in bilder if not os.path.exists(pfad(f))]
-        if not offen: continue
-        z, pose = baue(e, breite=breite, hoehe=breite * 9 // 16, proben=proben, geraet=geraet); sc = bpy.context.scene; sc.render.fps = fps; t0 = time.time()
-        zeit = lambda f: f / fps - e['von']
-        gebacken = any(x['schnell'] for x in z.einst)
-        if gebacken:
-            letzte = [max(f for f in bilder if zeit(f) < ab - 1e-6) for ab in z.schnitte() if zeit(bilder[0]) < ab - 1e-6]
-            backen(lambda f: (pose(zeit(f)), z.stelle(zeit(f))), bilder, letzte)
-        for i, f in enumerate(offen):
-            t = zeit(f); k = z.aktiv(t); roh = os.path.join(ordner, 'roh_%d_%d.png' % (os.getpid(), f))
-            if gebacken:
-                sc.frame_set(f); sc.camera = z.einst[k]['ka']; sc.render.use_motion_blur = z.einst[k]['schnell']; sc.render.filepath = roh; bpy.ops.render.render(write_still=True)
-                tmp = pfad(f) + '.tmp.png'; nach.nachbearbeiten(roh, tmp, **(z.nachher(t) if z.nachher else {})); os.remove(roh)
-            else: tmp = pfad(f) + '.tmp.png'; _ein(z, pose, t, tmp, roh)
-            os.replace(tmp, pfad(f))
-            if i % 12 == 0: print('Satz %d  Bild %d/%d  %.1f s/Bild' % (e['nr'], i + 1, len(offen), (time.time() - t0) / (i + 1)), flush=True)
+def satzordner(ordner, nr): return os.path.join(ordner, '%03d' % nr)
+
+
+def offen(ordner, e):
+    """Bildnummern eines Satzes, die noch fehlen. Hat sich die Länge oder die Sprechzeit geändert, zählt der Satz als neu."""
+    d = satzordner(ordner, e['nr']); p = os.path.join(d, 'plan.json'); soll = json.dumps([e['bilder'], [round(x, 3) for x in e['saetze']], [round(x, 3) for x in e['worte'] or []]])
+    if os.path.exists(p) and open(p).read() != soll:
+        for x in os.listdir(d): os.remove(os.path.join(d, x))
+    if not os.path.exists(p): os.makedirs(d, exist_ok=True); open(p, 'w').write(soll)
+    da = set(os.listdir(d)); return [i for i in range(e['bilder']) if '%04d.jpg' % i not in da]
+
+
+def satz_rendern(e, ordner, breite=1280, proben=24, geraet='AUTO', wisch=6, melden=None, nur=None):
+    """Rendert alle fehlenden Bilder eines Satzes nach <ordner>/NNN/0000.jpg. Ein Abbruch kostet höchstens ein Bild."""
+    fehlt = [i for i in offen(ordner, e) if nur is None or i in nur]
+    if not fehlt: return 0
+    d = satzordner(ordner, e['nr']); z, pose = baue(e, breite=breite, hoehe=breite * 9 // 16, proben=proben, geraet=geraet); start = round(e['von'] * FPS)
+    for k, i in enumerate(fehlt):
+        t0 = time.time(); ziel = os.path.join(d, '%04d.jpg' % i); tmp = ziel + '.%d.jpg' % os.getpid(); _ein(z, pose, i / FPS, tmp, bild=start + i, wisch=wisch); os.replace(tmp, ziel)
+        if melden: melden(e, k + 1, len(fehlt), time.time() - t0)
+    return len(fehlt)
 
 
 def kontaktbogen(ordner, ziel, muster=None, spalten=4, breite=480):
