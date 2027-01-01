@@ -90,7 +90,7 @@ def s45(z):
 
 def broetchen(eltern=None): e = leer('Br', eltern); kugel('BrK', .30, eltern=e, skal=(1.25, .9, .7), n=18, mats=[mat('Broetchen', (.72, .36, .10), rau=.6, fleck=.4, korngroesse=5)]); [rohr('BrS', [(-.16 + i * .16, -.16, .17), (-.10 + i * .16, .0, .21), (-.04 + i * .16, .16, .17)], .018, eltern=e, mats=[mat('BrSchnitt', (.92, .72, .40), rau=.8)]) for i in range(3)]; return e
 def becher(eltern=None): e = leer('Be', eltern); walze('BeK', .24, .50, rund=.05, n=24, eltern=e, ort=(0, 0, .25), mats=[mat('BecherW', (.85, .82, .74), rau=.3, lack=.6)]); walze('BeT', .20, .02, n=24, eltern=e, ort=(0, 0, .50), mats=[mat('Kakao', (.12, .045, .015), rau=.2)]); ring('BeH', .15, .04, n=20, eltern=e, ort=(.32, 0, .26), mats=[mat('BecherW', (.85, .82, .74), rau=.3, lack=.6)]); return e
-def marmelade(eltern=None): e = leer('Ma', eltern); walze('MaG', .24, .42, rund=.05, n=22, eltern=e, ort=(0, 0, .21), mats=[leuchtmat('MaRot', (.75, .03, .04), .6)]); walze('MaD', .25, .10, rund=.02, n=22, eltern=e, ort=(0, 0, .46), mats=[messing()]); return e
+def marmelade(eltern=None): e = leer('Ma', eltern); walze('MaG', .24, .42, rund=.05, n=22, eltern=e, ort=(0, 0, .21), mats=[mat('MaRot', (.50, .020, .030), rau=.15, lack=.8)]); walze('MaD', .25, .10, rund=.02, n=22, eltern=e, ort=(0, 0, .46), mats=[messing()]); return e
 def gabel(eltern=None): e = leer('Ga', eltern); M = mat('Silber', (.75, .78, .82), rau=.2, metall=1); kasten('GaS', (.06, .04, .9), .01, eltern=e, mats=[M]); kasten('GaK', (.22, .04, .08), .01, eltern=e, ort=(0, 0, .46), mats=[M]); [kasten('GaZ', (.03, .03, .26), .01, eltern=e, ort=(x, 0, .62), mats=[M]) for x in (-.09, -.03, .03, .09)]; return e
 
 
