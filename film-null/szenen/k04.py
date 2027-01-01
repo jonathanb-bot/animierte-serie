@@ -103,14 +103,14 @@ def s403(z):
 @szene(404)
 def s404(z):
     d = zimmer(); k = d['k']; gesicht(.30); f = fenster('blau'); a = z.bei('nerven') - .15; licht('AREA', fe(0, .3, .2), 130, BLAU, 3, ziel=rel(SITZ, D, 0, 0, 3.6))
-    def pose(t): f.pose(t, -9, -9); u = weich(t, .0, .35) - weich(t, .35, .9); y = weich(t, a, a + .3); lebe(k, t, rumpf=(-.08 - .05 * u, 0, 0), kopf=(.02 - .10 * u + .10 * y, -.16 * y, .10 * y)); k.mimik('genervt' if t < a else 'muede', z.mund(t, ruhig=True))
+    def pose(t): f.pose(t, -9, -9); u = weich(t, .0, .35) - weich(t, .35, .9); y = weich(t, a, a + .3); lebe(k, t, rumpf=(-.08 - .05 * u, 0, 0), kopf=(.02 - .10 * u + .10 * y, -.10 * y, -.42 * y)); k.mimik('genervt' if t < a else 'muede', z.mund(t, ruhig=True))
     z.cam(0, rel(SITZ, D, -1.4, -4.9, 3.6), rel(SITZ, D, .30, 0, 3.55), rel(SITZ, D, -1.25, -4.5, 3.65), rel(SITZ, D, .30, 0, 3.55), linse=40, blende=1.2, w=.5)
-    z.cam(a, *SEITE, linse=30, w=.5); return pose
+    z.cam(a, rel(SITZ, D, -2.6, -3.0, 3.75), rel(SITZ, D, .35, -.3, 3.55), rel(SITZ, D, -2.4, -2.8, 3.75), rel(SITZ, D, .35, -.3, 3.55), linse=27, blende=2, w=.5); return pose
 
 
 @szene(405)
 def s405(z):
-    d = zimmer(); k = d['k']; gesicht(.30); f = fenster('blau'); a = z.bei('Beschränkung') - .1; b = z.bei('ab', 1) if 'ab.' in z.text else z.sprich; b = max(a + .9, min(b, z.sprich - .25)); licht('AREA', fe(0, .3, .2), 130, BLAU, 3, ziel=rel(SITZ, D, 0, 0, 3.6)); ri = Risse(fe(-.35, .06, .2), 3.0, 7, 5, (.75, .93, 1), 2.6, .05, (0, 0, D + pi))
+    d = zimmer(); k = d['k']; gesicht(.30); f = fenster('blau'); a = z.bei('meiner') - .08; b = max(a + .5, min(z.bei('ab.'), z.sprich - .2)); licht('AREA', fe(0, .3, .2), 130, BLAU, 3, ziel=rel(SITZ, D, 0, 0, 3.6)); ri = Risse(fe(-.35, .06, .2), 3.0, 7, 5, (.75, .93, 1), 2.6, .05, (0, 0, D + pi))
     def pose(t): f.pose(t, -9, -9, flackern=.0 if t < b else .25); t >= a or [setattr(o, 'hide_render', True) for o, _ in f.zeilen]; ri.pose(.45 * raus(t, b, z.d)); lebe(k, t, atem=.5, rumpf=(-.04, 0, 0), kopf=(.02, 0, 0)); finger(k, t, weich(t, .15, .85), misch(-1.70, -1.92, weich(t, b - .2, b)), 3.75, 1.20); k.mimik('ernst', z.mund(t, ruhig=True))
     z.cam(0, rel(SITZ, D, .5, -5.6, 3.7), rel(SITZ, D, -.45, 0, 3.6), rel(SITZ, D, .45, -5.2, 3.7), rel(SITZ, D, -.45, 0, 3.6), linse=32, blende=3, w=.2)
     schultercam(z, a, -3.0, 27, w=.2); return pose
@@ -119,10 +119,10 @@ def s405(z):
 # ------------------------------------------------------------ 406 Es zerbricht
 @szene(406)
 def s406(z):
-    d = zimmer(); r, k = d['r'], d['k']; L = gesicht(.30); T = z.d; f = fenster('blau', splitter=True, saat=4); br = .30; a, b, c = T * .25, T * .53, T * .74; bl_ = licht('AREA', fe(0, .3, .2), 130, BLAU, 3, ziel=rel(SITZ, D, 0, 0, 3.6)); ri = Risse(fe(-.35, .06, .2), 3.0, 7, 5, (.75, .93, 1), 2.6, .05, (0, 0, D + pi)); kalt = licht('AREA', (1, -2, 8.5), 0, (.34, .46, 1), 6, ziel=(-1, 3, 2)); uh = licht('AREA', r['uhr_ort'] + Vector((1.5, -3.5, .5)), 0, (.50, .64, 1), 1.5, ziel=r['uhr_ort']); kante = licht('AREA', SITZ + Vector((-2.6, 2.6, 5.2)), 0, (.50, .30, 1), 2, ziel=SITZ + Vector((0, 0, 3.5))); e0 = [l.data.energy for l in L]; halt_ = b + .42
+    d = zimmer(); r, k = d['r'], d['k']; L = gesicht(.30); T = z.d; f = fenster('blau', splitter=True, saat=4); br = .16; a, b, c = T * .25, T * .53, T * .74; bl_ = licht('AREA', fe(0, .3, .2), 130, BLAU, 3, ziel=rel(SITZ, D, 0, 0, 3.6)); ri = Risse(fe(-.35, .06, .2), 3.0, 7, 5, (.75, .93, 1), 2.6, .05, (0, 0, D + pi)); kalt = licht('AREA', (1, -2, 8.5), 0, (.34, .46, 1), 6, ziel=(-1, 3, 2)); uh = licht('AREA', r['uhr_ort'] + Vector((1.5, -3.5, .5)), 0, (.50, .64, 1), 1.5, ziel=r['uhr_ort']); kante = licht('AREA', SITZ + Vector((-2.6, 2.6, 5.2)), 0, (.50, .30, 1), 2, ziel=SITZ + Vector((0, 0, 3.5))); e0 = [l.data.energy for l in L]; halt_ = b + .42
     def pose(t):
-        f.pose(t, -9, -9, bruch=br, schwer=1.0); ri.wurzel.location = fe(-.35, .06, .2) if t < br else (0, 0, -80); ri.pose(.45 + .55 * rampe(t, 0, br)); x = 1 - weich(t, br, br + .55); dunkel(d, x); bl_.data.energy = 130 * (t < br); [setattr(l.data, 'energy', e * (.6 + .4 * x)) for l, e in zip(L, e0)]; n = 1 - x; kalt.data.energy = 150 * n; uh.data.energy = 60 * n; kante.data.energy = 260 * n
-        r['schweben'](t, weich(t, a - .1, c + .6)); r['uhr'](21.4, 11 + min(t, halt_) * 2.4 if t < halt_ else 11 + math.floor(halt_ * 2.4)); lebe(k, t, haar=.25 * n, schweben=.3 * n, rumpf=(-.04, 0, 0), kopf=(.02, 0, .0)); finger(k, t, 1 - weich(t, a, a + .5), -1.92, 3.75, 1.20); k.mimik('ernst' if t < a else 'genervt', 'strich')
+        f.pose(t, -9, -9, bruch=br, schwer=1.0); [setattr(o, 'hide_render', True) for o, _ in f.zeilen]; ri.wurzel.location = fe(-.35, .06, .2) if t < br else (0, 0, -80); ri.pose(.45 + .55 * rampe(t, 0, br)); x = 1 - weich(t, br, br + .55); dunkel(d, x); bl_.data.energy = 130 * (t < br); [setattr(l.data, 'energy', e * (.6 + .4 * x)) for l, e in zip(L, e0)]; n = 1 - x; kalt.data.energy = 150 * n; uh.data.energy = 60 * n; kante.data.energy = 260 * n
+        r['schweben'](t, weich(t, a - .1, c + .6)); r['uhr'](21.4, 11 + min(t, halt_) * 2.4 if t < halt_ else 11 + math.floor(halt_ * 2.4)); lebe(k, t, haar=.25 * n, schweben=.3 * n, rumpf=(-.04, 0, 0), kopf=(.02, 0, .0)); finger(k, t, 1 - weich(t, a, a + .5), -1.92, 3.55, 1.75); k.mimik('ernst' if t < a else 'genervt', 'strich')
     z.cam(0, fe(.9, -2.6, -.1), rel(SITZ, D, 0, 0, 3.75), fe(.8, -2.9, -.1), rel(SITZ, D, 0, 0, 3.75), linse=28, schnell=True)
     z.cam(a, (3.4, -6.2, 3.2), (-1.8, 3.2, 3.7), (2.8, -5.6, 3.5), (-1.8, 3.2, 3.8), linse=23)
     z.cam(b, r['uhr_ort'] + Vector((.6, -3.9, -.5)), r['uhr_ort'], r['uhr_ort'] + Vector((.5, -3.4, -.4)), r['uhr_ort'], linse=38, w=.2)
@@ -144,10 +144,11 @@ def schwebend(z, L=.35):
 
 @szene(407)
 def s407(z):
-    d = schwebend(z); r, k = d['r'], d['k']; f = fenster('wahr', gr=1.04); T = z.d; a, b, c = T * .15, T * .60, T * .76; hl = licht('AREA', fe(0, .3, .2), 0, (.80, .84, 1), 4, ziel=rel(SITZ, D, 0, 0, 3.5))
+    d = schwebend(z); r, k = d['r'], d['k']; f = fenster('wahr', gr=1.04); T = z.d; a, g, b, c = T * .15, T * .42, T * .54, T * .76; hl = licht('AREA', fe(0, .3, .2), 0, (.80, .84, 1), 4, ziel=rel(SITZ, D, 0, 0, 3.5))
     def pose(t): r['schweben'](t + 4, 1); f.pose(t, .10, tippen=.45, tempo=58); hl.data.energy = 95 * raus(t, .1, .5); lebe(k, t, haar=.22, schweben=.3, rumpf=(-.06, 0, 0)); schau(k, fe(0, 0, misch(1.2, -1.2, rampe(t, a, T))), .5); k.mimik(bl(k, t, 'genervt'), 'strich'); weg_da(d, t, b, 99)
     z.cam(0, rel(SITZ, D, -7.6, -1.0, 2.2), rel(SITZ, D, 0, -1.8, 4.1), rel(SITZ, D, -7.0, -1.0, 2.3), rel(SITZ, D, 0, -1.8, 4.1), linse=23)
     schultercam(z, a, -3.5, 22)
+    z.cam(g, rel(SITZ, D, -2.3, -3.0, 3.6), rel(SITZ, D, .25, -.3, 3.6), rel(SITZ, D, -2.2, -2.85, 3.6), rel(SITZ, D, .25, -.3, 3.6), linse=29, blende=2, w=.4)
     z.cam(b, fe(.5, 6.0, 1.0), fe(.0, 0, 1.15), fe(.3, 5.1, 1.0), fe(.0, 0, 1.1), linse=27, w=.5)
     z.cam(c, fe(-.4, 5.3, .3), fe(.0, 0, .2), fe(-.3, 5.1, -1.1), fe(.0, 0, -1.35), linse=27, w=.5, kurve='weich'); return pose
 
@@ -170,7 +171,7 @@ def s408(z):
 def s409(z):
     d = schwebend(z); r, k = d['r'], d['k']; w = warnung(z, d); do = dose((0, 0, 0), farbe=(.05, .40, .85)); n = z.sprich; e0 = [l.data.energy for l in d['L']]; licht('AREA', rel(SITZ, D, -2.5, -2.6, 5.5), 30, (1, .80, .66), 2, ziel=rel(SITZ, D, 0, 0, 3.7))
     def pose(t):
-        r['schweben'](t + 15, 1); w(t); u = weich(t, n - .35, n + .05); lebe(k, t, haar=.22, schweben=.3, rumpf=(-.08, 0, 0), kopf=(.02 - .22 * u, 0, .05)); H = rel(SITZ, D, 1.65, -1.5, 3.0).lerp(rel(SITZ, D, .46, -1.30, 3.0), u); greif(k, 'L', H, x=1); h = handort(k, 'L'); do.location = h + rel((0, 0, 0), D, -.44, -.05, -.25 + .10 * u); do.rotation_euler = (-1.05 * u, 0, D); k.mimik('genervt' if t < n else 'zu', z.mund(t, ruhig=True) if t < n else 'klein')
+        r['schweben'](t + 15, 1); w(t); u = weich(t, n - .35, n + .05); lebe(k, t, haar=.22, schweben=.3, rumpf=(-.08, 0, 0), kopf=(.02 - .22 * u, 0, .05)); H = rel(SITZ, D, 1.65, -1.5, 3.0).lerp(rel(SITZ, D, .46, -1.28, 3.42), u); greif(k, 'L', H, x=1); h = handort(k, 'L'); do.location = h + rel((0, 0, 0), D, -.44, -.05, -.25 + .10 * u); do.rotation_euler = (-1.05 * u, 0, D); k.mimik('genervt' if t < n else 'zu', z.mund(t, ruhig=True) if t < n else 'klein')
     z.cam(0, rel(SITZ, D, -2.3, -2.75, 3.6), rel(SITZ, D, .45, -.3, 3.55), rel(SITZ, D, -2.1, -2.6, 3.6), rel(SITZ, D, .45, -.3, 3.55), linse=25, blende=2, w=.5); return pose
 
 
@@ -233,7 +234,7 @@ def schlaf(k, t, **p): lebe(k, t, drehung=None, **p); k.wurzel.rotation_euler = 
 def s411(z):
     d = nacht(z); k = d['k']; n = z.sprich; a = z.bei('nichts') - .1
     def pose(t): g = weich(t, 0, .25) - weich(t, .45, .8); schlaf(k, t, kopf=(.30 - .16 * g, .0, .22 - .22 * weich(t, a, a + .5))); k.mimik('muede' if t < n - .1 and not .1 < t < .5 else 'zu', z.mund(t, zu='klein' if t < n else 'strich'))
-    z.cam(0, (2.0, .4, 7.6), (5.2, 3.4, 2.7), (2.4, .9, 7.2), (5.2, 3.5, 2.7), linse=28)
+    z.cam(0, (2.7, 2.3, 7.4), (5.3, 3.9, 2.7), (3.0, 2.6, 7.0), (5.3, 4.0, 2.7), linse=29)
     z.cam(a, KOPF + Vector((-3.1, -1.9, 2.9)), KOPF + Vector((-.1, -.35, -.05)), KOPF + Vector((-2.8, -1.7, 2.7)), KOPF + Vector((-.1, -.35, -.05)), linse=36, blende=1.6); return pose
 
 
