@@ -11,11 +11,20 @@ from math import gcd
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, H)
 from drehtext import T
 
-ZAHL = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn', '11': 'elf', '12': 'zwölf', '31': 'einunddreißig', '147': 'hundertsiebenundvierzig', '4000': 'viertausend'}
+ZAHL = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn', '11': 'elf', '12': 'zwölf', '31': 'einunddreißig', '147': 'hundertsiebenundvierzig', '4000': 'viertausend', '100': 'hundert', '600': 'sechshundert', '20': 'zwanzig', '13': 'dreizehn', '30': 'dreißig', '1000': 'tausend', '2000': 'zweitausend'}
 
 
 def norm(w):
     w = re.sub(r'[^0-9a-zäöüß]', '', w.lower()); return ZAHL.get(w, w).replace('ß', 'ss')
+
+
+def zahlen(g):
+    """Whisper trennt „4.000“ in „4“ und „.000“: wieder zusammensetzen."""
+    out = []
+    for w, a, b in g:
+        if out and re.match(r'^\.\d{3}\D*$', w) and out[-1][0].isdigit(): out[-1] = (out[-1][0] + w, out[-1][1], b)
+        else: out.append((w, a, b))
+    return out
 
 
 def lade16(p):
@@ -85,7 +94,7 @@ if __name__ == '__main__':
         m = WhisperModel(os.environ['WHISPER'], device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('KERNE', 4)))
         for p in offen:
             name = os.path.basename(p)[:-4]; nr = int(name[:3]); text = T[nr][0]; x, a, sr = lade16(p); seg, _ = m.transcribe(np.concatenate([np.zeros(3200, np.float32), x, np.zeros(4800, np.float32)]), language='de', word_timestamps=True, beam_size=5, condition_on_previous_text=False)
-            g = [(w.word.strip(), max(0., w.start - .2), max(0., w.end - .2)) for s in seg for w in s.words]; d = len(a) / sr; soll = ''.join(norm(w) for w in text.split()); ist = ''.join(norm(w) for w, _, _ in g); q = difflib.SequenceMatcher(None, soll, ist, autojunk=False).ratio() if ist else 0.
+            g = zahlen([(w.word.strip(), max(0., w.start - .2), max(0., w.end - .2)) for s in seg for w in s.words]); d = len(a) / sr; soll = ''.join(norm(w) for w in text.split()); ist = ''.join(norm(w) for w, _, _ in g); q = difflib.SequenceMatcher(None, soll, ist, autojunk=False).ratio() if ist else 0.
             w = kanten(a, sr, wortzeiten(text, g, d), text) if g else None; pausen = [b_ - a_ for (_, _, a_), (_, b_, _) in zip(g, g[1:])]
             U[name] = dict(nr=nr, dauer=round(d, 3), gleich=round(q, 3), tempo=round(len(soll) / d, 1), hoehe=round(tonhoehe(a, sr)), pause=round(max(pausen, default=0), 2), spitze=round(float(abs(a).max()), 3), laut=round(float(20 * np.log10(np.sqrt((a * a).mean()) + 1e-9)), 1), gehoert=' '.join(w_ for w_, _, _ in g), worte=w, saetze=satzanfaenge(text, w) if w else [0.])
             json.dump(U, open(pu, 'w'), ensure_ascii=False, indent=0)
