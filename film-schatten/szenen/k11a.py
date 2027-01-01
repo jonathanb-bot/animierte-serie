@@ -219,7 +219,7 @@ class Riesenzunge:
 
 @szene(131)
 def s131(z):
-    v0 = max(0, min(z.bei('quer') - .93, z.d - 3.10)); b = 1.95 + v0; blaues_kino(.55); O_ = Vector((0, -24, 0)); n = nilo(laterne=False); haut = leckspur(n); grund(n, ort=O_, drehung=0); w = Wolf(); w.zungeo.hide_render = True; zu_ = Riesenzunge(); Z0 = O_ + Vector((0, 0, 4.66)); licht('AREA', Z0 + Vector((-3.6, -5.2, 3.2)), 300, (.90, .92, 1), 2.4, ziel=Z0); licht('AREA', Z0 + Vector((4.5, 2.8, 2.6)), 420, (.34, .56, 1), 2, ziel=Z0); licht('AREA', Z0 + Vector((-5, 3.4, 3.4)), 420, (.34, .54, 1), 2, ziel=Z0 + Vector((-2, 0, 0)))
+    v0 = max(0, min(z.bei('quer') - .93, z.d - 3.10)); b = 1.74 + v0; blaues_kino(.55); O_ = Vector((0, -24, 0)); n = nilo(laterne=False); haut = leckspur(n); grund(n, ort=O_, drehung=0); w = Wolf(); w.zungeo.hide_render = True; zu_ = Riesenzunge(); Z0 = O_ + Vector((0, 0, 4.66)); licht('AREA', Z0 + Vector((-3.6, -5.2, 3.2)), 300, (.90, .92, 1), 2.4, ziel=Z0); licht('AREA', Z0 + Vector((4.5, 2.8, 2.6)), 420, (.34, .56, 1), 2, ziel=Z0); licht('AREA', Z0 + Vector((-5, 3.4, 3.4)), 420, (.34, .54, 1), 2, ziel=Z0 + Vector((-2, 0, 0)))
     tr = E.Teilchen(Z0 + Vector((.95, -.5, .75)), 22, 1.42 + v0, 3.0, 'splitter', richtung=(.8, -.3, .6), saat=4, mats=[mat('SabberK', (.30, .55, .95), rau=.05, lack=1, leucht=.06)], groesse=.028, streu=.6); tf = [kugel('SabT', .05, eltern=n.kopf, skal=(.9, .7, 1.5), n=12, mats=[mat('SabberK', (.30, .55, .95), rau=.05, lack=1, leucht=.06)]) for _ in range(2)]
 
     def auf(x, ab=.10):
@@ -228,7 +228,7 @@ def s131(z):
 
     def pose(echt):
         t = echt - v0; vor = weich(t, .62, 1.38); zur = weich(t, 1.45, 1.72); lebe(n, t, haar=.8 * weich(t, .75, 1.0) * (1 - weich(t, 1.75, 2.4)), **P['locker']); k = weich(t, .75, 1.05) * (1 - weich(t, 1.5, 1.9)); n.kopf.rotation_euler = (-.05 * k, .16 * k, .10 * k); xs = misch(-1.15, 1.10, weich(t, .78, 1.38)); haut(xs - .05 if t < 1.40 else 2)
-        n.mimik('zu' if t < 1.95 or 2.45 < t < 2.56 else 'genervt', 'strich')
+        n.mimik('zu' if t < 1.90 or 2.72 < t < 2.83 else 'genervt', 'strich')
         for i, o in enumerate(n.nachtaugen): o.hide_render = i == 1 and xs > XE - .1; o.scale = (1, 1, 1 if not (t > 1.0 and t < 1.6) else .12)
         w.wurzel.location = (-6.5 - 4.4 * (1 - weich(t, .15, .75)) - 5.0 * weich(t, 1.55, 1.95), -24.7, -.55); w.wurzel.rotation_euler = (0, 0, pi / 2 + .12); w.steh(t, .50, kopf=(.20 - .28 * weich(t, .75, 1.35), 0, 0)); bpy.context.view_layer.update(); M = basis_matrix(w.zunge) @ Vector((0, -.2, .05)); sp = vor * (1 - zur)
         def linie(v):

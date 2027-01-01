@@ -91,6 +91,7 @@ def s32(z):
         for o, p in zip(li3, li0): o.location = p + Vector((0, (y if a <= t < b else 14) - 20, 0))
     z.cam(0, (-9.6, -18.0, 8.6), (-2.6, -6, 4.3), (-8.4, -17.2, 8.2), (-2.6, -6, 4.3), linse=33)
     z.cam(a, 0, 0, linse=27, bahn=lambda x, t: ((500 - .9 + .6 * x, wy(t) - 11.5 + 1.5 * x, 3.4), (500, wy(t) + 5, 4.9), 0))
+    nl = z.bei('Nachtlicht') - .28; yl = 1 + 7 * round((wy(nl + .45) - 1) / 7); z.cam(nl, (500.6, yl - 8.2, 5.6), (502.0, yl, 6.3), (500.4, yl - 9.6, 5.3), (501.6, yl, 6.0), linse=30)
     z.cam(b, (498.4, 5.6, 4.5), (499.0, 14.2, 3.9), (498.5, 6.6, 4.5), (499.0, 14.2, 4.0), linse=35, blende=1.0, fokus=(500.3, 15.2, 4.5))
     z.cam(mi, rel(SP, rs, 1.3, -5.2, 4.3), rel(SP, rs, 0, -.3, 4.4), rel(SP, rs, 1.0, -4.4, 4.35), rel(SP, rs, 0, -.3, 4.5), linse=40, blende=.6)
     return pose
@@ -98,7 +99,7 @@ def s32(z):
 
 @szene(33)
 def s33(z):
-    a = z.s[1] if len(z.s) > 1 else z.bei('Sie'); d = (z.sprich - a + .25) / 3; O_ = [(0, 20, 0), (497.4, 34, 0), (1000, 15, 0)]
+    a = z.s[1] if len(z.s) > 1 else z.bei('Sie'); d = (z.d - a) / 3; O_ = [(0, 20, 0), (497.4, 34, 0), (1000, 15, 0)]
     K.flur(licht_staerke=.55)
     with Ort((500, 0, 0)): O.speisesaal(True, hell=.5)
     with Ort((1000, 0, 0)): O.gang(56, licht_an=True)
@@ -185,8 +186,9 @@ def s39(z):
     L, pl, pub, n = pruefung(z); l = lehrer(); grund(l, ort=(-6.5, 3.5, 0), drehung=zu((-6.5, 3.5), (0, 0))); br = klemmbrett(None); halte(l, 'L', br, (.15, -.55, -1.02), (1.0, 0, 0)); a = z.s[1] if len(z.s) > 1 else z.bei('Kerze'); licht3((-6.5, 3.5, 4), .85, zu((-6.5, 3.5), (0, 0)) - .3, abstand=7)
 
     def pose(t):
-        pub.pose(t); lebe(n, t, **P['locker']); lebe(l, t); greif(l, 'L', (-4.75, 2.9, 2.75)); greif(l, 'R', (-5.35 + .12 * S(t * 9), 1.75, 3.1), x=1 if t < a else 1 - weich(t, a, a + .3)); schau(l, (-4.8, 2.2, 3.1) if t < a - .1 else (0, 0, 4.4), .8); l.mimik(bl(l, t, 'offen' if t < a else 'genervt'), 'o' if t < .35 or a < t < a + .4 else 'schief')
+        pub.pose(t); lebe(n, t, **P['locker']); lebe(l, t); greif(l, 'L', (-4.75, 2.9, 2.75)); greif(l, 'R', (-5.35 + .12 * S(t * 9), 1.75, 3.1), x=1 if t < a else 1 - weich(t, a, a + .3)); bk = weich(t, a * .36, a * .44) * (1 - weich(t, a * .74, a * .82)) if a > 1.6 else 0; schau(l, (-4.8, 2.2, 3.1) if t < a - .1 else (0, 0, 4.4), .8); schau(l, (0, 0, 4.4), bk); l.mimik(bl(l, t, 'offen' if t < a else 'genervt'), 'o' if t < max(.35, min(.65, a * .25)) or a < t < a + .4 else 'schief')
     z.cam(0, (-1.0, -3.6, 4.5), (-6.3, 3.3, 4.0), (-1.7, -2.8, 4.5), (-6.3, 3.3, 4.15), linse=38, blende=.6)
+    if a > 1.2: z.cam(a - .14, (-2.4, .1, 4.9), (-6.4, 3.4, 4.5), (-2.8, .4, 4.9), (-6.4, 3.4, 4.55), linse=44, blende=.5)
     return pose
 
 
@@ -195,7 +197,7 @@ def s40(z):
     L, pl = O.halle(lampe=.95); a = z.bei('und alle'); p0 = min([p for p in pl if p[0] > 0 and math.hypot(p[0], p[1]) < 19.5], key=lambda p: abs(p[1] - 2)); pub = Publikum([p for p in pl if math.hypot(p[0] - p0[0], p[1] - p0[1]) > 3.4], ('lacht', 'zeigt', 'lacht', 'jubelt' if 'jubelt' in HALTUNG else 'lacht'), 8, 6, dz=.35, zurueck=.7); k = konrad(); o = Vector((p0[0] - .2, p0[1], p0[2])); grund(k, ort=o, drehung=p0[3]); licht3(o + Vector((0, 0, 4)), 1.05, -pi / 2)
 
     def pose(t):
-        pub.pose(t, .28 if t > a else .06, 2.6); h = raus(t, .05, .3); lebe(k, t, wind=.3, armR=(-.35 * h, 2.25 * h, 0), armL=(-.35 * h, -2.25 * h, 0), ellR=.25, ellL=.25, rumpf=(-.10 + .20 * h, 0, 0), kopf=(-.18, 0, 0)); k.rumpf.location = (0, 0, .05 * S(t * 30) * (t < a)); k.mimik('wuetend' if t < a - .6 else 'froh', 'schrei' if t < a - .5 else 'grins')
+        pub.pose(t, .28 if t > a else .06, 2.6); h = raus(t, .05, .3); lebe(k, t, wind=.3, armR=(-.35 * h, 2.25 * h, 0), armL=(-.35 * h, -2.25 * h, 0), ellR=.25, ellL=.25, rumpf=(-.10 + .20 * h, 0, 0), kopf=(-.18, 0, 0)); k.rumpf.location = (0, 0, .05 * S(t * 30) * (t < a)); ru = min(a - .5, z.bei('hat')); k.mimik('wuetend' if t < ru else 'froh', 'schrei' if t < ru else 'grins')
     z.cam(0, (7.4, p0[1] - 3.0, 2.6), (o.x, o.y, o.z + 3.9), (8.2, p0[1] - 2.6, 2.8), (o.x, o.y, o.z + 4.0), linse=30, rolle=-.07)
     z.cam(a, 0, 0, linse=30, schnell=True, w=2.5, bahn=lambda x, t: ((2, -3, 4.6), (2 + 20 * C(-.62 + 1.2 * x), -3 + 20 * S(-.62 + 1.2 * x), 5.6), .05 - .1 * x))
     return pose
@@ -207,7 +209,7 @@ def s41(z):
 
     def pose(t):
         pub.pose(t, .2, 2.6); lebe(n, t, **P['locker']); w.sitz(.9, t, .10, kopf=(.10, 0, .12 * S(t * 2)), wedeln=1.6); w.zunge_raus(.5)
-        for i, u in enumerate(U): x = raus(t, a + .28 * i, a + .28 * i + .4); u.rotation_euler = (-1.45 * x if i == 1 else 0, (0 if i == 1 else 1.45 if i == 0 else -1.45) * x, u0[i]); u.location.z = 1.5 * S(pi * min(1, x)) * .5 + .8 * x
+        for i, u in enumerate(U): x = raus(t, a + .20 * i, a + .20 * i + .4); u.rotation_euler = (-1.45 * x if i == 1 else 0, (0 if i == 1 else 1.45 if i == 0 else -1.45) * x, u0[i]); u.location.z = 1.5 * S(pi * min(1, x)) * .5 + .8 * x
     c = ba - h * 9.5; z.cam(0, W0 + h * 5.6 + q * 10.4 + Vector((0, 0, 4.2)), W0 + h * 4.6 + Vector((0, 0, 4.1)), W0 + h * 5.2 + q * 9.6 + Vector((0, 0, 4.3)), W0 + h * 4.6 + Vector((0, 0, 4.3)), linse=27)
     z.cam(a - .22, c - q * 3.6 + Vector((0, 0, 3.4)), ba + h * 6 + Vector((0, 0, 3.7)), c - q * 2.4 + Vector((0, 0, 3.6)), ba + h * 6 + Vector((0, 0, 3.8)), linse=27)
     return pose
