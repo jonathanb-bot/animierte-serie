@@ -67,7 +67,8 @@ def halle(lampe=1.0, publikum=None, licht_=1.0):
     n = 20
     for i in range(n):
         a = 2 * math.pi * (i + .5) / n; x, y = math.cos(a) * R, math.sin(a) * R; kasten('HW', (R * 2 * math.sin(math.pi / n) + .6, .8, 26), 0, ort=(x, y, 13), dreh=(0, 0, a + math.pi / 2), mats=[W])
-        b = 2 * math.pi * i / n; kasten('HP', (1.1, 1.3, 24), .15, ort=(math.cos(b) * (R - .8), math.sin(b) * (R - .8), 12), dreh=(0, 0, b + math.pi / 2), mats=[W]); kasten('HK', (1.6, 1.9, .6), .15, ort=(math.cos(b) * (R - .9), math.sin(b) * (R - .9), 24), dreh=(0, 0, b + math.pi / 2), mats=[B])
+        b = 2 * math.pi * i / n; pw = math.sin(b) < 0 and abs(math.cos(b)) * R < 13      # vor der Projektionswand keine Pfeiler
+        if not pw: kasten('HP', (1.1, 1.3, 24), .15, ort=(math.cos(b) * (R - .8), math.sin(b) * (R - .8), 12), dreh=(0, 0, b + math.pi / 2), mats=[W]); kasten('HK', (1.6, 1.9, .6), .15, ort=(math.cos(b) * (R - .9), math.sin(b) * (R - .9), 24), dreh=(0, 0, b + math.pi / 2), mats=[B])
         rohr('HB', [(math.cos(b) * (R - .9) * math.cos(q * math.pi / 2), math.sin(b) * (R - .9) * math.cos(q * math.pi / 2), 24 + 13 * math.sin(q * math.pi / 2)) for q in [k / 8 for k in range(9)]], .42, mats=[H])
         if abs(math.sin(a)) < .8: bullauge((math.cos(a) * (R - .5), math.sin(a) * (R - .5), 18.5), 2.2, a - math.pi / 2 + math.pi * 0, hell=1.5)
     sockelring('HGes', R - 1.4, R, .7, 14.5, [B]); kugelkuppel = sockelring('HD', 0.1, R, .3, 37.5, [HD])

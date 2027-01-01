@@ -8,7 +8,7 @@ from engine.figur import Figur, RANG, abzeichen, SYMBOL
 from engine.tier import *
 from engine.requisiten import *
 from engine import kulisse as K, orte as O, draussen as D, effekte as E
-from engine.orte import GrosseLampe, tuer
+from engine.orte import GrosseLampe, tuer, sockelring
 from engine.draussen import vielfach
 from engine.menge import Besetzung, HALTUNG, MIMIK
 from engine.regie import szene
@@ -125,6 +125,26 @@ def halte(f, seite, o, ort=(0, -.26, -1.04), dreh=(pi / 2, 0, 0)):
 def kopfkind(f, o, ort, dreh=(0, 0, 0)): o.parent = f.kopf; o.location = ort; o.rotation_euler = dreh; return o
 
 
+def rel(ort, dreh, x=0., y=0., z=0.):
+    """Punkt im Raum einer Figur: y negativ = vor ihr, x positiv = ihre linke Seite."""
+    return Vector((ort[0] + x * C(dreh) - y * S(dreh), ort[1] + x * S(dreh) + y * C(dreh), (ort[2] if len(ort) > 2 else 0) + z))
+
+
+class Schalter:
+    """Merkt sich alle Lichter, die innerhalb von 'with' entstehen, und dreht sie gemeinsam auf und ab."""
+
+    def __init__(s, glut=True): s.glut = glut
+    def __enter__(s): s.vor = {o.name for o in bpy.context.scene.objects}; return s
+
+    def __exit__(s, *a):
+        s.l = [(o, o.data.energy) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.name not in s.vor]; m = bpy.data.materials.get('LampenGlut'); s.k = [(n.inputs['Strength'], n.inputs['Strength'].default_value) for n in m.node_tree.nodes if 'Strength' in n.inputs] if m and s.glut else []
+
+    def setze(s, x, wahl=None):
+        for o, e in s.l:
+            if wahl is None or wahl(o): o.data.energy = e * x
+        for k, e in s.k: k.default_value = e * max(.02, x)
+
+
 def spr(f, t, von, bis, zu_='strich', auf='o'): return f.sprechen(t, von, bis, zu_, auf)
 
 
@@ -142,7 +162,7 @@ def schleier(name='Schleier', farbe=(.003, .006, .022), sterne=True, rand=.35):
 
 def unter_lampe(ort, hoehe=9.4, st=2600, gr=1.25):
     """Schiffslaterne genau über einem Punkt mit scharfem Lichtkreis am Boden."""
-    K.schiffslaterne((ort[0], ort[1], ort[2] + hoehe), gr, st=60); l = licht('SPOT', (ort[0], ort[1], ort[2] + hoehe - 1.2), st, (1, .84, .58), .15, ziel=(ort[0], ort[1], ort[2]), kegel=.95); l.data.spot_blend = .25; return l
+    K.schiffslaterne((ort[0], ort[1], ort[2] + hoehe), gr, st=60); l = licht('SPOT', (ort[0], ort[1], ort[2] + hoehe - 2.3), st, (1, .84, .58), .12, ziel=(ort[0], ort[1], ort[2]), kegel=1.0); l.data.spot_blend = .18; return l
 
 
 # ------------------------------------------------------------ Gesichtsteile
@@ -161,7 +181,7 @@ class Traenen:
 class Tropfen:
     """Schweißtropfen an der Schläfe."""
 
-    def __init__(s, f): s.o = kugel('Schw', .085, eltern=f.kopf, skal=(.9, .7, 1.5), n=14, mats=[leuchtmat('Schweiss', (.50, .78, 1), 1.2)])
+    def __init__(s, f): s.o = kugel('Schw', .060, eltern=f.kopf, skal=(.9, .7, 1.6), n=14, mats=[leuchtmat('Schweiss', (.20, .52, 1), .85)])
     def pose(s, x): s.o.scale = (max(.001, min(1, x * 6)) * (1 if x < .95 else 0.001),) * 3; s.o.location = (.47, -.47, .98 - .62 * x)
 
 
