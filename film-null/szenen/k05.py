@@ -247,7 +247,7 @@ def s511(z):
 def s512(z):
     """Kapuze auf, vier Silhouetten gehen ins Blau."""
     h = hof(z, tafel='schief', tasche_bei='kael', gruppen_licht=.0, lehrer_licht=0); k, l, m, f = h['k'], h['l'], h['m'], h['f']; a = z.d * .36; zu_ = a * .55; licht3(KP + Vector((0, 0, 4.4)), .95, pi, abstand=8)
-    h['le'].grund.update(ort=(8.6, 5.4, .35), drehung=-pi / 2 - .9); SO = [(o, o.data.energy) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type == 'SUN']; B = ((l, -2.6, 1.5, -.9, 0.), (m, 2.5, .5, .8, .42), (f, -2.0, -1.4, -.6, .95), (k, 1.6, -3.3, .5, 1.45)); v = 6.2
+    h['le'].grund.update(ort=(8.6, 5.4, .35), drehung=-pi / 2 - .9); SO = [(o, o.data.energy) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type == 'SUN']; B = ((l, -2.6, 1.5, -.9, 0.), (m, 2.5, .5, .8, .42), (f, -3.0, -1.4, -.6, .95), (k, 2.9, -3.3, .5, 1.45)); v = 6.2
 
     def pose(t):
         h['ruhe'](t, hell=1. if t < a else 1.0 + .03 * S(t * 20)); u = t - a; welt(1 if u < 0 else .42)
@@ -490,7 +490,7 @@ def s521(z):
     g = grotte(z, 1., licht_=1.15); l, m = g['l'], g['m']; a = z.d * .44; h = next(n for n in l.hautmat.node_tree.nodes if n.type == 'RGB').outputs[0]; tro = Tropfen(l); d = pi; rnd = random.Random(2); N = [eiszapfen('Ez', rnd.uniform(.9, 1.5), .15, saat=i) for i in range(10)]; ku, setze = E.energiekugel('EisK', (.9, .97, 1), (.25, .65, 1), 1.2, .30, 90); ku2, setze2 = E.energiekugel('EisK2', (.9, .97, 1), (.25, .65, 1), 1.2, .30, 90); bl_ = licht('AREA', rel(LH, d, 1, -4, 5), 0, (.72, .86, 1), 2, ziel=rel(LH, d, 0, 0, 4.6)); ka = licht('AREA', rel(MH, d, 0, -3, 2.2), 0, (.35, .72, 1), 2, ziel=rel(MH, d, 0, 0, 4.2))
 
     def pose(t):
-        g['ruhe'](t, hell=warnung(t) * (1 if t < a else .75)); x = weich(t, .1, a * .8); h.default_value = (*misch((1.0, .60, .42), (.86, .88, .92), x), 1); leb(l, t, P['locker'], kopf=(.02, 0, .02 * S(t * 40) * x)); l.mimik('schock' if x < .8 else 'leer', 'smirk' if x < .25 else 'zaehne' if x < .7 else 'welle'); tro.pose(rampe(t, .25, a + .2))
+        g['ruhe'](t, hell=warnung(t) * (1 if t < a else .75)); x = weich(t, .1, a * .8); h.default_value = (*misch((1.0, .60, .42), (.86, .88, .92), x), 1); leb(l, t, P['locker'], kopf=(.02, 0, .02 * S(t * 40) * x)); l.mimik('schock' if x < .8 else 'leer', 'zaehne' if x < .7 else 'welle'); tro.pose(rampe(t, .25, a + .2))
         u = raus(t, a + .05, a + .6); bl_.data.energy = 130 * x * (t < a); ka.data.energy = 60 * u; lebe(m, t, wind=.2 + .7 * u, rumpf=(.05, 0, 0))
         for i, s_ in enumerate('RL'): v = -1 if s_ == 'R' else 1; greif(m, s_, rel(MH, d, v * 1.35, -1.25, 2.9)); m.hand(s_, 'offen'); (ku, ku2)[i].location = handort(m, s_) + Vector((0, 0, .55))
         setze(u * .8); setze2(u * .8); m.mimik('ernst', 'strich')
