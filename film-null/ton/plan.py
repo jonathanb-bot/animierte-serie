@@ -27,9 +27,9 @@ TING_711 = V(.66); FALLEN_711 = V(.80); NACH_715 = V(.62)
 GLOCKE_719 = V(.14); RISSE_719 = V(.34); KRONE_719 = V(.70)
 GRIFF_723 = V(.30); KNIE_723 = V(.60)
 KETTEN_806 = V(.08); FENSTER_811 = V(.05)
-SPLITTER_815 = V(.84); BLITZ_901 = V(.05)
-SPLITTER_907 = V(.12); BLITZ_907 = .46
-RISS_915 = V(.72); KETTE_916 = V(.12)
+SPLITTER_815 = V(.84); BLITZ_901 = .02
+SPLITTER_907 = V(.10); BLITZ_907 = .52; ZURUECK_907 = V(.76)
+RISS_915 = V(.40); LOS_915 = V(.56); SCHRIFT_915 = V(.63); KETTE_916 = .22
 
 STILLE = [
     (A(109, ABGELEHNT), A(110, NACH_110)), (A(405, 'ende', .0), A(406, BRUCH_406)),
@@ -114,8 +114,8 @@ G = [
     (809, 'ende', -.1, 'einsaugen', -19, 0, 'mine', dict(s=.45)), (809, 'ende', .36, 'ketten', -13, 0, 'mine', dict(s=.9, saat=7)), (809, 'ende', .36, 'tiefschlag', -12, 0, 'mine', {}), (810, 'ende', .05, 'ketten', -13, .2, 'mine', dict(s=1., saat=8)), (811, FENSTER_811, 0, 'system', -11, 0, 'weite', dict(s=1.6, art=1)), (811, FENSTER_811, .0, 'tiefschlag', -13, 0, 'weite', dict(hoehe=.7)), (811, V(.45), 0, 'system', -16, 0, 'weite', dict(s=1.4, art=1)),
     (813, 's1' if 0 else 'ende', -.3, 'ketten', -26, 0, 'mine', dict(s=.8, saat=9)), (814, 'ende', .1, 'atem', -30, 0, 'mine', dict(s=1., ein=0)), (815, 0, .1, 'aufloesung', -18, 0, 'weite', dict(s=3.4)), (815, V(.10), 0, 'ketten', -25, -.3, 'mine', dict(s=.8, saat=10)), (815, SPLITTER_815, 0, 'splitter_faellt', -15, .1, 'mine', {}), (816, 'ende', .15, 'stoff', -28, 0, 'nah', dict(s=.4)),
     # =================================================== 9 Der zwölfte Thron
-    (901, BLITZ_901, -.1, 'blitz_weiss', -13, 0, 'weite', {}), (901, V(.45), 0, 'schritte', -23, -.4, 'aussen', dict(s=1.5, rate=5.5)), (901, V(.5), 0, 'schritte', -24, .5, 'aussen', dict(s=1.3, rate=5.)), (904, 'ende', -.5, 'jubel', -16, 0, 'aussen', dict(s=2.4, n=34)),
-    (907, SPLITTER_907, 0, 'stoff', -24, 0, 'nah', dict(s=.5)), (907, V(.30), 0, 'kristall', -24, 0, 'nah', dict(s=1.6, f=2637.)), (907, V(BLITZ_907), -.5, 'einsaugen', -20, 0, 'weite', dict(s=.5)), (907, V(BLITZ_907), 0, 'tiefschlag', -14, 0, 'weite', {}), (907, V(BLITZ_907), .12, 'klinge', -18, .2, 'weite', dict(s=1.8, f=392., hart=.4, saat=3)), (907, V(BLITZ_907), .8, 'grosse_glocke', -24, 0, 'weite', dict(s=4.)),
-    (909, 0, 0, 'wischer', -18, 0, 'weite', dict(s=2.2, tief_=120, hoch_=900)), *[(909, V(.38 + .15 * i), 0, 'tiefschlag', -21 + i, (-.5, .5, 0)[i], 'weite', dict(hoehe=.7)) for i in range(3)], (914, 'ende', .0, 'donner', -24, 0, 'weite', dict(s=3.5, nah=.2)),
-    (915, 0, 0, 'wischer', -22, 0, 'weite', dict(s=2.4, tief_=100, hoch_=700)), (915, V(.35), 0, 'ketten', -25, 0, 'weite', dict(s=1.4, saat=12)), *[(915, V(x), 0, 'herz', -21 + 2 * i, 0, 'weite', {}) for i, x in enumerate((.45, .57, .69, .80, .90))], (915, RISS_915, 0, 'klinge', -18, 0, 'weite', dict(s=1.8, f=277.2, hart=1.4, saat=21)), (915, RISS_915, .05, 'glas_riss', -18, 0, 'weite', {}), (916, KETTE_916, 0, 'kette_bricht', -7.5, 0, 'weite', {}), (917, 0, -.2, 'system', -20, 0, 'weite', dict(s=1.4, art=2)), (917, 0, -.2, 'system', -23, 0, 'weite', {}),
+    (901, BLITZ_901, 0, 'tiefschlag', -14, 0, 'weite', {}), (901, BLITZ_901, 0, 'luftstoss', -16, 0, 'weite', {}), (901, V(.5), 0, 'weg', -24, 0, 'weite', dict(s=.8)), (901, V(.08), 0, 'schritte', -27, -.4, 'aussen', dict(s=1.5, rate=5.5)), (901, V(.5), 0, 'schritte', -24, .5, 'aussen', dict(s=1.3, rate=5.)), (904, 'besiegt', -.1, 'jubel', -16, 0, 'aussen', dict(s=2.4, n=34)),
+    (907, SPLITTER_907, 0, 'stoff', -24, 0, 'nah', dict(s=.5)), (907, V(.27), 0, 'kristall', -24, 0, 'nah', dict(s=1.4, f=2637.)), (907, V(BLITZ_907), -.5, 'einsaugen', -20, 0, 'weite', dict(s=.5)), (907, V(BLITZ_907), 0, 'tiefschlag', -14, 0, 'weite', {}), (907, V(BLITZ_907), .12, 'klinge', -18, .2, 'weite', dict(s=1.8, f=392., hart=.4, saat=3)), (907, ZURUECK_907, 0, 'luftstoss', -20, 0, 'weite', {}), (908, 0, .2, 'stoff', -30, 0, 'nah', dict(s=.5)),
+    (909, 0, 0, 'wischer', -18, 0, 'weite', dict(s=2.2, tief_=120, hoch_=900)), (909, V(.42), -.1, 'luftstoss', -18, 0, 'weite', {}), *[(909, V(.46 + .16 * i), 0, 'tiefschlag', -21 + i, (-.5, .5, 0)[i], 'weite', dict(hoehe=.7)) for i in range(3)], (910, 'erwacht', -.5, 'kristall', -26, 0, 'weite', dict(s=2.4, f=587.3)), (914, 'ende', .0, 'donner', -24, 0, 'weite', dict(s=3.5, nah=.2)),
+    (915, 0, 0, 'wischer', -22, 0, 'weite', dict(s=2.4, tief_=100, hoch_=700)), (915, V(.12), 0, 'ketten', -28, 0, 'weite', dict(s=1.4, saat=12)), *[(915, V(x), 0, 'herz', -21 + 2 * i, 0, 'weite', {}) for i, x in enumerate((.45, .57, .69, .80, .90))], (915, RISS_915, .1, 'glas_riss', -18, 0, 'weite', {}), (915, LOS_915, 0, 'klinge', -15, 0, 'weite', dict(s=1.8, f=277.2, hart=1.4, saat=21)), (915, LOS_915, .05, 'klirren', -19, 0, 'weite', dict(s=1.6, n=18)), (915, SCHRIFT_915, .1, 'system', -18, 0, 'weite', dict(s=1.8, art=2)), (915, SCHRIFT_915, .2, 'glitzern', -26, 0, 'weite', dict(s=2., dichte=10)), (916, KETTE_916, 0, 'kette_bricht', -7.5, 0, 'weite', {}), (917, 0, -.2, 'system', -20, 0, 'weite', dict(s=1.4, art=2)), (917, 0, -.2, 'system', -23, 0, 'weite', {}),
 ]
