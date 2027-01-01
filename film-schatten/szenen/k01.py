@@ -27,7 +27,7 @@ def s1(z):
     def pose(t):
         y = wy(t); w.wurzel.location = (0, y if t < b else 22.6 + .5 * raus(t, b, b + .35), 0); w.wurzel.rotation_euler = (0, 0, pi); fl.location = (-4.5, y - 2, 8); fl.rotation_euler = (Vector((0, y + 1, 4)) - fl.location).to_track_quat('-Z', 'Y').to_euler()
         if t < b: w.galopp(t, 2.2, .75 if t > a else .5)
-        else: w.sprung(.35 * (1 - weich(t, b, b + .3)), .95); w.leib.location.z = w.hoehe - .25
+        else: w.sprung(.35 * (1 - weich(t, b, b + .3)), .95); w.leib.location.z = w.hoehe - .25; u = t - b; w.kopf.rotation_euler.x += .05 * S(u * 9) * weich(u, .15, .4); w.kiefer.rotation_euler.x += .06 * S(u * 13) * weich(u, .15, .4); w.leib.location.z += .10 * S(u * 5)
         gasse(L, t, y); n.grund['ort'] = (0, 30, -90 if a <= t < b else 0); lebe(n, t, wind=.8 * rampe(t, b - .1, b + .1), armR=(.05, .16, .45)); n.mimik(bl(n, t, 'genervt' if t > b + .4 else 'offen'), 'strich'); lebe(k, t, wind=.35); k.mimik('wuetend', 'grins')
     z.cam(0, 0, 0, linse=21, schnell=True, w=3, bahn=lambda x, t: ((-2.5 + .25 * S(t * 3), wy(t) - 9.4, 3.4 + 2.4 * x), (.7, wy(t) + 8, 3.9), .05 * S(t * 4)))
     z.cam(a, 0, 0, linse=23, schnell=True, w=3, bahn=lambda x, t: ((1.5 - .7 * x, wy(t) + 10.4 - 1.5 * x, 1.3), (0, wy(t) + 1, 4.9), -.07))
@@ -121,7 +121,7 @@ def s6(z):
         else: w.wurzel.location = (-.15, 22.3, 0); w.sitz(.5, t, .03, kopf=(.30 + .04 * S(t * 3), .10, 0), wedeln=.8); w.zunge_raus(0); w.blinzel(1 if abs(t - a - .85) < .07 else 0)
         lebe(n, t, wind=.25, haar=.55 * S(pi * rampe(t, .45, 1.6)), **P['locker'])
         if t < a: le = weich(t, .35, 1.0) * (1 - weich(t, 1.4, 1.9)); n.kopf.rotation_euler = (-.24 * le, -.20 * le, .08 * le); n.mimik('kneif' if .5 < t < 1.6 else 'genervt', 'welle' if t > .5 else 'strich')
-        else: schau(n, (-.1, 27, 4.9), .5); greif(n, 'R', (-.62, 28.1 + .30 * S((t - a) * 5.5), 4.72 + .05 * C((t - a) * 5.5)), x=weich(t, a - .2, a + .3)); n.hand_offen('R', True); n.mimik(bl(n, t), 'laecheln')
+        else: schau(n, (-.1, 27, 4.9), .5); greif(n, 'R', (-.30, 28.15 + .28 * S((t - a) * 5.5), 3.98 + .05 * C((t - a) * 5.5)), x=weich(t, a - .2, a + .3)); n.hand_offen('R', True); n.mimik(bl(n, t), 'laecheln')
         tr.pose(t)
     z.cam(0, (5.2, 27.1, 4.8), (0, 28.6, 4.65), (4.6, 27.3, 4.9), (0, 28.9, 4.75), linse=34, blende=.8, w=1.6)
     z.cam(a, (5.3, 24.8, 6.2), (-.1, 28.3, 4.35), (4.5, 25.0, 5.9), (-.1, 28.6, 4.45), linse=33, blende=1.0)
@@ -149,7 +149,7 @@ def s8(z):
     feder_ = lambda x: 0 if x < .25 else min(1, x * 1.15)
 
     def pose(t):
-        x = weich(t, a + .35, a + .6) * (1 - weich(t, z.d - .35, z.d - .15)); lebe(n, t, haar=.06 + .14 * x, **P['locker']); [setattr(o, 'scale', (1, 1, max(.001, feder_(x)))) for o in na]; n.mimik('zu' if a + .22 < t < a + .42 or abs(t - z.d + .25) < .08 else 'offen', 'strich' if x < .5 else 'laecheln'); l.data.energy = 26 * x
+        x = weich(t, a + .35, a + .6) * (1 - weich(t, z.d - .35, z.d - .15)); lebe(n, t, haar=.06 + .14 * x, **P['locker']); [(setattr(o, 'scale', (1, 1, max(.05, feder_(x)))), [setattr(q, 'hide_render', x < .25) for q in (o, *o.children)]) for o in na]; n.mimik('zu' if a + .22 < t < a + .42 or abs(t - z.d + .25) < .08 else 'offen', 'strich' if x < .5 else 'laecheln'); l.data.energy = 26 * x
     z.cam(0, (-1.6, 24.9, 4.95), (0, 30, 4.72), (-1.1, 25.6, 4.9), (0, 30, 4.75), linse=50, blende=.5)
     z.cam(a, (.0, 26.5, 4.85), (0, 30, 4.74), (0, 27.45, 4.82), (0, 30, 4.76), linse=62, blende=.45)
     return pose
@@ -157,7 +157,7 @@ def s8(z):
 
 @szene(9)
 def s9(z):
-    bi = O.speisesaal(True); f = Figur('Hand', 'x', mantel=((.006, .007, .012), (.05, .07, .12), (.01, .01, .02)), haut=(.16, .17, .24), glanz_paspel=.0); e, ft, o = bi[4]; grund(f, ort=(-8.0, o[1] + 3.0, 0), drehung=-pi / 2 + .1); b = z.bei('sammelt')
+    bi = O.speisesaal(True); f = Figur('Hand', 'x', mantel=((.006, .007, .012), (.05, .07, .12), (.01, .01, .02)), haut=(.16, .17, .24), haar=('wuschel', (.006, .007, .012)), glanz_paspel=.0); e, ft, o = bi[4]; grund(f, ort=(-8.0, o[1] + 3.0, 0), drehung=-pi / 2 + .1); b = z.bei('sammelt')
     licht('AREA', (-4, 6, 9), 260, (.45, .62, 1), 3, ziel=(-10, o[1], 4.6)); licht('AREA', (-5.2, o[1] - 1.5, 6.6), 70, (.60, .76, 1), 1, ziel=(-9, o[1] + 1.1, 4.5))
 
     def pose(t):
@@ -172,7 +172,10 @@ def s10(z):
     kasten('Kommode', (16, 6, .5), .1, ort=(0, 0, -.25), mats=[K.holz()]); [kasten('WandH', (18, .4, 24), 0, ort=(x, .6, 8), mats=[K.stein()]) for x in (-11.7, 11.7)]; kasten('WandH', (6, .4, 20), 0, ort=(0, .6, 14.4), mats=[K.stein()]); bl_ = leer('Bild', ort=(0, 0, 2.5)); bl_.rotation_euler = (-.10, 0, .0); foto(bl_, None, 5.2, 3.9); kasten('Rueck', (9, .1, 7), 0, eltern=bl_, ort=(0, 3.6, 0), mats=[leuchtmat('FotoHimmel', (1, .62, .28), .55)])
     i, n = ida(), klein(); m = leer('FotoM', bl_, (0, .75, -3.15))
     for f, x, d in ((i, -.75, .12), (n, 1.30, -.22)): f.wurzel.parent = m; grund(f, ort=(x, .9 if f is i else .5, 0 if f is i else .75), drehung=d); f.wurzel.scale = (.92,) * 3 if f is i else (.74,) * 3
-    i.pose(armL=(-.35, -1.15, -.3), ellL=.3, **i.grund); n.pose(armL=(-.1, -.25, -.4), ellL=.4, **n.grund); i.mimik('froh', 'grins'); n.mimik('froh', 'grins'); G = kasten('Scheibe', (5.2, .03, 3.9), 0, eltern=bl_, ort=(0, .02, 0), mats=[glas('FotoGlas', (1, 1, 1), .22)])
+    i.pose(armL=(-.35, -1.15, -.3), ellL=.3, **i.grund); n.pose(armL=(-.1, -.25, -.4), ellL=.4, **n.grund); i.mimik('froh', 'grins'); n.mimik('froh', 'grins'); i.haarwind(0); n.haarwind(0); HM = i.haar.data.materials[0]
+    for v in (-1, 1):      # Zöpfe deutlich neben dem Kragen wie im Finale (k12, altes_foto): daran erkennt man in 97 und 148 den Schatten
+        kugel('FZb', .13, eltern=i.haarhalter, ort=(v * .80, -.06, .10), n=14, mats=[mat('Schleife', (.75, .06, .05), rau=.5)]); [kugel('FZ', .215 - .022 * j, eltern=i.haarhalter, ort=(v * (.95 + .085 * j - .012 * j * j), -.10 - .03 * j, .02 - .20 * j), skal=(1, .9, .85), n=16, mats=[HM]) for j in range(6)]
+    G = kasten('Scheibe', (5.2, .03, 3.9), 0, eltern=bl_, ort=(0, .02, 0), mats=[glas('FotoGlas', (1, 1, 1), .22)])
     licht3((0, 0, 2.4), 1.1, 0, abstand=8); la = GrosseLaterne((-4.3, .6, 0), 1.15, licht_st=150); st = licht('SPOT', (3, -11, 7), 0, (1, .84, .55), .5, ziel=(0, 0, 2.5), kegel=.35); a = z.bei('geholt'); schatten = licht('AREA', (-1, -4, 3), 0, (1, .7, .4), 2, ziel=(-1, 0, 2.5))
 
     def pose(t):
