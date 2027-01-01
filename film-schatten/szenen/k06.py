@@ -39,13 +39,13 @@ def s65(z):
     bart = [kugel('Bart', rnd.uniform(.10, .17), eltern=n.kopf, ort=(rnd.uniform(-.34, .34), -.60, rnd.uniform(.12, .36)), n=12, mats=[mat('Watte0.4', (1, .36, .55), rau=1, haut=.5, samt=.8, korn=.6, korngroesse=14)]) for _ in range(12)]; c = b + .62
 
     def pose(t):
-        lebe(p, t, **P['locker']); greif(p, 'R', rel((1.95, 4), -.12, -1.1, -1.3, 2.6)); q = handort(p, 'R'); pz.location = (q.x, q.y - .05, q.z + .25); lebe(n, t, **P['locker']); h = weich(t, b, c); bi = weich(t, c, c + .15) * (1 - weich(t, c + .35, c + .55)); ab = weich(t, c + .32, c + .70); greif(n, 'L', rel((-1.75, 4), .10, misch(misch(1.1, .55, h), 1.05, ab), -1.55 + .25 * bi, misch(misch(1.2, 2.45, h), 1.05, ab)), x=1 if t >= b - .05 else 0); q = handort(n, 'L'); gr_.location = (q.x, q.y - .05, q.z + .25 - (90 if t < b - .05 else 0)); gr_.rotation_euler = (.10 * h + .25 * bi, 0, 0)
+        lebe(p, t, **P['locker']); greif(p, 'R', rel((1.95, 4), -.12, -1.1, -1.3, 2.6)); q = handort(p, 'R'); pz.location = (q.x, q.y - .05, q.z + .25); lebe(n, t, **P['locker']); h = weich(t, b, c); bi = weich(t, c, c + .15) * (1 - weich(t, c + .35, c + .55)); ab = weich(t, c + .32, c + .70); greif(n, 'R', rel((-1.75, 4), .10, -misch(misch(1.1, .40, h), 1.35, ab), -1.55 + .25 * bi, misch(misch(1.2, 2.45, h), 1.05, ab)), x=1 if t >= b - .05 else 0); q = handort(n, 'R'); gr_.location = (q.x, q.y - .05, q.z + .25 - (90 if t < b - .05 else 0)); gr_.rotation_euler = (.10 * h + .25 * bi, -.15 * h - .50 * ab, 0)
         schau(p, (-1.5, -2, 4.6) if t < a else (-1.75, 3, 4.6), .7); schau(n, (.4, -8, 4.6), .7); p.mimik(bl(p, t, 'offen' if t < b else 'genervt'), spr(p, t, .05, z.bei('sagte') - .1, 'strich', 'o') if t < a else 'strich'); n.mimik('froh' if bi > .3 else bl(n, t, 'genervt' if t < b else 'offen'), 'o' if a + .05 < t < a + .3 else ('laecheln' if t > c else 'strich'))
         for o in bart: o.hide_render = t < c + .25
         m.pose(t, 0, 0, kopf=(.15, 0, 0)); m.arme[0].rotation_euler = m.arme[1].rotation_euler = (-.9, 0, 0); M_ = basis_matrix(m.leib) @ Vector((0, -.34, .55)); kl.location = (M_.x, M_.y, M_.z)
     z.cam(0, (1.1, -2.6, 4.5), (2.2, 4, 4.35), (1.3, -1.9, 4.5), (2.25, 4, 4.4), linse=37, blende=.8)
     z.cam(a, (-1.5, -.5, 4.6), (-1.75, 4, 4.5), (-1.55, .1, 4.6), (-1.75, 4, 4.5), linse=40, blende=.6)
-    z.cam(b, (.2, -5.6, 4.2), (.1, 4, 4.1), (.1, -4.4, 4.2), (.1, 4, 4.15), linse=35, blende=1.0)
+    z.cam(b, (-.1, -5.8, 4.3), (-.2, 4, 4.1), (-.2, -4.8, 4.3), (-.25, 4, 4.15), linse=35, blende=1.0)
     return pose
 
 
@@ -181,12 +181,14 @@ def sprungwolf(w, x, g=5.2):
 def s73(z):
     f = fest(pub=('staunt', 'mund_zu', 'sitzt', 'staunt'), frei=[(PIA_S.x, PIA_S.y, 2.6)]); a, b = z.s[1], z.s[2]; w = Wolf(); m, st = leuchtregler('WolfAugeG', (.80, .93, 1), 2.5); w.augenmat(m); p, ma = pia_reihe1(); v = .62; pl = licht('AREA', (-2, 13, 9), 520, (1, .84, .58), 2.4, ziel=(PIA_S.x, PIA_S.y, 4.5)); licht('AREA', (10, 20, 24), 5200, (1, .82, .60), 9, ziel=(0, -6, 14)); kl = licht('AREA', (6, 15, 6), 130, (.50, .68, 1), 3, ziel=(PIA_S.x, PIA_S.y, 4.5))
 
+    TL = [(o, o.data.energy) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type == 'AREA' and o.data.energy > 10000]      # Himmelslicht des Theaters
+
     def pose(t):
         if t < v: riese(w, 5.2, (1.5, -44, -6)); w.verbeug(.75 * weich(t, 0, .4), t)
         elif t < a: sprungwolf(w, misch(0, .92, (t - v) / max(.1, a - v)))
         elif t < b: riese(w, 5.2, (0, 0, -900))      # ist über der Kamera, man sieht nur, wie es dunkel wird
         else: sprungwolf(w, 1.0)
-        d = weich(t, a + .05, a + .75) if t < b else .55 + .45 * weich(t, b + .2, b + 1.1); f['lampe'](1 - .86 * d, 0 if t > a else 1); welt(1 - .45 * d); pl.data.energy = 520 * (1 - .93 * d); f['pub'].pose(t, .10 if t > a else 0, 3)
+        d = weich(t, a + .05, a + .75) if t < b else .55 + .45 * weich(t, b + .2, b + 1.1); f['lampe'](1 - .86 * d, 0 if t > a else 1); welt(1 - .72 * d); [setattr(o.data, 'energy', e_ * (1 - .85 * d)) for o, e_ in TL]; pl.data.energy = 520 * (1 - .93 * d); f['pub'].pose(t, .10 if t > a else 0, 3)
         lebe(p, t); greif(p, 'L', rel(PIA_S, 0, .55, -1.15, 2.35)); schau(p, (.6, 4, misch(9, 24, weich(t, b, b + .9))), .95); p.mimik('offen' if t < b + .55 else 'schock', 'strich' if t < b + .55 else 'o'); ma.pose(t, 0, 1, kopf=(-.45, 0, 0))
     z.cam(0, 0, 0, linse=21, schnell=True, bahn=lambda x, t: (Vector((4.5, 16.5, 3.0)) + wackel(t, v, .5), (1.5, misch(-16, 3, weich(t, v, a)), misch(16, 21, weich(t, v, a))), .06))
     z.cam(a, 0, 0, linse=23, bahn=lambda x, t: (Vector(misch((-4, 4.0, 9.5), (-2, 8.5, 6.8), x)) + wackel(t, a + .15, .22, 7, 3), misch((5, 42, 15.0), (5, 42, 16.5), x), .05 * x))
