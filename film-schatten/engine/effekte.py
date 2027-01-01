@@ -56,12 +56,17 @@ def tempostriche(n, laenge=5, radius=(2.5, 7), farbe=(.75, .88, 1), st=1.6, saat
     return pose
 
 
-def nachthaut(name='Nachthaut', dichte=42, hell=14, grund=(.004, .008, .035), nebel=(.10, .16, .55)):
+def nachthaut(name='Nachthaut', dichte=42, hell=14, grund=(.004, .008, .035), nebel=(.10, .16, .55), rand=1.6):
     """Oberfläche wie ein Fenster ins All: Sterne und Nebel bleiben am Bildschirm stehen, egal wie sich der Körper bewegt."""
     m = bpy.data.materials.get(name)
     if m: return m
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
-    aus = N('ShaderNodeOutputMaterial'); tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.78, 1, 1); L(tc.outputs['Window'], mp.inputs[0])
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    aus = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(nacht_shader(nt, dichte, hell, grund, nebel, rand), aus.inputs[0]); return m
+
+
+def nacht_shader(nt, dichte=42, hell=14, grund=(.004, .008, .035), nebel=(.10, .16, .55), saum=1.6):
+    """Baut die Nacht-Knoten in einen Baum und gibt den Shader-Ausgang zurück."""
+    N, L = nt.nodes.new, nt.links.new; tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.78, 1, 1); L(tc.outputs['Window'], mp.inputs[0])
     vo = N('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = dichte; L(mp.outputs[0], vo.inputs['Vector'])
 
     def M(op, a, b=None, c=None):
@@ -79,10 +84,10 @@ def nachthaut(name='Nachthaut', dichte=42, hell=14, grund=(.004, .008, .035), ne
     lw = N('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .25; rand = M('POWER', lw.outputs['Facing'], 3.0)
     e1 = N('ShaderNodeEmission'); e1.inputs[0].default_value = (.85, .93, 1, 1); L(M('MULTIPLY', stern, hell), e1.inputs[1])
     e2 = N('ShaderNodeEmission'); e2.inputs[0].default_value = (*nebel, 1); L(M('MULTIPLY', ne, 2.4), e2.inputs[1])
-    e3 = N('ShaderNodeEmission'); e3.inputs[0].default_value = (.35, .58, 1, 1); L(M('MULTIPLY', rand, 1.6), e3.inputs[1])
+    e3 = N('ShaderNodeEmission'); e3.inputs[0].default_value = (.35, .58, 1, 1); L(M('MULTIPLY', rand, saum), e3.inputs[1])
     e0 = N('ShaderNodeEmission'); e0.inputs[0].default_value = (*grund, 1); e0.inputs[1].default_value = 1
-    a1, a2, a3 = (N('ShaderNodeAddShader') for _ in range(3)); L(e0.outputs[0], a1.inputs[0]); L(e1.outputs[0], a1.inputs[1]); L(a1.outputs[0], a2.inputs[0]); L(e2.outputs[0], a2.inputs[1]); L(a2.outputs[0], a3.inputs[0]); L(e3.outputs[0], a3.inputs[1]); L(a3.outputs[0], aus.inputs[0])
-    return m
+    a1, a2, a3 = (N('ShaderNodeAddShader') for _ in range(3)); L(e0.outputs[0], a1.inputs[0]); L(e1.outputs[0], a1.inputs[1]); L(a1.outputs[0], a2.inputs[0]); L(e2.outputs[0], a2.inputs[1]); L(a2.outputs[0], a3.inputs[0]); L(e3.outputs[0], a3.inputs[1])
+    return a3.outputs[0]
 
 
 def sternenhimmel(mond=None, farbe_oben=(.010, .022, .085), farbe_unten=(.07, .12, .34), dichte=260, st=1.0):

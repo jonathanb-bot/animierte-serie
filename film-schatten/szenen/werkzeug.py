@@ -189,6 +189,14 @@ def stirnader(f): pass
 
 
 # ------------------------------------------------------------ Mengen
+def welt(x):
+    """Helligkeit des Himmels relativ zum Aufbau."""
+    for n in bpy.context.scene.world.node_tree.nodes:
+        if n.type == 'BACKGROUND':
+            if 'st0' not in n: n['st0'] = n.inputs[1].default_value
+            if not n.inputs[1].is_linked: n.inputs[1].default_value = n['st0'] * x
+
+
 class Publikum:
     """Viele Zuschauer auf Sitzplätzen. Jede Vorlage ist eine Gruppe und wippt für sich."""
 
@@ -243,6 +251,56 @@ def nachtfigur(f, augen=True, glanz=16):
         m = leuchtmat('NachtAuge', (.82, .93, 1), glanz)
         for x in (-.235, .235): o = kugel('NA', .105, eltern=f.kopf, ort=(x, -.60, .70), skal=(.85, .5, 1.5), n=16, mats=[m]); f.nachtaugen.append(o)
     return f
+
+
+def wandel(f, art='nacht', koernung=1.1):
+    """Blendet eine Figur stufenlos um und gibt setze(x) zurück: x = 0 normal, x = 1 ganz verwandelt.
+    'nacht': die Haut löst sich fleckig in Sternenhimmel auf (mit hellem Saum), 'klar': die Figur wird durchsichtig, 'weiss': sie verblasst im Licht."""
+    alt, regler = {}, []
+    for o in f.wurzel.children_recursive:
+        if o.type not in ('MESH', 'CURVE', 'FONT'): continue
+        for i, m in enumerate(o.data.materials):
+            if m is None: continue
+            if m.name not in alt:
+                k = m.copy(); nt = k.node_tree; N, L = nt.nodes.new, nt.links.new; aus = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); von = aus.inputs[0].links[0].from_socket
+                v = N('ShaderNodeValue'); v.outputs[0].default_value = 0; mx = N('ShaderNodeMixShader')
+                if art == 'nacht':
+                    ge = N('ShaderNodeNewGeometry'); no = N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = koernung; no.inputs['Detail'].default_value = 5; L(ge.outputs['Position'], no.inputs['Vector'])
+                    def M(op, a, b):
+                        n = N('ShaderNodeMath'); n.operation = op
+                        for j, w in enumerate((a, b)):
+                            if isinstance(w, (int, float)): n.inputs[j].default_value = w
+                            else: L(w, n.inputs[j])
+                        return n.outputs[0]
+                    d = M('SUBTRACT', M('ADD', M('MULTIPLY', v.outputs[0], 1.1), .0), M('ADD', no.outputs[0], .05)); mr = N('ShaderNodeMapRange'); mr.inputs[1].default_value = -.01; mr.inputs[2].default_value = .01; L(M('ADD', d, M('MULTIPLY', M('GREATER_THAN', v.outputs[0], .985), 1)), mr.inputs[0]); L(mr.outputs[0], mx.inputs[0])
+                    L(von, mx.inputs[1]); L(E.nacht_shader(nt), mx.inputs[2]); sa = N('ShaderNodeMapRange'); sa.inputs[1].default_value = .022; sa.inputs[2].default_value = .0; L(M('ABSOLUTE', d, 0), sa.inputs[0]); em = N('ShaderNodeEmission'); em.inputs[0].default_value = (.50, .74, 1, 1); L(M('MULTIPLY', M('MULTIPLY', sa.outputs[0], 2.2), M('MULTIPLY', M('GREATER_THAN', v.outputs[0], .01), M('LESS_THAN', v.outputs[0], .985))), em.inputs[1]); ad = N('ShaderNodeAddShader'); L(mx.outputs[0], ad.inputs[0]); L(em.outputs[0], ad.inputs[1]); L(ad.outputs[0], aus.inputs[0])
+                else:
+                    L(v.outputs[0], mx.inputs[0]); L(von, mx.inputs[1])
+                    if art == 'klar': z_ = N('ShaderNodeBsdfTransparent')
+                    else: z_ = N('ShaderNodeEmission'); z_.inputs[1].default_value = 1.6
+                    L(z_.outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0])
+                alt[m.name] = k; regler.append(v)
+            o.data.materials[i] = alt[m.name]
+    f.hautmat = alt.get(f.hautmat.name, f.hautmat)
+
+    def setze(x):
+        for v in regler: v.outputs[0].default_value = float(x)
+    return setze
+
+
+class Nachtwolke:
+    """Nacht, die aus einem Punkt quillt. Viele Kugeln mit derselben Sternenhaut verschmelzen zu einer Wolke, weil die Haut am Bildschirm steht."""
+
+    def __init__(s, n=70, saat=3, netz=3):
+        rnd = random.Random(saat); m = E.nachthaut('NachtWolke', hell=18, nebel=(.055, .085, .32), rand=0); s.k = []
+        for i in range(n):
+            o = kugel('NW', 1, n=18, mats=[m]); o.visible_shadow = False; s.k.append((o, rnd.random(), Vector([rnd.gauss(0, 1) for _ in range(3)]), rnd.uniform(.55, 1.25), rnd.uniform(0, 6.28)))
+
+    def pose(s, t, ort, menge=1.0, weite=2.0, gr=.45, richtung=(0, -.3, .8), streu=.55, tempo=.35):
+        """menge 0..1 lässt sie wachsen, weite = Länge der Fahne, gr = Kugelgröße am Ende."""
+        r = Vector(richtung)
+        for o, p, d, g, w in s.k:
+            q = (p + t * tempo) % 1; x = q * menge; v = Vector((S(w + t * 1.7 + q * 5), C(w * 1.3 + t * 1.3 + q * 4), S(w * 2 + t * 1.1))) * .35; o.location = Vector(ort) + (r + d * streu * .5 + v) * weite * x; o.scale = (max(.0001, gr * g * min(1, x * 2.2) ** .7 * (1 - max(0, q - .8) * 5)),) * 3; o.hide_render = menge <= .01
 
 
 def nacht_blinzel(f, zu_):

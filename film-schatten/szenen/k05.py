@@ -59,7 +59,7 @@ def s54(z):
         hi.wurzel.location = h0 + Vector((-.16 + .26 * q + .02 * S(t * 7) * q, 0, .03 * S((t - k) * 5) * q)); hi.wurzel.rotation_euler = (0, -.05 * q - .03 * S((t - k) * 5) * q, 0); hi.blinzel(weich(t, k + .1, k + .3) * (1 - weich(t, k + .8, k + .95))); g = weich(t, k - .1, k + .2); gl.data.energy = 26 * g
         for o, (w, r, v) in zip(fu, V): u = max(0, t - k) * v; o.location = (-9.52, NASE.y + .30 + C(w) * r * min(1, u * 1.6), NASE.z + S(w) * r * min(1, u * 1.6) + .25 * u); o.scale = (max(.001, g * (1 - weich(u, .7, 1.5))),) * 3
     z.cam(0, (-3.9, 17.4, 5.2), (-9.0, 13.75, 4.75), (-4.7, 17.0, 5.2), (-9.1, 13.8, 4.85), linse=35, blende=.9)
-    z.cam(a, (-12.3, 13.7, 5.15), (-9.2, 13.9, 4.95), (-11.9, 13.8, 5.15), (-9.2, 13.95, 4.98), linse=27, blende=1.6, fokus=(-9.2, 14, 5))
+    z.cam(a, (-12.4, 13.6, 6.7), (-9.2, 13.85, 4.95), (-12.0, 13.7, 6.6), (-9.2, 13.9, 4.98), linse=27, blende=1.6, fokus=(-8.9, 13.6, 5))
     return pose
 
 
@@ -164,8 +164,8 @@ def s60(z):
 def turmfuss(x0=0., regen=False, spalt=1.0):
     """Fuß des Leuchtturms bei Nacht: Pflaster, Stufen, verschlossene Tür und ein hauchdünner Lichtspalt unter der letzten Stufe. Tür bei (x0, 0), Blick nach +Y."""
     with Ort((x0, 0, 0)):
-        kasten('TfB', (70, 60, .6), 0, ort=(0, -8, -.3), mats=[K.fliesen('HofPflaster2', (.018, .026, .038), (.060, .080, .100), .9) if False else K.stein('TurmPflaster', (.030, .042, .056), (.060, .078, .096), (.008, .012, .018), .55)]); W = mat('TurmWeiss', (.72, .70, .64), rau=.75, korn=.3, korngroesse=1.6, fleck=.10); PT = mat('TurmPetrol', (.018, .085, .125), rau=.6, korn=.2, korngroesse=2); R = 11.0
-        walze('TfT', R, 10, n=96, ort=(0, R + .6, 5), mats=[W]); walze('TfT2', R * .97, 12, n=96, ort=(0, R + .6, 16), mats=[PT]); walze('TfT3', R * .94, 12, n=96, ort=(0, R + .6, 28), mats=[W]); SG = mat('StufeG', (.12, .14, .16), rau=.8, korn=.5, korngroesse=3, fleck=.25)
+        kasten('TfB', (70, 60, .6), 0, ort=(0, -8, -.3), mats=[K.stein('TurmPflaster', (.085, .110, .135), (.150, .185, .220), (.020, .028, .038), .55)]); W = mat('TurmWeiss', (.72, .70, .64), rau=.75, korn=.3, korngroesse=1.6, fleck=.10); PT = mat('TurmPetrol', (.018, .085, .125), rau=.6, korn=.2, korngroesse=2); R = 11.0
+        walze('TfT', R, 10, n=96, ort=(0, R + .6, 5), mats=[W]); walze('TfT2', R * .97, 12, n=96, ort=(0, R + .6, 16), mats=[PT]); walze('TfT3', R * .94, 12, n=96, ort=(0, R + .6, 28), mats=[W]); SG = mat('StufeG', (.20, .23, .26), rau=.8, korn=.5, korngroesse=3, fleck=.25)
         for i in range(4): b = 9.5 - i * 1.5; kasten('TfS', (b, 4.4 - i * 1.0, .55), .05, ort=(0, .9 - (4.4 - i) / 2 + .0, .40 + i * .58), mats=[SG])
         kasten('TfSu', (9.4, 4.2, .10), 0, ort=(0, -1.25, .02), mats=[SG]); m, st = leuchtregler('SpaltLicht', (1, .60, .24), 14 * spalt); kasten('TfSp', (8.9, .06, .035), 0, ort=(0, -3.34, .095), mats=[m]); l = licht('AREA', (0, -3.45, .12), 60 * spalt, (1, .62, .28), 8.6, ziel=(0, -9, -.35)); l.data.shape = 'RECTANGLE'; l.data.size_y = .06
         tuer((0, .15, 2.35), 0, 3.8, 7.0, farbe=(.10, .045, .030)); ringo = ring('TfTo', 2.9, .22, n=50, ort=(0, .1, 8.6), mats=[messing()]); K.schiffslaterne((-4.4, -.9, 9.2), 1.1, st=240); K.schiffslaterne((4.4, -.9, 9.2), 1.1, st=240)

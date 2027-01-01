@@ -21,22 +21,7 @@ def szene(*nummern, **opt):
 
 
 # ------------------------------------------------------------ Zeitplan
-def satzzeiten(text, dauer):
-    """Geschätzte Startzeit jedes Teilsatzes (an . ? ! : getrennt), solange keine Messung vorliegt."""
-    import re
-    teile = [x for x in re.split(r'(?<=[.?!:])[“"]?\s+', text) if x.strip()]; g = [drehtext.schaetzung(x) + .16 for x in teile]; su = sum(g); t = 0; out = []
-    for x in g: out.append(round(t, 3)); t += x / su * dauer
-    return out
-
-
-def zeitplan():
-    """Liste (nr, von, bis, Sprechbeginn, Teilsatzstarts). Nimmt ton/zeiten.json, wenn es die Stimme schon gibt."""
-    p = os.path.join(HIER, 'ton', 'zeiten.json'); z = json.load(open(p)) if os.path.exists(p) else {}
-    t, plan = 0.0, []
-    for nr, (text, pause) in drehtext.T.items():
-        e = z.get(str(nr)); d = e['dauer'] if e else drehtext.schaetzung(text); s = e['saetze'] if e else satzzeiten(text, d)
-        plan.append(dict(nr=nr, von=t, bis=t + d + pause, sprich=d, saetze=s, text=text, worte=(e or {}).get('worte'))); t += d + pause
-    return plan
+from zeitplan import zeitplan, satzzeiten, bei as _bei
 
 
 class Satz:
@@ -52,12 +37,7 @@ class Satz:
 
     def bei(z, wort, nr=1):
         """Sekunde, in der ein Wort (Teiltext) gesprochen wird. Gemessen, wenn die Stimme da ist, sonst geschätzt."""
-        i = -1
-        for _ in range(nr): i = z.text.index(wort, i + 1)
-        w = len(z.text[:i].split()) if z.text[:i].endswith((' ', '„', '“')) or i == 0 else len(z.text[:i].split()) - 1
-        if z.text[:i].endswith('„'): w -= 1
-        if z.worte: return z.worte[max(0, min(w, len(z.worte) - 1))]
-        g = [.6 + len(x) + (3 if x[-1] in '.?!:“' else 0) for x in z.text.split()]; return z.sprich * sum(g[:w]) / sum(g)
+        return _bei(dict(text=z.text, worte=z.worte, sprich=z.sprich), wort, nr)
 
     def aktiv(z, t):
         i = 0
