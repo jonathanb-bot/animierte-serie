@@ -131,7 +131,7 @@ if __name__ == '__main__':
         x = [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w and u['gleich'] > .8] or [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w]; W[w] = dict(tempo=np.median([u['tempo'] for u in x]), hoehe=np.median([u['hoehe'] for u in x]), laut=np.median([u['laut'] for u in x]), farbe=np.median([u['farbe'] for u in x], 0))
     def strafe(u):
         m_ = W[u['wer'], R.get(u['nr'], 'ruhig')]; f = np.sqrt(((np.array(u['farbe']) - m_['farbe']) ** 2).mean())
-        return (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / m_['tempo'] - 1) - .3) * 1.5 + max(0, u['tempo'] - 16.5) * .12 + max(0, abs(np.log2(max(50, u['hoehe']) / max(50, m_['hoehe']))) - .2) * 3 + max(0, abs(u['laut'] - m_['laut']) - 3) * .12 + max(0, u['pause'] - 1.0) + .06 * f + max(0, u['grund'] + 50) * .03 + (3 if u['spitze'] > .995 else 0) + max(0, -27 - u['laut']) * .1
+        return (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / m_['tempo'] - 1) - .3) * 1.5 + max(0, u['tempo'] - 16.5) * .12 + max(0, abs(np.log2(max(50, u['hoehe']) / max(50, m_['hoehe']))) - .2) * 3 + max(0, abs(u['laut'] - m_['laut']) - 3) * .12 + max(0, u['pause'] - 1.0) + .06 * f + max(0, u['grund'] + 50) * .03 + (3 if u['spitze'] > .995 else 0) + max(0, -27 - u['laut']) * .1 + max(0, u['spitze'] - .72) * 5
     beste = {}
     for k, u in U.items():
         if u['nr'] not in beste or strafe(u) < strafe(U[beste[u['nr']]]): beste[u['nr']] = k
