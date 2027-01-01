@@ -84,32 +84,69 @@ def kanten(a, sr, worte, text):
     return w
 
 
+def huelle(a, sr, bezug, rate=24):
+    """Lautstärke der Stimme, 24 Werte pro Sekunde, 0..1 auf die Figur normiert (bewegt den Mund)."""
+    k = int(np.ceil(len(a) / sr * rate)); e = np.array([np.sqrt((a[int(i * sr / rate):max(int(i * sr / rate) + 1, int((i + 1) * sr / rate))] ** 2).mean()) for i in range(k)]); return [round(float(x), 2) for x in np.clip(e / bezug, 0, 1) ** .7]
+
+
+# Was die Lautschrift oder die Spracherkennung anders schreibt als der Drehtext
+GLEICH = [('ranges sss', 'ranges s'), ('essessess', 's'), ('sss', 's'), ('ssrang', 'srang'), ('essrang', 'srang'), ('effrang', 'frang'), ('f rang', 'frang'), ('s rang', 'srang'), ('rang eff', 'rang f'), ('rang ess', 'rang s'), ('dandschen', 'dungeon'), ('danschen', 'dungeon'), ('dangen', 'dungeon'), ('kaël', 'kael'), ('kael', 'kael'), ('kail', 'kael'), ('kaell', 'kael'), ('karel', 'kael'), ('khael', 'kael'), ('marcht', 'macht')]
+
+
+def vergleich(t):
+    t = re.sub(r'\b([A-Za-zÄÖÜäöü])-(?=\1)', '', t); t = ' '.join(norm(w) for w in t.replace('…', ' ').split())
+    for a, b in GLEICH: t = t.replace(a, b)
+    return t.replace(' ', '')
+
+
+# Umgebung: welche Sprache und welcher Sprecher steckt in einer Aufnahme (Abstand zur Grundprobe der Figur)
+def stimmabdruck(a, sr):
+    """Klangfarbe als Mittel und Streuung von 20 Mel-Cepstrum-Werten der stimmhaften Teile, unabhängig vom Text."""
+    from scipy.fft import dct
+    n, h = int(.025 * sr), int(.01 * sr); i = np.arange(0, len(a) - n, h); X = np.abs(np.fft.rfft(a[i[:, None] + np.arange(n)] * np.hanning(n), 1024)) ** 2; f = np.fft.rfftfreq(1024, 1 / sr); mel = lambda x: 2595 * np.log10(1 + x / 700); k = np.linspace(mel(80), mel(8000), 34); F = np.maximum(0, 1 - abs(mel(f)[None] - k[1:-1, None]) / (k[1] - k[0])); e = X.sum(1); X = X[e > np.percentile(e, 45)]; C = dct(np.log(X @ F.T + 1e-9), axis=1, norm='ortho')[:, 1:20]; return C.mean(0)
+
+
 if __name__ == '__main__':
     arg = [x for x in sys.argv[1:] if not x.startswith('--')]; ordner = arg[0]; nur = None
     if len(arg) > 1: nur = {n for x in arg[1].split(',') for n in range(int(x.split('-')[0]), int(x.split('-')[-1]) + 1)}
     pu = os.path.join(ordner, 'urteil.json'); U = json.load(open(pu)) if os.path.exists(pu) else {}
-    offen = [p for p in sorted(glob.glob(os.path.join(ordner, '[0-9][0-9][0-9]*.wav'))) if '.teil' not in p and os.path.basename(p)[:-4] not in U and (nur is None or int(os.path.basename(p)[:3]) in nur)]
+    offen = [p for p in sorted(glob.glob(os.path.join(ordner, '[0-9][0-9][0-9]_s*.wav'))) if '.teil' not in p and os.path.basename(p)[:-4] not in U and (nur is None or int(os.path.basename(p)[:3]) in nur)]
     if offen:
         from faster_whisper import WhisperModel
-        m = WhisperModel(os.environ['WHISPER'], device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('KERNE', 4)))
-        for p in offen:
+        from concurrent.futures import ThreadPoolExecutor
+        k = int(os.environ.get('KERNE', 4)); m = WhisperModel(os.environ['WHISPER'], device='cpu', compute_type='int8', cpu_threads=1, num_workers=k)
+        def eins(p):
             name = os.path.basename(p)[:-4]; nr = int(name[:3]); text = T[nr][0]; x, a, sr = lade16(p); seg, _ = m.transcribe(np.concatenate([np.zeros(3200, np.float32), x, np.zeros(4800, np.float32)]), language='de', word_timestamps=True, beam_size=5, condition_on_previous_text=False)
-            g = zahlen([(w.word.strip(), max(0., w.start - .2), max(0., w.end - .2)) for s in seg for w in s.words]); d = len(a) / sr; soll = ''.join(norm(w) for w in text.split()); ist = ''.join(norm(w) for w, _, _ in g); q = difflib.SequenceMatcher(None, soll, ist, autojunk=False).ratio() if ist else 0.
-            w = kanten(a, sr, wortzeiten(text, g, d), text) if g else None; pausen = [b_ - a_ for (_, _, a_), (_, b_, _) in zip(g, g[1:])]
-            U[name] = dict(nr=nr, dauer=round(d, 3), gleich=round(q, 3), tempo=round(len(soll) / d, 1), hoehe=round(tonhoehe(a, sr)), pause=round(max(pausen, default=0), 2), spitze=round(float(abs(a).max()), 3), laut=round(float(20 * np.log10(np.sqrt((a * a).mean()) + 1e-9)), 1), gehoert=' '.join(w_ for w_, _, _ in g), worte=w, saetze=satzanfaenge(text, w) if w else [0.])
-            json.dump(U, open(pu, 'w'), ensure_ascii=False, indent=0)
-            print('%s  %.3f  %.1f Z/s  %d Hz  %.1f dB  Pause %.2f  %s' % (name, q, U[name]['tempo'], U[name]['hoehe'], U[name]['laut'], U[name]['pause'], '' if q > .97 else '<< ' + U[name]['gehoert'][:110]), flush=True)
-    med = np.median([u['tempo'] for u in U.values()]); mh = np.median([u['hoehe'] for u in U.values() if u['hoehe']]); ml = np.median([u['laut'] for u in U.values()])
-    strafe = lambda u: (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / med - 1) - .22) * 3 + max(0, abs(np.log2(max(50, u['hoehe']) / mh)) - .25) * 4 + max(0, abs(u['laut'] - ml) - 3) * .15 + max(0, u['pause'] - 1.0)
+            g = zahlen([(w.word.strip(), max(0., w.start - .2), max(0., w.end - .2)) for s in seg for w in s.words]); d = len(a) / sr; soll, ist = vergleich(text), vergleich(' '.join(w for w, _, _ in g)); q = difflib.SequenceMatcher(None, soll, ist, autojunk=False).ratio() if ist else 0.
+            w = kanten(a, sr, wortzeiten(text, g, d), text) if g else None; pausen = [b_ - a_ for (_, _, a_), (_, b_, _) in zip(g, g[1:])]; e = np.sqrt(np.convolve(a * a, np.ones(480) / 480, 'same'))[::240]
+            return name, dict(nr=nr, wer=T[nr][2], dauer=round(d, 3), gleich=round(q, 3), tempo=round(len(soll) / d, 1), hoehe=round(tonhoehe(a, sr)), pause=round(max(pausen, default=0), 2), spitze=round(float(abs(a).max()), 3), laut=round(float(20 * np.log10(np.sqrt((a * a).mean()) + 1e-9)), 1), grund=round(float(20 * np.log10(np.percentile(e, 3) + 1e-6)), 1), farbe=[round(float(v), 2) for v in stimmabdruck(a, sr)], gehoert=' '.join(w_ for w_, _, _ in g), worte=w, saetze=satzanfaenge(text, w) if w else [0.])
+        with ThreadPoolExecutor(k) as ex:
+            for name, u in ex.map(eins, offen): U[name] = u
+        json.dump(U, open(pu, 'w'), ensure_ascii=False, indent=0)
+    from besetzung import R
+    W = {}                                       # Mitte jeder Figur, getrennt nach ruhigen und starken Zeilen
+    for w in {(u['wer'], R.get(u['nr'], 'ruhig')) for u in U.values()}:
+        x = [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w and u['gleich'] > .8] or [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w]; W[w] = dict(tempo=np.median([u['tempo'] for u in x]), hoehe=np.median([u['hoehe'] for u in x]), laut=np.median([u['laut'] for u in x]), farbe=np.median([u['farbe'] for u in x], 0))
+    def strafe(u):
+        m_ = W[u['wer'], R.get(u['nr'], 'ruhig')]; f = np.sqrt(((np.array(u['farbe']) - m_['farbe']) ** 2).mean())
+        return (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / m_['tempo'] - 1) - .3) * 2 + max(0, abs(np.log2(max(50, u['hoehe']) / max(50, m_['hoehe']))) - .2) * 3 + max(0, abs(u['laut'] - m_['laut']) - 3) * .12 + max(0, u['pause'] - 1.0) + .06 * f + max(0, u['grund'] + 50) * .03 + (3 if u['spitze'] > .995 else 0)
     beste = {}
     for k, u in U.items():
         if u['nr'] not in beste or strafe(u) < strafe(U[beste[u['nr']]]): beste[u['nr']] = k
-    schlecht = sorted(n for n, k in beste.items() if strafe(U[k]) > .35); print('Mitte: %.1f Z/s, %.0f Hz, %.1f dB. Aufnahmen %d, Zeilen %d von %d' % (med, mh, ml, len(U), len(beste), len(T)))
-    print('Noch nicht gut:', ','.join(map(str, schlecht)) or 'keine')
-    for n in schlecht: u = U[beste[n]]; print('  %s  %.2f  gleich %.3f  %.1f Z/s  %d Hz  %.1f dB  Pause %.2f  | %s' % (beste[n], strafe(u), u['gleich'], u['tempo'], u['hoehe'], u['laut'], u['pause'], u['gehoert'][:120]))
+    wahl = os.path.join(H, 'ton', 'wahl.json')          # von Hand festgelegte Aufnahmen {nr: Saat}
+    if os.path.exists(wahl): beste.update({int(n): '%03d_s%d' % (int(n), s) for n, s in json.load(open(wahl)).items() if '%03d_s%d' % (int(n), s) in U})
+    sprech = [n for n in T if T[n][0]]
+    for w in sorted(W): print('%-22s %5.1f Z/s %4.0f Hz %6.1f dB' % ('/'.join(w), W[w]['tempo'], W[w]['hoehe'], W[w]['laut']))
+    print('Aufnahmen %d, Zeilen %d von %d, Sprechzeit %.1f s' % (len(U), len(beste), len(sprech), sum(U[k]['dauer'] for k in beste.values())))
+    alle = '--alle' in sys.argv
+    for n in sorted(beste):
+        u = U[beste[n]]; x = strafe(u)
+        if alle or x > .6 or u['gleich'] < .97: print('%s%s %-10s %.2f  gleich %.3f  %.1f s  %.1f Z/s  %d Hz  %.1f dB  Grund %.0f  Pause %.2f  | %s' % ('<< ' if u['gleich'] < .97 else '   ', beste[n], u['wer'], x, u['gleich'], u['dauer'], u['tempo'], u['hoehe'], u['laut'], u['grund'], u['pause'], u['gehoert'][:110]))
     if '--uebernehmen' in sys.argv:
-        ziel = os.path.join(H, 'ton', 'stimme'); os.makedirs(ziel, exist_ok=True); Z = {}
-        for n in T:
+        ziel = os.path.join(H, 'ton', 'stimme'); os.makedirs(ziel, exist_ok=True); Z = {}; ton = {n: sf.read(os.path.join(ordner, k + '.wav'), dtype='float32') for n, k in beste.items()}; bezug = {}
+        for w in {T[n][2] for n in beste}:
+            e = np.concatenate([np.sqrt((a[:len(a) // 1000 * 1000].reshape(-1, 1000) ** 2).mean(1)) for n, (a, sr) in ton.items() if T[n][2] == w]); bezug[w] = float(np.percentile(e, 96)) + 1e-9
+        for n in sprech:
             if n not in beste: continue
-            k = beste[n]; a, sr = sf.read(os.path.join(ordner, k + '.wav'), dtype='float32'); sf.write(os.path.join(ziel, '%03d.flac' % n), a, sr, subtype='PCM_24'); Z[str(n)] = dict(dauer=U[k]['dauer'], saetze=U[k]['saetze'], worte=U[k]['worte'])
-        json.dump(Z, open(os.path.join(H, 'ton', 'zeiten.json'), 'w'), indent=0); print('übernommen:', len(Z), 'Zeilen')
+            k = beste[n]; a, sr = ton[n]; sf.write(os.path.join(ziel, '%03d.flac' % n), a, sr, subtype='PCM_24'); Z[str(n)] = dict(dauer=U[k]['dauer'], saetze=U[k]['saetze'], worte=U[k]['worte'], huelle=huelle(a, sr, bezug[T[n][2]]), aufnahme=k)
+        open(os.path.join(H, 'ton', 'zeiten.json'), 'w').write('{\n' + ',\n'.join('"%s": %s' % (n, json.dumps(z)) for n, z in Z.items()) + '\n}\n'); print('übernommen:', len(Z), 'Zeilen')

@@ -284,6 +284,120 @@ def atem(s=1.6, ein=1): q = zeit(s) / s; return sanft(band(rausch(s, 'at', ein),
 def kinderschlaf(s=6.): return sanft(sum(stereo(folge(s, np.arange(o, s, 3.1), lambda i: atem(1.9, i % 2)), p) for o, p in ((.2, -.7), (1.3, .6), (2.2, -.1))), .3, .5)
 
 
+# ============================================================ NULL
+def chipstuete(s=1.4, saat=0):
+    """Folie, die knittert: viele scharfe kleine Knackse in Schüben, dazu etwas Rauschen."""
+    h = np.clip(wandern(s, 9, 'ct', saat) * 1.7 - .45, 0, 1) ** 1.5; t = zeit(.03); x = sum(koerner(s, r_, moden(.03, ((f, .0016, 1), (f * 1.63, .0011, .8), (f * 2.3, .0008, .5)), .0001), 'ct', saat, f, huell=h) for f, r_ in ((2300, 190), (3700, 260), (5400, 240))); x += np.stack([hoch(rausch(s, 'cu', saat, k), 3200) * h * wandern(s, 60, 'cu', saat) ** 3 for k in (0, 1)]) * .35; return sanft(x, .005, .08)
+def knuspern(s=.9, saat=0):
+    """Ein Chip zwischen den Zähnen: ein lauter Biss, dann drei, vier kleinere."""
+    r = zufall('kn', saat); z = [0., .20, .37, .55, .70][:max(1, int(s / .19))]
+    def biss(i):
+        d = .16; x = koerner(d, 300, moden(.02, ((r.uniform(1500, 2300), .0022, 1), (r.uniform(2900, 4200), .0014, .9), (r.uniform(600, 900), .003, .8)), .0001), 'kb', saat, i, huell=np.exp(-zeit(d) / (.05 if i == 0 else .032))); return (x + stereo(band(rausch(d, 'kc', saat, i), 900, 5200) * np.exp(-zeit(d) / .014) * .45)) * (1, .5, .42, .3, .22)[i]
+    return sanft(folge(s, z, biss), .0005, .05)
+def kauen(s=1.6, saat=0): return tief(folge(s, np.arange(0, s - .2, .31), lambda i: koerner(.14, 150, moden(.02, ((1100, .003, 1), (2100, .002, .6)), .0002), 'ka', saat, i, huell=np.exp(-zeit(.14) / .04))), 2600)
+def strahl(s=4.):
+    """Energiestrahl: tiefes Dröhnen, zerrissenes Rauschen, singende Obertöne."""
+    t = zeit(s); g = saege(54 * (1 + .03 * np.sin(TAU * 6 * t))) + saege(54.7 + 2 * wandern(s, 4, 'sa')) + .7 * saege(np.full(len(t), 81.3)); o = []
+    for k in (0, 1): r = rausch(s, 'sb', k); o.append(np.tanh(2.2 * tief(g, 900) + 1.5 * tief(r, 260) * (.6 + wandern(s, 30, 'sb', k))) + .55 * band(r, 700, 5200) * (.35 + wandern(s, 42, 'sc', k)) + .16 * np.sin(TAU * np.cumsum(1180 + 160 * np.sin(TAU * (.7 + .2 * k) * t) + 60 * wandern(s, 20, 'sd', k)) / SR))
+    return sanft(hoch(np.stack(o), 28), .05, .02)
+def aufladen(s=1.6):
+    t = zeit(s); q = t / s; x = tief(saege(50 * 2 ** (3.2 * q ** 1.6)), 2600) * .5 + .5 * np.sin(TAU * np.cumsum(220 * 2 ** (3 * q ** 1.5)) / SR); return sanft(np.stack([x + .9 * formen(rausch(s, 'al', k), glocke(lambda u: 300 * 12 ** np.clip(u / s, 0, 1), .5)) for k in (0, 1)]) * (.08 + q ** 2), .1, .01)
+def explosion(s=4.5, gross=1.):
+    t = zeit(s); k = stoss(120, 27, s, .9 * gross, .09) * 1.4 + .8 * stoss(70, 21, s, 1.3 * gross, .2); x = np.stack([k + 2.6 * tief(rausch(s, 'ex', c), 210) * np.exp(-t / (.75 * gross)) + 1.1 * band(rausch(s, 'ey', c), 200, 2600) * np.exp(-t / .16) + .5 * hoch(rausch(s, 'ez', c), 2500) * np.exp(-t / .035) for c in (0, 1)]); return sanft(np.tanh(1.3 * hoch(x, 22)) + truemmer(s, 1., 3) * np.clip((t - .35) * 2, 0, 1) * .5, .001, s * .4)
+def druckwelle(s=2.6): t = zeit(s); return sanft(np.stack([2 * tief(formen(rausch(s, 'dw', k), glocke(lambda u: 60 + 1500 * np.exp(-((u - .28) / .22) ** 2), .9)), 3200) for k in (0, 1)]) * np.minimum(1, t / .22) ** 2 * np.exp(-np.maximum(0, t - .3) / .6) + stoss(70, 24, s, .6, .12), .02, .8)
+def truemmer(s=3., dicht=1., saat=0):
+    """Steine und Beton, die fallen und nachrutschen."""
+    h = np.exp(-zeit(s) / (s * .38)); x = sum(koerner(s, n * dicht, moden(.12, ((f, .016, 1), (f * 1.7, .01, .7), (f * 3.1, .005, .4)), .0006), 'tm', saat, f, huell=h) * g for f, n, g in ((130, 9, 1.3), (290, 16, 1.), (620, 24, .6), (1500, 34, .28))); return sanft(x + np.stack([tief(rausch(s, 'tn', saat, k), 380) * h * (.3 + wandern(s, 7, 'tn', saat, k)) for k in (0, 1)]) * .8, .01, s * .3)
+def brand(s=10.):
+    """Große Feuer in der Ferne: Fauchen, Knacken."""
+    x = np.stack([band(rausch(s, 'bd', k), 55, 520, 1) * (.35 + .9 * wandern(s, 4, 'bd', k) ** 1.5) + .1 * band(rausch(s, 'be', k), 700, 3000, 1) * wandern(s, 9, 'be', k) for k in (0, 1)]); return sanft(x + koerner(s, 9, moden(.04, ((1250, .004, 1), (2700, .002, .6)), .0003), 'bf') * .55, .5, .7)
+def monsteratem(s=3.4, f=36): t = zeit(s); h = np.sin(np.pi * np.clip(t / s, 0, 1)) ** 1.3; x = np.stack([formen(rausch(s, 'mo', k, f), glocke(lambda u: 170 + 260 * np.sin(np.pi * np.clip(u / s, 0, 1)), .6)) for k in (0, 1)]) * 1.4; g = tief(saege(f * (1 + .12 * wandern(s, 20, 'mp', f))) * (.3 + .7 * wandern(s, 26, 'mq', f) ** 2), 520); return sanft((x + g * .9) * h, .1, .4)
+def monsterschritt(s=2.2): return sanft(stoss(85, 24, s, .34, .05) * 1.5 + tief(rausch(s, 'ms'), 260) * np.exp(-zeit(s) / .22) + truemmer(s, .6, 8).mean(0) * .35, .001, .6)
+def kristall(s=2.5, f=880., saat=0):
+    """Glas, das singt: schwebende, nicht ganz reine Teiltöne."""
+    t = zeit(s); o = np.zeros((2, len(t)))
+    for i, (m, a) in enumerate(((1, 1), (2.76, .5), (5.4, .24), (1.503, .35), (8.9, .08))): r = zufall('kr', saat, i); o += np.stack([a * np.sin(TAU * f * m * (1 + d) * t + r.random() * 6) for d in (.0008, -.0011)]) * np.exp(-t / (s * .45 / m ** .5))
+    return sanft(o, .004, s * .4)
+def kristallschweben(s=8., f=293.66): t = zeit(s); return sanft(np.stack([sum(a * np.sin(TAU * f * m * t + p + k) * (.5 + .5 * np.sin(TAU * w * t + p + k)) for m, a, w, p in ((2, 1, .13, 0), (3, .6, .19, 2), (4.02, .5, .11, 4), (6, .25, .23, 1), (9.01, .1, .31, 3))) for k in (0, 1)]), 1., 1.2)
+def lichtsaeule(s=3.5):
+    """Das Licht schießt hoch: Schlag, Rauschen nach oben, strahlender Akkord."""
+    t = zeit(s); q = t / s; a = sum(g * np.sin(TAU * f * t + f) for f, g in ((233.1, .5), (349.2, .5), (466.2, .7), (587.3, .6), (932.3, .4), (1174.7, .25), (1864.7, .12))) * np.minimum(1, t / .25) * (1 - .6 * q); return sanft(np.stack([a * .45 + 1.1 * formen(rausch(s, 'ls2', k), glocke(lambda u: 250 * 20 ** np.clip(u / .9, 0, 1), .6)) * np.exp(-t / (s * .4)) for k in (0, 1)]) + tiefschlag(s) * .9, .004, s * .4)
+def system(s=.9, art=0):
+    """Ein Fenster des Systems. 0 blau: zwei klare Glastöne aufwärts · 1 rot: dieselben, tief und verstimmt abwärts · 2 schwarz: fast nur Tiefe · 3 schließt sich"""
+    def ton(f, d, v=0.): return stereo(moden(s, ((f, d, 1), (f * 2.003, d * .6, .35), (f * 3.01, d * .3, .14)) + (((f * (1 + v), d, .9), (f * 1.498, d * .7, .4)) if v else ()), .004), 0)
+    if art == 0: return sanft(folge(s, (0, .085), lambda i: ton((1174.7, 1760.)[i], .22) * .9), .001, .2)
+    if art == 1: x = folge(s, (0, .11), lambda i: ton((311.1, 220.)[i], .30, .031)); return sanft(np.tanh(1.8 * x) * (.75 + .25 * np.sign(np.sin(TAU * 31 * zeit(s)))) + stoss(95, 48, s, .2) * .5, .001, .25)
+    if art == 2: return sanft(stereo(stoss(90, 29, s, .9, .1)) * 1.2 + folge(s, (0, .16), lambda i: ton((146.8, 103.8)[i], .7, .017)) * .5, .002, .5)
+    return sanft(folge(s, (0, .07), lambda i: ton((1318.5, 880.)[i], .10) * .7), .001, .2)
+def tippen(s=1.5, rate=7): r = zufall('ti', s); return folge(s, np.cumsum(r.uniform(.6, 1.5, int(s * rate)) / rate), lambda i: moden(.03, ((2900 + 200 * (i % 3), .002, 1), (1400, .003, .7)), .0003))
+def zaehler(s=1.2, rate=24): return folge(s, np.arange(0, s - .03, 1 / rate), lambda i: moden(.03, ((1568 if i % 2 else 1760, .006, 1),), .0006))
+def warnton(s=3., f=466.2, takt=.62):
+    """Alarm des Dungeons: zwei Töne im Abstand eines Tritonus."""
+    def ruf(i): d = takt * .8; t = zeit(d); return sanft(np.tanh(1.6 * tief(saege(np.where(t < d / 2, f, f / 2 ** .5)) + saege(np.where(t < d / 2, f, f / 2 ** .5) * 1.007), 1500)), .012, .06)
+    return sanft(folge(s, np.arange(0, s - takt * .8, takt), ruf), .002, .05)
+def feuerball(s=1.3, gross=1.):
+    """Fliegt heran und wird größer: faucht, steigt an, endet abrupt (Kael lehnt ihn ab)."""
+    t = zeit(s); q = t / s; return sanft(np.stack([(formen(rausch(s, 'fb', gross, k), glocke(lambda u: 240 + 900 * np.clip(u / s, 0, 1) ** 2, .8)) * 1.5 + .7 * gross * tief(rausch(s, 'fc2', k), 190)) * (.55 + .6 * wandern(s, 26, 'fd', k)) for k in (0, 1)]) * (.25 + .75 * q ** 1.6) + koerner(s, 60, moden(.03, ((1900, .003, 1), (3900, .002, .7)), .0003), 'fe2') * .4, .03, .008)
+def zuenden(s=.9): t = zeit(s); return sanft(np.stack([formen(rausch(s, 'zu', k), glocke(lambda u: 300 + 1500 * np.exp(-np.abs(u - .1) / .12), .8)) for k in (0, 1)]) * np.minimum(1, t / .07) * np.exp(-np.maximum(0, t - .1) / .22) * 1.6 + stoss(130, 50, s, .1) * .7, .004, .3)
+def weg(s=.5):
+    """Etwas hört auf zu existieren: ein winziger umgekehrter Zug, dann Leere."""
+    t = zeit(s); q = t / s; return sanft(np.stack([formen(rausch(s, 'wg', k), glocke(lambda u: 2600 * .08 ** np.clip(u / s, 0, 1), .5)) for k in (0, 1)]) * q ** 2 * .8 + .3 * np.sin(TAU * np.cumsum(420 * .12 ** q) / SR) * q, .01, .004)
+def eis(s=1.8):
+    """Eis kriecht: dichtes Knistern, hohe kleine Brüche, ein kalter Ton."""
+    h = np.clip(zeit(s) / (s * .3), 0, 1) * np.clip((s - zeit(s)) / (s * .5), 0, 1); x = koerner(s, 130, moden(.05, ((3300, .005, 1), (5200, .004, .8), (7900, .002, .5)), .0002), 'ei', huell=h) + koerner(s, 14, moden(.16, ((1700, .02, 1), (2900, .016, .8), (4600, .01, .5)), .0003), 'ej', huell=h) * 1.3; return sanft(x + .12 * kristall(s, 1480., 4) * h, .01, .2)
+def eisspeer(s=.8, saat=0): t = zeit(s); return sanft(wischer(s, 5200, 900, .35, .4) * .8 + np.pad(kristall(.6, 2100. + 170 * saat, saat), ((0, 0), (0, max(0, len(t) - n_(.6)))))[:, :len(t)] * .22, .003, .15)
+def schwebe(s=6.):
+    """Alles schwebt: kein Boden mehr, langsames Wogen, feines Klirren."""
+    t = zeit(s); return sanft(np.stack([sum(a * np.sin(TAU * f * t * (1 + .001 * k) + 2 * np.sin(TAU * w * t + k)) for f, a, w in ((55, 1, .21), (82.5, .6, .17), (110.4, .4, .31), (165.3, .2, .27))) * (.7 + .3 * np.sin(TAU * .4 * t + k)) for k in (0, 1)]) + koerner(s, 2.2, moden(.5, ((3100, .09, 1), (4700, .05, .5)), .004), 'sw') * .10, .7, .6)
+def portal(s=8.): t = zeit(s); return sanft(np.stack([formen(rausch(s, 'po2', k), glocke(lambda u: 520 + 300 * np.sin(TAU * .33 * u + k * 1.6), .35)) * 1.3 + .22 * sum(np.sin(TAU * f * t + 3 * np.sin(TAU * w * t + k)) for f, w in ((110, .5), (164.8, .33), (220.5, .41), (329, .27))) for k in (0, 1)]), .6, .7)
+def durchgehen(s=1.1): return sanft(wischer(s, 1900, 220, .45, .6) + .35 * np.stack([np.sin(TAU * np.cumsum(260 * 2 ** (1.6 * np.sin(np.pi * zeit(s) / s))) / SR) * np.sin(np.pi * zeit(s) / s) ** 2] * 2), .01, .2)
+def tropfen(s=9., rate=.9): r = zufall('tp', s); return sanft(folge(s, np.sort(r.random(max(2, int(s * rate)))) * (s - .5), lambda i: stereo(plopp(.25, r.uniform(620, 1500)) * r.uniform(.3, 1), r.uniform(-.8, .8))), .01, .2)
+def viech(s=.7, saat=0):
+    """Kleines Monster: freches Quäken."""
+    r = zufall('vi', saat); d = s; t = zeit(d); q = t / d; x = saege(r.uniform(330, 520) * (1 + .5 * np.sin(np.pi * q ** .6) - .4 * q) * (1 + .12 * np.sin(TAU * r.uniform(24, 40) * t))) + .3 * rausch(d, 'vi', saat); return sanft(reso(x, 900 * r.uniform(.8, 1.3), 300) + .8 * reso(x, 2100 * r.uniform(.8, 1.2), 420), .015, .12)
+def beben(s=4.): t = zeit(s); return sanft(np.stack([2.4 * tief(rausch(s, 'bb', k), 75, 3) * (.5 + wandern(s, 11, 'bb', k)) + .5 * tief(rausch(s, 'bc', k), 300) * wandern(s, 17, 'bc', k) ** 2 for k in (0, 1)]) + truemmer(s, .7, 5) * .4, .15, .7)
+def steintuer(s=3.4):
+    """Tonnen von Stein schieben sich über Stein, am Schluss ein Schlag."""
+    t = zeit(s); e = s - 1.; m = np.clip(t / .3, 0, 1) * (t < e) * np.clip((e - t) / .08, 0, 1); x = np.stack([(1.6 * tief(rausch(s, 'sx', k), 160) + .8 * band(rausch(s, 'sy2', k), 180, 1100) * wandern(s, 38, 'sy', k) ** 1.5) * m for k in (0, 1)]); k_ = knarren(max(.5, e), .28, 9); x[:, :len(k_)] += k_ * .8; y = tiefschlag(1.); i = n_(e); x[:, i:i + len(y)] += 1.5 * y[:x.shape[1] - i]; return sanft(x, .05, .4)
+def schwarzfeuer(s=8.): x = brand(s); return sanft(np.stack([tief(x[k], 420) * 1.3 + .5 * formen(rausch(s, 'sq', k), glocke(lambda t: 150 + 80 * np.sin(TAU * .6 * t + k), .25)) for k in (0, 1)]), .5, .7)
+def schnippen(s=.4): w = rausch(s, 'sni'); t = zeit(s); return sanft((reso(w, 2100, 480) * 2.4 + .8 * reso(w, 3700, 900)) * np.exp(-t / .012) + .6 * moden(s, ((1120, .014, 1), (2260, .01, .8)), .0004), .0005, .05)
+def aufprall(s=2.4): return sanft(stereo(stoss(150, 38, s, .2, .03) * 1.5 + tief(rausch(s, 'ap'), 700) * np.exp(-zeit(s) / .06) * 1.2) + truemmer(s, 1.3, 7) * .7, .0008, .6)
+METALL = ((1, 1., 1.), (2.32, .8, .72), (3.91, .62, .6), (5.13, .5, .42), (6.84, .36, .36), (8.77, .25, .22), (11.3, .16, .14))
+def klinge(s=3.5, f=523., hart=1., saat=0):
+    """Stahl, der singt. Jeder Teilton doppelt und leicht verstimmt, darum schwebt der Nachklang."""
+    r = zufall('kl', saat); t = zeit(s); o = np.zeros((2, len(t)), np.float32)
+    for m, d, a in METALL:
+        g = f * m * r.uniform(.985, 1.015)
+        for k in (0, 1): o[k] += sum(a * .5 * np.sin(TAU * g * (1 + v) * t + r.random() * 6) for v in (-.0009 - .0004 * k, .0011)) * np.exp(-t / (d * s * .30))
+    return sanft(o * np.minimum(1, t / .0006) + hart * (hoch(rausch(s, 'klh', saat), 2800) * np.exp(-t / .004) * 1.2 + band(rausch(s, 'klm', saat), 700, 3000) * np.exp(-t / .012) * .5), .0003, s * .3)
+def fingerschlag(s=4.5):
+    """616: das Schwert trifft zwei Finger. Ein einziger harter Schlag, darunter ein trockener Stoß, danach singt der Stahl und verklingt ganz allein."""
+    x = klinge(s, 392., 1.5, 3) + .55 * klinge(s, 587.3, .6, 5) + .25 * klinge(s, 1244.5, .2, 6); t = zeit(s); return sanft(x * .8 + stoss(190, 44, s, .11, .018) * 2.2 + band(rausch(s, 'fs'), 250, 1600) * np.exp(-t / .016) * 1.6, .0002, 1.5)
+def saus(s=.5): return wischer(s, 4200, 500, .8, .4, -.3, .1)
+def schwerter_heben(s=3., n=90):
+    """Tausend Klingen lösen sich aus dem Boden."""
+    r = zufall('sh2', n); z = np.sort(r.random(n) ** .7) * (s - .8); return sanft(folge(s, z, lambda i: klinge(.8, r.uniform(500, 1500), .5, i % 17) * r.uniform(.15, .7) * np.array([[r.uniform(.2, 1)], [r.uniform(.2, 1)]], np.float32)) + .8 * hoch(grollen(s, 90), 24) * 1.2, .05, .4)
+def schwertsturm(s=2.5, n=130): r = zufall('ss2', n); z = np.sort(r.random(n) ** .8) * (s - .3); return sanft(folge(s, z, lambda i: wischer(.34, r.uniform(2600, 6500), 500, .6, .4, r.uniform(-1, 1), r.uniform(-1, 1)) * r.uniform(.3, 1)) + folge(s, z[::4], lambda i: klinge(.5, r.uniform(700, 1700), .3, i % 13) * .16), .1, .006)
+def ting(s=1.8, f=1760.): return klinge(s, f, .25, 11)
+def klirren(s=2.2, n=26): r = zufall('kli', n); return sanft(folge(s, np.sort(r.random(n) ** 1.6) * (s - .6), lambda i: klinge(.7, r.uniform(600, 2000), .8, i) * r.uniform(.2, .9) * np.array([[r.uniform(.2, 1)], [r.uniform(.2, 1)]], np.float32)), .001, .4)
+def grosse_glocke(s=8., f=73.42):
+    """719: der eine Glockenschlag, der durch die ganze Dimension geht. Grundton D."""
+    t = zeit(s); o = np.zeros((2, len(t)))
+    for i, (m, d, a) in enumerate(((1, 1, 1.), (2, .8, .9), (2.4, .6, .75), (3, .5, .5), (4, .42, .62), (5.33, .3, .32), (6.02, .24, .28), (8.1, .16, .2), (10.9, .1, .12))):
+        r = zufall('gg', i); o += np.stack([a * np.sin(TAU * f * m * (1 + v) * t + r.random() * 6) for v in (.0006, -.0007)]) * np.exp(-t / (d * s * .36))
+    return sanft(o * np.minimum(1, t / .004) + 1.6 * stoss(110, 34, s, .5, .06) + band(rausch(s, 'gh'), 300, 2200) * np.exp(-t / .03) * .7, .001, s * .4)
+def risse(s=3.5): r = zufall('ri'); return sanft(folge(s, np.sort(r.random(34)) * (s - .5), lambda i: stereo(glas_riss(.5) * .5 + .9 * moden(.5, ((r.uniform(180, 420), .03, 1), (r.uniform(700, 1500), .015, .7)), .0004), r.uniform(-.9, .9)) * r.uniform(.3, 1)) + .6 * beben(s), .01, .7)
+def ketten(s=2., saat=0):
+    """Rote Ketten schießen heran und spannen sich."""
+    r = zufall('kt', saat); z = np.arange(0, s - .25, .035) ; return sanft(folge(s, z, lambda i: klinge(.22, r.uniform(700, 1500), .8, i % 11) * r.uniform(.25, .8) * np.array([[r.uniform(.3, 1)], [r.uniform(.3, 1)]], np.float32)), .01, .2)
+def kette_bricht(s=3.2): r = zufall('kz'); return sanft(stereo(stoss(170, 36, s, .3, .03) * 1.6) + klinge(s, 246.9, 1.6, 21) * .8 + folge(s, [.12 + .09 * i + r.uniform(0, .05) for i in range(16)], lambda i: klinge(.6, r.uniform(500, 1300), .8, i) * .5 * .88 ** i), .0004, .8)
+def aufloesung(s=4.): h = np.clip(zeit(s) / .5, 0, 1) * np.clip((s - zeit(s)) / (s * .7), 0, 1); return sanft(np.stack([formen(rausch(s, 'au', k), glocke(lambda t: 700 * 7 ** np.clip(t / s, 0, 1), .5)) for k in (0, 1)]) * h * .9 + glitzern(s - 1.2, 14, .5, .5)[:, :n_(s)] * .5, .2, .8)
+def splitter_faellt(s=1.6): return folge(s, (0, .21, .36, .46, .53), lambda i: (moden(.5, ((2637 + 90 * i, .07, 1), (4980, .04, .6), (7300, .02, .35), (880, .012, .7)), .0003) + .5 * stoss(260, 120, .5, .012)) * (1, .5, .32, .2, .12)[i])
+def handy(s=.9): return sanft(tief(np.sign(np.sin(TAU * 155 * zeit(s))) * .4 + np.sin(TAU * 155 * zeit(s)), 700) * (.6 + .4 * np.sin(TAU * 21 * zeit(s))), .02, .05)
+def reissverschluss(s=.6): return sanft(band(rausch(s, 'rv'), 1500, 6000) * (.5 + .5 * np.sign(np.sin(TAU * np.cumsum(90 + 120 * zeit(s) / s) / SR))) * np.sin(np.pi * zeit(s) / s), .01, .04)
+def blitz_weiss(s=2.): return sanft(helligkeit(.5)[:, :n_(.5)] if s < .5 else np.pad(einsaugen(.5), ((0, 0), (0, n_(s) - n_(.5)))) * .5 + np.pad(np.stack([tief(rausch(s - .5, 'bw', k), 5200) for k in (0, 1)]) * np.exp(-zeit(s - .5) / .22) + .6 * stoss(140, 40, s - .5, .3), ((0, 0), (n_(.5), 0)))[:, :n_(s)], .01, .4)
+
+
 def hole(name, **kw):
     """Geräusch aus dem Zwischenspeicher oder neu gerechnet, immer Stereo-tauglich."""
     return merke(('ger', QUELLE, name, kw), lambda: globals()[name](**kw))
@@ -293,8 +407,8 @@ QUELLE = quelltext('klang.py', 'geraeusche.py')
 
 if __name__ == '__main__':
     import inspect, soundfile as sf, time
-    if len(sys.argv) > 1: x = np.atleast_2d(globals()[sys.argv[1]](*[float(q) for q in sys.argv[2:]])); os.makedirs(HIER + '/pruefung', exist_ok=True); sf.write(HIER + '/pruefung/%s.wav' % sys.argv[1], (x / np.abs(x).max() * .5).T, SR); sys.exit()
-    nein = {'saege', 'mund', 'koerner', 'folge', 'stoss', 'stimmen', 'hole'}
+    if len(sys.argv) > 1 and sys.argv[1] != '--neu': x = np.atleast_2d(globals()[sys.argv[1]](*[float(q) for q in sys.argv[2:]])); os.makedirs(HIER + '/pruefung', exist_ok=True); sf.write(HIER + '/pruefung/%s.wav' % sys.argv[1], (x / np.abs(x).max() * .5).T, SR); sys.exit()
+    nein = {'saege', 'mund', 'koerner', 'folge', 'stoss', 'stimmen', 'hole'}; nur = '--neu' in sys.argv
     for k, f in list(globals().items()):
         if inspect.isfunction(f) and f.__module__ == '__main__' and k[0] != '_' and k not in nein:
             t = time.time(); x = f(); s = np.abs(x).max(); print('%-14s %-10s %5.1f s  Stärke %6.1f  Spitze %6.1f  Rand %.4f/%.4f  %.1f s%s' % (k, x.shape, x.shape[-1] / SR, staerke(x), 20 * np.log10(s), np.abs(x[..., :3]).max() / s, np.abs(x[..., -3:]).max() / s, time.time() - t, '  FEHLER' if not np.isfinite(x).all() else ''))
