@@ -10,7 +10,7 @@ def weisse_welt(z, umgebung=.50, nachher=None):
     nt = sc.world.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; aus = N('ShaderNodeOutputWorld'); lp = N('ShaderNodeLightPath'); mx = N('ShaderNodeMixShader'); a, b = N('ShaderNodeBackground'), N('ShaderNodeBackground')
     for q, s in ((a, umgebung), (b, 1.06)): q.inputs[0].default_value = (1, 1, 1, 1); q.inputs[1].default_value = s
     L(lp.outputs['Is Camera Ray'], mx.inputs[0]); L(a.outputs[0], mx.inputs[1]); L(b.outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0])
-    z.nachher = lambda t: dict(dict(gluehen=.03, vignette=0, kuehl=0, kontrast=1.04, saettigung=1.03), **(nachher(t) if nachher else {}))
+    z.nachher = lambda t: dict(dict(korn=0, gluehen=.03, vignette=0, kuehl=0, kontrast=1.04, saettigung=1.03), **(nachher(t) if nachher else {}))
     def setze(x, u=None): b.inputs[1].default_value = 1.06 * x; a.inputs[1].default_value = umgebung * (x if u is None else u)
     return setze
 
