@@ -4,50 +4,59 @@ import bpy
 from mathutils import Vector, Matrix, Euler, noise
 from engine.basis import *
 from engine import basis as B
-from engine.figur import Figur, RANG, abzeichen, SYMBOL
-from engine.tier import *
-from engine.requisiten import *
-from engine import kulisse as K, orte as O, draussen as D, effekte as E
-from engine.orte import GrosseLampe, tuer, sockelring
-from engine.draussen import vielfach
-from engine.menge import Besetzung, HALTUNG, MIMIK
+from engine.figur import Figur, Mensch, brille
+from engine.wesen import Monster, Malzar, Koenigsschwert, schwertnetz, Kleinmonster, Gott, thron, eismat, eiszapfen, horn, lavafels, brocken
+from engine.dinge import *
+from engine.system import Fenster, Risse, Kristall, karte, paare, STATUS_FALSCH, STATUS_WAHR, STATUS_MALZAR, TECH, FETT, TITEL
+from engine import effekte as E, kulisse as K, welten as W
+from engine.menge import Publikum, Besetzung, HALTUNG, MIMIK, schueler, kaempfer, vielfach
 from engine.regie import szene
 pi = math.pi
 S, C = math.sin, math.cos
 
 
 # ------------------------------------------------------------ Besetzung
-def nilo(laterne=True, schatten=False, **kw):
-    f = Figur('Nilo', 'kerze', laterne=laterne, **kw)
-    if not schatten: f.unsichtbar_fuer_schatten()
+SCHWARZ, BLOND, WEISS = (.010, .010, .014), (.86, .56, .16), (.80, .84, .92)
+
+
+def kael(kapuze=False, name='Kael'):
+    """Schwarze zerzauste Haare, graue Augen, schwarzer Hoodie mit kleinem Null-Zeichen, Armbanduhr links. Grundgesicht: 'genervt', 'strich'."""
+    f = Mensch(name, 'hoodie', farbe=(.011, .011, .015), hemd=(.72, .73, .76), zier=(.55, .56, .60), hose=(.020, .024, .038), schuh=(.55, .55, .58), haut=(1.0, .62, .44), haar=('zerzaust', SCHWARZ), saat=4, iris='grau'); armbanduhr(f, 'L'); f.kapuze(kapuze); f.mimik('genervt', 'strich'); return f
+
+
+def leon(name='Leon'):
+    """Blond, goldbraune Augen, weiße Schuluniform mit Gold."""
+    f = Mensch(name, 'uniform', farbe=(.78, .78, .82), zier=(1.0, .60, .16), hemd=(.03, .035, .06), krawatte=(.75, .42, .06), hose=(.70, .70, .74), schuh=(.10, .05, .02), haut=(1.0, .60, .42), haar=('tolle', BLOND), saat=2, iris='gold'); f.mimik('offen', 'smirk'); return f
+
+
+def mira(name='Mira'):
+    """Lange weiße Haare, hellblaue Augen, eisblau-weiße Uniform mit Faltenrock. Hat Jackentaschen (907)."""
+    f = Mensch(name, 'uniform', farbe=(.10, .22, .42), zier=(.75, .84, .95), hemd=(.80, .84, .90), krawatte=(.10, .50, .85), schuh=(.03, .03, .05), haut=(1.0, .68, .54), haar=('mira', WEISS), saat=5, iris='eis', faltenrock=True, struempfe=(.020, .024, .050)); f.wurzel.scale = (.95,) * 3; f.mimik('offen', 'strich'); return f
+
+
+def finn(name='Finn'):
+    """Klein, braune Haare, Brille, zu große dunkelblaue Uniform."""
+    f = Mensch(name, 'uniform', farbe=(.012, .024, .080), zier=(.80, .62, .28), krawatte=(.30, .03, .04), hose=(.10, .09, .08), haut=(1.0, .64, .46), haar=('wuschel', (.17, .070, .026)), saat=6, iris='braun'); brille(f, (.03, .02, .02)); f.wurzel.scale = (.80,) * 3; f.mimik('angst', 'welle'); return f
+
+
+def lehrer(name='Lehrer', klemmbrett=True):
+    """Streng, graues kurzes Haar, eckige Brille, Schnurrbart, dunkelroter Mantel mit Gold. Klemmbrett in der linken Hand."""
+    f = Figur(name, 'lehrer', mantel=((.085, .012, .018), (1.0, .62, .18), (.30, .15, .04)), haut=(.95, .58, .42), haar=('kurz', (.24, .24, .27)), saat=8, iris='braun', glanz_paspel=.12); brille(f, (.10, .09, .08), rund_=False); m = mat('Bart', (.22, .22, .25), rau=.7, korn=.5, korngroesse=14)
+    for v in (-1, 1): kasten('Schnurrbart', (.26, .10, .09), .035, eltern=f.kopf, ort=(v * .12, -.645, .475), dreh=(0, v * .28, 0), mats=[m])
+    f.brett = None
+    if klemmbrett:
+        e = leer('Brett', f.unterarm['L'], (0, -.42, -1.05)); e.rotation_euler = (pi / 2 - .5, 0, 0); kasten('BrH', (1.05, .05, 1.4), .04, eltern=e, mats=[mat('BrHolz', (.20, .10, .04), rau=.6)]); kasten('BrP', (.9, .02, 1.2), .0, eltern=e, ort=(0, -.04, -.03), mats=[mat('BrPap', (.82, .82, .78), rau=.9)]); kasten('BrK', (.4, .09, .12), .03, eltern=e, ort=(0, -.05, .66), mats=[mat('BrMet', (.6, .6, .62), rau=.25, metall=1)]); [kasten('BrZ', (.66 - .1 * (i % 3), .004, .03), 0, eltern=e, ort=(-.06, -.053, .40 - .14 * i), mats=[mat('BrTinte', (.03, .03, .06), rau=.8)]) for i in range(7)]; f.brett = e
     return f
 
 
-def klein(name='NiloKlein', laterne=False, gr=.74):
-    f = Figur(name, 'pyjama', mantel=((.10, .24, .48), (.80, .90, 1), (.9, .42, .08)), laterne=laterne); f.wurzel.scale = (gr,) * 3; return f
+def freund(i=0, name=None):
+    """Leons zwei Mitläufer (i = 0: kräftig, dunkles kurzes Haar; i = 1: schmal, rotblonde Stacheln)."""
+    f = Mensch(name or 'Freund%d' % i, 'uniform', farbe=(.012, .024, .080), krawatte=(.75, .42, .06), haut=((.60, .32, .18), (1.0, .64, .48))[i], haar=(('kurz', (.016, .012, .010)), ('stachel', (.48, .15, .035)))[i], saat=21 + i, iris=('braun', 'schwarz')[i]); f.wurzel.scale = ((1.10, 1.06, 1.06), (.96, .96, 1.0))[i]; f.mimik('offen', 'smirk'); return f
 
 
-def ida(stern=True):
-    f = Figur('Ida', 'ida', mantel=((.92, .46, .035), (1, .93, .72), (.50, .16, .02)), haar=('zopf', (.26, .075, .018)), saat=2)
-    for v in (-1, 1): kugel('Schleife', .185, eltern=f.haarhalter, ort=(v * .72, .01, .09), skal=(.75, 1, 1), n=14, mats=[mat('Schleife', (.75, .06, .05), rau=.5)])
-    if stern:
-        a = abzeichen('stern', f.rumpf, 1, mat('IdaGold', (1, .62, .12), rau=.25, metall=.9, leucht=.5), mat('AbzGrund', (.01, .012, .02), rau=.4)); a.location = (.62, -.60, 1.46); a.rotation_euler = (0, 0, 0); a.scale = (.72,) * 3
-    return f
-
-
-def konrad(): return Figur('Konrad', 'stern', haar=('stachel', (.86, .76, .50)), saat=3)
-def pia(): return Figur('Pia', 'laterne', haar=('bob', (.010, .009, .012)), saat=5, haut=(.98, .58, .40))
-
-
-def sonntag(schatten=False):
-    f = Figur('Sonntag', 'sonntag', haar=('dutt', (.86, .86, .88)), saat=7, haut=(1.0, .66, .50)); W = mat('Strick', (.84, .80, .72), rau=1, samt=.8, korn=.9, korngroesse=26)
-    for z, r in ((1.98, .70), (2.16, .66)): o = ring('Schal', r, .17, n=30, eltern=f.rumpf, ort=(0, 0, z), dreh=(pi / 2, 0, 0), mats=[W]); o.scale = (1, 1, .85)
-    kasten('SchalE', (.36, .13, 1.15), .05, eltern=f.rumpf, ort=(-.30, -.72, 1.42), dreh=(.03, .06, 0), mats=[W])
-    if not schatten: f.unsichtbar_fuer_schatten()
-    return f
-
-
-def lehrer(): return Figur('Lehrer', 'fackel', haar=('wuschel', (.30, .30, .32)), saat=8, haut=(.95, .58, .42))
+def retter(i=0):
+    """Rettungskraft: orange Jacke, weißer Helm."""
+    f = Mensch('Retter%d' % i, 'hoodie', farbe=(.85, .20, .02), zier=(.9, .9, .9), hemd=(.85, .85, .85), hose=(.03, .035, .05), schuh=(.03, .03, .03), haut=((1, .6, .4), (.42, .20, .11), (.95, .55, .36))[i % 3], haar=('kurz', (.03, .02, .015)), saat=31 + i); f.haar.scale = (.9,) * 3; [setattr(o, 'hide_render', True) for o in f.kt_ab]; kugel('Helm', .80, eltern=f.kopf, ort=(0, .03, .88), skal=(1.02, 1.08, .78), mats=[mat('HelmW', (.82, .82, .80), rau=.3, lack=.5)]); kasten('HelmK', (.30, .06, .30), .02, eltern=f.kopf, ort=(0, -.80, 1.05), mats=[mat('HelmR', (.8, .03, .02), rau=.4)]); [kasten('Reflex', (2.14, 1.22, .14), .05, eltern=f.rumpf, ort=(0, 0, z), mats=[mat('Reflex', (.85, .88, .70), rau=.3, leucht=.25)]) for z in (.55, 1.0)]; return f
 
 
 def lebe(f, t, wind=0., haar=None, atem=1., schweben=0., unruhe=.55, **p):
@@ -67,6 +76,11 @@ P = {   # Haltungen
     'zuckt': dict(armR=(-.5, .7, -.3), armL=(-.5, -.7, .3), ellR=1.5, ellL=1.5, kopf=(0, .16, 0)),
     'laden': dict(armR=(-.7, .2, .5), armL=(-.7, -.2, -.5), ellR=1.1, ellL=1.1),
     'sitzt': HALTUNG['sitzt'], 'kniet': dict(huefte=(0, 0, -.98), beinR=-1.45, beinL=.10, knieR=1.5, knieL=1.50),
+    'taschen': dict(armR=(-.10, .30, .55), armL=(-.10, -.30, -.55), ellR=.95, ellL=.95, rumpf=(.03, 0, 0), kopf=(.04, 0, 0)),      # Hände in den Taschen (Kaels Grundhaltung)
+    'handy': dict(armR=(-.62, .10, -.25), ellR=1.55, armL=(.0, -.18, -.5), ellL=.4, kopf=(.30, 0, -.08)),
+    'liegt': dict(armR=(-.5, .9, .3), armL=(.2, -.7, -.3), ellR=.6, ellL=.5, beinR=-.25, beinL=.15, knieR=.5, knieL=.1),
+    'kampf': dict(armR=(-1.3, .10, .2), ellR=.45, armL=(-.9, -.2, -.4), ellL=1.0, beinR=.30, beinL=-.42, knieR=.35, knieL=.40, huefte=(0, 0, -.14), rumpf=(.12, 0, -.15)),
+    'wirft': dict(armR=(-1.55, .05, .1), ellR=.05, armL=(.5, -.3, -.5), ellL=.6, beinR=.35, beinL=-.45, knieR=.25, knieL=.40, huefte=(0, 0, -.14), rumpf=(.16, 0, .25)),
     'boden': dict(huefte=(0, 0, -1.55), beinR=-1.30, beinL=-1.05, knieR=.9, knieL=.5, armR=(-.5, .15, .3), armL=(-.5, -.15, -.3), ellR=.7, ellL=.7),
 }
 
@@ -107,18 +121,6 @@ def kopfort(f): return basis_matrix(f.kopf) @ Vector((0, 0, .66))
 def handort(f, seite): return basis_matrix(f.unterarm[seite]) @ Vector((0, 0, -1.04))
 
 
-def abz(f, seite):
-    """Ort und Richtung des Rangabzeichens am Ärmel."""
-    a = next(o for o in f.arm[seite].children if o.name.startswith('Abzeichen')); M = basis_matrix(a); return M.translation, (M.to_3x3() @ Vector((0, -1, 0))).normalized()
-
-
-def auf_abz(z, ab, f, seite, r=3.0, r2=None, linse=50, **kw):
-    """Nahe Einstellung genau auf das Abzeichen."""
-    def b(x, t):
-        o, n = abz(f, seite); q = (n + Vector((0, 0, .08)) + n.cross(Vector((0, 0, 1))) * .18).normalized(); return o + q * misch(r, r2 or r * .8, x), o, 0.
-    z.cam(ab, 0, 0, linse=linse, bahn=b, blende=kw.pop('blende', .5), **kw)
-
-
 def halte(f, seite, o, ort=(0, -.26, -1.04), dreh=(pi / 2, 0, 0)):
     o.parent = f.unterarm[seite]; o.location = ort; o.rotation_euler = dreh; return o
 
@@ -152,20 +154,6 @@ def spr(f, t, von, bis, zu_='strich', auf='o'): return f.sprechen(t, von, bis, z
 def bl(f, t, augen='offen'): return 'zu' if f.blinzeln(t) == 'zu' else augen
 
 
-def schleier(name='Schleier', farbe=(.003, .006, .022), sterne=True, rand=.35):
-    """Weicher dunkler Fleck für eine Fläche mit lokalen Koordinaten -1..1. Gibt (Material, setze(x)) zurück."""
-    m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; N, L = T.nodes, T.links; N.clear(); neu_ = N.new
-    o = neu_('ShaderNodeOutputMaterial'); mx = neu_('ShaderNodeMixShader'); tr = neu_('ShaderNodeBsdfTransparent'); em = neu_('ShaderNodeEmission'); em.inputs[0].default_value = (*farbe, 1); tc = neu_('ShaderNodeTexCoord'); ln = neu_('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; no = neu_('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 1.7; no.inputs['Detail'].default_value = 3
-    L.new(tc.outputs['Object'], ln.inputs[0]); L.new(tc.outputs['Object'], no.inputs['Vector']); ad = neu_('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; L.new(no.outputs[0], ad.inputs[0]); ad.inputs[1].default_value = .7; L.new(ln.outputs['Value'], ad.inputs[2]); mr = neu_('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs[1].default_value = 1.25; mr.inputs[2].default_value = 1.25 - rand * 2; L.new(ad.outputs[0], mr.inputs[0])
-    va = neu_('ShaderNodeValue'); mu = neu_('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(mr.outputs[0], mu.inputs[0]); L.new(va.outputs[0], mu.inputs[1]); L.new(mu.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0])
-    return m, lambda x: setattr(va.outputs[0], 'default_value', float(x))
-
-
-def unter_lampe(ort, hoehe=9.4, st=2600, gr=1.25):
-    """Schiffslaterne genau über einem Punkt mit scharfem Lichtkreis am Boden."""
-    K.schiffslaterne((ort[0], ort[1], ort[2] + hoehe), gr, st=60); l = licht('SPOT', (ort[0], ort[1], ort[2] + hoehe - 2.3), st, (1, .84, .58), .12, ziel=(ort[0], ort[1], ort[2]), kegel=1.0); l.data.spot_blend = .18; return l
-
-
 # ------------------------------------------------------------ Gesichtsteile
 class Traenen:
     """Tränen laufen die Wangen hinunter."""
@@ -186,7 +174,6 @@ class Tropfen:
     def pose(s, x): s.o.scale = (max(.001, min(1, x * 6)) * (1 if x < .95 else 0.001),) * 3; s.o.location = (.47, -.47, .98 - .62 * x)
 
 
-def stirnader(f): pass
 
 
 # ------------------------------------------------------------ Mengen
@@ -196,20 +183,6 @@ def welt(x):
         if n.type == 'BACKGROUND':
             if 'st0' not in n: n['st0'] = n.inputs[1].default_value
             if not n.inputs[1].is_linked: n.inputs[1].default_value = n['st0'] * x
-
-
-class Publikum:
-    """Viele Zuschauer auf Sitzplätzen. Jede Vorlage ist eine Gruppe und wippt für sich."""
-
-    def __init__(s, plaetze, haltungen=('steht',), anzahl=8, saat=1, voll=.97, dz=0., zurueck=0.):
-        b = Besetzung(haltungen, anzahl, saat); rnd = random.Random(saat); G = [[] for _ in range(anzahl)]; s.g = []
-        for x, y, z, a in plaetze:
-            if rnd.random() < voll: G[rnd.randrange(anzahl)].append((x - S(a) * zurueck + rnd.uniform(-.15, .15), y + C(a) * zurueck, z + dz, a + rnd.uniform(-.12, .12), rnd.uniform(.94, 1.06)))
-        for i, (h, k, kopf, km) in enumerate(b.vorlagen):
-            if G[i]: s.g.append(vielfach('Pub%d_%d' % (saat, i), [(k, None), (kopf, km)], G[i]))
-
-    def pose(s, t, huepf=.0, tempo=2.2):
-        for i, o in enumerate(s.g): o.location = (0, 0, huepf * abs(S(t * tempo * pi + i * 1.1)) + .02 * S(t * 1.5 + i))
 
 
 class Ort:
@@ -226,37 +199,9 @@ class Ort:
 def spot(ort, ziel, st, farbe=(1, .86, .62), kegel=.5, gr=.6): return licht('SPOT', ort, st, farbe, gr, ziel=ziel, kegel=kegel)
 
 
-def symbol(rang_, ort, gr, m, eltern=None):
-    """Rangzeichen als leuchtende Form."""
-    e = leer('Symbol', eltern, ort); e.scale = (gr,) * 3; ring('SyR', .5, .022, n=64, eltern=e, mats=[m])
-    for p in SYMBOL[rang_]: flaeche('SyF', p, .02, eltern=e, mats=[m])
-    return e
-
-
-def auge_am_himmel(ort, gr, m):
-    """Ein riesiges Auge aus Licht (schmale Mandel), skaliert sich zum Blinzeln."""
-    e = leer('HAuge', ort=ort); e.scale = (gr,) * 3; n = 22; flaeche('HA', [(C(2 * pi * i / n), .46 * math.copysign(abs(S(2 * pi * i / n)) ** 1.15, S(2 * pi * i / n))) for i in range(n)], 0, eltern=e, mats=[m]); return e
-
-
-def schattenhand(eltern=None, gr=1.0, m=None):
-    """Lange Schattenhand auf schlankem Arm, Finger zeigen nach -Y."""
-    e = leer('SchHand', eltern); e.scale = (gr,) * 3; m = m or schattenmat(); rohr('SHa', [(0, 3.4, .2), (.3, 2.2, .5), (0, 1.0, .2), (0, .2, 0)], .16, eltern=e, mats=[m]); kugel('SHb', .34, eltern=e, skal=(1, 1.1, .6), mats=[m])
-    for i in range(4): x = -.26 + i * .175; rohr('SHf', [(x, -.2, 0), (x * 1.5, -.65, .12), (x * 1.7, -1.15 + abs(i - 1.5) * .1, -.10)], .07, eltern=e, mats=[m])
-    rohr('SHd', [(.28, 0, 0), (.58, -.3, .05), (.62, -.68, -.08)], .075, eltern=e, mats=[m]); return e
-
-
-def nachtfigur(f, augen=True, glanz=16):
-    """Macht eine Figur zur Nacht: Haut voller Sterne, leuchtende Augen."""
-    f.faerben(E.nachthaut()); f.nachtaugen = []
-    if augen:
-        m = leuchtmat('NachtAuge', (.82, .93, 1), glanz)
-        for x in (-.235, .235): o = kugel('NA', .105, eltern=f.kopf, ort=(x, -.60, .70), skal=(.85, .5, 1.5), n=16, mats=[m]); f.nachtaugen.append(o)
-    return f
-
-
-def wandel(f, art='nacht', koernung=1.1):
+def wandel(f, art='nacht', koernung=1.1, farbe=(1, .10, .05), hoehe=(0, 14)):
     """Blendet eine Figur stufenlos um und gibt setze(x) zurück: x = 0 normal, x = 1 ganz verwandelt.
-    'nacht': die Haut löst sich fleckig in Sternenhimmel auf (mit hellem Saum), 'klar': die Figur wird durchsichtig, 'weiss': sie verblasst im Licht."""
+    'staub': sie zerfällt von unten nach oben mit glühendem Saum (Malzars Löschung; farbe = Saumfarbe, hoehe = (z unten, z oben) in Weltmaßen), 'nacht': die Haut löst sich fleckig in Sternenhimmel auf (mit hellem Saum), 'klar': die Figur wird durchsichtig, 'weiss': sie verblasst im Licht."""
     alt, regler = {}, []
     for o in f.wurzel.children_recursive:
         if o.type not in ('MESH', 'CURVE', 'FONT'): continue
@@ -265,7 +210,17 @@ def wandel(f, art='nacht', koernung=1.1):
             if m.name not in alt:
                 k = m.copy(); nt = k.node_tree; N, L = nt.nodes.new, nt.links.new; aus = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); von = aus.inputs[0].links[0].from_socket
                 v = N('ShaderNodeValue'); v.outputs[0].default_value = 0; mx = N('ShaderNodeMixShader')
-                if art == 'nacht':
+                if art == 'staub':
+                    ge = N('ShaderNodeNewGeometry'); no = N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = koernung; no.inputs['Detail'].default_value = 6; L(ge.outputs['Position'], no.inputs['Vector']); se = N('ShaderNodeSeparateXYZ'); L(ge.outputs['Position'], se.inputs[0])
+                    def M(op, a, b, c=None):
+                        n = N('ShaderNodeMath'); n.operation = op
+                        for j, w in enumerate((a, b, c)):
+                            if w is None: continue
+                            if isinstance(w, (int, float)): n.inputs[j].default_value = w
+                            else: L(w, n.inputs[j])
+                        return n.outputs[0]
+                    hz = M('DIVIDE', M('SUBTRACT', se.outputs[2], hoehe[0]), hoehe[1] - hoehe[0]); d = M('SUBTRACT', M('MULTIPLY', v.outputs[0], 1.75), M('ADD', M('MULTIPLY', hz, .75), M('MULTIPLY', no.outputs[0], .9))); L(M('GREATER_THAN', d, 0), mx.inputs[0]); em = N('ShaderNodeEmission'); em.inputs[0].default_value = (*farbe, 1); em.inputs[1].default_value = 9; m2 = N('ShaderNodeMixShader'); L(M('MULTIPLY', M('GREATER_THAN', d, -.045), M('GREATER_THAN', v.outputs[0], .01)), m2.inputs[0]); L(von, m2.inputs[1]); L(em.outputs[0], m2.inputs[2]); L(m2.outputs[0], mx.inputs[1]); L(N('ShaderNodeBsdfTransparent').outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0])
+                elif art == 'nacht':
                     ge = N('ShaderNodeNewGeometry'); no = N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = koernung; no.inputs['Detail'].default_value = 5; L(ge.outputs['Position'], no.inputs['Vector'])
                     def M(op, a, b):
                         n = N('ShaderNodeMath'); n.operation = op
@@ -287,25 +242,6 @@ def wandel(f, art='nacht', koernung=1.1):
     def setze(x):
         for v in regler: v.outputs[0].default_value = float(x)
     return setze
-
-
-class Nachtwolke:
-    """Nacht, die aus einem Punkt quillt. Viele Kugeln mit derselben Sternenhaut verschmelzen zu einer Wolke, weil die Haut am Bildschirm steht."""
-
-    def __init__(s, n=70, saat=3, netz=3):
-        rnd = random.Random(saat); m = E.nachthaut('NachtWolke', hell=18, nebel=(.055, .085, .32), rand=0); s.k = []
-        for i in range(n):
-            o = kugel('NW', 1, n=18, mats=[m]); o.visible_shadow = False; s.k.append((o, rnd.random(), Vector([rnd.gauss(0, 1) for _ in range(3)]), rnd.uniform(.55, 1.25), rnd.uniform(0, 6.28)))
-
-    def pose(s, t, ort, menge=1.0, weite=2.0, gr=.45, richtung=(0, -.3, .8), streu=.55, tempo=.35):
-        """menge 0..1 lässt sie wachsen, weite = Länge der Fahne, gr = Kugelgröße am Ende."""
-        r = Vector(richtung)
-        for o, p, d, g, w in s.k:
-            q = (p + t * tempo) % 1; x = q * menge; v = Vector((S(w + t * 1.7 + q * 5), C(w * 1.3 + t * 1.3 + q * 4), S(w * 2 + t * 1.1))) * .35; o.location = Vector(ort) + (r + d * streu * .5 + v) * weite * x; o.scale = (max(.0001, gr * g * min(1, x * 2.2) ** .7 * (1 - max(0, q - .8) * 5)),) * 3; o.hide_render = menge <= .01
-
-
-def nacht_blinzel(f, zu_):
-    for o in f.nachtaugen: o.scale = (1, 1, max(.06, 1 - zu_))
 
 
 def wackel(t, a, st=.35, hz=9, d=6):

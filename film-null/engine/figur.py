@@ -19,7 +19,7 @@ RANG = {  # Mantel, Paspel, Futter
 
 
 # ------------------------------------------------------------ Kopf
-def gesichtsmaterial(name, haut):
+def gesichtsmaterial(name, haut, iris='schwarz'):
     m = bpy.data.materials.new('Haut_' + name); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new
     N('ShaderNodeOutputMaterial')
@@ -43,12 +43,12 @@ def gesichtsmaterial(name, haut):
     farbe = None; alpha = []
     grund = N('ShaderNodeRGB'); grund.outputs[0].default_value = (*haut, 1); farbe = grund.outputs[0]
     gl = N('ShaderNodeValue'); gl.name = 'glut'; gl.outputs[0].default_value = 0; regler.append('glut')
-    for teil, pfad in zip(('augen', 'mund'), G.tafeln(TEX)):
+    for teil, pfad in zip(('augen', 'mund'), G.tafeln(TEX, iris)):
         sp = N('ShaderNodeValue'); sp.name = teil + '_s'; ze = N('ShaderNodeValue'); ze.name = teil + '_z'
         regler += [teil + '_s', teil + '_z']
         c = N('ShaderNodeCombineXYZ')
         L(rechne('DIVIDE', rechne('ADD', u, sp.outputs[0]), 4.0), c.inputs[0])
-        L(rechne('DIVIDE', rechne('ADD', v, ze.outputs[0]), 2.0), c.inputs[1])
+        L(rechne('DIVIDE', rechne('ADD', v, ze.outputs[0]), 4.0), c.inputs[1])
         im = N('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.abspath(pfad), check_existing=True)
         L(c.outputs[0], im.inputs[0])
         a = rechne('MULTIPLY', im.outputs['Alpha'], vorn); alpha.append(a)
@@ -115,6 +115,37 @@ def haare(art, farbe, eltern, saat=1):
         for k in range(6):
             x = -.48 + k * .19
             straehne(bm, V((x * .8, -.34, .66)), V((x, -.74, .84)), V((x * 1.05 + .05, -.84, .60)), V((x * 1.1 + .13, -.74, .36 + .07 * (k % 2))), .17, .08, spitze=.03)
+    elif art == 'zerzaust':      # Kael: dicke, wilde Strähnen, oben abstehend, Fransen zwischen den Augen
+        for k in range(34):
+            w = k * 2.399; q = math.sqrt((k + .5) / 34); s = rund(w, .50 * q, .62 + .18 * (1 - q * q)); dreh = w + rnd.uniform(-.7, .9); h = rnd.uniform(.26, .52) * (1.05 - .35 * q)
+            e = s + V((math.sin(dreh) * (.30 + .30 * q), -math.cos(dreh) * (.26 + .28 * q) + .05, h)); straehne(bm, s, s + V((math.sin(w) * .12, -math.cos(w) * .12, h * .75)), misch3(s, e, .7) + V((0, 0, .10)), e, rnd.uniform(.17, .25), .11, spitze=.02)
+        for k in range(36):
+            w = -math.pi + 2 * math.pi * (k + rnd.random() * .8) / 36; vorn = math.cos(w)
+            if vorn > .62: continue
+            z = (.02 if vorn > -.1 else -.30) + rnd.uniform(-.12, .16); aus = .80 + rnd.uniform(0, .12); sw = rnd.uniform(-.25, .30)
+            straehne(bm, rund(w, .34, .80), rund(w, .74, .84), rund(w + sw * .5, aus, .42), rund(w + sw, aus + rnd.uniform(.02, .16), z), rnd.uniform(.15, .22), .09, spitze=.02)
+        for x, z, dx in ((-.50, .16, -.08), (-.33, .25, .05), (-.13, .15, .10), (.07, .27, .07), (.25, .19, .12), (.46, .22, .10), (.60, .08, .05)):
+            straehne(bm, V((x * .55, -.28, .80)), V((x * .9, -.70, .92)), V((x, -.82, .58)), V((x + dx, -.73, z)), .135, .07, spitze=.02)
+    elif art == 'tolle':      # Leon: nach hinten geworfene blonde Mähne, Scheitel, eine Strähne in der Stirn
+        for k in range(30):
+            x = -.58 + 1.16 * (k % 10) / 9; r = k // 10; y0 = -.52 + .34 * r
+            straehne(bm, V((x, y0, .56 + .10 * r)), V((x * 1.05 + .05, y0 - .16 + .1 * r, 1.02 + rnd.uniform(-.05, .10))), V((x * 1.1 + .16, y0 + .34, 1.14 - .06 * r)), V((x * 1.12 + .26, y0 + .74, .86 - .20 * r + rnd.uniform(-.06, .08))), rnd.uniform(.15, .20), .09, spitze=.02)
+        for k in range(30):
+            w = (1 if k % 2 else -1) * (.95 + 2.15 * k / 30); hinten = -math.cos(w) > .1
+            straehne(bm, rund(w, .42, .78), rund(w, .74, .78), rund(w, .80, .30), rund(w + .08, .76 + .07 * hinten, (-.34 if hinten else .00) + rnd.uniform(-.08, .08)), .165, .065, spitze=.02)
+        for x0, x1, z in ((-.10, -.34, .16), (.02, -.16, .28)): straehne(bm, V((x0 + .1, -.46, .84)), V((x0, -.88, 1.02)), V((x1 - .04, -.90, .56)), V((x1, -.73, z)), .11, .055, spitze=.02)
+    elif art == 'mira':      # glatt, sehr lang, gerader Pony mit zwei langen Strähnen vor den Schultern
+        for k in range(46):
+            w = math.pi + (k - 22.5) / 22.5 * 1.95; seit = abs(k - 22.5) / 22.5; z = -1.95 + .42 * seit ** 2 + rnd.uniform(-.12, .10); aus = .92 - .06 * seit
+            straehne(bm, rund(w, .12, .80), rund(w, .88, .92), V((math.sin(w) * .84, max(-math.cos(w) * .84, -.1), -.35)), V((math.sin(w) * aus * 1.05, max(.62 - .55 * seit ** 2, .04) + .16, z)), rnd.uniform(.13, .17), .045, n=10, spitze=.12)
+        for k in range(15):
+            w = -.84 + 1.68 * k / 14; straehne(bm, rund(w * .5, .14, .82), rund(w, .66, .92), rund(w, .75, .55), rund(w, .705, .235 + .03 * abs(w) + rnd.uniform(-.02, .03)), .085, .035, n=8, spitze=.25)
+        for s in (-1, 1):
+            for j in range(3): x = s * (.66 + .05 * j); straehne(bm, V((s * .3, -.20, .82)), V((x * 1.05, -.52, .80)), V((x * 1.15, -.60 - .05 * j, -.10)), V((x * 1.08, -.70 - .03 * j, -1.22 + .17 * j)), .095, .05, n=9, spitze=.06)
+    elif art == 'kurz':       # Lehrer und Helfer: kurz, zur Seite gekämmt
+        for k in range(50):
+            w = -math.pi + 2 * math.pi * (k + rnd.random()) / 50; vorn = math.cos(w); z = .40 if vorn > .55 else (.12 if vorn > -.1 else -.22)
+            straehne(bm, rund(w, .10, .80), rund(w, .55, .92), rund(w + .25, .75, .66), rund(w + .32, .735, z + rnd.uniform(-.04, .06)), .13, .05, spitze=.15)
     elif art in ('bob', 'lang', 'zopf'):
         unten = {'bob': -.50, 'lang': -1.25, 'zopf': -.25}[art]
         for k in range(110):
@@ -139,9 +170,9 @@ def haare(art, farbe, eltern, saat=1):
     o.shape_key_add(name='Basis'); k = o.shape_key_add(name='wind'); k.value = 0      # neue Formschlüssel stehen sonst auf 1: Haare wären nach hinten geweht
     for i, v in enumerate(o.data.vertices):
         c = v.co; a = max(0.0, math.hypot(c.x, c.y) - .60) + max(0.0, c.z - .62) * 1.1 + max(0.0, .1 - c.z) * .8
-        k.data[i].co = c + Vector((.10 * math.sin(c.z * 9 + c.x * 5), 1.15, .34)) * min(.62, a * (1.5 if c.y < 0 else .9))
+        k.data[i].co = c + Vector((.10 * math.sin(c.z * 9 + c.x * 5), 1.15, .34)) * min(.62, a * (1.5 if c.y < 0 else .9) * (.55 if art == 'mira' else 1))
     sub = o.modifiers.new('s', 'SUBSURF'); sub.levels = 0; sub.render_levels = 1
-    if art in ('dutt', 'bob', 'lang', 'zopf'): walze('HKappe', .652, 1.0, rund=.24, n=48, eltern=eltern, ort=(0, .036, .18), mats=[m])   # sonst sind hinten Lücken (Ursprung ist die Kopfmitte)
+    if art in ('dutt', 'bob', 'lang', 'zopf', 'mira', 'kurz'): walze('HKappe', .652, 1.0, rund=.24, n=48, eltern=eltern, ort=(0, .036, .18), mats=[m])   # sonst sind hinten Lücken (Ursprung ist die Kopfmitte)
     return o
 
 
@@ -244,7 +275,7 @@ class Figur:
     """Blickt nach -Y. Höhe ca. 5,6. Alle Gelenke sind Leerobjekte."""
 
     def __init__(s, name, rang='kerze', haut=(1.0, 0.60, 0.40), haar=('wuschel', (0.26, 0.075, 0.018)), saat=1,
-                 laterne=False, mantel=None, hose=(0.006, 0.007, 0.012), einfach=False, glanz_paspel=0.35):
+                 laterne=False, mantel=None, hose=(0.006, 0.007, 0.012), einfach=False, glanz_paspel=0.35, iris='schwarz'):
         s.name = name; r = leer(name); s.wurzel = r
         fm, fp, ff = mantel or RANG[rang]
         gold = rang == 'stern'
@@ -269,7 +300,7 @@ class Figur:
         s.rock = rock(s.rumpf, [M, FU, P]); s.rock.location = (0, 0, .06)
         kragen(s.rumpf, [M, FU, P]).location = (0, 0, 1.86)
         # Kopf
-        s.kopf = leer('Kopf', s.rumpf, (0, 0, 2.0)); s.hautmat = gesichtsmaterial(name, haut)
+        s.kopf = leer('Kopf', s.rumpf, (0, 0, 2.0)); s.hautmat = gesichtsmaterial(name, haut, iris)
         k = walze('Schaedel', .63, 1.26, rund=.24, n=48, eltern=s.kopf, ort=(0, 0, .66), mats=[s.hautmat])
         s.haarhalter = leer('Haarhalter', s.kopf, (0, 0, .66)); s.haar = haare(haar[0], haar[1], s.haarhalter, saat)
         # Arme
@@ -322,7 +353,7 @@ class Figur:
     def mimik(s, augen='offen', mund='strich', glut=0.0):
         n = s.hautmat.node_tree.nodes
         for teil, liste, w in (('augen', G.AUGEN, augen), ('mund', G.MUND, mund)):
-            i = liste.index(w); n[teil + '_s'].outputs[0].default_value = i % 4; n[teil + '_z'].outputs[0].default_value = 1 - i // 4
+            i = liste.index(w); n[teil + '_s'].outputs[0].default_value = i % 4; n[teil + '_z'].outputs[0].default_value = 3 - i // 4
         n['glut'].outputs[0].default_value = glut
 
     def hand_offen(s, seite, offen=True):
@@ -337,7 +368,7 @@ class Figur:
     def haarwind(s, x): s.haar.data.shape_keys.key_blocks['wind'].value = x
 
     def sprechen(s, t, von=0.0, bis=99.0, zu='strich', offen='o'):
-        """Mund springt im Silbentakt zwischen zu und offen."""
+        """Mund springt im Silbentakt zwischen zu und offen. Besser ist z.mund(t), das folgt der echten Stimme."""
         if not von <= t < bis: return zu
         x = (t - von) * 8.2; n = int(x); return zu if (n * 7919 % 10) < 3 or (n % 2 and (n * 31 % 10) < 7) else offen
 
@@ -362,3 +393,89 @@ class Figur:
 
     def blinzeln(s, t):
         return 'zu' if (t * .37 + sum(map(ord, s.name)) % 7 * .13) % 1 < .045 else 'offen'
+
+
+# ------------------------------------------------------------ Kleidung ohne Mantel: Kapuzenpulli und Schuluniform
+def kapuze(eltern, m, futter):
+    """Kapuze in zwei Zuständen: liegt auf dem Rücken ('ab') oder sitzt auf dem Kopf ('auf', hängt am Kopfgelenk)."""
+    ab = leer('KapuzeAb', eltern, (0, 0, 1.92)); o = kugel('KapAb', .74, eltern=ab, ort=(0, .50, .02), skal=(1.18, .74, .50), n=28, mats=[m]); o.rotation_euler = (.35, 0, 0); t = [o]
+    def kr(u, v): w = -math.pi / 2 + .30 + u * (2 * math.pi - .60); hinten = .5 - .5 * math.sin(w) if False else (1 - abs(u - .5) * 2); return _ecke(w, .80 + .10 * v, .60 + .12 * v + .10 * hinten, .75) + Vector((0, .02, v * (.18 + .22 * hinten) - .02))
+    k = stoffbahn('KapKragen', kr, 30, 4, [m, futter, m], ab); verdicken(k, .11); t.append(k); return ab, t
+
+
+def kapuze_auf(kopf, m, futter):
+    """Offene Schale um den Hinterkopf, Gesicht frei."""
+    e = leer('KapuzeAuf', kopf, (0, 0, .66))
+    def form(u, v):      # u rund um die Gesichtsöffnung, v von der Öffnung nach hinten
+        w = 2 * math.pi * u; x, z = math.sin(w), math.cos(w); ox = math.copysign(abs(x) ** .75, x) * .80; oz = math.copysign(abs(z) ** .75, z) * (.90 if z > 0 else .78) + .06; r = math.cos(v * math.pi / 2) ** .62; y = -.60 + 1.52 * math.sin(v * math.pi / 2); return Vector((ox * (1.0 + .14 * math.sin(v * math.pi)) * r, y + .10 * z * (1 - v), oz * (1.0 + .12 * math.sin(v * math.pi)) * r + .10 * v))
+    o = stoffbahn('KapAuf', form, 36, 12, [m, futter, m], e, drehen=True); verdicken(o, .09); return e, [o]
+
+
+class Mensch(Figur):
+    """Gleiche Gelenke, Haltungen und Mimik wie Figur, aber moderne Kleidung. kleid = 'hoodie' oder 'uniform'."""
+
+    def __init__(s, name, kleid='uniform', farbe=(.012, .022, .07), zier=(.80, .62, .28), hemd=(.80, .82, .86), krawatte=(.30, .02, .03), hose=(.018, .020, .030), schuh=(.02, .018, .018), haut=(1.0, .60, .40), haar=('wuschel', (.05, .03, .02)), saat=1, iris='braun', faltenrock=False, leuchtzier=.0, struempfe=(.02, .025, .05)):
+        s.name = name; r = leer(name); s.wurzel = r; s.licht = None; s.kleid = kleid; k_ = '%s_%.2f_%.2f_%.2f' % (kleid, *farbe)
+        M = mat('Stoff_' + k_, farbe, rau=.82 if kleid == 'hoodie' else .58, korn=.22, korngroesse=52, samt=.25 if kleid == 'hoodie' else .1, glanz=.3); Z = mat('Zier_%.2f_%.2f' % zier[:2], zier, rau=.3, metall=.8 if kleid == 'uniform' else 0, leucht=leuchtzier)
+        W = mat('Hemd_%.2f' % hemd[0], hemd, rau=.8, korn=.1, korngroesse=70); KR = mat('Krawatte_%.2f_%.2f' % krawatte[:2], krawatte, rau=.5); H = mat('Hose_%.3f_%.3f' % hose[:2], hose, rau=.75, korn=.2, korngroesse=60); ST = mat('Schuh_%.2f' % schuh[0], schuh, rau=.35, lack=.25); SO = mat('Sohle_' + kleid, (.75, .75, .78) if kleid == 'hoodie' else (.05, .05, .055), rau=.6)
+        HA = mat('Hand_%.2f_%.2f' % haut[:2], haut, rau=.45, haut=.12); DU = mat('StoffInnen_' + k_, tuple(f * .5 + .004 for f in farbe), rau=.95); s.stoffmat = M; s.paspel = Z; s.rock = None
+        s.huefte = leer('Huefte', r, (0, 0, 2.0)); s.rumpf = leer('Rumpf', s.huefte); s.kopf = leer('Kopf', s.rumpf, (0, 0, 2.0)); s.hautmat = gesichtsmaterial(name, haut, iris)
+        walze('Schaedel', .63, 1.26, rund=.24, n=48, eltern=s.kopf, ort=(0, 0, .66), mats=[s.hautmat]); s.haarhalter = leer('Haarhalter', s.kopf, (0, 0, .66)); s.haar = haare(haar[0], haar[1], s.haarhalter, saat)
+        walze('Hals', .34, .34, n=24, eltern=s.rumpf, ort=(0, 0, 2.0), mats=[HA])
+        if kleid == 'hoodie':
+            kasten('Torso', (2.08, 1.14, 1.98), .26, seg=5, bauch=.05, eltern=s.rumpf, ort=(0, 0, 1.0), mats=[M]); kasten('Bund', (2.06, 1.14, .24), .09, eltern=s.rumpf, ort=(0, 0, .03), mats=[DU])
+            flaeche('Bauchtasche', [(-.66, .22), (.66, .22), (.66, .48), (.40, .90), (-.40, .90), (-.66, .48)], .07, eltern=s.rumpf, ort=(0, -.655, 0), mats=[M]).modifiers.new('b', 'BEVEL').width = .03
+            s.kap_ab, s.kt_ab = kapuze(s.rumpf, M, DU); s.kap_auf, s.kt_auf = kapuze_auf(s.kopf, M, DU)
+            for x in (-.20, .20): rohr('Kordel', [(x, -.60, 1.86), (x * 1.05, -.67, 1.62), (x * 1.0, -.66, 1.36)], .026, eltern=s.rumpf, mats=[W]); walze('KorEnd', .036, .10, n=10, eltern=s.rumpf, ort=(x, -.66, 1.32), mats=[Z])
+            ring('NullR', .105, .020, n=32, eltern=s.rumpf, ort=(.58, -.60, 1.42), mats=[W]).scale = (.82, 1, 1.15); kasten('NullS', (.02, .024, .34), .006, eltern=s.rumpf, ort=(.58, -.61, 1.42), dreh=(0, .62, 0), mats=[W])
+        else:
+            kasten('Torso', (2.0, 1.06, 2.0), .17, eltern=s.rumpf, ort=(0, 0, 1.0), mats=[M]); kasten('Schoss', (2.10, 1.16, .46), .12, eltern=s.rumpf, ort=(0, 0, -.06), mats=[M]); rohr('SchossZ', [_ecke(w, 1.07, .60, .32) + Vector((0, 0, -.27)) for w in [2 * math.pi * i / 40 for i in range(41)]], .022, eltern=s.rumpf, mats=[Z])
+            flaeche('HemdV', [(-.34, 1.99), (.34, 1.99), (0, .98)], .03, eltern=s.rumpf, ort=(0, -.545, 0), mats=[W])
+            for x in (-1, 1):
+                p = [(x * .32, 1.97), (x * .62, 1.90), (x * .56, 1.50), (x * .02, .92), (x * .04, 1.10)]; flaeche('Revers', p if x < 0 else p[::-1], .05, eltern=s.rumpf, ort=(0, -.60, 0), mats=[M]); rohr('ReversZ', [(x * .62, -.61, 1.90), (x * .56, -.615, 1.50), (x * .02, -.615, .92)], .018, eltern=s.rumpf, mats=[Z])
+                flaeche('HKragen', [(0, 1.84), (x * .34, 2.06), (x * .30, 1.80), (x * .12, 1.66)][::(1 if x < 0 else -1)], .05, eltern=s.rumpf, ort=(0, -.62, 0), dreh=(-.10, 0, 0), mats=[W]).location.z = -.06
+            if faltenrock: flaeche('Schleife', [(-.26, 1.76), (0, 1.66), (.26, 1.76), (.26, 1.48), (0, 1.60), (-.26, 1.48)], .07, eltern=s.rumpf, ort=(0, -.68, 0), mats=[KR]); kugel('SchlK', .07, eltern=s.rumpf, ort=(0, -.70, 1.63), mats=[KR])
+            else: flaeche('Krawatte', [(-.07, 1.76), (.07, 1.76), (.12, 1.16), (0, 1.02), (-.12, 1.16)], .04, eltern=s.rumpf, ort=(0, -.63, 0), mats=[KR]); kasten('KrKnoten', (.17, .08, .14), .04, eltern=s.rumpf, ort=(0, -.63, 1.76), mats=[KR])
+            for i in range(2): kugel('Knopf', .060, eltern=s.rumpf, ort=(.07, -.545, .72 - i * .36), skal=(1, .6, 1), n=14, mats=[Z])
+            w_ = [(-.13, .17), (.13, .17), (.13, -.03), (0, -.18), (-.13, -.03)]; flaeche('Wappen', w_, .02, eltern=s.rumpf, ort=(.66, -.555, 1.32), mats=[Z]); flaeche('WappenI', [(x * .66, z * .66) for x, z in w_], .02, eltern=s.rumpf, ort=(.66, -.567, 1.32), mats=[KR])
+            for x in (-.62, .62): kasten('TaschenP', (.44, .04, .09), .02, eltern=s.rumpf, ort=(x, -.535, .52), mats=[DU])
+        s.arm, s.unterarm, s.haende, s.bein, s.knie = {}, {}, {}, {}, {}
+        for n, x in (('R', -1), ('L', 1)):
+            a = leer('Arm' + n, s.rumpf, (x * 1.30, 0, 1.72)); s.arm[n] = a; g = (1.00, 1.04, 1.26) if kleid == 'hoodie' else (.94, .98, 1.26); kasten('Aermel', g, .28, seg=5, bauch=.07, eltern=a, ort=(x * .08, 0, -.42), mats=[M])
+            u = leer('Unterarm' + n, a, (x * .08, 0, -.92)); s.unterarm[n] = u; kasten('AermelU', (.88, .90, .90), .22, bauch=.06 if kleid == 'hoodie' else .02, eltern=u, ort=(0, 0, -.30), mats=[M])
+            if kleid == 'hoodie': kasten('Buendchen', (.74, .76, .22), .08, eltern=u, ort=(0, 0, -.74), mats=[DU])
+            else: kasten('Manschette', (.80, .82, .12), .04, eltern=u, ort=(0, 0, -.77), mats=[W]); rohr('ManZ', [_ecke(w, .45, .46, .5) + Vector((0, 0, -.62)) for w in [2 * math.pi * i / 20 for i in range(21)]], .022, eltern=u, mats=[Z])
+            s.haende[n] = hand(leer('Handgelenk', u, (0, 0, -.68)), x, HA)
+            SM = mat('Strumpf_%.3f' % struempfe[0], struempfe, rau=.7) if faltenrock else H
+            b = leer('Bein' + n, s.huefte, (x * .50, 0, 0)); s.bein[n] = b; kasten('Oberschenkel', (.94, .92, 1.15) if not faltenrock else (.84, .82, 1.15), .16, eltern=b, ort=(0, 0, -.48), mats=[SM]); k = leer('Knie' + n, b, (0, 0, -.98)); s.knie[n] = k
+            kasten('Wade', (.90, .90, .80) if not faltenrock else (.80, .80, .80), .14, eltern=k, ort=(0, 0, -.28), mats=[SM]); kasten('Schuh', (.92, 1.12, .44), .17, eltern=k, ort=(0, -.10, -.78), mats=[ST]); kasten('Sohle', (.96, 1.18, .13), .05, eltern=k, ort=(0, -.10, -.965), mats=[SO])
+        if faltenrock: s._faltenrock(M, Z, DU)
+        if kleid == 'hoodie': s.kapuze(False)
+        s.pose(); s.mimik()
+
+    def _faltenrock(s, M, Z, DU):
+        def form(u, v): w = 2 * math.pi * u; fa = 1 + .055 * (2 * abs((u * 22) % 1 - .5) - .5) * (.3 + v); return _ecke(w, (1.04 + .30 * v) * fa, (.58 + .32 * v) * fa, .55) + Vector((0, 0, -v * 1.12))
+        o = stoffbahn('Faltenrock', form, 88, 5, [M, DU, Z], s.rumpf, drehen=True); o.location = (0, 0, .02); o.shape_key_add(name='Basis')
+        for nm, fn in {'welle1': lambda u, v: Vector((math.cos(u * 12), math.sin(u * 12 + 1), 0)) * .09 * v, 'welle2': lambda u, v: Vector((math.sin(u * 15), math.cos(u * 13), 0)) * .09 * v, 'wind': lambda u, v: Vector((0, .65 * v ** 1.5, .28 * v ** 2)), 'schweben': lambda u, v: Vector((0, 0, .3 * v))}.items():
+            k = o.shape_key_add(name=nm); k.value = 0
+            for i in range(89):
+                for j in range(6): idx = i * 6 + j; k.data[idx].co = o.data.vertices[idx].co + fn(i / 88, j / 5)
+        verdicken(o, .04); s.rock = o
+
+    def kapuze(s, auf):
+        """Kapuze auf (True) oder ab (False). Mit Kapuze verschwindet das Haar bis auf die Stirnfransen nicht, sie ist weit genug."""
+        for t in s.kt_ab: t.hide_render = bool(auf)
+        for t in s.kt_auf: t.hide_render = not auf
+        s.haar.scale = (.90, .90, .88) if auf else (1, 1, 1)
+
+    def stoff(s, t, wind=0.0, schweben=0.0, unruhe=.55):
+        if s.rock: Figur.stoff(s, t, wind, schweben, unruhe)
+
+
+def brille(f, farbe=(.02, .02, .025), rund_=True):
+    m = mat('Brille_%.2f' % farbe[0], farbe, rau=.25, metall=.4); e = leer('Brille', f.kopf, (0, -.655, .69))
+    for x in (-.215, .215):
+        if rund_: ring('BrR', .158, .020, n=36, eltern=e, ort=(x, 0, 0), mats=[m])
+        else: rohr('BrE', [(x + a * .17, 0, b * .11) for a, b in ((-1, 1), (1, 1), (.9, -1), (-.9, -1), (-1, 1))], .016, eltern=e, mats=[m]).data.splines[0].order_u = 2
+        rohr('BrB', [(x * 1.70, 0, .03), (x * 2.75, .12, .04), (x * 3.02, .62, .02)], .016, eltern=e, mats=[m])
+    rohr('BrS', [(-.06, 0, .02), (0, -.02, .05), (.06, 0, .02)], .018, eltern=e, mats=[m]); return e

@@ -28,7 +28,7 @@ class Satz:
     """Alles, was eine Szene über ihren Satz wissen muss, plus die Kameraeinstellungen."""
 
     def __init__(z, e):
-        z.nr, z.d, z.sprich, z.s, z.text = e['nr'], e['bis'] - e['von'], e['sprich'], e['saetze'] + [99] * 12, e['text']; z.einst = []; z.nachher = None; z.worte = e.get('worte')
+        z.nr, z.d, z.sprich, z.s, z.text = e['nr'], e['bis'] - e['von'], e['sprich'], e['saetze'] + [99] * 12, e['text']; z.einst = []; z.nachher = None; z.worte = e.get('worte'); z.huelle = e.get('huelle'); z.wer = e.get('wer'); z.bilder = e['bilder']
 
     def cam(z, ab, ort, ziel, ort2=None, ziel2=None, linse=32, linse2=None, rolle=0., rolle2=None, w=1.0, blende=None, kurve='sanft', bahn=None, schnell=False, fokus=None):
         """Neue Einstellung ab Sekunde ab. bahn(x, t) -> (ort, ziel, rolle) ersetzt die gerade Fahrt."""
@@ -38,6 +38,19 @@ class Satz:
     def bei(z, wort, nr=1):
         """Sekunde, in der ein Wort (Teiltext) gesprochen wird. Gemessen, wenn die Stimme da ist, sonst geschätzt."""
         return _bei(dict(text=z.text, worte=z.worte, sprich=z.sprich), wort, nr)
+
+    def laut(z, t):
+        """Lautstärke der Stimme 0..1 in Sekunde t (gemessen, sonst im Silbentakt geschätzt)."""
+        if not 0 <= t < z.sprich: return 0.
+        if z.huelle: i = t * 24; k = int(i); a = z.huelle[min(k, len(z.huelle) - 1)]; b = z.huelle[min(k + 1, len(z.huelle) - 1)]; return a + (b - a) * (i - k)
+        return max(0., .55 + .55 * math.sin(t * 27) * math.cos(t * 9.1 + 1)) if z.text else 0.
+
+    def mund(z, t, zu='strich', laut_=False, von=0., bis=99.):
+        """Mundbild zur Stimme: f.mimik('genervt', z.mund(t)). laut_=True für Schreien."""
+        t = math.floor(t * 12) / 12 + .03; x = z.laut(t) if von <= t < bis else 0.; k = int(t * 12) * 7919 % 5
+        if x < .14: return zu
+        if laut_: return 'schrei' if x > .45 else ('a' if k % 2 else 'e')
+        return 'klein' if x < .34 else ('o', 'e', 'a', 'e', 'klein')[k] if x < .72 else ('a', 'e', 'a', 'o', 'a')[k]
 
     def aktiv(z, t):
         i = 0
@@ -75,7 +88,7 @@ def frei(ka):
 
 def _roh(z, pose, t, roh):
     """Ein Rohbild in 16 Bit rendern und als Zahlenfeld zurückgeben."""
-    sc = bpy.context.scene; pose(t); z.stelle(t); sc.camera = z.einst[z.aktiv(t)]['ka']
+    sc = bpy.context.scene; z.jetzt = t; B.zeit_setzen(t); pose(t); z.stelle(t); sc.camera = z.einst[z.aktiv(t)]['ka']
     sc.render.filepath = roh; bpy.ops.render.render(write_still=True); a = nach.laden(roh); os.remove(roh); return a
 
 
@@ -95,7 +108,7 @@ SAAT = lambda bild: bild   # Rauschmuster pro Bild
 
 def standbilder(nummern, ordner, anteile=(.45,), breite=640, proben=8, geraet='AUTO'):
     """Ein kleines Prüfbild pro Einstellung."""
-    os.makedirs(ordner, exist_ok=True); plan = {e['nr']: e for e in zeitplan()}
+    os.makedirs(ordner, exist_ok=True); plan = {e['nr']: e for e in zeitplan()}; plan.update({n: dict(nr=n, von=0, bis=2., bilder=48, sprich=0., saetze=[0.], text='', worte=[0.], wer=None) for n in range(1, 100)})      # 1–99 sind Proben (szenen/k00.py)
     for nr in nummern:
         if nr not in SZENEN: print('fehlt', nr, flush=True); continue
         t0 = time.time()

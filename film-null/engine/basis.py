@@ -49,7 +49,7 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     bg.inputs[0].default_value = (0.05, 0.09, 0.2, 1)
     bg.inputs[1].default_value = 0.30
     sc.view_settings.exposure = 0.45
-    _mats.clear(); ANIM.clear()
+    _mats.clear(); ANIM.clear(); _ZEIT.clear()
     return sc
 
 
@@ -476,3 +476,72 @@ def backen(pose, bilder, schnitte=()):
     for i, (id_, pf) in enumerate(extra):
         a = np.array(auf[i], np.float32)
         if len(a) > 1 and np.ptp(a, axis=0).max() > 1e-7: _kurve(id_, pf, a, bilder)
+
+
+# ---------------------------------------------------------------- Zeit in Materialien (Flammen, Portal, Strahl)
+_ZEIT = []
+
+
+def zeitknoten(nt):
+    """Knoten, der immer die Sekunde im Satz liefert. Die Regie stellt ihn vor jedem Bild, damit Muster fließen."""
+    v = nt.nodes.new('ShaderNodeValue'); v.name = 'zeit'; v.outputs[0].default_value = 0; _ZEIT.append(v); return v.outputs[0]
+
+
+def zeit_setzen(t):
+    for v in _ZEIT: v.outputs[0].default_value = t
+
+
+class Knoten:
+    """Kleine Hilfe für eigene Materialien: k.M('MULTIPLY', a, b), k.rausch(vektor, groesse), k.neu('ShaderNode…')."""
+    def __init__(k, name):
+        k.m = bpy.data.materials.new(name); k.m.use_nodes = True; k.nt = k.m.node_tree; k.nt.nodes.clear(); k.neu = k.nt.nodes.new; k.L = k.nt.links.new; k.aus = k.neu('ShaderNodeOutputMaterial')
+
+    def M(k, op, *w, klemme=False):
+        n = k.neu('ShaderNodeMath'); n.operation = op; n.use_clamp = klemme
+        for i, v in enumerate(w):
+            if isinstance(v, (int, float)): n.inputs[i].default_value = v
+            else: k.L(v, n.inputs[i])
+        return n.outputs[0]
+
+    def xyz(k, art='Object'):
+        tc = k.neu('ShaderNodeTexCoord'); s = k.neu('ShaderNodeSeparateXYZ'); k.L(tc.outputs[art], s.inputs[0]); return s.outputs
+
+    def vek(k, x, y, z=0.):
+        c = k.neu('ShaderNodeCombineXYZ')
+        for i, v in enumerate((x, y, z)):
+            if isinstance(v, (int, float)): c.inputs[i].default_value = v
+            else: k.L(v, c.inputs[i])
+        return c.outputs[0]
+
+    def rausch(k, v, gr=3., detail=4, verzerrt=0.):
+        n = k.neu('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = gr; n.inputs['Detail'].default_value = detail; n.inputs['Distortion'].default_value = verzerrt; k.L(v, n.inputs['Vector']); return n.outputs[0]
+
+    def rampe(k, x, stufen):
+        r = k.neu('ShaderNodeValToRGB'); el = r.color_ramp.elements
+        while len(el) < len(stufen): el.new(.5)
+        for e, (p, c) in zip(el, stufen): e.position = p; e.color = (*c, 1)
+        k.L(x, r.inputs[0]); return r.outputs[0]
+
+    def regler(k, name, wert=1.0):
+        v = k.neu('ShaderNodeValue'); v.name = name; v.outputs[0].default_value = wert; k.m['regler'] = [*k.m.get('regler', []), name]
+        def setze(x): v.outputs[0].default_value = float(x)
+        return v.outputs[0], setze
+
+    def leuchten(k, farbe, staerke, deckung=None):
+        """Reines Leuchten, wahlweise mit Durchsichtigkeit."""
+        e = k.neu('ShaderNodeEmission')
+        for v, i in ((farbe, 0), (staerke, 1)):
+            if isinstance(v, tuple): e.inputs[i].default_value = (*v, 1)
+            elif isinstance(v, (int, float)): e.inputs[i].default_value = v
+            else: k.L(v, e.inputs[i])
+        if deckung is None: k.L(e.outputs[0], k.aus.inputs[0]); return k.m
+        t = k.neu('ShaderNodeBsdfTransparent'); m = k.neu('ShaderNodeMixShader'); k.L(t.outputs[0], m.inputs[1]); k.L(e.outputs[0], m.inputs[2]); k.L(deckung, m.inputs[0]); k.L(m.outputs[0], k.aus.inputs[0]); return k.m
+
+
+def blatt(name, b, h, mats, n=1, unten=0., **kw):
+    """Ebene mit UV in der XZ-Ebene, n gekreuzt um die Hochachse (Flammen, Rauch, Schein)."""
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
+    for i in range(n):
+        a = math.pi * i / n; c, s = math.cos(a), math.sin(a); f = bm.faces.new([bm.verts.new((x * b / 2 * c, x * b / 2 * s, z)) for x, z in ((-1, unten), (1, unten), (1, unten + h), (-1, unten + h))])
+        for lo, q in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): lo[uv].uv = q
+    o = objekt(name, _fertig(bm, name, False), mats=mats, **kw); o.visible_shadow = False; return o
