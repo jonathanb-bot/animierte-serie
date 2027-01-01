@@ -96,3 +96,17 @@ Bibliothek), Probebilder auf dem iMac, nur behalten, wenn es näher am Original 
 ~~2. Figuren-Kleidung~~ (Runde 3; offen: Taschen mit Klappe, Stoffkörnung).
 3. Kamera: Vorbild fast immer nah, Figuren groß (Köpfe 30–50 % der Bildhöhe), bei uns oft klein in der Totalen. Nicht zentral lösbar (jede Folge setzt ihre Einstellungen) → Regel in `FORMAT.md` und Prüfung in `rahmen_pruefen.py` (Anteil naher Einstellungen).
 4. Jury-Messung: ein Testabschnitt mit allem Neuen (Runden 1–4) rendern und `jury.py --vorbild` laufen lassen.
+
+## Runde 2 (01.01.2027): neue Vorbilder (gefunden mit TikTok-Suche über Apify, geladen mit yt-dlp)
+
+Nur Machart, nie Figuren/Handlung (#42). Suche: Schlagwörter „ugly bridge“, „built wrong on purpose“, „perfect railroads“, ab 500.000 Aufrufe, letzte 3 Monate.
+
+| Video | Aufrufe | Länge | Machart |
+|---|---|---|---|
+| „They Break Brand-New Jets On Purpose“ (@thewhysideofficial, 30.11.) | 1,5 Mio. | 43 s | **Live-Messanzeige im Bild** (Wing-Load 22 % → 144 % → 154 %), Schnitt alle 3,6 s, Schlüsselwörter im Untertitel farbig (tore, apart, decades), Quellenzeile in der Beschreibung |
+| „How a Cardboard Box Turns Into a Luxury Mansion“ (@izaiah.doyle, 26.12.) | 0,88 Mio. (in 5 Tagen) | 61 s | **eine einzige Kamerafahrt ohne Schnitt**, Haus wächst Stufe für Stufe, Untertitel 1 Wort, Querschnitt-Blick ins Haus |
+| „How Ancient China Built The Great Wall In The Middle Of Sea“ (@net.files6, 29.11.) | 4,9 Mio. | 140 s | 3D-Modellwelt, lange ruhige Schwenks (Schnitt alle 14 s), „Wie wurde das gebaut?“ als Frage im Titel |
+| „Why the Ugly Bridge Survived the Storm“ (@bellaa08383, 24.12.) | 9,3 Mio. (+ 2 Mio. Zweitkopie) | 4:12 | schon in Runde 1 ausgewertet, bleibt das stärkste Vorbild |
+| „Why Perfect Railroads Don't Work“ (@milstories8, 01.11.) | 4,5 Mio. | 65 s | Runde 1, ausgewertet |
+
+Lehre: Die Videos mit den meisten Aufrufen haben eine **Zahl, die sich vor den Augen verändert** oder ein Bild, das sich ohne Schnitt verwandelt. Bei uns fehlt bisher beides als feste Regel.

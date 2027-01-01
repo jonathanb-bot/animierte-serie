@@ -50,3 +50,4 @@ Werkzeuge: **`aufnahme.py <folgen-ordner>`** (nimmt nach `sprecher.json` alle Bl
 | Runde | Datum | Vorbilder | Gelernt | Umgesetzt in |
 |---|---|---|---|---|
 | 1 | 30.12. | MILIAN, SlowMo Med, BuiltByPorter, Architecture Timmy, @stherline350 | Pausen weg, Sätze verketten, falscher Weg + Glückwunsch, ein Modell verwandelt sich, Vergleichs-Objekte | Museum Fassung 3, Elbphilharmonie, BMW-Vierzylinder |
+| 2 | 01.01.2027 | @thewhysideofficial „Jets“, @izaiah.doyle „Karton-Villa“, @net.files6 „Große Mauer im Meer“, @bellaa08383 „Hässliche Brücke“ (9,3 Mio.) | Live-Messanzeige im Bild, die mit der Handlung hochzählt und am Höhepunkt den Grenzwert reißt; Schlüsselwörter im Untertitel farbig | Pisa (Folge 6): Neigungs-Anzeige in Grad |

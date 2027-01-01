@@ -1,7 +1,7 @@
 {
  "runde": 2,
- "naechster_schritt": "1 Zahlen (Folge 1 ab 03.01., Folge 2 ab 05.01.), dann 2 Vorbilder",
- "haupt_experiment": "Runde 1: Sprechweise ohne Pausen mit Erzähler „Kumpel“ (Museum Fassung 3) und Modellvideos ohne Stimme (Elbphilharmonie, BMW-Vierzylinder)",
+ "naechster_schritt": "4 Folge 6 „Pisa“ bauen: Text steht (folge06-pisa/text.md), dann Quellen prüfen (themen.md A), plan.md, sprecher.json + aufnahme.py (Schlüssel 7), Bühne mit Neigungs-Anzeige (FORMAT.md Abschnitt 12), Rendern auf dem iMac (Probebilder zuerst), Jury, an Jonathan schicken. Zahlen Folge 1 ab 03.01., Folge 2 ab 05.01.",
+ "haupt_experiment": "Runde 2: Live-Messanzeige im Bild, die mit der Handlung hochzählt (Vorbild @thewhysideofficial), Schlüsselwörter farbig",
  "ideen": [
   "Pisa: Du baust einen Turm, und er kippt schon nach ein paar Etagen, also baust du krumm weiter (Fakten fertig in themen.md → Kandidat A)",
   "Berlin: Du baust einen Flughafen (BER), der neun Jahre nicht fertig wird",
@@ -12,5 +12,5 @@
  ],
  "gesperrt_bis": null,
  "hinweis_sperre": "Bis einschließlich diesem Tag arbeitet noch die Sitzung vom 30.12. an Museum Fassung 3 und den Modellvideos; ein Lauf an diesen Tagen hört sofort auf.",
- "letzter_lauf": "2027-01-01: Sperre abgelaufen, iMac frei (angleich-5 FERTIG). Schritt 1 nicht möglich (Folge 1 erst ab 03.01. 72 h alt). Schritt 2: Websuche fand keine neuen Vorbilder, YouTube-Kanalseiten per yt-dlp nicht erreichbar (404). Nichts gebaut. Nächster Lauf (Mo 04.01.): Zahlen Folge 1 + 2, dann Vorbilder (Links ggf. von Jonathan), dann Pisa bauen."
+ "letzter_lauf": "2027-01-01: Schritt 2+3 erledigt (5 Vorbilder, vorbilder.md), Schritt 4 begonnen (Text Pisa). Rendern noch offen."
 }

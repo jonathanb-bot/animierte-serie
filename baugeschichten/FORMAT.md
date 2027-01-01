@@ -299,3 +299,7 @@ und `blender/film_elphi.py` (Stil @stherline350), Bausteine `blender/modellwelt.
   im nächsten Schnitt (Matratze). Eine Zahl im Text („82 Meter und krumm“) bekommt ein Bild, das sie zeigt: Längsschnitt durch das Haus statt nur Innenansicht.
 - **Vorschau ohne iMac:** `SCHNELL=1 SKALA=0.25 SAMPLES=2` rendert im Container rund 13 s je Bild (sonst fast 3 min), reicht für Bildaufbau und Anschnitte.
 - **Wasserrohr, Explosion, Lärm:** immer mit Wurfbahnen (viele Teile, Zufall je Teil), nie eine Reihe gleicher Tropfen.
+
+## 12. Live-Messanzeige (ab Folge 6, Runde 2, 01.01.2027)
+
+Jede Folge bekommt **eine große Anzeige im Bild**, die sich mit der Geschichte verändert (Neigung in Grad, Last in %, Risse in mm, Temperatur). Sie ist in der Einleitung schon zu sehen (erster Wert harmlos), springt bei jedem Wendepunkt und reißt den Grenzwert genau an der Pointe. Schrift orange auf dunkler Tafel (wie im Vorbild „Jets“), Wert wird als Untertitel-Schlüsselwort mitgesprochen. Untertitel: höchstens 2 Wörter, Schlüsselwort je Satz in Gelb. Gemessen am Vorbild: Schnitt alle 3–4 s, Anzeige in mindestens 6 Einstellungen sichtbar.
