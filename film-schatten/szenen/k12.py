@@ -130,15 +130,18 @@ def s136(z):
         kl = licht('AREA', (3.5, 4.0, 3.2), 90, (.35, .52, 1), 2, ziel=(0, 0, 0)); licht('AREA', (-3.6, 3.0, -2.0), 30, (.35, .52, 1), 2, ziel=(0, 0, 0))
     with Ort((800, 0, 0)):
         hs = leer('KHand', ort=(-.1, .1, -.62)); hs.rotation_euler = (0, 0, 0); q = leer('KH2', hs); q.rotation_euler = (pi / 2, 0, pi); hx = figurhand(q, 1, HA); [setattr(o, 'hide_render', False) for o in hx['offen']]; [setattr(o, 'hide_render', True) for o in hx['faust']]; kasten('KSt', (.90, .18, .92), .06, eltern=hs, ort=(0, -.62, 0), mats=[GO]); kasten('KAe', (.96, 2.2, .98), .22, eltern=hs, ort=(0, -1.75, 0), mats=[WE]); sch, lade = schachtel(None, (0, .55, -.16), 1.5, .85, 1); sch.rotation_euler = (.0, 0, -.42); licht('AREA', (-2.2, 1.0, 3.2), 120, (1, .78, .55), 1.4, ziel=(0, .5, 0)); licht('AREA', (2.5, 3, 2), 60, (.40, .56, 1), 1.5, ziel=(0, .5, 0))
-    kon, so = konrad(), sonntag(); KP, SP = (2.05, -25.0, 0), (-2.05, -24.8, 0); fl = Vector((.05, -26.0, 4.15)); grund(kon, ort=KP, drehung=zu(KP, (-.6, -27.2))); grund(so, ort=SP, drehung=zu(SP, (.6, -27.2))); h2, st2 = streichholz(gr=.8, licht_st=85); ka = licht('AREA', (0, -19.5, 8.5), 420, (.34, .52, 1), 4, ziel=(0, -25, 4))
+    kon, so = konrad(), sonntag(); KP, SP = (2.05, -25.0, 0), (-2.05, -24.8, 0); fl = Vector((.05, -26.0, 4.15)); grund(kon, ort=KP, drehung=zu(KP, (-.6, -27.2))); grund(so, ort=SP, drehung=zu(SP, (.6, -27.2))); h2, st2 = streichholz(gr=.8, licht_st=26); SH = [(alte_hand(v), v) for v in (-1, 1)]; [setattr(e, 'scale', (.60,) * 3) for (e, _), _ in SH]; [setattr(o, 'hide_render', True) for (e, _), _ in SH for o in e.children if o.name.startswith(('AHae', 'AHst'))]; [setattr(o, 'hide_render', True) for v in 'RL' for w_ in ('offen', 'faust') for o in so.haende[v][w_]]; wf = [licht('AREA', (v * 1.0, -28.6, 3.3), 62, (1, .58, .24), .9, ziel=(-v * 1.9, -25, 4.7)) for v in (-1, 1)]; ka = licht('AREA', (0, -19.5, 8.5), 420, (.34, .52, 1), 4, ziel=(0, -25, 4))
 
     def pose(t):
         an = raus(t, ja + .05, ja + .30); zug = S(t * 2.6) * .5 + S(t * 4.1) * .5; kl_ = 1 - .30 * max(0, zug) * (1 if t < ab else .4); st(an * kl_ * (1 + .8 * math.exp(-max(0, t - ja) * 3)), t); x = raus(t, ha, ha + .75); zi_ = .030 if t > ha + .4 else 0
         for (e, fi), s in H_:
-            j = Vector((S(t * 39 + s) * zi_, S(t * 31 + 2 * s) * zi_, S(t * 47 + s * 3) * zi_)); e.location = Vector(M) + Vector((s * misch(3.6, .80, x), .22, misch(-.9, .16, x))) + j; e.rotation_euler = (.10, s * (-.42 + .20 * x) * -1 * -1, -s * .72)
+            j = Vector((S(t * 39 + s) * zi_, S(t * 31 + 2 * s) * zi_, S(t * 47 + s * 3) * zi_)); e.location = Vector(M) + Vector((s * misch(6.4, .80, x), .22, misch(-.9, .16, x))) + j; e.rotation_euler = (.10, s * (-.42 + .20 * x) * -1 * -1, -s * .72)
             for i, (a, b) in enumerate(fi): a.rotation_euler.x = .28 + .14 * x + .03 * S(t * 33 + i * 2); b.rotation_euler.x = .40 + .25 * x + .04 * S(t * 37 + i)
-        lebe(kon, t, **P['locker']); lebe(so, t, **P['locker']); greif(kon, 'R', fl - Vector((-.12, -.05, .62))); greif(so, 'L', fl + Vector((-.62 + .02 * S(t * 37), -.10, -.62 + .02 * S(t * 41)))); greif(so, 'R', fl + Vector((-.50 + .02 * S(t * 35), .55, -.28 + .02 * S(t * 43)))); [so.hand_offen(v, True) for v in 'RL']
-        schau(kon, (fl.x - .2, fl.y, fl.z + .35), .9); schau(so, (fl.x, fl.y, fl.z + .35) if t < ab + 1.5 else kopfort(kon), .9); kon.mimik(bl(kon, t), 'strich'); so.mimik(bl(so, t + 1), 'strich' if t < ab + 1.5 else 'laecheln'); h2.location = fl - Vector((0, 0, .72)); st2(1 if t >= zi else .0, t)
+        lebe(kon, t, **P['locker']); lebe(so, t, **P['locker']); greif(kon, 'R', fl - Vector((-.12, -.05, .62))); zt = lambda q: Vector((S(t * 39 + q), S(t * 31 + q * 2), S(t * 47 + q))) * .016; greif(so, 'L', fl + Vector((-.62, -.62, -.78)) + zt(1)); greif(so, 'R', fl + Vector((-.62, .55, -.62)) + zt(2))
+        for (e, fi), v in SH:      # Schalen vor und hinter der Flamme, offen zur Kamera
+            e.location = fl + Vector((-.44 if v < 0 else .40, .20, -.02)) + zt(v + 3); e.rotation_euler = (.10, v * .22, -v * .72)
+            for i, (a_, b_) in enumerate(fi): a_.rotation_euler.x = .42 + .03 * S(t * 33 + i * 2); b_.rotation_euler.x = .62 + .03 * S(t * 37 + i)
+        schau(kon, (fl.x - .2, fl.y, fl.z + .35), .9); schau(so, (fl.x, fl.y, fl.z + .35) if t < ab + 1.5 else kopfort(kon), .9); kon.mimik(bl(kon, t), 'strich'); so.mimik(bl(so, t + 1), 'strich' if t < ab + 1.5 else 'laecheln'); [setattr(l.data, 'energy', 62 * (1 + .08 * S(t * 17) + .05 * S(t * 29))) for l in wf]; h2.location = fl - Vector((0, 0, .72)); st2(1 if t >= zi else .0, t)
     z.cam(0, (800.5, -1.9, 3.3), (800.25, .35, -.2), (800.55, -1.3, 2.7), (800.4, .4, -.15), linse=36, blende=.7)
     z.cam(ja, (400.3, -5.6, 1.05), (400, 0, .25), (400.15, -4.9, .95), (400, 0, .25), linse=36, blende=.8)
     z.cam(zi, (398.6, -4.1, 1.9), (400.05, .05, .36), (398.85, -3.6, 1.6), (400.05, .05, .40), linse=42, blende=.7)
@@ -156,7 +159,7 @@ def s137(z):
 
     def pose(t):
         d = .45; zug = weich(t, .0, .3) * (1 - weich(t, .95, 1.3)); ri = Vector((-.62, .74, .22)).normalized(); sp_ = Vector((.10, -.10, 1.30)) - ri * 1.5 * (1 - zug); ho.location = L0 + sp_ - ri * 1.1; ho.rotation_euler = ri.to_track_quat('Z', 'Y').to_euler(); st(1 if t < 1.1 else .6, t); gl(14 * weich(t, .30, .6)); g.glut(raus(t, .70, 1.05), t)
-        x = 1 - weich(t, a + .15, b - .25); nach(x); [setattr(o, 'hide_render', x < .62) for o in au]; f = (1 + .05 * S(t * 17) + .04 * S(t * 29)) * (.10 + .90 * (1 - x)); w.data.energy = 220 * f; w2.data.energy = 26 * f
+        w_ = rampe(t, a + .12, b - .30); x = 1. if w_ <= 0 else (0. if w_ >= 1 else misch(.72, .22, w_)); nach(x); [setattr(o, 'hide_render', x < .55) for o in au]; f = (1 + .05 * S(t * 17) + .04 * S(t * 29)) * (.10 + .90 * (1 - x)); w.data.energy = 220 * f; w2.data.energy = 26 * f
         u = .03 * S(t * 5); lebe(n, t, schweben=.5 * x, unruhe=.5, armR=(-.62 + u, -.10, -.06), armL=(-.62 - u, .10, .06), ellR=2.22, ellL=2.22); [n.hand_offen(v, True) for v in 'RL']
         if t < b: schau(n, (misch(HR[0], HL[0], weich(t, a + .9, b - .3)), HR[1], HR[2] + .3), .5); n.mimik('offen', 'o' if x < .4 else 'strich')
         else:
@@ -273,14 +276,14 @@ def s145(z):
         if t < a:
             y = 17.0 - 3.3 * t; grund(n, ort=(-.3, y, 0), drehung=0); lebe(n, t, wind=.22, **n.gehen(t, .85, .5)); q = weich(t, .7, 1.1) * (1 - weich(t, 1.7, 2.05)); schau(n, (2.6, y - 4, 4.6), .8 * q); n.mimik(bl(n, t), 'laecheln' if t > .9 else 'strich')
             for i, (f, x, y0, v) in enumerate(F):
-                yy = y0 + (2.6 * t if v else -2.5 * t); grund(f, ort=(x, yy, 0), drehung=pi if v else 0); lebe(f, t + i, wind=.18, **f.gehen(t + i * .37, .72, .45)); f.mimik(bl(f, t + i), 'laecheln')
+                yy = y0 + (2.6 * t if v else -2.5 * t); grund(f, ort=(x, yy, 0), drehung=pi if v else 0); lebe(f, t + i, wind=.18, **f.gehen(t + i * .37, .72, .27)); f.mimik(bl(f, t + i), 'laecheln')
                 if i == 1: w = weich(t, .35, .75) * (1 - weich(t, 1.75, 2.1)); greif(f, 'L', (x - 1.5 + .15 * S(t * 12), yy + .9, 5.2), x=w); f.hand_offen('L', True); schau(f, kopfort(n), .9 * w)
             bu.wurzel.location = (0, 0, -90)
         else:
             u = t - a; NP = (-1.3, 14.0, 0); grund(n, ort=NP, drehung=.25); lebe(n, t, **P['locker']); x = weich(u, .05, .65); by = misch(17.5, 13.4, 0); BP = (misch(4.6, .55, x), 11.0, 0); grund(bu, ort=BP, drehung=misch(-pi / 2, -.15, weich(u, .55, .85))); g = bu.gehen(u, 2.1, .7) if u < .65 else P['locker']; lebe(bu, t, **g); nick = S(max(0, u - 1.15) * 11) if 1.15 < u < 1.72 else 0
             if u > .6: bu.kopf.rotation_euler = (misch(.55, .05, weich(u, 1.0, 1.15)) + .20 * max(0, nick), 0, misch(0, -.45, weich(u, 1.0, 1.2)))
             bu.mimik('offen' if u < 1.1 else 'froh', 'o' if u < 1.1 else 'laecheln'); schau(n, kopfort(bu) if u < 1.5 else (-.4, 2, 4.6), .8); n.mimik('genervt' if u > 1.1 else bl(n, t), 'schief' if u > 1.35 else 'strich')
-            for i, (f, x_, y0, v) in enumerate(F): yy = (21.5 + i * 2.2); grund(f, ort=(x_, yy + (1.2 if v else -1.2) * u, 0), drehung=pi if v else 0); lebe(f, t + i, **f.gehen(t + i * .37, .72, .45)); f.mimik('offen', 'laecheln')
+            for i, (f, x_, y0, v) in enumerate(F): yy = (21.5 + i * 2.2); grund(f, ort=(x_, yy + (1.2 if v else -1.2) * u, 0), drehung=pi if v else 0); lebe(f, t + i, **f.gehen(t + i * .37, .72, .27)); f.mimik('offen', 'laecheln')
         for b_, (f, g_) in zip(BS, [(f, 1.0) for f, *_ in F] + [(bu, .72)]):
             o = f.wurzel.location; b_.o.location = (o.x, o.y + .2, .05 if o.z > -1 else -90); b_.o.scale = (g_, 1, g_ * 1.05); b_.pose(t, zopf=0, deckung=.80)
     z.cam(0, (-.5, 1.2, 8.0), (0, 14.0, 2.3), (-.3, .6, 7.6), (0, 11.5, 2.2), linse=27)
@@ -291,7 +294,7 @@ def s145(z):
 # ------------------------------------------------------------ 146 bis 149: Zöpfe
 @szene(146)
 def s146(z):
-    a, b = z.s[1], z.s[2]; ka = nachtkammer(); n = nilo(laterne=False); wa = z.bei('meine Laterne') - .15; f = licht('AREA', (-.1, .2, 4.6), 0, (1, .62, .30), 1.0, ziel=(-2.9, 3.9, 3.0)); gv = ka['gustav']; gv.location = (1.75, -3.3, 0); gv.rotation_euler = (0, 0, .62); licht('AREA', (3.3, -7.1, 2.2), 120, (1, .74, .48), 1.2, ziel=(1.75, -3.3, .9)); licht('POINT', tuple(LATERNE + Vector((0, 0, .34))), 3.5, (1, .66, .34), .05); L_ = LATERNE
+    a, b = z.s[1], z.s[2]; ka = nachtkammer(); n = nilo(laterne=False); wa = z.bei('meine Laterne') - .15; f = licht('AREA', (-.1, .2, 4.6), 0, (1, .62, .30), 1.0, ziel=(-2.9, 3.9, 3.0)); gv = ka['gustav']; gv.location = (1.75, -3.3, 0); gv.rotation_euler = (0, 0, .62); licht('AREA', (3.3, -7.1, 2.2), 210, (1, .74, .48), 1.2, ziel=(1.75, -3.3, .9)); licht('POINT', tuple(LATERNE + Vector((0, 0, .34))), 3.5, (1, .66, .34), .05); L_ = LATERNE
 
     def pose(t):
         x = .55 + .45 * weich(t, 0, wa); ka['leuchte'](x, t); ka['schlaf'](t); f.data.energy = 190 * x * (1 + .07 * S(t * 11) + .05 * S(t * 19)); liegt(n, t=t); auf = t > wa - 1.0; n.kopf.rotation_euler = (.36, 0, .20 * weich(t, wa - .75, wa - .2)); n.mimik('zu' if not auf or abs(t - wa + .55) < .07 else 'offen', 'strich' if t < wa else 'o')
@@ -311,12 +314,12 @@ def schluss(z, r=1.25):
 
 @szene(147)
 def s147(z):
-    ka, n, sch, hell = schluss(z); a = z.bei('da, wo') - .1
+    ka, n, sch, hell = schluss(z); a = z.bei('mein') - .1
 
     def pose(t):
-        hell(1, t); ka['schlaf'](t); x = weich(t, .0, .75); sitzt_im_bett(n, t, x); [greif(n, v, (q, 2.6, 2.55), x=weich(x, .6, 1)) for v, q in (('R', -3.95), ('L', -1.85))]; schau(n, (1.55, WAND_Y, 5.6), weich(t, .5, 1.0)); n.mimik('schock' if t > a - .35 else bl(n, t), 'o' if t > a - .35 else 'strich'); sch.pose(t, zopf=0, schwung=0, deckung=.92 + .03 * S(t * 13))
+        hell(1, t); ka['schlaf'](t); x = misch(.32, 1, weich(t, .0, a * .62)) + .03 * feder(t, a * .55, 1.); sitzt_im_bett(n, t, x); [greif(n, v, (q, 2.6, 2.55), x=weich(x, .6, 1)) for v, q in (('R', -3.95), ('L', -1.85))]; schau(n, (1.55, WAND_Y, 5.6), weich(t, a * .5, a * .8)); n.mimik('schock' if t > a * .76 else bl(n, t), 'o' if t > a * .76 else 'strich'); sch.pose(t, zopf=0, schwung=0, deckung=.92 + .03 * S(t * 13))
     z.cam(0, (.9, -1.1, 5.0), (-2.85, 3.9, 4.35), (.5, -.6, 4.95), (-2.85, 3.9, 4.45), linse=32, blende=1.0)
-    z.cam(a, (-2.35, 5.2, 6.0), (.45, -7.5, 4.3), (-2.25, 4.9, 5.95), (.6, -7.5, 4.4), linse=27)
+    z.cam(a, (-2.35, 5.2, 6.0), (.45, -7.5, 4.3), (-1.75, 2.6, 5.8), (1.0, -7.5, 4.6), linse=27)
     return pose
 
 
@@ -325,7 +328,7 @@ def s148(z):
     ka, n, sch, hell = schluss(z); a = z.sprich + .05; tr = Traenen(n, 1)
 
     def pose(t):
-        hell(1, t); ka['schlaf'](t); sitzt_im_bett(n, t); greif(n, 'R', (-3.95, 2.6, 2.55)); greif(n, 'L', (-1.85, 2.6, 2.55)); schau(n, (1.55, WAND_Y, 5.6), 1); n.mimik('offen', 'o' if t < a + .3 else 'laecheln'); tr.pose(t + .2, 1 if t > a else 0, .5); [setattr(o, 'scale', o.scale * .62) for o, _, _ in tr.t]; x = weich(t, .12, .62); sch.pose(t, zopf=x, schwung=.9 * S((t - .1) * 9) * math.exp(-max(0, t - .4) * 2.5) * x, neigen=.10 * weich(t, .5, 1.0))
+        hell(1, t); ka['schlaf'](t); sitzt_im_bett(n, t); greif(n, 'R', (-3.95, 2.6, 2.55)); greif(n, 'L', (-1.85, 2.6, 2.55)); schau(n, (1.55, WAND_Y, 5.6), 1); n.mimik('offen', 'o' if t < a + .3 else 'laecheln'); tr.pose(t + .2, 1 if t > a else 0, .5); [setattr(o, 'scale', o.scale * .62) for o, _, _ in tr.t]; x = weich(t, .06, .50); sch.pose(t, zopf=x, schwung=.9 * S((t - .05) * 9) * math.exp(-max(0, t - .3) * 2.5) * x, neigen=.10 * weich(t, .5, 1.0))
     z.cam(0, (.1, 1.8, 5.6), (1.45, -7.5, 5.25), (.35, .7, 5.7), (1.5, -7.5, 5.6), linse=34)
     z.cam(a, (-1.15, .45, 4.9), (-2.85, 3.7, 4.6), (-1.35, .85, 4.85), (-2.85, 3.7, 4.62), linse=42, blende=.6)
     return pose
@@ -336,7 +339,7 @@ def s149(z):
     ka, n, sch, hell = schluss(z); fx, fy, fz = FENSTER; st = E.nachthaut('NachtDraussen', dichte=34, hell=13, nebel=(.034, .060, .25), rand=0); ka['lochwand']('Sternwand', -60, 60, -34, 46, 5.98, [st]); licht('POINT', (fx - 1.4, 8.6, fz + 2.2), 40, (.55, .72, 1), .6)
 
     def pose(t):
-        h = E.idas_zeichen(t, .55, .28); ende = weich(t, 2.02, 2.2); hell(max(.50, h, ende) if t > .42 else 1, t); ka['schlaf'](t); sitzt_im_bett(n, t); greif(n, 'R', (-3.95, 2.6, 2.55)); greif(n, 'L', (-1.85, 2.6, 2.55)); schau(n, (1.55, WAND_Y, 5.6), 1); n.mimik('froh', 'laecheln'); w = raus(t, .05, .45); sch.pose(t, zopf=1, winken=w, schwung=S(t * 13) * w, neigen=.10 + .03 * S(t * 2))
-    def bahn(x, t): e = weich(x); return (misch(-1.6, -4.95, e), misch(2.4, 9.6, e), misch(5.8, 6.65, e)), (misch(1.9, -1.60, weich(x, .25, 1)), misch(-7.5, 3.0, weich(x, .25, 1)), misch(5.0, 6.45, e)), 0.
+        tk = .10 * z.d; h = E.idas_zeichen(t, .20 * z.d, tk); ende = weich(t, .20 * z.d + 5.2 * tk, .20 * z.d + 5.8 * tk); hell(max(.50, h, ende) if t > .16 * z.d else 1, t); ka['schlaf'](t); sitzt_im_bett(n, t); greif(n, 'R', (-3.95, 2.6, 2.55)); greif(n, 'L', (-1.85, 2.6, 2.55)); schau(n, (1.55, WAND_Y, 5.6), 1); n.mimik('froh', 'laecheln'); w = raus(t, .05, .45); sch.pose(t, zopf=1, winken=w, schwung=S(t * 13) * w, neigen=.10 + .03 * S(t * 2))
+    def bahn(x, t): e = weich(x, .16, 1); return (misch(-1.6, -4.95, e), misch(2.4, 9.6, e), misch(5.8, 6.65, e)), (misch(1.9, -1.60, weich(x, .34, 1)), misch(-7.5, 3.0, weich(x, .34, 1)), misch(5.0, 6.45, e)), 0.
     z.cam(0, 0, 0, linse=30, bahn=bahn)
     return pose
