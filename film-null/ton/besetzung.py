@@ -26,6 +26,7 @@ B = {
 'malzar': ('Male, ancient undead king, thousands of years old, very deep, dark, sonorous bass voice, noble, dignified, solemn, slightly hoarse with age, slow.', {
     'ruhig': ('Majestic, calm, weary, solemn and reverent.', 'Viele Jahrhunderte habe ich auf diesem Thron gesessen und gewartet. Könige kamen und gingen, doch niemand hat mich jemals bezwungen.'),
     'laut': ('Horrified and furious, thundering loudly in an extremely low-pitched deep bass, chest voice, never high-pitched.', 'Nein! Das darf nicht sein! Ich bin der König dieser Hallen! Niemand kann mich besiegen! Ich werde euch alle vernichten!'),
+    'zorn': ('Aufnahme 702 dieser Figur, tief und kraftvoll.', 'Unmöglich! Du besitzt nicht einmal magische Energie!'),
     'demut': ('Deeply moved, humble, reverent, solemn and sad, with trembling dignity, full voice.', 'Herr, ich habe nie aufgehört, an Euch zu glauben. Verzeiht mir, dass ich Euch nicht sofort erkannt habe. Ich stehe zu Euren Diensten.')}),
 'erzaehler': ('Male, around 45 years old, warm, full, deep baritone storyteller voice, rich and velvety, calm and gripping, cinematic narrator.', {
     'ruhig': ('Calm, mysterious, captivating storytelling with natural melody.', 'Es gibt Geschichten, die man nur ein einziges Mal erzählt. Diese beginnt an einem ganz gewöhnlichen Morgen, und niemand ahnte, was kommen würde.')}),
@@ -43,11 +44,11 @@ B = {
     'ruhig': ('Gruff, uneasy, doubtful.', 'Mir gefällt das nicht. Ich habe es damals schon gesagt, und ich sage es wieder: Wir hätten vorsichtiger sein müssen.')}),
 }
 R = {107: 'laut', 111: 'laut', 206: 'laut', 210: 'laut', 212: 'laut', 213: 'laut', 902: 'laut', 312: 'laut', 605: 'laut', 607: 'laut', 520: 'laut', 712: 'laut', 613: 'laut', 617: 'laut',
-     702: 'laut', 705: 'laut', 708: 'laut', 713: 'laut', 716: 'laut', 808: 'laut', 809: 'ernst', 810: 'ernst',
+     702: 'laut', 705: 'zorn', 708: 'zorn', 713: 'zorn', 716: 'zorn', 808: 'zorn', 809: 'ernst', 810: 'ernst',
      722: 'demut', 724: 'demut', 725: 'demut', 801: 'demut', 802: 'demut', 804: 'demut', 813: 'demut', 814: 'demut'}
 # Lautschrift nur für die Sprachausgabe, drehtext.py bleibt. Reihenfolge zählt.
 LAUT = [('Ranges SSS', 'Ranges Ess-Ess-Ess'), ('SS-Rang', 'Ess-Ess-Rang'), ('S-Rang', 'Ess-Rang'), ('F-Rang', 'Eff-Rang'), ('Rang F', 'Rang Eff'), ('Rang S', 'Rang Ess'), ('Dungeon', 'Dandschen'), ('Kael', 'Kah-el')]
-LAUT_NR = {112: 'Offiziell? … Rang Eff.'}       # Ausnahmen für einzelne Zeilen: ganzer Text
+LAUT_NR = {112: 'Offiziell?\n\n… Rang Eff.'}       # Ausnahmen für einzelne Zeilen: ganzer Text
 
 
 def lautschrift(nr, t):

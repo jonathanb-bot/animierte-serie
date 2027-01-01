@@ -48,7 +48,7 @@ def s902(z):
     def pose(t):
         p['klasse'].pose(t, .04); lebe(l, t); schau(l, kopfort(le), .8); l.mimik('muede', 'strich'); lebe(m, t); schau(m, kopfort(le), .5); m.mimik(bl(m, t), 'strich'); lebe(f, t); f.mimik('angst', 'welle'); lebe(k, t); k.mimik('genervt', 'strich')
         q = raus(t, 0, .75); o = T + Vector((2.2, -8.5, 0)) * (1 - q); grund(le, ort=o, drehung=pi + .30 - .1 * q); lebe(le, t, wind=.8 * (1 - q), **(le.gehen(t) if t < .55 else dict(rumpf=(.20 + .05 * S(t * 6), 0, .05 * S(t * 3)), armR=(-.9 - .25 * z.laut(t), .35, .1), armL=(-.9 - .30 * z.laut(t), -.35, -.1), ellR=1.0, ellL=1.0))); le.hand_offen('R', True); le.hand_offen('L', True); schau(le, kopfort(l), .8); le.mimik('schock' if t > b else 'weit', z.mund(t, 'klein', laut_=True))
-    z.cam(0, LE + Vector((-2.6, 4.6, 4.3)), LE + Vector((1.3, -4.4, 3.5)), LE + Vector((-2.0, 3.9, 4.4)), LE + Vector((1.5, -4.6, 3.7)), linse=29)
+    z.cam(0, LE + Vector((-2.4, 3.4, 5.5)), LE + Vector((1.9, -5.0, 3.5)), LE + Vector((-1.5, 2.7, 5.6)), LE + Vector((1.9, -5.0, 3.9)), linse=30)
     z.cam(b, T + Vector((-1.5, 5.0, 4.4)), T + Vector((0, .2, 4.55)), T + Vector((-1.1, 4.1, 4.4)), T + Vector((0, .2, 4.6)), linse=40, blende=1.0); return pose
 
 
@@ -75,7 +75,7 @@ def s904(z):
         p['klasse'].pose(t, .55); h = raus(t, a - .25, a + .35); q = .30 * abs(S(t * 5.2))
         grund(s, ort=SO_ + Vector((0, 0, .5 * abs(S(t * 7)))), drehung=.35 + pi * 0); lebe(s, t, armR=(-2.5 - .2 * S(t * 9), .1, .2), ellR=.6, armL=(-.9, -.3, .1), ellL=1.3); s.mimik('froh' if t > .5 else 'sterne' if False else 'weit', z.mund(t, 'grins', laut_=True))
         for i, r in enumerate(F): grund(r, ort=LE + Vector(((-1.5, 1.5)[i], .2, 0)), drehung=(.25, -.25)[i]); lebe(r, t, armR=(-2.95, .1, .05), armL=(-2.95, -.1, -.05), ellR=.15, ellL=.15, huefte=(0, 0, -.15 * abs(S(t * 5.2)))); r.mimik('froh', 'schrei')
-        grund(l, ort=LE + Vector((0, .1, 5.0 * h + q * h)), drehung=.0); lebe(l, t, wind=.3, **{**P['sitzt'], 'huefte': (0, 0, -.6), 'armR': (-2.8, .3, .1), 'armL': (-2.7, -.3, -.1), 'ellR': .25, 'ellL': .25}); l.mimik('froh', 'grins')
+        grund(l, ort=LE + Vector((0, .1, 5.0 * h + q * h)), drehung=.0); getragen(l, t)
         for o, x, y, ph, w in KO: u = (ph + t * .30) % 1; o.location = (LE.x + x + .5 * S(w + t * 3), LE.y + y, 13 - 12.5 * u); o.scale = (1, .25, 1); o.rotation_euler = (w + t * 5, t * 4, 0); o.hide_render = t < a - .3
         lebe(m, t); m.mimik('offen', 'strich'); lebe(f, t); f.mimik('weit', 'klein'); lebe(k, t); k.mimik('genervt', 'strich')
     z.cam(0, rel(SO_, .35, .9, -5.2, 4.2), rel(SO_, .35, -.3, 0, 4.7), rel(SO_, .35, .7, -4.5, 4.2), rel(SO_, .35, -.3, 0, 4.8), linse=33, blende=1.6)
@@ -89,7 +89,7 @@ def s905(z):
     def pose(t):
         p['klasse'].pose(t, .5); lebe(f, t, rumpf=(.05, 0, .05)); greif(f, 'R', kopfort(f) + Vector((-.45, .25, .62)) + Vector((.08 * S(t * 9), 0, 0))); schau(f, FI + Vector((6 * S(t * 1.6), -6, 3)), .7, neigen=.15); f.mimik(bl(f, t, 'weit'), 'welle'); O_ = M_ + Vector((0, 0, 0)); lebe(m, t, wind=.15); v = .05 * S(t * 2.2)
         for s_, x in (('R', -.42), ('L', .42)): greif(m, s_, rel(M_, .15, x, -1.25, 3.05 + v)); m.hand_offen(s_, True)
-        schau(m, rel(M_, .15, 0, -1.3, 2.6), .9); m.mimik(bl(m, t, 'angst'), 'klein'); lebe(l, t, **{**P['jubel'], **{k_: P['sitzt'][k_] for k_ in ('beinR', 'beinL', 'knieR', 'knieL')}}); l.mimik('froh', 'grins'); lebe(k, t); k.mimik('genervt', 'strich')
+        schau(m, rel(M_, .15, 0, -1.3, 2.6), .9); m.mimik(bl(m, t, 'angst'), 'klein'); getragen(l, t); lebe(k, t); k.mimik('genervt', 'strich')
     FO = FI + Vector((-3.6, 2.2, 0)); z.cam(0, rel(FO, .5, .9, -4.4, 2.7), rel(FO, .5, 0, 0, 2.6), rel(FO, .5, .6, -3.8, 2.7), rel(FO, .5, 0, 0, 2.65), linse=36, blende=1.2)
     z.cam(a, rel(M_, .15, 1.7, -4.9, 4.9), rel(M_, .15, 0, -.3, 3.9), rel(M_, .15, 1.2, -4.2, 5.0), rel(M_, .15, 0, -.4, 3.9), linse=36, blende=1.2); return pose
 
@@ -99,9 +99,16 @@ def s906(z):
     p = platz(nah=True, portal=False); l, m, f, k = vier(z); d = -.95; grund(k, ort=KA, drehung=d, **P['taschen']); a = z.bei('ihre') - .1; licht3(KA + Vector((0, 0, 4.4)), .55, d, abstand=8, kalt=(.5, .7, 1)); grund(l, ort=LE + Vector((0, 0, 5)), drehung=0, **P['sitzt']); grund(m, ort=MI + Vector((3.6, 1.8, 0)), drehung=.15, **P['locker'])
 
     def pose(t):
-        p['klasse'].pose(t, .5); lebe(k, t, wind=.22); schau(k, LE + Vector((0, 0, 7)), .75); k.mimik(bl(k, t, 'genervt' if t < a else 'ernst'), z.mund(t, ruhig=True)); lebe(l, t, **{**P['jubel'], **{k_: P['sitzt'][k_] for k_ in ('beinR', 'beinL', 'knieR', 'knieL')}}); l.mimik('froh', 'grins'); lebe(m, t); m.mimik('angst', 'strich'); lebe(f, t); f.mimik('weit', 'klein')
+        p['klasse'].pose(t, .5); lebe(k, t, wind=.22); schau(k, LE + Vector((0, 0, 7)), .75); k.mimik(bl(k, t, 'genervt' if t < a else 'ernst'), z.mund(t, ruhig=True)); getragen(l, t); lebe(m, t); m.mimik('angst', 'strich'); lebe(f, t); f.mimik('weit', 'klein')
     z.cam(0, KA + Vector((4.0, 5.4, 5.3)), KA + Vector((-12.4, -5.0, 6.0)), KA + Vector((3.5, 4.7, 5.2)), KA + Vector((-12.4, -5.0, 6.0)), linse=27, blende=2.4, fokus=KA + Vector((0, 0, 4.7)))
     z.cam(a, rel(KA, d, -1.4, -5.0, 4.5), rel(KA, d, 0, 0, 4.6), rel(KA, d, -1.0, -4.0, 4.6), rel(KA, d, 0, 0, 4.66), linse=42, blende=1.0); return pose
+
+
+def getragen(l, t):
+    """Leon jubelnd auf den Schultern der anderen, Arme weit außen, damit das Gesicht frei bleibt."""
+    lebe(l, t, **{k_: P['sitzt'][k_] for k_ in ('beinR', 'beinL', 'knieR', 'knieL', 'huefte')}); K_ = kopfort(l); w = .25 * S(t * 7)
+    for s_, x in (('R', -2.3), ('L', 2.3)): greif(l, s_, K_ + Vector((x, -.3, .75 + w * (1 if x > 0 else -1)))); l.hand_offen(s_, True)
+    l.mimik('froh', 'grins')
 
 
 def erinnerung(v):
@@ -121,7 +128,7 @@ def s907(z):
     def pose(t):
         p['klasse'].pose(t, .5); er(t, t - b + .1); lebe(m, t, wind=.15 + .5 * (t > b)); x = weich(t, a * .55, a + .25); pu = misch(tuple(tasche + Vector((0, 0, -.1 * S(t * 9) * (1 - x)))), tuple(rel(M_, d, .30, -1.35, 3.45)), x); greif(m, 'L', pu); m.hand_offen('L', t > a * .8); H_ = handort(m, 'L')
         sp.location = H_ + Vector((-.05, -.42, .22)); sp.rotation_euler = (1.2, t * .6, .5); sp.scale = (.95 * (t > a * .7) + .001,) * 3; gl.location = H_ + Vector((0, -.3, .7)); gl.data.energy = 26 * weich(t, a + .2, b)
-        schau(m, H_, .9 if t < c else .9 * (1 - weich(t, c + .1, c + .6))); m.mimik('offen' if t < a + .3 else 'weit' if t < b else 'schock', 'strich' if t < a + .3 else 'klein'); lebe(l, t, **{**P['jubel'], **{k_: P['sitzt'][k_] for k_ in ('beinR', 'beinL', 'knieR', 'knieL')}}); l.mimik('froh', 'grins')
+        schau(m, H_, .9 if t < c else .9 * (1 - weich(t, c + .1, c + .6))); m.mimik('offen' if t < a + .3 else 'weit' if t < b else 'schock', 'strich' if t < a + .3 else 'klein'); getragen(l, t)
     z.cam(0, rel(M_, d, 2.3, -4.6, 3.6), rel(M_, d, .3, -.3, 2.9), rel(M_, d, 1.9, -3.9, 3.6), rel(M_, d, .3, -.4, 3.0), linse=38, blende=1.4)
     z.cam(a, rel(M_, d, 1.35, -4.1, 5.0), rel(M_, d, .30, -1.3, 3.60), rel(M_, d, 1.1, -3.5, 4.7), rel(M_, d, .30, -1.3, 3.62), linse=44, blende=.9)
     z.cam(b, V + Vector((-10.5, -6, 3.6)), V + Vector((.4, 3.4, 6.5)), V + Vector((-8.8, -4.9, 4.0)), V + Vector((0, 2.4, 6.2)), linse=23)
@@ -134,14 +141,17 @@ def s908(z):
 
     def pose(t):
         p['klasse'].pose(t, .5); x = weich(t, 0, .9); grund(m, ort=M_, drehung=misch(.15, d1, x)); lebe(m, t, wind=.35); greif(m, 'L', rel(M_, m.grund['drehung'], .35, -1.0, 2.9)); sp.location = handort(m, 'L') + Vector((0, 0, .3)); schau(m, kopfort(k), .9 * x); m.mimik(bl(m, t, 'ernst'), z.mund(t, ruhig=True))
-        lebe(k, t, wind=.25); y = weich(t, a + .35, a + .8); schau(k, kopfort(m), .8 * (1 - y)); k.kopf.rotation_euler.z += .75 * y; k.mimik('ernst' if t < a + .35 else 'genervt', 'strich'); lebe(l, t, **{**P['jubel'], **{k_: P['sitzt'][k_] for k_ in ('beinR', 'beinL', 'knieR', 'knieL')}}); l.mimik('froh', 'grins')
+        lebe(k, t, wind=.25); y = weich(t, a + .35, a + .8); schau(k, kopfort(m), .8 * (1 - y)); k.kopf.rotation_euler.z += .75 * y; k.mimik('ernst' if t < a + .35 else 'genervt', 'strich'); getragen(l, t)
     z.cam(0, rel(M_, d1, -1.9, -5.2, 4.3), rel(M_, d1, 0, 0, 4.1), rel(M_, d1, -1.1, -3.9, 4.5), rel(M_, d1, 0, 0, 4.42), linse=40, blende=1.0)
-    z.cam(a, rel(M_, d1, -1.4, 3.2, 5.0), KO + Vector((0, 0, 4.2)), rel(M_, d1, -1.3, 1.6, 4.9), KO + Vector((0, 0, 4.4)), linse=42, blende=1.6, fokus=KO + Vector((0, 0, 4.6))); return pose
+    z.cam(a, rel(M_, d1, -1.75, 1.7, 5.0), KO + Vector((0, 0, 4.2)), rel(M_, d1, -1.65, 1.1, 4.95), KO + Vector((0, 0, 4.4)), linse=42, blende=1.6, fokus=KO + Vector((0, 0, 4.6))); return pose
 
 
 # ------------------------------------------------------------ Götter
-def raum():
-    h = W.himmelsraum(); W.DUNST; h['alle'] = []
+GOLD = dict(saettigung=1.28, kontrast=1.09, gluehen=.45)      # kräftigere Farben im Götterraum
+
+
+def raum(z):
+    h = W.himmelsraum(); z.nachher = lambda t: dict(GOLD)
     def pose(t, offen=None, kopf=None):
         """offen = {nr: 0..1} Augen, kopf = {nr: (x, y, z)}"""
         for i, (g, o, d) in enumerate(h['goetter']):
@@ -155,7 +165,7 @@ def gk(h, i, x, y, z_): _, o, d = h['goetter'][i]; return rel(o, d, x, y, z_)   
 
 @szene(909)
 def s909(z):
-    h = raum(); a = z.d * .42; z.nachher = lambda t: dict(blitz=max(0, 1 - t * 1.6) * .85 + .55 * weich(t, a - .25, a) * (1 - raus(t, a, a + .5)))
+    h = raum(z); a = z.d * .42; z.nachher = lambda t: dict(GOLD, blitz=max(0, 1 - t * 1.6) * .85 + .55 * weich(t, a - .25, a) * (1 - raus(t, a, a + .5)))
     def pose(t): h['pose'](t, {i: 0. for i in range(11)})
     z.cam(0, (60, -300, 4), (0, 0, 4), (22, -170, 16), (0, 0, 16), linse=30, kurve='rein')
     z.cam(a, (0, -92, 92), (0, 6, 0), (0, -44, 48), (0, 20, 6), linse=24, kurve='raus'); return pose
@@ -163,7 +173,7 @@ def s909(z):
 
 @szene(910)
 def s910(z):
-    h = raum(); a = z.bei('erwacht') - .55; licht('AREA', gk(h, 0, 14, -26, 30), 16000, (1, .80, .50), 12, ziel=gk(h, 0, 0, 0, 16))
+    h = raum(z); a = z.bei('erwacht') - .55; licht('AREA', gk(h, 0, 14, -26, 30), 8500, (1, .80, .50), 12, ziel=gk(h, 0, 0, 0, 16))
     def pose(t): x = weich(t, a, a + .45); h['pose'](t, {**{i: 0. for i in range(11)}, 0: x}, {0: (.34 * (1 - x), 0, .0)})
     z.cam(0, (-3, -16, 5), (14, 46, 17), (-1, -8, 6), (14, 46, 18), linse=27)
     z.cam(a - .25, gk(h, 0, 4.5, -19, 15.5), gk(h, 0, 0, 0, 16.6), gk(h, 0, 3, -15, 16), gk(h, 0, 0, 0, 17.0), linse=42); return pose
@@ -171,7 +181,7 @@ def s910(z):
 
 @szene(911)
 def s911(z):
-    h = raum(); a = z.bei('töten') - .2; licht('AREA', gk(h, 1, -14, -24, 30), 15000, (.62, .80, 1), 12, ziel=gk(h, 1, 0, 0, 16))
+    h = raum(z); a = z.bei('töten') - .2; licht('AREA', gk(h, 1, -14, -24, 30), 15000, (.62, .80, 1), 12, ziel=gk(h, 1, 0, 0, 16))
     def pose(t): x = weich(t, .05, .6); h['pose'](t, {**{i: 0. for i in range(2, 11)}, 0: 1, 1: x}, {1: (.05, 0, .55 * weich(t, .2, .9))})
     z.cam(0, gk(h, 1, -6, -24, 12.5), gk(h, 1, 0, 0, 15.5), gk(h, 1, -5, -21, 13), gk(h, 1, 0, 0, 16), linse=34)
     z.cam(a, gk(h, 1, 1.5, -14, 15.8), gk(h, 1, 0, 0, 16.9), gk(h, 1, 1.0, -12, 16), gk(h, 1, 0, 0, 17.0), linse=44); return pose
@@ -179,7 +189,7 @@ def s911(z):
 
 @szene(912)
 def s912(z):
-    h = raum(); a, b = z.s[1] - .05, z.bei('wer') - .15; licht('AREA', gk(h, 0, 14, -26, 30), 16000, (1, .80, .50), 12, ziel=gk(h, 0, 0, 0, 16))
+    h = raum(z); a, b = z.s[1] - .05, z.bei('wer') - .15; licht('AREA', gk(h, 0, 14, -26, 30), 8500, (1, .80, .50), 12, ziel=gk(h, 0, 0, 0, 16))
     def pose(t): x = .55 if t < a else 1.; q = z.laut(t); h['pose'](t, {0: x, **{i: weich(t, a + .25 * (i % 5), a + .4 + .25 * (i % 5)) for i in range(2, 11)}}, {0: (-.05 * q, 0, -.22 * weich(t, a, a + .9)), **{i: (.05, 0, .25 * S(i)) for i in range(1, 11)}})
     z.cam(0, gk(h, 0, -2.5, -13, 16.5), gk(h, 0, 0, 0, 17), gk(h, 0, -2.2, -12, 16.5), gk(h, 0, 0, 0, 17), linse=44)
     z.cam(a, 0, 0, linse=24, bahn=bogen((0, 6, 0), 46, -.55, .15, 15, 19, ziel=(0, 20, 10)))
@@ -188,15 +198,15 @@ def s912(z):
 
 @szene(913)
 def s913(z):
-    h = raum(); a = z.sprich + .05; licht('AREA', gk(h, 5, 14, -24, 30), 15000, (1, .74, .45), 12, ziel=gk(h, 5, 0, 0, 16)); licht('AREA', gk(h, 5, -12, -20, 10), 5000, (.55, .72, 1), 10, ziel=gk(h, 5, 0, 0, 14))
+    h = raum(z); a = z.sprich + .05; licht('AREA', gk(h, 5, 14, -24, 30), 15000, (1, .74, .45), 12, ziel=gk(h, 5, 0, 0, 16)); licht('AREA', gk(h, 5, -12, -20, 10), 5000, (.55, .72, 1), 10, ziel=gk(h, 5, 0, 0, 14))
     def pose(t): h['pose'](t, None, {5: (.22 - .15 * weich(t, .2, .9), 0, .10 * S(t * 1.4))}); g = h['goetter'][5][0]; g.unterarm['R'].rotation_euler.x -= .18 * weich(t, .3, .6)
     z.cam(0, gk(h, 5, 5, -19, 9.5), gk(h, 5, 0, 0, 15), gk(h, 5, 3.6, -15.5, 12.5), gk(h, 5, 0, 0, 16.2), linse=36); return pose
 
 
 @szene(914)
 def s914(z):
-    h = raum(); a = z.bei('Götter') - .25; licht('AREA', gk(h, 0, 14, -26, 30), 16000, (1, .80, .50), 12, ziel=gk(h, 0, 0, 0, 16))
-    def pose(t): h['pose'](t, None, {0: (.08, 0, -1.0 * weich(t, .1, .9))})
+    h = raum(z); a = z.bei('Götter') - .25; licht('AREA', gk(h, 0, 14, -26, 30), 8500, (1, .80, .50), 12, ziel=gk(h, 0, 0, 0, 16))
+    def pose(t): h['pose'](t, None, {0: (.08, 0, -.60 * weich(t, .1, .9))})
     z.cam(0, gk(h, 0, 5, -16, 15), gk(h, 0, 0, 0, 16.6), gk(h, 0, 4.2, -14, 15.5), gk(h, 0, 0, 0, 16.8), linse=40)
     z.cam(a, (36, 22, 23), (1, 50, 15), (32, 20, 22), (0, 50, 16), linse=32); return pose
 
@@ -209,7 +219,7 @@ def ketten_los(h, x, t=0.):
 
 @szene(915)
 def s915(z):
-    h = raum(); a, b = z.d * .36, z.d * .58; T = h['thron12']; q = 4.2; I = Vector((0, 50 + 1.28 * q, T.z + 3.55 * q)); li = licht('AREA', I + Vector((0, -7, 3)), 0, (.72, .86, 1), 5, ziel=I); licht('AREA', (-16, 26, 26), 9000, (.80, .88, 1), 8, ziel=(0, 50, 14)); E_ = E.Teilchen((0, 50 - 1.5 * q, T.z + 3.1 * q), 34, b - .25, 7, 'brocken', groesse=.16, richtung=(0, -1, .3), mats=[mat('Kette', (.014, .013, .018), rau=.35, metall=.9)])
+    h = raum(z); a, b = z.d * .36, z.d * .58; T = h['thron12']; q = 4.2; I = Vector((0, 50 + 1.28 * q, T.z + 3.55 * q)); li = licht('AREA', I + Vector((0, -7, 3)), 0, (.72, .86, 1), 5, ziel=I); licht('AREA', (-16, 26, 26), 9000, (.80, .88, 1), 8, ziel=(0, 50, 14)); E_ = E.Teilchen((0, 50 - 1.5 * q, T.z + 3.1 * q), 34, b - .25, 7, 'brocken', groesse=.16, richtung=(0, -1, .3), mats=[mat('Kette', (.014, .013, .018), rau=.35, metall=.9)])
 
     def pose(t):
         h['pose'](t, None, {0: (.08, 0, -1.0), 10: (.08, 0, 1.0)}); h['riss'].pose(raus(t, a + .35, b)); x = weich(t, b - .15, b + .8); ketten_los(h, x, t); E_.pose(t); y = weich(t, b + .3, b + 1.1); h['inschrift_hell'](1.9 * y); li.data.energy = 900 * y; h['riss'].wurzel.hide_render = t > b
@@ -221,7 +231,7 @@ def s915(z):
 
 @szene(916)
 def s916(z):
-    h = raum(); q = 4.2; T = h['thron12']; I = Vector((0, 50 + 1.28 * q, T.z + 3.55 * q)); rnd = random.Random(4); ke = h['ketten'][2]; ab = .22; licht('AREA', I + Vector((0, -7, 3)), 900, (.72, .86, 1), 5, ziel=I); V = [(o.location.copy(), Vector((rnd.uniform(-5, 5), rnd.uniform(-26, -9), rnd.uniform(-2, 6))), Vector([rnd.uniform(-6, 6) for _ in range(3)])) for o in ke.o]; zu_ = z.d * .62; dr = E.druckring((0, 50 - 1.6 * q, T.z + 3.1 * q), ab, 14, .5, (.75, .88, 1), 2, (0, 0, 0)); z.nachher = lambda t: dict(blitz=.9 * max(0, 1 - abs(t - ab - .02) * 9), schwarz=1. if t >= zu_ else 0.)
+    h = raum(z); q = 4.2; T = h['thron12']; I = Vector((0, 50 + 1.28 * q, T.z + 3.55 * q)); rnd = random.Random(4); ke = h['ketten'][2]; ab = .22; licht('AREA', I + Vector((0, -7, 3)), 900, (.72, .86, 1), 5, ziel=I); V = [(o.location.copy(), Vector((rnd.uniform(-5, 5), rnd.uniform(-26, -9), rnd.uniform(-2, 6))), Vector([rnd.uniform(-6, 6) for _ in range(3)])) for o in ke.o]; zu_ = z.d * .62; dr = E.druckring((0, 50 - 1.6 * q, T.z + 3.1 * q), ab, 14, .5, (.75, .88, 1), 2, (0, 0, 0)); z.nachher = lambda t: dict(GOLD, blitz=.9 * max(0, 1 - abs(t - ab - .02) * 9), schwarz=1. if t >= zu_ else 0.)
 
     def pose(t):
         h['pose'](t); h['inschrift_hell'](1.9); x = 1.; ketten_los(h, x, t); dr(t); u = max(0, t - ab)

@@ -1,6 +1,7 @@
 """Szene 8: Die verbotene Wahrheit (801–816)."""
 from szenen.werkzeug import *
 from szenen.k06 import rotaugen, MI, FI, LW, BEWUSSTLOS, krater, kinderlicht, malzlicht, mixp, gesicht
+from szenen.k07 import verstreut, nachriss       # gleicher Saal wie am Ende von Szene 7
 from engine.basis import verschmelzen
 
 V = Vector
@@ -12,10 +13,10 @@ GEFESSELT = {**P['kniet'], 'armR': (.10, .30, .2), 'ellR': .55, 'armL': (.10, -.
 
 class Halle:
     """Thronsaal nach dem Kampf: verstreute Schwerter, feine weiße Risse, Malzar ohne Krone kniet vor Kael, hinten Mira und Finn."""
-    def __init__(s, z, hinten=True, staub_=False, ketten=False, n=260, mst=.62, kst=.8, leon_=False, rot=False):
-        s.z = z; s.s = W.thronsaal(n); sm = s.s['schwerter']; sm.pose(0, 1, 1, V((0, -42, 4.5)), 3., 15.); sm.fallen(5); [setattr(q[0], 'hide_render', True) for q in sm.o if (q[0].location.y > -30.5 and abs(q[0].location.x) < 13) or min((q[0].location - MI).length, (q[0].location - FI).length) < 3.3]; s.m = rotaugen(Malzar(krone=False)); grund(s.m, ort=MA_, drehung=0, **KNIET); s.k = kael(); grund(s.k, ort=KA, drehung=pi, **P['locker'])
+    def __init__(s, z, hinten=True, staub_=False, ketten=False, n=500, mst=.62, kst=.8, leon_=False, rot=False):
+        s.z = z; s.s = W.thronsaal(n); sm = s.s['schwerter']; verstreut(sm); [setattr(q[0], 'hide_render', True) for q in sm.o if q[0].location.z < -.3 and abs(q[0].location.x) < 15 and q[0].location.y > -42]; s.m = rotaugen(Malzar(krone=False)); grund(s.m, ort=MA_, drehung=0, **KNIET); s.k = kael(); grund(s.k, ort=KA, drehung=pi, **P['locker'])
         s.ml = malzlicht(MA_ + V((0, 0, 8)), 0, mst, 14); s.kl = kinderlicht(KA, pi, kst, 4.3); s.kle = [l.data.energy for l in s.kl]; s.mle = [l.data.energy for l in s.ml]
-        s.risse = [Risse(o, g, n=5, saat=i + 2, st=1.1, dick=.014, dreh=(0, 0, w)) for i, (o, g, w) in enumerate((((-13, -4, 16), 8, .2), ((14, -12, 21), 9, -.4), ((-16, -34, 12), 7, .9), ((9, -50, 17), 8, .3), ((19, -30, 9), 6, 1.2)))]; [r.pose(1) for r in s.risse]
+        s.risse = nachriss(1.)
         s.hint = []
         if hinten:
             a, b = mira(), finn(); grund(a, ort=MI, drehung=pi, **P['locker']); grund(b, ort=FI, drehung=pi, **P['kniet']); rucksack(None, MI + V((1.9, .2, .1)), (.78, .78, .82), .95, (0, 0, .4)); s.hint = [a, b]; kinderlicht(MI, pi, .45); kinderlicht(FI, pi, .4, 2.6)
@@ -109,7 +110,7 @@ def vision_regen(O):
     with Ort(O):
         kasten('VBod', (90, 90, 1), 0, ort=(0, 10, -.5), mats=[mat('VBod', (.05, .035, .04), rau=.6)]); pu = Publikum([(-13 + 2.5 * i + .7 * (j % 2), 2.9 * j, 0, 0) for i in range(11) for j in range(6)], ('staunt', 'jubelt', 'steht'), 9, 5); tr = [(walze('VTr', .035, 2.4, r2=.0, n=6, mats=[leuchtmat('VTr', GOLD, 2.6)]), (i * 7.3) % 30 - 15, (i * 4.7) % 20 - 2, (i * .377) % 1) for i in range(130)]
         for i in range(5): K.strahl('vis', (-12 + 6 * i, 14, 30), (-14 + 7 * i, 6, 0), 1.0, 3.6, GOLD, .22)
-        licht('AREA', (0, -6, 24), 17000, GOLD, 14, ziel=(0, 7, 2)); licht('AREA', (0, 34, 14), 9000, (1, .5, .25), 16, ziel=(0, 6, 3))
+        licht('AREA', (0, -6, 24), 9000, GOLD, 14, ziel=(0, 7, 2)); licht('AREA', (0, 34, 14), 9000, (1, .5, .25), 16, ziel=(0, 6, 3))
     o0 = V(O)
     def pose(t, x):
         pu.pose(t, .12); [setattr(g, 'location', g.location + o0) for g in pu.g]
@@ -283,7 +284,7 @@ def s813(z):
         for o, p in so: u = rampe(t, c - .55 + .08 * so.index((o, p)), c + .05); o.scale = (max(.001, 1 - u),) * 3
     z.nachher = lambda t: dict(saettigung=.9, toenung=((1, .25, .2), .05))
     z.cam(0, rel(KA, pi, 2.2, 1.6, 5.3), (-.5, -16.0, 7.4), rel(KA, pi, 2.0, 1.1, 5.3), (-.5, -16.0, 7.5), linse=27, blende=3)
-    z.cam(a, rel(KA, pi, -2.6, -4.7, 4.7), rel(KA, pi, -.2, 0, 4.6), rel(KA, pi, -2.4, -4.3, 4.7), rel(KA, pi, -.2, 0, 4.6), linse=29, blende=1.6)
+    z.cam(a, rel(KA, pi, -2.4, -3.9, 4.7), rel(KA, pi, -.2, 0, 4.6), rel(KA, pi, -2.2, -3.6, 4.7), rel(KA, pi, -.2, 0, 4.6), linse=27, blende=1.6)
     z.cam(b, (-8.2, -21.4, 5.6), (-.9, -20.8, 5.6), (-7.4, -21.3, 5.6), (-.9, -20.8, 5.6), linse=33, blende=2.4); return pose
 
 
@@ -303,12 +304,12 @@ SCH = MI + V((-2.1, .95, 0))                                 # hier bleibt der S
 def s815(z):
     h = Halle(z, staub_=True, ketten=False, rot=False); d = z.d; a, b = d * .27, d * .48; sp = splitter_krone(None, (0, 0, 0), 2.0); ga = licht('POINT', (0, 0, -90), 26, (.70, .22, 1), .2); mi = h.hint[0]; w1, w2, w3 = b + .50, b + .98, b + 1.26; bo = kinderlicht(SCH, pi, .35, .6, 5)
     def hoch(t):        # fällt, springt zweimal
-        if t < w1: return max(0, 1 - ((t - b) / (w1 - b)) ** 2) * 5.0
+        if t < w1: return max(0, 1 - ((t - b) / (w1 - b)) ** 2) * 3.4
         for u, v, g in ((w1, w2, 1.25), (w2, w3, .36)):
             if t < v: q = (t - u) / (v - u); return 4 * g * q * (1 - q)
         return 0.
     def pose(t):
-        x = .10 * rampe(t, 0, a * .6) + .46 * rampe(t, a * .5, a + .6); h.pose(t, .05, 1.4 * (1 - weich(t, a * .55, a * .95)), staub_=.52 + x, alarm=0, m_={**GEFESSELT, 'rumpf': (.20, 0, 0), 'kopf': (-.26, .06, 0)}, dunkel=.9); schau(h.k, (0, -15, misch(8, 22, weich(t, a - .2, b))), .9); h.k.mimik('weit', 'klein'); q = rampe(t, b, w3 + .25); ru = (1 - q) ** 2; p = SCH + V((1.6 * (1 - q) ** 1.4 * -1, 4.6 * (1 - q) ** 1.4, .12 + hoch(t) if t >= b else -90)); sp.location = p; sp.rotation_euler = (pi / 2 * 1 + 9 * ru, 7 * ru, .7 + 5 * ru); ga.location = p + V((0, -.25, .35))
+        x = .10 * rampe(t, 0, a * .6) + .46 * rampe(t, a * .5, a + .6); h.pose(t, .05, 1.4 * (1 - weich(t, a * .55, a * .95)), staub_=.52 + x, alarm=0, m_={**GEFESSELT, 'rumpf': (.20, 0, 0), 'kopf': (-.26, .06, 0)}, dunkel=.9); schau(h.k, (0, -15, misch(8, 22, weich(t, a - .2, b))), .9); h.k.mimik('weit', 'klein'); q = rampe(t, b, w3 + .25); ru = (1 - q) ** 2; p = SCH + V((-.8 * (1 - q) ** 1.4, 1.7 * (1 - q) ** 1.4, .12 + hoch(t) if t >= b else -90)); sp.location = p; sp.rotation_euler = (pi / 2 * 1 + 9 * ru, 7 * ru, .7 + 5 * ru); ga.location = p + V((0, -.25, .35))
         lebe(mi, t, 0); mi.mimik('weit', 'o'); schau(mi, SCH if t > w1 else MA_ + V((0, 0, 8)), .8)
     z.cam(0, (-2.9, -21.6, 6.8), (.0, -14.8, 9.0), (-2.5, -20.8, 7.0), (.0, -14.8, 9.6), linse=31, blende=3, w=.5)
     z.cam(a, (3.0, -32.6, 2.4), (.0, -16.5, 8.6), (2.8, -31.6, 2.4), (.0, -16.5, 10.6), linse=23, w=.5)
@@ -317,7 +318,7 @@ def s815(z):
 
 @szene(816)
 def s816(z):
-    h = Halle(z, leon_=True, n=420, kst=.9); b = z.sprich * .62
+    h = Halle(z, leon_=True, n=650, kst=.9); b = z.sprich * .62
     def pose(t): h.pose(t, 0, 1); h.m.wurzel.location = (0, 0, -90); schau(h.k, (0, -13, 2.2 + 5 * weich(t, .2, 1.4)), .8); h.k.mimik(bl(h.k, t + .3, 'ernst'), z.mund(t, ruhig=True))
     z.nachher = lambda t: dict(saettigung=.85)
     z.cam(0, *gesicht(KA, pi, 1.2, 5.0), *gesicht(KA, pi, 1.0, 4.6), linse=36, blende=1.5, w=.4)
