@@ -294,6 +294,10 @@ def knuspern(s=.9, saat=0):
     def biss(i):
         d = .16; x = koerner(d, 300, moden(.02, ((r.uniform(1500, 2300), .0022, 1), (r.uniform(2900, 4200), .0014, .9), (r.uniform(600, 900), .003, .8)), .0001), 'kb', saat, i, huell=np.exp(-zeit(d) / (.05 if i == 0 else .032))); return (x + stereo(band(rausch(d, 'kc', saat, i), 900, 5200) * np.exp(-zeit(d) / .014) * .45)) * (1, .5, .42, .3, .22)[i]
     return sanft(folge(s, z, biss), .0005, .05)
+def chip_faellt(s=.9):
+    """110: ein einzelner Chip fällt aufs Autoblech, das leiseste Geräusch des Films."""
+    return folge(s, (0, .17, .27, .33), lambda i: (moden(.3, ((610, .035, .8), (1430, .022, .6), (3050, .008, 1), (5200, .004, .6)), .0002) + .12 * hoch(rausch(.3, 'cf', i), 2500) * np.exp(-zeit(.3) / .004)) * (1, .42, .22, .12)[i])
+def buchstabe(s=1.6, tief_=1.): return sanft(stoss(120 * tief_, 38 * tief_, s, .25, .03) * 1.3 + tief(rausch(s, 'bu2'), 900) * np.exp(-zeit(s) / .03) + .25 * moden(s, ((392 * tief_, .2, 1), (554 * tief_, .16, .8), (1170 * tief_, .06, .4))), .0008, .4)
 def kauen(s=1.6, saat=0): return tief(folge(s, np.arange(0, s - .2, .31), lambda i: koerner(.14, 150, moden(.02, ((1100, .003, 1), (2100, .002, .6)), .0002), 'ka', saat, i, huell=np.exp(-zeit(.14) / .04))), 2600)
 def strahl(s=4.):
     """Energiestrahl: tiefes Dröhnen, zerrissenes Rauschen, singende Obertöne."""

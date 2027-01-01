@@ -39,7 +39,7 @@ def stuecke(u):
     s.n('g', s.beat(108, 0), 4, 49, 110); s.n('tr', 0, s.beats, (74, 75, 81), 80); s.schwellen('tr', (0, .2), (s.beats, 1)); s.schwellen('c', (0, .6), (s.beats, 1))
 
     s = st('nur_rang_f', (110, plan.NACH_110), (113, 0), 70, lufs=-28, hall=.3, raum='zimmer'); viele(s, ('z', 'zupf', 104, .1), ('c', 'celesta', 92, -.2))
-    s.null_am('z', 110, plan.NACH_110, .2, (62, 57, 53), .42, 78, .6); s.akzent('z', 112, 'ende', .28, 50, .2, 72)
+    s.null_am('z', 110, 'bis', -.15, (62, 57, 53), .42, 78, .6); s.akzent('z', 112, 'ende', .28, 50, .2, 72)
 
     s = st('drei_tage_zuvor', (113, 0), (201, 0), 72, lufs=-22, hall=.5, raum='weite', klang_aus=3); viele(s, ('p', 'pauke', 112, 0), ('s', 'streicher', 96, -.1), ('k', 'kontrabass', 110, .1), ('h', 'horn', 100, -.2), ('c', 'celesta', 84, .3))
     a = plan.TITEL_113; s.akzent('p', 113, a, 0, (26, 38), 2, 116); s.akzent('s', 113, a, 0, (50, 57, 62), 2.2, 76); s.akzent('k', 113, a, 0, (26, 38), 2.2, 96); s.null_am('h', 113, a, .1, (62, 57, 53), .45, 88, 1.); s.null_am('c', 113, a, .1, (86, 81, 77), .45, 62, 1.5)
@@ -186,12 +186,12 @@ def stuecke(u):
 
     s = st('ein_schueler', (706, 0), (706, 'bis'), 104, lufs=-27, hall=.2, raum='zimmer', hart=True, genau=True); s.spur('b', 'ebass', 112, 0); s.groove('b', ['Dm7'], vel=80); s.pause(706, 's1', -.35, (706, 's1', .0))
 
-    s = st('tausend_schwerter', (707, 0), (710, plan.ABLEHNEN_ENDE), 146, lufs=-18, hall=.4, raum='weite', hart=True); h = 'Dm Dm B C Gm Gm Es A'.split(); viele(s, ('c', 'chor', 114, 0), ('o', 'streicher', 102, -.25), ('k', 'kontrabass', 116, .1), ('b', 'blech', 106, .2), ('p', 'posaune', 104, .3), ('tk', 'taiko', 120, 0), ('g', 'schlag', 92, 0), ('or', 'orgel', 96, 0), ('h', 'horn', 108, -.3))
+    s = st('tausend_schwerter', (707, 0), (710, plan.STEHT_710), 146, lufs=-18, hall=.4, raum='weite', hart=True); h = 'Dm Dm B C Gm Gm Es A'.split(); viele(s, ('c', 'chor', 114, 0), ('o', 'streicher', 102, -.25), ('k', 'kontrabass', 116, .1), ('b', 'blech', 106, .2), ('p', 'posaune', 104, .3), ('tk', 'taiko', 120, 0), ('g', 'schlag', 92, 0), ('or', 'orgel', 96, 0), ('h', 'horn', 108, -.3))
     s.flaeche('c', h, 66, 90); s.flaeche('or', h, 57, 76); treiben(s, 'o', h, 60, vel=90, schritt=.25); s.bass('k', h, 2, VOLL, 98); trommeln(s, 'tk', 40, vel=110, muster=(0, .75, 1.5, 2, 2.75, 3.5)); s.schwellen('c', (0, .3), (s.beat(708), 1), (s.beats, 1)); [s.n('g', s.beat(*x), 4, 49, 108) for x in ((708, 0), (709, 0))]; s.null('h', s.beat(707, ('teil', .3)), okt=4, schritt=1.5, vel=104); s.null('p', s.beat(709) + .5, okt=3, schritt=1.5, vel=110)
 
     s = st('weggeschoben', (711, plan.TING_711, .35), (713, 0), 104, lufs=-27, hall=.16, raum='zimmer', hart=True, genau=True); s.spur('b', 'ebass', 112, 0); s.groove('b', ['Dm7', 'Dm7'], vel=82); s.pause(712, 0, -.1, (712, 'bis', 1))
 
-    s = st('vernichten', (713, 0), (714, plan.ABLEHNEN_ENDE), 132, lufs=-19, hall=.46, raum='weite', hart=True); h = 'Dm Es Fm Ges G As'.replace('Ges', 'Gesm').replace('G ', 'Gm ').split(); viele(s, ('o', 'orgel', 112, 0), ('u', 'chor', 112, 0), ('s', 'streicher', 100, -.2), ('k', 'kontrabass', 116, .1), ('tk', 'taiko', 112, 0), ('b', 'blech', 100, .2)); s.flaeche('o', h, 58, 88); s.flaeche('u', h, 65, 88); treiben(s, 's', h, 62, vel=88, schritt=.25); s.bass('k', h, 2, VOLL, 96); trommeln(s, 'tk', 40, vel=104); s.flaeche('b', h, 58, 80); [s.schwellen(x, (0, .45), (s.beats, 1)) for x in ('o', 'u', 'b')]
+    s = st('vernichten', (713, 0), (714, plan.WEG_714), 132, lufs=-19, hall=.46, raum='weite', hart=True); h = 'Dm Es Fm Ges G As'.replace('Ges', 'Gesm').replace('G ', 'Gm ').split(); viele(s, ('o', 'orgel', 112, 0), ('u', 'chor', 112, 0), ('s', 'streicher', 100, -.2), ('k', 'kontrabass', 116, .1), ('tk', 'taiko', 112, 0), ('b', 'blech', 100, .2)); s.flaeche('o', h, 58, 88); s.flaeche('u', h, 65, 88); treiben(s, 's', h, 62, vel=88, schritt=.25); s.bass('k', h, 2, VOLL, 96); trommeln(s, 'tk', 40, vel=104); s.flaeche('b', h, 58, 80); [s.schwellen(x, (0, .45), (s.beats, 1)) for x in ('o', 'u', 'b')]
 
     s = st('auf_den_knien', (715, plan.NACH_715), (716, 0), 60, lufs=-30, hall=.5, raum='weite'); s.spur('c', 'celesta', 100, .1); s.null_am('c', 715, plan.NACH_715, .1, (86, 81, 77), .38, 66, 2.)
 
@@ -215,8 +215,8 @@ def stuecke(u):
 
     def ketten(s, ab=0, v=1.):
         h = 'Dm Dm Es Es Dm Dm Fm A'.split(); viele(s, ('o', 'streicher', 102, -.2), ('k', 'kontrabass', 114, .1), ('b', 'blech', 104, .2), ('u', 'chor', 104, 0), ('tk', 'taiko', 114, 0), ('t', 'tremolo', 88, .3)); treiben(s, 'o', h, 58, ab, vel=90 * v, schritt=.25); s.bass('k', h, 2, VOLL, 96 * v, ab); trommeln(s, 'tk', 40, ab, vel=102 * v, muster=(0, .75, 1.5, 2.5, 3.25)); s.flaeche('u', h, 64, 84 * v, ab); [s.n('b', k * 4 + b, .5, (x, x + 6), 88 * v) for k in range(ab, s.takte) for b, x in ((0, 50), (2, 51))]; s.n('t', ab * 4, s.beats, (74, 75), 66 * v)
-    s = st('loeschung', (806, plan.KETTEN_806), (809, plan.ABLEHNEN_ENDE), 140, lufs=-20, hall=.38, raum='halle', hart=True); ketten(s)
-    s = st('es_hilft_nicht', (809, 'bis', -.28), (811, plan.FENSTER_811), 148, lufs=-19, hall=.4, raum='halle', hart=True); ketten(s, 0, 1.06); s.n('b', 0, 1.5, (38, 50, 56, 62), 112)      # zum ersten Mal kommt die Musik einfach wieder
+    s = st('loeschung', (806, plan.KETTEN_806), (809, 'ende', .36), 140, lufs=-20, hall=.38, raum='halle', hart=True); ketten(s)
+    s = st('es_hilft_nicht', (809, 'ende', .36), (811, plan.FENSTER_811), 148, lufs=-19, hall=.4, raum='halle', hart=True); ketten(s, 0, 1.06); s.n('b', 0, 1.5, (38, 50, 56, 62), 112)      # Kael lehnt ab, und zum ersten Mal spielt die Musik einfach weiter, nur lauter
 
     s = st('verweigert', (811, plan.FENSTER_811), (813, 0), 60, lufs=-23, hall=.56, raum='weite'); n = s.beats; q = s.beat(812); viele(s, ('k', 'kontrabass', 116, 0), ('o', 'orgel', 92, 0), ('u', 'uh', 92, .1), ('p', 'pauke', 108, 0), ('kl', 'klavier', 92, -.2), ('t', 'tremolo', 84, .2)); s.n('p', 0, 3, 26, 116); s.n('k', 0, n, (26, 38), 88); s.n('o', 0, q, (50, 51, 56), 66); s.n('u', .5, n, (57, 58, 62), 56); s.n('t', 0, q, (68, 69), 64); s.null('kl', q + .5, okt=4, schritt=1, vel=66, lang=1.5)
 
