@@ -11,7 +11,7 @@ from math import gcd
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, H)
 from drehtext import T
 
-ZAHL = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn', '11': 'elf', '12': 'zwölf', '31': 'einunddreißig', '147': 'hundertsiebenundvierzig', '4000': 'viertausend', '100': 'hundert', '600': 'sechshundert', '20': 'zwanzig', '13': 'dreizehn', '30': 'dreißig', '1000': 'tausend', '2000': 'zweitausend'}
+ZAHL = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn', '11': 'elf', '12': 'zwölf', '31': 'einunddreißig', '147': 'hundertsiebenundvierzig', '4000': 'viertausend', '100': 'hundert', '600': 'sechshundert', '16': 'sechzehn', '12': 'zwölf', '20': 'zwanzig', '13': 'dreizehn', '30': 'dreißig', '1000': 'tausend', '2000': 'zweitausend'}
 
 
 def norm(w):
@@ -90,11 +90,12 @@ def huelle(a, sr, bezug, rate=24):
 
 
 # Was die Lautschrift oder die Spracherkennung anders schreibt als der Drehtext
-GLEICH = [('ranges sss', 'ranges s'), ('essessess', 's'), ('sss', 's'), ('ssrang', 'srang'), ('essrang', 'srang'), ('effrang', 'frang'), ('f rang', 'frang'), ('s rang', 'srang'), ('rang eff', 'rang f'), ('rang ess', 'rang s'), ('dandschen', 'dungeon'), ('danschen', 'dungeon'), ('dangen', 'dungeon'), ('kaël', 'kael'), ('kael', 'kael'), ('kail', 'kael'), ('kaell', 'kael'), ('karel', 'kael'), ('khael', 'kael'), ('marcht', 'macht')]
+GLEICH = [('ranges sss', 'ranges s'), ('essessess', 's'), ('sss', 's'), ('ssrang', 'srang'), ('essrang', 'srang'), ('effrang', 'frang'), ('f rang', 'frang'), ('s rang', 'srang'), ('rang eff', 'rang f'), ('rang ess', 'rang s'), ('dandschen', 'dungeon'), ('danschen', 'dungeon'), ('dangen', 'dungeon'), ('kaël', 'kael'), ('kaell', 'kael'), ('marcht', 'macht')]
 
 
 def vergleich(t):
     t = re.sub(r'\b([A-Za-zÄÖÜäöü])-(?=\1)', '', t); t = ' '.join(norm(w) for w in t.replace('…', ' ').split())
+    t = re.sub(r'\b(kl|ka el|kah el|kahel|kaehl)\b', 'kael', t)
     for a, b in GLEICH: t = t.replace(a, b)
     return t.replace(' ', '')
 
@@ -121,15 +122,16 @@ if __name__ == '__main__':
             w = kanten(a, sr, wortzeiten(text, g, d), text) if g else None; pausen = [b_ - a_ for (_, _, a_), (_, b_, _) in zip(g, g[1:])]; e = np.sqrt(np.convolve(a * a, np.ones(480) / 480, 'same'))[::240]
             return name, dict(nr=nr, wer=T[nr][2], dauer=round(d, 3), gleich=round(q, 3), tempo=round(len(soll) / d, 1), hoehe=round(tonhoehe(a, sr)), pause=round(max(pausen, default=0), 2), spitze=round(float(abs(a).max()), 3), laut=round(float(20 * np.log10(np.sqrt((a * a).mean()) + 1e-9)), 1), grund=round(float(20 * np.log10(np.percentile(e, 3) + 1e-6)), 1), farbe=[round(float(v), 2) for v in stimmabdruck(a, sr)], gehoert=' '.join(w_ for w_, _, _ in g), worte=w, saetze=satzanfaenge(text, w) if w else [0.])
         with ThreadPoolExecutor(k) as ex:
-            for name, u in ex.map(eins, offen): U[name] = u
-        json.dump(U, open(pu, 'w'), ensure_ascii=False, indent=0)
+            for i, (name, u) in enumerate(ex.map(eins, offen)):
+                U[name] = u
+                if i % 8 == 7 or i == len(offen) - 1: json.dump(U, open(pu + '.neu', 'w'), ensure_ascii=False, indent=0); os.replace(pu + '.neu', pu)
     from besetzung import R
     W = {}                                       # Mitte jeder Figur, getrennt nach ruhigen und starken Zeilen
     for w in {(u['wer'], R.get(u['nr'], 'ruhig')) for u in U.values()}:
         x = [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w and u['gleich'] > .8] or [u for u in U.values() if (u['wer'], R.get(u['nr'], 'ruhig')) == w]; W[w] = dict(tempo=np.median([u['tempo'] for u in x]), hoehe=np.median([u['hoehe'] for u in x]), laut=np.median([u['laut'] for u in x]), farbe=np.median([u['farbe'] for u in x], 0))
     def strafe(u):
         m_ = W[u['wer'], R.get(u['nr'], 'ruhig')]; f = np.sqrt(((np.array(u['farbe']) - m_['farbe']) ** 2).mean())
-        return (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / m_['tempo'] - 1) - .3) * 2 + max(0, abs(np.log2(max(50, u['hoehe']) / max(50, m_['hoehe']))) - .2) * 3 + max(0, abs(u['laut'] - m_['laut']) - 3) * .12 + max(0, u['pause'] - 1.0) + .06 * f + max(0, u['grund'] + 50) * .03 + (3 if u['spitze'] > .995 else 0)
+        return (1 - u['gleich']) * 10 + max(0, abs(u['tempo'] / m_['tempo'] - 1) - .3) * 1.5 + max(0, u['tempo'] - 16.5) * .12 + max(0, abs(np.log2(max(50, u['hoehe']) / max(50, m_['hoehe']))) - .2) * 3 + max(0, abs(u['laut'] - m_['laut']) - 3) * .12 + max(0, u['pause'] - 1.0) + .06 * f + max(0, u['grund'] + 50) * .03 + (3 if u['spitze'] > .995 else 0) + max(0, -27 - u['laut']) * .1
     beste = {}
     for k, u in U.items():
         if u['nr'] not in beste or strafe(u) < strafe(U[beste[u['nr']]]): beste[u['nr']] = k
