@@ -10,10 +10,11 @@ def studio(farbe=(.10, .12, .17)):
 def p1(z):
     studio(); F = [kael(), leon(), mira(), finn(), lehrer()]; X = (-7.2, -3.6, 0, 3.6, 7.2)
     for f, x, p in zip(F, X, ('taschen', 'stolz', 'verschraenkt', 'locker', 'locker')): grund(f, ort=(x, 0, 0), drehung=0, **P[p])
-    licht3((0, 0, 3.5), 1.7, 0, abstand=14, gr=3.5)
+    licht3((0, 0, 3.5), 1.35, 0, abstand=14, gr=3.5)
     def pose(t):
         for f in F: lebe(f, t)
-    z.cam(0, (0, -22, 4.2), (0, 0, 2.9), linse=42); z.cam(.5, (0, 20 - 4, 5), (0, 0, 3.0), linse=24); return pose
+        F[2].mimik('ernst', 'strich'); F[1].mimik('offen', 'smirk')
+    z.cam(0, (0, -23, 4.0), (0, 0, 2.95), linse=40); z.cam(.5, (0, 20 - 4, 5), (0, 0, 3.0), linse=24); return pose
 
 
 @szene(2)
@@ -142,19 +143,19 @@ def p9(z):
 @szene(21)
 def v1(z):
     """Kael telefoniert, hinter ihm dreht sich das Monster um."""
-    w = W.stadt(); m = Monster(4.5); k = kael(); ao = w['auto_ort']; O_ = w['sitz'] + Vector((0, 0, -.42)); d = pi - .35; grund(k, ort=O_, drehung=d, **P['sitzt']); tu = chipstuete(k.unterarm['L'], (0, -.42, -1.15), .95); tu.rotation_euler = (pi / 2 - .6, 0, 0); hy, l = handy(k.unterarm['R'], (.12, -.12, -1.12), (pi / 2, 0, 0), .9, 'anruf'); licht3(O_ + Vector((0, 0, 3.4)), .55, d, abstand=7, warm=(1, .45, .2), kalt=(1, .25, .12))
+    w = W.stadt(); m = Monster(4.5); k = kael(); O_ = w['sitz'] + Vector((0, 0, -.42)); d = pi - .35; grund(k, ort=O_, drehung=d, **P['sitzt']); tu = chipstuete(k.unterarm['L'], (0, -.42, -1.15), .95); tu.rotation_euler = (pi / 2 - .6, 0, 0); hy, l = handy(None, gr=.9, bild='anruf'); licht3(O_ + Vector((0, 0, 3.4)), .55, d, abstand=7, warm=(1, .45, .2), kalt=(1, .25, .12))
     def pose(t):
-        m.pose(t, ort=(-3, 0, 0), drehung=pi - .25, kopf=(.30, 0, .1), maul=.35, augen=1.3); w['glut'].pose(t); w['flackern'](t); w['rauch'].pose((9, 76, 6)); lebe(k, t, armR=(-1.9, .25, .25), ellR=2.05, armL=(-.55, -.1, -.1), ellL=1.25, kopf=(0, -.12, .30)); k.mimik('genervt', 'e')
-    z.cam(0, rel(O_, d, 2.3, -7.4, 3.2), rel(O_, d, -2.6, 0, 6.3), linse=23); return pose
+        m.pose(t, ort=(-3, 0, 0), drehung=pi - .25, kopf=(.30, 0, .1), maul=.35, augen=1.3); w['glut'].pose(t); w['flackern'](t); w['rauch'].pose((9, 76, 6)); lebe(k, t, armL=(-.55, -.1, -.1), ellL=1.25, kopf=(0, -.12, .30)); am_ohr(k, hy); k.mimik('genervt', 'klein')
+    z.cam(0, rel(O_, d, 2.3, -7.4, 3.4), rel(O_, d, -2.4, 0, 5.9), linse=23); return pose
 
 
 @szene(22)
 def v2(z):
     """Das Schwert zwischen zwei Fingern."""
-    s = W.thronsaal(500); K_ = Vector((0, -42, 0)); mi = mira(); grund(mi, ort=K_ + Vector((1.5, 3.9, 0)), drehung=-.25); k = kael(True); grund(k, ort=K_, drehung=pi, **P['taschen']); m = Malzar(); M_ = K_ + Vector((1.6, 12.6, 0)); mi.wurzel.location = K_ + Vector((1.0, -4.4, 0)); grund(mi, ort=K_ + Vector((1.3, -3.6, 0)), drehung=pi - .1, **P['kniet']); grund(m, ort=M_, drehung=.12, beinL=-.5, knieL=.5, beinR=.35, knieR=.3, huefte=(0, 0, -.15), rumpf=(.40, 0, 0)); ks = Koenigsschwert(); halte(m, 'R', ks.wurzel, (0, -.02, -1.04), (0, 0, 0)); licht3(K_ + Vector((0, 0, 4.4)), .8, pi + .5, abstand=8); spot(K_ + Vector((-9, 2, 22)), K_ + Vector((0, 4, 5)), 9000, (.7, .6, 1), .7, 2); F = E.Teilchen(K_ + Vector((-.9, 1.6, 6.5)), 40, .3, 14, groesse=.10, st=4)
+    K_ = Vector((0, -42, 0)); s = W.thronsaal(500, frei_=[(-9, -46, 9, 12)]); mi = mira(); mo = K_ + Vector((2.9, -4.4, 0)); grund(mi, ort=mo, drehung=pi + .2, **P['kniet']); k = kael(True); grund(k, ort=K_, drehung=pi + .25, **P['locker']); m = Malzar(); M_ = K_ + Vector((2.0, 17.5, 0)); grund(m, ort=M_, drehung=.1, beinL=-.5, knieL=.5, beinR=.35, knieR=.3, huefte=(0, 0, -.15), rumpf=(.36, 0, -.15)); ks = Koenigsschwert(); Fi = K_ + Vector((-1.0, 1.15, 6.9)); licht3(K_ + Vector((0, 0, 4.4)), .8, pi + .9, abstand=8); spot(K_ + Vector((-10, 4, 24)), K_ + Vector((1, 8, 7)), 16000, (.75, .62, 1), .8, 2); F = E.Teilchen(Fi, 46, .3, 13, groesse=.09, st=3)
     def pose(t):
-        s['flackern'](t); s['schwerter'].pose(t); lebe(m, t, armR=(-1.25, .1, .25), ellR=.10, armL=(-.5, -.5, -.5), ellL=.9); m.mimik(1.6, .5); lebe(k, t, wind=.5); k.hand('R', 'zwei'); greif(k, 'R', K_ + Vector((-.9, .9, 6.2))); k.mimik('genervt', 'strich'); lebe(mi, t, wind=.6, armR=(-1.6, .3, .5), armL=(-1.5, -.3, -.5), ellR=1.2, ellL=1.2); mi.mimik('weit', 'o'); F.pose(t); schau(k, K_ + Vector((3, -4, 4.5)), .6)
-    z.cam(0, K_ + Vector((-8.2, -5.6, 3.4)), K_ + Vector((.6, 3.0, 6.1)), linse=24); return pose
+        s['flackern'](t); s['schwerter'].pose(t); lebe(m, t, armR=(-2.1, .1, .25), ellR=.25, armL=(-.5, -.5, -.5), ellL=.9); greif(m, 'R', K_ + Vector((-.6, 12.4, 12.4))); schwert_zu(ks, m, Fi + Vector((.0, -.35, -.06))); m.mimik(1.6, .5); lebe(k, t, wind=.5); k.hand('R', 'zwei'); greif(k, 'R', Fi + Vector((0, .05, -.5))); schau(k, mo + Vector((-3.5, 0, 4.5)), .75); k.mimik('genervt', 'strich'); lebe(mi, t, wind=.6, armR=(-1.2, .3, .5), armL=(-1.1, -.3, -.5), ellR=1.2, ellL=1.2); mi.mimik('weit', 'o'); F.pose(t)
+    z.cam(0, K_ + Vector((-10.5, -6.0, 3.6)), K_ + Vector((.6, 4.4, 7.3)), linse=23); return pose
 
 
 @szene(23)

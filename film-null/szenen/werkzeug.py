@@ -125,6 +125,16 @@ def halte(f, seite, o, ort=(0, -.26, -1.04), dreh=(pi / 2, 0, 0)):
     o.parent = f.unterarm[seite]; o.location = ort; o.rotation_euler = dreh; return o
 
 
+def schwert_zu(ks, f, ziel, seite='R'):
+    """Legt ein Koenigsschwert frei in die Faust von f, die Klinge zeigt genau auf ziel. In pose nach allen Armbewegungen aufrufen (ks ohne eltern bauen)."""
+    M = basis_matrix(f.unterarm[seite]); o = M @ Vector((0, -.10, -1.04)); ks.wurzel.location = o; ks.wurzel.rotation_euler = (Vector(ziel) - o).to_track_quat('-Y', 'Z').to_euler(); ks.wurzel.scale = (f.wurzel.scale[0],) * 3
+
+
+def am_ohr(f, hy, seite='R'):
+    """Handy (Leerobjekt aus handy()) ans Ohr halten. In pose nach lebe/schau aufrufen."""
+    s = -1 if seite == 'R' else 1; hy.parent = f.kopf; hy.location = (s * .74, -.16, .48); hy.rotation_euler = (-.25, 0, -s * pi / 2); greif(f, seite, basis_matrix(f.kopf) @ Vector((s * 1.02, -.10, .30)), pol=(s * .8, .2, -1))
+
+
 def kopfkind(f, o, ort, dreh=(0, 0, 0)): o.parent = f.kopf; o.location = ort; o.rotation_euler = dreh; return o
 
 

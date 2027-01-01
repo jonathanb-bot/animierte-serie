@@ -122,7 +122,7 @@ def stadt(feuer=True, rauch=True, haeuser=True, monster_y=0.):
 
 class Glut:
     """Glühende Flocken, die aufsteigen und treiben (ein Netz in drei Lagen). g.pose(t)."""
-    def __init__(s, mitte, groesse, n=300, farbe=(1, .22, .02), st=4, r=.05, saat=2, steigen=1.6):
+    def __init__(s, mitte, groesse, n=300, farbe=(1, .22, .02), st=2.2, r=.03, saat=2, steigen=1.6):
         s.g, s.v, s.l = groesse, steigen, []
         for k in range(3): s.l.append([staub(mitte, groesse, n // 3, r * (1 + .5 * k), farbe, st, saat + k, 'Glut') for _ in range(2)]); s.l[-1][1].location.z = -groesse[2]
     def pose(s, t):
@@ -302,7 +302,7 @@ def hoehle(portal=True, tuer=True, dicht=1.0):
         far(x, hell); f = misch((.16, .50, 1), (1, .05, .04), x)
         for l, e in zip(L, en): l.data.color = f; l.data.energy = e * hell
         fu.data.color = fu2.data.color = misch((.35, .60, 1), (1, .20, .16), x); fu.data.energy = 900 * (.25 + .75 * hell) * (1 - .35 * x); fu2.data.energy = 800 * (.25 + .75 * hell) * (1 - .35 * x)
-    p = E.Portal((0, -26, 6.2), 5.6, 'blau', dreh_z=pi, licht_st=4200) if portal else None; tu = steintor((0, 74, 0)) if tuer else None; st = staub((0, 20, 8), (22, 90, 14), 260, .03, (.45, .75, 1), 2.5); rot(0)
+    p = E.Portal((0, -26, 6.2), 5.6, 'blau', dreh_z=pi, licht_st=4200) if portal else None; tu = steintor((0, 74, 0)) if tuer else None; st = staub((0, 20, 8), (22, 90, 14), 260, .022, (.30, .60, 1), 1.4); rot(0)
     return dict(rot=rot, portal=p, tuer=tu, tor_ort=Vector((0, 74, 0)), staub=st)
 
 
@@ -366,7 +366,7 @@ def thronsaal(schwerter=900, tor=True, flammen=True, frei_=()):
     if flammen: E.feuer(O, E.flammenmat('SchwarzFeuer', E.SCHWARZFEUER, 1.9, .75))
     for i in range(3): strahl('saal', (-14 + 14 * i, 12, 46), (-8 + 8 * i, -24 + 4 * i, 0), 1.3, 5.5, (.48, .34, 1), .085)
     L += [licht('AREA', (0, 10, 40), 15000, (.52, .36, 1), 16, ziel=(0, -14, 0)), licht('AREA', (0, -62, 30), 8500, (.40, .46, 1), 18, ziel=(0, -32, 0))]; fe = [l.data.energy for l in L]
-    sm = Schwertmeer(schwerter, frei=[(0, -42, 5.9, 45), (0, 0, 15, 8.5), *frei_] + [(s * 23, -70 + i * 14, 3.4, 3.4) for i in range(6) for s in (-1, 1)]) if schwerter else None; st = staub((0, -30, 9), (50, 70, 18), 260, .035, (.70, .45, 1), 2.2)
+    sm = Schwertmeer(schwerter, frei=[(0, -42, 5.9, 45), (0, 0, 15, 8.5), *frei_] + [(s * 23, -70 + i * 14, 3.4, 3.4) for i in range(6) for s in (-1, 1)]) if schwerter else None; st = staub((0, -30, 9), (50, 70, 18), 260, .022, (.55, .30, 1), 1.3)
     def flackern(t, x=1.): [setattr(l.data, 'energy', e * x * (1 + (.16 * S(t * 7 + i * 2.1) + .08 * S(t * 15 + i) if i < len(L) - 2 else 0))) for i, (l, e) in enumerate(zip(L, fe))]
     return dict(thron=T, thron_sitz=T + Vector((0, 0, .03)), kinder=Vector((0, -42, 0)), schwerter=sm, flackern=flackern, wand_rechts=Vector((31.6, -42, 9)), tor=steintor((0, -79, 0), dreh_z=pi) if tor else None, staub=st)
 
@@ -386,7 +386,7 @@ def himmelsraum(goetter=True, radius=50., gr=4.2):
         if i and goetter: g = Gott(i - 1); g.wurzel.scale = (gr,) * 3; h = dict(HALTUNG['sitzt']); h.update(armR=(-.75, .15, .22), armL=(-.75, -.15, -.22), ellR=.75, ellL=.75, huefte=(0, 0, -.58)); g.grund = dict(ort=o, drehung=d, **h); g.pose(**g.grund); g.stoff(i, 0, 0, .2); A.append((g, o, d))
     me_m = mat('Kette', (.014, .013, .018), rau=.35, metall=.9, korn=.25, korngroesse=6); q = gr; B = [[(x0 * q, radius - 1.05 * q, z0 + za * q), (.0, radius - 1.35 * q, z0 + (za + zb) / 2 * q - .0), (x1 * q, radius - 1.05 * q, z0 + zb * q)] for x0, x1, za, zb in ((-2.0, 2.0, 1.2, 5.2), (2.0, -2.0, 1.2, 5.2), (-2.0, 2.0, 3.1, 3.1), (-2.0, 2.0, 5.9, 2.3))]; B += [[(s * 2.0 * q, radius - .9 * q, z0 + 5.0 * q), (s * 3.3 * q, radius - 1.6 * q, z0 + 1.6 * q), (s * 4.0 * q, radius - 2.0 * q, z0 - .6 * q)] for s in (-1, 1)]; KE = [Kette(b, r=.92, d=.27, m=me_m) for b in B]
     T_ = mat('Inschrift', (.03, .03, .036), rau=.3, metall=.8); IL, ihell = leuchtregler('InschriftL', (.92, .95, 1), .0); I = [kasten('InPl', (6.4, .3, 4.0), .12, ort=(0, radius + 1.28 * q, z0 + 3.55 * q), mats=[T_])] + [schrift(t, g, TITEL, .03, ort=(0, radius + 1.28 * q - .18, z0 + 3.55 * q + z), dreh=(pi / 2, 0, 0), mats=[IL]) for t, g, z in (('KAEL', 1.5, 1.0), ('DER GOTT DER REALITÄT', .44, -.25), ('ADMINISTRATOR NULL', .50, -1.1))]
-    licht('SUN', (0, 0, 90), 2.4, (1, .90, .74), .08, ziel=(-40, 46, 0)); licht('SUN', (0, 0, 90), .9, (.62, .78, 1), .5, ziel=(40, -20, 20)); st = staub((0, 0, 14), (80, 80, 26), 260, .05, (1, .85, .5), 3.)
+    licht('SUN', (0, 0, 90), 2.4, (1, .90, .74), .08, ziel=(-40, 46, 0)); licht('SUN', (0, 0, 90), .9, (.62, .78, 1), .5, ziel=(40, -20, 20)); st = staub((0, 0, 14), (80, 80, 26), 260, .035, (1, .70, .25), 1.5)
     return dict(goetter=A, thron12=Vector((0, radius, z0)), ketten=KE, kettenbahn=B, inschrift=I, inschrift_hell=ihell, riss=Risse((0, radius - 1.52 * q, z0 + 3.1 * q), 3.2, 7, 5, (.70, .86, 1), 3, .05), staub=st)
 
 

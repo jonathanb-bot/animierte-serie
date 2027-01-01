@@ -89,7 +89,7 @@ class Koenigsschwert:
     """Malzars gewaltiges schwarzes Schwert mit glühenden Runen. Ursprung = Griffmitte, Klinge zeigt nach -Y (so liegt es in der Faust).
     k.bruch(u): u Sekunden nach dem Zerbrechen (None = ganz). In Malzars Hand: halte(m, 'R', k.wurzel)."""
     def __init__(s, lang=5.0, breit=.85, eltern=None, n=150):
-        s.wurzel = leer('KSchwert', eltern); s.e = leer('KSi', s.wurzel); s.e.rotation_euler = (-pi / 2, 0, 0); s.lang = lang; St = mat('KKlinge', (.006, .005, .010), rau=.22, metall=.9, lack=.4); Sc = mat('KSchneide', (.34, .32, .42), rau=.18, metall=1); G = mat('KGold', (.85, .50, .13), rau=.28, metall=1); R, s.runen = leuchtregler('KRunen', (.50, .06, 1.0), 2.2); z0 = .95; s.klinge = []; b = breit / 2
+        s.wurzel = leer('KSchwert', eltern); s.e = leer('KSi', s.wurzel); s.e.rotation_euler = (pi / 2, 0, 0); s.lang = lang; St = mat('KKlinge', (.006, .005, .010), rau=.22, metall=.9, lack=.4); Sc = mat('KSchneide', (.34, .32, .42), rau=.18, metall=1); G = mat('KGold', (.85, .50, .13), rau=.28, metall=1); R, s.runen = leuchtregler('KRunen', (.50, .06, 1.0), 2.2); z0 = .95; s.klinge = []; b = breit / 2
         # Klinge läuft in lokal +Z (nach dem Drehen -Y)
         P = [(-b * .8, z0), (b * .8, z0), (b, z0 + .9), (b * .74, z0 + lang * .70), (0, z0 + lang), (-b * .74, z0 + lang * .70), (-b, z0 + .9)]; k = flaeche('KK', P, .16, eltern=s.e, ort=(0, -.08, 0), mats=[St]); be = k.modifiers.new('b', 'BEVEL'); be.width = .05; be.segments = 2; s.klinge.append(k); s.klinge.append(flaeche('KR', [(x * 1.07, z0 + (z - z0) * 1.012) for x, z in P], .05, eltern=s.e, ort=(0, -.025, 0), mats=[Sc]))
         for i in range(7):

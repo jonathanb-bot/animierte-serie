@@ -93,8 +93,7 @@ def mund(d, n):
         _oval(d, x, y + .012, .078, .088, S); _oval(d, x, y + .014, .058, .068, R); _oval(d, x, y + .05, .034, .024, Z)
     elif n == 'a': _oval(d, x, y + .006, .064, .066, S); _oval(d, x, y + .010, .046, .046, R); _oval(d, x, y + .036, .028, .016, Z)
     elif n == 'e':
-        q = _bogen(x - .082, x + .082, y - .020, -.072); d.polygon([_p(*p) for p in q], fill=S); _linie(d, q, .018); q = _bogen(x - .064, x + .064, y - .010, -.044); d.polygon([_p(*p) for p in q], fill=R)
-        d.rectangle([*_p(x - .060, y - .022), *_p(x + .060, y - .006)], fill=(250, 250, 250, 255))
+        d.rounded_rectangle([*_p(x - .078, y - .036), *_p(x + .078, y + .036)], int(.034 * F * SS), fill=S); d.rounded_rectangle([*_p(x - .060, y - .020), *_p(x + .060, y + .020)], int(.019 * F * SS), fill=R); d.rectangle([*_p(x - .050, y - .020), *_p(x + .050, y - .006)], fill=(250, 250, 250, 255))
     elif n == 'zaehne':
         d.rounded_rectangle([*_p(x - .092, y - .034), *_p(x + .092, y + .034)], int(.030 * F * SS), fill=S); d.rounded_rectangle([*_p(x - .076, y - .020), *_p(x + .076, y + .020)], int(.016 * F * SS), fill=(250, 250, 250, 255)); _linie(d, [(x - .07, y), (x + .07, y)], .008)
         for k in (-.045, -.015, .015, .045): _linie(d, [(x + k, y - .018), (x + k, y + .018)], .006)

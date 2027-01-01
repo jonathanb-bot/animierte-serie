@@ -81,6 +81,12 @@ def straehne(bm, p0, p1, p2, p3, breite, dick, n=7, spitze=0.04):
     bm.faces.new(reihen[0][::-1]); bm.faces.new(reihen[-1])
 
 
+def fransen(bm):
+    V = Vector
+    for x, z, dx in ((-.50, .16, -.08), (-.33, .25, .05), (-.13, .15, .10), (.07, .27, .07), (.25, .19, .12), (.46, .22, .10), (.60, .08, .05)):
+        straehne(bm, V((x * .55, -.28, .80)), V((x * .9, -.70, .92)), V((x, -.82, .58)), V((x + dx, -.73, z)), .135, .07, spitze=.02)
+
+
 def haare(art, farbe, eltern, saat=1):
     rnd = random.Random(saat); bm = bmesh.new()
     # Grundkappe
@@ -124,8 +130,8 @@ def haare(art, farbe, eltern, saat=1):
             if vorn > .62: continue
             z = (.02 if vorn > -.1 else -.30) + rnd.uniform(-.12, .16); aus = .80 + rnd.uniform(0, .12); sw = rnd.uniform(-.25, .30)
             straehne(bm, rund(w, .34, .80), rund(w, .74, .84), rund(w + sw * .5, aus, .42), rund(w + sw, aus + rnd.uniform(.02, .16), z), rnd.uniform(.15, .22), .09, spitze=.02)
-        for x, z, dx in ((-.50, .16, -.08), (-.33, .25, .05), (-.13, .15, .10), (.07, .27, .07), (.25, .19, .12), (.46, .22, .10), (.60, .08, .05)):
-            straehne(bm, V((x * .55, -.28, .80)), V((x * .9, -.70, .92)), V((x, -.82, .58)), V((x + dx, -.73, z)), .135, .07, spitze=.02)
+        fransen(bm)
+    elif art == 'fransen': fransen(bm)      # nur die Stirnfransen, unter der Kapuze
     elif art == 'tolle':      # Leon: nach hinten geworfene blonde Mähne, Scheitel, eine Strähne in der Stirn
         for k in range(30):
             x = -.58 + 1.16 * (k % 10) / 9; r = k // 10; y0 = -.52 + .34 * r
@@ -440,7 +446,7 @@ class Mensch(Figur):
         if kleid == 'hoodie':
             kasten('Torso', (2.08, 1.14, 1.98), .26, seg=5, bauch=.05, eltern=s.rumpf, ort=(0, 0, 1.0), mats=[M]); kasten('Bund', (2.06, 1.14, .24), .09, eltern=s.rumpf, ort=(0, 0, .03), mats=[DU])
             flaeche('Bauchtasche', [(-.66, .22), (.66, .22), (.66, .48), (.40, .90), (-.40, .90), (-.66, .48)], .07, eltern=s.rumpf, ort=(0, -.655, 0), mats=[M]).modifiers.new('b', 'BEVEL').width = .03
-            s.kap_ab, s.kt_ab = kapuze(s.rumpf, M, DU); s.kap_auf, s.kt_auf = kapuze_auf(s.kopf, M, DU)
+            s.kap_ab, s.kt_ab = kapuze(s.rumpf, M, DU); s.kap_auf, s.kt_auf = kapuze_auf(s.kopf, M, DU); fh = leer('FransenH', s.kopf, (0, 0, .66)); fh.scale = (.97, .97, .94); haare('fransen', haar[1], fh, saat); s.fransen = list(fh.children)
             for x in (-.20, .20): rohr('Kordel', [(x, -.60, 1.86), (x * 1.05, -.67, 1.62), (x * 1.0, -.66, 1.36)], .026, eltern=s.rumpf, mats=[W]); walze('KorEnd', .036, .10, n=10, eltern=s.rumpf, ort=(x, -.66, 1.32), mats=[Z])
             ring('NullR', .105, .020, n=32, eltern=s.rumpf, ort=(.58, -.60, 1.42), mats=[W]).scale = (.82, 1, 1.15); kasten('NullS', (.02, .024, .34), .006, eltern=s.rumpf, ort=(.58, -.61, 1.42), dreh=(0, .62, 0), mats=[W])
         else:
@@ -478,10 +484,11 @@ class Mensch(Figur):
         verdicken(o, .04); s.rock = o
 
     def kapuze(s, auf):
-        """Kapuze auf (True) oder ab (False). Mit Kapuze verschwindet das Haar bis auf die Stirnfransen nicht, sie ist weit genug."""
+        """Kapuze auf (True) oder ab (False). Unter der Kapuze bleiben nur die Stirnfransen."""
         for t in s.kt_ab: t.hide_render = bool(auf)
         for t in s.kt_auf: t.hide_render = not auf
-        s.haar.scale = (.90, .90, .74) if auf else (1, 1, 1); s.haar.location = (0, 0, .04) if auf else (0, 0, 0)
+        for o in s.haarhalter.children: o.hide_render = bool(auf)
+        for o in s.fransen: o.hide_render = not auf
 
     def stoff(s, t, wind=0.0, schweben=0.0, unruhe=.55):
         if s.rock: Figur.stoff(s, t, wind, schweben, unruhe)

@@ -45,11 +45,12 @@ class Satz:
         if z.huelle: i = t * 24; k = int(i); a = z.huelle[min(k, len(z.huelle) - 1)]; b = z.huelle[min(k + 1, len(z.huelle) - 1)]; return a + (b - a) * (i - k)
         return max(0., .55 + .55 * math.sin(t * 27) * math.cos(t * 9.1 + 1)) if z.text else 0.
 
-    def mund(z, t, zu='strich', laut_=False, von=0., bis=99.):
-        """Mundbild zur Stimme: f.mimik('genervt', z.mund(t)). laut_=True für Schreien."""
+    def mund(z, t, zu='strich', laut_=False, ruhig=False, von=0., bis=99.):
+        """Mundbild zur Stimme: f.mimik('genervt', z.mund(t)). laut_=True für Schreien, ruhig=True für kleine, unbeteiligte Mundbewegungen (Kael)."""
         t = math.floor(t * 12) / 12 + .03; x = z.laut(t) if von <= t < bis else 0.; k = int(t * 12) * 7919 % 5
         if x < .14: return zu
         if laut_: return 'schrei' if x > .45 else ('a' if k % 2 else 'e')
+        if ruhig: return 'klein' if x < .6 else ('o', 'klein', 'e', 'o', 'klein')[k]
         return 'klein' if x < .34 else ('o', 'e', 'a', 'e', 'klein')[k] if x < .72 else ('a', 'e', 'a', 'o', 'a')[k]
 
     def aktiv(z, t):
