@@ -170,6 +170,7 @@ def haare(art, farbe, eltern, saat=1):
             w = rnd.uniform(-math.pi, math.pi); z = .26 if abs(w) < 1 else -.22
             straehne(bm, rund(w, .67, z), rund(w, .74, .45), rund(w * .8, .5, .80), V((0, .14, .92)), .10, .030, spitze=.5)
         bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=.30, matrix=Matrix.Translation((0, .14, 1.02)))
+    if art in ('bob', 'lang', 'zopf', 'mira', 'kurz'): bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=.19, matrix=Matrix.Translation((0, 0, .79)) @ Matrix.Diagonal((1, 1, .32, 1)))      # Wirbel zu, sonst sieht man von oben ins Haar
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     m = mat('Haar_%.2f_%.2f_%.2f' % farbe, farbe, rau=.38, lack=.25, fleck=.25, korngroesse=7)
     o = objekt('Haare', _fertig(bm, 'Haare'), eltern=eltern, mats=[m]); o['beweglich'] = 1

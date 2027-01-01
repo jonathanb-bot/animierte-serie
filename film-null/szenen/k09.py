@@ -100,7 +100,7 @@ def s906(z):
 
     def pose(t):
         p['klasse'].pose(t, .5); lebe(k, t, wind=.22); schau(k, LE + Vector((0, 0, 7)), .75); k.mimik(bl(k, t, 'genervt' if t < a else 'ernst'), z.mund(t, ruhig=True)); lebe(l, t, **{**P['jubel'], **{k_: P['sitzt'][k_] for k_ in ('beinR', 'beinL', 'knieR', 'knieL')}}); l.mimik('froh', 'grins'); lebe(m, t); m.mimik('angst', 'strich'); lebe(f, t); f.mimik('weit', 'klein')
-    z.cam(0, KA + Vector((4.6, 3.4, 4.9)), KA + Vector((-12.4, -5.0, 6.0)), KA + Vector((4.0, 3.0, 4.9)), KA + Vector((-12.4, -5.0, 6.0)), linse=27, blende=2.4, fokus=KA + Vector((0, 0, 4.7)))
+    z.cam(0, KA + Vector((4.0, 5.4, 5.3)), KA + Vector((-12.4, -5.0, 6.0)), KA + Vector((3.5, 4.7, 5.2)), KA + Vector((-12.4, -5.0, 6.0)), linse=27, blende=2.4, fokus=KA + Vector((0, 0, 4.7)))
     z.cam(a, rel(KA, d, -1.4, -5.0, 4.5), rel(KA, d, 0, 0, 4.6), rel(KA, d, -1.0, -4.0, 4.6), rel(KA, d, 0, 0, 4.66), linse=42, blende=1.0); return pose
 
 
@@ -116,7 +116,7 @@ def erinnerung(v):
 @szene(907)
 def s907(z):
     V, er = erinnerung((400, 0, 0)); p = platz(nah=True, portal=False); W.himmel('tag'); M_ = MI + Vector((3.6, 1.8, 0)); m = mira(); d = .15; grund(m, ort=M_, drehung=d); l = leon(); grund(l, ort=LE + Vector((0, 0, 5)), drehung=0, **P['sitzt']); a, b, c = z.d * .24, z.d * .52, z.d * .76; licht3(M_ + Vector((0, 0, 4)), .5, d, abstand=8); sp = splitter_krone(None, (0, 0, 0), .95); gl = licht('POINT', (0, 0, 0), 0, (.70, .25, 1), .1); tasche = rel(M_, d, .62, -.62, 2.42)
-    z.nachher = lambda t: dict(saettigung=.35, toenung=((.80, .60, 1.0), .45), blitz=max(0, 1 - (t - b) * 7) * .9 + weich(t, c - .09, c) * .9, kontrast=1.2) if b <= t < c else dict(blitz=max(0., 1 - (t - c) * 6) * .9) if t >= c else dict(toenung=((.85, .60, 1.), .35 * weich(t, b - .4, b)), blitz=.5 * weich(t, b - .07, b))
+    z.nachher = lambda t: dict(saettigung=.9, toenung=((.80, .60, 1.0), .25), blitz=max(0, 1 - (t - b) * 7) * .9 + weich(t, c - .09, c) * .9, kontrast=1.2) if b <= t < c else dict(blitz=max(0., 1 - (t - c) * 6) * .9) if t >= c else dict(toenung=((.85, .60, 1.), .35 * weich(t, b - .4, b)), blitz=.5 * weich(t, b - .07, b))
 
     def pose(t):
         p['klasse'].pose(t, .5); er(t, t - b + .1); lebe(m, t, wind=.15 + .5 * (t > b)); x = weich(t, a * .55, a + .25); pu = misch(tuple(tasche + Vector((0, 0, -.1 * S(t * 9) * (1 - x)))), tuple(rel(M_, d, .30, -1.35, 3.45)), x); greif(m, 'L', pu); m.hand_offen('L', t > a * .8); H_ = handort(m, 'L')
