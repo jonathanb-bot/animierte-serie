@@ -37,19 +37,19 @@ def augen(d, n):
     for s in (-1, 1):
         x, y = 0.5 + s * 0.165, 0.475
         if n == 'offen':
-            _oval(d, x, y, .044, .078, S); _oval(d, x - .012, y - .036, .012, .018, (255, 255, 255, 235))
+            _oval(d, x, y, .056, .096, S); _oval(d, x - .016, y - .045, .014, .022, (255, 255, 255, 235))
         elif n == 'zu': _linie(d, _bogen(x - .06, x + .06, y, -.03), .02)
         elif n == 'froh': _linie(d, _bogen(x - .06, x + .06, y + .02, .06), .022)
         elif n == 'genervt':
-            _oval(d, x, y + .012, .044, .066, S)
-            d.rectangle([*_p(x - .08, y - .1), *_p(x + .08, y - .008)], fill=(0, 0, 0, 0))
-            _linie(d, [(x - .062, y - .01), (x + .062, y - .01)], .022)
+            _oval(d, x, y + .006, .056, .086, S)
+            d.rectangle([*_p(x - .09, y - .1), *_p(x + .09, y - .008)], fill=(0, 0, 0, 0))
+            _linie(d, [(x - .076, y - .01), (x + .076, y - .01)], .024)
         elif n == 'wuetend':
-            _oval(d, x, y + .012, .044, .07, S); _linie(d, [(x - s * .075, y - .078), (x + s * .07, y - .135)], .028)
+            _oval(d, x, y + .014, .054, .084, S); _linie(d, [(x - s * .085, y - .078), (x + s * .078, y - .150)], .032)
         elif n == 'schock':
-            _oval(d, x, y, .074, .084, S); _oval(d, x, y, .06, .07, (255, 255, 255, 255)); _oval(d, x, y, .022, .026, S)
+            _oval(d, x, y, .088, .098, S); _oval(d, x, y, .072, .082, (255, 255, 255, 255)); _oval(d, x, y, .026, .030, S)
         elif n == 'sterne':
-            _oval(d, x, y, .05, .084, (235, 246, 255, 255))
+            _oval(d, x, y, .060, .098, (235, 246, 255, 255))
         elif n == 'kneif':
             _linie(d, [(x - s * .05 * -1, y - .045), (x - s * .05, y), (x - s * .05 * -1, y + .045)], .022)
 
@@ -58,7 +58,7 @@ def mund(d, n):
     x, y = 0.5, 0.685
     R, Z = (200, 30, 30, 255), (244, 120, 120, 255)
     if n == 'strich': _linie(d, [(x - .05, y), (x + .05, y)], .021)
-    elif n == 'o': _oval(d, x, y, .05, .042, S); _oval(d, x, y, .033, .026, R)
+    elif n == 'o': _oval(d, x, y, .072, .056, S); _oval(d, x, y, .050, .036, R)
     elif n == 'laecheln': _linie(d, _bogen(x - .09, x + .09, y, -.04), .022)
     elif n == 'traurig': _linie(d, _bogen(x - .09, x + .09, y + .01, .045), .022)
     elif n == 'welle':

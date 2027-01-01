@@ -104,11 +104,11 @@ def haare(art, farbe, eltern, saat=1):
             w = rnd.uniform(-math.pi, math.pi)
             straehne(bm, rund(w, .10, .80), rund(w, .30, 1.02), rund(w + .5, .58, 1.08), rund(w + .9, .84, .92 + rnd.uniform(-.1, .12)), rnd.uniform(.13, .20), .07, spitze=.02)
     elif art == 'stachel':
-        for k in range(30):
-            w = k * 2.399; q = math.sqrt((k + .5) / 30)
-            s = rund(w, .56 * q, .46 + .26 * (1 - q * q)); h = rnd.uniform(.50, .78) * (1 - .35 * q)
+        for k in range(24):
+            w = k * 2.399; q = math.sqrt((k + .5) / 24)
+            s = rund(w, .56 * q, .46 + .26 * (1 - q * q)); h = rnd.uniform(.72, 1.05) * (1 - .38 * q)
             e = s + V((math.sin(w) * .42 * q + .14, -math.cos(w) * .34 * q + .20, h))
-            straehne(bm, s, s + V((0, -.02, h * .45)), misch3(s, e, .72) + V((0, -.05, .06)), e, rnd.uniform(.20, .27), .17, spitze=.03)
+            straehne(bm, s, s + V((0, -.02, h * .45)), misch3(s, e, .72) + V((0, -.05, .06)), e, rnd.uniform(.23, .31), .19, spitze=.02)
         for k in range(26):
             w = (1 if k % 2 else -1) * (1.0 + 2.1 * k / 26)
             straehne(bm, rund(w, .5, .62), rund(w, .72, .58), rund(w, .76, .2), rund(w + .1, .71, -.12 + rnd.uniform(-.12, .1)), .18, .06)
@@ -136,6 +136,10 @@ def haare(art, farbe, eltern, saat=1):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     m = mat('Haar_%.2f_%.2f_%.2f' % farbe, farbe, rau=.38, lack=.25, fleck=.25, korngroesse=7)
     o = objekt('Haare', _fertig(bm, 'Haare'), eltern=eltern, mats=[m]); o['beweglich'] = 1
+    o.shape_key_add(name='Basis'); k = o.shape_key_add(name='wind')
+    for i, v in enumerate(o.data.vertices):
+        c = v.co; a = max(0.0, math.hypot(c.x, c.y) - .60) + max(0.0, c.z - .62) * 1.1 + max(0.0, .1 - c.z) * .8
+        k.data[i].co = c + Vector((.10 * math.sin(c.z * 9 + c.x * 5), 1.15, .34)) * min(.62, a * (1.5 if c.y < 0 else .9))
     sub = o.modifiers.new('s', 'SUBSURF'); sub.levels = 0; sub.render_levels = 1
     return o
 
@@ -196,7 +200,8 @@ def kragen(eltern, mats, hoch=.62):
         w = -math.pi / 2 + .36 + u * (2 * math.pi - .72)
         vorn = abs(u - .5) * 2
         h = hoch * (1 - .10 * vorn)
-        p = _ecke(w, .66 + .24 * v + .07 * v * vorn, .47 + .22 * v, .7)
+        hinten = (1 - vorn) ** .6; q = min(1, v / .6); q = q * q * (3 - 2 * q)      # hinten weiter, sonst drückt sich der Kopf durch den Stoff
+        p = _ecke(w, .66 + .24 * v + .07 * v * vorn, (.47 + .22 * v) * (1 - hinten) + (.53 + .26 * q) * hinten, .7)
         return p + Vector((0, 0, v * h))
     o = stoffbahn('Kragen', form, 30, 4, mats, eltern); verdicken(o, .05)
     return o
@@ -237,7 +242,7 @@ def hand(eltern, seite, m):
 class Figur:
     """Blickt nach -Y. Höhe ca. 5,6. Alle Gelenke sind Leerobjekte."""
 
-    def __init__(s, name, rang='kerze', haut=(1.0, 0.60, 0.40), haar=('wuschel', (0.20, 0.065, 0.02)), saat=1,
+    def __init__(s, name, rang='kerze', haut=(1.0, 0.60, 0.40), haar=('wuschel', (0.26, 0.075, 0.018)), saat=1,
                  laterne=False, mantel=None, hose=(0.006, 0.007, 0.012), einfach=False, glanz_paspel=0.35):
         s.name = name; r = leer(name); s.wurzel = r
         fm, fp, ff = mantel or RANG[rang]
@@ -327,6 +332,23 @@ class Figur:
         k = s.rock.data.shape_keys.key_blocks
         k['welle1'].value = unruhe * (.5 + .5 * math.sin(t * 3.1)); k['welle2'].value = unruhe * (.5 + .5 * math.sin(t * 2.6 + 2))
         k['wind'].value = max(0, wind * (1 + .18 * math.sin(t * 9))); k['schweben'].value = schweben * (1 + .08 * math.sin(t * 2))
+
+    def haarwind(s, x): s.haar.data.shape_keys.key_blocks['wind'].value = x
+
+    def sprechen(s, t, von=0.0, bis=99.0, zu='strich', offen='o'):
+        """Mund springt im Silbentakt zwischen zu und offen."""
+        if not von <= t < bis: return zu
+        x = (t - von) * 8.2; n = int(x); return zu if (n * 7919 % 10) < 3 or (n % 2 and (n * 31 % 10) < 7) else offen
+
+    def unsichtbar_fuer_schatten(s, an=True):
+        for o in s.wurzel.children_recursive:
+            if o.type in ('MESH', 'CURVE', 'FONT'): o.visible_shadow = not an
+
+    def faerben(s, m):
+        """Ersetzt alle Materialien (Umriss, Geist, Nachthimmel)."""
+        for o in s.wurzel.children_recursive:
+            if o.type in ('MESH', 'CURVE', 'FONT'):
+                o.data.materials.clear(); o.data.materials.append(m)
 
     def atmen(s, t, st=1.0):
         s.rumpf.scale = (1 + .004 * st * math.sin(t * 2.4), 1 + .012 * st * math.sin(t * 2.4), 1 + .006 * st * math.sin(t * 2.4))

@@ -4,13 +4,14 @@ import bpy, bmesh
 from mathutils import Vector, Matrix, Euler, Quaternion
 
 FPS = 24
-DUNST = dict(farbe=(0.045, 0.10, 0.20), dichte=0.012, start=10.0)
+DUNST = dict(farbe=(0.060, 0.100, 0.185), dichte=0.012, start=10.0)
+_DUNST0 = dict(DUNST)
 
 
 def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if dunst:
-        DUNST.update(dunst)
+    DUNST.clear(); DUNST.update(_DUNST0)
+    if dunst: DUNST.update(dunst)
     sc = bpy.context.scene
     r = sc.render
     r.engine = 'CYCLES'
@@ -19,6 +20,8 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     r.use_persistent_data = True
     r.use_motion_blur = unschaerfe
     r.motion_blur_shutter = 0.45
+    try: r.motion_blur_position = 'START'   # sonst verwischt das erste Bild nach einem Schnitt
+    except AttributeError: pass
     c = sc.cycles
     c.samples = proben
     c.use_adaptive_sampling = True
@@ -26,7 +29,7 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 5, 2, 3
-    c.transparent_max_bounces, c.transmission_bounces = 12, 3
+    c.transparent_max_bounces, c.transmission_bounces = 64, 3
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 4
     c.blur_glossy = 1.0
@@ -41,7 +44,9 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     w.use_nodes = True
     bg = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground')
     bg.inputs[0].default_value = (0.05, 0.09, 0.2, 1)
-    bg.inputs[1].default_value = 0.16
+    bg.inputs[1].default_value = 0.30
+    sc.view_settings.exposure = 0.45
+    _mats.clear(); ANIM.clear()
     return sc
 
 
@@ -68,6 +73,13 @@ def grafikkarte(c, wunsch):
 
 # ---------------------------------------------------------------- Materialien
 _mats = {}
+ANIM = []   # (Datenblock, Pfad) für alles, was sich außer Objekten noch bewegt
+
+
+def beweg(id_, pfad):
+    """Meldet einen Wert an, der sich in der Szene ändert (für Bewegungsunschärfe)."""
+    if (id_, pfad) not in ANIM: ANIM.append((id_, pfad))
+    return id_
 
 
 def mat(name, farbe=(0.5, 0.5, 0.5), rau=0.55, metall=0.0, leucht=0.0, leuchtfarbe=None,
@@ -149,6 +161,16 @@ def schluss(m, shader, dunst=True):
     L(k.outputs[0], ex.inputs[0]); L(ex.outputs[0], i.inputs[1]); L(i.outputs[0], mu.inputs[0])
     L(lp.outputs['Is Camera Ray'], mu.inputs[1]); L(mu.outputs[0], mi.inputs[0])
     L(shader, mi.inputs[1]); L(em.outputs[0], mi.inputs[2]); L(mi.outputs[0], aus.inputs[0])
+
+
+def leuchtregler(name, farbe, staerke=1.0):
+    """Leuchtmaterial mit veränderbarer Stärke: m, setze = leuchtregler(...); setze(5)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    aus = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); v = nt.nodes.new('ShaderNodeValue'); v.name = 'staerke'
+    em.inputs[0].default_value = (*farbe, 1); v.outputs[0].default_value = staerke
+    nt.links.new(v.outputs[0], em.inputs[1]); nt.links.new(em.outputs[0], aus.inputs[0]); m['regler'] = ['staerke']
+    def setze(x): v.outputs[0].default_value = x
+    return m, setze
 
 
 def leuchtmat(name, farbe, staerke, deckung=1.0):
@@ -336,6 +358,14 @@ def licht(art, ort, staerke, farbe=(1, 1, 1), groesse=1.0, ziel=None, kegel=None
     return o
 
 
+def licht3(ziel, st=1.0, dreh=0.0, warm=(1, .74, .46), kalt=(.38, .62, 1), fuell=.45, abstand=8.0, kante=1.0, gr=2.6):
+    """Führungslicht (warm, links vorn), Kantenlicht (kalt, rechts hinten), weiches Fülllicht von vorn. dreh dreht alles um die Figur."""
+    z = Vector(ziel); R = Matrix.Rotation(dreh, 3, 'Z'); q = (abstand / 8) ** 2; out = []
+    for v, s, f, g in ((Vector((-.72, -.72, .55)), 620, warm, gr), (Vector((.75, .70, .62)), 900 * kante, kalt, gr), (Vector((.15, -1, .15)), 260 * fuell / .45, (.72, .82, 1), gr * 2)):
+        o = licht('AREA', z + R @ v * abstand, s * st * q, f, g * abstand / 8, ziel=z); o.visible_glossy = False if g > gr else True; out.append(o)
+    return out
+
+
 def kamera(brennweite=32, blende=None):
     d = bpy.data.cameras.new('Kamera'); d.lens = brennweite; d.clip_end = 2000; d.clip_start = 0.03
     if blende: d.dof.use_dof = True; d.dof.aperture_fstop = blende
@@ -389,31 +419,57 @@ def weg(punkte, t):
     return punkte[-1][1]
 
 
-def backen(pose, bilder, sammlung=None):
-    """Ruft pose(t) für jedes Bild auf und schreibt Schlüsselbilder für alles, was sich bewegt.
-    Dadurch stimmt die Bewegungsunschärfe, und jedes Bild lässt sich einzeln rendern."""
-    sc = bpy.context.scene
-    sc.frame_start, sc.frame_end = bilder[0], bilder[-1]
-    alle = [o for o in sc.objects if o.type in ('EMPTY', 'CAMERA', 'LIGHT') or o.get('beweglich')]
-    vorher = {}
+def _kurve(id_, pfad, werte, bilder):
+    """Schreibt Werte (Bilder x Kanäle) direkt als lineare Kurven. Läuft mit Blender 4.2 bis 5.x."""
+    import numpy as np
+    ad = id_.animation_data or id_.animation_data_create()
+    if not ad.action: ad.action = bpy.data.actions.new('A_' + id_.name)
+    act = ad.action
+    if hasattr(act, 'layers'):
+        if not act.slots:
+            s = act.slots.new(id_type=id_.id_type, name=id_.name); ad.action_slot = s
+        slot = ad.action_slot or act.slots[0]
+        lay = act.layers[0] if act.layers else act.layers.new('L')
+        st = lay.strips[0] if lay.strips else lay.strips.new(type='KEYFRAME')
+        fcs = st.channelbag(slot, ensure=True).fcurves
+    else: fcs = act.fcurves
+    w = np.asarray(werte, np.float32).reshape(len(bilder), -1)
+    for i in range(w.shape[1]):
+        if np.ptp(w[:, i]) == 0 and w.shape[1] == 1: pass
+        fc = fcs.new(pfad, index=i) if w.shape[1] > 1 else fcs.new(pfad)
+        fc.keyframe_points.add(len(bilder))
+        co = np.empty(len(bilder) * 2, np.float32); co[0::2] = bilder; co[1::2] = w[:, i]
+        fc.keyframe_points.foreach_set('co', co)
+        for k, kp in enumerate(fc.keyframe_points): kp.interpolation = 'CONSTANT' if bilder[k] in SPRUNG else 'LINEAR'
+        fc.update()
+
+
+SPRUNG = set()   # letzte Bilder vor einem Schnitt
+
+
+def backen(pose, bilder, schnitte=()):
+    """Nimmt pose(bild) für jedes Bild auf und schreibt Kurven für alles, was sich verändert hat.
+    Nur nötig, wenn eine Einstellung Bewegungsunschärfe braucht."""
+    sc = bpy.context.scene; SPRUNG.clear(); SPRUNG.update(schnitte)
+    bilder = list(bilder); auf = {}
+    formen = [(o.data.shape_keys, 'key_blocks["%s"].value' % k.name) for o in sc.objects if o.type == 'MESH' and o.data.shape_keys for k in o.data.shape_keys.key_blocks[1:]]
+    regler = [(m.node_tree, 'nodes["%s"].outputs[0].default_value' % n) for m in bpy.data.materials for n in m.get('regler', [])]
+    extra = formen + regler + ANIM + [(o.data, 'energy') for o in sc.objects if o.type == 'LIGHT'] + [(o.data, 'lens') for o in sc.objects if o.type == 'CAMERA']
+    objs = [o for o in sc.objects if not o.get('fest')]
     for f in bilder:
-        pose(f / FPS)
-        for o in alle:
-            z = (tuple(o.location), tuple(o.rotation_quaternion if o.rotation_mode == 'QUATERNION' else o.rotation_euler), tuple(o.scale), o.hide_render)
-            if vorher.get(o.name) != z or f == bilder[0]:
-                if f != bilder[0] and o.name in vorher and not o.get('_an'):
-                    o['_an'] = 1
-                o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
-                o.keyframe_insert('rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', frame=f)
-                o.keyframe_insert('hide_render', frame=f)
-            vorher[o.name] = z
-            if o.type == 'LIGHT': o.data.keyframe_insert('energy', frame=f)
-            if o.type == 'CAMERA':
-                o.data.keyframe_insert('lens', frame=f)
-                if o.data.dof.use_dof: o.data.dof.keyframe_insert('focus_distance', frame=f)
-        for o in sc.objects:
-            if o.type == 'MESH' and o.data.shape_keys:
-                for k in o.data.shape_keys.key_blocks[1:]: k.keyframe_insert('value', frame=f)
-        for m in bpy.data.materials:
-            for n in m.get('regler', []):
-                m.node_tree.nodes[n].outputs[0].keyframe_insert('default_value', frame=f)
+        pose(f)
+        for o in objs:
+            q = o.rotation_mode == 'QUATERNION'
+            auf.setdefault(o.name, []).append((*o.location, *(o.rotation_quaternion if q else o.rotation_euler), *o.scale, float(o.hide_render)))
+        for i, (id_, pf) in enumerate(extra):
+            v = id_.path_resolve(pf); auf.setdefault(i, []).append(tuple(v) if hasattr(v, '__len__') else (float(v),))
+    import numpy as np
+    for o in objs:
+        a = np.array(auf[o.name], np.float32)
+        if len(a) < 2 or np.ptp(a, axis=0).max() < 1e-7: continue
+        q = 4 if o.rotation_mode == 'QUATERNION' else 3; c = [0, 3, 3 + q, 6 + q, 7 + q]
+        for (x, y), pf in zip(zip(c, c[1:]), ('location', 'rotation_quaternion' if q == 4 else 'rotation_euler', 'scale', 'hide_render')):
+            if np.ptp(a[:, x:y], axis=0).max() > 1e-7: _kurve(o, pf, a[:, x:y], bilder)
+    for i, (id_, pf) in enumerate(extra):
+        a = np.array(auf[i], np.float32)
+        if len(a) > 1 and np.ptp(a, axis=0).max() > 1e-7: _kurve(id_, pf, a, bilder)

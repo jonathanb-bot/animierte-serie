@@ -82,7 +82,7 @@ def strahl(name, von, nach, b0, b1, farbe=(1, .78, .48), staerke=.5, flaechen=3)
         o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
 
 
-def staub(mitte, groesse, n, r=.022, farbe=(1, .85, .6), st=3, saat=1, name='Staub'):
+def staub(mitte, groesse, n, r=.012, farbe=(1, .82, .55), st=1.6, saat=1, name='Staub'):
     """Schwebende Teilchen als ein Netz. Rückgabe ist beweglich (langsam treiben lassen)."""
     rnd = random.Random(saat); bm = bmesh.new()
     for _ in range(n):
@@ -112,25 +112,18 @@ def bullauge(ort, r, dreh_z, hell=6, farbe=(.55, .78, 1)):
     return e
 
 
-def rahmen(ort, b, h, dreh_z, tier='hirsch'):
-    G = mat('Goldrahmen', (.80, .44, .11), rau=.32, metall=1, korn=.5, korngroesse=12); PA = mat('Papier', (.78, .70, .54), rau=.85, korn=.15, korngroesse=50); S = mat('Tusche', (.008, .009, .016), rau=.6)
+def rahmen(ort, b, h, dreh_z, tier='hirsch', lebendig=False, hell=.0):
+    """Goldrahmen mit Scherenschnitt. Gibt (Leer, Flachtier) zurück. lebendig: mit leuchtendem Auge."""
+    from .tier import Flachtier
+    G = mat('Goldrahmen', (.80, .44, .11), rau=.32, metall=1, korn=.5, korngroesse=12); PA = mat('RahmenPapier', (.74, .66, .50), rau=.85, korn=.15, korngroesse=50, leucht=hell)
     e = leer('Rahmen', ort=ort); e.rotation_euler = (0, 0, dreh_z)
-    for z in (-h / 2, h / 2): kasten('RL', (b + .30, .20, .24), .07, eltern=e, ort=(0, 0, z), mats=[G])
-    for x in (-b / 2, b / 2): kasten('RS', (.24, .20, h + .1), .07, eltern=e, ort=(x, 0, 0), mats=[G])
-    kasten('Blatt', (b, .05, h), 0, eltern=e, ort=(0, .06, 0), mats=[PA])
-    for p in SCHNITT[tier]:
-        g = min(b, h) * .42; flaeche('Schnitt', [(x * g, z * g) for x, z in p], .02, eltern=e, ort=(0, .02, -.05), mats=[S])
-    return e
-
-
-SCHNITT = {
-    'hirsch': [[(-.55, .10), (.25, .14), (.40, .42), (.62, .40), (.74, .28), (.52, .20), (.46, -.02), (.34, -.18), (.34, -.85), (.24, -.85), (.20, -.26), (-.34, -.28), (-.40, -.85), (-.50, -.85), (-.55, -.30)],
-               [(.42, .42), (.36, .70), (.18, .78), (.20, .72), (.32, .64), (.30, .90), (.36, .90), (.42, .66), (.50, .88), (.55, .86), (.50, .60), (.66, .76), (.70, .70), (.52, .42)]],
-    'wal': [[(-.85, .25), (-.70, .02), (-.35, .22), (.15, .34), (.62, .22), (.82, -.05), (.70, -.30), (.30, -.42), (-.20, -.30), (-.60, -.08), (-.90, -.12), (-.78, .05)]],
-    'drache': [[(-.9, -.35), (-.35, -.20), (.10, -.05), (.34, .30), (.62, .42), (.90, .30), (.66, .20), (.50, .02), (.36, -.36), (.50, -.72), (.34, -.72), (.14, -.42), (-.16, -.46), (-.30, -.74), (-.44, -.74), (-.36, -.42)],
-               [(-.05, -.08), (-.55, .85), (-.35, .62), (-.12, .74), (.02, .50), (.22, .56), (.20, .10)]],
-    'fuchs': [[(-.95, .05), (-.60, .26), (-.35, .06), (.20, .10), (.36, .44), (.44, .26), (.56, .44), (.62, .20), (.90, .04), (.56, -.06), (.36, -.24), (.36, -.72), (.26, -.72), (.16, -.28), (-.30, -.30), (-.34, -.72), (-.46, -.72), (-.46, -.22), (-.70, -.10)]],
-}
+    for z in (-h / 2, h / 2): kasten('RL', (b + .34, .24, .28), .08, eltern=e, ort=(0, 0, z), mats=[G])
+    for x in (-b / 2, b / 2): kasten('RS', (.28, .24, h + .1), .08, eltern=e, ort=(x, 0, 0), mats=[G])
+    kasten('Blatt', (b, .05, h), 0, eltern=e, ort=(0, .07, 0), mats=[PA])
+    f = Flachtier(tier, min(b, h) * .44, .03, eltern=e, mat_=mat('Tusche', (.008, .009, .016), rau=.6)); f.wurzel.location = (0, .01, -.05)
+    if not lebendig:
+        for o in f.auge.children: o.hide_render = True
+    return e, f
 
 
 def spinde(x, y0, anzahl, nr0=117, dreh_z=-math.pi / 2):
@@ -167,7 +160,7 @@ def teppich(y0, y1, b=3.0):
 
 def flur(laenge=72, breite=13.0, hoehe=11.0, licht_staerke=1.0):
     """Der große Schulflur. Läuft entlang Y, Fenster links (-X), Spinde rechts (+X)."""
-    W = stein(); H = holz(); HD = holz('HolzDunkel', (.022, .012, .008), (.055, .028, .014)); B = mat('Messing', (.85, .48, .14), rau=.25, metall=1)
+    W = stein(); H = holz(); HD = holz('HolzDunkel', (.022, .012, .008), (.055, .028, .014), rau=.75); B = mat('Messing', (.85, .48, .14), rau=.25, metall=1)
     y0, y1 = -14, laenge - 14; m = (y0 + y1) / 2; hb = breite / 2
     kasten('Boden', (breite + 1, laenge, .4), 0, ort=(0, m, -.2), mats=[fliesen()]); teppich(y0, y1)
     for s in (-1, 1):
@@ -188,12 +181,19 @@ def flur(laenge=72, breite=13.0, hoehe=11.0, licht_staerke=1.0):
             for s in (-1, 1): schiffslaterne((s * 2.9, y, 9.2), 1.15, licht_an=y < 46, st=150 * licht_staerke)
         ym = y + 3
         if ym < y1 - 1:
-            bullauge((-hb + .05, ym, 5.4), 1.55, math.pi / 2, hell=2.2)
+            bullauge((-hb + .24, ym, 5.4), 1.55, math.pi / 2, hell=2.6)
             if k % 2 == 0 and ym > -8:
                 strahl('fenster', (-hb + .3, ym, 5.6), (3.2, ym - 2.0, -.2), 1.35, 2.7, (.62, .80, 1), .085)
             if k % 2 == 1 or ym > 26: rahmen((hb - .14, ym, 6.3), 2.0, 2.5, -math.pi / 2, ('hirsch', 'wal', 'drache', 'fuchs')[k % 4])
     for y in (-3.5, 20.0, 43.0): spinde(hb - .65, y + 9.0, 7, 117 + int(y + 4) % 60, -math.pi / 2)
     # Ende: großes Rundfenster mit dem Leuchtturm
     kasten('Stirn', (breite + 1, .6, hoehe + 6), 0, ort=(0, y1, hoehe / 2), mats=[W]); bullauge((0, y1 - .5, 7.0), 3.3, 0, hell=4, farbe=(1, .80, .50)); strahl('ende', (0, y1 - 1, 7), (0, y1 - 34, 1.5), 3, 6.5, (1, .74, .42), .05)
+    kasten('Stirn0', (breite + 1, .6, hoehe + 6), 0, ort=(0, y0, hoehe / 2), mats=[W]); D_ = mat('FlurTor', (.030, .060, .085), rau=.45, korn=.25, korngroesse=6, fleck=.2)
+    for s in (-1, 1):
+        kasten('Tor', (2.9, .3, 8.2), .06, ort=(s * 1.5, y0 + .45, 4.1), mats=[D_]); ring('TorB', .8, .10, n=36, ort=(s * 1.5, y0 + .66, 5.9), mats=[B]); walze('TorG', .76, .1, n=30, achse='Y', ort=(s * 1.5, y0 + .60, 5.9), mats=[leuchtmat('TorGlas', (.50, .74, 1), 1.4)])
+        for z in (1.0, 3.6, 7.6): kasten('TorL', (2.7, .1, .28), .04, ort=(s * 1.5, y0 + .64, z), mats=[B])
+        kasten('TorR', (.5, .8, 8.8), .1, ort=(s * 3.2, y0 + .5, 4.4), mats=[H])
+    kasten('TorO', (7.0, .9, .6), .1, ort=(0, y0 + .5, 8.7), mats=[H])
     # Grundlicht: kühl von den Fenstern, warm vom Ende
-    licht('AREA', (-hb + .6, 6, 8), 520 * licht_staerke, (.40, .64, 1), 7, ziel=(2, 8, 1)); licht('AREA', (-hb + .6, 30, 8), 520 * licht_staerke, (.40, .64, 1), 7, ziel=(2, 30, 1)); licht('AREA', (0, y1 - 3, 8), 700 * licht_staerke, (1, .70, .38), 5, ziel=(0, 20, 1))
+    licht('AREA', (-hb + .6, 6, 8), 520 * licht_staerke, (.40, .64, 1), 7, ziel=(2, 8, 1)); licht('AREA', (-hb + .6, 30, 8), 520 * licht_staerke, (.40, .64, 1), 7, ziel=(2, 30, 1)); licht('AREA', (0, y1 - 3, 8), 900 * licht_staerke, (1, .70, .38), 5, ziel=(0, 20, 1))
+    for y in (-2, 14, 30): o = licht('AREA', (0, y, 9.0), 620 * licht_staerke, (1, .80, .60), 6, ziel=(0, y, 0)); o.visible_glossy = False
