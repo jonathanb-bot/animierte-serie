@@ -1,0 +1,7 @@
+film.wav
+ausschnitt.wav
+spur-*.wav
+cache/
+pruefung/
+klangsatz/
+__pycache__/

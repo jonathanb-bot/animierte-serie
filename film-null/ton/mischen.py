@@ -1,7 +1,7 @@
 """Mischt Stimme, Musik und Geräusche zum Filmton.
 
 python ton/mischen.py                       ganzer Film nach ton/film.wav (48 kHz, Stereo, 24 Bit)
-python ton/mischen.py --von 64 --bis 83     nur diese Sätze, nach ton/ausschnitt.wav
+python ton/mischen.py --von 601 --bis 618   nur diese Nummern, nach ton/ausschnitt.wav
     --ziel datei.wav    andere Zieldatei          --spuren         Stimme, Musik, Geräusche zusätzlich einzeln (ton/spur-*.wav)
     --ohne stimme,musik,geraeusche                einzelne Spuren weglassen
     --platzhalter ordner    Ersatzstimme NNN.wav, solange ton/stimme/NNN.flac fehlt (sonst ein leises Summen)
@@ -29,7 +29,7 @@ def stimme(u, ordner=None, nummern=None):
     S, art = {}, {}
     for e in u.plan:
         nr = e['nr']
-        if nummern and nr not in nummern: continue
+        if not e['text'] or nummern and nr not in nummern: continue            # stumme Stellen haben keine Stimme
         for p, a in ((HIER + '/stimme/%03d.flac' % nr, 'echt'), ((ordner or '') + '/%03d.wav' % nr, 'ersatz')):
             if os.path.exists(p) and (a == 'echt' or ordner):
                 x, sr = sf.read(p, dtype='float32', always_2d=True); x = x.mean(1); S[nr] = x if sr == SR else sg.resample_poly(x, SR // np.gcd(SR, sr), sr // np.gcd(SR, sr)).astype(np.float32); art[nr] = a; break
@@ -102,7 +102,7 @@ def energie(x, n): e = (kgewicht(np.atleast_2d(x)) ** 2).sum(0); w = SR // CR; e
 
 
 def mischen(u, von=None, bis=None, ordner=None, stimme_db=None, ohne=(), laut=print):
-    nummern = [e['nr'] for e in u.plan if (von or 0) <= e['nr'] <= (bis or 999)]; a = u.am(nummern[0]); b = u.am(nummern[-1], 'bis') + (1.2 if nummern[-1] == u.plan[-1]['nr'] and bis is None else 0); n = n_(b - a); t0 = time.time(); S, art = stimme(u, ordner); stimme_db = fester_wert(S) if stimme_db is None else stimme_db; lv = lufs(np.concatenate(list(S.values()))) + 3.01 + stimme_db; S = {k: S[k] for k in nummern}; art = {k: art[k] for k in nummern}; V = np.zeros((2, n), np.float32)
+    nummern = [e['nr'] for e in u.plan if (von or 0) <= e['nr'] <= (bis or 999)]; a = u.am(nummern[0]); b = u.am(nummern[-1], 'bis') + (1.2 if nummern[-1] == u.plan[-1]['nr'] and bis is None else 0); n = n_(b - a); t0 = time.time(); S, art = stimme(u, ordner); stimme_db = fester_wert(S) if stimme_db is None else stimme_db; lv = lufs(np.concatenate(list(S.values()))) + 3.01 + stimme_db; S = {k: v for k, v in S.items() if k in nummern}; art = {k: art[k] for k in S}; V = np.zeros((2, n), np.float32)
     for nr, x in S.items(): legen(V, np.stack([x, x]) * db(stimme_db) , u.am(nr) - a)
     versatz = lv - BEZUG      # Bezug ist immer die ganze Stimme, damit Ausschnitte genauso klingen wie der Film
     laut('Stimme: fester Wert %+.1f dB für alle Sätze' % stimme_db); laut('Stimme: %d Sätze (%s), %.1f LUFS, Spitze %.1f dBFS' % (len(S), ', '.join('%d %s' % (list(art.values()).count(k), k) for k in sorted(set(art.values()))), lv, 20 * np.log10(np.abs(V).max())))

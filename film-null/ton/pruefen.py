@@ -1,5 +1,5 @@
 """Prüft die Mischung und malt Übersichten nach ton/pruefung/ (braucht zusätzlich matplotlib).
-python ton/pruefen.py [--von 64 --bis 83] [--platzhalter ordner]"""
+python ton/pruefen.py [--von 601 --bis 618] [--platzhalter ordner]"""
 import argparse
 from mischen import *
 
@@ -10,7 +10,7 @@ def bericht(r, u):
     l = lufs(X); fein = max(np.abs(sg.resample_poly(X[:, i:i + 20 * SR], 4, 1, axis=1)).max() for i in range(0, n, 20 * SR)); zeile(20 * np.log10(fein) < -1, 'Spitze %.2f dBTP' % (20 * np.log10(fein))); print('       Lautheit %.1f LUFS, Stimme allein %.1f. Leiser als −16 ist so gewollt: Jonathan will die Stimme unbearbeitet, also ohne Begrenzer' % (l, lufs(V))); zeile(l < -14.5, 'nicht zu laut')
     ev, em, eg = (energie(x, m) for x in (V, M, G)); D = []
     for e in u.plan:
-        if e['nr'] in r['nummern']: i, j = int((e['von'] - a) * CR), int((e['von'] + e['sprich'] - a) * CR); D.append((e['nr'], *(10 * np.log10(max(1e-12, ev[i:j].mean()) / max(1e-12, x[i:j].mean())) for x in (em, eg, em + eg))))
+        if e['nr'] in r['art']: i, j = int((e['von'] - a) * CR), int((e['von'] + e['sprich'] - a) * CR); D.append((e['nr'], *(10 * np.log10(max(1e-12, ev[i:j].mean()) / max(1e-12, x[i:j].mean())) for x in (em, eg, em + eg))))
     D = np.array(D); zeile(D[:, 1].min() >= 10, 'Abstand Stimme–Musik je Satz: kleinster %.1f dB (Satz %d), Mittel %.1f' % (D[:, 1].min(), D[D[:, 1].argmin(), 0], np.median(D[:, 1]))); print('       Abstand Stimme–Geräusche: kleinster %.1f dB (Satz %d), Mittel %.1f · zusammen kleinster %.1f' % (D[:, 2].min(), D[D[:, 2].argmin(), 0], np.median(D[:, 2]), D[:, 3].min()))
     print('       ohne hörbare Musik (Abstand > 35 dB): ' + ', '.join('%d' % q[0] for q in D if q[1] > 35))
     for (x, y) in plan.STILLE:
