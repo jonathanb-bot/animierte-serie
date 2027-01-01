@@ -251,7 +251,7 @@ KONTEN_EN = {"tiktok": "storys4you_eng", "instagram": "zernio:3", "youtube": "ze
 
 def ki_satz(text: str, englisch: bool = False) -> str:
     """YouTube: KI-Label bleibt aus, dafür steht dieser Satz in jeder Beschreibung (taeglich/wachstum.md Punkt 8, #68)."""
-    satz = "Animated and voiced with computer and AI assistance." if englisch else "Animation und Stimme mit Computer- und KI-Unterstützung erstellt."
+    satz = "Made with AI assistance." if englisch else "Mit KI-Unterstützung erstellt."
     return "" if satz in text else satz + "\n"
 
 
@@ -368,6 +368,12 @@ def main(argv=None) -> int:
         eintrag_text = {**eintrag, **eintrag["en"]}
     else:
         eintrag_text = eintrag
+    # Jonathan 1.1.2027: Beschreibungen kurz und knapp, Musik nie vermerken
+    if eintrag_text.get("beschreibung"):
+        kurz = re.sub(r"\s*\b(Musik|Music|Song):[^\n]*", "", eintrag_text["beschreibung"]).strip()
+        eintrag_text = {**eintrag_text, "beschreibung": kurz}
+        if len(kurz) > 200:
+            print(f"Hinweis: Beschreibung hat {len(kurz)} Zeichen, höchstens 2 kurze Sätze (Regel vom 1.1.2027)")
     for feld in ("titel", "beschreibung", "hashtags"):
         if not eintrag_text.get(feld):
             print(f"Feld „{feld}“ fehlt im Verlauf-Eintrag"); return 1

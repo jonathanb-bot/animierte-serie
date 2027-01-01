@@ -46,7 +46,7 @@
 > - **„Ich → Familie → Stadt → Welt“ (#48)** gilt weiter, aber nur, wenn der Schritt danach etwas für dich ändert.
 > - **Nicht wiederholen:** „Opa wird blass / vor 50 Jahren“ (b14, b15, b16, b18). Opa kennt das Geheimnis höchstens in jeder fünften Folge.
 > - **Entwürfe, noch ohne Stimme und ohne Szene** (dürfen verbessert oder durch eine bessere Idee ersetzt werden): 23.12. `block/entwurf/briefkasten-morgen`, 24.12. `block/entwurf/zehn-kilo`, 25.12. `block/entwurf/kommt-nie-wieder` (Berlin 1948: vorher Fakten prüfen, auf YouTube nach ähnlichen Videos suchen, Erfundenes in der Beschreibung nennen).
-> - **Like/Abo (Jonathan 22.12.):** in jede Beschreibung (DE + EN) ein kurzer Satz, z. B. „Liken und Abonnieren kostet dich nichts und hilft mir sehr.“ / „Liking and subscribing is free and helps me a lot.“ Nicht im Video sprechen.
+> - **Beschreibung (Jonathan 1.1.2027, ersetzt Like/Abo-Satz vom 22.12.):** höchstens 2 kurze Sätze plus Hashtags, nie die Musik nennen, kein Like-/Abo-Satz.
 > - **Kommentar-Anlass + Kanalbesuch (Jonathan 27.12., nach dem „Trust Score“-Video):** In jede Beschreibung (DE + EN) eine kurze offene Frage zur Folge, auf die man eine eigene Antwort hat (z. B. „Hättest du Finster gerettet?“ / „Would you have saved Finster?“), keine A/B/C-Wahl, nicht im Video sprechen. Dazu ein Satz, der auf den Kanal lenkt: „Jeden Tag eine neue Folge – schau auf meinem Kanal vorbei.“ / „A new episode every day – check out my channel.“ Test ab b33: in `verlauf.json` → `elemente` „Kommentar-Frage“ eintragen; die Wochenanalyse vergleicht Kommentare je 1.000 Aufrufe vorher/nachher.
 > - In `verlauf.json` → `elemente` „Bauplan“ eintragen, damit die Wochenanalyse vorher/nachher vergleichen kann.
 

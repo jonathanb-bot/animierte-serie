@@ -29,5 +29,5 @@ Zeitplan: `stimme/stimme.json` (Aufnahme, die im Video nicht zu hören ist). Bil
 ## Text zum Posten (erst nach Freigabe)
 
 **Titel:** Dieses Haus steht auf 1.732 Beinen 🏛️
-**Beschreibung:** Baugeschichte: Die Elbphilharmonie in Hamburg steht wirklich auf einem ausgehöhlten Kakaolager und auf 1.732 Pfählen. Der Konzertsaal ist ein eigenes Haus im Haus und ruht auf 362 Stahlfedern, damit drinnen kein Schiff zu hören ist. Geplant waren 77 Millionen Euro, am Ende wurden es 866. Versunken ist sie natürlich nie, und die Badewanne ist erfunden. Welches Bauwerk soll als Nächstes drankommen? Musik: In this town (Xoetsy)
+**Beschreibung:** Die Elbphilharmonie steht wirklich auf 1.732 Pfählen. Der Konzertsaal ruht auf 362 Stahlfedern, damit man kein Schiff hört.
 **Hashtags:** #architektur #hamburg · **Kommentar-Frage:** Welches Bauwerk soll als Nächstes drankommen? · **13+:** ok

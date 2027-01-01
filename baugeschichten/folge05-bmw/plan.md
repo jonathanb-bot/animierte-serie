@@ -28,5 +28,5 @@ Zeitplan: `stimme/stimme.json` (Wortzeiten einer Aufnahme, die im Video nicht zu
 ## Text zum Posten (erst nach Freigabe)
 
 **Titel:** Dieses Hochhaus wurde von oben nach unten gebaut 🏢
-**Beschreibung:** Baugeschichte: Beim BMW-Vierzylinder in München kam wirklich zuerst die oberste Etage dran. Alle vier Türme hängen an einem Kreuz auf dem Betonkern, zusammen 16.800 Tonnen. Fertig wurde er pünktlich zu Olympia 1972, und für das heimlich aufgehängte Logo gab es über 110.000 Mark Strafe. Der Chef und die Müslischüssel sind ein Witz. Welches Bauwerk soll als Nächstes drankommen? Musik: In this town (Xoetsy)
+**Beschreibung:** Beim BMW-Vierzylinder in München kam wirklich die oberste Etage zuerst dran. Alle vier Türme hängen an einem Kreuz auf dem Betonkern.
 **Hashtags:** #architektur #münchen · **Kommentar-Frage:** Welches Bauwerk soll als Nächstes drankommen? · **13+:** ok

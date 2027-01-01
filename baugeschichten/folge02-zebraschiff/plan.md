@@ -73,8 +73,5 @@ Rivale malt sein graues Schiff heimlich als Zebra an (gleiche Bildidee wie im er
 ## 6. Text zum Posten (erst nach Freigabe)
 
 **Titel:** Warum dieses Kriegsschiff wie ein Zebra aussieht 🦓 · **Titelbild:** `titelbild.jpg` („EIN ZEBRA?!“, gleicher Stil wie Folge 1)
-**Beschreibung:** Baugeschichte #2: Im Ersten Weltkrieg fuhren wirklich über 4.000 Schiffe mit solchen Mustern, jedes mit einem eigenen. Verstecken sollte das niemanden,
-nur verwirren: Vom U-Boot aus konnte man Kurs und Tempo kaum noch schätzen. Der Admiral, dein Rivale und die Übungstorpedos sind erfunden. Dass sich der König
-beim Kurs vertippt hat, ist überliefert. Welche verrückte Erfindung soll als Nächstes drankommen? Liken und Abonnieren kostet dich nichts und hilft mir sehr.
-Musik: In this town (Xoetsy)
+**Beschreibung:** Über 4.000 Schiffe fuhren im Ersten Weltkrieg wirklich so herum. Das Muster sollte U-Boote verwirren.
 **Hashtags:** #geschichte #schiffe · **Kinderprüfung:** 13+ (keine Gewalt im Bild, Übungstorpedos mit Boxhandschuh)
