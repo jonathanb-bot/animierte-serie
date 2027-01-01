@@ -119,7 +119,7 @@ def idas_zeichen(t, t0=0.0, takt=.34):
 from .basis import Knoten, zeitknoten, blatt
 
 
-def flammenmat(name='Feuer', stufen=((.0, (.9, .03, .002)), (.40, (1, .16, .008)), (.75, (1, .45, .04)), (1, (1, .80, .25))), st=2.0, tempo=1.0):
+def flammenmat(name='Feuer', stufen=((.0, (.9, .03, .002)), (.40, (1, .16, .008)), (.75, (1, .45, .04)), (1, (1, .72, .18))), st=1.35, tempo=1.0):
     m = bpy.data.materials.get(name)
     if m: return m
     q = Knoten(name); u = q.xyz('UV'); t = zeitknoten(q.nt); oi = q.neu('ShaderNodeObjectInfo'); ph = q.M('MULTIPLY', oi.outputs['Random'], 37.)

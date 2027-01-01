@@ -46,7 +46,7 @@ class Monster:
         rnd = random.Random(2)
         for i in range(9):
             w = -1.25 + 2.5 * i / 8; x, y = S(w) * .95, -1.35 - C(w) * 1.25; l = rnd.uniform(.38, .72); walze('MZo', .13, l, r2=.01, n=8, eltern=s.kopf, ort=(x, y, .00 - l / 2 + .06), dreh=(pi, 0, 0), mats=[Z]); walze('MZu', .12, l * .8, r2=.01, n=8, eltern=s.kiefer, ort=(x * .98, y + .22, -.02 + l * .3), mats=[Z])
-        s.am, s.augenhell = leuchtregler('MonsterAuge', (1, .30, .02), 5); s.augen = []
+        s.am, s.augenhell = leuchtregler('MonsterAuge', (1, .26, .01), 2.6); s.augen = []
         for i, (x, y, z, r) in enumerate(((.62, -2.00, .86, .25), (1.02, -1.72, 1.02, .20), (1.33, -1.20, 1.00, .16))):
             for v in (-1, 1): a = kugel('MAuge', r, eltern=s.kopf, ort=(v * x, y, z), skal=(1, .8, .62), n=18, mats=[s.am]); a.rotation_euler = (0, v * .32, 0); kugel('MPup', r * .36, eltern=a, ort=(0, -r * .68, 0), skal=(.38, .5, 1.5), n=10, mats=[mat('MPup', (.0, .0, .0))]); s.augen.append(a)
         for v in (-1, 1): horn(s.kopf, [(v * 1.15, -.35, 1.15), (v * 2.5, .1, 1.6), (v * 2.35, -1.3, 3.0)], .38, H); horn(s.kopf, [(v * .55, .0, 1.25), (v * .95, .9, 2.1), (v * 1.0, 1.0, 3.1)], .26, H); horn(s.kiefer, [(v * .95, -1.6, -.5), (v * 1.35, -2.1, -.9), (v * 1.15, -2.9, -.8)], .15, H)
@@ -63,7 +63,7 @@ class Monster:
     def pose(s, t, kopf=(0, 0, 0), maul=.08, augen=1., blinzel=0., rumpf=(.10, 0, 0), armR=(-.25, .22, .15), armL=(-.25, -.22, -.15), ellR=.55, ellL=.55, huefte=(0, 0, 0), atem=1., ort=None, drehung=None):
         q = atem * S(t * 1.5); s.huefte.location = (huefte[0], huefte[1], 4.1 + huefte[2] + .04 * q); s.rumpf.rotation_euler = (rumpf[0] + .018 * q, rumpf[1], rumpf[2]); s.rumpf.scale = (1 + .010 * q, 1 + .022 * q, 1); s.kopf.rotation_euler = (kopf[0] - .02 * q, kopf[1], kopf[2]); s.kiefer.rotation_euler = (maul * .85, 0, 0); s.schlund.scale = (1, 1, .5 + 1.6 * maul)
         for n, a, e in (('R', armR, ellR), ('L', armL, ellL)): s.arm[n].rotation_euler = (a[0] + .03 * q, a[1], a[2]); s.unterarm[n].rotation_euler = (-e, 0, 0)
-        s.augenhell(5 * augen); s.licht.data.energy = s.le * augen * (1 + 2.5 * maul)
+        s.augenhell(2.6 * augen); s.licht.data.energy = s.le * augen * (1 + 2.5 * maul)
         for a in s.augen: a.scale = (1, 1, max(.05, 1 - blinzel))
         if ort is not None: s.wurzel.location = ort
         if drehung is not None: s.wurzel.rotation_euler = (0, 0, drehung)
@@ -123,7 +123,7 @@ class Malzar(Figur):
         for i in range(7): x = -.33 + .11 * i; kasten('ZahnO', (.092, .09, .15), .025, eltern=s.kopf, ort=(x, -.47 + .10 * abs(i - 3) ** 1.6 / 6, .165), mats=[K])
         s.kiefer = leer('Kiefer', s.kopf, (0, .15, .30)); kasten('KieferK', (.84, .80, .22), .09, eltern=s.kiefer, ort=(0, -.30, -.34), mats=[K]); kasten('Kinn', (.44, .22, .24), .08, eltern=s.kiefer, ort=(0, -.62, -.38), mats=[K]); [kasten('KAst', (.13, .30, .46), .05, eltern=s.kiefer, ort=(v * .42, -.05, -.14), mats=[K]) for v in (-1, 1)]
         for i in range(6): x = -.26 + .104 * i; kasten('ZahnU', (.086, .08, .13), .022, eltern=s.kiefer, ort=(x, -.60 + .08 * abs(i - 2.5) ** 1.6 / 5, -.20), mats=[K])
-        am, s._auge = leuchtregler('MalzarAuge', (1, .02, .008), 5); s.augen = [kugel('MaAuge', .078, eltern=s.kopf, ort=(v * .275, -.575, .73), n=16, mats=[am]) for v in (-1, 1)]; s.al = licht('POINT', (0, -.95, .72), 1.6 * gr ** 2, (1, .10, .04), .15 * gr, eltern=s.kopf); s.ale = s.al.data.energy
+        am, s._auge = leuchtregler('MalzarAuge', (1, .03, .01), 2.6); s.augen = [kugel('MaAuge', .078, eltern=s.kopf, ort=(v * .275, -.575, .73), n=16, mats=[am]) for v in (-1, 1)]; s.al = licht('POINT', (0, -.95, .72), 1.6 * gr ** 2, (1, .10, .04), .15 * gr, eltern=s.kopf); s.ale = s.al.data.energy
         # Krone aus sieben Teilen
         s.krone = leer('Krone', s.kopf, (0, .03, 1.22)); s.kt = []; ST = leuchtmat('KronStein', (1, .03, .02), 1.3)
         if krone:
@@ -158,7 +158,7 @@ class Malzar(Figur):
         s.pose(); s.mimik(); s.umhang(0)
 
     def mimik(s, augen=1.0, maul=0., *_):
-        s._auge(5 * augen); s.al.data.energy = s.ale * augen; s.kiefer.rotation_euler = (.42 * maul, 0, 0)
+        s._auge(2.6 * augen); s.al.data.energy = s.ale * augen; s.kiefer.rotation_euler = (.42 * maul, 0, 0)
         for o in s.augen: o.scale = (min(1.35, .55 + .45 * max(0, augen)),) * 3; o.hide_render = augen <= .02
 
     def umhang(s, t, wind=0., weit=0.):
@@ -222,10 +222,10 @@ class Gott(Figur):
     ROBE = [((.70, .66, .58), (1, .62, .16)), ((.05, .11, .30), (.62, .82, 1)), ((.22, .03, .035), (1, .45, .2)), ((.03, .16, .11), (.6, 1, .6)), ((.10, .035, .20), (.85, .6, 1)), ((.30, .17, .04), (1, .8, .4)), ((.02, .022, .03), (.8, .85, .95)), ((.05, .20, .24), (.5, 1, 1)), ((.34, .09, .14), (1, .65, .75)), ((.13, .13, .15), (.9, .9, .95)), ((.16, .20, .05), (.9, 1, .5))]
     AUGE = [(1, .66, .12), (.5, .8, 1), (1, .30, .08), (.4, 1, .5), (.8, .4, 1), (1, .85, .4), (.9, .95, 1), (.3, 1, 1), (1, .5, .7), (1, 1, 1), (.8, 1, .3)]
     def __init__(s, nr=0, zeichen=True):
-        f, z = s.ROBE[nr % 11]; Figur.__init__(s, 'Gott%d' % nr, 'gott%d' % nr, mantel=(f, z, tuple(x * .5 for x in f)), haut=(.004, .004, .006), haar=('dutt', (.004, .004, .005)), glanz_paspel=.7); s.haar.hide_render = True; [setattr(o, 'hide_render', True) for o in s.haarhalter.children]
+        f, z = s.ROBE[nr % 11]; Figur.__init__(s, 'Gott%d' % nr, 'gott%d' % nr, mantel=(f, z, tuple(x * .5 for x in f)), haut=(.004, .004, .006), haar=('dutt', (.004, .004, .005)), glanz_paspel=.7); s.haar.hide_render = True; [setattr(o, 'hide_render', True) for o in [*s.haarhalter.children, *(c for c in s.kopf.children if c.name.startswith('Schaedel'))]]
         M = bpy.data.materials['Mantel_gott%d' % nr]; PA = s.paspel; kap, t = kapuze_auf(s.kopf, M, mat('GottInnen', (.003, .003, .004), rau=1)); rohr('KapS', [(math.copysign(abs(S(w)) ** .75, S(w)) * .81, -.64 + .1 * C(w), .66 + math.copysign(abs(C(w)) ** .75, C(w)) * (.91 if C(w) > 0 else .79) + .06) for w in [2 * pi * i / 40 for i in range(41)]], .035, eltern=s.kopf, mats=[PA])
         DU = mat('GottMaske', (.0, .0, .0), rau=1, glanz=0); kugel('GottDunkel', .72, eltern=s.kopf, ort=(0, .0, .66), skal=(.98, .84, 1.02), mats=[DU]); am, s._au = leuchtregler('GottAuge%d' % nr, s.AUGE[nr % 11], 3); s.ao = []
-        for v in (-1, 1): o = kugel('GAuge', .105, eltern=s.kopf, ort=(v * .235, -.600, .70), skal=(1.35, .4, .62), n=18, mats=[am]); o.rotation_euler = (0, v * .22, 0); s.ao.append(o)
+        for v in (-1, 1): o = kugel('GAuge', .105, eltern=s.kopf, ort=(v * .235, -.600, .70), skal=(1.35, .55, .62), n=18, mats=[am]); o.rotation_euler = (0, v * .22, 0); s.ao.append(o)
         if zeichen:
             e = leer('Zeichen', s.kopf, (0, .95, .95)); Z = leuchtmat('GottZ%d' % nr, z, 1.2); k = 3 + nr % 6; ring('GZ', 1.45, .035, n=72, eltern=e, mats=[Z]); s.zeichen = e
             for i in range(k * 2): a = 2 * pi * i / (k * 2); r0, r1 = 1.52, 1.95 if i % 2 == 0 else 1.72; flaeche('GZs', [(S(a - .05) * r0, C(a - .05) * r0), (S(a) * r1, C(a) * r1), (S(a + .05) * r0, C(a + .05) * r0)], .03, eltern=e, mats=[Z])
