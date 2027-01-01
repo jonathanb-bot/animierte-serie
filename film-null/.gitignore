@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+bilder/
+raus/
+modelle/
+ton/film.wav
+ton/spur-*.wav
+ton/ausschnitt.wav
+ton/pruefung/
+ton/klangsatz/
+ton/cache/
