@@ -163,6 +163,7 @@ def s301(z):
 def tuscheln(z, seite, wer, zweite, dritte, y):
     """Gruppe im Vordergrund (bei x = seite · 8), Kael geht unscharf dahinter vorbei."""
     X = seite * 8.; kx = X + seite * 5.6; w = weg_hof(y - 4 * z.d * (.22 if seite > 0 else .66), (kx - seite * 2, y, 7.)); k = w.k
+    for q in w.s['blueten'].l: [setattr(o, 'delta_location', (-seite * 33, 0, 0)) for o in q]      # Blüten nur im Hintergrund, nie vor den Gesichtern
     pl = (Vector((X, y + seite * 1.9, 0)), Vector((X + seite * .1, y - seite * 1.95, 0)), Vector((X - seite * 2.6, y + seite * 4.2, 0))); F = [schueler('T%d' % i, n) for i, n in enumerate((wer, zweite, dritte))]
     for f, p in zip(F[:2], pl): grund(f, ort=p, drehung=zu(p, (X + seite * 1.9, y)), **HALTUNG['steht'])
     grund(F[2], ort=pl[2], drehung=zu(pl[2], (0, y)), **HALTUNG['lacht']); licht3((X, y, 4.4), .34, zu((X, y), (kx, y)), abstand=7, warm=(1, .86, .70))
@@ -206,7 +207,7 @@ def s304(z):
             lebe(f, t, **{n: misch(g[n], H[n], u) for n in g}, ort=p + Vector((0, 6.5 * r / h * h, 0)))
         schau(l, K_ + Vector((0, 0, 4.6)), .7); l.mimik(bl(l, t, 'offen'), 'smirk')
         yk = 4 - 4 * max(0, .5 - t) ; g = k.gehen(t - .5, 1.1, .45); u = weich(t, .42, .62); lebe(k, t, **{**P['taschen'], **{n: misch(g[n], P['taschen'].get(n, (0, 0, 0) if n in ('huefte', 'rumpf') else 0.), u) for n in ('beinR', 'beinL', 'knieR', 'knieL', 'huefte', 'rumpf')}}, ort=(0, yk, 0)); zur_mensa(k, t); ruhig(k, t, augen='braue' if t > h + .2 else 'genervt')
-    z.cam(0, None, None, linse=27, bahn=lambda x, t: ((1.1, 4.9 - .6 * weich(t, h, b), .55 + 1.2 * weich(t, h, b)), (0, 9.8, .9 + 3.5 * weich(t, h + .05, b - .12)), 0.))
+    z.cam(0, None, None, linse=27, bahn=lambda x, t: ((2.3, 5.5 - .2 * weich(t, h, b), .55 + 1.5 * weich(t, h, b - .15)), (0, 9.8, .9 + 3.4 * weich(t, h - .05, b - .25)), 0.))
     z.cam(b, (4.6, -1.2, 5.6), (-.4, 8.2, 3.7), (4.0, -.8, 5.4), (-.3, 8.2, 3.8), linse=27)
     return pose
 
@@ -301,10 +302,11 @@ def s310(z):
 
 @szene(311)
 def s311(z):
-    o = streit(haltungen=STAUNT); k, l = o.k, o.l; a = z.bei('drei') - .25; b = z.s[1]; c = z.bei('morgen') - .1
+    o = streit(haltungen=STAUNT); k, l = o.k, o.l; a = z.bei('drei') - .25; b = z.s[1]; c = z.bei('morgen') - .1; e = z.bei('Minuten') - .1
     def pose(t):
         o.grund(t, 0); x = 1 - weich(t, b - .25, b + .2); zur_mensa(k, t, .7); uhrblick(k, t, x)
-        if t > b: schau(k, misch((1.5, 45, 14), tuple(L_ + Vector((0, 0, 4.6))), weich(t, b, b + .3)), .9)
+        if t < b: schau(k, L_ + Vector((0, 0, 4.6)), weich(t, e, e + .3))
+        if t > b: schau(k, misch(tuple(L_ + Vector((0, 0, 4.6))), tuple(L_ + Vector((0, 0, 4.6))), weich(t, b, b + .3)), .9)
         ruhig(k, t, z, augen='genervt'); lebe(l, t, rumpf=(.05, 0, 0), armR=(-.5, .2, .4), armL=(-.45, -.2, -.4), ellR=.7, ellL=.7); l.hand('R', 'offen'); l.hand('L', 'offen'); schau(l, K_ + Vector((0, 0, 4.6)), .8); l.mimik(bl(l, t, 'weit'), 'klein' if t < c else 'e')
         for f in o.f: schau(f, L_ + Vector((0, 0, 4.6)) if t > c else K_ + Vector((0, 0, 4.6)), .7); f.mimik('schock', 'klein')
     def nah(x, t): M = basis_matrix(k.unterarm['L']); p = M @ Vector((.56, -.02, -.80)); n = (M.to_3x3() @ Vector((1, .12, .10))).normalized(); return tuple(p + n * (2.5 - .3 * x)), tuple(p), 0.
@@ -324,11 +326,11 @@ def packt(o, t, x=1., hoch=1., blick_=None):
 
 @szene(312)
 def s312(z):
-    o = streit(haltungen=STAUNT, ll=0, lk=.36); k, l = o.k, o.l; licht3(N_ + Vector((0, 0, 4.4)), .22, .5, abstand=7); h = .30; b = z.bei('dich') - .1 if 'dich' in z.text else z.sprich * .6; a = min(z.bei('du', 2) - .1, b - .5); a = max(.85, a)
+    o = streit(haltungen=STAUNT, ll=0, lk=.36); k, l = o.k, o.l; licht3(N_ + Vector((0, 0, 4.4)), .22, .5, abstand=7); h = .30; b = z.bei('lustig') - .1; a = min(z.bei('du', 2) - .1, b - .5); a = max(.85, a)
     def pose(t):
         o.grund(t, t * .3); u = weich(t, 0, h); x = weich(t, .08, h); packt(o, t, x, weich(t, h - .02, h + .22) + feder(t, h + .15, .12)); l.wurzel.location = L_.lerp(N_, u)
         if t < h: g = l.gehen(t, 1.7, .5); [setattr(l.bein[s], 'rotation_euler', (g['bein' + s], 0, 0)) for s in 'RL']
-        ru = .05 * S(t * 15) * (z.laut(t) > .5); schau(l, kopfort(k), .85); l.kopf.rotation_euler[0] += ru; l.mimik('wuetend', z.mund(t, zu='zaehne', laut_=t > b)); schau(k, kopfort(l) if t < b else (3, 45, 13), .55, neigen=.04); ruhig(k, t)
+        ru = .05 * S(t * 15) * (z.laut(t) > .5); schau(l, kopfort(k), .85); l.kopf.rotation_euler[0] += ru; l.mimik('wuetend', z.mund(t, zu='zaehne', laut_=t > a)); schau(k, kopfort(l) if t < b else (3, 45, 13), .55, neigen=.04); ruhig(k, t)
         for f in o.f: schau(f, kopfort(k), .7); f.mimik('offen', 'smirk')
     z.cam(0, None, None, linse=30, bahn=erschuettert((5.9, 2.0, 4.4), (.1, 5.9, 3.6), (5.3, 2.3, 4.5), (.1, 5.4, 3.8), h, .22))
     z.cam(a, (3.2, 2.7, 5.0), (.15, 5.6, 4.65), (2.9, 2.9, 5.0), (.15, 5.6, 4.7), linse=36, blende=2.5, fokus=(0, 5.6, 4.8))
@@ -451,7 +453,7 @@ def s319(z):
 def s320(z):
     o = zuzweit(13.0); k, m, s = o.k, o.m, o.s; d = z.d; b = .60 * d; zu_ = .42 * d
     def pose(t):
-        o.grund(t, 3.2); x = 1 - weich(t, .12 * d, zu_); s['tuer'](x + abs(feder(t, zu_, .06))); schau(m, K_ + Vector((0, 0, 4.6)), .9); m.mimik('zu' if .25 * d < t < .25 * d + .10 or .40 * d < t < .40 * d + .09 else 'leer' if t < .2 * d else 'weit', 'klein')
+        o.grund(t, 3.2); x = 1 - weich(t, .12 * d, zu_); s['tuer'](x + abs(feder(t, zu_, .06))); schau(m, K_ + Vector((0, 0, 4.6)), .9); m.mimik('zu' if .25 * d < t < .25 * d + .10 or .40 * d < t < .40 * d + .09 else 'offen' if t < .2 * d else 'weit', 'klein')
         u = weich(t, b + .12, b + .55); schau(k, misch(tuple(MV_ + Vector((1, 30, 4))), (.4, 7, 2.6), u), .75); k.rumpf.rotation_euler = (.03 + .17 * u, 0, 0); k.rumpf.location = (0, 0, -.03 * u); k.arm['R'].location.z = k.arm['L'].location.z = 1.72 - .16 * u; k.mimik('weit' if t < b + .25 else 'muede', 'strich' if t < b + .3 else 'traurig')
     z.cam(0, (1.05, 4.6, 4.5), (.05, 8.1, 4.45), (.98, 4.8, 4.5), (.05, 8.1, 4.45), linse=36, blende=7, fokus=tuple(MV_ + Vector((0, -.6, 4.4))))
     z.cam(b, (2.7, 11.4, 4.9), (-.1, 4.6, 3.9), (2.5, 11.0, 4.85), (-.1, 4.6, 3.8), linse=38, blende=1.6, fokus=tuple(K_ + Vector((0, .6, 4.5))))
