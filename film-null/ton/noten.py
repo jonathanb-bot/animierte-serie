@@ -39,7 +39,7 @@ def stuecke(u):
     s.n('g', s.beat(108, 0), 4, 49, 110); s.n('tr', 0, s.beats, (74, 75, 81), 80); s.schwellen('tr', (0, .2), (s.beats, 1)); s.schwellen('c', (0, .6), (s.beats, 1))
 
     s = st('nur_rang_f', (110, plan.NACH_110), (113, 0), 70, lufs=-28, hall=.3, raum='zimmer'); viele(s, ('z', 'zupf', 104, .1), ('c', 'celesta', 92, -.2))
-    s.null_am('z', 110, 'bis', -.15, (62, 57, 53), .42, 78, .6); s.akzent('z', 112, 'ende', .28, 50, .2, 72)
+    s.null_am('z', 110, 'bis', -.15, (62, 57, 53), .42, 78, .6)                       # der vierte Ton kommt nicht
 
     s = st('drei_tage_zuvor', (113, 0), (201, 0), 72, lufs=-22, hall=.5, raum='weite', klang_aus=3); viele(s, ('p', 'pauke', 112, 0), ('s', 'streicher', 96, -.1), ('k', 'kontrabass', 110, .1), ('h', 'horn', 100, -.2), ('c', 'celesta', 84, .3))
     a = plan.TITEL_113; s.akzent('p', 113, a, 0, (26, 38), 2, 116); s.akzent('s', 113, a, 0, (50, 57, 62), 2.2, 76); s.akzent('k', 113, a, 0, (26, 38), 2.2, 96); s.null_am('h', 113, a, .1, (62, 57, 53), .45, 88, 1.); s.null_am('c', 113, a, .1, (86, 81, 77), .45, 62, 1.5)
@@ -74,7 +74,7 @@ def stuecke(u):
     h = 'Dm Gm Dm A'.split(); viele(s, ('f', 'fagott', 104, .2), ('z', 'zupf', 104, -.15), ('k', 'kontrabass', 96, .1), ('kl', 'klarinette', 80, -.3)); s.bass('z', h, 3, ((0, .3, 0, 1), (2, .3, 7, .85)), 90); s.nach('kl', h, 60, (1, 3), .2, 54)
     for k in range(0, s.takte, 2): [s.n('f', k * 4 + b, d, x, 82, .02) for b, d, x in ((.1, .7, 50), (1, .4, 53), (1.6, .3, 55), (2, .5, 56), (2.6, 1.1, 57), (4.1, .7, 55), (5, .4, 53), (5.6, .3, 52), (6, 1.3, 50))]
 
-    s = st('fuenf_sekunden', (218, plan.HAND_218, .5), (219, plan.FEHLER_219), 60, lufs=-33, hall=.34, raum='halle', hart=True); s.spur('g', 'schlag', 104); [s.ns('g', x, .1, 76 + i % 2, 78 + 3 * min(i, 8)) for i, x in enumerate(np.arange(.1, s.b - s.a, .5))]
+    s = st('fuenf_sekunden', (218, plan.HAND_218, .5), (219, plan.SCHWARZ_219), 60, lufs=-33, hall=.34, raum='halle', hart=True); s.spur('g', 'schlag', 104); [s.ns('g', x, .1, 76 + i % 2, 78 + 3 * min(i, 8)) for i, x in enumerate(np.arange(.1, s.b - s.a, .5))]
 
     s = st('fehler', (219, plan.FEHLER_219), (220, 'ende', .05), 72, lufs=-22, hall=.5, raum='weite', hart=True); n = s.beats; viele(s, ('k', 'kontrabass', 116, 0), ('t', 'tremolo', 96, -.3), ('u', 'chor', 96, .1), ('c', 'celesta', 96, .3), ('p', 'pauke', 104, 0)); s.spur('c2', 'celesta', 84, -.3, -38)
     q = s.beat(220); s.n('p', 0, 2, 38, 104); s.n('k', 0, q, (26, 38), 96); s.n('t', 0, q, (62, 63, 69), 74); s.schwellen('t', (0, .2), (q, 1), (q + .2, .2), (n, .2)); s.n('u', .5, q - .5, (50, 51, 57), 72); s.null('c', .5, okt=5, schritt=.75, vel=84, lang=1.5); s.null('c2', 3, okt=5, schritt=.75, vel=70, lang=1.5); s.klangflaeche((38, 45, 51), 0, None, .05, 700, .5, .3)

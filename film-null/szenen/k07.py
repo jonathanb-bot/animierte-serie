@@ -1,11 +1,12 @@
 """Szene 7: Die wahre Kraft (701–726). Höhepunkt des Films im Thronsaal.
 Für andere Szenen nützlich: verstreut(sm, u) = Schwerter nach 711 (u=99: liegen still), nachriss(x) = feine Risse in der Luft nach 719, saal(z, …) = gleicher Aufbau mit allen Figuren."""
 from szenen.werkzeug import *
+from szenen.k06 import klinge, krater, BEWUSSTLOS
 
 K0, MI, FI, LE0 = Vector((0, -42, 0)), Vector((2.9, -46.4, 0)), Vector((-4.2, -51, 0)), Vector((29.5, -42, 0))
 M1, M2, KN = Vector((2, -24.5, 0)), Vector((0, -14, 0)), Vector((0, -23.5, 0))        # Malzar beim Schlag, nach dem Sprung, Kael ab 717
-FING = K0 + Vector((-1.95, .95, 5.75))                                               # hier halten die zwei Finger die Klinge
-HEFT = K0 + Vector((1.5, 13.1, 8.2))                                                # Malzars Griff, rührt sich nicht
+FING = K0 + Vector((.90, 1.35, 5.50))                                                # hier halten die zwei Finger der rechten Hand die Klinge (wie 616)
+HEFT = K0 + Vector((.25, 13.7, 7.6))                                                # Malzars Griff, rührt sich nicht
 ZIEL = K0 + Vector((0, 0, 4.6))
 V = lambda x, y, z: Vector((x, y, z))
 
@@ -46,20 +47,24 @@ def saal(z, n=650, wer='KMZF', malzar=M2, kael_ort=K0, kapuze=False, schwert=Tru
         alt = m.mimik; m.mimik = lambda a=1., mu=0., *_: (alt(a, mu), m._auge(.45 + .45 * a if a > .5 else 1.3 * a))      # Augen bleiben rot statt weiß auszubrennen
         if not schwert: ks.bruch(99)
     if 'M' in wer: mi = d['mi'] = mira(); grund(mi, ort=MI, drehung=pi + .2, **P['kniet']); licht3(MI + V(0, 0, 3.5), .28, pi, abstand=7)
-    if 'F' in wer: f = d['f'] = finn(); grund(f, ort=FI, drehung=pi - .15, **P['kniet']); licht3(FI + V(0, 0, 3), .36, pi, abstand=7)
-    if 'M' in wer: rucksack(None, MI + V(2.0, -.6, .1), (.78, .78, .82), .95, (0, 0, .6))
+    if 'F' in wer: f = d['f'] = finn(); grund(f, ort=FI, drehung=pi - .2, **P['kniet']); licht3(FI + V(0, 0, 3), .36, pi, abstand=7)
+    if 'M' in wer: rucksack(None, MI + V(1.9, .2, .1), (.78, .78, .82), .95, (0, 0, .4))
     if leon_:
-        l = d['l'] = leon(); grund(l, ort=LE0, drehung=-pi / 2, **{**P['boden'], 'kopf': (.5, .25, 0), 'rumpf': (.12, .1, 0)}); l.mimik('zu', 'klein'); licht3(LE0 + V(0, 0, 3), .5, -pi / 2, abstand=7)
-        du = mat('Krater', (.006, .005, .008), rau=.95); kugel('Krater', 3.0, ort=(32.1, -42, 8), skal=(.16, 1.1, 1), mats=[du]); Risse((31.9, -42, 8), 8, 9, 7, (.01, .008, .014), 0, .16, dreh=(0, 0, pi / 2)).pose(1); [brocken('KraBr', (1.1, .9, .7), .2, i, .2, ort=(30.5 - .9 * (i % 3), -46 + 2.1 * i, .3), dreh=(0, 0, i), mats=[mat('SaalSaeule')]) for i in range(5)]
+        l = d['l'] = leon(); grund(l, ort=LE0, drehung=-pi / 2, **BEWUSSTLOS); l.mimik('zu', 'klein'); licht3(LE0 + V(0, 0, 3), .5, -pi / 2, abstand=7); krater()
     z.wichtig = lambda t: [d[n].wurzel.location + V(0, 0, h) for n, h in (('k', 4.5), ('k', 2.2), ('m', 9.5), ('m', 5)) if n in d and d[n].wurzel.location.z > -5]; return d
+
+
+def finger(k, x=1.):
+    """Kaels rechte Hand hält die Klinge mit zwei Fingern (Anschluss an 616)."""
+    k.hand('R', 'zwei' if x > .02 else 'faust'); sch = basis_matrix(k.rumpf) @ V(-1.30, 0, 1.72); greif(k, 'R', FING - (FING - sch).normalized() * .34, pol=(-1, .1, -.6), x=x)
 
 
 def halten(d, t, zerr=0., zwei=1., wind=.3):
     """Malzar zerrt am Schwert, Klinge und Griff bleiben wie eingemauert. zerr 0..1 = Zurücklehnen, zwei = linke Hand am Griff."""
     m, k, ks = d['m'], d['k'], d['ks']; u = (FING - HEFT).normalized(); z_ = zerr
-    lebe(m, t, wind=wind, beinR=-.55 + .1 * z_, knieR=.55, beinL=.45, knieL=.35, huefte=(0, .10 + .22 * z_, -.20 - .08 * z_), rumpf=(.30 - .34 * z_, .03 * S(t * 31) * z_, .22), kopf=(.10 + .15 * z_, .04 * S(t * 37) * z_, -.1), armL=(-.9, -.5, -.3), ellL=.9)
-    greif(m, 'R', HEFT); greif(m, 'L', HEFT - u * 1.35, x=zwei); schwert_zu(ks, m, FING)
-    lebe(k, t, wind=wind * .6, drehung=pi + .25, armR=P['taschen']['armR'], ellR=.95); k.hand('L', 'zwei'); greif(k, 'L', FING + V(.02, -.06, -.52))
+    lebe(m, t, wind=wind, beinR=-.55 + .1 * z_, knieR=.55, beinL=.45, knieL=.35, huefte=(-.28, .06 + .16 * z_, -.20 - .08 * z_), rumpf=(.30 - .30 * z_, .03 * S(t * 31) * z_, .36), kopf=(.10 + .15 * z_, .04 * S(t * 37) * z_, -.1), armL=(-.9, -.5, -.3), ellL=.9)
+    greif(m, 'R', HEFT); greif(m, 'L', HEFT - u * 1.35, x=zwei); klinge(ks, m, FING)
+    lebe(k, t, wind=wind * .6, drehung=pi + .25); finger(k)
 
 
 def steht(d, t, zeig=(-.8, -.45, .25), **kw):
@@ -123,49 +128,50 @@ def s701(z):
     def pose(t):
         d['s']['flackern'](t); d['s']['schwerter'].pose(t); ruck = max(0, S(t * 7.5)) ** 2; zwei = weich(t, a - .25, a + .15); ze = (.35 + .45 * ruck) if t < a else .55 + .45 * ruck
         halten(d, t, ze * weich(t, 0, .35), zwei); m.mimik(1.5 + .5 * ruck, .35 + .35 * ruck)
-        schau(k, k.wurzel.location + V(6, 3.5, 5.6), .85); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, t, ZIEL + V(0, 4, 3)); F.pose(t); R.pose(weich(t, b + .1, b + .7) * .8)
+        schau(k, k.wurzel.location + V(-6, 3.5, 5.6), .85); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, t, ZIEL + V(0, 4, 3)); F.pose(t); R.pose(weich(t, b + .1, b + .7) * .8)
     z.cam(0, K0 + V(-18, 3.0, 3.2), K0 + V(.6, 9.0, 7.0), K0 + V(-17, 4.0, 3.2), K0 + V(.6, 9.2, 7.1), linse=25)
     z.cam(a, HEFT + V(-8.4, -6.6, 2.2), HEFT + V(.5, 1.6, 1.0), HEFT + V(-7.6, -5.9, 2.0), HEFT + V(.5, 1.6, 1.0), linse=34)
     z.cam(b, fu + V(-4.2, -4.6, .9), fu + V(-.2, .6, 1.3), fu + V(-3.5, -4.1, .8), fu + V(-.2, .6, 1.3), linse=30)
-    z.cam(c, K0 + V(2.6, 5.6, 4.5), K0 + V(-.55, 0, 4.85), K0 + V(2.3, 4.9, 4.6), K0 + V(-.55, 0, 4.9), linse=36, blende=1.2); return pose
+    z.cam(c, K0 + V(-2.5, 5.7, 4.5), K0 + V(.45, 0, 4.85), K0 + V(-2.2, 5.0, 4.6), K0 + V(.45, 0, 4.9), linse=36, blende=1.2); return pose
 
 
 @szene7(702)
 def s702(z):
     d = saal(z, 450, malzar=M1, kapuze=True, wer='KMZ', licht_m=1.8); m, k = d['m'], d['k']; b = z.s[1] - .05
     def pose(t):
-        d['s']['flackern'](t); d['s']['schwerter'].pose(t); ruck = max(0, S(t * 8)) ** 2; halten(d, t, .45 + .5 * ruck); schau(m, K0 + V(0, 0, 5), .7); m.mimik(1.9, z.laut(t)); schau(k, K0 + V(6, 3.5, 5.6), .8); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, t, K0 + V(0, 2, 5))
+        d['s']['flackern'](t); d['s']['schwerter'].pose(t); ruck = max(0, S(t * 8)) ** 2; halten(d, t, .45 + .5 * ruck); schau(m, K0 + V(0, 0, 5), .7); m.mimik(1.9, z.laut(t)); schau(k, K0 + V(-6, 3.5, 5.6), .8); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, t, K0 + V(0, 2, 5))
     z.cam(0, M1 + V(5.6, -11.5, 12.2), M1 + V(-.1, -1, 10.6), M1 + V(5.0, -10.3, 12.2), M1 + V(-.1, -1, 10.8), linse=36)
-    z.cam(b, K0 + V(-5.4, -6.0, 3.6), K0 + V(1.0, 9, 7.2), K0 + V(-4.9, -5.3, 3.4), K0 + V(1.0, 9, 7.5), linse=25); return pose
+    z.cam(b, K0 + V(-5.4, -6.0, 3.6), K0 + V(1.0, 9, 7.2), K0 + V(-4.9, -5.3, 3.4), K0 + V(1.0, 9, 7.5), linse=25)
+    z.cam(z.bei('magische') - .05, M1 + V(4.4, -9.4, 12.4), M1 + V(-.2, -1.2, 11.0), M1 + V(3.9, -8.2, 12.4), M1 + V(-.2, -1.2, 11.1), linse=42); return pose
 
 
 @szene7(703)
 def s703(z):
     d = saal(z, 350, malzar=M1, kapuze=True, wer='KMZ'); k, m = d['k'], d['m']
     def pose(t):
-        d['s']['flackern'](t); d['s']['schwerter'].pose(t); halten(d, t, .5 + .3 * max(0, S(t * 8))); m.mimik(1.5, .4); schau(k, K0 + V(5, 6, 5.2), .6); k.mimik(bl(k, t, 'genervt'), z.mund(t, ruhig=True)); angst(d, t, K0 + V(0, 2, 5))
-    z.cam(0, K0 + V(1.5, 5.6, 4.9), K0 + V(-.55, 0, 4.85), K0 + V(1.4, 5.0, 4.9), K0 + V(-.55, 0, 4.88), linse=40, blende=1.0); return pose
+        d['s']['flackern'](t); d['s']['schwerter'].pose(t); halten(d, t, .5 + .3 * max(0, S(t * 8))); m.mimik(1.5, .4); schau(k, K0 + V(-5, 6, 5.2), .6); k.mimik(bl(k, t, 'genervt'), z.mund(t, ruhig=True)); angst(d, t, K0 + V(0, 2, 5))
+    z.cam(0, K0 + V(-1.7, 5.7, 4.8), K0 + V(.45, 0, 4.8), K0 + V(-1.6, 5.1, 4.8), K0 + V(.45, 0, 4.83), linse=40, blende=1.0); return pose
 
 
 # ------------------------------------------------------------ 704–706 Das Schwert zerspringt
 @szene7(704)
 def s704(z):
     d = saal(z, 450, malzar=M1, kapuze=True, wer='KMZ'); m, k, ks = d['m'], d['k'], d['ks']; b = z.d * .27; c = b + .62; l = c + .72
-    u = (FING - HEFT).normalized(); R = [Risse(FING - u * .5 + n * .30, 1.05, 8, 4 + i, (.95, .80, 1), 2.4, .16) for i, n in enumerate((V(-1, 0, .1), V(1, 0, .1)))]
-    for r in R: r.wurzel.rotation_euler = u.to_track_quat('X', 'Y').to_euler()
+    u = (FING - HEFT).normalized(); R = [Risse(FING - u * .5 + n * .30, 1.05, 8, 4 + i, (.95, .80, 1), 2.4, .16) for i, n in enumerate((V(-1, 0, 0), V(1, 0, 0)))]
+    for r in R: r.wurzel.rotation_euler = u.to_track_quat('X', 'Z').to_euler()
     FU = E.Teilchen(FING, 60, b, 20, groesse=.13, st=4, farbe=(.75, .35, 1), dauer=.9); ST = bodenstaub(M2 + V(0, -2, .2), l, 46, .30, 12); SP = [Risse(V(x, -17.5, .07), 7, 3, 6 + i, (.02, .015, .03), 0, .10, dreh=(pi / 2, 0, 0)) for i, x in enumerate((-2.2, 2.2))]
     def pose(t):
         d['s']['flackern'](t); d['s']['schwerter'].pose(t); angst(d, t, K0 + V(0, 3, 6), .8 * (t > b))
         if t < c: halten(d, t, .55 + .3 * max(0, S(t * 8)) if t < b else min(1., .6 + 2 * (t - b)), wind=.3 if t < b else 1.)
         else:      # Sprung zurück, rutscht aus
             x = rampe(t, c, l); q = raus(t, l, l + .55); o = Vector(misch(M1, M2 + V(0, -3.2, 0), x)) + V(0, 3.2 * q, 0); o.z = 15 * x * (1 - x) * .55 * (1 - q); ho = 1 - weich(t, l + .25, l + .6)
-            lebe(m, t, ort=o, wind=-.0, schweben=.6 * ho, beinR=-.75 * ho - .30 * (1 - ho), knieR=.9 * ho + .3 * (1 - ho), beinL=.45, knieL=.7 * ho + .3 * (1 - ho), huefte=(0, 0, -.10 - .40 * ho * x), rumpf=(.45 * ho + .16, 0, 0), kopf=(-.25, 0, 0), armR=(-.2, 1.0 * ho + .3, .4), ellR=.6, armL=(-.9 * ho - .3, -.7, -.5), ellL=.4); griff(d, (-.35, .8, -.35)); lebe(k, t, wind=.3, drehung=pi + .25 * (1 - weich(t, c, c + .4))); k.hand('L', 'zwei'); greif(k, 'L', FING + V(.02, -.06, -.52), x=1 - weich(t, c + .2, c + .8))
+            lebe(m, t, ort=o, wind=-.0, schweben=.6 * ho, beinR=-.75 * ho - .30 * (1 - ho), knieR=.9 * ho + .3 * (1 - ho), beinL=.45, knieL=.7 * ho + .3 * (1 - ho), huefte=(0, 0, -.10 - .40 * ho * x), rumpf=(.45 * ho + .16, 0, 0), kopf=(-.25, 0, 0), armR=(-.2, 1.0 * ho + .3, .4), ellR=.6, armL=(-.9 * ho - .3, -.7, -.5), ellL=.4); griff(d, (-.35, .8, -.35)); lebe(k, t, wind=.3, drehung=pi + .25 * (1 - weich(t, c, c + .4))); finger(k, 1 - weich(t, c + .2, c + .8))
         ks.bruch(None if t < b else t - b, (0, 0, 0)); m.mimik(1.6 if t < b else 2., .4 if t < b else 1.); schau(k, K0 + V(-2, 6, 6.2), .5); k.mimik(bl(k, t, 'genervt'), 'strich'); FU.pose(t); ST.pose(t)
         for r in R: r.pose(weich(t, .15, b) if t < b else 0)
         for r in SP: r.pose(weich(t, l, l + .5))
-    z.cam(0, FING + V(-3.6, 2.6, -.9), FING + V(.1, .2, -.05), FING + V(-2.9, 2.3, -.8), FING + V(.1, .25, 0), linse=42, blende=1.6)
+    z.cam(0, FING + V(-3.9, 2.3, .6), FING + V(.05, -.1, 0), FING + V(-3.2, 1.9, .5), FING + V(.05, 0, 0), linse=42, blende=1.6)
     z.cam(b, V(0, 0, 0), V(0, 0, 0), linse=24, bahn=erschuettert(K0 + V(-14.5, 5.0, 3.6), K0 + V(.4, 6.3, 6.4), K0 + V(-16.4, 4.8, 3.4), K0 + V(.4, 6.3, 6.4), b, .5))
-    z.cam(c, V(-11, -27, 2.2), V(1, -22, 7.5), V(-9.5, -27.5, 2.0), V(0, -15.5, 6.2), linse=24, kurve='raus'); return pose
+    z.cam(c, V(-11.5, -35, 2.4), V(1, -22, 8.0), V(-10, -34.5, 2.2), V(0, -15, 7.0), linse=26, kurve='raus'); return pose
 
 
 @szene7(705)
@@ -244,7 +250,7 @@ def s710(z):
 
 @szene7(711)
 def s711(z):
-    d = saal(z, 800, schwert=False, licht_k=.64, leon_=True); m, k = d['m'], d['k']; sm = d['s']['schwerter']; a, b, c = z.d * .33, z.d * .60, z.d * .64; nah = nahschwert(); kreis = bogen(ZIEL, 5.6, pi - 1.2, pi + .9, 4.2, 5.4, ziel=ZIEL + V(0, 0, .1)); nahc = K0 + V(-1.7, 4.5, 5.0)
+    d = saal(z, 800, schwert=False, licht_k=.64, leon_=True); m, k = d['m'], d['k']; sm = d['s']['schwerter']; a, b, c = z.d * .33, z.d * .60, z.d * .64; nah = nahschwert(); kreis = bogen(ZIEL, 5.6, pi - 1.2, pi + .9, 2.7, 3.8, ziel=ZIEL + V(0, 0, .1)); nahc = K0 + V(-1.7, 4.5, 5.0)
     ST = bodenstaub(K0 + V(0, 8, .2), c + .8, 30, .2, 10)
     def pose(t):
         d['s']['flackern'](0, 1.2); u = t - c; x = weich(t, a + .30, a + .95)
@@ -253,7 +259,7 @@ def s711(z):
         steht(d, 0 if u < 0 else u, rumpf=(.3, 0, .1), armR=(-1.0, .15, .2), ellR=.3); m.mimik(1.6, .7)
         lebe(k, t); schau(k, K0 + V(.2, 6, 4.5), .5); p = SPITZE + V(.95 * x, .25 * x, .08 * x); nah.location = p; nah.rotation_euler = (-pi / 2 + .10, 0, .10 - .75 * x)
         if u > 0: nah.location = p - V(0, 0, min(p.z - .12, 15 * u * u)); nah.rotation_euler = (-pi / 2 + .10 * (1 - min(1, 2 * u)), 0, -.65 + u if u < .55 else -.1)
-        hi = weich(t, a - .1, a + .30) * (1 - weich(t, c - .05, c + .5)); k.hand('R', 'zeige' if hi > .02 else 'faust'); greif(k, "R", p + V(.05, .42, -.68), x=hi, pol=(-.5, -.5, -1)); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, 0 if u < 0 else u, ZIEL, mi=('schock', 'o'), f=('weit', 'o')); ST.pose(t)
+        hi = weich(t, a - .1, a + .30) * (1 - weich(t, c - .05, c + .5)); k.hand('R', 'zeige' if hi > .02 else 'faust'); greif(k, "R", p + V(.14, .62, -.78), x=hi, pol=(-.5, -.1, -1)); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, 0 if u < 0 else u, ZIEL, mi=('schock', 'o'), f=('weit', 'o')); ST.pose(t)
     z.cam(0, None, None, linse=27, bahn=kreis, ort2=(0, 0, 0), ziel2=(0, 0, 0)); z.cam(a, nahc, K0 + V(.40, .3, 4.60), nahc + V(.3, -.4, 0), K0 + V(.40, .3, 4.62), linse=42, blende=1.8, fokus=K0 + V(0, .6, 4.7))
     z.cam(b, K0 + V(-9.5, 15, 5.5), K0 + V(.3, 0, 4.4), K0 + V(-8.7, 13.8, 5.0), K0 + V(.3, 0, 3.6), linse=26, w=.5); z.weit = (2,); return pose
 
@@ -337,9 +343,10 @@ def s716(z):
     def pose(t):
         d['s']['flackern'](t, .9); verstreut(sm); w = weich(t, b - .2, b + .25) * (1 - weich(t, c + .6, c + 1.1)); kniend(d, t, wind=.15, rumpf=(.24 - .36 * w, .01 * S(t * 29), 0), armR=(-.55 - .35 * w, .15 + .55 * w, .25 - .85 * w), ellR=.75 - .5 * w, armL=(-.30 - .6 * w, -.25 - .55 * w, -.4 + 1.0 * w), ellL=.6 - .35 * w, kopf=(-.12 - .12 * w, 0, 0)); m.hand('L', 'offen')
         if t > c + .5: x = weich(t, c + .6, c + 1.1); greif(m, 'L', M2 + V(.7, -2.3, 5.9), x=x * .9); m.hand('L', 'faust')
-        m.mimik(1.3 + .9 * w, z.laut(t)); lebe(k, t); k.mimik(bl(k, t, 'genervt'), 'strich'); angst(d, t, M2 + V(0, 0, 9))
+        m.mimik(1.3 + .9 * w, z.laut(t)); lebe(k, t); k.mimik(bl(k, t, 'muede'), 'strich'); angst(d, t, M2 + V(0, 0, 9))
     z.cam(0, M2 + V(-3.4, -12.6, 7.4), M2 + V(0, -1, 8.9), M2 + V(-3.0, -11.4, 7.5), M2 + V(0, -1, 9.0), linse=36)
     z.cam(a, K0 + V(-1.9, -4.6, 5.9), M2 + V(.6, 0, 5.4), K0 + V(-1.8, -4.1, 5.8), M2 + V(.6, 0, 5.4), linse=36)
+    z.cam(z.bei('könntest') - .10, K0 + V(1.4, 5.0, 4.7), K0 + V(0, 0, 4.66), K0 + V(1.3, 4.6, 4.7), K0 + V(0, 0, 4.68), linse=40, blende=1.0)
     z.cam(b, M2 + V(4.2, -13.0, 2.4), M2 + V(0, 0, 8.0), M2 + V(3.8, -11.6, 2.2), M2 + V(0, 0, 8.4), linse=28)
     z.cam(c, V(13, -34, 9), V(-1, -20, 7), V(11.5, -33, 8.4), V(-1, -20, 7), linse=25)
     z.cam(e, M2 + V(1.8, -12.0, 8.4), M2 + V(0, -1, 8.9), M2 + V(1.2, -9.6, 8.6), M2 + V(0, -1, 9.0), linse=40); return pose
@@ -383,7 +390,7 @@ def s719(z):
         for i, r in enumerate(R): r.pose(x if i else min(1, x * 1.15))
         for r in L: r.pose(weich(t, b, e))
         for f in D: f(t)
-        lebe(k, t, haar=.7 * st); k.hand('R', 'zeige' if t < a else 'faust'); greif(k, 'R', KN + V(1.46, .95, 4.25), x=1 - weich(t, a, a + .5), pol=(-.2, -.7, -1)); schau(k, M2 + V(0, -2, 9), .35); k.mimik('ernst' if t < a else bl(k, t, 'genervt'), 'strich')
+        lebe(k, t, haar=.7 * st); k.hand('R', 'zeige' if t < a else 'faust'); greif(k, 'R', KN + V(.95, 2.1, 4.15), x=1 - weich(t, a, a + .5), pol=(-.2, -.7, -1)); schau(k, M2 + V(0, -2, 9), .35); k.mimik('ernst' if t < a else bl(k, t, 'genervt'), 'strich')
         u = t - kr; r_ = .35 * math.exp(-3 * max(0, u)) * (u > 0); kniend(d, t, wind=.8 * st, rumpf=(.20 - r_, .012 * S(t * 37), 0), kopf=(-.05 - .5 * r_, 0, .03 * S(t * 29)), armL=(-.9, -.35, -.3) if t >= a else (.1, -.4, -.3), ellL=.9 if t >= a else .2); m.hand('L', 'offen'); m.krone_bruch(u if u > 0 else None); m.mimik(1.9 if u < 0 else 1.0, .5 + .4 * (u > 0) * math.exp(-max(0, u))); FK.pose(t)
         y = max(0, t - c); sk.location = P0 + V(0, 0, .55 - .75 * y); sk.rotation_euler = (.3 * y, .5 * y + .3, 1.6 * y); sk.scale = (2.4 * (t > c - .02) + .001,) * 3; GO.hide_render = t >= sw
         for o, _ in alt: o.hide_render = t < sw
@@ -414,7 +421,8 @@ def s720(z):
     def pose(t):
         ruhe(d, t); kniend(d, t, kopf=(-.05, 0, .02 * S(t * 23))); m.mimik(.9, .35); f.pose(t, .0, .08, tempo=60); x = weich(t, q, q + .35); r.scale = (max(.001, 6.0 * x), 1, 1); r.location.x = -3.0 + 3.0 * x; r.hide_render = x <= 0; letzte.hide_render = t < q + .15
     z.cam(0, O + V(-1.4, -8.6, -.6), O + V(.05, 0, -.05), O + V(-1.1, -7.9, -.5), O + V(.05, 0, -.03), linse=35)
-    z.cam(z.sprich - .25, O + V(-.6, -6.6, 0), O + V(0, 0, 0), O + V(-.5, -6.3, 0), O + V(0, 0, 0), linse=32); return pose
+    z.cam(z.bei('Unsterblichkeit') + .35, KN + V(-1.0, 3.9, 4.7), KN + V(0, 0, 4.68), KN + V(-.8, 3.5, 4.7), KN + V(0, 0, 4.7), linse=38, blende=1.2)
+    z.cam(z.bei('dauerhaft') - .30, O + V(-.6, -7.2, 0), O + V(0, 0, 0), O + V(-.5, -6.3, 0), O + V(0, 0, 0), linse=32); return pose
 
 
 @szene7(721)
@@ -466,7 +474,7 @@ def s724(z):
     d = nach719(z, licht_m=1.8); m, k = d['m'], d['k']; b = z.bei('zurückgekehrt') - .15
     def pose(t):
         ruhe(d, t, .9); verneigt(d, t, 1, weich(t, 0, .7)); griff_liegt(d); m.mimik(1.05, z.laut(t) * .7); angst(d, t, M2 + V(0, 0, 8))
-    z.cam(0, M2 + V(2.0, -11.0, 5.2), M2 + V(0, -3.2, 7.0), M2 + V(1.7, -9.9, 5.2), M2 + V(0, -3.2, 7.1), linse=40)
+    z.cam(0, None, None, linse=38, bahn=lambda x, t: (M2 + V(2.0 - .3 * x, -12.0 + x, 5.4), kopfort(m) + V(0, 0, -.5), 0.))
     z.cam(b, KN + V(5.0, -6.0, 3.8), M2 + V(-.6, -3, 5.4), KN + V(4.6, -5.4, 3.8), M2 + V(-.6, -3, 5.4), linse=28); return pose
 
 
@@ -475,7 +483,7 @@ def s725(z):
     d = nach719(z, licht_m=1.5, leon_=True, n=550); m, k = d['m'], d['k']; b = z.sprich + .1; li = spot(V(0, -20, 45), V(0, -18, 0), 30000, (.80, .74, 1), .42, 3)
     def pose(t):
         ruhe(d, t, .9); verneigt(d, t, 1, 1 - weich(t, 0, z.sprich)); griff_liegt(d); m.mimik(1., z.laut(t) * .7); angst(d, t, KN + V(0, 0, 5), mi=('schock', 'o'), f=('schock', 'o'))
-    z.cam(0, M2 + V(-3.2, -10.6, 4.6), M2 + V(0, -3.4, 6.7), M2 + V(-2.9, -9.8, 4.6), M2 + V(0, -3.4, 6.2), linse=40)
+    z.cam(0, None, None, linse=38, bahn=lambda x, t: (M2 + V(-3.2 + .3 * x, -12.0 + .8 * x, 4.9), kopfort(m) + V(0, 0, -.5), 0.))
     z.cam(b, V(-11, -37, 6.0), V(0, -18.5, 5.0), V(-14, -52, 13), V(0, -21, 5.5), linse=25, kurve='weich', w=.4); return pose
 
 

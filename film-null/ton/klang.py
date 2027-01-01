@@ -130,6 +130,7 @@ class Uhr:
     def am(u, nr, anker=0, dt=0.):
         e = u.e[nr]
         if isinstance(anker, tuple) and anker[0] == 'teil': x = anker[1] * (e['bis'] - e['von'])
+        elif isinstance(anker, tuple) and anker[0] == 'sprich': x = anker[1] * e['sprich']
         elif isinstance(anker, tuple): x = (min if anker[0] == 'min' else max)(u.am(nr, *q) for q in anker[1:]) - e['von']
         elif isinstance(anker, (int, float)): x = anker
         elif anker == 'ende': x = e['sprich']

@@ -100,7 +100,8 @@ def s101(z):
         for s in 'RL': m.bein[s].rotation_euler = (misch(-.75, 0, hoch), 0, 0); m.knie[s].rotation_euler = (misch(1.25, 0, hoch), 0, 0)
         for i, o in enumerate(m.augen): o.scale = (1.12, 1, max(.02, au[i // 2]) * 1.15)
         d['leute'].pose(t)
-    def flug(x, t): y = misch(-116, -58, x ** .9); return (1.2 + 2.4 * S(x * 2.4), y, 3.0 + .9 * S(x * 3.0)), (-.5, y + 30, 5.2 + 3.5 * x), .10 * S(x * 4.2)
+    licht('AREA', (7, -112, 13), 6000, (1, .50, .26), 9, ziel=(0, -96, 0)); licht('AREA', (-11, -100, 8), 1800, (.60, .35, 1), 6, ziel=(0, -96, 0))
+    def flug(x, t): y = misch(-106, -56, x ** .9); return (1.2 + 2.4 * S(x * 2.4), y, 3.5 + .9 * S(x * 3.0)), (-.5, y + 30, 5.2 + 3.5 * x), .10 * S(x * 4.2)
     z.cam(0, 0, 0, linse=19, bahn=flug, schnell=True)
     z.cam(a, (4.5, -66, 5.2), (0, -12, 17), (3.6, -61, 4.6), (0, -12, 22.5), linse=20)
     z.cam(b, 0, 0, linse=36, linse2=40, bahn=erschuettert((8, -44, 29), (0, -6, 39.8), (4, -36, 30), (0, -6, 39.8), b + .6, .5)); return pose
@@ -165,7 +166,7 @@ def s106(z):
 # ------------------------------------------------------------ 107 Du wagst es?!
 @szene(107)
 def s107(z):
-    d = strasse(z); kd = kael_auto(HIN); k = kd['k']; m = monster(); a = max(.5, z.d * .50); hit = a + .16; F_ = Vector((-5.2, 59.5, 2.2)); G = [mat('Betonbruch', (.050, .038, .038), rau=.95)]; br = E.Teilchen((F_.x, F_.y, .6), 60, hit, 21, 'brocken', groesse=.55, mats=G, streu=.8, dauer=2.5); fu = E.Teilchen((F_.x, F_.y, .6), 50, hit, 24, groesse=.16, st=4, streu=.9, saat=4); ST = E.Rauch([(-10, 56, 3, 12), (-4, 53, 2, 11), (-11, 64, 3, 12)], 'TrittStaub', farbe=(.10, .05, .04), glut=(.35, .08, .03), deckung=.55); licht('AREA', (-9, 46, 20), 9000, (1, .36, .16), 9, ziel=(0, 32, 33)); licht('AREA', (16, 40, 14), 5000, (1, .25, .08), 8, ziel=F_ + Vector((0, 0, 6)))
+    d = strasse(z); kd = kael_auto(HIN); k = kd['k']; m = monster(); a = max(.5, z.d * .50); hit = a + .16; F_ = Vector((-5.2, 59.5, 2.2)); G = [mat('Betonbruch', (.050, .038, .038), rau=.95)]; br = E.Teilchen((F_.x, F_.y, .6), 60, hit, 21, 'brocken', groesse=.55, mats=G, streu=.8, dauer=2.5); fu = E.Teilchen((F_.x, F_.y, .6), 50, hit, 24, groesse=.16, st=4, streu=.9, saat=4); ST = E.Rauch([(-10, 56, 3, 12), (-4, 53, 2, 11), (-11, 64, 3, 12)], 'TrittStaub', farbe=(.10, .05, .04), glut=(.35, .08, .03), deckung=.55); licht('AREA', (-9, 46, 20), 9000, (1, .36, .16), 9, ziel=(0, 32, 33)); licht('AREA', (17, 42, 14), 15000, (1, .32, .12), 8, ziel=F_ + Vector((0, 0, 6)))
     def pose(t):
         d['lebt'](t, (9, 46, 9)); v = z.laut(t); x = rampe(t, a - .05, hit) ** 2; zwei = t >= a
         m.pose(t, ort=VOR + Vector((0, 24 if zwei else 0, 0)), drehung=pi, huefte=(0, 0, -1.3 * zwei), rumpf=(.30 + .05 * zwei + .28 * x * zwei, 0, 0), kopf=(.44 - .12 * v, 0, .05 * S(t * 31) * v), maul=.25 + .75 * v, augen=2.0, armL=(-.5, -.5, -.1), ellL=1.1, armR=(.9, .5, .1))
@@ -179,7 +180,7 @@ def s107(z):
 # ------------------------------------------------------------ 108 Der Energiestrahl
 @szene(108)
 def s108(z):
-    d = strasse(z); w = d['w']; kd = kael_auto(HIN); k = kd['k']; m = monster(); T = z.d; A1, A2, A3, A4, A5 = (T * q for q in (.15, .31, .47, .64, .79)); B = Bruch(w); e = E.Energiestrahl((0, 0, 0), (0, 10, 0), 2.5, st=4.5, kern=(1, .78, .55), saum=(1, .05, .012)); _, ku = E.energiekugel('Maulglut', (1, .50, .12), (1, .05, .008), 1.15, 3.3, licht_st=42000); auf, hof = E.energiekugel('Aufprall', (1, .80, .55), (1, .09, .015), 2.4, 1.0, licht_st=5200)
+    d = strasse(z); w = d['w']; kd = kael_auto(HIN); k = kd['k']; m = monster(); T = z.d; A1, A2, A3, A4, A5 = (T * q for q in (.15, .31, .47, .64, .79)); A6 = T * .89; B = Bruch(w); e = E.Energiestrahl((0, 0, 0), (0, 10, 0), 2.5, st=4.5, kern=(1, .78, .55), saum=(1, .05, .012)); _, ku = E.energiekugel('Maulglut', (1, .50, .12), (1, .05, .008), 1.15, 3.3, licht_st=42000); auf, hof = E.energiekugel('Aufprall', (1, .80, .55), (1, .09, .015), 2.4, 1.0, licht_st=5200)
     be = Vector((0, 6, 0)); G = [mat('Betonbruch', (.050, .038, .038), rau=.95)]; br = [E.Teilchen((1.5 + i * .9, 32 + 6 * i, .5), 26, A1 + .12 + (A3 - A1) * i / 5, 20, 'brocken', groesse=.7, mats=G, streu=.65, dauer=2.2, saat=i) for i in range(5)]; fu = E.Teilchen((5.6, 58.6, 7.6), 90, A5 + .05, 22, groesse=.15, st=4, streu=.9, richtung=(0, .5, .2), dauer=1.2, schwer=3); rl = licht('AREA', SITZ + Vector((-3.5, -9, 7)), 0, (1, .30, .10), 5, ziel=SITZ + Vector((0, 0, 3))); vl = licht('AREA', (-9, 48, 22), 9000, (1, .36, .16), 9, ziel=(0, 32, 33)); gl = []
     for o in w['haeuser']:
         if 20 < o.location.y < 80: x = o.location.x; gl.append(E.Teilchen((math.copysign(27, x), o.location.y, 40), 22, A1 + .3 + (o.location.y - 20) * .012, 24, 'brocken', groesse=1.9, mats=G, streu=.6, richtung=(-math.copysign(1, x), .2, .3), dauer=2.6, saat=int(o.location.y)))
@@ -191,7 +192,7 @@ def s108(z):
         am_ohr(k, kd['hy']); k.mimik('genervt' if not (A3 + .55 < t < A3 + .68) else 'zu', es if t < A3 + (A4 - A3) * .55 else 'strich'); kd['hell'](1 - .35 * sch); rl.data.energy = 380 * (.25 + .75 * weich(t, A1, A4)) * (t > A1) * (1 + .12 * S(t * 43))
         FS = fingerspitze(k); Z_ = Vector((1.5 + .13 * (vorn - 30), vorn, .3)); Z_ = Z_.lerp(FS, .12 * rampe(t, A3, A5 - .06) + .88 * rampe(t, A5 - .06, A5)) if t >= A3 else Z_
         if halt_: Z_ = FS + (M_ - FS).normalized() * .35
-        strahl_zu(e, M_, Z_); e.pose(t, raus(t, A1, A1 + .12), (1.15 if not halt_ else .95) * (1 + .08 * S(t * 57)), 9000 if t < A3 else 700 if t < A5 else 5000); auf.location = Z_; hof((.9 + .15 * S(t * 51)) * (3.6 if not halt_ else 1.15) if sch and not A3 <= t < A5 else .0005)
+        strahl_zu(e, M_, Z_); e.pose(t, raus(t, A1, A1 + .12), (1.15 if not halt_ else .95 if t < A6 else .62) * (1 + .08 * S(t * 57)), 9000 if t < A3 else 700 if t < A5 else 5000 if t < A6 else 1100); auf.location = Z_; hof((.9 + .15 * S(t * 51)) * (3.6 if not halt_ else 1.15 if t < A6 else .5) if sch and not A3 <= t < A5 else .0005)
         for q in (*br, *gl, fu): q.pose(t)
     M0 = VOR + Vector((0, 14, 33))
     z.cam(0, M0 + Vector((-7, 25, -14)), M0 + Vector((0, 0, 1)), M0 + Vector((-5, 20, -12)), M0, linse=29)
@@ -199,7 +200,8 @@ def s108(z):
     z.cam(A2, 0, 0, linse=20, bahn=lambda x, t: (Vector((7.6, 76 - 2.5 * x, 10.5)) + wackel(t % .35, 0, .22, d=2), Vector((1.5, 30, 14)) + wackel(t % .35, 0, .1, d=2), .03 * S(t * 9)), schnell=True)
     z.cam(A3, rel(SITZ, HIN, -1.3, -5.6, 3.5), rel(SITZ, HIN, .15, 0, 2.95), rel(SITZ, HIN, -1.0, -4.4, 3.4), rel(SITZ, HIN, .15, 0, 3.0), linse=42, blende=1.2)
     z.cam(A4, rel(SITZ, HIN, -.9, -6.0, 2.9), rel(SITZ, HIN, .75, -.6, 3.2), rel(SITZ, HIN, -.7, -5.3, 3.0), rel(SITZ, HIN, .85, -.6, 3.45), linse=36)
-    z.cam(A5, 0, 0, linse=19, bahn=erschuettert((-12, 70, 5.2), (3.0, 48, 12.5), (-11, 69, 5.0), (3.2, 49, 12), A5 + .02, .8)); return pose
+    z.cam(A5, 0, 0, linse=19, bahn=erschuettert((-12, 70, 5.2), (3.0, 48, 12.5), (-11, 69, 5.0), (3.2, 49, 12), A5 + .02, .8))
+    z.cam(A6, rel(SITZ, HIN, -3.7, -5.1, 2.7), rel(SITZ, HIN, .85, -.9, 3.55), rel(SITZ, HIN, -3.5, -4.7, 2.7), rel(SITZ, HIN, .85, -.9, 3.55), linse=31); return pose
 
 
 # ------------------------------------------------------------ 109–110 Abgelehnt.
@@ -209,7 +211,7 @@ def danach(z, hell=1.):
 
 @szene(109)
 def s109(z):
-    d = danach(z); k, kd, m = d['k'], d['kd'], d['m']; weg_ = z.sprich * .42; e = E.Energiestrahl((0, 0, 0), (0, 10, 0), 2.3, st=4.2, kern=(1, .78, .55), saum=(1, .05, .012)); auf, hof = E.energiekugel('Aufprall', (1, .80, .55), (1, .09, .015), 2.2, .55, licht_st=620); rl = licht('AREA', SITZ + Vector((-3, -9, 7)), 900, (1, .30, .10), 5, ziel=SITZ + Vector((0, 0, 3)))
+    d = danach(z); k, kd, m = d['k'], d['kd'], d['m']; weg_ = z.sprich * .58; e = E.Energiestrahl((0, 0, 0), (0, 10, 0), 2.3, st=4.2, kern=(1, .78, .55), saum=(1, .05, .012)); auf, hof = E.energiekugel('Aufprall', (1, .80, .55), (1, .09, .015), 2.2, .55, licht_st=620); rl = licht('AREA', SITZ + Vector((-3, -9, 7)), 900, (1, .30, .10), 5, ziel=SITZ + Vector((0, 0, 3)))
     def pose(t):
         an = t < weg_; q = t if an else weg_; d['lebt'](q, (6, 76, 8)); m.pose(q, ort=VOR, drehung=pi, atem=.5, maul=1, augen=2, armR=(.25, .55, .1), armL=(.25, -.55, -.1), ellR=.9, ellL=.9, rumpf=(.36, 0, 0), kopf=(.46, 0, 0)); kd['pose'](q, wind=.9 if an else .10, atem=.4, links=None); finger_hoch(kd); am_ohr(k, kd['hy']); k.mimik('genervt', z.mund(t, ruhig=True)); FS = fingerspitze(k); M_ = schlund(m); Z_ = FS + (M_ - FS).normalized() * .30
         strahl_zu(e, M_, Z_); e.pose(t, 1. if an else 0., .62 + .05 * S(t * 57), 1100); auf.location = Z_; hof(1 + .15 * S(t * 51) if an else .0005); rl.data.energy = 900 * an
@@ -233,7 +235,7 @@ def s110(z):
 # ------------------------------------------------------------ 111–112 Rang F.
 @szene(111)
 def s111(z):
-    d = danach(z); k, kd, m = d['k'], d['kd'], d['m']; a = z.bei('bist') - .12
+    d = danach(z); k, kd, m = d['k'], d['kd'], d['m']; a = max(z.bei('bist') - .12, z.d * .46)
     def pose(t):
         d['lebt'](t, (0, 70, 20)); v = z.laut(t); x = weich(t, 0, z.d * .9); u = weich(t, a - .05, a + .35); m.pose(t, ort=VOR + Vector((0, -2 - 9 * x, 0)), drehung=pi, rumpf=(.10 - .14 * u, 0, .025 * S(t * 38)), kopf=(.50 - .12 * u, 0, .05 * S(t * 33)), maul=.15 + .5 * v, augen=1.9, armR=(-1.35 + .3 * u, .25, .55), armL=(-1.35 + .3 * u, -.25, -.55), ellR=1.25, ellL=1.25)
         for s, q in (('R', 1), ('L', -1)): pranke(m, s, Vector((q * (7.5 + 2 * u) + .3 * S(t * 37 + q), m.wurzel.location.y + 13.5, 24 + 3 * u)), pol=(1.4, .8, -.4))
