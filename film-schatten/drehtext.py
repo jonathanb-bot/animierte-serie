@@ -157,8 +157,8 @@ T = {
 145: ('Ich habe immer noch keinen Schatten. Das wissen inzwischen alle.', .4),
 146: ('Aber gestern Nacht bin ich aufgewacht, und meine Laterne hat gebrannt. Da ist kein Tropfen Öl drin. Seit Wochen nicht.', .6),
 147: ('Und an der Wand, da, wo mein Schatten sein müsste, stand einer.', .8),
-148: ('Er hatte Zöpfe.', .9),
-149: ('Und er hat gewinkt.', 1.6),
+148: ('Er hatte Zöpfe.', 1.2),
+149: ('Und er hat gewinkt.', 2.8),
 }
 
 def schaetzung(text, wpm=168):

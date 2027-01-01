@@ -136,7 +136,7 @@ def haare(art, farbe, eltern, saat=1):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     m = mat('Haar_%.2f_%.2f_%.2f' % farbe, farbe, rau=.38, lack=.25, fleck=.25, korngroesse=7)
     o = objekt('Haare', _fertig(bm, 'Haare'), eltern=eltern, mats=[m]); o['beweglich'] = 1
-    o.shape_key_add(name='Basis'); k = o.shape_key_add(name='wind')
+    o.shape_key_add(name='Basis'); k = o.shape_key_add(name='wind'); k.value = 0      # neue Formschlüssel stehen sonst auf 1: Haare wären nach hinten geweht
     for i, v in enumerate(o.data.vertices):
         c = v.co; a = max(0.0, math.hypot(c.x, c.y) - .60) + max(0.0, c.z - .62) * 1.1 + max(0.0, .1 - c.z) * .8
         k.data[i].co = c + Vector((.10 * math.sin(c.z * 9 + c.x * 5), 1.15, .34)) * min(.62, a * (1.5 if c.y < 0 else .9))
@@ -361,4 +361,4 @@ class Figur:
                     huefte=(0, 0, abs(math.cos(p)) * .10 - .05), rumpf=(.05, 0, a * .06))
 
     def blinzeln(s, t):
-        return 'zu' if (t * .37 + hash(s.name) % 7 * .13) % 1 < .045 else 'offen'
+        return 'zu' if (t * .37 + sum(map(ord, s.name)) % 7 * .13) % 1 < .045 else 'offen'
