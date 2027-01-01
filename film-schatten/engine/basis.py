@@ -16,7 +16,7 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     r = sc.render
     r.engine = 'CYCLES'
     r.resolution_x, r.resolution_y, r.fps = breite, hoehe, FPS
-    r.image_settings.file_format = 'PNG'
+    r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '16'; r.image_settings.compression = 5
     r.use_persistent_data = True
     r.use_motion_blur = unschaerfe
     r.motion_blur_shutter = 0.45
@@ -28,6 +28,8 @@ def neu(breite=1280, hoehe=720, proben=24, geraet='AUTO', dunst=None, unschaerfe
     c.adaptive_threshold = 0.03
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
+    try: c.denoising_use_gpu = geraet != 'CPU'
+    except AttributeError: pass
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 5, 2, 3
     c.transparent_max_bounces, c.transmission_bounces = 64, 3
     c.caustics_reflective = c.caustics_refractive = False

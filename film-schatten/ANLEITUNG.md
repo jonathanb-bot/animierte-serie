@@ -83,3 +83,18 @@ Mehrere Schauplätze in einem Satz: `with Ort((400, 0, 0)): …` baut versetzt. 
 - Laterne, Abzeichen, Ärmel und Frisur stimmen mit den anderen Kapiteln überein.
 - Anschluss zum Satz davor und danach (Ort, Licht, Zustand der Figuren).
 - Aufbau einer Szene unter ca. 20 s, sonst vereinfachen.
+
+## Bewegungsprüfung (zweiter Durchgang)
+
+Standbilder zeigen keine Bewegungsfehler. Deshalb jeden Satz als Bildstreifen ansehen (4 Bilder pro Sekunde, rote Linie = Schnitt, darunter Zeit, Einstellung und gesprochenes Wort):
+
+`FILM=~/.film-schatten/bin/python; cd film-schatten; $FILM film.py ablauf 64-67 --prozesse 3`  →  `raus/ablauf/064.jpg` … (ca. 10–25 s pro Satz, im Hintergrund starten, Streifen einzeln ansehen). Genauer hinsehen: `--takt 2 --breite 480`.
+
+Worauf achten:
+- Springt etwas (Figur, Hand, Kopf, Licht, Kamera), ohne dass es gewollt ist? Ruckt eine Hand beim Loslassen zurück? Rutschen Füße beim Gehen?
+- Steckt unterwegs etwas ineinander, fährt die Kamera durch eine Figur, Wand oder Säule, verdeckt etwas kurz das Gesicht?
+- Passiert in jeder Einstellung etwas, oder steht das Bild tot? Kleine Bewegung (Atmen, Wind, Blick, Staub, Kamerafahrt) gehört immer dazu. Große Posen brauchen Schwung: kurz ausholen, schnell hin, leicht nachfedern.
+- Kommt die wichtige Aktion genau auf ihr Wort? Ist sie lange genug zu sehen (mindestens ca. 0,5 s vor dem nächsten Schnitt)? Keine Einstellung unter ca. 0,7 s, außer bei gewollten Schnellschnitten.
+- Wechselt das Bild oft genug? Im Mittel ca. 1,8 s pro Einstellung. Einstellungen über 3,5 s brauchen eine deutliche Kamerabewegung oder einen Schnitt dazwischen.
+- Passt der Mund zur wörtlichen Rede, blinzeln die Figuren ab und zu?
+- Ist es hübsch? Wenn eine Einstellung schwach, leer oder unklar wirkt, lieber neu stellen.
