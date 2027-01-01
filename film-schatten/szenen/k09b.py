@@ -109,7 +109,7 @@ def s111(z):
             n.grund['drehung'] = .0; x = weich(t, c, c + .45); lebe(n, t, armR=(-.10, .34, .4), armL=(-.10, -.34, -.4), ellR=.5, ellL=.5, rumpf=(.16 * x, 0, 0)); n.kopf.rotation_euler = (.50 * x, 0, .12 * S(t * 1.5)); n.mimik('offen', 'traurig')
     z.cam(0, (.8, -15, 3.6), (0, 0, 3.0), (5, -74, 7.5), (0, 0, 4.5), linse=34, kurve='weich')
     z.cam(a, (-1.5, -7.0, 4.7), (.0, 0, 4.0), (1.3, -6.2, 4.6), (.0, 0, 4.15), linse=34, blende=1.2)
-    z.cam(c, (1.6, -6.4, 9.2), (0, -.1, 2.7), (1.2, -5.6, 10.4), (0, -.1, 2.3), linse=30)
+    z.cam(c, (1.6, -6.4, 9.2), (0, -.1, 2.7), (1.2, -5.6, 10.4), (0, -.1, 2.3), linse=30, rolle=-.06, rolle2=.30)
     return pose
 
 
@@ -119,7 +119,7 @@ def s112(z):
 
     def pose(t):
         x = weich(t, .5, b + .9); ha(.05 + .64 * x); ko(0); lampe(n, .5, t); lebe(n, t, unruhe=.3, **P['locker'])
-        if t < b: n.bein['R'].rotation_euler.x = -.95 + .05 * S(t * 1.6); n.bein['L'].rotation_euler.x = -.72 - .05 * S(t * 1.3); n.knie['R'].rotation_euler.x = .55; n.knie['L'].rotation_euler.x = .40; greif(n, 'R', (-.50, -1.50, 3.08), pol=(-1, .2, -.4))
+        if t < b: n.bein['R'].rotation_euler.x = -.95 + .05 * S(t * 1.6); n.bein['L'].rotation_euler.x = -.72 - .05 * S(t * 1.3); n.knie['R'].rotation_euler.x = .55; n.knie['L'].rotation_euler.x = .40; x = raus(t, 0, .6); greif(n, 'R', misch((-1.0, -1.0, 2.1), (-.50, -1.50, 3.08), x), pol=(-1, .2, -.4)); n.unterarm['R'].rotation_euler.z = .5 * (1 - x) + .22 * S(t * 2.3) * x
         else: greif(n, 'R', (-.30, -1.62, 4.15), pol=(-1, .1, -.8)); schau(n, (-.15, -3, 4.5), .9)
         n.hand_offen('R', True); u = weich(t, b + .2, b + .8); n.mimik('offen', 'strich' if u < .5 else 'o')
         for o in n.kopf.children_recursive: o.hide_render = (t < b)
@@ -163,7 +163,7 @@ class Rauch:
 
 @szene(114)
 def s114(z):
-    a, c = z.s[1], z.bei('Öl') + .05; zu_ = z.bei('gezuckt'); weisse_welt(z, .62); B._mats['Glas'] = B._mats['OelGlas'] = hellglas(); g = GrosseLaterne((0, 0, 0), 1.0, oel=.16, licht_st=0); [setattr(o.location, 'y', o.location.y - .014) for o in g.tuer.children if o.name.startswith('TuerR')]; FM = [bpy.data.materials[k].node_tree.nodes['staerke'].outputs[0] for k in ('FlammeM', 'FlammeK')]; kern = [o for o in g.flamme.children if o.type == 'MESH'][1]; RI = [Vector((.13, -.98, 0)), Vector((-.28, -.96, 0))]; g.flamme.scale = (1.5,) * 3; formlicht((0, 0, 1.3), 0, .55, 5); ho, sh = schein('FlHof', (0, .28, 1.25), 1.7); rc = Rauch()
+    a, c = z.s[1], z.bei('Öl') + .05; zu_ = z.bei('gezuckt') - .35; weisse_welt(z, .62); B._mats['Glas'] = B._mats['OelGlas'] = hellglas(); g = GrosseLaterne((0, 0, 0), 1.0, oel=.16, licht_st=0); [setattr(o.location, 'y', o.location.y - .014) for o in g.tuer.children if o.name.startswith('TuerR')]; FM = [bpy.data.materials[k].node_tree.nodes['staerke'].outputs[0] for k in ('FlammeM', 'FlammeK')]; kern = [o for o in g.flamme.children if o.type == 'MESH'][1]; RI = [Vector((.13, -.98, 0)), Vector((-.28, -.96, 0))]; g.flamme.scale = (1.5,) * 3; formlicht((0, 0, 1.3), 0, .55, 5); ho, sh = schein('FlHof', (0, .28, 1.25), 1.7); rc = Rauch()
     aus_ = c - .12
 
     def pose(t):
@@ -256,14 +256,14 @@ def dimmer(m):
 
 @szene(119)
 def s119(z):
-    a = z.bei('immer') - .15; DUNST.update(dichte=0); wn = nebelwelt(); n = nilo(); n.licht.data.energy = 0; nachtfigur(n, True, 9); hd = dimmer(bpy.data.materials['Nachthaut']); O_ = Vector((0, 20, 0)); grund(n, ort=O_, drehung=0)
-    e1, s1 = leuchtregler('ErsterSt', (.86, .94, 1), 0); erst = kugel('Erster', .075, ort=(-4.4, 24, 4.1), n=14, mats=[e1]); G = [sternwolke('St%d' % i, k, 40 + i, na, fe, r) for i, (k, na, fe, r) in enumerate(((6, 26, 60, .0017), (40, 30, 90, .0015), (300, 40, 130, .0010), (2600, 50, 170, .00058)))]; ZT = [(.0, .25), (.35, .7), (.55, 1.0), (.75, 1.35), (.95, 1.9)]; f = min(1., a / 1.75)
+    a = z.bei('immer') + .10; DUNST.update(dichte=0); wn = nebelwelt(); n = nilo(); n.licht.data.energy = 0; nachtfigur(n, True, 9); hd = dimmer(bpy.data.materials['Nachthaut']); O_ = Vector((0, 20, 0)); grund(n, ort=O_, drehung=0)
+    e1, s1 = leuchtregler('ErsterSt', (.86, .94, 1), 0); erst = kugel('Erster', .075, ort=(-4.4, 24, 4.1), n=14, mats=[e1]); G = [sternwolke('St%d' % i, k, 40 + i, na, fe, r) for i, (k, na, fe, r) in enumerate(((6, 26, 60, .0017), (40, 30, 90, .0015), (300, 40, 130, .0010), (2600, 50, 170, .00058)))]; ZT = [(.0, .25), (.35, .6), (.50, .8), (.62, 1.0), (.75, 1.45)]; f = min(1., a / 1.75)
     z.nachher = lambda t: dict(vignette=.20)
 
     def pose(t):
         s1(26 * weich(t, .02 * f, .30 * f)); erst.scale = (1 + .25 * S(t * 7),) * 3
         for (o, st), (p, q) in zip(G, ZT[1:]): st(15 * weich(t, p * f, q * f)); o.location = (0, -1.1 * t, 0)
-        wn((.9 if t < a else .5) * weich(t, .8 * f, 2.0 * f)); hd(.05 + .95 * weich(t, .55 * f, 1.5 * f)); x = weich(t, a + .30, a + .85); s = .16 * S(t * 1.3); n.grund['ort'] = O_ + Vector((0, 0, s - 2.6)); lebe(n, t, schweben=.75, wind=.05, haar=.30 + .1 * S(t * 1.7), armR=(-.18, .95, .3), armL=(-.18, -.95, -.3), ellR=.35, ellL=.35, beinR=.10, beinL=-.16, knieR=.35, knieL=.5); n.wurzel.rotation_euler = (-.16, 0, 0 if t >= a else .25); n.kopf.rotation_euler = (misch(.16, .10, x), .05 * (1 - x), 0)
+        wn((.75 if t < a else .5) * weich(t, .75 * f, 1.8 * f)); hd( weich(t, .55 * f, 1.5 * f)); x = weich(t, a + .22, a + .60); s = .16 * S(t * 1.3); n.grund['ort'] = O_ + Vector((0, 0, s - 2.6)); lebe(n, t, schweben=.75, wind=.05, haar=.30 + .1 * S(t * 1.7), armR=(-.18, .95, .3), armL=(-.18, -.95, -.3), ellR=.35, ellL=.35, beinR=.10, beinL=-.16, knieR=.35, knieL=.5); n.wurzel.rotation_euler = (-.16, 0, 0 if t >= a else .25); n.kopf.rotation_euler = (misch(.16, .10, x), .05 * (1 - x), 0)
         for o in n.nachtaugen: o.scale = (1.15, 1, max(.10, 1.1 * x)); o.hide_render = t < .9 * f
     z.cam(0, (0, .5, .2), (0, 20, .5), (0, 4.6, .3), (0, 20, .6), linse=30, kurve='lin')
     z.cam(a, (.35, 15.6, 2.25), (0, 20, 2.1), (.1, 16.5, 2.2), (0, 20, 2.12), linse=38)
