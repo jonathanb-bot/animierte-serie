@@ -44,7 +44,7 @@ def nachbearbeiten(ein, aus=None, gluehen=.55, saettigung=1.06, kontrast=1.05, v
     z = np.random.default_rng(saat); a = np.clip(a, 0, 1)
     if korn: a = a + z.normal(0, korn, (h, w, 1)).astype(np.float32) * np.clip(1.15 - a.mean(2, keepdims=True), .2, 1) * (a.max(2, keepdims=True) > .004) * (1 - blitz) * (1 - schwarz)
     a = np.clip(a * 255 + z.random((h, w, 3), np.float32), 0, 255.99).astype(np.uint8); im = Image.fromarray(a)
-    im.save(aus, **(dict(quality=97, subsampling=0) if aus.lower().endswith(('.jpg', '.jpeg')) else dict(compress_level=3))); return aus
+    im.save(aus, **(dict(quality=95, subsampling=0) if aus.lower().endswith(('.jpg', '.jpeg')) else dict(compress_level=3))); return aus
 
 
 if __name__ == '__main__':

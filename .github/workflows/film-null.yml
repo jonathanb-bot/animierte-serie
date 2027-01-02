@@ -16,6 +16,7 @@ jobs:
     outputs:
       teile: ${{ steps.p.outputs.teile }}
       anzahl: ${{ steps.p.outputs.anzahl }}
+      ganz: ${{ steps.p.outputs.ganz }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,5 +54,39 @@ jobs:
         if: always()
         with:
           name: bilder-${{ matrix.teil }}
+          overwrite: true
           path: film-null/raus/bilder
           retention-days: 14
+
+  schnitt:
+    needs: [plan, bilder]
+    if: ${{ !cancelled() && needs.plan.outputs.ganz == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Platz schaffen
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: film-null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bilder-*
+          path: film-null/raus/bilder
+          merge-multiple: true
+      - name: Ton und Schnitt
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm
+          python3 -m pip -q install numpy scipy soundfile matplotlib zstandard pillow
+          cd film-null && df -h / && python3 film.py stand
+          python3 ton/mischen.py && python3 film.py schnitt --ziel raus/null-folge-1.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of default=nw=1 raus/null-folge-1.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-null
+          path: film-null/raus/null-folge-1.mp4
+          retention-days: 30
