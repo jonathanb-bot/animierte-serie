@@ -282,7 +282,7 @@ def s208(z):
 @szene(209)
 def s209(z):
     """Goldenes Fenster riesig über der Bühne."""
-    a = rund(JUBEL, spalier=JUBEL); l = leon(); grund(l, ort=BU + V((0, -1.4, 0)), drehung=pi, **P['locker']); O = BU + V((0, -1.4, 0)); f = Fenster([('ERWECKUNG ERFOLGREICH', .60, 'titel'), ('RANG S', 1.45, 'titel'), ('SONNENHERRSCHER', .74, 'titel')], 'gold', 9.0, h=4.6, hell=1.25); f.wurzel.scale = (2.1,) * 3; f.wurzel.location = (0, 6, 18.5); f.wurzel.rotation_euler = (.16, 0, 0); licht3(O + V((0, 0, 4)), .5, pi); wl = licht('AREA', (0, 5, 15), 0, (1, .66, .22), 8, ziel=O + V((0, 0, 4))); ko = E.Teilchen((0, 4, 17), 70, z.s[1], 15, farbe=(1, .68, .2), st=3.5, groesse=.17, streu=1.3, schwer=3., dauer=3.5); b, c = z.s[1] - .06, z.s[2] - .06; Z = (.15, z.s[1], z.bei('Sonnenherrscher') - .05)
+    a = rund(JUBEL, spalier=JUBEL); l = leon(); grund(l, ort=BU + V((0, -1.4, 0)), drehung=pi, **P['locker']); O = BU + V((0, -1.4, 0)); f = Fenster([('ERWECKUNG ERFOLGREICH', .74, 'titel'), ('RANG S', 2.05, 'titel'), ('SONNENHERRSCHER', .95, 'titel')], 'gold', 9.0, h=4.6, abstand=1.1, hell=1.25); f.wurzel.scale = (2.1,) * 3; f.wurzel.location = (0, 6, 18.5); f.wurzel.rotation_euler = (.16, 0, 0); licht3(O + V((0, 0, 4)), .5, pi); wl = licht('AREA', (0, 5, 15), 0, (1, .66, .22), 8, ziel=O + V((0, 0, 4))); ko = E.Teilchen((0, 4, 17), 70, z.s[1], 15, farbe=(1, .68, .2), st=3.5, groesse=.17, streu=1.3, schwer=3., dauer=3.5); b, c = z.s[1] - .06, z.s[2] - .06; Z = (.15, z.s[1], z.bei('Sonnenherrscher') - .05)
     def pose(t):
         kr(a, t, 1.4); a['pub'].pose(t, .36 * (t > z.s[1]) + .05); a['spalier'].pose(t, .3); f.pose(t, .02); zeilen(f, t, Z, 38); wl.data.energy = 3200 * raus(t, 0, .4); ko.pose(t);
         lebe(l, t, wind=.35, **P['stolz']); schau(l, (0, 6, 17), .8 if t < c else .28); l.mimik('offen', 'smirk' if t < z.s[2] + .5 else 'grins')
@@ -441,7 +441,7 @@ def s219(z):
 @szene(220)
 def s220(z):
     """Graues Fenster, Rang F, Ablehnen. Stille."""
-    a, k, le, sw = messung(z); f = Fenster([('ERWECKUNG ABGESCHLOSSEN', .58, 'titel'), ('RANG F', 1.25, 'titel'), ('ABLEHNEN', .80, 'titel')], 'grau', 9.2, h=4.4); f.wurzel.location = (0, 3.0, 15.3); f.wurzel.scale = (1.15,) * 3; f.wurzel.rotation_euler = (.12, 0, 0); b = z.s[2] - .05; c = z.sprich + .15; e = c + .5 * (z.d - c); Z = (.15, z.s[1], z.bei('Ablehnen') - .05); l = leon(); grund(l, ort=LEON_U, drehung=zu(LEON_U, BU), **P['verschraenkt']); dl = zu(LEON_U, BU); F = [freund(0), freund(1)]
+    a, k, le, sw = messung(z); f = Fenster([('ERWECKUNG ABGESCHLOSSEN', .72, 'titel'), ('RANG F', 1.9, 'titel'), ('ABLEHNEN', 1.0, 'titel')], 'grau', 9.2, h=4.4, abstand=1.1); f.wurzel.location = (0, 3.0, 15.3); f.wurzel.scale = (1.15,) * 3; f.wurzel.rotation_euler = (.12, 0, 0); b = z.s[2] - .05; c = z.sprich + .15; e = c + .5 * (z.d - c); Z = (.15, z.s[1], z.bei('Ablehnen') - .05); l = leon(); grund(l, ort=LEON_U, drehung=zu(LEON_U, BU), **P['verschraenkt']); dl = zu(LEON_U, BU); F = [freund(0), freund(1)]
     for i, q in enumerate(F): grund(q, ort=rel(LEON_U, dl, (-3.2, 3.2)[i], 1.9, 0), drehung=dl, **P['locker'])
     licht3(LEON_U + V((0, 0, 4)), .5, dl); G = plaetze()
     def pose(t):

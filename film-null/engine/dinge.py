@@ -33,7 +33,7 @@ def handy(eltern=None, ort=(0, 0, 0), dreh=(0, 0, 0), gr=1.0, bild='spiel'):
     e = leer('Handy', eltern, ort); e.rotation_euler = dreh; e.scale = (gr,) * 3; kasten('HyK', (.44, .055, .88), .05, eltern=e, mats=[mat('HyGeh', (.015, .016, .02), rau=.25, metall=.6)]); F = {'spiel': (.30, .75, 1), 'anruf': (.25, 1, .5), 'kein_netz': (.55, .62, .75)}[bild]; kasten('HyS', (.38, .01, .78), .02, eltern=e, ort=(0, -.028, 0), mats=[leuchtmat('HyS_' + bild, tuple(f * .35 for f in F), 1.3)]); W = leuchtmat('HyW', (1, 1, 1), 2.2); R = leuchtmat('HyR', (1, .12, .10), 3)
     if bild == 'kein_netz':
         for i in range(4): kasten('HyB', (.045, .004, .05 + .05 * i), 0, eltern=e, ort=(-.09 + .06 * i, -.037, .08 + .025 * i), mats=[leuchtmat('HyGrau', (.35, .38, .45), .8)])
-        kasten('HyX', (.34, .004, .028), 0, eltern=e, ort=(0, -.040, .14), dreh=(0, .75, 0), mats=[R]); schrift('KEIN NETZ', .062, FETT, 0, eltern=e, ort=(0, -.038, -.10), dreh=(pi / 2, 0, 0), mats=[W])
+        kasten('HyX', (.34, .004, .028), 0, eltern=e, ort=(0, -.040, .14), dreh=(0, .75, 0), mats=[R]); schrift('KEIN NETZ', .096, FETT, 0, eltern=e, ort=(0, -.038, -.10), dreh=(pi / 2, 0, 0), mats=[W])
     elif bild == 'spiel':
         rnd = random.Random(5)
         for i in range(12): kasten('HyP', (.055, .004, .055), .01, eltern=e, ort=(-.14 + .07 * (i % 5), -.037, -.30 + .075 * (i // 5) + .02 * rnd.random()), mats=[leuchtmat('HyP%d' % (i % 4), [(1, .4, .1), (.2, 1, .4), (1, .9, .2), (.9, .3, 1)][i % 4], 2.)])

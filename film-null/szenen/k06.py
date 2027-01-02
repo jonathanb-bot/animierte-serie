@@ -148,7 +148,7 @@ def s602(z):
 @szene(603)
 def s603(z):
     s = saal(260); m, ks = koenig(s); malzlicht((0, 1, 12), 0, .5); d = z.d; b = d * .70
-    f = Fenster([('MALZAR', 1.15, 'titel'), ('DER VERGESSENE KÖNIG', .60, 'm'), ('LEVEL|9.999', .66, 'paar'), ('RANG|SS', .66, 'paar'), ('PASSIVE FÄHIGKEIT:', .54, 'm'), ('ABSOLUTE', .74, 'titel'), ('UNSTERBLICHKEIT', .74, 'titel')], 'lila', 6.8); f.wurzel.location = (6.0, -7.0, 11.9); f.wurzel.rotation_euler = (0, 0, .16); f.wurzel.scale = (1.06,) * 3
+    f = Fenster([('MALZAR', 1.15, 'titel'), ('DER VERGESSENE KÖNIG', .74, 'm'), ('LEVEL|9.999', .82, 'paar'), ('RANG|SS', .82, 'paar'), ('PASSIVE FÄHIGKEIT:', .68, 'm'), ('ABSOLUTE', .92, 'titel'), ('UNSTERBLICHKEIT', .92, 'titel')], 'lila', 6.8, abstand=1.22); f.wurzel.location = (6.0, -7.0, 11.9); f.wurzel.rotation_euler = (0, 0, .16); f.wurzel.scale = (1.06,) * 3
     def pose(t):
         s['flackern'](t); au = weich(t, b + .12, b + .30) * (1 + feder(t, b + .3, .7, 4, 7)) if t > b else 0.; kp = weich(t, b, b + .45)
         sitzen(m, ks, t, 0, augen=au * 1.3, kopf=(misch(.40, .02, kp), misch(.06, 0, kp), 0)); f.pose(t, .02, .10, tempo=110)
