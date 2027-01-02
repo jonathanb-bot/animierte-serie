@@ -425,6 +425,16 @@
      "0 €",
      "1.000.000 €"
     ]
+   },
+   "veroeffentlicht": {
+    "de": {
+     "post": "quer-yt-q08",
+     "zernio_id": "6b384706178a1c82690432aa",
+     "zeit": "2027-01-03T08:48",
+     "laenge_s": 500.7,
+     "video": "https://github.com/jonathanb-bot/animierte-serie/releases/download/quer-q08/quer-q08.mp4",
+     "fassung": "1 – Render 01.01. (Versatz 0, Blitzer nur schnelle Bewegung)"
+    }
    }
   }
  ]

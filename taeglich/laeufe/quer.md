@@ -33,6 +33,11 @@
 > **Nächster Lauf Fr 01.01.:** q08 Szenen (`block/quer-q08/szene.js`, 3D-Blockfiguren `B.neuerLook({ figuren: "3d" })`, Riesen Papa/Opa/Bling über der Stadt,
 > Opas Werkstatt mit Streichholzschachtel neu bauen, Pflicht-Einstellungen Z0/Z8 + Z31 = Thumbnail), Kontaktbogen, `tonspur.py`, Ton, Rendern, Einplanen
 > `--tag 2027-01-03`. Thumbnail: `quer/thumbnails/q08.jpg` → `block/quer-q08/thumbnail.jpg`. Schafft der Freitag es nicht: Sa 02.01. Reserve, sonst Do 07.01.
+> **Lauf Fr 01.01.: q08 FERTIG und eingeplant** – Szenen (`block/quer-q08/szene.js`, 102 Einstellungen, 3D-Blockfiguren, Opas Werkstatt, Riesen über der Stadt, Kontaktbogen 3× geprüft),
+> Tonspur/Ton (Song 18 LU unter der Stimme, −15,8 LUFS), eigenes 3D-Split-Thumbnail `quer/thumbnails/q08_eigen.jpg` (ich weinend mit Opa auf der Hand | Papa riesig zwinkert),
+> neue Gesichter `zwinkern`/`grinsen` in `block/figuren.js`. Render-Lauf 53198863901: 500,7 s Bild = Ton, Versatz 0, Blitzer nur schnelles Schrumpfen/Kamerafahrt.
+> Zernio `6b384706178a1c82690432aa` für **So 03.01. 08:48** (Log ✓). Nach dem Upload YouTube auf Urheberrechts-Meldung zum Song prüfen (#70). **Sa 02.01. = Reserve: nichts offen → sofort aufhören.**
+> **Nächster Lauf Mo 04.01.:** q09 für **Do 07.01.** (`quer/themenplan.md`: „zahlt man mit Komplimenten – mein Opa ist der ärmste Mann der Welt“), Di 05.01. Szenen/Rendern/Einplanen.
 > `folgen.json` q07 hat schon `kinderpruefung`, KI-Satz; „Weiterschauen“ hängt das Skript selbst an.
 > Neu in q07: Rathausplatz-Kulisse (Losrad statt Brunnen, Rathaus mit Säulen/Fahnenmast/Dach-Leinwand, roter Teppich), hohler Bus „RAUS“ (man sieht Fahrer und Fahrgäste),
 > Feuerwerk (reine Funktion von t), Leinwand mit gezeichnetem Gesicht (`F2.zeichneFigur`, die Live-Kamera zeigt keine 2D-Figuren!), Toast-Flug, Goldkette (Gold leicht leuchtend, sonst schwarz bei Nacht).
