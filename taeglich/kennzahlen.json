@@ -639,7 +639,58 @@
     "median_neu": 1010
    },
    "erkenntnis": "Hook-Gesetz wirkt: alle 6 DE-Folgen inkl. 3 Geschichten bestehen die TikTok-Testrunde. Jahr/Ort als erste Wörter kosten 2–4 s 11–19 Punkte (andere 7–10); Rückblende nach dem Hook (b24) und Zahlen-Erklärung in Satz 2 (b19) sind die Absprungstellen. Rollentausch (b20) bleibt Spitze."
+  },
+  {
+   "datum": "2027-01-02T09:40",
+   "quelle": "Wochenanalyse (Zernio 564 Posts; vidIQ 25 Credits: Videodaten, Analytics, Verkehrsquellen, Kurve q06)",
+   "tiktok": {
+    "follower": 85,
+    "median_letzte_20": 721,
+    "median_neu": 719,
+    "neu_woche": "b25 743, b26 721, b27 717, b28 709, b29 701, b30 736, b31 fehlt (Zernio ohne Ergebnis)",
+    "schwelle": "10 s Median 18 % (Vorwoche 28 %), keine zweite Welle"
+   },
+   "instagram": {
+    "follower": 41,
+    "aufrufe_30_tage": 20543,
+    "reichweite_30_tage": 13135,
+    "median_letzte_20": 330,
+    "median_neu": 165,
+    "neu_woche": "b31 1.255 (23 h), bau01 1.591, b26 340, b25 265, b30 183, b29 147, b27 139, b28 136"
+   },
+   "youtube": {
+    "kanal": "storys4youytube",
+    "abonnenten": 329,
+    "aufrufe_30_tage": 189045,
+    "minuten_30_tage": 464219,
+    "abos_30_tage": "+340/-51",
+    "median_letzte_20": 1544,
+    "median_neu": 1148,
+    "neu_woche": "bau01 2.543 (17 h), b26 1.813, b31 1.293, b28 1.269, b25 1.217, b29 1.078, b30 147, b27 40",
+    "quer": "q03 105.601, q04 18.689, q05 17.187, q06 306, w01 215, q07 319"
+   },
+   "tiktok_eng": {
+    "follower": 8,
+    "median_letzte_20": 643,
+    "median_neu": 552
+   },
+   "instagram_eng": {
+    "follower": 5,
+    "aufrufe_30_tage": 6663,
+    "median_letzte_20": 146,
+    "median_neu": 181,
+    "hinweis": "b27/b28/b31 ohne Zahlen (3. Konto)"
+   },
+   "youtube_eng": {
+    "follower": 60,
+    "aufrufe_30_tage": 16752,
+    "minuten_30_tage": 9504,
+    "median_letzte_20": 758,
+    "median_neu": 0,
+    "hinweis": "seit b23 (24.12.) alle Shorts bei 0-3 Aufrufen, per vidIQ bestätigt; Jonathan soll Studio prüfen"
+   },
+   "erkenntnis": "Satz 2 als sichtbare Tat (b31, b29) hält, Vorhaben/abstrakte Regel (b26, b28) verliert früh; Instagram de bricht ein (165) außer b31/bau01; Ort+Jahr zuerst bestätigt (b27/b30); YouTube en spielt nicht mehr aus; lange Videos q06/w01/q07 ohne Startseiten-Auslieferung, q06 fällt beim Neustart nach dem Like/Abo-Satz."
   }
  ],
- "letzte_analyse": "taeglich/analyse/2026-12-26-woche.md"
+ "letzte_analyse": "2027-01-02"
 }

@@ -91,3 +91,13 @@ Relativ zu gleich langen Videos: 0,37–0,48 (unter Durchschnitt), **am schwäch
   „Wie bitte?!“ Papa 10 km 2:19–2:45, Gegner-Zug statt Aufzählung 3:10–3:30, Kippen + Sturz 3:58–4:25, zweites Bild ca. 5:20, Tiefpunkt ca. 5:50.
   Schluss nach der Auflösung ca. 30 s (Preis muss gezeigt werden) – bei der Kurve von q08 prüfen, ob dort viele gehen.
 - **Nächster Lauf mit Credits (ab 01.01. abends):** Kurven von q05, q06, w01 (je 5 Credits) holen und hier eintragen.
+
+## Stand 02.01.2027 (Wochenanalyse, vidIQ/YouTube-Analytics bis 01.01.)
+- **q05** (`rxTnyRPljnc`): 17.187 Aufrufe nach 13 Tagen, Ø 36,5 % (198 s), 33 Abos. Verkehr: **Startseite/Abo-Feed 12.636**, vorgeschlagene Videos 3.249, Suche 188.
+- **q06** (`GeMzvXAEWko`): 306 nach 10 Tagen, Ø 36,3 % (175 s), 0 Abos. Verkehr: Startseite 115, Kanalseite 108, vorgeschlagen 64.
+  - Kurve: 0:14 88 % → **0:29 71 % → 0:39 54 %** (größter Fall, −34 Punkte in 25 s), 1:00 ca. 50 %, 2:00 ca. 41 %, 4:00 ca. 32 %, Ende 23 %.
+  - Zeilen: 0:13,6 Vorschau „Denn am Ende dieser Nacht …“, 0:19 „Und am Ende gehörte unser Haus …“, 0:23,4 Like/Abo, **0:28,3 „Heiligabend, sechs Uhr. Wir kommen von meiner Oma zurück …“** = Neustart mit Zeitansage + Alltag.
+- **w01** (`QDuxtUaHbAI`): 215 nach 6 Tagen, **Ø 13,7 % (74 s von 9:06)**, Startseite 32. Schwächste Bindung aller langen Videos.
+- **q07** (`YlP78iJ5JAo`): 319 nach 2 Tagen (noch nicht in Analytics).
+- **Neues Muster 9:** Nach Vorschau + Like/Abo nie mit Zeitansage und Alltag neu anfangen. Der Satz nach dem Like/Abo-Satz ist Handlung des Gegners oder Gefahr im Bild. q05 hatte Gegner, Betrag und Frist in den ersten 15 s.
+- **Auslieferung:** q06/w01/q07 bekamen fast keine Startseiten-Aufrufe (q05: 12.636). Da die Bindung von q06 so gut ist wie bei q05, liegt es eher an Thumbnail/Titel/Look (2D/Comic) als am Video. q08 (3D) ist der Test.

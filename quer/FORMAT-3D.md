@@ -20,6 +20,8 @@ Keller-Bild bzw. im Vorbild-TikTok), nur länger und mit längeren Geschichten. 
 
 ## Spannung und Wirkung (Jonathan 17.12., Issue #56) – gilt ab q05, vor allen anderen Bild-Regeln
 
+> **Aus der Wochenanalyse 02.01.2027 (q06-Kurve):** Nach Vorschau und Like/Abo-Satz nie mit Zeitansage + Alltag neu anfangen (q06 bei 0:28 „Heiligabend, sechs Uhr …“: 71 % → 54 % bis 0:39). Der Satz nach dem Like/Abo-Satz zeigt den Gegner oder die Gefahr. Gegner, Betrag und Frist in den ersten 15 s (wie q05, 17.187 Aufrufe). Einzelheiten `quer/analyse/retention.md`.
+
 Jonathan: „viel mehr Effort in die langen Querformat-Videos, viel spannendere Storys, nicht so viel auf die Belichtung setzen,
 sondern mehr auf die Wirkung, Hintergrund, Figuren, einzelne Bewegungen.“ Lieber eine Woche später veröffentlichen als schwächer.
 

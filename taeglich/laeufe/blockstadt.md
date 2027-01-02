@@ -369,6 +369,17 @@ Dann bekommen die englischen Konten täglich 2 Posts: das Nischen-Video (wie bis
 
 _Hier trägt der Samstagslauf die konkreten Änderungen ein (Sekunde, Zeile, Zahl → was die nächsten Folgen anders machen). Die neuesten Punkte gelten vor älteren._
 
+**02.01.2027** (Bericht `taeglich/analyse/2027-01-02-woche.md`, TikTok-Kurven b25–b31 DE + EN, vidIQ-Analytics):
+1. **Satz 2 = sichtbare Tat in höchstens 4 s, kein Vorhaben.**
+   - Beleg: b28 sagt 4,3–10,4 s nur, was du vorhast („… ich will überall ein Eis essen, bevor Mama …“). Danach 4–6 s −11 Punkte, Instagram 136.
+   - Gegenbeispiel: b31 „Mamas Vase zerbricht, ich drücke die Taste, und sie ist wieder ganz!“ → Instagram 1.255 (Abbruch 24,6 %), TikTok en 10 s 30 %.
+2. **Erstes Bild und Satz 1 mit dir und dem Gegenstand der Regel, nie eine abstrakte Regel.**
+   - Beleg: b26 („In meiner Stadt kannst du alles umtauschen.“) und b28 verlieren in den ersten 2 s 58–60 %.
+3. **Keine Angst-Themen als Short.**
+   - Beleg: b25 Atomkrieg: 2 s 57 %, dann 2–4 s −23 Punkte, Abschluss 7 % bei 87 s.
+4. **Nie mit Ort + Jahr anfangen** (bestätigt, auch für Baugeschichten): b27/b30 verlieren 2–4 s −13/−16 (en −14/−17), b27 10 s nur 11 %, YouTube de 40 Aufrufe.
+5. **`ausgang` in `verlauf.json` eintragen** (fehlt bei b19–b32, „nie 3× gleich“ nicht prüfbar).
+
 **26.12.2026** (Bericht `taeglich/analyse/2026-12-26-woche.md`, TikTok-Kurven b19–b24 DE + EN):
 1. **Geschichte: Bild zuerst, Jahr/Ort danach.**
    - Beleg: Zwischen 2 und 4 s verlieren die Geschichten −11/−14/−19 Punkte (b19/b24/b21), die anderen Folgen nur −7/−9/−10. Englisch ist gleich.

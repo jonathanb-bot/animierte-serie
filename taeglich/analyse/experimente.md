@@ -136,6 +136,7 @@ Jeder Schnitt in YouTube Studio (Editor → Trim & Cut, iMac-Aufgabe) mit Zahlen
 | 12.12. (Wochenanalyse) | – | keine neuen Vorschläge (Kanäle weiter nicht in vidIQ verbunden) | – | – |
 | vorgeschlagen 19.12. | b17 „Der Tunnel“ de (jLif3Faw4nM, 78 s) | Erklärblock 34,8–49,1 s (Zeilen 10–12: Rauch-Kanäle, Termitenhügel, „über zweihundert Kilometer Gänge“) auf einen Satz kürzen, damit der Hund früher bellt; Kurve fällt am Blockende 0,60→0,64 um 6 Punkte | 1.392 Aufrufe (Zernio 19.12.), Ø 41,8 %, Bindung 69 % bei 10 %, 25 % bei 75 % (vidIQ 16.–18.12.) | offen |
 | 26.12. (Wochenanalyse) | – | keine neuen Vorschläge: vidIQ 4 Credits (Kurve 5, Reserve 10, neu ab 1.1.); b17-Vorschlag weiter offen | – | – |
+- **02.01.2027 – q06 (Vorschlag, wartet auf Jonathans Ja):** YouTube `GeMzvXAEWko`, Kurve 0:29 71 % → 0:39 54 %. Schnitt: 0:13,6–0:22,9 (Vorschau „Denn am Ende dieser Nacht …“ und „Am Ende gehörte …“) entfernen und die Zeitansage 0:28,3–0:35,7 auf „Unser Schlüssel passt nicht mehr.“ kürzen, damit nach dem Like/Abo-Satz sofort die Frau im Bademantel (0:35,8) kommt. Über die iMac-Aufgabe; lohnt nur, wenn q06 als Weihnachtsvideo noch Aufrufe bekommt.
 
 ## Der letzte Raub – Ihr entscheidet (ab 16.11., Issue #35)
 - **Experiment:** Mitmach-Thriller mit A/B-Abstimmung über den Top-Kommentar (Erzählform „interaktiv“), Stimme Orus, eigene Kulissen `engine/raub.js`, du immer von hinten. Zu messen: Anteil Kommentare mit A/B, Likes auf dem Top-Kommentar, Durchhalten von Folge zu Folge, Kommentare pro 1.000 Aufrufe im Vergleich zu „Bis zum Mond“ und „Deine Welt“.
