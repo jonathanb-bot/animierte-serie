@@ -6,11 +6,13 @@ import json, os, sys, time
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, H)
 import film
 from zeitplan import zeitplan
-a = json.load(open(os.path.join(H, 'hilfe', 'actions.json'))); w = set(film.nummern(a['saetze'])); plan = [e for e in zeitplan() if e['nr'] in w]; gesamt = sum(e['bilder'] for e in plan)
+a = json.load(open(os.path.join(H, 'hilfe', 'actions.json'))); w = set(film.nummern(a['saetze'])); plan = [e for e in zeitplan() if e['nr'] in w]; einzeln = a.get('bilder')   # {"20": [13, 14]} rendert nur diese Bilder
+gesamt = sum(map(len, einzeln.values())) if einzeln else sum(e['bilder'] for e in plan)
 if sys.argv[1] == 'plan': n = max(1, min(250, round(gesamt / a.get('stueck', 110)))); print('teile=' + json.dumps(list(range(n)))); print('anzahl=%d' % n); sys.exit()
 i, n = int(sys.argv[1]), int(sys.argv[2]); regie = film.szenen_laden(); k = 0; schlecht = []; t0 = time.time(); zahl = 0
 for e in plan:
     nur = [f for f in range(e['bilder']) if (k + f) // 10 % n == i]; k += e['bilder']
+    if einzeln: alle = [(s, f) for s in sorted(einzeln, key=int) for f in einzeln[s]]; nur = [f for s, f in alle[len(alle) * i // n:len(alle) * (i + 1) // n] if int(s) == e['nr']]
     while nur:
         if time.time() - t0 > 320 * 60: print('Zeitgrenze, der Rest bleibt offen', flush=True); sys.exit(0)
         st, nur = nur[:10], nur[10:]
