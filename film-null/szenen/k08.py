@@ -207,7 +207,7 @@ def ringen(t, st=1.): return {**GEFESSELT, 'rumpf': (.05 + .10 * S(t * 5.1) * st
 
 @szene(807)
 def s807(z):
-    h = Halle(z, staub_=True, ketten=True, rot=True); d = z.d; a = z.s[1] + .30; f = Fenster([('WARNUNG', 1.0, 'titel'), ('VERBOTENE INFORMATION', .58, 'm'), ('WEITERGEGEBEN', .58, 'm'), ('LÖSCHUNG|00 %', .84, 'paar')], 'rot', 6.8); f.wurzel.location = (-6.6, -19.6, 7.6); f.wurzel.rotation_euler = (0, 0, -.22)
+    h = Halle(z, staub_=True, ketten=True, rot=True); d = z.d; a = z.s[1] + .30; f = Fenster([('WARNUNG', 1.25, 'titel'), ('VERBOTENE INFORMATION', .72, 'titel'), ('WEITERGEGEBEN', .72, 'titel'), ('LÖSCHUNG|00 %', .95, 'paar')], 'rot', 6.8, abstand=1.25); f.wurzel.location = (-6.6, -19.6, 7.6); f.wurzel.rotation_euler = (0, 0, -.22)
     f2 = Fenster([('LÖSCHUNG|00 %', .84, 'paar')], 'rot', 6.2); f2.wurzel.location = (6.3, -15.5, 9.9); f2.wurzel.rotation_euler = (0, 0, .25); f2.wurzel.scale = (.9,) * 3
     def pose(t):
         x = misch(*h.v, t / d); p = '%02d %%' % min(99, round(x * 100)); f.zahl(4, p); f2.zahl(1, p); h.pose(t, .6 + .3 * S(t * 9), 1.5, m_=ringen(t)); h.koepfe(.9); h.k.mimik('weit', 'strich'); f.pose(t, .0, .08, tempo=70, zu=a - .05); f2.pose(t, a - .2, a - .15, tempo=99)

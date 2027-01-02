@@ -243,7 +243,7 @@ def s916(z):
 
 @szene(917)
 def s917(z):
-    W.DUNST.update(dichte=0); W.himmel('schwarz'); f = Fenster([('VERSIEGELUNG', .40, 'titel'), ('1 / 12', .78, 'titel'), ('AUFGEHOBEN', .40, 'titel')], 'rot', 5.0, kopf='SYSTEM'); a = z.bei('Versiegelungen') - .2
+    W.DUNST.update(dichte=0); W.himmel('schwarz'); f = Fenster([('VERSIEGELUNG', .56, 'titel'), ('1 / 12', 1.15, 'titel'), ('AUFGEHOBEN', .56, 'titel')], 'rot', 5.0, h=3.9, abstand=1.2, kopf='SYSTEM'); a = z.bei('Versiegelungen') - .2
     def pose(t): f.pose(t, .0, .12, zu=z.d - .32, flackern=.10 if t < .5 else .0)
     z.cam(0, (0, -11.5, 0), (0, 0, 0), (0, -9.2, 0), (0, 0, 0), linse=36); return pose
 

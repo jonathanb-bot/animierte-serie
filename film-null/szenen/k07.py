@@ -417,7 +417,7 @@ def ruhe(d, t, st=.9, kael_=True):
 
 @szene7(720)
 def s720(z):
-    d = nach719(z); m, k = d['m'], d['k']; f = Fenster([('PASSIVE FÄHIGKEIT', .40, 'm'), ('ABSOLUTE UNSTERBLICHKEIT', .60, 'titel'), ('DAUERHAFT ENTFERNT', .48, 'm')], 'lila', 7.4); O = KN + V(.3, 3.8, 7.0); f.wurzel.location = O; f.wurzel.rotation_euler = (-.10, 0, 0); q = z.bei('dauerhaft') - .05; o2, y2 = f.zeilen[1][0], f.zeilen[1][0].location.z; r = kasten('Strich', (1, .03, .06), 0, eltern=f.innen, ort=(0, -.08, y2), mats=[leuchtmat('StrichM', (1, .10, .16), 2.0)]); r.visible_shadow = False; letzte = f.zeilen[2][0]
+    d = nach719(z); m, k = d['m'], d['k']; f = Fenster([('PASSIVE FÄHIGKEIT', .50, 'm'), ('ABSOLUTE UNSTERBLICHKEIT', .70, 'titel'), ('DAUERHAFT ENTFERNT', .66, 'titel')], 'lila', 7.4, abstand=1.2); O = KN + V(.3, 3.8, 7.0); f.wurzel.location = O; f.wurzel.rotation_euler = (-.10, 0, 0); q = z.bei('dauerhaft') - .05; o2, y2 = f.zeilen[1][0], f.zeilen[1][0].location.z; r = kasten('Strich', (1, .03, .06), 0, eltern=f.innen, ort=(0, -.08, y2), mats=[leuchtmat('StrichM', (1, .10, .16), 2.0)]); r.visible_shadow = False; letzte = f.zeilen[2][0]
     def pose(t):
         ruhe(d, t); kniend(d, t, kopf=(-.05, 0, .02 * S(t * 23))); m.mimik(.9, .35); f.pose(t, .0, .08, tempo=60); x = weich(t, q, q + .35); r.scale = (max(.001, 6.0 * x), 1, 1); r.location.x = -3.0 + 3.0 * x; r.hide_render = x <= 0; letzte.hide_render = t < q + .15
     z.cam(0, O + V(-1.4, -8.6, -.6), O + V(.05, 0, -.05), O + V(-1.1, -7.9, -.5), O + V(.05, 0, -.03), linse=35)
